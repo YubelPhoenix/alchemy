@@ -186,10 +186,15 @@ def check_flags_and_quest_order() -> None:
                         require(False, f"Retired story symbol {name} in {source.relative_to(ROOT)}")
     slots = {f"N{n}" for n in (*range(115, 119), *range(140, 154), 158, 159,
                               *range(169, 175), 203)}
+    # Ordinary enemies must use their original catalogue names, not the retired fever storyline.
+    retired_enemy_overrides = {"00656", "00657", "00658", "00659", "00660",
+                               "00661", "00662", "00663", "00665", "00666", "00667"}
     found = set()
     for file in STORY.glob("*.tsv"):
         for line in file.read_text(encoding="utf-8").splitlines():
             fields = line.split("\t")
+            require(fields[0] not in retired_enemy_overrides,
+                    f"Retired fever enemy override returned: {file.name}:{fields[0]}")
             if fields[0] in slots:
                 key, context, value = fields
                 require(file.name == "reserved_message_slots.tsv" and key not in found and
