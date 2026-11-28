@@ -1650,7 +1650,7 @@ static void LogRoomsA_DiscussSuspiciousGuests(void) {
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
   Actor_FaceActor(ACTOR_GARET, ACTOR_PARTY_LEADER, 0);
   LogRoomsA_FaceActorAndWait(ACTOR_IVAN, ACTOR_PARTY_LEADER, 30);
-  // Ivan: they're acting suspicious.
+  // Ivan explains that the suspects will not let the party approach.
   Actor_RunRepeatedMotion(ACTOR_IVAN, 1);
   base = MsgVaultTheyreActingSuspiciousSomethingsNot;
   Event_SetMessageId(base);
@@ -1660,15 +1660,11 @@ static void LogRoomsA_DiscussSuspiciousGuests(void) {
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   LogRoomsA_PlayAnimationAndWait(ACTOR_GARET, ANIM_NOD, 20);
   LogRoomsA_FaceEachOtherAndWait(ACTOR_PARTY_LEADER, ACTOR_GARET, 10);
-  // Garet: "But you can't use Mind Read if they keep running away, can you?"
-  // Yes: Ivan asks how he can catch them; no: there must be a way.
-  Event_OpenMessage(ACTOR_GARET, 0);
-  if (Event_AskYesNoWithActorAnimation(0, 0) != 0) {
-    gFieldWork->message++;
-  }
+  // Garet proposes cornering one suspect; no player choice is needed.
+  // Skip the retired prompt and alternate response, retaining message IDs.
+  Event_SetMessageId(base + 2);
   LogRoomsA_ShowMessageAndWait(ACTOR_GARET, 30);
-  // Garet's plan: the three of them surround one of the two.
-  Event_SetMessageId((base + 4));
+  Event_SetMessageId(base + 4);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_IVAN, 0);
   LogRoomsA_FaceActorAndWait(ACTOR_GARET, ACTOR_IVAN, 50);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
@@ -1678,11 +1674,6 @@ static void LogRoomsA_DiscussSuspiciousGuests(void) {
   LogRoomsA_FaceActorAndWait(ACTOR_GARET, ACTOR_IVAN, 30);
   LogRoomsA_PlayAnimationAndWait(ACTOR_IVAN, ANIM_NOD, 10);
   LogRoomsA_ShowMessageAndWait(ACTOR_IVAN, 20);
-  Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
-  Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
-  Event_WaitFrames(60);
-  LogRoomsA_PlayAnimationAndWait(ACTOR_IVAN, ANIM_NOD, 20);
-  LogRoomsA_ShowMessageAndWait(ACTOR_IVAN, 30);
   // "Isaac, you take the lead." The two walk back into him, and the suspects
   // are put back at their table.
   Event_SetMessageId(MsgVaultIsaacTakeLead);
