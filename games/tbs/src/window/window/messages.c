@@ -3,6 +3,7 @@
 // Part of window.c.
 
 #include "../window_internal.h"
+#include "sprite_ids.h"
 
 /// Decodes message into text (a u16 string) with no length limit: text must
 /// have room for the whole message and its terminator.
@@ -540,6 +541,10 @@ s32 Portrait_GetForSpeaker(u32 value) {
   if (GameFlag_GetFar(FLAG_DARK_SARAH_SPEAKING) != 0)
     return 128 + 52;
 
+  // The mystery leader uses a dedicated portrait (icon 70).
+  if (value == SPRITE_MYSTERY_LEADER)
+    return 128 + 54;
+
   // Both maps are {speaker, portrait} pairs ending in -1 (window/scales.c).
   if (value < 20) {
     for (;;) {
@@ -600,7 +605,8 @@ struct Window *Portrait_OpenWindow(s32 speaker, s32 portraitOption, s32 x,
   if (GameFlag_GetFar(FLAG_DARK_HEART_SPEAKING) != 0 ||
       GameFlag_GetFar(FLAG_DARK_ASH_JENNA_SPEAKING) != 0 ||
       GameFlag_GetFar(FLAG_DARK_SARAH_SPEAKING) != 0 ||
-      GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0) {
+      GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0 ||
+      speaker == SPRITE_MYSTERY_LEADER) {
     s32 own = Portrait_GetForSpeaker(speaker);
     s32 slot;
 
