@@ -80,11 +80,10 @@ These are custom additions or altered encounters. They must be treated as revisi
 | `phase30_tolbi_ash_jenna.tsv` | Later Tolbi Ash Jenna encounter; its event condition places it after Colosso and after Mercury Lighthouse is lit. |
 | `phase33_kegare.tsv` | Kegare's optional fight in Vault, available after Colosso. (The harbor child and the Altin/Imil/Tolbi kindness payments with their Tide Shards were scrapped.) |
 | `phase34_mogall_lamakan.tsv`, `phase35_lamakan_jenna.tsv` | Mogall and Lamakan custom material. Verify each encounter's trigger and ensure Ash Jenna's later appearance acknowledges the earlier meeting. |
-| `phase37_mia_tolbi.tsv`, `phase38_heart.tsv` | Mia's post-Tolbi recovery scene and the separate Heart cameo dialogue. Keep Heart and Kegare distinct. |
-| `phase40_altin_peak_miners.tsv`, `phase41_altin_peak_mood.tsv` | Altin Peak rescue and aftermath. Preserve the rescue choice and the miner's subsequent condition. |
-| `phase42_manticore_mia.tsv` | Mia's post-Manticore episode. This must follow the Manticore encounter and be reflected in later party dialogue. |
-| `phase43_ivan.tsv` | Ivan's observations during Ash Jenna's confrontation and the Altin mine rescue. No supernatural hearing is part of the current story. |
-| `phase44_miner_aftermath.tsv` | Altin Peak miner's ordinary recovery after the mine collapse and the choice to stay with him. |
+| `phase38_heart.tsv` | Heart's cameo dialogue. Keep Heart and Kegare distinct. |
+| `phase41_altin_peak_mood.tsv` | Ordinary Altin Peak dialogue; no custom miner rescue or stay choice. |
+| `phase43_ivan.tsv` | Ivan's observation during the Tolbi encounter. No supernatural hearing or miner callback. |
+| `reserved_message_slots.tsv` | Inert retired dialogue slots only. Never restore the removed Mia/Tolbi, Manticore or miner scenes. |
 | `phase47_finale.tsv` | Lamakan finale and Ash Jenna's major revelation. This is not the overall Golden Sun ending; it directs the party onward to Kalay. |
 | `phase49_babi_palace.tsv` | 89 non-empty Babi's Palace message entries rewritten across pre-Colosso, Colosso, and post-Colosso states, including residents, Sheba-related dialogue, Mind Read, examinations, and event prompts. |
 | `phase50_babi_scholars.tsv` | 19 Babi scholars' room entries rewritten, covering Alchemy, the Venus Ruins, the lighthouse, and Kraden's absence. |

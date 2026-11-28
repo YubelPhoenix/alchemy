@@ -159,7 +159,8 @@ def check_flags_and_quest_order() -> None:
         if 0xa00 <= value <= 0xa0c:
             require(name in custom, f"Non-Ashfall flag in reserved custom range: {name}")
     retired_bits = {0xa03, 0xa06, 0xa08, 0xa09}
-    require(0x88c not in custom.values(), "Retired alternate-Mia portrait bit reused")
+    require(not {0x88c, 0x8f7, 0x8fa}.intersection(custom.values()),
+            "Retired Ashfall portrait or Rift visit bit reused")
     require(not retired_bits.intersection(defs.values()),
             "A retired Ashfall save bit was reused")
     require({v for v in custom.values() if 0xa00 <= v <= 0xa0c} ==
@@ -172,7 +173,10 @@ def check_flags_and_quest_order() -> None:
                      "MsgDarkPeakIsaacDig", "MsgDarkPeakIvanHears", "MsgDarkEchoMiner",
                      "FLAG_DARK_MIA_SPEAKING", "MercuryLighthouseAerie_DarkMiaSays",
                      "WorldState_ApplyTintOnly", "MsgDarkMiaTolbi", "MsgDarkManticore",
-                     "MsgDarkTolbiJennaAccepted", "MsgDarkTolbiJennaRefused")
+                     "MsgDarkTolbiJennaAccepted", "MsgDarkTolbiJennaRefused",
+                     "FLAG_DARK_RIFT_APPROACH_SEEN", "FLAG_DARK_RIFT_CROSSBONE_SEEN",
+                     "UmbralRift_SeeCrossbone", "UMBRAL_CROSSBONE_STEP",
+                     "MsgReservedAshfall")
     for root in (ROOT / "games/tbs/src", ROOT / "games/tbs/include"):
         for source in root.rglob("*"):
             if source.suffix in (".c", ".h", ".s", ".inc"):
@@ -194,6 +198,13 @@ def check_flags_and_quest_order() -> None:
                         f"Retired message slot was changed or reactivated: {key}")
                 found.add(key)
     require(found == slots, "Retired message slots must not shift later message IDs")
+    icons = read("games/tbs/src/graphics/ui/icons/icons.tsv").splitlines()
+    require(icons[65] == "-" and icons[66:70] ==
+            ["ICON_66", "ICON_67", "ICON_68", "ICON_69"],
+            "Retired Mia portrait must stay empty without shifting live portraits")
+    require(not (ROOT / "assets/mia/dark_mia_portrait.png").exists() and
+            not (ROOT / "games/tbs/src/graphics/ui/icons/icon_65.png").exists(),
+            "Retired alternate-Mia art returned")
     required = {
         "FLAG_DARK_ASH_JENNA_LAMAKAN_MET", "FLAG_DARK_FINALE_DONE",
         "FLAG_DARK_ASH_JENNA_TOLBI", "FLAG_DARK_ASH_JENNA_LALIVERO",

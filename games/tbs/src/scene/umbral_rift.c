@@ -137,8 +137,6 @@ enum {
   /// Exit 2: the right door, on to the maze.
   UMBRAL_CROSSBONE_TO_MAZE = 2,
 };
-/// The floor just inside the left door.
-enum { UMBRAL_CROSSBONE_STEP = 0x20 };
 
 /// The Beacon Chamber (map row 0xbf): Venus Lighthouse's beacon chamber in
 /// obsidian, a place the party has never seen, between the Causeway and the
@@ -1030,13 +1028,6 @@ static struct Trigger sUmbralRitualTriggers[] = {
 #define UMBRAL_IN_RITUAL() \
   ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralRitual)
 
-/// The first steps into the Crossbone room.
-static void UmbralRift_SeeCrossbone(void) {
-  Event_Start();
-  GameFlag_Set(FLAG_DARK_RIFT_CROSSBONE_SEEN);
-  Event_End();
-}
-
 static struct SceneEntrance sUmbralCrossboneEntrances[] = {
     // Through the Fountain Hall's left arch, at the left door.
     {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 72, 0, 344, FACING_NORTH, 0, -1, -1,
@@ -1056,8 +1047,6 @@ static struct Trigger sUmbralCrossboneTriggers[] = {
      UMBRAL_CROSSBONE_TO_FOUNTAIN},
     {TRIGGER_EXIT, UMBRAL_CROSSBONE_TO_MAZE, CONDITION_ALWAYS,
      UMBRAL_CROSSBONE_TO_MAZE},
-    {TRIGGER_STEP, UMBRAL_CROSSBONE_STEP, FLAG_DARK_RIFT_CROSSBONE_SEEN,
-     EVENT(UmbralRift_SeeCrossbone)},
     {TRIGGERS_END},
 };
 

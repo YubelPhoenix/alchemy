@@ -2298,7 +2298,6 @@ static void WorldMap_MiaSay(s32 actorId, s32 frames) {
 /// Enter the Umbral Rift directly when the player approaches its entrance.
 static void WorldMap_EnterUmbralRift(void) {
   Event_Start();
-  GameFlag_Set(FLAG_DARK_RIFT_APPROACH_SEEN);
   Sound_PlaySong(SE_MAP_EXIT);
   Import_EventSetExitRequest(WORLD_MAP_TO_UMBRAL_RIFT);
   Event_End();

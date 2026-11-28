@@ -2837,16 +2837,13 @@
 /// Golden Sun: Ashfall: the party has talked it over at the beacon and gone
 /// through it to the Throne Hall once.
 #define FLAG_DARK_RIFT_BEACON_CROSSED 0x8f6
-/// Golden Sun: Ashfall: the party has walked into the Crossbone room (a piece of
-/// Crossbone Isle) between the Umbral Rift's Fountain Hall and maze.
-#define FLAG_DARK_RIFT_CROSSBONE_SEEN 0x8f7
+// Retired no-op Crossbone room visit bit 0x8f7: keep unused.
 /// Golden Sun: Ashfall: the party has stepped past the pentagram in the Umbral
 /// Rift's Ritual Room (behind the maze's east door).
 #define FLAG_DARK_RIFT_RITUAL_SEEN 0x8f8
 /// Golden Sun: Ashfall: the Ritual Room's chest has been opened.
 #define FLAG_CHEST_UMBRAL_RITUAL 0x8f9
-/// First approach to the Rift monolith: the party decides to investigate.
-#define FLAG_DARK_RIFT_APPROACH_SEEN 0x8fa
+// Retired Rift approach dialogue bit 0x8fa: keep unused.
 /// Golden Sun: Ashfall: the party has fought Karis in the Ritual Room's
 /// pentagram (set as the battle starts; a loss leaves the room unseen).
 #define FLAG_DARK_RIFT_KARIS_FOUGHT 0x918
