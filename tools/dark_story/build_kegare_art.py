@@ -99,6 +99,29 @@ for n in range(FRAMES):
     assert indices[n * FRAME:(n + 1) * FRAME].any(), f"frame {n} is empty"
 from rear_battle_frames import apply_rear_frames
 indexed = apply_rear_frames(indexed, "kegare_slash", (5,))
+
+# Kegare's red irises are local edits to the indexed output, not changes to
+# the shared palette or to Mia's damage sprite. Coordinates are in the final
+# 64x64 frames after alignment. Guard the original index to catch art drift.
+# Each entry is (even frame, x, y, expected original index, red index).
+EYE_PIXELS = (
+    (0, 31, 18, 213, 47),
+    (0, 31, 19, 214, 90),
+    (2, 40, 26, 128, 47),
+    (4, 46, 32, 135, 47),
+    (4, 46, 33, 86, 46),
+    (6, 37, 21, 171, 90),
+    (6, 37, 22, 170, 47),
+    (10, 31, 16, 213, 47),
+    (10, 31, 17, 214, 90),
+)
+for frame, x, y, original, red in EYE_PIXELS:
+    # Slot 5 is the approved rear slash, not a duplicate of the attack.
+    for slot in (frame,) if frame == 4 else (frame, frame + 1):
+        pos = (x, slot * FRAME + y)
+        if indexed.getpixel(pos) not in (original, red):
+            raise ValueError(f"Kegare eye pixel moved: frame {slot}, {x}, {y}")
+        indexed.putpixel(pos, red)
 indexed.save(DEST, optimize=False)
 print(f"Rebuilt {DEST.relative_to(ROOT)}: {FRAMES} frames, "
       f"{len(set(indices[visible].tolist()))} colours from the shared palette")
