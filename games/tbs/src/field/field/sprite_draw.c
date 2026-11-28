@@ -6,6 +6,7 @@
 #include "battle_display.h"
 #include "atropos_aura.h"
 #include "ashfall_rear_facing.h"
+#include "affine.h"
 
 /// Draws one anim's frame into a sprite's pixel buffer (Render_DecodeFrame,
 /// run from RAM).
@@ -593,6 +594,39 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
         image->y = screen[1] - halfHeight + offsetY;
         image->affine = affine;
         image->affineIndex = z;
+        // T-007: enlarge only Ash Jenna's upright rear slash image.
+        // Preserve the original matrix and position for the shadow below.
+        if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
+            sprite->entries[0]->kind == 44 &&
+            AshfallJennaRearCanScale(sprite->entries[0]->animationId,
+                sprite->entries[0]->frame, scaleX, scaleY,
+                sprite->rotation, gOamMatrixCount)) {
+          s32 enlargedX = AshfallJennaRearScale(scaleX);
+          s32 enlargedY = AshfallJennaRearScale(scaleY);
+          s32 imageHalfWidth = sprite->width >> 1;
+          s32 imageHalfHeight = sprite->height >> 1;
+          s32 imageAffine = 1;
+          s32 deltaX = Iwram_MulQ16(sprite->offsetX + 18,
+                                    enlargedX - scaleX);
+          if (enlargedX > Q16_ONE || enlargedY > Q16_ONE) {
+            imageAffine = 3;
+            imageHalfWidth <<= 1;
+            imageHalfHeight <<= 1;
+          }
+          effect.angle = 0;
+          effect.scaleX = enlargedX >> 8;
+          if (flip != 0) {
+            effect.scaleX = -effect.scaleX;
+            deltaX = -deltaX;
+          }
+          effect.scaleY = enlargedY >> 8;
+          image->x = screen[0] - imageHalfWidth + offsetX + deltaX;
+          // Preserve the original projected bottom (source row 63).
+          image->y = screen[1] - imageHalfHeight + offsetY -
+              Iwram_MulQ16((sprite->height >> 1) - 1, enlargedY - scaleY);
+          image->affine = imageAffine;
+          image->affineIndex = OamMatrix_AllocFromTransform(&effect);
+        }
       }
       // The slot falls as the projected depth screen[2] rises, and stays at
       // 1 or above: slot 0 is the shadows'.

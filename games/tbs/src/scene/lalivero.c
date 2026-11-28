@@ -63,7 +63,9 @@ static void Lalivero_TalkAboutIdejimaShip(void);
 /// and the entrance table has no row for them (the aerie's exit leads
 /// into Faran's house): only the debug scene selector, which exits to any
 /// entrance from 0 to 99, reaches them.
-enum { ENTRANCE_FROM_AERIE = 90, ENTRANCE_FROM_AERIE_QUIETLY = 91 };
+enum { ENTRANCE_FROM_AERIE = 90, ENTRANCE_FROM_AERIE_QUIETLY = 91,
+       ENTRANCE_FROM_KEGARE = 92 };
+enum { KEGARE_X = 392, KEGARE_Z = 312, KEGARE_RETURN_Z = 296 };
 
 /// The placed actors, numbered in the order of
 /// gLaliveroActorTemplates. gLaliveroActorTemplatesAfterLighthouse,
@@ -152,7 +154,9 @@ enum LaliveroActorId {
   /// Sarah, her last fight (stage 3, level 27), waiting by the wharf until she
   /// is beaten (FLAG_DARK_SARAH_LALIVERO_FOUGHT). Placed only in the
   /// post-Venus template, in the slot after Ash Jenna's.
-  ACTOR_LALIVERO_SARAH = ACTOR_BLACK_ORB + 2
+  ACTOR_LALIVERO_SARAH = ACTOR_BLACK_ORB + 2,
+  ACTOR_KEGARE_BEFORE_VENUS = ACTOR_FIRST_PLACED + 16,
+  ACTOR_KEGARE_AFTER_VENUS = ACTOR_FIRST_PLACED + 20
 };
 
 /// The door into the Lalivero Sanctum, a gate two cells wide.
@@ -906,6 +910,123 @@ static void Lalivero_TalkToSarah(void) {
   Event_End();
 }
 
+static s32 Lalivero_KegareActor(void) {
+  return GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED)
+      ? ACTOR_KEGARE_AFTER_VENUS : ACTOR_KEGARE_BEFORE_VENUS;
+}
+
+/// Kegare's farewell after a successful battle.
+static void Lalivero_KegareAftermath(void) {
+  s32 actor = Lalivero_KegareActor();
+  s32 beat;
+  Event_Start();
+  Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
+  Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
+  Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_NORMAL);
+  MapGrid_CenterOnFollowedPoint();
+  WaitFrames(1);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_SetMessageId(MsgDarkKegareBeaten);
+  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_SetMessageId(MsgDarkKegareMiaAfter);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgDarkKegareSelf);
+  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_SetMessageId(MsgDarkKegareMiaChance);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgDarkKegareSmile);
+  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_SetMessageId(MsgDarkKegareMiaName);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgDarkKegareEnvy);
+  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_WaitFrames(24);
+  Event_PlaySong(SE_WARP);
+  // A restrained flicker using existing actor color modes, not a global fade.
+  for (beat = 0; beat < 3; ++beat) {
+    Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_HIDDEN);
+    Event_WaitFrames(3 + beat * 3);
+    Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_NORMAL);
+    Event_WaitFrames(4 - beat);
+  }
+  Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(actor, PIXELS(-64), PIXELS(-64));
+  Event_WaitFrames(16);
+  Event_SetMessageId(MsgDarkKegareMiaReflects);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_End();
+}
+
+/// Kegare, a demon from another age wearing Mia's face, challenges the party.
+/// Her battle is slot 2 of ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI; a win returns
+/// to Lalivero with FLAG_DARK_KEGARE_FOUGHT set, and she is gone.
+static void Lalivero_TalkToKegare(void) {
+  s32 actor = Lalivero_KegareActor();
+  if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_BEATEN))
+    return;
+  Event_Start();
+  GameFlag_Set(FLAG_DARK_KEGARE_MET);
+  Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgDarkKegareRise);
+  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_SetMessageId(MsgDarkKegareIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgDarkKegareName);
+  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_SetMessageId(MsgDarkKegareMiaRefutes);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgDarkKegareThreatens);
+  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_SetMessageId(MsgDarkKegareMiaResolves);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgDarkKegareIsaacReady);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  GameFlag_Set(FLAG_DARK_KEGARE_FOUGHT);
+  GameFlag_Set(FLAG_DARK_KEGARE_PENDING);
+  gFieldWork->transition =
+      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+  Event_SetAfterBattleDestination((s32)&SceneId_Lalivero,
+                                  ENTRANCE_FROM_KEGARE);
+  // A defeat goes to the restart point (the last Sanctum).
+  Event_SetDefeatDestination(-1, -1);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 2);
+  Event_End();
+}
+
+static void Lalivero_SetupKegare(void) {
+  s32 actor = Lalivero_KegareActor();
+  if (GameFlag_Get(FLAG_DARK_KEGARE_BEATEN) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_WON))
+    GameFlag_Clear(FLAG_DARK_KEGARE_BEATEN);
+  if (GameFlag_Get(FLAG_DARK_KEGARE_WON)) {
+    GameFlag_Set(FLAG_DARK_KEGARE_BEATEN);
+    GameFlag_Clear(FLAG_DARK_KEGARE_PENDING);
+    return;
+  }
+  if (GameFlag_Get(FLAG_DARK_KEGARE_PENDING) &&
+      GameFlag_Get(FLAG_DARK_KEGARE_FOUGHT) &&
+      GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      gSaveBlock.entrance == ENTRANCE_FROM_KEGARE &&
+      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999) {
+    GameFlag_Set(FLAG_DARK_KEGARE_BEATEN);
+    GameFlag_Set(FLAG_DARK_KEGARE_WON);
+    GameFlag_Clear(FLAG_DARK_KEGARE_PENDING);
+    Lalivero_KegareAftermath();
+    return;
+  }
+  // A loss, flight or stale pending state never counts as a win.
+  GameFlag_Clear(FLAG_DARK_KEGARE_PENDING);
+  GameFlag_Clear(FLAG_DARK_KEGARE_FOUGHT);
+  if (GameFlag_Get(FLAG_COLOSSO_OVER)) {
+    Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
+    Actor_FaceDirection(actor, FACING_SOUTH, 0);
+    Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_NORMAL);
+  }
+}
+
 /// Sets Lalivero up as the party enters: the Black Orb Iodem will hold out,
 /// the wounded soldiers of the first visit (and its event), or the sign at
 /// the north exit after Venus Lighthouse.
@@ -1017,6 +1138,7 @@ s32 Lalivero_Initialize(void) {
       actor->paused = 0;
     }
   }
+  Lalivero_SetupKegare();
   return 0;
 }
 
@@ -1080,6 +1202,8 @@ struct SceneEntrance gLaliveroEntrances[] = {
      0, -1, -1, -1, -1, 0},
     {LALIVERO_FROM_WORLD_MAP_WEST, CONDITION_ALWAYS, 248, 0, 64, FACING_SOUTH,
      0, -1, -1, -1, -1, 0},
+    {ENTRANCE_FROM_KEGARE, CONDITION_ALWAYS, KEGARE_X, 0, KEGARE_RETURN_Z,
+     FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1148,6 +1272,8 @@ struct ActorTemplate gLaliveroActorTemplates[] = {
         PIXELS(-64), 0, PIXELS(-64), FACING_EAST, TALK_FACING_KEEP, 0 },
     { MARS_DJINNI, FLAG_DJINNI(DJINNI_TORCH), MOVEMENT_TYPE_STAND,
         PIXELS(200), 0, PIXELS(136), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_KEGARE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1202,6 +1328,8 @@ struct ActorTemplate gLaliveroActorTemplatesAfterLighthouse[] = {
         0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
     { ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_KEGARE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1219,6 +1347,7 @@ u16 gLaliveroGateOpenSteps[] = {
 };
 
 struct Trigger gLaliveroTriggers[] = {
+    { TRIGGER_TALK, ACTOR_KEGARE_BEFORE_VENUS, FLAG_DARK_KEGARE_BEATEN, EVENT(Lalivero_TalkToKegare) },
     { TRIGGER_EXIT, 20, CONDITION_ALWAYS, LALIVERO_TO_WORLD_MAP_EAST },
     { TRIGGER_EXIT, 21, CONDITION_ALWAYS, LALIVERO_TO_WORLD_MAP_WEST },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 1, CONDITION_ALWAYS, EVENT(Lalivero_EnterDoor) },
@@ -1265,6 +1394,7 @@ struct Trigger gLaliveroTriggers[] = {
 };
 
 struct Trigger gLaliveroTriggersAfterLighthouse[] = {
+    { TRIGGER_TALK, ACTOR_KEGARE_AFTER_VENUS, FLAG_DARK_KEGARE_BEATEN, EVENT(Lalivero_TalkToKegare) },
     { TRIGGER_STEP, 50, FLAG_IODEM_FAREWELL_SEEN, EVENT(Lalivero_IodemGivesBlackOrb) },
     { TRIGGER_STEP, 51, CONDITION_ALWAYS, EVENT(Lalivero_TurnBackToTheShip) },
     // A completed coda cannot retrigger; the actor is only placed after Tolbi.

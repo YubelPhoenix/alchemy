@@ -56,6 +56,7 @@
 #include "unit/overworld/overworld.h"
 #include "unit/overworld/event_commands.h"
 #include "unit/field/field.h"
+#include "unit/window/window.h"
 #include "macros.h"
 
 #define FIELD_STAGED_ACTOR_IMPORTS
@@ -85,6 +86,10 @@
 #include "flags.h"
 #include "songs.h"
 #include "item_ids.h"
+#include "unit/game/game.h"
+#include "fixed_math.h"
+#include "map_grid.h"
+#include "io_reg.h"
 
 /// BabiLighthouseStoneDoor, before the stone door: the door's two halves,
 /// Iodem, the strongman who saw the kidnappers go through, a grey-haired man, a
@@ -178,8 +183,12 @@ enum {
   ACTOR_WORKER_CUTTING_STONES = 11,
   /// ★ Named from what the player sees: a short grey stone pillar carved with a
   /// spiral (its render)
-  ACTOR_ROAD_PILLAR = 12
+  ACTOR_ROAD_PILLAR = 12,
+  ACTOR_ROAD_MYSTERY = 13
 };
+
+enum { ROAD_FROM_MYSTERY_BATTLE = 3, MYSTERY_X = 168, MYSTERY_Z = 344,
+       MYSTERY_RETURN_X = 152 };
 
 /// The lighthouse keeps two flags in the area flags from 0x300.
 enum {
@@ -1301,6 +1310,200 @@ static void BabiLighthouse_MatchLeaderPriority(struct Actor *updated) {
 }
 #endif
 
+/// The "???" commander's next message (with her own portrait).
+static void BabiLighthouse_MysterySays(void) {
+  Actor_ConfigureSpriteColor(ACTOR_ROAD_MYSTERY, SPRITE_COLOR_BLACK);
+  Event_ShowMessageThenWait(ACTOR_ROAD_MYSTERY, 0, 20);
+  Actor_ConfigureSpriteColor(ACTOR_ROAD_MYSTERY, SPRITE_COLOR_BLACK);
+}
+
+/// Isaac's next message.
+static void BabiLighthouse_IsaacAnswers(void) {
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+}
+
+/// "???" beside the road to Babi Lighthouse after Colosso.
+/// Talking starts her optional duel; defeat returns to the last Sanctum.
+static void BabiLighthouse_TalkToMysteryLeader(void) {
+  s32 othersKnown;
+  if (gSaveBlock.sceneId != (s32)&SceneId_RoadToBabiLighthouse ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) == 0 ||
+      GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0)
+    return;
+  Event_Start();
+  // The Rift and the solo duel are independently optional.
+  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) != 0)
+    Event_SetMessageId(MsgDarkMysteryRiftRecognition);
+  else
+    Event_SetMessageId(MsgDarkMystery01);
+  BabiLighthouse_IsaacAnswers();
+  // The approved exchange is untouched; only unseen encounters branch.
+  Event_SetMessageId(MsgDarkMystery02);
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_IsaacAnswers();
+  if (GameFlag_Get(FLAG_DARK_HEART_MET) ||
+      GameFlag_Get(FLAG_DARK_HEART_BEATEN)) {
+    Event_SetMessageId(MsgDarkMystery04);
+    BabiLighthouse_MysterySays();
+    BabiLighthouse_IsaacAnswers();
+    BabiLighthouse_MysterySays();
+  } else {
+    Event_SetMessageId(MsgDarkMysteryHeartUnknown);
+    BabiLighthouse_MysterySays();
+    Event_SetMessageId(MsgDarkMysteryMatthewUnknown);
+    BabiLighthouse_IsaacAnswers();
+    Event_SetMessageId(MsgDarkMysteryHeartExplains);
+    BabiLighthouse_MysterySays();
+  }
+  Event_SetMessageId(MsgDarkMystery07);
+  BabiLighthouse_IsaacAnswers();
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_IsaacAnswers();
+  BabiLighthouse_MysterySays();
+  othersKnown = (GameFlag_Get(FLAG_DARK_KEGARE_MET) ||
+       GameFlag_Get(FLAG_DARK_KEGARE_WON)) &&
+      GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
+      (GameFlag_Get(FLAG_DARK_SARAH_FOUGHT) ||
+       GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) ||
+       GameFlag_Get(FLAG_DARK_SARAH_TOLBI_FOUGHT) ||
+       GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT));
+  if (othersKnown)
+    Event_SetMessageId(MsgDarkMystery11);
+  else
+    Event_SetMessageId(MsgDarkMysteryOthersUnknown);
+  BabiLighthouse_MysterySays();
+  // Isaac asks about possible future encounters, not battles already won.
+  if (othersKnown)
+    Event_SetMessageId(MsgDarkMysteryIsaacSuspects);
+  else
+    Event_SetMessageId(MsgDarkMysteryIsaacUnknown);
+  BabiLighthouse_IsaacAnswers();
+  Event_SetMessageId(MsgDarkMystery12);
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_IsaacAnswers();
+  BabiLighthouse_MysterySays();
+  // Her bind: a thunderclap, the whole screen white and a jolt, then the
+  // white fades and the shake settles. Garet, Ivan and Mia are not on the
+  // map (only the leader walks the field); their lines say what she did, and
+  // the solo roster drives the actual duel.
+  Sound_PlaySong(SE_THUNDER_LOUD);
+  PaletteFade_SetTarget(RGB(31, 31, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(1);
+  MapGrid_SetShake(PIXELS(4), PIXELS(4), Q16_ONE);
+  WaitFrames(6);
+  PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(16);
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  MapGrid_WaitForShakeToSettle();
+  Event_WaitFrames(20);
+  Event_SetMessageId(MsgDarkMysteryGaretBound);
+  Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  BabiLighthouse_MysterySays();
+  // The mystery commander challenges Isaac alone. Keep the companions
+  // out of the battle, then restore them in the post-battle road event.
+  Party_RemoveMember(GARET);
+  Party_RemoveMember(IVAN);
+  Party_RemoveMember(MIA);
+  GameFlag_Set(FLAG_DARK_MYSTERY_PENDING);
+  gFieldWork->transition =
+      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+  // A win must return via the dedicated battle entrance; otherwise a stale
+  // pending flag can fire the victory dialogue during ordinary exploration.
+  // Defeat still goes to the last Sanctum for a normal retry.
+  Event_SetAfterBattleDestination((s32)&SceneId_RoadToBabiLighthouse,
+                                  ROAD_FROM_MYSTERY_BATTLE);
+  Event_SetDefeatDestination(-1, -1);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 6);
+  // Her battle's song, in place of the boss battle music the request has
+  // just chosen. It plays until Garet breaks free (battle/party_join.c). The
+  // Fusion Dragon's song until MUS_FIGHT_TOGETHER's is written; then this
+  // becomes MUS_FIGHT_TOGETHER.
+  gSaveBlock.battleMusic = MUS_FUSION_DRAGON_BATTLE;
+  Event_End();
+}
+
+/// Back from the "???" battle: after a win she answers Isaac's questions and
+/// is gone; after a defeat she waits.
+static void BabiLighthouse_MysteryLeaderAftermath(void) {
+  GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+  // Restore the full party before the victory scene or any return to control.
+  // Its friends joined the battle in the order they broke free (Mia first,
+  // battle/party_join.c), so all three are taken out and put back in the
+  // party's usual order.
+  Party_RemoveMember(GARET);
+  Party_RemoveMember(IVAN);
+  Party_RemoveMember(MIA);
+  Party_AddMember(GARET);
+  Party_AddMember(IVAN);
+  Party_AddMember(MIA);
+  Event_Start();
+  MapGrid_CenterOnFollowedPoint();
+  WaitFrames(1);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  if (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult == 999) {
+    // Release the fixed camera before player control returns.
+    FieldCamera_MoveTo(-1, -1, -1, 0);
+    Event_End();
+    return;
+  }
+  Event_SetMessageId(MsgDarkMystery15);
+  BabiLighthouse_IsaacAnswers();
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_IsaacAnswers();
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_IsaacAnswers();
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_MysterySays();
+  BabiLighthouse_MysterySays();
+  Actor_ConfigureSpriteColor(ACTOR_ROAD_MYSTERY,
+                             SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(40);
+  Actor_ConfigureSpriteColor(ACTOR_ROAD_MYSTERY,
+                             SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_ROAD_MYSTERY, PIXELS(-64), PIXELS(-64));
+  // The party responds once the commander has gone.
+  Event_SetMessageId(MsgDarkMysteryGaretAfter);
+  Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  BabiLighthouse_IsaacAnswers();
+  Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
+  Event_SetMessageId(MsgDarkMysteryMiaAfter);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgDarkMysteryIsaacAfter);
+  BabiLighthouse_IsaacAnswers();
+  GameFlag_Set(FLAG_DARK_MYSTERY_DONE);
+  // Release the fixed camera before player control returns.
+  FieldCamera_MoveTo(-1, -1, -1, 0);
+  Event_End();
+}
+
+/// Only the road's dedicated battle return may settle this optional duel.
+static void BabiLighthouse_SetupMystery(void) {
+  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) ||
+      !GameFlag_Get(FLAG_COLOSSO_OVER)) {
+    GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+    return;
+  }
+  Actor_SetPosition(ACTOR_ROAD_MYSTERY, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z));
+  Actor_ConfigureSpriteColor(ACTOR_ROAD_MYSTERY, SPRITE_COLOR_BLACK);
+  Actor_FaceDirection(ACTOR_ROAD_MYSTERY, FACING_WEST, 0);
+  if (GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) &&
+      gSaveBlock.entrance == ROAD_FROM_MYSTERY_BATTLE &&
+      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999)
+    BabiLighthouse_MysteryLeaderAftermath();
+  else
+    GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+}
+
 /// Sets up the scene being entered: Retreat leads back to the Entry; the road's
 /// pillar, the Entry's pillars, vine and the four lying on the ground,
 /// BabiLighthouseLuff's arrivals by falling, and BabiLighthouseStoneDoor's door
@@ -1335,6 +1538,7 @@ s32 BabiLighthouse_SetupMap(void) {
         MapGrid_CopyCellAttributes(38, 12, 1, 1, x, z);
       }
     }
+    BabiLighthouse_SetupMystery();
   } else if (mapCopy == (s32)&SceneId_BabiLighthouseEntry) {
     // Set up the movable ledge pillars and the staggered actor
     // animations.
@@ -1640,6 +1844,8 @@ struct SceneEntrance gBabiLighthouse_RoadEntrances[] = {
      FACING_NORTH, 0, 0, 0, 464, 400, 0},
     {ROAD_TO_BABI_LIGHTHOUSE_FROM_BABI_LIGHTHOUSE_ENTRY, CONDITION_ALWAYS, 136,
      0, 32, FACING_SOUTH, 0, 0, 0, 464, 400, 0},
+    {ROAD_FROM_MYSTERY_BATTLE, CONDITION_ALWAYS, MYSTERY_RETURN_X, 0, MYSTERY_Z,
+     FACING_EAST, 0, 0, 0, 464, 400, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1809,6 +2015,8 @@ struct ActorTemplate gBabiLighthouse_RoadActorTemplates[] = {
         TALK_FACING_PARTY, 0},
     {SPRITE_SPIRAL_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(376), 0, PIXELS(216), FACING_SOUTH,
         TALK_FACING_PARTY, 0},
+    {SPRITE_MYSTERY_LEADER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_PARTY, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1901,6 +2109,8 @@ struct Trigger gBabiLighthouse_StoneDoorTriggers[] = {
 // clang-format on
 
 struct Trigger gBabiLighthouse_RoadTriggers[] = {
+    {TRIGGER_TALK, ACTOR_ROAD_MYSTERY, FLAG_DARK_MYSTERY_DONE,
+     EVENT(BabiLighthouse_TalkToMysteryLeader)},
     {TRIGGER_STEP | STEP_TRIGGER_FLAG_WALKING, 50, CONDITION_ALWAYS,
      EVENT(BabiLighthouse_PushRoadPillar)},
     {TRIGGER_STEP | STEP_TRIGGER_FLAG_WALKING, 51, CONDITION_ALWAYS,

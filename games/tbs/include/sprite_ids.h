@@ -530,6 +530,7 @@ enum SpriteId {
   SPRITE_SARAH = 0x81,
   /// Custom Ash Jenna overworld art, in the unused SPR_094 slot.
   SPRITE_ASH_JENNA = 0x5e,
+  SPRITE_KEGARE = 0x5f,  // Independent Mia-shaped field sprite.
   /// ★ Named from what the player sees: a young man with brown hair and a
   /// white headband in a white top and blue trousers (spr_130.png)
   SPRITE_YOUTH_WITH_HEADBAND = 0x82,

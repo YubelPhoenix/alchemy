@@ -120,11 +120,15 @@ def check_visual_identity() -> None:
     for n in range(1, 5):
         require((ROOT / f"assets/ash_jenna/overworld_{n}.png").exists(),
                 f"Missing supplied Ash Jenna pose {n}")
-    require(
-        re.search(r"// Kegare impersonates Mia;.*?\{\s*SPRITE_WOMAN_IN_BLUE_DRESS\s*,\s*CONDITION_ALWAYS",
-                  template(scene("vault_revisit.c"), "gVaultRevisit_ActorTemplates"), re.S) is not None,
-        "Kegare must still visibly mimic Mia",
-    )
+    lalivero = scene("lalivero.c")
+    require("SPRITE_KEGARE = 0x5f" in ids and "SPR_095" in layout.splitlines(),
+            "Kegare must have independent field art")
+    for name in ("gLaliveroActorTemplates", "gLaliveroActorTemplatesAfterLighthouse"):
+        require("SPRITE_KEGARE" in template(lalivero, name),
+                "Kegare must be available on both Lalivero visits")
+    require("ACTOR_VAULT_KEGARE" not in scene("vault_revisit.c"),
+            "Kegare must not spawn in Vault")
+
 
 
 def check_flags_and_quest_order() -> None:
@@ -225,18 +229,12 @@ def check_flags_and_quest_order() -> None:
             kegare_icon == (ROOT / "assets/kegare/mugshot_32.png").read_bytes(),
             "Kegare's icon must be her own supplied art")
     portraits = read("games/tbs/src/window/window/messages.c")
-    require(re.search(r"if\s*\(value == SPRITE_WOMAN_IN_BLUE_DRESS\s*&&\s*"
-                      r"GameFlag_GetFar\(FLAG_DARK_KEGARE_SPEAKING\) != 0\)\s*"
-                      r"return 128 \+ 55;", portraits) is not None,
-            "Kegare's portrait must be scoped to her own speaker")
-    vault_kegare = scene("vault_revisit.c")
-    require(re.search(r"GameFlag_Set\(FLAG_DARK_KEGARE_SPEAKING\);\s*"
-                      r"Event_ShowMessageThenWait\(ACTOR_VAULT_KEGARE, 0, 20\);\s*"
-                      r"GameFlag_Clear\(FLAG_DARK_KEGARE_SPEAKING\);", vault_kegare) is not None,
-            "Kegare portrait must close before the temporary override is cleared")
-    require(all(f"VaultRevisit_KegareSay({line});" in vault_kegare for line in (
-        "MsgDarkKegareRise", "MsgDarkKegareName", "MsgDarkKegareThreatens", "MsgDarkKegareBeaten")),
-            "Every Kegare line must use the scoped portrait")
+    require("if (value == SPRITE_KEGARE)" in portraits and "return 128 + 55;" in portraits,
+            "Kegare's independent sprite must select icon 71")
+    require("if (value == SPRITE_MYSTERY_LEADER)" in portraits and "return 128 + 54;" in portraits,
+            "Mystery leader must retain icon 70")
+    require("speaker == SPRITE_KEGARE" in portraits,
+            "Kegare's portrait must close unrelated portrait windows")
 
     required = {
         "FLAG_DARK_ASH_JENNA_LAMAKAN_MET", "FLAG_DARK_FINALE_DONE",
@@ -315,60 +313,68 @@ def check_flags_and_quest_order() -> None:
 
 
 def check_optional_battles() -> None:
-    kolima = scene("kolima.c")
-    heart = function(kolima, "Kolima_TalkToHeart")
-    entry = function(kolima, "Kolima_Initialize")
-    aftermath = function(kolima, "Kolima_HeartAftermath")
-    require("Event_SetDefeatDestination" in heart
-            and "Event_SetAfterBattleDestination" in heart,
-            "Heart must send a defeat to the restart point (Sanctum), not back to Kolima")
-    require("GameFlag_Clear(FLAG_DARK_HEART_FOUGHT)" in entry
-            and "gSaveBlock.sequenceResult == -1" in entry,
-            "A lost Heart battle must allow a retry")
-    require("GameFlag_Set(FLAG_DARK_HEART_BEATEN)" in aftermath,
-            "Only Heart's successful aftermath marks her defeated")
-
-    tolbi = scene("tolbi.c")
-    vault = scene("vault_revisit.c")
-    kegare = function(vault, "VaultRevisit_TalkToKegare")
-    require("Event_SetDefeatDestination" in kegare
-            and "Event_SetAfterBattleDestination" in kegare,
-            "Kegare must send a defeat to the restart point (Sanctum), not back to Vault")
-    seq = (ROOT / "games/tbs/src/overworld/overworld/sequence_manager.c").read_text()
-    require("Event_SetDefeatDestination(-1, -1)" in kegare
-            and all(f in seq for f in ("FLAG_DARK_ASH_VALE_PENDING", "FLAG_DARK_ASH_GATE_PENDING",
-                                       "FLAG_DARK_HEART_FOUGHT", "FLAG_DARK_KEGARE_PENDING")),
-            "A superboss defeat must clear its fight flags")
-    require("GameFlag_Clear(FLAG_DARK_KEGARE_FOUGHT)" in vault
-            and "gSaveBlock.sequenceResult > 0" in vault,
-            "A lost Kegare battle must allow retry")
-
+    desert = scene("suhalla_desert.c")
+    lalivero = scene("lalivero.c")
+    for body, setup, boss, entrance, destination, encounter in (
+        (desert, "SuhallaDesert_SetupHeart", "HEART", "SUHALLA_FROM_HEART_BATTLE", "SceneId_SuhallaDesertSouth", 3),
+        (lalivero, "Lalivero_SetupKegare", "KEGARE", "ENTRANCE_FROM_KEGARE", "SceneId_Lalivero", 2),
+    ):
+        name = "SuhallaDesert_TalkToHeart" if boss == "HEART" else "Lalivero_TalkToKegare"
+        talk = function(body, name)
+        entry = function(body, setup)
+        require("Event_SetDefeatDestination(-1, -1)" in talk and destination in talk and entrance in talk,
+                f"{boss}: dedicated battle return and Sanctum defeat")
+        require(f"ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, {encounter}" in talk, f"{boss}: encounter slot changed")
+        require(f"gSaveBlock.entrance == {entrance}" in entry and "gSaveBlock.sequenceResult > 0" in entry and "gSaveBlock.sequenceResult != 999" in entry,
+                f"{boss}: only actual victory at the correct return point")
+        require(f"GameFlag_Clear(FLAG_DARK_{boss}_FOUGHT)" in entry and "FLAG_COLOSSO_OVER" in entry,
+                f"{boss}: retry and late-game gate")
+    require("ACTOR_HEART" not in scene("kolima.c"), "Heart must not spawn in Kolima")
+    require("GameFlag_Set(FLAG_DARK_HEART_BEATEN)" in function(desert, "SuhallaDesert_HeartAftermath"), "Heart victory flag preserved")
+    require("FLAG_DARK_RIFT_BEATEN" in function(desert, "SuhallaDesert_TalkToHeart") and "FLAG_DARK_HEART_BEATEN" in scene("umbral_rift.c"), "Rift continuity")
+    require("GameFlag_Set(FLAG_DARK_HEART_MET)" in function(desert, "SuhallaDesert_TalkToHeart")
+            and "GameFlag_Set(FLAG_DARK_KEGARE_MET)" in function(lalivero, "Lalivero_TalkToKegare"),
+            "Encounter memory must be set by conversation, not victory")
+    require("ACTOR_ROAD_HEART" not in scene("babi_lighthouse.c"), "Heart must no longer appear on the road")
+    seq = read("games/tbs/src/overworld/overworld/sequence_manager.c")
+    require(all(f in seq for f in ("FLAG_DARK_ASH_VALE_PENDING", "FLAG_DARK_ASH_GATE_PENDING", "FLAG_DARK_HEART_FOUGHT", "FLAG_DARK_KEGARE_PENDING")), "Defeat cleanup")
 
 
 def check_mystery_rescue_encounter() -> None:
     """Guard Isaac's solo opening, three companion rescues, and dialogue."""
     vale = scene("vale.c")
     venus = scene("venus_lighthouse.c")
-    approach = function(venus, "VenusLighthouse_TalkToMysteryLeader")
-    aftermath = function(venus, "VenusLighthouse_MysteryLeaderAftermath")
+    road = scene("babi_lighthouse.c")
+    approach = function(road, "BabiLighthouse_TalkToMysteryLeader")
+    aftermath = function(road, "BabiLighthouse_MysteryLeaderAftermath")
+    setup = function(road, "BabiLighthouse_SetupMystery")
     require("Vale_TalkToMysteryLeader" not in vale and
-            "ACTOR_MYSTERY_LEADER_AFTER_KALAY" not in vale,
-            "Mystery must no longer appear in Vale")
-    require("TRIGGER_TALK, ACTOR_VENUS_MYSTERY_LEADER, FLAG_DARK_MYSTERY_DONE" in venus and
-            "FLAG_COLOSSO_OVER" in venus and
-            "VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE" in approach and
-            "SceneId_VenusLighthouseEntry" in approach,
-            "Mystery must remain an optional post-Colosso Venus exterior encounter")
-    require("gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE" in venus,
-            "Only the dedicated Venus battle return may play the aftermath")
+            "ACTOR_MYSTERY_LEADER_AFTER_KALAY" not in vale and
+            "ACTOR_VENUS_MYSTERY_LEADER" not in venus,
+            "Mystery must no longer appear in Vale or Venus exterior")
+    require("TRIGGER_TALK, ACTOR_ROAD_MYSTERY, FLAG_DARK_MYSTERY_DONE" in road and
+            "ROAD_FROM_MYSTERY_BATTLE" in approach and
+            "SceneId_RoadToBabiLighthouse" in approach and
+            "ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 6" in approach,
+            "Mystery must remain an optional post-Colosso road encounter")
+    require("gSaveBlock.entrance == ROAD_FROM_MYSTERY_BATTLE" in setup and
+            "gSaveBlock.sequenceResult > 0" in setup and "gSaveBlock.sequenceResult != 999" in setup,
+            "Only a genuine win at the dedicated road return may play the aftermath")
     require("GameFlag_Get(FLAG_COLOSSO_OVER) == 0" in approach and
             "GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0" in approach,
             "Mystery cannot be challenged before Colosso or after victory")
-    require("TRIGGER_STEP, ACTOR_VENUS_MYSTERY_LEADER" not in venus,
+    require("TRIGGER_STEP, ACTOR_ROAD_MYSTERY" not in road,
             "Mystery must not block the campaign route")
-    require("SPRITE_WOMAN_WITH_BLACK_HAIR, FLAG_DARK_MYSTERY_DONE" in
-            template(venus, "gVenusLighthouseEntryActorTemplates"),
-            "Mystery must appear in the exterior actor table until victory")
+    require("SPRITE_MYSTERY_LEADER, CONDITION_ALWAYS" in
+            template(road, "gBabiLighthouse_RoadActorTemplates"),
+            "Mystery must use her independent field sprite and portrait")
+    require(all(x in approach for x in ("FLAG_DARK_HEART_MET", "FLAG_DARK_HEART_BEATEN",
+            "FLAG_DARK_KEGARE_MET", "FLAG_DARK_KEGARE_WON", "MsgDarkMystery04",
+            "MsgDarkMysteryHeartUnknown", "MsgDarkMysteryMatthewUnknown", "MsgDarkMysteryHeartExplains",
+            "MsgDarkMystery11", "MsgDarkMysteryOthersUnknown", "MsgDarkMysteryIsaacUnknown")),
+            "Optional order needs both the approved and unknown-encounter branches")
+    require(set(messages("phase_mystery_optional_order.tsv")) == {f"N{i}" for i in range(1000, 1005)},
+            "Append conditional dialogue after the existing keys")
     legacy = read("tools/dark_story/phase26_early_leftovers.tsv")
     tret = read("tools/dark_story/phase87_kolima_tret_live_gaps.tsv")
     require(not re.search(r"^049(?:07|08|09|10)\t", legacy, re.M)
@@ -395,7 +401,7 @@ def check_mystery_rescue_encounter() -> None:
     require("Event_SetMessageId(MsgDarkMysteryMiaAfter)" in aftermath,
             "Mia's thirty-year foreshadowing is missing")
     require("Event_SetDefeatDestination(-1, -1);" in approach
-            and "gSaveBlock.sequenceResult == -1" in aftermath,
+            and "gSaveBlock.sequenceResult <= 0" in aftermath and "gSaveBlock.sequenceResult == 999" in aftermath,
             "Solo duel must retain the safe defeat/restart flow")
     sequence = read("games/tbs/src/overworld/overworld/sequence_manager.c")
     defeat = sequence.split("void Scene_ReturnFromSequence(s32 result)", 1)[1]

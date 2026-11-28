@@ -37,4 +37,15 @@ static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {
   }
   return 0;
 }
+/* T-007: the upright rear slash is 48 pixels high versus 60 for idle.
+ * Use one uniform 5/4 multiplier, only on that pose and within the native
+ * affine limit. Other poses, actors and the original shadow stay unchanged. */
+static s32 AshfallJennaRearCanScale(u32 id, s32 frame, s32 sx, s32 sy,
+                                  s32 rotation, u32 matrices) {
+  return (id & 0xfff) == 477 && frame == 5 && rotation == 0 &&
+         sx > 0 && sy > 0 && sx <= 0x19333 && sy <= 0x19333 && matrices < 24;
+}
+static s32 AshfallJennaRearScale(s32 scale) {
+  return scale + scale / 4;
+}
 #endif
