@@ -151,7 +151,10 @@ def check_flags_and_quest_order() -> None:
     custom = {name: value for name, value in defs.items()
               if name.startswith("FLAG_DARK_") or name == "FLAG_CHEST_UMBRAL_RITUAL"}
     require(len(set(custom.values())) == len(custom), "Ashfall custom flags overlap")
+    # Check every named flag, not only Ashfall-to-Ashfall aliases or Crossbone ranges.
     for name, value in custom.items():
+        aliases = [other for other, bit in defs.items() if other != name and bit == value]
+        require(not aliases, f"Ashfall flag {name} ({value:#x}) aliases {aliases}")
         require(0 <= value < 0x1000, f"Ashfall flag wraps outside save storage: {name}")
         require(value not in reserved, f"Ashfall flag aliases Crossbone Isle: {name} ({value:#x})")
     # Also protect the relocated range from named vanilla flags and from reuse.
@@ -159,7 +162,7 @@ def check_flags_and_quest_order() -> None:
         if 0xa00 <= value <= 0xa0c:
             require(name in custom, f"Non-Ashfall flag in reserved custom range: {name}")
     retired_bits = {0xa03, 0xa06, 0xa08, 0xa09}
-    require(not {0x88c, 0x8f7, 0x8fa}.intersection(custom.values()),
+    require(not {0x88c, 0x8f7, 0x8fa}.intersection(defs.values()),
             "Retired Ashfall portrait or Rift visit bit reused")
     require(not retired_bits.intersection(defs.values()),
             "A retired Ashfall save bit was reused")
