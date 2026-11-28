@@ -640,6 +640,15 @@ static inline s32 VaultRevisit_ShouldKeepBellDjinniPosition(void) {
 #endif
 }
 
+/// Use Kegare's dedicated portrait only during her own blocking message.
+/// Keep it selected until Event_ShowMessageThenWait has closed the portrait.
+static void VaultRevisit_KegareSay(s32 message) {
+  Event_SetMessageId(message);
+  GameFlag_Set(FLAG_DARK_KEGARE_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_VAULT_KEGARE, 0, 20);
+  GameFlag_Clear(FLAG_DARK_KEGARE_SPEAKING);
+}
+
 /// Back from Kegare's battle with her beaten: she says her last words in the
 /// spot where the party faced her, Mia answers, and she is gone.
 static void VaultRevisit_KegareAftermath(void) {
@@ -651,8 +660,7 @@ static void VaultRevisit_KegareAftermath(void) {
   WaitFrames(1);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  Event_SetMessageId(MsgDarkKegareBeaten);
-  Event_ShowMessageThenWait(ACTOR_VAULT_KEGARE, 0, 20);
+  VaultRevisit_KegareSay(MsgDarkKegareBeaten);
   Event_SetMessageId(MsgDarkKegareMiaAfter);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Actor_SetPosition(ACTOR_VAULT_KEGARE, PIXELS(0), PIXELS(0));
@@ -676,6 +684,9 @@ static void VaultRevisit_KegareAftermath(void) {
 s32 Scene_Initialize(void) {
   struct Actor *actor;
   s32 mode;
+
+  // Defensive reset on entry, including return from battle and older saves.
+  GameFlag_Clear(FLAG_DARK_KEGARE_SPEAKING);
 
   // Ash greys the town after the Sol Sanctum erupts; rain follows once
   // Mercury Lighthouse is lit.
@@ -764,16 +775,13 @@ s32 Scene_Initialize(void) {
 /// to Vault with FLAG_DARK_KEGARE_FOUGHT set, and she is gone.
 static void VaultRevisit_TalkToKegare(void) {
   Event_Start();
-  Event_SetMessageId(MsgDarkKegareRise);
-  Event_ShowMessageThenWait(ACTOR_VAULT_KEGARE, 0, 20);
+  VaultRevisit_KegareSay(MsgDarkKegareRise);
   Event_SetMessageId(MsgDarkKegareIsaac);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  Event_SetMessageId(MsgDarkKegareName);
-  Event_ShowMessageThenWait(ACTOR_VAULT_KEGARE, 0, 20);
+  VaultRevisit_KegareSay(MsgDarkKegareName);
   Event_SetMessageId(MsgDarkKegareMiaRefutes);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-  Event_SetMessageId(MsgDarkKegareThreatens);
-  Event_ShowMessageThenWait(ACTOR_VAULT_KEGARE, 0, 20);
+  VaultRevisit_KegareSay(MsgDarkKegareThreatens);
   Event_SetMessageId(MsgDarkKegareMiaResolves);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Event_SetMessageId(MsgDarkKegareIsaacReady);

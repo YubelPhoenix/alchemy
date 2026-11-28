@@ -2812,6 +2812,9 @@
 #define FLAG_DARK_MYSTERY_DONE 0x8db
 // Umbral Rift (optional dungeon): the "???" and Heart battle was started / won.
 #define FLAG_DARK_RIFT_FOUGHT 0xa0c
+/// Scoped only to Kegare's own blocking dialogue in VaultRevisit.
+/// Kept separate from Mia and from the reserved 0xa00-0xa0c repair range.
+#define FLAG_DARK_KEGARE_SPEAKING 0xa0d
 #define FLAG_DARK_RIFT_BEATEN 0x8dc
 /// Golden Sun: Ashfall: the dark orb in the Umbral Rift's Memory Room has been
 /// lit, opening the way from the Fountain Hall to the causeway and throne.

@@ -213,6 +213,31 @@ def check_flags_and_quest_order() -> None:
     require(not (ROOT / "assets/mia/dark_mia_portrait.png").exists() and
             not (ROOT / "games/tbs/src/graphics/ui/icons/icon_65.png").exists(),
             "Retired alternate-Mia art returned")
+    require(icons[70:72] == ["ICON_70", "ICON_71"] and
+            read("games/tbs/src/graphics/ui/icons/icons_ja.tsv").splitlines()[72] == "ICON_71",
+            "Kegare must have her own portrait without shifting existing icons")
+    mia = (ROOT / "games/tbs/src/graphics/ui/icons/icon_03.png").read_bytes()
+    require(hashlib.sha1(b"blob " + str(len(mia)).encode() + b"\0" + mia).hexdigest()
+            == "a1dda57b2634ccb4e1b95099c0fca375108e8163",
+            "Kegare's portrait must not change Mia's approved original art")
+    kegare_icon = (ROOT / "games/tbs/src/graphics/ui/icons/icon_71.png").read_bytes()
+    require(kegare_icon != mia and
+            kegare_icon == (ROOT / "assets/kegare/mugshot_32.png").read_bytes(),
+            "Kegare's icon must be her own supplied art")
+    portraits = read("games/tbs/src/window/window/messages.c")
+    require(re.search(r"if\s*\(value == SPRITE_WOMAN_IN_BLUE_DRESS\s*&&\s*"
+                      r"GameFlag_GetFar\(FLAG_DARK_KEGARE_SPEAKING\) != 0\)\s*"
+                      r"return 128 \+ 55;", portraits) is not None,
+            "Kegare's portrait must be scoped to her own speaker")
+    vault_kegare = scene("vault_revisit.c")
+    require(re.search(r"GameFlag_Set\(FLAG_DARK_KEGARE_SPEAKING\);\s*"
+                      r"Event_ShowMessageThenWait\(ACTOR_VAULT_KEGARE, 0, 20\);\s*"
+                      r"GameFlag_Clear\(FLAG_DARK_KEGARE_SPEAKING\);", vault_kegare) is not None,
+            "Kegare portrait must close before the temporary override is cleared")
+    require(all(f"VaultRevisit_KegareSay({line});" in vault_kegare for line in (
+        "MsgDarkKegareRise", "MsgDarkKegareName", "MsgDarkKegareThreatens", "MsgDarkKegareBeaten")),
+            "Every Kegare line must use the scoped portrait")
+
     required = {
         "FLAG_DARK_ASH_JENNA_LAMAKAN_MET", "FLAG_DARK_FINALE_DONE",
         "FLAG_DARK_ASH_JENNA_TOLBI", "FLAG_DARK_ASH_JENNA_LALIVERO",
