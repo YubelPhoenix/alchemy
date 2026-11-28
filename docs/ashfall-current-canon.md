@@ -35,6 +35,8 @@ A tear involving familiar locations from different worlds/eras; atmosphere shoul
 
 ## 4. Retired content — never resurrect
 
+The recurring cloaked watcher glimpses in the Sol Sanctum corridor, statue room and Vault are retired by author decision (November 28, 2026). Preserve the distinct storm-night prologue figure and the Umbral Rift silhouettes. Reserve former watcher flag bits 0x884–0x886; do not reuse them.
+
 Bloom; sleeper/awakened faction or cosmology; phantom Ivan voices; custom Mogall keeper/camp and its Alex cameo; custom Altin Alex cameo; caravan awakening and mercy branches; harbor child; Tide Shard kindness gates; Tideglass Queen/shared-tide lore; sentient blade, Mia possession/anger and departure subplot; Isaac's recruitment/accept-refuse pact with Ash Jenna; trapped-miner rescue, staying with the miner and its callback; separate retired Mia/Tolbi and Manticore follow-ups; obsolete global-apocalypse NPC overlays.
 
 The original game's Psynergy Stones, original Hammet caravan, canonical NPCs, original water beasts, original Djinn and ordinary uses of words like "awakening" are not retired material. Reserved flags/message slots may remain for compatibility; they must not be given new narrative meaning or made reachable.

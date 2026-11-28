@@ -162,14 +162,16 @@ def check_flags_and_quest_order() -> None:
         if 0xa00 <= value <= 0xa0c:
             require(name in custom, f"Non-Ashfall flag in reserved custom range: {name}")
     retired_bits = {0xa03, 0xa06, 0xa08, 0xa09}
-    require(not {0x88c, 0x8f7, 0x8fa}.intersection(defs.values()),
-            "Retired Ashfall portrait or Rift visit bit reused")
+    require(not {0x884, 0x885, 0x886, 0x88c, 0x8f7, 0x8fa}.intersection(defs.values()),
+            "Retired Ashfall watcher, portrait or Rift visit bit reused")
     require(not retired_bits.intersection(defs.values()),
             "A retired Ashfall save bit was reused")
     require({v for v in custom.values() if 0xa00 <= v <= 0xa0c} ==
             set(range(0xa00, 0xa0d)) - retired_bits,
             "Crossbone repair must preserve its nine active relocated bits")
-    retired_names = ("FLAG_DARK_MINERS_FREED", "FLAG_DARK_MINER_STAYED",
+    retired_names = ("FLAG_DARK_WATCHER_", "WatcherAppears", "ACTOR_CORRIDOR_WATCHER",
+                     "ACTOR_STATUE_WATCHER", "ACTOR_VAULT_WATCHER",
+                     "FLAG_DARK_MINERS_FREED", "FLAG_DARK_MINER_STAYED",
                      "FLAG_DARK_ASH_JENNA_ACCEPTED", "FLAG_DARK_ASH_JENNA_REFUSED",
                      "AltinPeak_TalkToTrappedMiner", "MsgDarkPeakMiner",
                      "MsgDarkPeakMiaDig", "MsgDarkPeakGaretDig", "MsgDarkPeakMiaAlex",

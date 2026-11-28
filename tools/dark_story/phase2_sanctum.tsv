@@ -281,7 +281,7 @@
 04330	message	Do what you want with\nme. Just let {actor_name:6} go!{end_wait}
 04331	message	You cannot help\n{actor_name:6} now.{end_wait}
 04332	message	Leave {actor_name:6} here and she\ndies. Is that what you\nwant, {actor_name:5}?{end_wait}
-04333	message	Let's go, {actor_name:5}.\nSomething is watching us.\nI don't like it.{end_wait}
+04333	message	Let's go, {actor_name:5}.{end_wait}
 04334	message	{actor_name:5}... please.{end_wait}
 04335	message	Good. Then we're leaving.\nNo more delays.{end_wait}
 04336	message	Move. Quickly!{end_wait}

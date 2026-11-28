@@ -2699,13 +2699,7 @@
 // Retired slots 0xa03, 0xa06, 0xa08 and 0xa09 must stay unused.
 // Never reuse vanilla range holes: flags can be addressed as base + scene offset.
 // Existing saves from before this change may contain ambiguous shared bits.
-// The dark story's silent watcher: each glimpse plays a single time.
-/// Sol Sanctum's long passage (SceneId_SolSanctumCorridor).
-#define FLAG_DARK_WATCHER_SANCTUM_CORRIDOR 0x884
-/// Vault's entrance.
-#define FLAG_DARK_WATCHER_VAULT 0x885
-/// Sol Sanctum's statue room.
-#define FLAG_DARK_WATCHER_SANCTUM_STATUE 0x886
+// Retired recurring watcher flags 0x884, 0x885 and 0x886: keep unused.
 
 /// The Menardi duel in the Luna and Sol rooms is over.
 #define FLAG_DARK_MENARDI_DUEL_DONE 0x888
