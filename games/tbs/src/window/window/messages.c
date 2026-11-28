@@ -530,10 +530,6 @@ s32 Portrait_GetForSpeaker(u32 value) {
   if (GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0)
     return 128 + 53;
 
-  // Mia's other self has a portrait of her own, the last of the icon table's
-  // portraits (icon 65, numbered 128 + 49 here).
-  if (value == MIA && GameFlag_GetFar(FLAG_DARK_MIA_SPEAKING) != 0)
-    return 128 + 49;
   // Heart's dark mugshot is the next icon (66, numbered 128 + 50 here).
   if (GameFlag_GetFar(FLAG_DARK_HEART_SPEAKING) != 0)
     return 128 + 50;

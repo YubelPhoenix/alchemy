@@ -975,7 +975,7 @@ static void MercuryLighthouseAerie_ArmMia(void) {
 }
 
 /// Show Mia's normal dialogue; no hostile alternate persona is involved.
-static void MercuryLighthouseAerie_DarkMiaSays(void) {
+static void MercuryLighthouseAerie_MiaSays(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
 }
 
@@ -1106,11 +1106,11 @@ static void MercuryLighthouseAerie_PlaceForConfrontation(s32 miaHere) {
 static void MercuryLighthouseAerie_MiaInterrupts(void) {
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   Event_SetMessageId(MsgDarkDuelMiaStops);
-  MercuryLighthouseAerie_DarkMiaSays();
+  MercuryLighthouseAerie_MiaSays();
   FieldEvent_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  MercuryLighthouseAerie_DarkMiaSays();
+  MercuryLighthouseAerie_MiaSays();
   FieldEvent_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  MercuryLighthouseAerie_DarkMiaSays();
+  MercuryLighthouseAerie_MiaSays();
   FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 20);
   // They split up without a duel; Mia goes after Menardi and the hostages.
   Import_EventSetExitRequest(MERCURY_LIGHTHOUSE_AERIE_TO_DUEL_AFTERMATH);
@@ -1156,12 +1156,12 @@ static void MercuryLighthouseAerie_MiaYields(void) {
   Actor_FaceDirection(ACTOR_MIA, FACING_EAST, 0);
   Event_WaitFrames(40);
   Event_SetMessageId(MsgDarkDuelMiaLost);
-  MercuryLighthouseAerie_DarkMiaSays();
+  MercuryLighthouseAerie_MiaSays();
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   FieldEvent_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Event_WaitFrames(20);
-  MercuryLighthouseAerie_DarkMiaSays();
+  MercuryLighthouseAerie_MiaSays();
   Actor_SetSpeed(ACTOR_MIA, PIXELS(4) / 5, PIXELS(2) / 5);
   // She already stands past Garet, so she only has to walk on down the stairs.
   Actor_WalkToAndWait(ACTOR_MIA, 280, 216);

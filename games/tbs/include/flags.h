@@ -2716,15 +2716,12 @@
 #define FLAG_DARK_MIA_THIEVES_DONE 0x88a
 /// The hired thieves exist in Imil (set on the way in, cleared on the way out).
 #define FLAG_DARK_MIA_THIEVES_ACTIVE 0x88b
-/// Mia's alternate message portrait is displayed for selected dialogue.
-/// Set around the message, then cleared.
-#define FLAG_DARK_MIA_SPEAKING 0x88c
+// Retired alternate-Mia portrait bit 0x88c: keep unused.
 
 /// Ash Jenna has spoken to the party in Tolbi after Colosso, and slipped away.
 #define FLAG_DARK_ASH_JENNA_TOLBI 0x88d
 
-/// Kegare's battle in Tolbi has begun (Tolbi_TalkToKegare); set before it, so a
-/// win returns to a Tolbi where she is gone.
+/// Kegare's battle in Vault has begun (VaultRevisit_TalkToKegare).
 #define FLAG_DARK_KEGARE_FOUGHT 0x8b6
 /// Kegare has been beaten, and her spoils given: she does not return.
 #define FLAG_DARK_KEGARE_BEATEN 0x8b7
@@ -2751,7 +2748,7 @@
 /// (Portrait_GetForSpeaker). Set around her lines, then cleared.
 #define FLAG_DARK_HEART_SPEAKING 0xa02
 
-/// The brief post-Manticore party check has played.
+/// The post-Manticore return has been recorded; no separate dialogue plays.
 /// Relocated from its colliding legacy save bit; old saves are not migrated.
 #define FLAG_DARK_MANTICORE_RETURN_SEEN 0xa04
 
@@ -2809,7 +2806,7 @@
 #define FLAG_DARK_SARAH_TOLBI_FOUGHT 0x8ed
 #define FLAG_DARK_SARAH_LALIVERO_FOUGHT 0x8ee
 
-/// Set from her greeting until Vale's start-up has seen the battle's result.
+/// Set from the Venus Lighthouse exterior duel's greeting until its result is settled.
 #define FLAG_DARK_MYSTERY_PENDING 0xa0b
 /// She has been beaten and has gone.
 #define FLAG_DARK_MYSTERY_DONE 0x8db

@@ -312,9 +312,7 @@ static void LamakanDesert_LeaveForTheWorldMap(void) {
 }
 
 static void LamakanDesert_SayMia(void) {
-  GameFlag_Set(FLAG_DARK_MIA_SPEAKING);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-  GameFlag_Clear(FLAG_DARK_MIA_SPEAKING);
 }
 
 /// The automatic encounter after the Manticore, whether or not the first

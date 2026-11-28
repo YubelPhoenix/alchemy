@@ -835,9 +835,6 @@ s32 Imil_Initialize(void) {
   struct Actor *leader;
   s32 entrance;
 
-  // The snow turns grey once the Sol Sanctum has erupted.
-  WorldState_ApplyTintOnly();
-
   if (gSaveBlock.sceneId == (s32)&SceneId_Imil) {
     leader = Actor_GetById(ACTOR_PARTY_LEADER);
     gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);

@@ -159,6 +159,7 @@ def check_flags_and_quest_order() -> None:
         if 0xa00 <= value <= 0xa0c:
             require(name in custom, f"Non-Ashfall flag in reserved custom range: {name}")
     retired_bits = {0xa03, 0xa06, 0xa08, 0xa09}
+    require(0x88c not in custom.values(), "Retired alternate-Mia portrait bit reused")
     require(not retired_bits.intersection(defs.values()),
             "A retired Ashfall save bit was reused")
     require({v for v in custom.values() if 0xa00 <= v <= 0xa0c} ==
@@ -168,7 +169,10 @@ def check_flags_and_quest_order() -> None:
                      "FLAG_DARK_ASH_JENNA_ACCEPTED", "FLAG_DARK_ASH_JENNA_REFUSED",
                      "AltinPeak_TalkToTrappedMiner", "MsgDarkPeakMiner",
                      "MsgDarkPeakMiaDig", "MsgDarkPeakGaretDig", "MsgDarkPeakMiaAlex",
-                     "MsgDarkPeakIsaacDig", "MsgDarkPeakIvanHears", "MsgDarkEchoMiner")
+                     "MsgDarkPeakIsaacDig", "MsgDarkPeakIvanHears", "MsgDarkEchoMiner",
+                     "FLAG_DARK_MIA_SPEAKING", "MercuryLighthouseAerie_DarkMiaSays",
+                     "WorldState_ApplyTintOnly", "MsgDarkMiaTolbi", "MsgDarkManticore",
+                     "MsgDarkTolbiJennaAccepted", "MsgDarkTolbiJennaRefused")
     for root in (ROOT / "games/tbs/src", ROOT / "games/tbs/include"):
         for source in root.rglob("*"):
             if source.suffix in (".c", ".h", ".s", ".inc"):
@@ -176,16 +180,18 @@ def check_flags_and_quest_order() -> None:
                 for name in retired_names:
                     if name in content:
                         require(False, f"Retired story symbol {name} in {source.relative_to(ROOT)}")
-    slots = {f"N{n}" for n in (*range(140, 149), 158, *range(169, 175), 203)}
+    slots = {f"N{n}" for n in (*range(115, 119), *range(140, 154), 158, 159,
+                              *range(169, 175), 203)}
     found = set()
     for file in STORY.glob("*.tsv"):
         for line in file.read_text(encoding="utf-8").splitlines():
             fields = line.split("\t")
             if fields[0] in slots:
                 key, context, value = fields
-                require(key not in found and context == "MsgReservedAshfall" + key and
+                require(file.name == "reserved_message_slots.tsv" and key not in found and
+                        context == "MsgReservedAshfall" + key and
                         value == ("{end_now}" if key in ("N140", "N172") else "{end_wait}"),
-                        f"Retired miner message slot was changed or reactivated: {key}")
+                        f"Retired message slot was changed or reactivated: {key}")
                 found.add(key)
     require(found == slots, "Retired message slots must not shift later message IDs")
     required = {
@@ -205,6 +211,9 @@ def check_flags_and_quest_order() -> None:
             "The Manticore aftermath must only record the return, without discarded dialogue")
     require("MsgDarkManticoreMiaGloat" not in lamakan,
             "The discarded Mia anger subplot must not play")
+    require(function(lamakan, "LamakanDesert_SayMia").strip() ==
+            "Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);",
+            "Normal Mia must not use a retired alternate portrait")
     require("Event_AskYesNo" not in finale and
             "FLAG_DARK_ASH_JENNA_ACCEPTED" not in finale and
             "FLAG_DARK_ASH_JENNA_REFUSED" not in finale,
