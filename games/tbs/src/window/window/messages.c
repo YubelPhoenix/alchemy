@@ -541,10 +541,8 @@ s32 Portrait_GetForSpeaker(u32 value) {
   if (GameFlag_GetFar(FLAG_DARK_SARAH_SPEAKING) != 0)
     return 128 + 52;
 
-  // Kegare shares a generic field sprite with NPCs. Only her scoped
-  // dialogue may select icon 71; Mia and other speakers retain their maps.
-  if (value == SPRITE_WOMAN_IN_BLUE_DRESS &&
-      GameFlag_GetFar(FLAG_DARK_KEGARE_SPEAKING) != 0)
+  // Kegare has an independent sprite and icon 71; never remap Mia.
+  if (value == SPRITE_KEGARE)
     return 128 + 55;
 
   // The mystery leader uses a dedicated portrait (icon 70).
@@ -613,8 +611,7 @@ struct Window *Portrait_OpenWindow(s32 speaker, s32 portraitOption, s32 x,
       GameFlag_GetFar(FLAG_DARK_SARAH_SPEAKING) != 0 ||
       GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0 ||
       speaker == SPRITE_MYSTERY_LEADER ||
-      (speaker == SPRITE_WOMAN_IN_BLUE_DRESS &&
-       GameFlag_GetFar(FLAG_DARK_KEGARE_SPEAKING) != 0)) {
+      speaker == SPRITE_KEGARE) {
     s32 own = Portrait_GetForSpeaker(speaker);
     s32 slot;
 

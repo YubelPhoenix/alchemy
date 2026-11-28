@@ -114,6 +114,13 @@ EYE_PIXELS = (
     (6, 37, 22, 170, 47),
     (10, 31, 16, 213, 47),
     (10, 31, 17, 214, 90),
+    (0, 33, 18, 87, 46),
+    (2, 41, 26, 136, 89),
+    (4, 44, 35, 215, 89),
+    (4, 44, 36, 173, 46),
+    (6, 36, 21, 223, 45),
+    (6, 36, 22, 173, 89),
+    (10, 33, 16, 87, 46),
 )
 for frame, x, y, original, red in EYE_PIXELS:
     # Slot 5 is the approved rear slash, not a duplicate of the attack.

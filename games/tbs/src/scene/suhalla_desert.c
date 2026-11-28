@@ -95,6 +95,8 @@
 #include "heap.h"
 #include "map_grid.h"
 #include "fixed_math.h"
+#include "unit/window/window.h"
+#include "event_inline.h"
 
 /// Storms doused in the first and second scenes, one flag per storm from the
 /// first; each storm stays away once doused.
@@ -136,8 +138,12 @@ enum {
   ACTOR_REVEALED_PILLAR,
   /// In the second scene, the Mars Djinni.
   /// ★ Named from the game: "Flash" (MsgDjinnName)
-  ACTOR_FLASH
+  ACTOR_FLASH,
+  ACTOR_DESERT_HEART
 };
+
+enum { SUHALLA_FROM_HEART_BATTLE = 5, HEART_X = 424, HEART_Z = 1176,
+       HEART_RETURN_Z = 1192 };
 
 /// Frames a caught party spins before the storm carries it away.
 enum { SANDSTORM_CAPTURE_FRAMES = 180 };
@@ -827,6 +833,96 @@ const struct Trigger *Scene_GetTriggers(void) {
 
 /// Sets a scene up as the party enters: a capture goes on spinning, Reveal's
 /// color is saved, and the first two scenes set up their storms.
+/// Heart's next message, shown with her own mugshot.
+static void SuhallaDesert_HeartSays(void) {
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_DESERT_HEART, 0, 20);
+  Portrait_CloseWindow(0);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  // Whoever spoke before her must not leave a mugshot up.
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+}
+
+/// Heart recognizes Matthew in Isaac's face. Her defeat by Matthew taught her
+/// not to hold back her Dark Adept abilities; this encounter tests that resolve.
+static void SuhallaDesert_TalkToHeart(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+      !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+    return;
+  Event_Start();
+  GameFlag_Set(FLAG_DARK_HEART_MET);
+  Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgDarkHeartShock);
+  SuhallaDesert_HeartSays();
+  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) != 0)
+    Event_SetMessageId(MsgDarkHeartRiftRecognition);
+  else
+    Event_SetMessageId(MsgDarkHeartIsaacName);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  Event_SetMessageId(MsgDarkHeartSameFace);
+  SuhallaDesert_HeartSays();
+  // Heart continues her accusation; only Isaac responds.
+  SuhallaDesert_HeartSays();
+  SuhallaDesert_HeartSays();
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  GameFlag_Set(FLAG_DARK_HEART_FOUGHT);
+  gFieldWork->transition =
+      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+  Event_SetAfterBattleDestination((s32)&SceneId_SuhallaDesertSouth,
+                                  SUHALLA_FROM_HEART_BATTLE);
+  // A defeat goes to the restart point (the last Sanctum).
+  Event_SetDefeatDestination(-1, -1);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 3);
+  Event_End();
+}
+
+/// After Heart's defeat, she rejects Isaac's explanation, vows revenge,
+/// then withdraws; the encounter completion flag prevents a repeat.
+static void SuhallaDesert_HeartAftermath(void) {
+  Event_Start();
+  // Run from the scene's start-up: bring the picture in before anyone speaks.
+  MapGrid_CenterOnFollowedPoint();
+  WaitFrames(1);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_SetMessageId(MsgDarkHeartBeaten);
+  SuhallaDesert_HeartSays();
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  SuhallaDesert_HeartSays();
+  SuhallaDesert_HeartSays();
+  Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(40);
+  Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(-64), PIXELS(-64));
+  GameFlag_Set(FLAG_DARK_HEART_BEATEN);
+  GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+  Event_End();
+}
+
+/// Restore Heart only in the southern desert, clear of the Iodem event and storms.
+static void SuhallaDesert_SetupHeart(void) {
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+    return;
+  if (!GameFlag_Get(FLAG_COLOSSO_OVER)) {
+    GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+    return;
+  }
+  Actor_SetPosition(ACTOR_DESERT_HEART, PIXELS(HEART_X), PIXELS(HEART_Z));
+  Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK);
+  Actor_FaceDirection(ACTOR_DESERT_HEART, FACING_SOUTH, 0);
+  if (GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
+      gSaveBlock.entrance == SUHALLA_FROM_HEART_BATTLE &&
+      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999) {
+    SuhallaDesert_HeartAftermath();
+  } else {
+    // Loss, flight, or a stale test-save flag must permit a retry.
+    GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
+  }
+}
+
 s32 Scene_Initialize(void) {
   struct MapGridScrollAnimView *gridState;
 
@@ -846,6 +942,7 @@ s32 Scene_Initialize(void) {
     SuhallaDesert_SetUpFirstMapStorms();
   } else if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertSouth) {
     SuhallaDesert_SetUpSecondMapStorms();
+    SuhallaDesert_SetupHeart();
   } else {
     Sound_PlaySong(SE_STOP_ACTION_SE);
   }
@@ -1016,6 +1113,8 @@ struct SceneEntrance gSuhallaDesertSouthEntrances[] = {
      0, 624, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_WEST, CONDITION_ALWAYS, 56,
      0, 624, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {SUHALLA_FROM_HEART_BATTLE, CONDITION_ALWAYS, HEART_X, 0, HEART_RETURN_Z,
+     FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1100,6 +1199,8 @@ struct ActorTemplate gSuhallaDesertSouthActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { MARS_DJINNI, FLAG_DJINNI(DJINNI_FLASH), MOVEMENT_TYPE_STAND,
         PIXELS(72), 0, PIXELS(696), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    {SPRITE_WOMAN_WITH_PURPLE_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0},
     { SCENE_TABLE_END },
 };
 
@@ -1117,6 +1218,8 @@ s32 gSuhallaDesertChaseScript[] = {
 /// SUHALLA_DESERT_NORTH_TO_WORLD_MAP in the first and
 /// SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_NORTH in the second.
 struct Trigger gSuhallaDesertTriggersOther[] = {
+    {TRIGGER_TALK, ACTOR_DESERT_HEART, FLAG_DARK_HEART_BEATEN,
+     EVENT(SuhallaDesert_TalkToHeart)},
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
     { TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3 },

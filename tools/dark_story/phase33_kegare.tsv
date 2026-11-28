@@ -1,10 +1,16 @@
 # Kegare, a demon from another age who has taken Mia's visage.
-N102	MsgDarkKegareRise	I'm a demon from\nanother world.\nYet you know this face.{page_break}People see Mia\nand think they're safe.\nThat's all I need.{end_wait}
-N103	MsgDarkKegareIsaac	Mia is standing\nright beside me.\nWho are you?{end_wait}
-N104	MsgDarkKegareName	Kegare.\nI watched her tend\nto the sick in Imil.{page_break}They heard her voice\nand let her close.\nThey'll let me close, too.{end_wait}
-N105	MsgDarkKegareIsaacReady	That's enough.\nYou won't use her face\nto hurt anyone.{end_wait}
-N226	MsgDarkKegareMiaRefutes	You saw their fear.\nYou saw how long\nI stayed with them.{page_break}Did you understand\nwhy I stayed?{end_wait}
-N227	MsgDarkKegareThreatens	I know what they need.\nA soft voice.\nA familiar face.{page_break}Nobody ever looked at me\nthe way they look at you.{page_break}They won't know\nwhich of us is real.\nWhy aren't you afraid?{end_wait}
-N228	MsgDarkKegareMiaResolves	I am afraid.\nFor anyone who\nmistakes you for me.{page_break}You may borrow my face.\nYou cannot borrow\nwhat I chose to do.{end_wait}
-N354	MsgDarkKegareBeaten	This face won't hold.\nIt was never mine.\nIt never will be.{page_break}Others like me\nwill wear it after.\nYou can't watch every door.{end_wait}
-N355	MsgDarkKegareMiaAfter	Then I'll watch\nthe ones I can.\nThat is enough for me.{end_wait}
+N102	MsgDarkKegareRise	There you are, Mia.{page_break}I've been watching you\nfor some time. It's strange\nto see you up close.{end_wait}
+N103	MsgDarkKegareIsaac	Mia... She looks\njust like you.\nWho is she?{end_wait}
+N104	MsgDarkKegareName	My name is Kegare.\nI'm a demon, though you\nwouldn't know it now.{page_break}I chose this face.\nI can sound like her, too.{end_wait}
+N105	MsgDarkKegareIsaacReady	Stay away from Mia,\nKegare. We won't let you\ntake her place.{end_wait}
+N226	MsgDarkKegareMiaRefutes	But why did you choose me?\nWhat do you want?{end_wait}
+N227	MsgDarkKegareThreatens	I've seen how your friends\ntreat you, Mia. They worry\nwhen you're hurt.{page_break}I wonder if they'd do\nthe same for me if they\nthought I was you.{page_break}I'd like to find out.\nBut there can't be two\nof us, can there?{end_wait}
+N228	MsgDarkKegareMiaResolves	They're my friends, Kegare.\nGetting rid of me won't\nmake them yours.{end_wait}
+N354	MsgDarkKegareBeaten	I had your face...\nI even learned your voice.{page_break}Why wasn't that enough?{end_wait}
+N355	MsgDarkKegareMiaAfter	You could have come to us\nas yourself, Kegare.\nI wish you had.{end_wait}
+N991	MsgDarkKegareSelf	As myself? You wouldn't\nhave let me anywhere near\nyou if you knew{page_break}what I really looked like.{end_wait}
+N992	MsgDarkKegareMiaChance	You never gave us that\nchance.{end_wait}
+N993	MsgDarkKegareSmile	For a while, I almost\nbelieved I was you.{page_break}I even caught myself\nsmiling when someone called\nme Mia.{page_break}How foolish of me...{end_wait}
+N994	MsgDarkKegareMiaName	Kegare...{end_wait}
+N995	MsgDarkKegareEnvy	Please don't look at me\nlike that.{page_break}It's difficult enough\nknowing what I could never\nhave.{page_break}I thought taking your place\nwould make that feeling go\naway.{page_break}I suppose I was wrong.{page_break}I envy you, Mia. I really\ndo.{end_wait}
+N996	MsgDarkKegareMiaReflects	She went through all that\ntrouble to become someone\nelse...{page_break}Was she really that lonely?{end_wait}

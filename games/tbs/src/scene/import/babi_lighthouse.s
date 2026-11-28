@@ -67,4 +67,13 @@
 	.set import.Actor_CommitPositionAndActivate, 1
 	.set import.Scene_PlayQueuedMusic, 1
 	.set import.Sound_PlaySong, 1
+	.set import.Actor_SetAngleToward, 1
+	.set import.Event_ShowMessageThenWait, 1
+	.set import.Event_SetAfterBattleDestination, 1
+	.set import.Event_SetDefeatDestination, 1
+	.set import.Field_RequestBattleFromEncounterTable, 1
+	.set import.PaletteFade_SetTarget, 1
+	.set import.PaletteFade_StartInterpolation, 1
+	.set import.Party_RemoveMember, 1
+	.set import.Party_AddMember, 1
 	.include "games/tbs/src/system/overlay.inc"

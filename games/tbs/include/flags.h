@@ -2721,7 +2721,7 @@
 /// Ash Jenna has spoken to the party in Tolbi after Colosso, and slipped away.
 #define FLAG_DARK_ASH_JENNA_TOLBI 0x88d
 
-/// Kegare's battle in Vault has begun (VaultRevisit_TalkToKegare).
+/// Kegare's battle in Lalivero has begun (Lalivero_TalkToKegare).
 #define FLAG_DARK_KEGARE_FOUGHT 0x8b6
 /// Kegare has been beaten, and her spoils given: she does not return.
 #define FLAG_DARK_KEGARE_BEATEN 0x8b7
@@ -2738,8 +2738,8 @@
 /// Isaac has called after Ash Jenna in the Lamakan Desert and she has gone.
 #define FLAG_DARK_ASH_JENNA_LAMAKAN_MET 0x8b9
 
-/// Heart's battle in Kolima has begun (Kolima_TalkToHeart); set before it, so a
-/// win returns to a Kolima where she speaks her last words (Kolima_HeartAftermath).
+/// Heart's battle in southern Suhalla Desert has begun; only a victory
+/// at its dedicated return entrance plays SuhallaDesert_HeartAftermath.
 #define FLAG_DARK_HEART_FOUGHT 0xa00
 /// Heart has said her last words and gone: she does not return.
 #define FLAG_DARK_HEART_BEATEN 0xa01
@@ -2806,15 +2806,18 @@
 #define FLAG_DARK_SARAH_TOLBI_FOUGHT 0x8ed
 #define FLAG_DARK_SARAH_LALIVERO_FOUGHT 0x8ee
 
-/// Set from the Venus Lighthouse exterior duel's greeting until its result is settled.
+/// Set from the Road to Babi Lighthouse duel's greeting until its result is settled.
 #define FLAG_DARK_MYSTERY_PENDING 0xa0b
 /// She has been beaten and has gone.
 #define FLAG_DARK_MYSTERY_DONE 0x8db
 // Umbral Rift (optional dungeon): the "???" and Heart battle was started / won.
 #define FLAG_DARK_RIFT_FOUGHT 0xa0c
-/// Scoped only to Kegare's own blocking dialogue in VaultRevisit.
+/// Legacy Kegare portrait override; retained for save compatibility.
 /// Kept separate from Mia and from the reserved 0xa00-0xa0c repair range.
 #define FLAG_DARK_KEGARE_SPEAKING 0xa0d
+/// The party heard the solo encounter introductions; retained after loss or flight.
+#define FLAG_DARK_HEART_MET 0xa0e
+#define FLAG_DARK_KEGARE_MET 0xa0f
 #define FLAG_DARK_RIFT_BEATEN 0x8dc
 /// Golden Sun: Ashfall: the dark orb in the Umbral Rift's Memory Room has been
 /// lit, opening the way from the Fountain Hall to the causeway and throne.
