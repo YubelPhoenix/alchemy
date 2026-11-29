@@ -320,7 +320,13 @@ jobs:
             settle(c,600);capture(c,argv[2],"reload-title",mode);
             advance(c,8,2);settle(c,120);capture(c,argv[2],"reload-actions",mode);
             advance(c,1,1);settle(c,140);capture(c,argv[2],"reload-file-list",mode);
-            advance(c,1,1);settle(c,240);capture(c,argv[2],"reloaded-field",mode);
+            advance(c,1,1);settle(c,240);capture(c,argv[2],"continue-visible",mode);
+            // Prior screenshots show Continue selected only at this point.
+            advance(c,1,1);settle(c,180);capture(c,argv[2],"continue-slot",mode);
+            if(c->busRead16(c,SCENE)!=211){
+              advance(c,1,1);settle(c,300);
+            }
+            capture(c,argv[2],"reloaded-field",mode);
             report(c,"reloaded");
             if(c->busRead16(c,SCENE)!=211||c->busRead16(c,MAPID)!=196||
               !flag(c,0xa00)||flag(c,0xa01)!=(mode==2)||nuts(c)!=savedNuts||!flag(c,0x88a))return 64;
