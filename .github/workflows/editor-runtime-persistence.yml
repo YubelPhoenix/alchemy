@@ -1,0 +1,400 @@
+name: "Ashfall — isolated settlement save diagnostics"
+on:
+  push:
+    branches: [editor-trial/preview19-baseline]
+    paths:
+      - ".github/workflows/editor-runtime-persistence.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ashfall-editor-runtime-persistence
+  cancel-in-progress: true
+jobs:
+  scenes:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/editor-trial/preview19-baseline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Retrieve and verify the existing experimental IPS artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export TRIAL_DIR="$RUNNER_TEMP/editor-persistence"
+          mkdir -p "$TRIAL_DIR/evidence"
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/YubelPhoenix/alchemy/actions/artifacts/15290364743/zip" -o "$TRIAL_DIR/trial.zip"
+          echo "66bd50998925dc1bb5b2f41f7c1de168fb30e8808757d43a9db6f3475cd524be  $TRIAL_DIR/trial.zip" | sha256sum -c
+          unzip -p "$TRIAL_DIR/trial.zip" Ashfall-Editor-Trial.ips > "$TRIAL_DIR/trial.ips"
+          unzip -p "$TRIAL_DIR/trial.zip" ashfall-build.txt | tee "$TRIAL_DIR/evidence/build-info.txt"
+          grep -Fx 'commit=e9beb3d1b45bcbc3dd49594c8d76ccf60248efc5' "$TRIAL_DIR/evidence/build-info.txt"
+          echo "TRIAL_DIR=$TRIAL_DIR" >> "$GITHUB_ENV"
+      - name: Verify storage headroom without deleting artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          total = 0
+          for page in range(1,101):
+              request = urllib.request.Request(
+                  f"https://api.github.com/repos/YubelPhoenix/alchemy/actions/artifacts?per_page=100&page={page}",
+                  headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+              with urllib.request.urlopen(request,timeout=30) as r:
+                  entries=json.load(r)["artifacts"]
+              total += sum(a["size_in_bytes"] for a in entries if not a["expired"])
+              if len(entries)<100: break
+          else: raise SystemExit("Artifact listing exceeded safety limit")
+          print("Current artifact bytes:",total)
+          assert total < 145_000_000
+          PY
+      - name: Check out exact original baseline source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: PascalPixel/alchemy
+          ref: c93e52be8410b59e1c236b8c4d7c57b4ea665779
+          submodules: recursive
+          persist-credentials: false
+      - name: Install baseline compiler dependencies and mGBA
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev ccache libmgba-dev
+          dpkg-query -W 'libmgba*' | tee "$TRIAL_DIR/evidence/emulator-version.txt"
+      - name: Reconstruct checksum-verified baseline only
+        run: |
+          make bootstrap CARGO=false
+          make -j"$(nproc)" compare-tbs-en CARGO=false XGCC="ccache $PWD/tools/out/compilers/xgcc -B$PWD/tools/out/compilers/"
+          echo "5c4695205413df7db52b9a184815a07783999971  out/tbs-en/tbs-en.gba" | sha1sum -c
+      - name: Apply exact trial IPS in disposable runner
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib
+          d=pathlib.Path(os.environ["TRIAL_DIR"])
+          base=pathlib.Path("out/tbs-en/tbs-en.gba").read_bytes()
+          p=(d/"trial.ips").read_bytes()
+          assert p[:5]==b"PATCH"
+          rom=bytearray(base)
+          i=5; previous=0; n=0
+          while p[i:i+3]!=b"EOF":
+              assert i+5<=len(p)
+              offset=int.from_bytes(p[i:i+3],"big"); size=int.from_bytes(p[i+3:i+5],"big"); i+=5
+              assert size and i+size<=len(p) and offset>=previous
+              end=offset+size
+              assert end<=32*1024*1024
+              if end>len(rom): rom.extend(bytes(end-len(rom)))
+              rom[offset:end]=p[i:i+size]; i+=size; previous=end; n+=1
+          assert i+3==len(p) and n==117287
+          assert rom[0xb2]==0x96 and (-sum(rom[0xa0:0xbd])-0x19)&255==rom[0xbd]
+          (d/"trial.gba").write_bytes(rom)
+          (d/"evidence/rom-identity.json").write_text(json.dumps({"buildRun":46213480046,"commit":"e9beb3d1b45bcbc3dd49594c8d76ccf60248efc5","baselineSHA1":hashlib.sha1(base).hexdigest(),"patchSHA256":hashlib.sha256(p).hexdigest(),"romSHA256":hashlib.sha256(rom).hexdigest(),"romBytes":len(rom),"records":n,"scope":"reconstructed IPS; trailing unchanged zero padding not independently established"},indent=2))
+          PY
+      - name: Test native save records and fresh emulator reload
+        run: |
+          cat > "$TRIAL_DIR/scenes.c" <<'C'
+          #include <mgba/core/core.h>
+          #include <mgba-util/vfs.h>
+          #include <fcntl.h>
+          #include <stdint.h>
+          #include <stdio.h>
+          #include <stdlib.h>
+          #define SCENE 0x02000400
+          #define ENTRANCE 0x02000402
+          #define MAPID 0x0200041a
+          #define XPOS 0x0200041c
+          #define ZPOS 0x02000424
+          #define FLAGS 0x02000040
+          static color_t pixels[240*160];
+          static void advance(struct mCore* c,unsigned keys,unsigned n) {
+            c->setKeys(c,keys);
+            for(unsigned i=0;i<n;i++) c->runFrame(c);
+            c->setKeys(c,0);
+          }
+          static void capture(struct mCore* c,const char* dir,const char* name,unsigned target) {
+            char path[1024];
+            snprintf(path,sizeof(path),"%s/%u-%s.png",dir,target,name);
+            struct VFile* f=VFileOpen(path,O_CREAT|O_TRUNC|O_WRONLY);
+            if(!f || !mCoreTakeScreenshotVF(c,f)) exit(4);
+            f->close(f);
+            printf("TRIAL,%u,%s,%u,%u,%u,%d,%d,%u\n",target,name,
+                   c->busRead16(c,SCENE),c->busRead16(c,ENTRANCE),c->busRead16(c,MAPID),
+                   (int32_t)c->busRead32(c,XPOS)/65536,(int32_t)c->busRead32(c,ZPOS)/65536,c->frameCounter(c));
+            fflush(stdout);
+          }
+          static int flag(struct mCore* c,unsigned n) {
+            return !!(c->busRead8(c,FLAGS+(n>>3))&(1u<<(n&7)));
+          }
+          static void setflag(struct mCore* c,unsigned n,int value) {
+            unsigned a=FLAGS+(n>>3),m=1u<<(n&7),b=c->busRead8(c,a);
+            c->busWrite8(c,a,value?b|m:b&~m);
+          }
+          // Exact addresses from the trial linker map and native struct asserts.
+          #define FIELD_WORK 0x03001ebc
+          #define LEADER_ID 0x02000434
+          static int ewram(unsigned p) { return p>=0x02000000 && p<=0x0203ff90 && !(p&3); }
+          static unsigned actor(struct mCore* c,unsigned id) {
+            unsigned work=c->busRead32(c,FIELD_WORK);
+            if(!ewram(work)||id>=66) return 0;
+            unsigned p=c->busRead32(c,work+0x14+4*id);
+            return ewram(p)?p:0;
+          }
+          static int pos(struct mCore* c,unsigned id,int* x,int* z) {
+            unsigned p=actor(c,id); if(!p) return 0;
+            *x=(int32_t)c->busRead32(c,p+8)/65536;
+            *z=(int32_t)c->busRead32(c,p+16)/65536;
+            return 1;
+          }
+          static void live(struct mCore* c,const char* label) {
+            int x=0,z=0; unsigned id=c->busRead16(c,LEADER_ID);
+            int valid=pos(c,id,&x,&z);
+            printf("WALK,%s,scene=%u,actor=%u,valid=%d,x=%d,z=%d,frame=%u\n",label,c->busRead16(c,SCENE),id,valid,x,z,c->frameCounter(c));
+            fflush(stdout);
+          }
+          static int walk(struct mCore* c,int axis,int destination,unsigned cap,unsigned scene) {
+            for(unsigned i=0;i<cap;i++) {
+              if(c->busRead16(c,SCENE)!=scene) return 2;
+              int x,z;if(!pos(c,c->busRead16(c,LEADER_ID),&x,&z)) return 0;
+              int delta=destination-(axis?z:x);
+              if(abs(delta)<=2) { c->setKeys(c,0);return 1; }
+              advance(c,axis?(delta>0?128:64):(delta>0?16:32),1);
+            }
+            return 0;
+          }
+          static void settle(struct mCore* c,unsigned frames) { advance(c,0,frames); }
+          // SaveBlock.units offset 0x2c0, Unit size 0x14c,
+          // inventory offset 0xd8, 15 slots; ITEM_NUT == 0xb5.
+          static unsigned nuts(struct mCore* c) {
+            unsigned total=0;
+            for(unsigned u=0;u<8;u++) for(unsigned i=0;i<15;i++) {
+              unsigned v=c->busRead16(c,0x020005d8+u*0x14c+i*2);
+              if((v&0x1ff)==0xb5)total+=1+(v>>11);
+            }
+            return total;
+          }
+          static void report(struct mCore* c,const char* label) {
+            printf("WALK,quest,%s,scene=%u,active=%d,reward=%d,nutUnits=%u,frame=%u\n",label,c->busRead16(c,SCENE),flag(c,0xa00),flag(c,0xa01),nuts(c),c->frameCounter(c));
+          }
+          static int approach(struct mCore* c,unsigned npc) {
+            // Use controller input and live actor coordinates only. NPCs wander,
+            // so repeatedly recompute their position; never freeze or teleport.
+            for(unsigned i=0;i<480;i++) {
+              int x,z,nx,nz;
+              if(c->busRead16(c,SCENE)!=211||
+                 !pos(c,0,&x,&z)||!pos(c,npc,&nx,&nz))return 0;
+              int dx=nx-x,dz=nz-z;
+              unsigned key=0;
+              // Keep horizontal movement at least one full tile south of portal row.
+              if(z<76) { advance(c,128,1); continue; }
+              if(nz<76) { settle(c,4); continue; }
+              if(i%30==0)printf("WALK,tracking,npc=%u,x=%d,z=%d,nx=%d,nz=%d\n",npc,x,z,nx,nz);
+              if(abs(dx)<=7&&abs(dz)<=18) {
+                if(dz<0 && z<=78){settle(c,4);continue;}
+                key=dz>=0?128:64;
+                advance(c,key,2);settle(c,2);return 1;
+              }
+              if(abs(dz)<=7&&abs(dx)<=18) {
+                key=dx>=0?16:32;
+                advance(c,key,2);settle(c,2);return 1;
+              }
+              if(abs(dx)>7)key=dx>0?16:32;
+              else key=dz>0?128:64;
+              if(key==64 && z<=76){settle(c,4);continue;}
+              advance(c,key,1);
+            }
+            return 0;
+          }
+          // FieldWork.talk remains nonzero for the exact requested actor until
+          // Scene_TalkToActor returns (field_work.h and scene_manager.c).
+          static unsigned talk_request(struct mCore* c) {
+            unsigned p=c->busRead32(c,FIELD_WORK);
+            return ewram(p)?c->busRead16(c,p+0x178):0xffff;
+          }
+          static int talk(struct mCore* c,const char* dir,unsigned npc,unsigned index) {
+            char name[80];
+            int reached=approach(c,npc);
+            printf("WALK,approach,npc=%u,reached=%d\n",npc,reached);
+            live(c,"approach");
+            if(!reached||talk_request(c)!=0)return 0;
+            advance(c,1,2);settle(c,70);
+            unsigned req=talk_request(c);
+            printf("WALK,talk-request,npc=%u,value=0x%04x\n",npc,req);
+            snprintf(name,sizeof(name),"talk-%u-%u",npc,index);
+            capture(c,dir,name,index);
+            report(c,name);
+            if((req&0xfff)!=npc)return 0;
+            for(unsigned i=0;i<900;i++){
+              req=talk_request(c);
+              if(req==0){
+                settle(c,30);
+                printf("WALK,talk-closed,npc=%u,value=0x%04x\n",npc,talk_request(c));
+                snprintf(name,sizeof(name),"closed-%u-%u",npc,index);
+                capture(c,dir,name,index);
+                report(c,"after-dialogue");
+                return talk_request(c)==0;
+              }
+              if((req&0xfff)!=npc)return 0;
+              // A held for one frame, then released immediately. Check
+              // the request every frame to avoid restarting a closed talk.
+              advance(c,i%45==0?1:0,1);
+            }
+            printf("WALK,talk-timeout,npc=%u,value=0x%04x\n",npc,talk_request(c));
+            return 0;
+          }
+          int main(int argc,char** argv) {
+            if(argc!=5) return 1;
+            unsigned mode=atoi(argv[3]); if(mode!=1&&mode!=2)return 1;
+            struct mCore* c=mCoreFind(argv[1]);
+            if(!c||!c->init(c)) return 2;
+            mCoreInitConfig(c,"ashfall-editor-persistence-diagnostic");
+            c->setVideoBuffer(c,pixels,240);
+            if(!mCoreLoadFile(c,argv[1])) return 3;
+            c->reset(c);
+            if(c->busRead16(c,0x0808aa94)!=0x4f17 ||
+               c->busRead16(c,0x0808aa96)!=0x24e0 ||
+               c->busRead16(c,0x0808aa98)!=0x0064 ||
+               c->busRead16(c,0x0808aa9e)!=0x5e23 ||
+               c->busRead16(c,0x0809f454+8*211)!=0x406 ||
+               c->busRead16(c,0x0809f454+8*211+2)!=0x0248 ||
+               c->busRead16(c,0x0809f454+8*211+4)!=196) return 5;
+            advance(c,0,600);advance(c,8,2);advance(c,0,120);
+            unsigned start=c->frameCounter(c);int redirected=0;c->setKeys(c,1);
+            for(unsigned long i=0;i<40000000UL;i++) {
+              uint32_t pc=0;if(!c->readRegister(c,"pc",&pc))return 6;
+              unsigned fr=c->frameCounter(c);if(fr>=start+2)c->setKeys(c,0);
+              if(pc>=0x0808aa94&&pc<=0x0808aa98&&c->busRead16(c,SCENE)==8&&c->busRead16(c,ENTRANCE)==20) {
+                c->busWrite16(c,SCENE,211);c->busWrite16(c,ENTRANCE,2);
+                setflag(c,0x109,0);setflag(c,0x88a,mode!=0);
+                redirected=1;break;
+              }
+              if(fr>start+180)break;
+              c->step(c);
+            }
+            c->setKeys(c,0);if(!redirected)return 7;
+            settle(c,120);
+            if(c->busRead16(c,SCENE)!=211||c->busRead16(c,MAPID)!=196)return 8;
+            live(c,"outpost-entry");capture(c,argv[2],"outpost-entry",mode);
+            report(c,"initial");
+            if(flag(c,0xa00)||flag(c,0xa01))return 14;
+            unsigned initial=nuts(c);
+            // Avoid the exit tile directly south of the spawn.
+            if(walk(c,0,104,60,211)!=1||walk(c,1,88,100,211)!=1)return 15;
+            if(!talk(c,argv[2],9,0))return 30;
+            report(c,"before-activation");
+            if(flag(c,0xa00)||flag(c,0xa01)||nuts(c)!=initial)return 16;
+            if(!talk(c,argv[2],8,1))return 31;
+            report(c,"activation");
+            if(!flag(c,0xa00))return 17;
+            if(mode==2){
+              if(!talk(c,argv[2],9,2))return 32;
+              if(!flag(c,0xa01)||nuts(c)!=initial+1)return 18;
+            }
+            unsigned savedNuts=nuts(c);
+            // Start -> default Save -> first empty file -> saved notice.
+            // Read actual flash bytes; never use emulator save-state APIs.
+            advance(c,8,1);settle(c,100);
+            capture(c,argv[2],"pause",mode);
+            advance(c,1,1);settle(c,120);
+            capture(c,argv[2],"file-list",mode);
+            advance(c,1,1);settle(c,300);
+            capture(c,argv[2],"save-result",mode);
+            advance(c,1,1);settle(c,180);
+            capture(c,argv[2],"save-closed",mode);
+            void* flash=NULL;
+            size_t length=c->savedataClone(c,&flash);
+            printf("WALK,flash-size,%zu\n",length);
+            if(length!=65536||!flash)return 60;
+            FILE* fp=fopen(argv[4],"wb");
+            if(!fp)return 61;
+            if(fwrite(flash,1,length,fp)!=length){fclose(fp);free(flash);return 61;}
+            fclose(fp);free(flash);
+            c->deinit(c);
+            // Fresh emulator core, same exact ROM, native flash only.
+            c=mCoreFind(argv[1]);
+            if(!c||!c->init(c))return 62;
+            mCoreInitConfig(c,"ashfall-editor-persistence-reload");
+            c->setVideoBuffer(c,pixels,240);
+            if(!mCoreLoadFile(c,argv[1])||!mCoreLoadSaveFile(c,argv[4],false))return 63;
+            c->reset(c);
+            settle(c,600);capture(c,argv[2],"reload-title",mode);
+            advance(c,8,2);settle(c,120);capture(c,argv[2],"reload-actions",mode);
+            advance(c,1,1);settle(c,140);capture(c,argv[2],"reload-file-list",mode);
+            advance(c,1,1);settle(c,240);capture(c,argv[2],"reloaded-field",mode);
+            report(c,"reloaded");
+            if(c->busRead16(c,SCENE)!=211||c->busRead16(c,MAPID)!=196||
+              !flag(c,0xa00)||flag(c,0xa01)!=(mode==2)||nuts(c)!=savedNuts||!flag(c,0x88a))return 64;
+            // Continue to interact after native reload; one award if incomplete,
+            // none if already completed. No fixture writes after core recreation.
+            if(!talk(c,argv[2],9,5))return 65;
+            if(!flag(c,0xa01)||nuts(c)!=initial+1)return 66;
+            if(!talk(c,argv[2],9,6))return 67;
+            if(!flag(c,0xa01)||nuts(c)!=initial+1)return 68;
+            puts("WALK,native-save-reload-and-reward-verified");
+            c->deinit(c);return 0;
+          }
+          C
+          cc -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra "$TRIAL_DIR/scenes.c" -o "$TRIAL_DIR/scenes" -lmgba
+          mkdir -p "$TRIAL_DIR/fresh-home"
+          set -o pipefail
+          : > "$TRIAL_DIR/evidence/walking-trace.txt"
+          for mode in 1 2; do
+            rm -f "$TRIAL_DIR/trial.sav"
+            set +e
+            HOME="$TRIAL_DIR/fresh-home" timeout 180 "$TRIAL_DIR/scenes" "$TRIAL_DIR/trial.gba" "$TRIAL_DIR/evidence" "$mode" "$TRIAL_DIR/flash-$mode.sav" > "$TRIAL_DIR/walk-$mode.log" 2>&1
+            result=$?
+            set -e
+            echo "WALK,mode=$mode" | tee -a "$TRIAL_DIR/evidence/walking-trace.txt"
+            grep -E '^(WALK|TRIAL),' "$TRIAL_DIR/walk-$mode.log" | tee -a "$TRIAL_DIR/evidence/walking-trace.txt" || true
+            echo "WALK,mode=$mode,exit-code=$result" | tee -a "$TRIAL_DIR/evidence/walking-trace.txt"
+          done
+          # Independent audit of raw flash; upload JSON only, never the save.
+          python3 - <<'PY'
+          import hashlib,json,os,struct
+          from pathlib import Path
+          root=Path(os.environ["TRIAL_DIR"])
+          results={}
+          for mode in (1,2):
+              p=root/f"flash-{mode}.sav"
+              try:
+                  data=p.read_bytes()
+                  assert len(data)==65536,"flash length"
+                  records={}
+                  for i in range(16):
+                      sec=data[i*4096:(i+1)*4096]
+                      if sec[:7]!=b"CAMELOT" or sec[7]>=16: continue
+                      chk,counter=struct.unpack_from("<HH",sec,8)
+                      if not counter or sum(sec[16:0xff8])&65535!=chk: continue
+                      if sec[7] not in records or counter>records[sec[7]][0]:
+                          records[sec[7]]=(counter,i,sec)
+                  lo=records[0][2];hi=records[3][2]
+                  u32=lambda b,o:struct.unpack_from("<I",b,o)[0]
+                  check=sum(struct.unpack_from("<968I",lo,0x50))&0xffffffff
+                  assert check==u32(lo,0x3c),"summary checksum"
+                  assert lo[0x1c]!=0,"empty summary"
+                  times=[u32(lo,0x20),u32(lo,0x254),u32(hi,0x110)]
+                  assert len(set(times))==1,"play-time pair"
+                  flag=lambda n:bool(lo[0x50+n//8]&(1<<(n%8)))
+                  nuts=sum(1+(v>>11) for u in range(8) for k in range(15)
+                           if ((v:=struct.unpack_from("<H",lo,0x250+0x2c0+u*0x14c+0xd8+2*k)[0])&0x1ff)==0xb5)
+                  scene,entrance=struct.unpack_from("<hh",lo,0x250+0x1c0)
+                  ok=scene==211 and flag(0xa00) and flag(0xa01)==(mode==2) and nuts==mode-1 and flag(0x88a)
+                  results[str(mode)]={"valid":ok,"sha256":hashlib.sha256(data).hexdigest(),"records":[records[0][:2],records[3][:2]],"scene":scene,"entrance":entrance,"active":flag(0xa00),"reward":flag(0xa01),"nut_units":nuts,"gate":flag(0x88a),"play_frames":times[0]}
+              except Exception as e:
+                  results[str(mode)]={"valid":False,"error":str(e)}
+          (root/"evidence"/"flash-audit.json").write_text(json.dumps(results,indent=2)+"\n")
+          print(json.dumps(results,indent=2))
+          PY
+          echo "Two independent controlled fresh sessions. Native Start/Save writes raw flash; fresh emulator core reloads actual flash and selects Continue. Only screenshots, traces and flash audit JSON uploaded; raw flash and ROM excluded. Inspect individual exit codes and screenshots." > "$TRIAL_DIR/evidence/scope.txt"
+      - name: Keep only bounded diagnostic evidence
+        if: always()
+        run: |
+          if test -n "${TRIAL_DIR:-}" && test -d "$TRIAL_DIR/evidence"; then
+            test "$(du -sb "$TRIAL_DIR/evidence" | cut -f1)" -lt 4000000
+          fi
+      - name: Upload smoke evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editor-persistence-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/editor-persistence/evidence/
+          retention-days: 1
+          if-no-files-found: error
