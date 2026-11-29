@@ -177,13 +177,18 @@ jobs:
           static int approach(struct mCore* c,unsigned npc) {
             // Use controller input and live actor coordinates only. NPCs wander,
             // so repeatedly recompute their position; never freeze or teleport.
-            for(unsigned i=0;i<240;i++) {
+            for(unsigned i=0;i<480;i++) {
               int x,z,nx,nz;
               if(c->busRead16(c,SCENE)!=211||
                  !pos(c,0,&x,&z)||!pos(c,npc,&nx,&nz))return 0;
               int dx=nx-x,dz=nz-z;
               unsigned key=0;
+              // Keep horizontal movement at least one full tile south of portal row.
+              if(z<76) { advance(c,128,1); continue; }
+              if(nz<76) { settle(c,4); continue; }
+              if(i%30==0)printf("WALK,tracking,npc=%u,x=%d,z=%d,nx=%d,nz=%d\n",npc,x,z,nx,nz);
               if(abs(dx)<=7&&abs(dz)<=18) {
+                if(dz<0 && z<=78){settle(c,4);continue;}
                 key=dz>=0?128:64;
                 advance(c,key,2);settle(c,2);return 1;
               }
@@ -193,6 +198,7 @@ jobs:
               }
               if(abs(dx)>7)key=dx>0?16:32;
               else key=dz>0?128:64;
+              if(key==64 && z<=76){settle(c,4);continue;}
               advance(c,key,1);
             }
             return 0;
@@ -247,7 +253,7 @@ jobs:
             if(flag(c,0xa00)||flag(c,0xa01))return 14;
             unsigned initial=nuts(c);
             // Avoid the exit tile directly south of the spawn.
-            if(walk(c,0,104,60,211)!=1||walk(c,1,64,60,211)!=1)return 15;
+            if(walk(c,0,104,60,211)!=1||walk(c,1,88,100,211)!=1)return 15;
             talk(c,argv[2],9,0);
             report(c,"before-activation");
             if(flag(c,0xa00)||flag(c,0xa01)||nuts(c)!=initial)return 16;
