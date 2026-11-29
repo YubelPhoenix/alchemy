@@ -1,0 +1,158 @@
+name: "Ashfall — isolated emulator smoke test"
+on:
+  push:
+    branches: [editor-trial/preview19-baseline]
+    paths:
+      - ".github/workflows/editor-runtime-smoke.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ashfall-editor-runtime-smoke
+  cancel-in-progress: true
+jobs:
+  smoke:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/editor-trial/preview19-baseline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Retrieve and verify the existing experimental IPS artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          export TRIAL_DIR="$RUNNER_TEMP/editor-smoke"
+          mkdir -p "$TRIAL_DIR/evidence"
+          curl --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/YubelPhoenix/alchemy/actions/artifacts/15290364743/zip" -o "$TRIAL_DIR/trial.zip"
+          echo "66bd50998925dc1bb5b2f41f7c1de168fb30e8808757d43a9db6f3475cd524be  $TRIAL_DIR/trial.zip" | sha256sum -c
+          unzip -p "$TRIAL_DIR/trial.zip" Ashfall-Editor-Trial.ips > "$TRIAL_DIR/trial.ips"
+          unzip -p "$TRIAL_DIR/trial.zip" ashfall-build.txt | tee "$TRIAL_DIR/evidence/build-info.txt"
+          grep -Fx 'commit=e9beb3d1b45bcbc3dd49594c8d76ccf60248efc5' "$TRIAL_DIR/evidence/build-info.txt"
+          echo "TRIAL_DIR=$TRIAL_DIR" >> "$GITHUB_ENV"
+      - name: Verify storage headroom without deleting artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          total = 0
+          for page in range(1,101):
+              request = urllib.request.Request(
+                  f"https://api.github.com/repos/YubelPhoenix/alchemy/actions/artifacts?per_page=100&page={page}",
+                  headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+              with urllib.request.urlopen(request,timeout=30) as r:
+                  entries=json.load(r)["artifacts"]
+              total += sum(a["size_in_bytes"] for a in entries if not a["expired"])
+              if len(entries)<100: break
+          else: raise SystemExit("Artifact listing exceeded safety limit")
+          print("Current artifact bytes:",total)
+          assert total < 145_000_000
+          PY
+      - name: Check out exact original baseline source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          repository: PascalPixel/alchemy
+          ref: c93e52be8410b59e1c236b8c4d7c57b4ea665779
+          submodules: recursive
+          persist-credentials: false
+      - name: Install baseline compiler dependencies and mGBA
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev ccache libmgba-dev
+          dpkg-query -W 'libmgba*' | tee "$TRIAL_DIR/evidence/emulator-version.txt"
+      - name: Reconstruct checksum-verified baseline only
+        run: |
+          make bootstrap CARGO=false
+          make -j"$(nproc)" compare-tbs-en CARGO=false XGCC="ccache $PWD/tools/out/compilers/xgcc -B$PWD/tools/out/compilers/"
+          echo "5c4695205413df7db52b9a184815a07783999971  out/tbs-en/tbs-en.gba" | sha1sum -c
+      - name: Apply exact trial IPS in disposable runner
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib
+          d=pathlib.Path(os.environ["TRIAL_DIR"])
+          base=pathlib.Path("out/tbs-en/tbs-en.gba").read_bytes()
+          p=(d/"trial.ips").read_bytes()
+          assert p[:5]==b"PATCH"
+          rom=bytearray(base)
+          i=5; previous=0; n=0
+          while p[i:i+3]!=b"EOF":
+              assert i+5<=len(p)
+              offset=int.from_bytes(p[i:i+3],"big"); size=int.from_bytes(p[i+3:i+5],"big"); i+=5
+              assert size and i+size<=len(p) and offset>=previous
+              end=offset+size
+              assert end<=32*1024*1024
+              if end>len(rom): rom.extend(bytes(end-len(rom)))
+              rom[offset:end]=p[i:i+size]; i+=size; previous=end; n+=1
+          assert i+3==len(p) and n==117287
+          assert rom[0xb2]==0x96 and (-sum(rom[0xa0:0xbd])-0x19)&255==rom[0xbd]
+          (d/"trial.gba").write_bytes(rom)
+          (d/"evidence/rom-identity.json").write_text(json.dumps({"buildRun":46213480046,"commit":"e9beb3d1b45bcbc3dd49594c8d76ccf60248efc5","baselineSHA1":hashlib.sha1(base).hexdigest(),"patchSHA256":hashlib.sha256(p).hexdigest(),"romSHA256":hashlib.sha256(rom).hexdigest(),"romBytes":len(rom),"records":n,"scope":"reconstructed IPS; trailing unchanged zero padding not independently established"},indent=2))
+          PY
+      - name: Run deterministic fresh-start mGBA smoke test
+        run: |
+          cat > "$TRIAL_DIR/smoke.c" <<'C'
+          #include <mgba/core/core.h>
+          #include <mgba-util/vfs.h>
+          #include <fcntl.h>
+          #include <stdint.h>
+          #include <stdio.h>
+          #include <stdlib.h>
+          #include <string.h>
+          static color_t pixels[240*160];
+          static unsigned frame;
+          static void advance(struct mCore* c,unsigned keys,unsigned count) {
+            c->setKeys(c,keys);
+            for(unsigned i=0;i<count;i++) { c->runFrame(c); frame++; }
+          }
+          static void capture(struct mCore* c,const char* dir,const char* name) {
+            char path[1024];
+            snprintf(path,sizeof(path),"%s/%s.png",dir,name);
+            struct VFile* f=VFileOpen(path,O_CREAT|O_TRUNC|O_WRONLY);
+            if(!f || !mCoreTakeScreenshotVF(c,f)) exit(4);
+            f->close(f);
+            unsigned scene=c->busRead16(c,0x02000400);
+            unsigned entrance=c->busRead16(c,0x02000402);
+            printf("%u,%s,%u,%u,%u\n",frame,name,scene,entrance,c->frameCounter(c));
+            fflush(stdout);
+          }
+          int main(int argc,char** argv) {
+            if(argc!=3) return 1;
+            struct mCore* c=mCoreFind(argv[1]);
+            if(!c || !c->init(c)) return 2;
+            mCoreInitConfig(c,"ashfall-editor-smoke");
+            c->setVideoBuffer(c,pixels,240);
+            if(!mCoreLoadFile(c,argv[1])) return 3;
+            c->reset(c);
+            puts("frames,checkpoint,sceneId,entrance,coreFrame");
+            advance(c,0,600); capture(c,argv[2],"01-boot");
+            advance(c,8,2); advance(c,0,120); capture(c,argv[2],"02-start");
+            advance(c,1,2); advance(c,0,120); capture(c,argv[2],"03-confirm");
+            for(unsigned i=0;i<10;i++) {
+              advance(c,1,2); advance(c,0,120);
+              char name[64]; snprintf(name,sizeof(name),"04-confirm-%02u",i);
+              capture(c,argv[2],name);
+            }
+            advance(c,0,600); capture(c,argv[2],"05-idle");
+            c->deinit(c);
+            return 0;
+          }
+          C
+          cc -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra "$TRIAL_DIR/smoke.c" -o "$TRIAL_DIR/smoke" -lmgba
+          mkdir -p "$TRIAL_DIR/fresh-home"
+          HOME="$TRIAL_DIR/fresh-home" timeout 90 "$TRIAL_DIR/smoke" "$TRIAL_DIR/trial.gba" "$TRIAL_DIR/evidence" | tee "$TRIAL_DIR/evidence/frame-trace.csv"
+          echo "Smoke harness finished; human review required. No acceptance cases automatically passed."
+      - name: Keep only bounded diagnostic evidence
+        if: always()
+        run: |
+          if test -n "${TRIAL_DIR:-}" && test -d "$TRIAL_DIR/evidence"; then
+            test "$(du -sb "$TRIAL_DIR/evidence" | cut -f1)" -lt 4000000
+          fi
+      - name: Upload smoke evidence only
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editor-smoke-evidence-${{ github.sha }}
+          path: ${{ runner.temp }}/editor-smoke/evidence/
+          retention-days: 1
+          if-no-files-found: error
