@@ -1701,3 +1701,8 @@ Resource_Overlay3CE:
 Resource_Overlay3D5:
 	.incbin "overlays/resource_3d5.lz"
 	.balign 4, 0
+
+	.global Resource_Overlay406
+Resource_Overlay406:
+	.incbin "overlays/resource_406.lz"
+	.balign 4, 0

@@ -230,6 +230,10 @@ gScenes:
 	scene EditorExportTrial, 0x3d5, 0x47, 1, 0xc2
 	scene HarmelChapel, 0x3d5, 0x47, 1, 0xc3
 
+	scene RegionTrialOutpost, 0x406, 0x48, 2, 0xc4
+	scene RegionTrialHouse, 0x406, 0x48, 2, 0xc5
+	scene RegionTrialTrail, 0x406, 0x48, 2, 0xc6
+
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

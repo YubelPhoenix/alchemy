@@ -168,6 +168,9 @@ gScene_MusicRules:
 	@ original piece (tools/music/compose_umbral_rift.py). MUS_ELEMENTAL_STARS (22) is the
 	@ fallback if it is ever withdrawn.
 	area_music 0x47, -1, -1, 12
+	scene_music RegionTrialOutpost, -1, -1, 1
+	scene_music RegionTrialHouse, -1, -1, 1
+	scene_music RegionTrialTrail, -1, -1, 42
 	.2byte -1, -1, -1, 0	@ end
 
 	.global gArea_NameRules
@@ -302,6 +305,7 @@ gArea_NameRules:
 	area_name 70, -1, 107
 	@ Golden Sun: Ashfall: "Umbral Rift", in the spare debug entry PLOGV00.
 	area_name 0x47, -1, 111
+	area_name 0x48, -1, 101	@ trial placeholder only
 	.2byte -1, -1	@ end
 	.4byte -1
 	.2byte 0, 0	@ a row of zeros after the end

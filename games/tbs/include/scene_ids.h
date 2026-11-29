@@ -566,6 +566,9 @@ extern char SceneId_UmbralCrossbone;
 extern char SceneId_UmbralRitual;
 extern char SceneId_EditorExportTrial;
 extern char SceneId_HarmelChapel;
+extern char SceneId_RegionTrialOutpost;
+extern char SceneId_RegionTrialHouse;
+extern char SceneId_RegionTrialTrail;
 /// Ashfall: one past the last row of gScenes (field/scenes.s).
 extern char SceneId_Count;
 

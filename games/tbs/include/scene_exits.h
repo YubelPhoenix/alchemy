@@ -136,6 +136,7 @@ enum {
   /// Beside the black monolith near Vale, out of the Umbral Rift.
   WORLD_MAP_FROM_UMBRAL_RIFT = 98,
   WORLD_MAP_FROM_DEBUG = 99,
+  WORLD_MAP_FROM_EDITOR_REGION = 100,
 };
 /// SceneId_WorldMap's exits.
 enum {
@@ -222,6 +223,7 @@ enum {
   WORLD_MAP_TO_MIA_REUNITES = 114,
   /// Into the black monolith near Vale: the Umbral Rift's throne hall.
   WORLD_MAP_TO_UMBRAL_RIFT = 115,
+  WORLD_MAP_TO_EDITOR_REGION = 116,
 };
 
 /// SceneId_ValeStormyNight's entrances.

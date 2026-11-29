@@ -1,0 +1,22 @@
+# Experimental editor messages; not approved story content.
+N1000	MsgEditorSettlementRoom0Actor8TalkSet	Thank you for stopping by.{end_wait}
+N1001	MsgEditorSettlementRoom0Actor8TalkClear	Tell the traveler\nI said hello.{end_wait}
+N1002	MsgEditorSettlementRoom0Actor8MindRead	I hope the rain holds off.{end_wait}
+N1003	MsgEditorSettlementRoom0Actor9TalkSet	The caretaker sent you?\nHere, take this.{end_wait}
+N1004	MsgEditorSettlementRoom0Actor9TalkSetClaimed	Thank you again.{end_wait}
+N1005	MsgEditorSettlementRoom0Actor9TalkSetRetry	Come back when you\nhave room.{end_wait}
+N1006	MsgEditorSettlementRoom0Actor9TalkClear	I am waiting for a friend.{end_wait}
+N1007	MsgEditorSettlementRoom0Actor9MindRead	He should be here by now.{end_wait}
+N1008	MsgEditorSettlementRoom0Actor10Talk	Please come around.{end_wait}
+N1009	MsgEditorSettlementRoom0Actor10MindRead	I hope business is good.{end_wait}
+N1010	MsgEditorSettlementRoom0Actor11Talk	Please come around.{end_wait}
+N1011	MsgEditorSettlementRoom0Actor11MindRead	I hope business is good.{end_wait}
+N1012	MsgEditorSettlementRoom0Actor12Talk	Please come around.{end_wait}
+N1013	MsgEditorSettlementRoom0Actor12MindRead	I hope business is good.{end_wait}
+N1014	MsgEditorSettlementRoom1Actor8Talk	Please wipe your boots.{end_wait}
+N1015	MsgEditorSettlementRoom1Actor8MindReadSet	The weather is changing.{end_wait}
+N1016	MsgEditorSettlementRoom1Actor8MindReadClear	I hope the snow melts.{end_wait}
+N1017	MsgEditorSettlementRoom1Actor9Talk	Please come around.{end_wait}
+N1018	MsgEditorSettlementRoom1Actor9MindRead	I hope business is good.{end_wait}
+N1019	MsgEditorSettlementRoom1Actor10Talk	Please come around.{end_wait}
+N1020	MsgEditorSettlementRoom1Actor10MindRead	I hope business is good.{end_wait}
