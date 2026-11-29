@@ -203,18 +203,42 @@ jobs:
             }
             return 0;
           }
-          static void talk(struct mCore* c,const char* dir,unsigned npc,unsigned index) {
+          // FieldWork.talk remains nonzero for the exact requested actor until
+          // Scene_TalkToActor returns (field_work.h and scene_manager.c).
+          static unsigned talk_request(struct mCore* c) {
+            unsigned p=c->busRead32(c,FIELD_WORK);
+            return ewram(p)?c->busRead16(c,p+0x178):0xffff;
+          }
+          static int talk(struct mCore* c,const char* dir,unsigned npc,unsigned index) {
             char name[80];
             int reached=approach(c,npc);
             printf("WALK,approach,npc=%u,reached=%d\n",npc,reached);
             live(c,"approach");
-            if(!reached)return;
+            if(!reached||talk_request(c)!=0)return 0;
             advance(c,1,2);settle(c,70);
+            unsigned req=talk_request(c);
+            printf("WALK,talk-request,npc=%u,value=0x%04x\n",npc,req);
             snprintf(name,sizeof(name),"talk-%u-%u",npc,index);
             capture(c,dir,name,index);
             report(c,name);
-            for(unsigned i=0;i<4;i++){advance(c,1,2);settle(c,35);}
-            report(c,"after-dialogue");
+            if((req&0xfff)!=npc)return 0;
+            for(unsigned i=0;i<900;i++){
+              req=talk_request(c);
+              if(req==0){
+                settle(c,30);
+                printf("WALK,talk-closed,npc=%u,value=0x%04x\n",npc,talk_request(c));
+                snprintf(name,sizeof(name),"closed-%u-%u",npc,index);
+                capture(c,dir,name,index);
+                report(c,"after-dialogue");
+                return talk_request(c)==0;
+              }
+              if((req&0xfff)!=npc)return 0;
+              // A held for one frame, then released immediately. Check
+              // the request every frame to avoid restarting a closed talk.
+              advance(c,i%45==0?1:0,1);
+            }
+            printf("WALK,talk-timeout,npc=%u,value=0x%04x\n",npc,talk_request(c));
+            return 0;
           }
           int main(int argc,char** argv) {
             if(argc!=4) return 1;
@@ -254,17 +278,17 @@ jobs:
             unsigned initial=nuts(c);
             // Avoid the exit tile directly south of the spawn.
             if(walk(c,0,104,60,211)!=1||walk(c,1,88,100,211)!=1)return 15;
-            talk(c,argv[2],9,0);
+            if(!talk(c,argv[2],9,0))return 30;
             report(c,"before-activation");
             if(flag(c,0xa00)||flag(c,0xa01)||nuts(c)!=initial)return 16;
-            talk(c,argv[2],8,1);
+            if(!talk(c,argv[2],8,1))return 31;
             report(c,"activation");
             if(!flag(c,0xa00))return 17;
-            talk(c,argv[2],9,2);
+            if(!talk(c,argv[2],9,2))return 32;
             report(c,"first-reward");
             unsigned rewarded=nuts(c);
             if(!flag(c,0xa01)||rewarded!=initial+1)return 18;
-            talk(c,argv[2],9,3);
+            if(!talk(c,argv[2],9,3))return 33;
             report(c,"repeat-reward");
             if(!flag(c,0xa01)||nuts(c)!=rewarded)return 19;
             puts("WALK,quest,activation-and-single-reward-verified");
