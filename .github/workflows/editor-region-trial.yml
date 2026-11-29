@@ -86,6 +86,56 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Reconstruct the four shared audited PNG assets
+        run: |
+          python3 -m pip install --break-system-packages --only-binary=:all: "Pillow==12.3.0"
+          python3 - <<'PY'
+          import hashlib
+          import io
+          from pathlib import Path
+          from PIL import Image
+          from PIL import __version__, features
+          assert __version__ == "12.3.0", "Unexpected PNG encoder"
+          print("PNG encoder", __version__, "zlib", features.version("zlib"))
+          root = Path("games/tbs/src")
+          digest = lambda b: hashlib.sha256(b).hexdigest()
+          sources = [
+              ("palette.png", "graphics/tileset/palettes/pal_umbral_merc.png",
+               "4111b4481c0d56518c494d3d3b5be95adaccb3ddae02681efc1656601e957dce",
+               "600bb52db7748a036d5c6389da62f797da948ee6fe7378bbf271f60b1c438dd4"),
+              ("tiles_a.png", "graphics/tileset/set_43/tiles_a.png",
+               "4d700de22dc58ebeddd12149501551fb86ec8f1c9e17c9721f01935d2f0bfa75",
+               "7e8b9d5ac8f83f9c0879c3515495acc85c1ef3a644efc530900fea0462d831ca"),
+              ("tiles_b.png", "graphics/tileset/set_43/tiles_b.png",
+               "a89e51966a930b86a789ca3b574e0e59ccc28358cf0cfb4ec254d1385472ec00",
+               "417f33fcd7b676f2ad5a618ed964583f25a69d10c180a68caddbd3093a5ad652"),
+              ("tiles_c.png", "graphics/tileset/set_43/tiles_c.png",
+               "7014c7e835960c02847d5ae8aa17240af022f3b9405bea851c6a9023441a7189",
+               "0fc981c8e8f941efe41f05e036dfdf84f9e64418ecef33a468b44548c274dfee"),
+          ]
+          generated = {}
+          for name, source, before, expected in sources:
+              data = (root / source).read_bytes()
+              assert digest(data) == before, "Changed template: " + source
+              original = Image.open(io.BytesIO(data)).convert("P")
+              image = Image.new("P", original.size)
+              image.putpalette(original.getpalette() if name == "palette.png"
+                               else [v for i in range(256) for v in (i,i,i)])
+              image.putdata(original.tobytes())
+              buffer = io.BytesIO()
+              image.save(buffer, format="PNG")
+              encoded = buffer.getvalue()
+              assert digest(encoded) == expected, "Non-identical PNG encoding: " + name
+              generated[name] = encoded
+          for room in ("house", "outpost", "trail"):
+              folder = root / "map" / ("map_editor_regiontrial" + room)
+              for name, data in generated.items():
+                  target = folder / name
+                  assert not target.exists(), "Unexpected existing PNG: " + str(target)
+                  target.write_bytes(data)
+          print("All 12 generated PNG files match the archived trial exactly.")
+          PY
+
       - name: Verify exact audited region payload and compiler pin
         run: |
           python3 - <<'PY'
@@ -95,7 +145,7 @@ jobs:
           workflow_path = ".github/workflows/editor-region-trial.yml"
           digest = lambda data: hashlib.sha256(data).hexdigest()
           raw = pathlib.Path(manifest_path).read_bytes()
-          assert digest(raw) == "8608668b8f393d2302d553de0970fcb55f45f96e740fdc4b0e9b4b6e3dc46264", "Unreviewed region manifest"
+          assert digest(raw) == "69b265e431969d6250318a1e3a6b391faf7fafe6cc80ede53c27c628745a605b", "Unreviewed region manifest"
           m = json.loads(raw)
           assert m["format"] == "ashfall-world-destination-trial-v1" and len(m["files"]) == 42
           assert not m["compiled"] and not m["emulatorVerified"]
