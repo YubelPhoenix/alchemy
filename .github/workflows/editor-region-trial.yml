@@ -1,0 +1,379 @@
+name: "Ashfall — isolated editor region trial"
+
+on:
+  push:
+    branches: [editor-trial/preview19-baseline]
+    paths:
+      - "tools/editor_region_trial/READY.json"
+
+# Stabilization candidate 2: Rift dialogue and Wraith combat validation.
+# One primary Ashfall build at a time; newer pushes replace pending runs.
+concurrency:
+  group: ashfall-editor-trial-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  artifact-storage-gate:
+    # Fail closed BEFORE any compilation if this public repository's
+    # stored Actions artifacts approach the GitHub Free allowance.
+    # Billing across other repositories/Packages is separately controlled
+    # by the owner's GitHub billing budgets.
+    if: github.event.repository.private == false && github.ref == 'refs/heads/editor-trial/preview19-baseline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Refuse build if artifact storage approaches 150 MB
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          if repo != "YubelPhoenix/alchemy":
+              raise SystemExit("SAFETY STOP: unexpected repository")
+          url = f"https://api.github.com/repos/{repo}/actions/artifacts"
+          headers = {
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "Ashfall-free-tier-preflight",
+          }
+          bytes_used = 0
+          artifacts = 0
+          page = 1
+          while True:
+              request = urllib.request.Request(
+                  f"{url}?per_page=100&page={page}", headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  batch = json.load(response)["artifacts"]
+              for a in batch:
+                  if not a.get("expired"):
+                      bytes_used += int(a["size_in_bytes"])
+                      artifacts += 1
+              if len(batch) < 100:
+                  break
+              page += 1
+              if page > 100:
+                  raise SystemExit("SAFETY STOP: too many artifact pages")
+          print(f"Actions storage: {bytes_used/1_000_000:.2f} MB in {artifacts} artifacts")
+          if bytes_used >= 150_000_000:
+              raise SystemExit("SAFETY STOP: >=150 MB in repo. Clean artifacts before building.")
+          print("PASS: repo artifact usage below the conservative 150 MB build limit.")
+          PY
+
+  build-and-patch:
+    needs: artifact-storage-gate
+    if: github.event.repository.private == false && github.ref == 'refs/heads/editor-trial/preview19-baseline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPILERCHECK: content
+    steps:
+      - name: Check out source and pinned compiler submodules
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Verify exact audited region payload and compiler pin
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          base = "64eb4b4dd7d7ed5ac0bc7e88d4cf8583e496ae54"
+          manifest_path = "tools/editor_region_trial/READY.json"
+          workflow_path = ".github/workflows/editor-region-trial.yml"
+          digest = lambda data: hashlib.sha256(data).hexdigest()
+          raw = pathlib.Path(manifest_path).read_bytes()
+          assert digest(raw) == "8608668b8f393d2302d553de0970fcb55f45f96e740fdc4b0e9b4b6e3dc46264", "Unreviewed region manifest"
+          m = json.loads(raw)
+          assert m["format"] == "ashfall-world-destination-trial-v1" and len(m["files"]) == 42
+          assert not m["compiled"] and not m["emulatorVerified"]
+          subprocess.run(["git","merge-base","--is-ancestor",base,"HEAD"],check=True)
+          paths = set(subprocess.check_output(["git","diff","--name-only",base,"HEAD"],text=True).splitlines())
+          assert paths <= set(m["files"]) | {manifest_path, workflow_path}, "Unexpected changes from audited base"
+          for path, info in m["files"].items():
+              p = pathlib.Path(path)
+              assert not p.is_absolute() and ".." not in p.parts and not p.is_symlink()
+              assert digest(p.read_bytes()) == info["afterSHA256"], "Incorrect payload: " + path
+              prior = subprocess.run(["git","show",base+":"+path],capture_output=True)
+              before = digest(prior.stdout) if prior.returncode == 0 else None
+              assert before == info["beforeSHA256"], "Incorrect base: " + path
+          pin = subprocess.check_output(["git","-C","alchemy-gcc","rev-parse","HEAD"],text=True).strip()
+          assert pin == "9bc4e65a2540ef4717ca4c11fb34279023673ab9", "Incorrect compiler"
+          print("Exact 42-file experimental region and compiler pin verified.")
+          PY
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential git curl patch binutils-arm-none-eabi \
+            pkg-config libpng-dev libutf8proc-dev ccache
+
+      - name: Audit source-referenced town dialogue before rewrite
+        run: python3 tools/dark_story/audit_live_dialogue.py --json "$RUNNER_TEMP/ashfall-live-dialogue.json" --inventory "$RUNNER_TEMP/ashfall-campaign-inventory.json"
+
+      - name: Apply and validate the dark-story dialogue pass
+        run: python3 tools/dark_story_rewrite.py
+
+      - name: Verify Gotterkanone text IDs after dialogue rewrite
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          text = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          ids = [int(value) for value in re.findall(r'^msgid "([0-9]{5})"$', text, re.MULTILINE)]
+          if ids != list(range(len(ids))):
+              raise SystemExit("Gotterkanone text: duplicate or skipped message ID")
+          for context in ("MsgGotterkanoneAttack", "MsgGotterkanoneName", "MsgMysteryUnleashesAbility"):
+              if text.count('msgctxt "' + context + '"') != 1:
+                  raise SystemExit("Gotterkanone text: missing or duplicate " + context)
+          if not re.search(r'#, alchemy-null\nmsgctxt "message"\nmsgid "[0-9]{5}"\nmsgstr ""\s*\Z', text):
+              raise SystemExit("Gotterkanone text: null terminator must be last")
+          # The Mystery Leader's other attacks are named in order after Gotterkanone.
+          names = re.findall(r'msgstr "([^"]*)"', text.split('msgstr "Gotterkanone"\n', 1)[1])[:7]
+          if names != ["EX Gotterkanone", "Ransnetz", "Explosion", "P-Vortex", "Glepnir",
+                       "EX Sternbrecher", "Kaiserdammerung"]:
+              raise SystemExit("Mystery Leader attack names out of order: " + repr(names))
+          print("Gotterkanone message IDs contiguous and unique:", len(ids))
+          PY
+
+      - name: Confirm town dialogue overlays reached the build input
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          catalogue = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          for line in (
+              "Hey! You're new here,",
+              "Lunpa's closed. You still",
+              "All right. We leave now.",
+          ):
+              if line not in catalogue:
+                  raise SystemExit("Missing Ashfall dialogue fingerprint: " + line)
+          print("Imil and Lunpa rewrite fingerprints confirmed in patched catalogue")
+          PY
+
+      - name: Verify corrected Tret question and beacon dialogue entered the ROM text
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          catalog = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          expected = {
+              "05340": ("Do you still need", "my help?"),
+              "05343": ("The people of Kolima...", "I turned them into trees?"),
+              "05349": ("How? He's fading right", "in front of us."),
+              "05350": ("Laurel might know.", "Let's ask her."),
+              "05532": ("The beacon's lit!", "We're too late!"),
+              "05726": ("lit! What happened?",),
+              "05553": ("Saturos, we can\u0027t", "waste time here."),
+              "05556": ("You should have stayed", "in Vale."),
+              "05562": ("And if they defeat you?",),
+              "05563": ("They won\u0027t.", "I\u0027ll catch up."),
+              "05573": ("Enough. We\u0027re leaving.",),
+              "05576": ("You want to follow them?", "Get past me first."),
+              "05580": ("Then we stay together.", "Don\u0027t give him an opening."),
+              "05586": ("The", "Mercury beacon is", "draining my strength!"),
+              "05590": ("Mercury's light hurt you.", "Why stay here to fight?"),
+          }
+          for msg_id, fragments in expected.items():
+              match = re.search(r'msgid "' + msg_id + r'"\nmsgstr ([\s\S]*?)(?=\n\n|$)', catalog)
+              if not match or not all(fragment in match.group(1) for fragment in fragments):
+                  raise SystemExit(f"Corrected Ashfall dialogue missing from build: {msg_id}")
+          # The Mia/Isaac handoff uses newly allocated dialogue IDs.
+          # Validate their named contexts, not guessed numeric IDs.
+          # The canonical dialogue now lives in the TSV inputs, not in this
+          # workflow. Read its approved first line for each 12-step scene
+          # message so an intentional wording revision cannot leave behind
+          # a stale hardcoded canary that stops the ROM build.
+          custom = {}
+          for row in Path("tools/dark_story/phase24_mia_duel.tsv").read_text(
+                  encoding="utf-8").splitlines():
+              parts = row.split("\t")
+              if len(parts) == 3 and parts[0].startswith("N") and (
+                      parts[1].startswith("MsgDarkDuel")):
+                  context, message = parts[1], parts[2]
+                  if context in custom:
+                      raise SystemExit("Duplicate Mercury dialogue: " + context)
+                  custom[context] = message.split(r"\n", 1)[0]
+          if len(custom) != 12:
+              raise SystemExit(f"Expected 12 Mercury duel messages; found {len(custom)}")
+          # Kraden's warning changed speaker and context during the audit.
+          for row in Path("tools/dark_story/phase14_aerie.tsv").read_text(
+                  encoding="utf-8").splitlines():
+              parts = row.split("\t")
+              if len(parts) == 3 and parts[0] == "N48":
+                  if parts[1] != "MsgDarkAerieKradenWarn":
+                      raise SystemExit("Unexpected Mercury Kraden warning context")
+                  custom[parts[1]] = parts[2].split(r"\n", 1)[0]
+          if len(custom) != 13:
+              raise SystemExit("Kraden's Mercury warning is missing from TSV")
+          for context, fragment in sorted(custom.items()):
+              match = re.search(r'^msgctxt "' + re.escape(context) + r'"\nmsgid "[0-9]+"\nmsgstr ([\s\S]*?)(?=\n\n|\Z)', catalog, re.MULTILINE)
+              if not match or not fragment or fragment not in match.group(1):
+                  raise SystemExit(f"Mercury Aerie exchange missing from build: {context}")
+          scene = Path("games/tbs/src/scene/mercury_lighthouse_aerie.c").read_text(encoding="utf-8")
+          for anchor in ("Event_SetMessageId(MsgMercuryLighthouseAlreadyLit)",
+                         "Event_SetMessageId(MsgDarkDuelMiaStops)",
+                         "Event_SetMessageId(MsgDarkDuelMiaLost)",
+                         "Event_SetMessageId(MsgDarkDuelSaturosResumes)"):
+              if anchor not in scene:
+                  raise SystemExit(f"Missing live Mercury Aerie scene entry point: {anchor}")
+          print("Mercury Aerie confrontation and Mia exchange validated against live message contexts")
+          PY
+
+      - name: Check Ashfall story character, choice, and optional-encounter contracts
+        run: python3 tools/dark_story/check_story_contract.py
+
+      - name: Restore Heart battle artwork without distortion
+        run: |
+          python3 -m pip install --break-system-packages Pillow numpy opencv-python-headless
+          python3 tools/dark_story/build_heart_art.py
+          python3 tools/dark_story/build_ash_jenna_art.py
+          python3 tools/dark_story/build_ash_jenna_overworld.py
+          test -s games/tbs/src/graphics/sprite/spr_094.png
+          test -s games/tbs/src/graphics/sprite/spr_094.tsv
+          python3 tools/dark_story/build_kegare_art.py
+          python3 tools/dark_story/build_sarah_art.py
+          python3 tools/dark_story/build_sarah_overworld.py
+          python3 tools/dark_story/build_wraith_art.py --portrait-only
+          test -s games/tbs/src/graphics/ui/icons/icon_69.png
+
+      - name: Stamp this build so older saves resume at their restart point
+        run: |
+          # A save stores absolute ROM addresses (actor scripts); a build that
+          # moves data would break them. The game resumes a save from another
+          # build at its restart point, which needs a different stamp per build.
+          stamp="$(date -u +%y%m%d%H%M%S)"
+          sed -i "/TBS_EDITION_EN/{n;s/\"[0-9]\{12\}/\"$stamp/}" games/tbs/src/system/resource/directory.s
+          grep -n -A1 TBS_EDITION_EN games/tbs/src/system/resource/directory.s | tail -2
+
+      - name: Reconstruct and verify Gotterkanone battle frames
+        run: python3 tools/dark_story/build_gotterkanone_asset.py
+
+      - name: Build pinned toolchain and host tools
+        run: make bootstrap CARGO=false
+
+      - name: Check battle art is consistent before compiling
+        run: python3 tools/ci/check_battle_art.py
+
+      - name: Compile the modified English edition
+        run: |
+          make -j"$(nproc)" tbs-en CARGO=false \
+            XGCC="ccache $PWD/tools/out/compilers/xgcc -B$PWD/tools/out/compilers/"
+
+      - name: Confirm the modified ROM was built
+        run: test -s out/tbs-en/tbs-en.gba
+
+      - name: Report memory use (fast memory, EWRAM, ROM)
+        continue-on-error: true
+        run: |
+          python3 tools/ci/memory_report.py out/tbs-en/tbs-en.map | tee "$RUNNER_TEMP/memory-report.txt"
+          cp out/tbs-en/tbs-en.map "$RUNNER_TEMP/tbs-en.map"
+
+      - name: Keep the linker map and memory report
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editor-trial-memory-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/memory-report.txt
+            ${{ runner.temp }}/tbs-en.map
+          retention-days: 1
+
+      - name: Build and verify an unmodified baseline
+        run: |
+          # Use the canonical upstream source as the checksum-verified ROM base.
+          # Pinned: upstream main moved to a commit whose submodule is not published yet.
+          git fetch https://github.com/PascalPixel/alchemy.git c93e52be8410b59e1c236b8c4d7c57b4ea665779
+          git worktree add --detach "$RUNNER_TEMP/alchemy-base" FETCH_HEAD
+          git -C "$RUNNER_TEMP/alchemy-base" submodule update --init --recursive
+          make -C "$RUNNER_TEMP/alchemy-base" bootstrap CARGO=false
+          make -C "$RUNNER_TEMP/alchemy-base" compare-tbs-en CARGO=false \
+            XGCC="ccache $RUNNER_TEMP/alchemy-base/tools/out/compilers/xgcc -B$RUNNER_TEMP/alchemy-base/tools/out/compilers/"
+          test -s "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba"
+
+      - name: Check no resource lost word alignment
+        run: python3 tools/ci/check_resource_alignment.py "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba" out/tbs-en/tbs-en.gba
+
+      - name: Create an IPS patch (not a redistributable ROM)
+        run: |
+          python3 - "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba" "out/tbs-en/tbs-en.gba" "$RUNNER_TEMP/Ashfall-Editor-Trial.ips" <<'PY'
+          import sys
+          from pathlib import Path
+
+          original = Path(sys.argv[1]).read_bytes()
+          modified = Path(sys.argv[2]).read_bytes()
+          output = Path(sys.argv[3])
+
+          # The hack's ROM may be longer than the original (more room for the new
+          # title music): treat the original as zero-padded, and let the patch
+          # grow the file.
+          if len(modified) < len(original):
+              raise SystemExit(f"modified ROM is shorter: {len(original)} vs {len(modified)}")
+          original = original + bytes(len(modified) - len(original))
+
+          patch = bytearray(b"PATCH")
+          i = 0
+          changes = 0
+          while i < len(original):
+              if original[i] == modified[i]:
+                  i += 1
+                  continue
+              start = i
+              # An offset of 0x454F46 spells "EOF" and ends every IPS reader:
+              # begin that record one byte earlier instead.
+              data = bytearray()
+              if start == 0x454F46:
+                  start -= 1
+                  data.append(modified[start])
+              while i < len(original) and original[i] != modified[i] and len(data) < 65535:
+                  data.append(modified[i])
+                  i += 1
+              if start > 0xFFFFFF:
+                  raise SystemExit("IPS offset limit exceeded")
+              patch.extend(start.to_bytes(3, "big"))
+              patch.extend(len(data).to_bytes(2, "big"))
+              patch.extend(data)
+              changes += len(data)
+          patch.extend(b"EOF")
+          output.write_bytes(patch)
+          if changes == 0:
+              raise SystemExit("No differences found; refusing to create an empty patch")
+          print(f"Created {output.name}: {changes} changed bytes across {len(patch)} patch bytes")
+          PY
+
+      - name: Record source version of this patch
+        run: |
+          {
+            echo "Ashfall experimental editor trial — not for release"
+            echo "branch=${GITHUB_REF_NAME}"
+            echo "commit=${GITHUB_SHA}"
+            echo "workflow_run=${GITHUB_RUN_ID}"
+            echo "dialogue_overlay=tools/dark_story_rewrite.py"
+          } > "$RUNNER_TEMP/ashfall-build.txt"
+
+      - name: Upload versioned Ashfall patch
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Ashfall-Editor-Trial-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/Ashfall-Editor-Trial.ips
+            ${{ runner.temp }}/ashfall-build.txt
+            ${{ runner.temp }}/ashfall-live-dialogue.json
+            ${{ runner.temp }}/ashfall-campaign-inventory.json
+          if-no-files-found: error
+          retention-days: 1
+
