@@ -247,7 +247,7 @@ jobs:
             if(!c||!c->init(c)) return 2;
             mCoreInitConfig(c,"ashfall-editor-persistence-diagnostic");
             c->setVideoBuffer(c,pixels,240);
-            if(!mCoreLoadFile(c,argv[1])) return 3;
+            if(!mCoreLoadFile(c,argv[1])||!mCoreLoadSaveFile(c,argv[4],false)) return 3;
             c->reset(c);
             if(c->busRead16(c,0x0808aa94)!=0x4f17 ||
                c->busRead16(c,0x0808aa96)!=0x24e0 ||
@@ -299,15 +299,17 @@ jobs:
             capture(c,argv[2],"save-result",mode);
             advance(c,1,1);settle(c,180);
             capture(c,argv[2],"save-closed",mode);
-            void* flash=NULL;
-            size_t length=c->savedataClone(c,&flash);
-            printf("WALK,flash-size,%zu\n",length);
-            if(length!=65536||!flash)return 60;
-            FILE* fp=fopen(argv[4],"wb");
-            if(!fp)return 61;
-            if(fwrite(flash,1,length,fp)!=length){fclose(fp);free(flash);return 61;}
-            fclose(fp);free(flash);
+            // File-backed native flash was attached before the first reset.
+            // Close the first core to flush/unmap it, then independently check
+            // actual file length. No savedataClone or savestate API.
+            settle(c,120);
             c->deinit(c);
+            FILE* fp=fopen(argv[4],"rb");
+            if(!fp)return 61;
+            if(fseek(fp,0,SEEK_END)!=0){fclose(fp);return 61;}
+            long length=ftell(fp);fclose(fp);
+            printf("WALK,flash-size,%ld\n",length);
+            if(length!=65536)return 60;
             // Fresh emulator core, same exact ROM, native flash only.
             c=mCoreFind(argv[1]);
             if(!c||!c->init(c))return 62;
@@ -337,7 +339,7 @@ jobs:
           set -o pipefail
           : > "$TRIAL_DIR/evidence/walking-trace.txt"
           for mode in 1 2; do
-            rm -f "$TRIAL_DIR/trial.sav"
+            rm -f "$TRIAL_DIR/trial.sav" "$TRIAL_DIR/flash-$mode.sav"
             set +e
             HOME="$TRIAL_DIR/fresh-home" timeout 180 "$TRIAL_DIR/scenes" "$TRIAL_DIR/trial.gba" "$TRIAL_DIR/evidence" "$mode" "$TRIAL_DIR/flash-$mode.sav" > "$TRIAL_DIR/walk-$mode.log" 2>&1
             result=$?
