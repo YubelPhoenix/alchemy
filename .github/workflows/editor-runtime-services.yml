@@ -239,16 +239,18 @@ jobs:
             unsigned opened=c->busRead32(c,MENU_WORK),req=talk_request(c);
             printf("WALK,service-open,mode=%u,npc=%u,before=0x%08x,menu=0x%08x,talk=0x%x,coins=%u\n",mode,npc,before,opened,req,coins);
             capture(c,argv[2],"service-open",mode);
-            if(!ewram(opened)||opened==before||(req&0xfff)!=npc)return 22;
+            // Menu heap can reside in IWRAM; observed native allocation 0x0300347c.
+            int menu_valid=ewram(opened)||(opened>=0x03000000&&opened<0x03008000&&!(opened&3));
+            if(!menu_valid||opened==before||(req&0xfff)!=npc)return 22;
             // B only: never authorize a purchase or paid service.
-            for(unsigned i=0;i<600;i++){
+            for(unsigned i=0;i<1200;i++){
               if(talk_request(c)==0)break;
               advance(c,i%45==0?2:0,1);
             }
             settle(c,50);
             printf("WALK,service-closed,mode=%u,talk=0x%x,menu=0x%08x,coins=%u,scene=%u\n",mode,talk_request(c),c->busRead32(c,MENU_WORK),c->busRead32(c,COINS),c->busRead16(c,SCENE));
             capture(c,argv[2],"service-closed",mode);
-            if(talk_request(c)!=0||c->busRead32(c,COINS)!=coins||c->busRead16(c,SCENE)!=target)return 23;
+            if(talk_request(c)!=0||c->busRead32(c,MENU_WORK)!=before||c->busRead32(c,COINS)!=coins||c->busRead16(c,SCENE)!=target)return 23;
             puts("WALK,service-open-and-cancel-observed");
             c->deinit(c);return 0;
           }
