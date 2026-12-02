@@ -100,35 +100,30 @@ for n in range(FRAMES):
 from rear_battle_frames import apply_rear_frames
 indexed = apply_rear_frames(indexed, "kegare_slash", (5,))
 
-# Kegare's red irises are local edits to the indexed output, not changes to
-# the shared palette or to Mia's damage sprite. Coordinates are in the final
-# 64x64 frames after alignment. Guard the original index to catch art drift.
-# Each entry is (even frame, x, y, expected original index, red index).
-EYE_PIXELS = (
-    (0, 31, 18, 213, 47),
-    (0, 31, 19, 214, 90),
-    (2, 40, 26, 128, 47),
-    (4, 46, 32, 135, 47),
-    (4, 46, 33, 86, 46),
-    (6, 37, 21, 171, 90),
-    (6, 37, 22, 170, 47),
-    (10, 31, 16, 213, 47),
-    (10, 31, 17, 214, 90),
-    (0, 33, 18, 87, 46),
-    (2, 41, 26, 136, 89),
-    (4, 44, 35, 215, 89),
-    (4, 44, 36, 173, 46),
-    (6, 36, 21, 223, 45),
-    (6, 36, 22, 173, 89),
-    (10, 33, 16, 87, 46),
-)
-for frame, x, y, original, red in EYE_PIXELS:
-    # Slot 5 is the approved rear slash, not a duplicate of the attack.
-    for slot in (frame,) if frame == 4 else (frame, frame + 1):
-        pos = (x, slot * FRAME + y)
-        if indexed.getpixel(pos) not in (original, red):
-            raise ValueError(f"Kegare eye pixel moved: frame {slot}, {x}, {y}")
-        indexed.putpixel(pos, red)
+# Kegare uses a cool blue palette. Do not paint red irises back onto the
+# native indexed output. Remove the source art's magenta fabric accents
+# and overly pink highlights locally; keep warm skin shadows and gold trim.
+# Never modify basic.png, the source Mia frame, or the approved rear asset.
+ACCENT_REMAP = {
+    75: 73, 81: 80, 82: 122, 89: 95, 90: 96,
+    117: 116, 118: 122, 124: 123, 154: 158, 155: 159,
+    160: 159, 161: 165, 167: 166, 191: 194, 192: 195,
+}
+before = np.asarray(indexed).copy()
+result = before.copy()
+for old, new in ACCENT_REMAP.items():
+    result[before == old] = new
+assert np.array_equal(result == 0, before == 0), "Kegare transparency changed"
+assert np.array_equal(result[5 * FRAME:6 * FRAME], before[5 * FRAME:6 * FRAME]), "Kegare rear pose changed"
+assert not set(result.ravel()).intersection(set(ACCENT_REMAP) | {46, 47}), "Kegare red/magenta accent returned"
+indexed = Image.fromarray(result, "P")
+indexed.putpalette(palette)
+# Compare every indexed pixel against the checked-in corrected sheet before
+# writing: this catches source or generator drift (including red restoration).
+# Intentional future artwork revisions must update the reviewed sheet too.
+with Image.open(DEST) as reviewed:
+    if reviewed.size != indexed.size or reviewed.mode != "P" or reviewed.getpalette()[:672] != palette or reviewed.tobytes() != indexed.tobytes():
+        raise ValueError("Kegare generated pixels differ from the reviewed battle sheet")
 indexed.save(DEST, optimize=False)
 print(f"Rebuilt {DEST.relative_to(ROOT)}: {FRAMES} frames, "
       f"{len(set(indices[visible].tolist()))} colours from the shared palette")

@@ -228,6 +228,16 @@ def check_flags_and_quest_order() -> None:
     require(kegare_icon != mia and
             kegare_icon == (ROOT / "assets/kegare/mugshot_32.png").read_bytes(),
             "Kegare's icon must be her own supplied art")
+    # Kegare has an independent actor ID; never fall back to the default male voice.
+    speakers = read("games/tbs/src/overworld/fxdata.c")
+    require(re.search(r"\{95,\s*12,\s*0x00\}", speakers) is not None and
+            re.search(r"\{3,\s*12,\s*0x00\}", speakers) is not None and
+            "gSpeakerDefinitions[134]" in speakers and
+            "definitionIndex > 0x84" in read("games/tbs/src/overworld/overworld/speakers.c"),
+            "Kegare must resolve to Mia\'s native female voice")
+    plte = kegare_icon.find(b"PLTE")
+    require(plte >= 4 and kegare_icon[plte + 4 + 12 * 3:plte + 4 + 13 * 3] == bytes((72, 144, 208)),
+            "Kegare\'s iris palette must remain blue")
     portraits = read("games/tbs/src/window/window/messages.c")
     require("if (value == SPRITE_KEGARE)" in portraits and "return 128 + 55;" in portraits,
             "Kegare's independent sprite must select icon 71")
