@@ -64,7 +64,7 @@
 #define MUS_UMBRAL_RIFT 12
 /// Ashfall: Heart's optional Suhalla Desert battle.
 #define MUS_ASHFALL_HEART 13
-/// Ashfall: the optional "???" battle on the Road to Babi Lighthouse.
+/// Ashfall: the optional "???" battle outside Venus Lighthouse.
 #define MUS_ASHFALL_MYSTERY 14
 /// a song with no tracks: silence
 #define MUS_SILENCE 19

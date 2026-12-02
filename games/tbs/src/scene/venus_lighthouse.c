@@ -116,6 +116,8 @@
 #include "scene_ids.h"
 #include "map_grid.h"
 #include "map_grid_scroll.h"
+#include "actor.h"
+#include "field/encounter_zone.h"
 #include "scene.h"
 #include "flags.h"
 #include "songs.h"
@@ -302,8 +304,13 @@ enum VenusLighthouseEntryActorId {
   /// us?" His thoughts: "Was it Kraden?"
   /// ★ Named from the game: "Babi's soldiers are all Colosso victors..."
   /// (MsgVenusLighthouseBabisSoldiersAreAllColossoVictors)
-  ACTOR_SOLDIER_COLOSSO_VICTORS
+  ACTOR_SOLDIER_COLOSSO_VICTORS,
+  ACTOR_VENUS_MYSTERY_LEADER
 };
+
+// Flat, off the main path on the western exterior approach (map cell 4,15).
+enum { MYSTERY_X = 72, MYSTERY_Z = 248, MYSTERY_RETURN_Z = 264,
+       MB_VENUS_MYSTERY_TALK = 219 };
 
 /// VenusLighthouseGroundFloor's actors, numbering the rows of
 /// gVenusLighthouseGroundFloorActorTemplates after Garet's.
@@ -2716,6 +2723,228 @@ const struct Trigger *VenusLighthouse_GetTriggers(void) {
   return gVenusLighthouseGroundFloorTriggers;
 }
 
+/// The "???" commander's next message (with her own portrait).
+static void VenusLighthouse_MysterySays(void) {
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_BLACK);
+  Event_ShowMessageThenWait(ACTOR_VENUS_MYSTERY_LEADER, 0, 20);
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_BLACK);
+}
+
+/// Isaac's next message.
+static void VenusLighthouse_IsaacAnswers(void) {
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+}
+
+/// "???" outside Venus Lighthouse after Colosso.
+/// Talking starts her optional duel; defeat returns to the last Sanctum.
+static void VenusLighthouse_TalkToMysteryLeader(void) {
+  s32 othersKnown;
+  if (gSaveBlock.sceneId != (s32)&SceneId_VenusLighthouseEntry ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) == 0 ||
+      GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0)
+    return;
+  Event_Start();
+  // The Rift and the solo duel are independently optional.
+  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) != 0)
+    Event_SetMessageId(MsgDarkMysteryRiftRecognition);
+  else
+    Event_SetMessageId(MsgDarkMystery01);
+  VenusLighthouse_IsaacAnswers();
+  // The approved exchange is untouched; only unseen encounters branch.
+  Event_SetMessageId(MsgDarkMystery02);
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_IsaacAnswers();
+  if (GameFlag_Get(FLAG_DARK_HEART_MET) ||
+      GameFlag_Get(FLAG_DARK_HEART_BEATEN)) {
+    Event_SetMessageId(MsgDarkMystery04);
+    VenusLighthouse_MysterySays();
+    VenusLighthouse_IsaacAnswers();
+    VenusLighthouse_MysterySays();
+  } else {
+    Event_SetMessageId(MsgDarkMysteryHeartUnknown);
+    VenusLighthouse_MysterySays();
+    Event_SetMessageId(MsgDarkMysteryMatthewUnknown);
+    VenusLighthouse_IsaacAnswers();
+    Event_SetMessageId(MsgDarkMysteryHeartExplains);
+    VenusLighthouse_MysterySays();
+  }
+  Event_SetMessageId(MsgDarkMystery07);
+  VenusLighthouse_IsaacAnswers();
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_IsaacAnswers();
+  VenusLighthouse_MysterySays();
+  othersKnown = (GameFlag_Get(FLAG_DARK_KEGARE_MET) ||
+       GameFlag_Get(FLAG_DARK_KEGARE_WON)) &&
+      GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) &&
+      (GameFlag_Get(FLAG_DARK_SARAH_FOUGHT) ||
+       GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) ||
+       GameFlag_Get(FLAG_DARK_SARAH_TOLBI_FOUGHT) ||
+       GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT));
+  if (othersKnown)
+    Event_SetMessageId(MsgDarkMystery11);
+  else
+    Event_SetMessageId(MsgDarkMysteryOthersUnknown);
+  VenusLighthouse_MysterySays();
+  // Isaac asks about possible future encounters, not battles already won.
+  if (othersKnown)
+    Event_SetMessageId(MsgDarkMysteryIsaacSuspects);
+  else
+    Event_SetMessageId(MsgDarkMysteryIsaacUnknown);
+  VenusLighthouse_IsaacAnswers();
+  Event_SetMessageId(MsgDarkMystery12);
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_IsaacAnswers();
+  VenusLighthouse_MysterySays();
+  // Her bind: a thunderclap, the whole screen white and a jolt, then the
+  // white fades and the shake settles. Garet, Ivan and Mia are not on the
+  // map (only the leader walks the field); their lines say what she did, and
+  // the solo roster drives the actual duel.
+  Sound_PlaySong(SE_THUNDER_LOUD);
+  PaletteFade_SetTarget(RGB(31, 31, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(1);
+  MapGrid_SetShake(PIXELS(4), PIXELS(4), Q16_ONE);
+  WaitFrames(6);
+  PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(16);
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  MapGrid_WaitForShakeToSettle();
+  Event_WaitFrames(20);
+  Event_SetMessageId(MsgDarkMysteryGaretBound);
+  Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  VenusLighthouse_MysterySays();
+  // The mystery commander challenges Isaac alone. Keep the companions
+  // out of the battle, then restore them in the post-battle exterior event.
+  Party_RemoveMember(GARET);
+  Party_RemoveMember(IVAN);
+  Party_RemoveMember(MIA);
+  GameFlag_Set(FLAG_DARK_MYSTERY_PENDING);
+  gFieldWork->transition =
+      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+  // A win must return via the dedicated battle entrance; otherwise a stale
+  // pending flag can fire the victory dialogue during ordinary exploration.
+  // Defeat still goes to the last Sanctum for a normal retry.
+  Event_SetAfterBattleDestination((s32)&SceneId_VenusLighthouseEntry,
+                                  VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE);
+  Event_SetDefeatDestination(-1, -1);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 6);
+  // Keep her dedicated battle theme through the scripted party arrivals.
+  gSaveBlock.battleMusic = MUS_ASHFALL_MYSTERY;
+  Event_End();
+}
+
+/// Back from the "???" battle: after a win she answers Isaac's questions and
+/// is gone; after a defeat she waits.
+static void VenusLighthouse_MysteryLeaderAftermath(void) {
+  GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+  // Restore the full party before the victory scene or any return to control.
+  // Its friends joined the battle in the order they broke free (Mia first,
+  // battle/party_join.c), so all three are taken out and put back in the
+  // party's usual order.
+  Party_RemoveMember(GARET);
+  Party_RemoveMember(IVAN);
+  Party_RemoveMember(MIA);
+  Party_AddMember(GARET);
+  Party_AddMember(IVAN);
+  Party_AddMember(MIA);
+  Event_Start();
+  MapGrid_CenterOnFollowedPoint();
+  WaitFrames(1);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  if (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult == 999) {
+    // Release the fixed camera before player control returns.
+    FieldCamera_MoveTo(-1, -1, -1, 0);
+    Event_End();
+    return;
+  }
+  Event_SetMessageId(MsgDarkMystery15);
+  VenusLighthouse_IsaacAnswers();
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_IsaacAnswers();
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_IsaacAnswers();
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_MysterySays();
+  VenusLighthouse_MysterySays();
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER,
+                             SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(40);
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER,
+                             SPRITE_COLOR_HIDDEN);
+  Actor_GetById(ACTOR_VENUS_MYSTERY_LEADER)->collisionFlags = ACTOR_NOT_TARGETED;
+  MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), 0);
+  // The party responds once the commander has gone.
+  Event_SetMessageId(MsgDarkMysteryGaretAfter);
+  Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  VenusLighthouse_IsaacAnswers();
+  Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
+  Event_SetMessageId(MsgDarkMysteryMiaAfter);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgDarkMysteryIsaacAfter);
+  VenusLighthouse_IsaacAnswers();
+  GameFlag_Set(FLAG_DARK_MYSTERY_DONE);
+  // Release the fixed camera before player control returns.
+  FieldCamera_MoveTo(-1, -1, -1, 0);
+  Event_End();
+}
+
+/// Only the exterior's dedicated battle return may settle this optional duel.
+static void VenusLighthouse_SetupMystery(void) {
+  struct Actor *mystery;
+  if (!GameFlag_Get(FLAG_COLOSSO_OVER)) {
+    GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+    return;
+  }
+  mystery = Actor_GetById(ACTOR_VENUS_MYSTERY_LEADER);
+  if (mystery == 0)
+    return;
+  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
+    GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+    mystery->collisionFlags = ACTOR_NOT_TARGETED;
+    MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), 0);
+    Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_HIDDEN);
+    return;
+  }
+  // Re-anchor the normal NPC to actual exterior terrain, including old saves.
+  // Do not preserve the height or collision state of the off-map spawn.
+  mystery->layer = 0;
+  mystery->x.fixed = PIXELS(MYSTERY_X);
+  mystery->z.fixed = PIXELS(MYSTERY_Z);
+  mystery->groundHeight = MapGrid_GetTerrainHeight(0, mystery->x.fixed, mystery->z.fixed);
+  mystery->y.fixed = mystery->groundHeight;
+  mystery->homeX = MYSTERY_X;
+  mystery->homeZ = MYSTERY_Z;
+  mystery->targetX = ACTOR_NO_TARGET;
+  mystery->targetY = ACTOR_NO_TARGET;
+  mystery->targetZ = ACTOR_NO_TARGET;
+  mystery->velocityX = 0;
+  mystery->velocityY = 0;
+  mystery->velocityZ = 0;
+  mystery->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+  mystery->radius = 8;
+  mystery->collisionFlags = ACTOR_SOLID | ACTOR_NEAR_TALK;
+  mystery->paused = 0;
+  // A-button examine fallback, independent of NPC targeting; no step trigger.
+  MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), MB_VENUS_MYSTERY_TALK);
+  Actor_ConfigureSpriteColor(ACTOR_VENUS_MYSTERY_LEADER, SPRITE_COLOR_BLACK);
+  Actor_FaceDirection(ACTOR_VENUS_MYSTERY_LEADER, FACING_WEST, 0);
+  if (GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) &&
+      gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE &&
+      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999)
+    VenusLighthouse_MysteryLeaderAftermath();
+  else
+    GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+}
+
 /// Lays one of the scholars or soldiers the wanderers hurt on the ground
 /// (ANIM_HURT_LYING), drawn behind the backgrounds' fronts, still and
 /// without the lower two bits of its collision.
@@ -2774,8 +3003,6 @@ s32 VenusLighthouse_Initialize(void) {
   // Restore the scholars and soldiers outside and each interior puzzle by its
   // entrance.
   if (sceneId == (s32)&SceneId_VenusLighthouseEntry) {
-    if (gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE)
-      GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
     gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
     if (!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_ATTACK_TOLD))
       VenusLighthouse_LayDownHurtActor(ACTOR_SOLDIER_TELLING_OF_THE_ATTACK);
@@ -2789,6 +3016,7 @@ s32 VenusLighthouse_Initialize(void) {
     Actor_SetSpritePriority(ACTOR_SOLDIER_OPENED_DOOR, 2);
     VenusLighthouse_LayDownHurtActor(ACTOR_SOLDIER_HEADED_FOR_BABI);
     VenusLighthouse_LayDownHurtActor(ACTOR_SOLDIER_COLOSSO_VICTORS);
+    VenusLighthouse_SetupMystery();
   } else if (sceneId == (s32)&SceneId_VenusLighthouseGroundFloor) {
     switch (gSaveBlock.entrance) {
     case VENUS_LIGHTHOUSE_GROUND_FLOOR_FROM_VENUS_LIGHTHOUSE_ENTRY:
@@ -4374,7 +4602,7 @@ struct SceneEntrance gVenusLighthouseEntryEntrances[] = {
     { VENUS_LIGHTHOUSE_ENTRY_FROM_WORLD_MAP_WEST, CONDITION_ALWAYS, 40, 0, 264, FACING_EAST, 0, 0, 0, 512, 544, 0 },
     { VENUS_LIGHTHOUSE_ENTRY_FROM_VENUS_LIGHTHOUSE_GROUND_FLOOR, CONDITION_ALWAYS, 376, 0, 88, FACING_SOUTH, 0, 0, 0, 512, 544, 0 },
     { VENUS_LIGHTHOUSE_ENTRY_FROM_WORLD_MAP_EAST, CONDITION_ALWAYS, 488, 0, 424, FACING_WEST, 0, 0, 0, 512, 544, 0 },
-    { VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE, CONDITION_ALWAYS, 88, 0, 264, FACING_NORTH, 0, 0, 0, 512, 544, 0 },
+    { VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE, CONDITION_ALWAYS, MYSTERY_X, 0, MYSTERY_RETURN_Z, FACING_NORTH, 0, 0, 0, 512, 544, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -4623,6 +4851,8 @@ struct ActorTemplate gVenusLighthouseEntryActorTemplates[] = {
         PIXELS(416), 0, PIXELS(412), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(192), 0, PIXELS(364), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MYSTERY_LEADER, IF_FLAG_SET(FLAG_COLOSSO_OVER), MOVEMENT_TYPE_STAND,
+        PIXELS(MYSTERY_X), 0, PIXELS(MYSTERY_Z), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -4733,6 +4963,8 @@ struct ActorTemplate gVenusLighthouseFourthFloorActorTemplates[] = {
 };
 
 struct Trigger gVenusLighthouseEntryTriggers[] = {
+    { TRIGGER_TALK, ACTOR_VENUS_MYSTERY_LEADER, FLAG_DARK_MYSTERY_DONE, EVENT(VenusLighthouse_TalkToMysteryLeader) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_VENUS_MYSTERY_TALK, FLAG_DARK_MYSTERY_DONE, EVENT(VenusLighthouse_TalkToMysteryLeader) },
     { TRIGGER_EXIT, VENUS_LIGHTHOUSE_ENTRY_TO_WORLD_MAP_EAST, CONDITION_ALWAYS, VENUS_LIGHTHOUSE_ENTRY_TO_WORLD_MAP_EAST },
     { TRIGGER_EXIT, VENUS_LIGHTHOUSE_ENTRY_TO_VENUS_LIGHTHOUSE_GROUND_FLOOR, CONDITION_ALWAYS, VENUS_LIGHTHOUSE_ENTRY_TO_VENUS_LIGHTHOUSE_GROUND_FLOOR },
     { TRIGGER_EXIT, VENUS_LIGHTHOUSE_ENTRY_TO_WORLD_MAP_WEST, CONDITION_ALWAYS, VENUS_LIGHTHOUSE_ENTRY_TO_WORLD_MAP_WEST },

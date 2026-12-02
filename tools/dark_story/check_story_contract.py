@@ -345,27 +345,30 @@ def check_mystery_rescue_encounter() -> None:
     vale = scene("vale.c")
     venus = scene("venus_lighthouse.c")
     road = scene("babi_lighthouse.c")
-    approach = function(road, "BabiLighthouse_TalkToMysteryLeader")
-    aftermath = function(road, "BabiLighthouse_MysteryLeaderAftermath")
-    setup = function(road, "BabiLighthouse_SetupMystery")
+    approach = function(venus, "VenusLighthouse_TalkToMysteryLeader")
+    aftermath = function(venus, "VenusLighthouse_MysteryLeaderAftermath")
+    setup = function(venus, "VenusLighthouse_SetupMystery")
     require("Vale_TalkToMysteryLeader" not in vale and
             "ACTOR_MYSTERY_LEADER_AFTER_KALAY" not in vale and
-            "ACTOR_VENUS_MYSTERY_LEADER" not in venus,
-            "Mystery must no longer appear in Vale or Venus exterior")
-    require("TRIGGER_TALK, ACTOR_ROAD_MYSTERY, FLAG_DARK_MYSTERY_DONE" in road and
-            "ROAD_FROM_MYSTERY_BATTLE" in approach and
-            "SceneId_RoadToBabiLighthouse" in approach and
+            "ACTOR_ROAD_MYSTERY" not in road and
+            "BabiLighthouse_TalkToMysteryLeader" not in road,
+            "Mystery must only appear at Venus Lighthouse exterior")
+    require("TRIGGER_TALK, ACTOR_VENUS_MYSTERY_LEADER, FLAG_DARK_MYSTERY_DONE" in venus and
+            "EXAMINE_TRIGGER(EXAMINE_SILENT), MB_VENUS_MYSTERY_TALK, FLAG_DARK_MYSTERY_DONE" in venus and
+            "VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE" in approach and
+            "SceneId_VenusLighthouseEntry" in approach and
             "ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 6" in approach,
-            "Mystery must remain an optional post-Colosso road encounter")
-    require("gSaveBlock.entrance == ROAD_FROM_MYSTERY_BATTLE" in setup and
+            "Mystery must remain an optional post-Colosso exterior encounter with A-button fallback")
+    require("gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE" in setup and
             "gSaveBlock.sequenceResult > 0" in setup and "gSaveBlock.sequenceResult != 999" in setup,
-            "Only a genuine win at the dedicated road return may play the aftermath")
+            "Only a genuine win at the dedicated exterior return may play the aftermath")
     require("GameFlag_Get(FLAG_COLOSSO_OVER) == 0" in approach and
             "GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0" in approach,
             "Mystery cannot be challenged before Colosso or after victory")
-    require("TRIGGER_STEP, ACTOR_ROAD_MYSTERY" not in road,
+    require("TRIGGER_STEP, ACTOR_VENUS_MYSTERY_LEADER" not in venus and
+            "TRIGGER_STEP, MB_VENUS_MYSTERY_TALK" not in venus,
             "Mystery must not block the campaign route")
-    mystery_template = template(road, "gBabiLighthouse_RoadActorTemplates")
+    mystery_template = template(venus, "gVenusLighthouseEntryActorTemplates")
     require("SPRITE_MYSTERY_LEADER, IF_FLAG_SET(FLAG_COLOSSO_OVER)" in mystery_template and
             "PIXELS(MYSTERY_X), 0, PIXELS(MYSTERY_Z)" in mystery_template,
             "Mystery must spawn on-map with her independent sprite after Colosso")
@@ -376,12 +379,17 @@ def check_mystery_rescue_encounter() -> None:
         "mystery->collisionFlags = ACTOR_SOLID | ACTOR_NEAR_TALK",
         "mystery->collisionFlags = ACTOR_NOT_TARGETED",
         "SPRITE_COLOR_HIDDEN",
+        "MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), MB_VENUS_MYSTERY_TALK)",
     )), "Mystery must be grounded, solid and talkable until beaten")
-    require("Actor_SetPosition(ACTOR_ROAD_MYSTERY" not in setup and
-            "ACTOR_NOT_TARGETED" in aftermath,
-            "Do not move Mystery from off-map terrain; disable targeting after victory")
+    require("Actor_SetPosition(ACTOR_VENUS_MYSTERY_LEADER" not in setup and
+            "ACTOR_NOT_TARGETED" in aftermath and
+            "MapGrid_SetMetatileBehaviorAt(0, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z), 0)" in aftermath,
+            "Disable targeting and map fallback after victory")
     require("gSaveBlock.battleMusic = MUS_ASHFALL_MYSTERY;" in approach,
             "Mystery must use her approved dedicated battle music")
+    map_rows = read("games/tbs/src/map/venus_entrance/map.txt").splitlines()
+    require(map_rows[16].split()[4] == "70" and map_rows[17].split()[4] == "409a",
+            "Mystery spawn and return cells must remain flat and free of existing events")
     require(all(x in approach for x in ("FLAG_DARK_HEART_MET", "FLAG_DARK_HEART_BEATEN",
             "FLAG_DARK_KEGARE_MET", "FLAG_DARK_KEGARE_WON", "MsgDarkMystery04",
             "MsgDarkMysteryHeartUnknown", "MsgDarkMysteryMatthewUnknown", "MsgDarkMysteryHeartExplains",

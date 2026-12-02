@@ -31,6 +31,50 @@ def emit_bytes(data):
             for i in range(0, len(data), 16)]
 
 
+# Stock Saturos/Fusion Dragon use initial track VOL values around 47-100,
+# with emphatic notes often at velocity 100-127. The audition's melodic
+# tracks were much quieter (VOL 26-59 and velocity commonly 40-75).
+# Keep bass and percussion relatively restrained; do not change global SFX.
+BATTLE_VOLUMES = {
+    'sound_ashfall_heart': (100, 65, 76, 52, 88, 86, 96, 100, 74),
+    'sound_ashfall_mystery': (100, 62, 90, 42, 88, 84, 94, 96, 88),
+}
+VELOCITY_PERCENT = (125, 120, 120, 100, 115, 115, 112, 112, 120)
+
+
+def master_track(data, symbol, index):
+    """Adjust only VOL/velocity operands; preserve all timing and note keys."""
+    out = bytearray(data)
+    pos = 0
+    volumes = 0
+    while pos < len(out):
+        op = out[pos]
+        pos += 1
+        if 0x81 <= op <= 0xb0:
+            continue
+        if op in (0xbc, 0xbb, 0xbd, 0xbe, 0xbf):
+            require(pos < len(out) and out[pos] < 128, 'control operand')
+            if op == 0xbe:
+                out[pos] = BATTLE_VOLUMES[symbol][index]
+                volumes += 1
+            pos += 1
+        elif op >= 0xd0 or op == 0xcf:
+            require(pos+1 < len(out) and out[pos] < 128 and out[pos+1] < 128,
+                    'explicit note operands')
+            vel = out[pos+1]
+            out[pos+1] = min(127, (vel * VELOCITY_PERCENT[index] + 50) // 100)
+            pos += 2
+            if op >= 0xd0 and pos < len(out) and out[pos] < 128:
+                pos += 1
+        elif op == 0xce:
+            require(pos < len(out) and out[pos] < 128, 'tie end key')
+            pos += 1
+        else:
+            raise ValueError(f'unexpected approved track command {op:02x}')
+    require(volumes == 1 and len(out) == len(data), 'one static volume per track')
+    return bytes(out)
+
+
 def emit_song(patch, symbol, expected_size):
     require(patch[:5] == b'PATCH' and patch[-3:] == b'EOF', 'IPS envelope')
     records = []
@@ -61,7 +105,7 @@ def emit_song(patch, symbol, expected_size):
         block = data[start:end]
         jump = block.rfind(tail)
         require(jump >= 0 and len(block)-jump-len(tail) < 4 and not any(block[jump+len(tail):]), 'loop relocation')
-        lines += ['\t.balign 4', label+':'] + emit_bytes(block[:jump])
+        lines += ['\t.balign 4', label+':'] + emit_bytes(master_track(block[:jump], symbol, i))
         lines += ['\t.byte 0xb2', '\t.4byte '+label, '\t.byte 0xb1']
     lines += ['\t.balign 4', '\t.global '+symbol, symbol+':', '\t.byte 9, 0, 0, 178', '\t.4byte Sound_BgmVoices']
     lines += ['\t.4byte '+f'{symbol}_track_{i}' for i in range(9)]
