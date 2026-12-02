@@ -62,6 +62,10 @@
 /// Field music of the Umbral Rift (Golden Sun: Ashfall): an original piece,
 /// tools/music/compose_umbral_rift.py.
 #define MUS_UMBRAL_RIFT 12
+/// Ashfall: Heart's optional Suhalla Desert battle.
+#define MUS_ASHFALL_HEART 13
+/// Ashfall: the optional "???" battle on the Road to Babi Lighthouse.
+#define MUS_ASHFALL_MYSTERY 14
 /// a song with no tracks: silence
 #define MUS_SILENCE 19
 /// Field music of Sol Sanctum until the eruption (FLAG_SOL_SANCTUM_ERUPTED).

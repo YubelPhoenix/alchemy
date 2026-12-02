@@ -875,6 +875,7 @@ static void SuhallaDesert_TalkToHeart(void) {
   Event_SetDefeatDestination(-1, -1);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 3);
+  gSaveBlock.battleMusic = MUS_ASHFALL_HEART;
   Event_End();
 }
 

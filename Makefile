@@ -230,6 +230,11 @@ UMBRAL_MIDI := games/tbs/sound/songs/mus_umbral_rift.mid
 $(UMBRAL_MIDI): tools/music/compose_umbral_rift.py tools/music/install_umbral_rift_music.py
 	python3 tools/music/install_umbral_rift_music.py
 $(BUILD)/deps.mk: $(UMBRAL_MIDI)
+# Generate the approved native antagonist themes with symbolic relocations.
+ANTAGONIST_MUSIC := games/tbs/sound/songs/mus_ashfall_antagonists.s
+$(ANTAGONIST_MUSIC): tools/music/install_antagonist_themes.py tools/music-auditions/build_auditions.py
+	python3 tools/music/install_antagonist_themes.py
+$(BUILD)/deps.mk: $(ANTAGONIST_MUSIC)
 endif
 
 $(BUILD)/deps.mk: $(BUILD)/objects.mk $(SCANINC) $(SRCS)

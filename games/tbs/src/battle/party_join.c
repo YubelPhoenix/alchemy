@@ -586,7 +586,8 @@ void PartyJoin_RunRoundEnd(void) {
         sinceArrival >= GARET_LATEST_ROUNDS) {
       battle->joinStage = JOIN_GARET;
       if (PartyJoin_Arrive(GARET, ELEMENT_MARS, GLOOM_GARET, BREAK_FORCE, 0)) {
-        if (gSaveBlock.battleMusic != FULL_PARTY_SONG)
+        if (gSaveBlock.battleMusic != MUS_ASHFALL_MYSTERY &&
+            gSaveBlock.battleMusic != FULL_PARTY_SONG)
           Sound_PlaySongFar(FULL_PARTY_SONG);
         PartyJoin_Say(MsgPartyJoinGaretArrives);
         PartyJoin_Say(MsgPartyJoinGaretArrives2);
