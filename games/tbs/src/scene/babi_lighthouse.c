@@ -1464,7 +1464,7 @@ static void BabiLighthouse_MysteryLeaderAftermath(void) {
   Event_WaitFrames(40);
   Actor_ConfigureSpriteColor(ACTOR_ROAD_MYSTERY,
                              SPRITE_COLOR_HIDDEN);
-  Actor_SetPosition(ACTOR_ROAD_MYSTERY, PIXELS(-64), PIXELS(-64));
+  Actor_GetById(ACTOR_ROAD_MYSTERY)->collisionFlags = ACTOR_NOT_TARGETED;
   // The party responds once the commander has gone.
   Event_SetMessageId(MsgDarkMysteryGaretAfter);
   Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
@@ -1485,12 +1485,39 @@ static void BabiLighthouse_MysteryLeaderAftermath(void) {
 
 /// Only the road's dedicated battle return may settle this optional duel.
 static void BabiLighthouse_SetupMystery(void) {
-  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) ||
-      !GameFlag_Get(FLAG_COLOSSO_OVER)) {
+  struct Actor *mystery;
+  if (!GameFlag_Get(FLAG_COLOSSO_OVER)) {
     GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
     return;
   }
-  Actor_SetPosition(ACTOR_ROAD_MYSTERY, PIXELS(MYSTERY_X), PIXELS(MYSTERY_Z));
+  mystery = Actor_GetById(ACTOR_ROAD_MYSTERY);
+  if (mystery == 0)
+    return;
+  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
+    GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+    mystery->collisionFlags = ACTOR_NOT_TARGETED;
+    Actor_ConfigureSpriteColor(ACTOR_ROAD_MYSTERY, SPRITE_COLOR_HIDDEN);
+    return;
+  }
+  // Re-anchor the normal NPC to actual road terrain, including old saves.
+  // Do not preserve the height or collision state of the off-map spawn.
+  mystery->layer = 0;
+  mystery->x.fixed = PIXELS(MYSTERY_X);
+  mystery->z.fixed = PIXELS(MYSTERY_Z);
+  mystery->groundHeight = MapGrid_GetTerrainHeight(0, mystery->x.fixed, mystery->z.fixed);
+  mystery->y.fixed = mystery->groundHeight;
+  mystery->homeX = MYSTERY_X;
+  mystery->homeZ = MYSTERY_Z;
+  mystery->targetX = ACTOR_NO_TARGET;
+  mystery->targetY = ACTOR_NO_TARGET;
+  mystery->targetZ = ACTOR_NO_TARGET;
+  mystery->velocityX = 0;
+  mystery->velocityY = 0;
+  mystery->velocityZ = 0;
+  mystery->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+  mystery->radius = 8;
+  mystery->collisionFlags = ACTOR_SOLID | ACTOR_NEAR_TALK;
+  mystery->paused = 0;
   Actor_ConfigureSpriteColor(ACTOR_ROAD_MYSTERY, SPRITE_COLOR_BLACK);
   Actor_FaceDirection(ACTOR_ROAD_MYSTERY, FACING_WEST, 0);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) &&
@@ -2012,8 +2039,8 @@ struct ActorTemplate gBabiLighthouse_RoadActorTemplates[] = {
         TALK_FACING_PARTY, 0},
     {SPRITE_SPIRAL_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(376), 0, PIXELS(216), FACING_SOUTH,
         TALK_FACING_PARTY, 0},
-    {SPRITE_MYSTERY_LEADER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-     PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_PARTY, 0},
+    {SPRITE_MYSTERY_LEADER, IF_FLAG_SET(FLAG_COLOSSO_OVER), MOVEMENT_TYPE_STAND,
+     PIXELS(MYSTERY_X), 0, PIXELS(MYSTERY_Z), FACING_WEST, TALK_FACING_PARTY, 0},
     {SCENE_TABLE_END},
 };
 

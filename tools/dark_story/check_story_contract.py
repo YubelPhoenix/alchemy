@@ -365,9 +365,23 @@ def check_mystery_rescue_encounter() -> None:
             "Mystery cannot be challenged before Colosso or after victory")
     require("TRIGGER_STEP, ACTOR_ROAD_MYSTERY" not in road,
             "Mystery must not block the campaign route")
-    require("SPRITE_MYSTERY_LEADER, CONDITION_ALWAYS" in
-            template(road, "gBabiLighthouse_RoadActorTemplates"),
-            "Mystery must use her independent field sprite and portrait")
+    mystery_template = template(road, "gBabiLighthouse_RoadActorTemplates")
+    require("SPRITE_MYSTERY_LEADER, IF_FLAG_SET(FLAG_COLOSSO_OVER)" in mystery_template and
+            "PIXELS(MYSTERY_X), 0, PIXELS(MYSTERY_Z)" in mystery_template,
+            "Mystery must spawn on-map with her independent sprite after Colosso")
+    require(all(anchor in setup for anchor in (
+        "mystery->layer = 0",
+        "MapGrid_GetTerrainHeight(0, mystery->x.fixed, mystery->z.fixed)",
+        "mystery->y.fixed = mystery->groundHeight",
+        "mystery->collisionFlags = ACTOR_SOLID | ACTOR_NEAR_TALK",
+        "mystery->collisionFlags = ACTOR_NOT_TARGETED",
+        "SPRITE_COLOR_HIDDEN",
+    )), "Mystery must be grounded, solid and talkable until beaten")
+    require("Actor_SetPosition(ACTOR_ROAD_MYSTERY" not in setup and
+            "ACTOR_NOT_TARGETED" in aftermath,
+            "Do not move Mystery from off-map terrain; disable targeting after victory")
+    require("gSaveBlock.battleMusic = MUS_ASHFALL_MYSTERY;" in approach,
+            "Mystery must use her approved dedicated battle music")
     require(all(x in approach for x in ("FLAG_DARK_HEART_MET", "FLAG_DARK_HEART_BEATEN",
             "FLAG_DARK_KEGARE_MET", "FLAG_DARK_KEGARE_WON", "MsgDarkMystery04",
             "MsgDarkMysteryHeartUnknown", "MsgDarkMysteryMatthewUnknown", "MsgDarkMysteryHeartExplains",
