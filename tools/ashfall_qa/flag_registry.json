@@ -1,8 +1,734 @@
 {
- "allocations": {},
+ "allocations": {
+  "0x884": {
+   "name": "FLAG_DARK_WATCHER_SANCTUM_CORRIDOR",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x885": {
+   "name": "FLAG_DARK_WATCHER_VAULT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x886": {
+   "name": "FLAG_DARK_WATCHER_SANCTUM_STATUE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x888": {
+   "name": "FLAG_DARK_MENARDI_DUEL_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x889": {
+   "name": "FLAG_DARK_MIA_SOLO",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x88a": {
+   "name": "FLAG_DARK_MIA_THIEVES_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x88b": {
+   "name": "FLAG_DARK_MIA_THIEVES_ACTIVE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x88d": {
+   "name": "FLAG_DARK_ASH_JENNA_TOLBI",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8b6": {
+   "name": "FLAG_DARK_KEGARE_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8b7": {
+   "name": "FLAG_DARK_KEGARE_BEATEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8ea": {
+   "name": "FLAG_DARK_KEGARE_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e9": {
+   "name": "FLAG_DARK_KEGARE_WON",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8b8": {
+   "name": "FLAG_DARK_ASH_JENNA_LAMAKAN_HERE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8b9": {
+   "name": "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa00": {
+   "name": "FLAG_DARK_HEART_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa01": {
+   "name": "FLAG_DARK_HEART_BEATEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa02": {
+   "name": "FLAG_DARK_HEART_SPEAKING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa04": {
+   "name": "FLAG_DARK_MANTICORE_RETURN_SEEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa05": {
+   "name": "FLAG_DARK_MIA_REUNITED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa07": {
+   "name": "FLAG_DARK_FINALE_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa0a": {
+   "name": "FLAG_DARK_ASH_JENNA_LALIVERO",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e1": {
+   "name": "FLAG_DARK_ASH_VALE_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e2": {
+   "name": "FLAG_DARK_ASH_GATE_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e3": {
+   "name": "FLAG_DARK_ASH_VALE_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e0": {
+   "name": "FLAG_DARK_ASH_JENNA_SPEAKING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e4": {
+   "name": "FLAG_DARK_ASH_GATE_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e5": {
+   "name": "FLAG_DARK_SARAH_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e6": {
+   "name": "FLAG_DARK_SARAH_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e7": {
+   "name": "FLAG_DARK_SARAH_SPEAKING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8e8": {
+   "name": "FLAG_DARK_SARAH_STAGE_BIT0",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8eb": {
+   "name": "FLAG_DARK_SARAH_STAGE_BIT1",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8ec": {
+   "name": "FLAG_DARK_SARAH_VAULT_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8ed": {
+   "name": "FLAG_DARK_SARAH_TOLBI_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8ee": {
+   "name": "FLAG_DARK_SARAH_LALIVERO_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa0b": {
+   "name": "FLAG_DARK_MYSTERY_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8db": {
+   "name": "FLAG_DARK_MYSTERY_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa0c": {
+   "name": "FLAG_DARK_RIFT_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa0d": {
+   "name": "FLAG_DARK_KEGARE_SPEAKING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa0e": {
+   "name": "FLAG_DARK_HEART_MET",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa0f": {
+   "name": "FLAG_DARK_KEGARE_MET",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8dc": {
+   "name": "FLAG_DARK_RIFT_BEATEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8dd": {
+   "name": "FLAG_DARK_RIFT_SEAL_LIT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8de": {
+   "name": "FLAG_DARK_RIFT_PAIR_FOUNTAIN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8df": {
+   "name": "FLAG_DARK_RIFT_PAIR_MAZE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8f1": {
+   "name": "FLAG_DARK_RIFT_PAIR_MEMORY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8ef": {
+   "name": "FLAG_DARK_RIFT_SHORTCUT_OPEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8f2": {
+   "name": "FLAG_DARK_RIFT_ANCHOR_SEALED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8f3": {
+   "name": "FLAG_DARK_RIFT_CAUSEWAY_SEEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8f4": {
+   "name": "FLAG_DARK_RIFT_GATE_SEEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8f5": {
+   "name": "FLAG_DARK_RIFT_BEACON_SEEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8f6": {
+   "name": "FLAG_DARK_RIFT_BEACON_CROSSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8f8": {
+   "name": "FLAG_DARK_RIFT_RITUAL_SEEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x8f9": {
+   "name": "FLAG_CHEST_UMBRAL_RITUAL",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x918": {
+   "name": "FLAG_DARK_RIFT_KARIS_FOUGHT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x919": {
+   "name": "FLAG_DARK_RIFT_KARIS_BEATEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x91a": {
+   "name": "FLAG_DARK_WRAITH_SPEAKING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x91b": {
+   "name": "FLAG_DARK_ATROPOS_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0x91c": {
+   "name": "FLAG_DARK_ATROPOS_BEATEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa11": {
+   "name": "FLAG_ALDERWATCH_AJA_INTRO_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa12": {
+   "name": "FLAG_ALDERWATCH_BLANKET_ACCEPTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa13": {
+   "name": "FLAG_ALDERWATCH_BLANKET_DELIVERED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa14": {
+   "name": "FLAG_ALDERWATCH_BLANKET_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa15": {
+   "name": "FLAG_ALDERWATCH_ROADS_ACCEPTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa16": {
+   "name": "FLAG_ALDERWATCH_ROADS_RIDGE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa17": {
+   "name": "FLAG_ALDERWATCH_ROADS_RIVER",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa18": {
+   "name": "FLAG_ALDERWATCH_ROADS_PATH",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa19": {
+   "name": "FLAG_ALDERWATCH_ROADS_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa1a": {
+   "name": "FLAG_WEYARD_AJA_SUPPLY_WITNESSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa1b": {
+   "name": "FLAG_WEYARD_AJA_COMMAND_WITNESSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa1c": {
+   "name": "FLAG_WEYARD_MIA_DOUBLE_WITNESSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa1d": {
+   "name": "FLAG_WEYARD_AJA_EXECUTION_WITNESSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa1e": {
+   "name": "FLAG_WEYARD_KEGARE_ALTIN_WITNESSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa1f": {
+   "name": "FLAG_WEYARD_HEART_MAP_WITNESSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa20": {
+   "name": "FLAG_WEYARD_ASH_EARLY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa21": {
+   "name": "FLAG_WEYARD_KEGARE_EARLY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa22": {
+   "name": "FLAG_WEYARD_PAIR_EARLY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa23": {
+   "name": "FLAG_WEYARD_PAIR_KALAY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa24": {
+   "name": "FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa25": {
+   "name": "FLAG_WEYARD_SARAH_KALAY_NOTICE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa26": {
+   "name": "FLAG_WEYARD_PAIR_SURVEY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa27": {
+   "name": "FLAG_WEYARD_TUNNEL_SURVEY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa28": {
+   "name": "FLAG_WEYARD_GATE_HERB_GIVEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa29": {
+   "name": "FLAG_WEYARD_TUNNEL_DISTURBANCE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa2a": {
+   "name": "FLAG_WEYARD_SARAH_LALIVERO_RELIEF",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa2b": {
+   "name": "FLAG_WEYARD_KEGARE_LALIVERO_TRUST",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa2c": {
+   "name": "FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa2d": {
+   "name": "FLAG_WEYARD_FRAGMENT_WITNESSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa2e": {
+   "name": "FLAG_WEYARD_HEART_RETURN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa2f": {
+   "name": "FLAG_WEYARD_KALAY_LIST_PRIVACY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa30": {
+   "name": "FLAG_WEYARD_ALTIN_MEDICINE_REPLACED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa31": {
+   "name": "FLAG_WEYARD_SURVEY_CHEST",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa32": {
+   "name": "FLAG_WEYARD_ASH_WARNING_ACCEPTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa33": {
+   "name": "FLAG_WEYARD_ASH_WARNING_DELIVERED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa34": {
+   "name": "FLAG_WEYARD_KEGARE_NAME_SHARED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa35": {
+   "name": "FLAG_WEYARD_PAIR_BREAK",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa36": {
+   "name": "FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa37": {
+   "name": "FLAG_WEYARD_AJA_ACCOUNT_RESOLVED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa38": {
+   "name": "FLAG_WEYARD_AJA_ACCOUNT_RETURNED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa39": {
+   "name": "FLAG_WEYARD_AJA_DOCKS_WITNESSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa3a": {
+   "name": "FLAG_WEYARD_ASH_CACHE_HINT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa3b": {
+   "name": "FLAG_WEYARD_ASH_CACHE_FOUND",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa3c": {
+   "name": "FLAG_WEYARD_ASH_CACHE_CLOSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa3d": {
+   "name": "FLAG_WEYARD_AJA_MCCOY_DEPARTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa3e": {
+   "name": "FLAG_WEYARD_AJA_MCCOY_WARNED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa3f": {
+   "name": "FLAG_WEYARD_KEGARE_XIAN_RELIEF",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa40": {
+   "name": "FLAG_WEYARD_SARAH_IMIL_SHELTER",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa41": {
+   "name": "FLAG_WEYARD_ALDERWATCH_AJA_REPORT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa42": {
+   "name": "FLAG_WEYARD_LALIVERO_ORDER_REQUEST",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa43": {
+   "name": "FLAG_WEYARD_LALIVERO_ORDER_COPY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa44": {
+   "name": "FLAG_WEYARD_LALIVERO_ORDER_WITNESS",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa45": {
+   "name": "FLAG_WEYARD_LALIVERO_ORDER_REVOKED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa46": {
+   "name": "FLAG_WEYARD_ASH_AMBUSH_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa47": {
+   "name": "FLAG_WEYARD_ALTIN_FOOD_ACCEPTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa48": {
+   "name": "FLAG_WEYARD_ALTIN_FOOD_ELDER",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa49": {
+   "name": "FLAG_WEYARD_ALTIN_FOOD_WORKERS",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa4a": {
+   "name": "FLAG_WEYARD_SARAH_TRAVELER_DEPARTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa4b": {
+   "name": "FLAG_WEYARD_SARAH_TRAVELER_LEAD",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa4c": {
+   "name": "FLAG_WEYARD_SARAH_TRAVELER_REUNITED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa4d": {
+   "name": "FLAG_ALDERWATCH_AJA_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa4e": {
+   "name": "FLAG_WEYARD_ASH_AMBUSH_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa4f": {
+   "name": "FLAG_SURVEY_WINCH_RELEASED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa50": {
+   "name": "FLAG_SURVEY_WINCH_OPEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa51": {
+   "name": "FLAG_SURVEY_GOLEM_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa52": {
+   "name": "FLAG_SURVEY_GOLEM_BEATEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa53": {
+   "name": "FLAG_SURVEY_GOLEM_CHEST",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa54": {
+   "name": "FLAG_WEYARD_SARAH_REUNION_REPORTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa55": {
+   "name": "FLAG_WEYARD_ALTIN_FOOD_VIAL",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa56": {
+   "name": "FLAG_WEYARD_ASH_TESTIMONY_AGREED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa57": {
+   "name": "FLAG_WEYARD_ASH_TESTIMONY_REPORTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa58": {
+   "name": "FLAG_WEYARD_SURVEY_RECORD_READ",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa59": {
+   "name": "FLAG_WEYARD_SURVEY_REPORT_ACCEPTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa5a": {
+   "name": "FLAG_WEYARD_SURVEY_REPORT_DELIVERED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa5b": {
+   "name": "FLAG_WEYARD_SARAH_LIST_REQUEST",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa5c": {
+   "name": "FLAG_WEYARD_SARAH_LIST_VERIFIED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa5d": {
+   "name": "FLAG_WEYARD_SARAH_LIST_CLOSED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa5e": {
+   "name": "FLAG_WEYARD_FRAGMENT_INQUIRY_DONE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa5f": {
+   "name": "FLAG_WEYARD_FRAGMENT_PUBLIC_COPY",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa60": {
+   "name": "FLAG_WEYARD_ALTIN_SHOP_HOLD",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa61": {
+   "name": "FLAG_WEYARD_ALTIN_SHOP_CLEARED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa62": {
+   "name": "FLAG_WEYARD_GATE_DRESSINGS_REQUEST",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa63": {
+   "name": "FLAG_WEYARD_GATE_DRESSINGS_COLLECTED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa64": {
+   "name": "FLAG_WEYARD_GATE_DRESSINGS_DELIVERED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa65": {
+   "name": "FLAG_WEYARD_FUCHIN_APE_INCIDENT",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa66": {
+   "name": "FLAG_WEYARD_FUCHIN_APE_PENDING",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa67": {
+   "name": "FLAG_WEYARD_FUCHIN_APE_RESOLVED",
+   "owner": "Ashfall",
+   "state": "registered"
+  }
+ },
  "existing_unnamed": {
   "0x0": {
-   "note": "",
+   "note": "Existing numeric actor condition; retained as engine/party bit 0, not a free story flag. Sources include native actor tables; setter provenance not established.",
    "sources": [
     "games/tbs/src/scene/alderwatch_actor_tables.inc",
     "games/tbs/src/scene/altin.c",
@@ -21,316 +747,322 @@
     "games/tbs/src/scene/sol_sanctum_entrance.c",
     "games/tbs/src/scene/tunnel_ruins.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x1": {
-   "note": "",
+   "note": "Battle Arena Garet membership condition; Survey sanctuary scanner also reports this value. Preserve party bit, not a story allocation.",
    "sources": [
     "games/tbs/src/menu/battle_arena.c",
     "games/tbs/src/scene/survey_sanctuary_scene.inc"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x132": {
-   "note": "",
+   "note": "event_commands/script.c clears this engine flag via GameFlag_ClearFar; setter unknown.",
    "sources": [
     "games/tbs/src/overworld/event_commands/script.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x169": {
-   "note": "",
+   "note": "battle/battle/encounter.c sets this engine flag via GameFlag_SetFar.",
    "sources": [
     "games/tbs/src/battle/battle/encounter.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x1b7": {
-   "note": "",
+   "note": "Suhalla Desert reads this engine flag; setter not verified.",
    "sources": [
     "games/tbs/src/scene/suhalla_desert.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x2": {
-   "note": "",
+   "note": "Battle Arena Ivan membership condition (IF_FLAG_SET). Preserve native party bit.",
    "sources": [
     "games/tbs/src/menu/battle_arena.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x3": {
-   "note": "",
+   "note": "Battle Arena Mia membership condition (IF_FLAG_SET). Preserve native party bit.",
    "sources": [
     "games/tbs/src/menu/battle_arena.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x31": {
-   "note": "",
+   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
    "sources": [
     "games/tbs/src/scene/kolima.c"
    ],
    "status": "unreviewed"
   },
   "0x34": {
-   "note": "",
+   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
    "sources": [
     "games/tbs/src/scene/vault_revisit.c"
    ],
    "status": "unreviewed"
   },
   "0x35": {
-   "note": "",
+   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
    "sources": [
     "games/tbs/src/scene/kalay_tolbi_docks.c"
    ],
    "status": "unreviewed"
   },
   "0x44": {
-   "note": "",
+   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
    "sources": [
     "games/tbs/src/debug/rooms.c"
    ],
    "status": "unreviewed"
   },
   "0x5": {
-   "note": "",
+   "note": "Battle Arena Jenna membership condition (IF_FLAG_SET). Preserve native party bit.",
    "sources": [
     "games/tbs/src/menu/battle_arena.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x58": {
-   "note": "",
+   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
    "sources": [
     "games/tbs/src/debug/rooms.c"
    ],
    "status": "unreviewed"
   },
   "0x6c": {
-   "note": "",
+   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
    "sources": [
     "games/tbs/src/debug/rooms.c"
    ],
    "status": "unreviewed"
   },
   "0x84d": {
-   "note": "",
+   "note": "McCoy palace reads this legacy flag; setter not verified.",
    "sources": [
     "games/tbs/src/scene/mccoy_palace.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x85c": {
-   "note": "",
+   "note": "World map sets this legacy flag via GameFlag_Set.",
    "sources": [
     "games/tbs/src/scene/world_map.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x9a3": {
-   "note": "",
+   "note": "GondowanCave_LeaveToWorldMapEast clears this legacy bit under FLAG_SCENE_TEMP_04; semantic meaning and reachability unproven.",
    "sources": [
     "games/tbs/src/scene/gondowan_cave.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x9a4": {
-   "note": "",
+   "note": "GondowanCave_LeaveToWorldMapEast clears and sets this legacy bit under FLAG_SCENE_TEMP_04; semantic meaning unproven.",
    "sources": [
     "games/tbs/src/scene/gondowan_cave.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x9a6": {
-   "note": "",
+   "note": "GondowanCave_LeaveToWorldMapEast clears this legacy bit under FLAG_SCENE_TEMP_04; named by location and numeric identity, no claimed meaning.",
    "sources": [
     "games/tbs/src/scene/gondowan_cave.c"
    ],
-   "status": "unreviewed"
+   "status": "named"
   },
   "0xef1": {
-   "note": "",
+   "note": "Imil/Fuchin Falls native chest trigger FIND_MIMIC | 1; handled by native examine logic. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/imil_fuchin_falls.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf00": {
-   "note": "",
+   "note": "Kolima forest floodgate chest: Fur Coat. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/kolima_forest_floodgate.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf26": {
-   "note": "",
+   "note": "Imil interior chest: Empty Bottle. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf28": {
-   "note": "",
+   "note": "Goma cave stream chest: Power Bread. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/goma_cave_stream.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf4f": {
-   "note": "",
+   "note": "Goma cave pillar chest: Lucky Medal. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/goma_cave_pillar.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf50": {
-   "note": "",
+   "note": "Bilibin jar: Herb. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/bilibin.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf51": {
-   "note": "",
+   "note": "Bilibin jar: 5 coins. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/bilibin.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf52": {
-   "note": "",
+   "note": "Bilibin interior barrel: Antidote. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/cottage_rooms_c.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf53": {
-   "note": "",
+   "note": "Bilibin interior bed: Sleep Bomb. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/cottage_rooms_c.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf54": {
-   "note": "",
+   "note": "Bilibin interior barrel: Hard Nut. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/cottage_rooms_c.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf57": {
-   "note": "",
+   "note": "Kolima jar: Apple. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/kolima.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf58": {
-   "note": "",
+   "note": "Kolima jar: Herb. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/kolima.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf59": {
-   "note": "",
+   "note": "Log rooms C jar: Lucky Medal. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/log_rooms_c.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf5a": {
-   "note": "",
+   "note": "Log rooms C barrel: 7 coins. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/log_rooms_c.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf5b": {
-   "note": "",
+   "note": "Tree rooms chest: Healing Ring. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/tree_rooms.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf5c": {
-   "note": "",
+   "note": "Tree rooms chest: Nut. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/tree_rooms.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf5d": {
-   "note": "",
+   "note": "Bilibin cave chest: Elven Rapier. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/bilibin_cave.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf5e": {
-   "note": "",
+   "note": "Bilibin cave chest: Vial. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/bilibin_cave.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf5f": {
-   "note": "",
+   "note": "Imil jar: 9 coins. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf60": {
-   "note": "",
+   "note": "Imil chest: Vial. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf61": {
-   "note": "",
+   "note": "Imil grave: Lucky Medal. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf62": {
-   "note": "",
+   "note": "Imil barrel: Sleep Bomb. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf63": {
-   "note": "",
+   "note": "Imil oven: Lucky Pepper. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xf6b": {
-   "note": "",
+   "note": "Imil/Fuchin Falls chest: Arctic Blade. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/imil_fuchin_falls.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xfc6": {
-   "note": "",
+   "note": "Bilibin cave chest: Psy Crystal. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/bilibin_cave.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0xfc7": {
-   "note": "",
+   "note": "Bilibin cave chest: Water of Life. Collection uses native examine/treasure state; retain original bit.",
    "sources": [
     "games/tbs/src/scene/bilibin_cave.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
+  }
+ },
+ "ownership_mappings": {
+  "0x9a6": {
+   "name": "FLAG_GONDOWAN_CAVE_LEGACY_EXIT_9A6",
+   "reviewed_by": "Ashfall source review, Pass 230"
   }
  }
 }

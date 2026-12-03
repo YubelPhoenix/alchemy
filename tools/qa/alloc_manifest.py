@@ -24,14 +24,14 @@ def hx(v): return hex(v)
 def ids_of(reg):
     """Expand every future reservation to (id, owner-label). Returns (ids, errors)."""
     e = []; seen = {}
-    def take(i, label):
+    def take(i, label, legacy=False):
         if i in seen: e.append(f'reservation overlap at {hx(i)}: {seen[i]} and {label}')
         seen[i] = label
         if i > fr.FLAG_MAX or i < 0: e.append(f'reservation {hx(i)} ({label}) exceeds the 12-bit flag space')
         elif i in fr.RETIRED: e.append(f'reservation {hx(i)} ({label}) covers a retired flag')
-        elif not (ZA <= i <= ZB): e.append(f'reservation {hx(i)} ({label}) is outside the allocation zone {hx(ZA)}-{hx(ZB)}')
+        elif not (ZA <= i <= ZB) and not legacy: e.append(f'reservation {hx(i)} ({label}) is outside the allocation zone {hx(ZA)}-{hx(ZB)}')
     for k, v in reg.get('allocations', {}).items():
-        try: take(int(k, 0), f"{v.get('name', '?')}/{v.get('owner', '?')}")
+        try: take(int(k, 0), f"{v.get('name', '?')}/{v.get('owner', '?')}", fr.registered_legacy(int(k, 0), v))
         except ValueError: e.append(f'allocation key {k!r} is not a number')
     for r in reg.get('ranges', []) + reg.get('flags', []):      # 'flags' = legacy alias of 'ranges' (Pass 222 fixtures)
         try: a, b = int(r['first'], 0), int(r['last'], 0)
@@ -54,22 +54,30 @@ def check(repo, registry=None, others=()):
     repo = Path(repo); e = []; w = []; info = {}
     for rel in ('games/tbs/include/flags.h', 'games/tbs/include/songs.h', 'games/tbs/text/en.po'):
         if not (repo / rel).exists(): return [f'missing input {rel}'], w, info
-    reg_path = Path(registry) if registry else DEFAULT_REG
+    reg_path = Path(registry) if registry else (repo / 'tools/ashfall_qa/flag_registry.json')
     if not reg_path.exists(): return [f'reservation registry not found: {reg_path} (it cannot be omitted)'], w, info
     try: reg = json.loads(reg_path.read_text())
     except ValueError as x: return [f'reservation registry unreadable: {x}'], w, info
     s = fr.scan(repo, {'allocations': reg.get('allocations', {})})
-    res_ids, re_ = ids_of(reg); e += re_
+    all_ids, re_ = ids_of(reg); e += re_
+    registered_ids = {int(k, 0) for k, v in reg.get('allocations', {}).items() if v.get('state') == 'registered'}
+    res_ids = all_ids - registered_ids
     for f in fr.check(repo, {'allocations': reg.get('allocations', {})}, ()):
         (e if f['severity'] == 'error' else w).append(f"{f['rule']}: {f['message']}")
     w = [x for x in w if not x.startswith('FLAG_BARE_ID_UNNAMED')]      # replaced by the recorded-existing check below
     named = {int(k, 0) for k in s['ids']}; existing = {int(k, 0) for k in reg.get('existing_unnamed', {})}
     for v in res_ids:
         if v in s['bare'] or v in named: e.append(f'reservation {hx(v)} collides with a flag already used in source')
-        if v in existing: e.append(f'reservation {hx(v)} overlaps a recorded existing unnamed use')
+    for v in all_ids:
+        if v in existing: e.append(f'registry entry {hx(v)} overlaps a recorded existing unnamed use')
     unrec = [b for b in s['bare'] if b not in named and b not in existing]
     for b in unrec: (e if ZA <= b <= ZB else w).append(f'unnamed numeric flag {hx(b)} is in use but not recorded in existing_unnamed' + (' (inside the allocation zone: real collision risk)' if ZA <= b <= ZB else ' (run seed-existing and review)'))
-    for b in existing - set(s['bare']): w.append(f'existing_unnamed {hx(b)} is no longer referenced in source (stale record)')
+    for b in existing - set(s['bare']):
+        entry = reg['existing_unnamed'][hx(b)]
+        mapping = reg.get('ownership_mappings', {}).get(hx(b), {})
+        if entry.get('status') == 'named' and mapping.get('name') in s['ids'].get(hx(b), []) and mapping.get('reviewed_by'):
+            continue
+        w.append(f'existing_unnamed {hx(b)} is no longer referenced in source (stale record)')
     for o in others:
         op = Path(o)
         if not (op / 'games/tbs/include/flags.h').exists(): e.append(f'comparison tree missing or has no flags.h: {o}'); continue
@@ -91,7 +99,7 @@ def check(repo, registry=None, others=()):
     d = [k for k, n in mus.items() if n > 1]
     if d: e.append(f'duplicate music/SE ids: {d}')
     pe, n = po_errors(repo / 'games/tbs/text/en.po'); e += pe
-    info = dict(named_flags=len(s['flags']), unnamed_literals=len(set(s['bare']) - named), recorded_existing=len(existing), reservations=len(res_ids), messages=n, music_ids=len(mus))
+    info = dict(named_flags=len(s['flags']), unnamed_literals=len(set(s['bare']) - named), recorded_existing=len(existing), reservations=len(res_ids), registered=len(registered_ids), messages=n, music_ids=len(mus))
     return e, w, info
 
 def main():

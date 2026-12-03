@@ -39,12 +39,33 @@ class Gpt(unittest.TestCase):                       # the eight gaps GPT listed
         self.assertFalse(any('cross-branch' in x for x in run(a, ok, others=[b])[0]))
 class Bypass(unittest.TestCase):
     def test_registry_cannot_be_omitted(self):
-        old = am.DEFAULT_REG; am.DEFAULT_REG = Path('/nonexistent/registry.json')
-        try: self.assertTrue(any('cannot be omitted' in x for x in am.check(tree(), None, ())[0]))
-        finally: am.DEFAULT_REG = old
+        self.assertTrue(any('cannot be omitted' in x for x in am.check(tree(), None, ())[0]))
     def test_existing_unnamed_not_a_collision_but_unrecorded_in_zone_is_error(self):
         t = tree(src='void f(){ GameFlag_Set(0x84d); }'); e, w = run(t); self.assertEqual(e, []); self.assertTrue(w)
         e2, _ = run(t, reg(existing_unnamed={'0x84d': {'status': 'vanilla'}})); self.assertEqual(e2, [])
         self.assertTrue(run(tree(src='void f(){ GameFlag_Set(0xa50); }'))[0])
     def test_reservation_overlapping_recorded_existing_use(self): self.assertTrue(run(tree(), reg(allocations={'0xa50': {'name': 'F', 'owner': 'A'}}, existing_unnamed={'0xa50': {}}))[0])
+class Registered(unittest.TestCase):
+    def own(self, name, id):
+        return reg(allocations={id: {'name': name, 'owner': 'Ashfall', 'state': 'registered'}})
+    def test_exact_registered_source(self):
+        self.assertEqual(run(tree(), self.own('FLAG_X', '0xa20'))[0], [])
+    def test_missing_or_moved_owner(self):
+        self.assertTrue(any('REGISTERED_MISMATCH' in x for x in run(tree(), self.own('FLAG_X', '0xa21'))[0]))
+    def test_same_name_reserved_not_registered(self):
+        self.assertTrue(any('collides' in x for x in run(tree(), reg(allocations={'0xa20': {'name': 'FLAG_X', 'owner': 'A'}}))[0]))
+    def test_exact_legacy_registered(self):
+        self.assertEqual(run(tree('#define FLAG_DARK_WATCHER_VAULT 0x885\n'), self.own('FLAG_DARK_WATCHER_VAULT', '0x885'))[0], [])
+    def test_other_legacy_not_allowed(self):
+        self.assertTrue(any('outside' in x for x in run(tree('#define FLAG_X 0x885\n'), self.own('FLAG_X', '0x885'))[0]))
+    def test_legacy_reservation_not_allowed(self):
+        self.assertTrue(any('outside' in x for x in run(tree('#define FLAG_DARK_WATCHER_VAULT 0x885\n'), reg(allocations={'0x885': {'name': 'FLAG_DARK_WATCHER_VAULT', 'owner': 'A'}}))[0]))
+    def test_range_cannot_overlap_owned(self):
+        r = reg(allocations={'0xa20': {'name': 'FLAG_X', 'owner': 'A', 'state': 'registered'}}, ranges=[{'first': '0xa20', 'last': '0xa21', 'owner': 'A'}])
+        self.assertTrue(any('overlap' in x for x in run(tree(), r)[0]))
+    def test_named_legacy_literal_review(self):
+        r = reg(existing_unnamed={'0x9a6': {'status':'named'}}, ownership_mappings={'0x9a6': {'name':'FLAG_LEGACY', 'reviewed_by':'review'}})
+        e,w=run(tree('#define FLAG_LEGACY 0x9a6\n'), r)
+        self.assertEqual(e, [])
+        self.assertFalse(any('stale record' in x for x in w))
 if __name__ == '__main__': unittest.main()

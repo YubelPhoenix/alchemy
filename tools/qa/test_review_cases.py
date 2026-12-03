@@ -1,10 +1,12 @@
 """GPT Pass 222 review cases (run through the CLI; legacy {"flags":[...]} reservations and --reservations are accepted as aliases of the unified registry schema)."""
 import json
-from test_alloc_manifest import tree
+from test_alloc_manifest import tree, reg
 import subprocess, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
 def run(t, *a):
+    if '--registry' not in a and '--reservations' not in a:
+        a = ('--registry', reg(), *a)
     return subprocess.run([sys.executable, str(HERE / "alloc_manifest.py"), "check", str(t), *a], capture_output=True, text=True)
 
 def test_duplicate_message_id():

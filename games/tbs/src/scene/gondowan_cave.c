@@ -353,7 +353,7 @@ static void GondowanCave_LeaveToWorldMapEast(void) {
     GameFlag_Clear(0x9a3);
     Event_ClearFlag(FLAG_GONDOWAN_CAVE_PILLAR_DROPPED);
     Event_ClearFlag(0x9a4);
-    GameFlag_Clear(0x9a6);
+    GameFlag_Clear(FLAG_GONDOWAN_CAVE_LEGACY_EXIT_9A6);
     GameFlag_Set(FLAG_GONDOWAN_CAVE_PILLAR_DROPPED);
     GameFlag_Set(0x9a4);
   }

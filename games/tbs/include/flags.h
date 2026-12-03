@@ -425,6 +425,8 @@
 /// GondowanCave's stone pillar has dropped into its place for good.
 /// ★ Named from the game: "It's just a stone pillar." (MsgValeWoodenBoxEmpty)
 #define FLAG_GONDOWAN_CAVE_PILLAR_DROPPED 0x9a5
+// Legacy east-exit reset bit; original semantics unverified. Preserve save identity.
+#define FLAG_GONDOWAN_CAVE_LEGACY_EXIT_9A6 0x9a6
 // GondowanCaveRiver's two chests, whose examine triggers every scene of the
 // overlay carries.
 /// ★ Named from the game: "Apple" (MsgItemName)

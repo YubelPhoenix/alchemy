@@ -32,6 +32,69 @@ ASHFALL_RESERVED = [(0xa00, 0xa0c, 'dark-story block (flags.h comment)')]
 RETIRED = {0xa03, 0xa06, 0xa08, 0xa09}
 # Allocation zone: only above the dark-story block and below the vanilla treasure flags (first vanilla id there is 0xee2+).
 ALLOC_ZONE = (0xa0d, 0xee1)
+# Exact historical assignments in dev/pass-214 at 31db393858. These are
+# occupied save bits, not additional allocation ranges. Never grant an
+# out-of-zone reservation based only on a registry-supplied name.
+LEGACY_REGISTERED = {
+    0x884: "FLAG_DARK_WATCHER_SANCTUM_CORRIDOR",
+    0x885: "FLAG_DARK_WATCHER_VAULT",
+    0x886: "FLAG_DARK_WATCHER_SANCTUM_STATUE",
+    0x888: "FLAG_DARK_MENARDI_DUEL_DONE",
+    0x889: "FLAG_DARK_MIA_SOLO",
+    0x88a: "FLAG_DARK_MIA_THIEVES_DONE",
+    0x88b: "FLAG_DARK_MIA_THIEVES_ACTIVE",
+    0x88d: "FLAG_DARK_ASH_JENNA_TOLBI",
+    0x8b6: "FLAG_DARK_KEGARE_FOUGHT",
+    0x8b7: "FLAG_DARK_KEGARE_BEATEN",
+    0x8ea: "FLAG_DARK_KEGARE_PENDING",
+    0x8e9: "FLAG_DARK_KEGARE_WON",
+    0x8b8: "FLAG_DARK_ASH_JENNA_LAMAKAN_HERE",
+    0x8b9: "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
+    0xa00: "FLAG_DARK_HEART_FOUGHT",
+    0xa01: "FLAG_DARK_HEART_BEATEN",
+    0xa02: "FLAG_DARK_HEART_SPEAKING",
+    0xa04: "FLAG_DARK_MANTICORE_RETURN_SEEN",
+    0xa05: "FLAG_DARK_MIA_REUNITED",
+    0xa07: "FLAG_DARK_FINALE_DONE",
+    0xa0a: "FLAG_DARK_ASH_JENNA_LALIVERO",
+    0x8e1: "FLAG_DARK_ASH_VALE_FOUGHT",
+    0x8e2: "FLAG_DARK_ASH_GATE_FOUGHT",
+    0x8e3: "FLAG_DARK_ASH_VALE_PENDING",
+    0x8e0: "FLAG_DARK_ASH_JENNA_SPEAKING",
+    0x8e4: "FLAG_DARK_ASH_GATE_PENDING",
+    0x8e5: "FLAG_DARK_SARAH_FOUGHT",
+    0x8e6: "FLAG_DARK_SARAH_PENDING",
+    0x8e7: "FLAG_DARK_SARAH_SPEAKING",
+    0x8e8: "FLAG_DARK_SARAH_STAGE_BIT0",
+    0x8eb: "FLAG_DARK_SARAH_STAGE_BIT1",
+    0x8ec: "FLAG_DARK_SARAH_VAULT_FOUGHT",
+    0x8ed: "FLAG_DARK_SARAH_TOLBI_FOUGHT",
+    0x8ee: "FLAG_DARK_SARAH_LALIVERO_FOUGHT",
+    0xa0b: "FLAG_DARK_MYSTERY_PENDING",
+    0x8db: "FLAG_DARK_MYSTERY_DONE",
+    0xa0c: "FLAG_DARK_RIFT_FOUGHT",
+    0x8dc: "FLAG_DARK_RIFT_BEATEN",
+    0x8dd: "FLAG_DARK_RIFT_SEAL_LIT",
+    0x8de: "FLAG_DARK_RIFT_PAIR_FOUNTAIN",
+    0x8df: "FLAG_DARK_RIFT_PAIR_MAZE",
+    0x8f1: "FLAG_DARK_RIFT_PAIR_MEMORY",
+    0x8ef: "FLAG_DARK_RIFT_SHORTCUT_OPEN",
+    0x8f2: "FLAG_DARK_RIFT_ANCHOR_SEALED",
+    0x8f3: "FLAG_DARK_RIFT_CAUSEWAY_SEEN",
+    0x8f4: "FLAG_DARK_RIFT_GATE_SEEN",
+    0x8f5: "FLAG_DARK_RIFT_BEACON_SEEN",
+    0x8f6: "FLAG_DARK_RIFT_BEACON_CROSSED",
+    0x8f8: "FLAG_DARK_RIFT_RITUAL_SEEN",
+    0x8f9: "FLAG_CHEST_UMBRAL_RITUAL",
+    0x918: "FLAG_DARK_RIFT_KARIS_FOUGHT",
+    0x919: "FLAG_DARK_RIFT_KARIS_BEATEN",
+    0x91a: "FLAG_DARK_WRAITH_SPEAKING",
+    0x91b: "FLAG_DARK_ATROPOS_PENDING",
+    0x91c: "FLAG_DARK_ATROPOS_BEATEN",
+}
+
+def registered_legacy(rid, entry):
+    return entry.get('state') == 'registered' and LEGACY_REGISTERED.get(rid) == entry.get('name') and rid in LEGACY_REGISTERED
 ALIASES_ALLOWED = {0x3f0, 0x3f8}  # defined by name inside area-temp; known, documented
 DEF = re.compile(r'^#define\s+(FLAG_\w+)(\([^)]*\))?\s+\(?\s*(0x[0-9a-fA-F]+|\d+)\b', re.M)
 
@@ -180,12 +243,21 @@ def check(tree, registry=None, others=()) -> list[dict]:
     persist_new = [v for v in s['flags'].values() if kind_of(v)[0] in ('scene_temp', 'area_temp')]
     for rid, owner in s['registry_ids'].items():
         names = s['ids'].get(hex(rid), [])
-        if rid not in range(ALLOC_ZONE[0], ALLOC_ZONE[1]+1):
-            F('REGISTRY_ID_OUTSIDE_ZONE', 'error', f'registry reservation {rid:#x} is outside the allocation zone')
-        if rid in s['bare'] and not names:
-            F('REGISTRY_BARE_ID_TAKEN', 'error', f'registry reservation {rid:#x} overlaps a literal flag use')
-        if names and owner.get('name') not in names:
-            F('REGISTRY_ID_TAKEN', 'error', f'registry gives {rid:#x} to {owner.get("name")} but the tree names it {names}')
+        state = owner.get('state', 'reserved')
+        if state not in ('reserved', 'registered'):
+            F('REGISTRY_BAD_STATE', 'error', f'invalid allocation state at {rid:#x}: {state}')
+        if rid in RETIRED or not 0 <= rid <= FLAG_MAX:
+            F('REGISTRY_INVALID_ID', 'error', f'registry entry {rid:#x} is retired or outside 12 bits')
+        if not (ALLOC_ZONE[0] <= rid <= ALLOC_ZONE[1]) and not registered_legacy(rid, owner):
+            F('REGISTRY_ID_OUTSIDE_ZONE', 'error', f'registry entry {rid:#x} is outside the allocation zone')
+        if state == 'registered':
+            if not owner.get('owner') or names != [owner.get('name')]:
+                F('REGISTRY_REGISTERED_MISMATCH', 'error', f'registered {rid:#x} must have an owner and exact source name: {names}')
+        else:
+            if rid in s['bare']:
+                F('REGISTRY_BARE_ID_TAKEN', 'error', f'registry reservation {rid:#x} overlaps a literal flag use')
+            if names:
+                F('REGISTRY_ID_TAKEN', 'error', f'registry reservation {rid:#x} overlaps source names {names}')
     for o in others:                                   # cross-branch
         os_ = scan(o)
         for hx, names in os_['ids'].items():
@@ -220,7 +292,10 @@ def main(argv=None):
     ap.add_argument('name', nargs='?'); ap.add_argument('--count', type=int, default=1); ap.add_argument('--owner', default='')
     ap.add_argument('--registry'); ap.add_argument('--others', nargs='*', default=[]); ap.add_argument('--write', action='store_true')
     a = ap.parse_args(argv)
-    reg = json.loads(Path(a.registry).read_text()) if a.registry and Path(a.registry).exists() else {'allocations': {}}
+    registry_path = Path(a.registry) if a.registry else Path(a.tree) / 'tools/ashfall_qa/flag_registry.json'
+    if not registry_path.is_file():
+        ap.error(f'missing registry: {registry_path}')
+    reg = json.loads(registry_path.read_text())
     if a.cmd == 'scan':
         s = scan(a.tree, reg); tot = sum(b - x + 1 for x, b in s['free_runs'])
         za, zb = ALLOC_ZONE
