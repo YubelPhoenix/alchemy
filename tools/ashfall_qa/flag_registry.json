@@ -1,0 +1,336 @@
+{
+ "allocations": {},
+ "existing_unnamed": {
+  "0x0": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/alderwatch_actor_tables.inc",
+    "games/tbs/src/scene/altin.c",
+    "games/tbs/src/scene/cottage_rooms_a.c",
+    "games/tbs/src/scene/cottage_rooms_b.c",
+    "games/tbs/src/scene/cottage_rooms_c.c",
+    "games/tbs/src/scene/fuchin_temple.c",
+    "games/tbs/src/scene/hammet_palace.c",
+    "games/tbs/src/scene/imil.c",
+    "games/tbs/src/scene/kalay_interiors.c",
+    "games/tbs/src/scene/lacquer_rooms_b.c",
+    "games/tbs/src/scene/log_rooms_a.c",
+    "games/tbs/src/scene/log_rooms_b.c",
+    "games/tbs/src/scene/log_rooms_c.c",
+    "games/tbs/src/scene/northroad_scene_tables.inc",
+    "games/tbs/src/scene/sol_sanctum_entrance.c",
+    "games/tbs/src/scene/tunnel_ruins.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x1": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/menu/battle_arena.c",
+    "games/tbs/src/scene/survey_sanctuary_scene.inc"
+   ],
+   "status": "unreviewed"
+  },
+  "0x132": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/overworld/event_commands/script.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x169": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/battle/battle/encounter.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x1b7": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/suhalla_desert.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x2": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/menu/battle_arena.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x3": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/menu/battle_arena.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x31": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/kolima.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x34": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/vault_revisit.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x35": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/kalay_tolbi_docks.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x44": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/debug/rooms.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x5": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/menu/battle_arena.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x58": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/debug/rooms.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x6c": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/debug/rooms.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x84d": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/mccoy_palace.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x85c": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/world_map.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x9a3": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/gondowan_cave.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x9a4": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/gondowan_cave.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0x9a6": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/gondowan_cave.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xef1": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/imil_fuchin_falls.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf00": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/kolima_forest_floodgate.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf26": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/imil.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf28": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/goma_cave_stream.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf4f": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/goma_cave_pillar.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf50": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/bilibin.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf51": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/bilibin.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf52": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/cottage_rooms_c.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf53": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/cottage_rooms_c.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf54": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/cottage_rooms_c.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf57": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/kolima.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf58": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/kolima.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf59": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/log_rooms_c.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf5a": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/log_rooms_c.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf5b": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/tree_rooms.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf5c": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/tree_rooms.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf5d": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/bilibin_cave.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf5e": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/bilibin_cave.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf5f": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/imil.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf60": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/imil.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf61": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/imil.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf62": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/imil.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf63": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/imil.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xf6b": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/imil_fuchin_falls.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xfc6": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/bilibin_cave.c"
+   ],
+   "status": "unreviewed"
+  },
+  "0xfc7": {
+   "note": "",
+   "sources": [
+    "games/tbs/src/scene/bilibin_cave.c"
+   ],
+   "status": "unreviewed"
+  }
+ }
+}
