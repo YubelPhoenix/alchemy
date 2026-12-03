@@ -67,9 +67,10 @@
 /// Ivan arrives when she awakens, or this many rounds after Garet.
 #define IVAN_LATEST_ROUNDS 5
 /// Give the returning full party more room than the stock 32-pixel gaps.
-/// Keep the four slots centered, so the scene stays within battle bounds.
-#define MYSTERY_PARTY_SPACING 44
-#define MYSTERY_PARTY_FRONT_Z 66
+/// The battle camera centres the screen on z = 22 (x = 150 - 1.36 z), not z = 0, so
+/// the row is centred there: z = 80, 40, 0 and -40, which keeps Ivan on screen.
+#define MYSTERY_PARTY_SPACING 40
+#define MYSTERY_PARTY_FRONT_Z 80
 /// Frames an arrival takes to run in, and frames of the camera's turn first.
 #define ARRIVAL_RUN_FRAMES 40
 #define ARRIVAL_CAMERA_FRAMES 20
