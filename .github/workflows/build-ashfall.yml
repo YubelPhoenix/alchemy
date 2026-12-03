@@ -127,8 +127,10 @@ jobs:
       - name: Audit source-referenced town dialogue before rewrite
         run: python3 tools/dark_story/audit_live_dialogue.py --json "$RUNNER_TEMP/ashfall-live-dialogue.json" --inventory "$RUNNER_TEMP/ashfall-campaign-inventory.json"
 
-      - name: Apply and validate the dark-story dialogue pass
-        run: python3 tools/dark_story_rewrite.py
+      - name: Validate materialized dark-story catalogue (raw rewrite is disabled)
+        run: |
+          test -f tools/dark_story/effective_catalogue.json
+          python3 tools/dark_story/verify_effective_catalogue.py
 
       - name: Verify Gotterkanone text IDs after dialogue rewrite
         run: |
