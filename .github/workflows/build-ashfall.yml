@@ -145,8 +145,10 @@ jobs:
           for context in ("MsgGotterkanoneAttack", "MsgGotterkanoneName", "MsgMysteryUnleashesAbility"):
               if text.count('msgctxt "' + context + '"') != 1:
                   raise SystemExit("Gotterkanone text: missing or duplicate " + context)
-          if not re.search(r'#, alchemy-null\nmsgctxt "message"\nmsgid "[0-9]{5}"\nmsgstr ""\s*\Z', text):
-              raise SystemExit("Gotterkanone text: null terminator must be last")
+          # Pass 239-254 append real messages after the null entry (ID 10738), so it is no
+          # longer the final entry; require exactly one null message entry instead.
+          if len(re.findall(r'#, alchemy-null\nmsgctxt "message"\nmsgid "[0-9]{5}"\nmsgstr ""', text)) != 1:
+              raise SystemExit("Gotterkanone text: expected exactly one null message entry")
           # The Mystery Leader's other attacks are named in order after Gotterkanone.
           names = re.findall(r'msgstr "([^"]*)"', text.split('msgstr "Gotterkanone"\n', 1)[1])[:7]
           if names != ["EX Gotterkanone", "Ransnetz", "Explosion", "P-Vortex", "Glepnir",
