@@ -33,7 +33,7 @@ def ids_of(reg):
     for k, v in reg.get('allocations', {}).items():
         try: take(int(k, 0), f"{v.get('name', '?')}/{v.get('owner', '?')}")
         except ValueError: e.append(f'allocation key {k!r} is not a number')
-    for r in reg.get('ranges', []):
+    for r in reg.get('ranges', []) + reg.get('flags', []):      # 'flags' = legacy alias of 'ranges' (Pass 222 fixtures)
         try: a, b = int(r['first'], 0), int(r['last'], 0)
         except (KeyError, ValueError): e.append(f'bad range {r}'); continue
         if a > b: e.append(f'range {hx(a)}-{hx(b)} is reversed'); continue
@@ -95,7 +95,7 @@ def check(repo, registry=None, others=()):
     return e, w, info
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('check', 'seed-existing')); ap.add_argument('repo'); ap.add_argument('--registry'); ap.add_argument('--others', nargs='*', default=[]); ap.add_argument('--json'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=('check', 'seed-existing')); ap.add_argument('repo'); ap.add_argument('--registry', '--reservations'); ap.add_argument('--others', nargs='*', default=[]); ap.add_argument('--json'); a = ap.parse_args()
     if a.cmd == 'seed-existing':
         p = Path(a.registry) if a.registry else DEFAULT_REG; reg = json.loads(p.read_text()) if p.exists() else {'allocations': {}}
         ev = fr.numeric_evidence(a.repo); named = set(fr.scan(a.repo)['flags'].values())
