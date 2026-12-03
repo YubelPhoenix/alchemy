@@ -71,6 +71,7 @@
 #include "text/msg_ids.h"
 #include "ability_ids.h"
 #include "flags.h"
+#include "unit/window/window.h"
 #include "item_ids.h"
 #include "songs.h"
 #include "actor_script.h"
@@ -164,7 +165,10 @@ enum AltinVillageActorId {
   ACTOR_SECOND_CRATE,
   /// ★ Named from the game: "Strange... I don't remember all these crates being
   /// up here before!" (MsgVaultVaultCutFree)
-  ACTOR_THIRD_CRATE
+  ACTOR_THIRD_CRATE,
+  ACTOR_WEYARD_HEART_ALTIN,
+  ACTOR_WEYARD_MYSTERY_ALTIN,
+  ACTOR_WEYARD_KEGARE_ALTIN
 };
 
 /// The houses' actors, numbering the rows of
@@ -312,6 +316,64 @@ const u32 *Scene_GetExits(void) { return gAltin_Exits; }
 
 /// Some villagers only turn back after talking once the flood is over or
 /// their family has gone home.
+static s32 Altin_ShouldMeetEarlyPair(void) {
+  return gSaveBlock.entrance == ALTIN_FROM_WORLD_MAP && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) && !GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) && !GameFlag_Get(FLAG_COLOSSO_OVER);
+}
+static void Altin_MeetEarlyPair(void) {
+  if (!Altin_ShouldMeetEarlyPair()) return;
+  Event_Start();
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ALTIN, SPRITE_COLOR_BLACK);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_ALTIN, SPRITE_COLOR_BLACK);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_ALTIN, 0);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_WaitFrames(12);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_ALTIN, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_ALTIN, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardEarlyHeart1);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_ALTIN, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Event_SetMessageId(MsgWeyardEarlyMystery1);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Event_SetMessageId(MsgWeyardEarlyPairIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyHeart2);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_ALTIN, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Event_SetMessageId(MsgWeyardEarlyMystery2);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Set(FLAG_WEYARD_PAIR_EARLY);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ALTIN, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_HEART_ALTIN, PIXELS(-64), PIXELS(-64));
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_ALTIN, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_ALTIN, PIXELS(-64), PIXELS(-64));
+  Event_End();
+}
+
+// Gate on persistent mine progression, not the temporary layout flags.
+static s32 Altin_ShouldMeetKegare(void) {
+  return GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_SECOND_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) &&
+      GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
+      GameFlag_Get(FLAG_DARK_MIA_REUNITED) && GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
+      !GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_MET) && !GameFlag_Get(FLAG_COLOSSO_OVER);
+}
+
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   s32 sceneId = gSaveBlock.sceneId;
   if (sceneId == MAP_ALTIN_VILLAGE) {
@@ -321,6 +383,12 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
       gAltin_ActorTemplates[ACTOR_THIRSTY_OLD_WOMAN - ACTOR_FIRST_PLACED]
           .talkFacing = TALK_FACING_PARTY;
     }
+    gAltin_ActorTemplates[ACTOR_WEYARD_HEART_ALTIN - ACTOR_FIRST_PLACED].condition = Altin_ShouldMeetEarlyPair() ? FLAG_WEYARD_PAIR_EARLY :
+        (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ? FLAG_WEYARD_PAIR_EARLY : IF_FLAG_SET(FLAG_WEYARD_PAIR_EARLY));
+    gAltin_ActorTemplates[ACTOR_WEYARD_MYSTERY_ALTIN - ACTOR_FIRST_PLACED].condition = gAltin_ActorTemplates[ACTOR_WEYARD_HEART_ALTIN - ACTOR_FIRST_PLACED].condition;
+    gAltin_ActorTemplates[ACTOR_WEYARD_KEGARE_ALTIN - ACTOR_FIRST_PLACED].condition =
+        Altin_ShouldMeetKegare() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) ? FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES : IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES));
     return gAltin_ActorTemplates;
   }
   if (sceneId == MAP_ALTIN_HOUSES) {
@@ -349,6 +417,62 @@ const struct Trigger *Scene_GetTriggers(void) {
     return gCottageRoomsD_Triggers;
   }
   return gAltin_NoTriggers;
+}
+
+// Continue the Xian orchard relief only when the native town is drained.
+// Parcel state is quest-local; do not use or remove party inventory items.
+static s32 Altin_FoodAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_SECOND_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) &&
+      GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED);
+}
+
+// Called within the donor's existing event; either route can be taken first.
+static void Altin_FoodDonor(void) {
+  s32 message;
+  if (!Altin_FoodAvailable()) return;
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_ELDER) &&
+      GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_WORKERS)) {
+    message = MsgWeyardAltinFoodFinished;
+  } else if (GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_ACCEPTED)) {
+    message = GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_ELDER) ?
+        MsgWeyardAltinFoodNeedWorkers :
+        (GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_WORKERS) ?
+         MsgWeyardAltinFoodNeedElder : MsgWeyardAltinFoodDirections);
+  } else {
+    Event_SetMessageId(MsgWeyardAltinFoodRequest);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+    Event_SetMessageId(MsgWeyardAltinFoodChoice);
+    FieldMessage_ShowAtActor(ACTOR_WOMAN_COATED_HOUSE, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) return;
+    GameFlag_Set(FLAG_WEYARD_ALTIN_FOOD_ACCEPTED);
+    message = MsgWeyardAltinFoodDirections;
+  }
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+}
+
+// Called inside existing talk events. Both parcels are single-use, independent
+// of visit order; old saves retain the original dialogue until accepted.
+static void Altin_FoodDeliver(s32 actor, s32 flag, s32 message) {
+  if (!Altin_FoodAvailable() ||
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_ACCEPTED) || GameFlag_Get(flag) ||
+      !Actor_GetById(actor)) return;
+  Actor_SetAnimationAndWait(actor, ANIM_NOD);
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(actor, 0);
+  GameFlag_Set(flag);
+}
+
+static void Altin_ThankForDefeating(void) {
+  Event_Start();
+  Event_SetMessageId(MsgAltinThankYouSoMuchForDefeating);
+  Event_ShowMessageAndWait(ACTOR_GREETING_STRONGMAN, 0);
+  Altin_FoodDeliver(ACTOR_GREETING_STRONGMAN, FLAG_WEYARD_ALTIN_FOOD_WORKERS,
+      MsgWeyardAltinFoodWorkers);
+  Event_End();
 }
 
 /// A bald strong man asks whether this is the party's first visit. He's in
@@ -392,6 +516,8 @@ static void Altin_TalkToThirstyOldWoman(void) {
   if (GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) != 0) {
     Event_SetMessageId(MsgAltinOnesWhoDefeatedWaterBeasts);
     Event_AskYesNo(ACTOR_THIRSTY_OLD_WOMAN, 0);
+    Altin_FoodDeliver(ACTOR_THIRSTY_OLD_WOMAN, FLAG_WEYARD_ALTIN_FOOD_ELDER,
+        MsgWeyardAltinFoodElder);
   } else {
     Import_ActorSetAnimation(ACTOR_THIRSTY_OLD_WOMAN, ANIM_SHAKE_HEAD);
     Event_SetMessageId(MsgAltinWeCantDrinkWaterMonsters);
@@ -541,6 +667,50 @@ static void Altin_TalkToArmorMerchant(void) {
   Event_End();
 }
 
+// Kegare's theft has a practical consequence: a temporary shop refusal.
+// No payment, inventory item or mandatory progression is needed to clear it.
+static s32 Altin_ShopHoldAvailable(void) {
+  return GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_FIRST_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_SECOND_DRAIN) &&
+      GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) &&
+      GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
+      GameFlag_Get(FLAG_IN_PARTY(MIA));
+}
+
+static s32 Altin_CheckShopHold(void) {
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
+    if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_HOLD)) {
+      Event_Start();
+      Event_SetMessageId(MsgWeyardAltinHoldApology);
+      Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+      Event_End();
+      GameFlag_Clear(FLAG_WEYARD_ALTIN_SHOP_HOLD);
+    }
+    return 0;
+  }
+  if (!Altin_ShopHoldAvailable()) return 0;
+  Event_Start();
+  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_HOLD)) {
+    Event_SetMessageId(MsgWeyardAltinHoldRefusal);
+    Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+    if (Actor_GetById(ACTOR_MIA)) {
+      Event_SetMessageId(MsgWeyardAltinHoldMia);
+      Event_ShowMessageAndWait(ACTOR_MIA, 0);
+    }
+    Event_SetMessageId(MsgWeyardAltinHoldWitness);
+    Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SHOP_HOLD);
+  } else {
+    Event_SetMessageId(MsgWeyardAltinHoldRepeat);
+    Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+  }
+  Event_End();
+  return 1;
+}
+
 /// Altin's item merchant, the same way: she reopens after the first drop.
 static void Altin_TalkToItemMerchant(void) {
   if (GameFlag_Get(FLAG_ALTIN_WATER_DROPPED_ONCE) == 0) {
@@ -552,6 +722,7 @@ static void Altin_TalkToItemMerchant(void) {
   }
 
   if (Altin_LeaderFacesCounter() != 0) {
+    if (Altin_CheckShopHold()) return;
     Shop_Run(SHOP_ALTIN_ITEMS, ACTOR_ITEM_MERCHANT);
     return;
   }
@@ -785,6 +956,7 @@ s32 Scene_Initialize(void) {
   sceneId = gSaveBlock.sceneId;
   if (sceneId == MAP_ALTIN_VILLAGE) {
     Altin_ApplyWaterLevel();
+    Altin_MeetEarlyPair();
   } else if (sceneId == MAP_ALTIN_HOUSES) {
     CottageRoomsD_PlaceSheltering();
   }
@@ -1180,6 +1352,12 @@ struct ActorTemplate gAltin_ActorTemplates[] = {
     {SPRITE_CRATE, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION, PIXELS(332), 0,
      PIXELS(396), FACING_SOUTH, TALK_FACING_KEEP,
      ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE},
+    {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_WEYARD_PAIR_EARLY, MOVEMENT_TYPE_STAND,
+     PIXELS(456), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0},
+    {SPRITE_MYSTERY_LEADER, FLAG_WEYARD_PAIR_EARLY, MOVEMENT_TYPE_STAND,
+     PIXELS(472), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0},
+    {SPRITE_KEGARE, IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES), MOVEMENT_TYPE_STAND,
+     PIXELS(152), 0, PIXELS(296), FACING_EAST, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1218,6 +1396,155 @@ struct Trigger gAltin_NoTriggers[] = {
     {TRIGGERS_END},
 };
 
+// The recovered town shares a spare Vial after both relief deliveries.
+// This provides a second route to the existing medicine restitution quest.
+static void Altin_FoodMedicineReward(void) {
+  s32 message;
+  if (!Altin_FoodAvailable() ||
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_ACCEPTED) ||
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_ELDER) ||
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_WORKERS) ||
+      !GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES) ||
+      GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED) ||
+      GameFlag_Get(FLAG_WEYARD_ALTIN_FOOD_VIAL)) return;
+  if (PartyInventory_Add(ITEM_VIAL) == -1) {
+    message = MsgWeyardAltinFoodVialFull;
+  } else {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_FOOD_VIAL);
+    message = MsgWeyardAltinFoodVialGiven;
+  }
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+}
+
+static void Altin_TalkToWomanAfterDrain(void) {
+  Event_Start();
+  Event_SetMessageId(MsgAltinOnceTheMineOpensAgainWell);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+  if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
+    Event_SetMessageId(MsgWeyardKegareXianAltin);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+  }
+  if (GameFlag_Get(FLAG_MIA_JOINED_PARTY) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_MET)) {
+    if (!GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)) {
+      Event_SetMessageId(MsgWeyardAltinDoubleMessage);
+      Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+      Event_SetMessageId(MsgWeyardAltinMiaAnswer);
+      Event_ShowMessageAndWait(ACTOR_MIA, 0);
+      Event_SetMessageId(MsgWeyardAltinDoubleDoubt);
+      Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+      GameFlag_Set(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED);
+    } else {
+      Event_SetMessageId(MsgWeyardAltinDoubleRepeat);
+      Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+    }
+  }
+  Altin_FoodDonor();
+  Altin_FoodMedicineReward();
+  Event_End();
+}
+
+// Optional: Kegare takes the miner's spare supplies in Mia's name.
+// No party inventory, original puzzle, or mandatory progression is altered.
+static void Altin_KegareSupplies(void) {
+  if (!Altin_ShouldMeetKegare() || !Actor_GetById(ACTOR_WEYARD_KEGARE_ALTIN) ||
+      !Actor_GetById(ACTOR_MAN_WATERS_SUBSIDED)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_MAN_WATERS_SUBSIDED, 0);
+  Actor_FaceActor(ACTOR_MAN_WATERS_SUBSIDED, ACTOR_WEYARD_KEGARE_ALTIN, 0);
+  Event_SetMessageId(MsgWeyardAltinKegareSupplies);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_ALTIN, 0, 20);
+  Event_SetMessageId(MsgWeyardAltinMinerGives);
+  Event_ShowMessageThenWait(ACTOR_MAN_WATERS_SUBSIDED, 0, 20);
+  Event_SetMessageId(MsgWeyardAltinMiaStop);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_ALTIN, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAltinKegareLeave);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_ALTIN, 0, 20);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_ALTIN, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_KEGARE_ALTIN, PIXELS(-64), PIXELS(-64));
+  Actor_FaceActor(ACTOR_MAN_WATERS_SUBSIDED, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAltinMinerLoss);
+  Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  GameFlag_Set(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES);
+  Event_End();
+}
+
+// The miner can introduce the same incident when Kegare is already beside him.
+// Preserve the recovered-town line when the optional encounter is unavailable.
+static void Altin_TalkToRecoveredMiner(void) {
+  if (Altin_ShouldMeetKegare() && Actor_GetById(ACTOR_WEYARD_KEGARE_ALTIN) &&
+      Actor_GetById(ACTOR_MAN_WATERS_SUBSIDED)) {
+    Altin_KegareSupplies();
+    return;
+  }
+  Event_Start();
+  Event_SetMessageId(MsgAltinTheVillageWentRightBackTo);
+  Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  Event_End();
+}
+
+// Optional material restitution. Existing supplies incident must have happened.
+static void Altin_ShopHoldTestimony(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_HOLD) ||
+      GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) return;
+  Event_SetMessageId(MsgWeyardAltinHoldAskMiner);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAltinHoldMiner);
+  Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  if (Actor_GetById(ACTOR_MIA)) {
+    Event_SetMessageId(MsgWeyardAltinHoldMiaAnswer);
+    Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  }
+  // The testimony is the miner's choice, not something Ivan extracts.
+  if (GameFlag_Get(FLAG_IN_PARTY(GARET)) && GameFlag_Get(FLAG_IN_PARTY(IVAN)) &&
+      Actor_GetById(ACTOR_GARET) && Actor_GetById(ACTOR_IVAN)) {
+    Event_SetMessageId(MsgWeyardAltinHoldGaretProof);
+    Event_ShowMessageAndWait(ACTOR_GARET, 0);
+    Event_SetMessageId(MsgWeyardAltinHoldIvanProof);
+    Event_ShowMessageAndWait(ACTOR_IVAN, 0);
+    Event_SetMessageId(MsgWeyardAltinHoldGaretListen);
+    Event_ShowMessageAndWait(ACTOR_GARET, 0);
+  }
+  Event_SetMessageId(MsgWeyardAltinHoldMinerPromise);
+  Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  GameFlag_Set(FLAG_WEYARD_ALTIN_SHOP_CLEARED);
+}
+
+static void Altin_ReplaceMedicine(void) {
+  Event_Start();
+  Altin_ShopHoldTestimony();
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
+    // A late return shows the benefit of Mia's restitution. No new reward or flag.
+    if (GameFlag_Get(FLAG_COLOSSO_OVER)) {
+      Event_SetMessageId(MsgWeyardAltinMedicineUsed);
+    } else {
+      Event_SetMessageId(MsgWeyardAltinMedicineRepeat);
+    }
+  } else {
+    Event_SetMessageId(MsgWeyardAltinMinerRepeat);
+    Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+    if (PartyInventory_FindMember(ITEM_VIAL) == -1) {
+      Event_SetMessageId(MsgWeyardAltinMedicineNeed);
+    } else {
+      Event_SetMessageId(MsgWeyardAltinMedicineAsk);
+      FieldMessage_ShowAtActor(ACTOR_MAN_WATERS_SUBSIDED, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0 &&
+          PartyInventory_FindMember(ITEM_VIAL) != -1) {
+        PartyInventory_Remove(ITEM_VIAL);
+        GameFlag_Set(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED);
+        Event_SetMessageId(MsgWeyardAltinMedicineThanks);
+      } else {
+        Event_SetMessageId(MsgWeyardAltinMedicineDecline);
+      }
+    }
+  }
+  Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  Event_End();
+}
+
 struct Trigger gAltin_Triggers[] = {
     {STEP_TRIGGER_FACING(FACING_NORTH), 10, CONDITION_ALWAYS, EVENT(Altin_WalkThroughDoorway)},
     {STEP_TRIGGER_FACING(FACING_NORTH), 11, CONDITION_ALWAYS, EVENT(Altin_WalkThroughDoorway)},
@@ -1241,11 +1568,12 @@ struct Trigger gAltin_Triggers[] = {
     {STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 9, CONDITION_ALWAYS,
         EVENT(Altin_EnterDoor)},
     {TRIGGER_TALK, ACTOR_GREETING_STRONGMAN, FLAG_HYDROS_STATUES_DEFEATED, EVENT(Altin_AskAboutFirstVisit)},
+    {TRIGGER_TALK, ACTOR_GREETING_STRONGMAN, IF_FLAG_SET(FLAG_WEYARD_ALTIN_FOOD_ACCEPTED), EVENT(Altin_ThankForDefeating)},
     {TRIGGER_TALK, ACTOR_GREETING_STRONGMAN, CONDITION_ALWAYS, MSGNO(MsgAltinThankYouSoMuchForDefeating)},
     {TRIGGER_TALK, ACTOR_CURIOUS_STRONGMAN, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinHowCanThoseCreaturesSpitUp)},
     {TRIGGER_TALK, ACTOR_CURIOUS_STRONGMAN, CONDITION_ALWAYS, EVENT(Altin_AskAboutHydros)},
     {TRIGGER_TALK, ACTOR_WOMAN_COATED_HOUSE, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinHowHorribleMyHouseIsTotally)},
-    {TRIGGER_TALK, ACTOR_WOMAN_COATED_HOUSE, CONDITION_ALWAYS, MSGNO(MsgAltinOnceTheMineOpensAgainWell)},
+    {TRIGGER_TALK, ACTOR_WOMAN_COATED_HOUSE, CONDITION_ALWAYS, EVENT(Altin_TalkToWomanAfterDrain)},
     {TRIGGER_TALK, ACTOR_MAN_SUBMERGED_MINE, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinEvenTheMineIsSubmergedNo)},
     {TRIGGER_TALK, ACTOR_MAN_SUBMERGED_MINE, CONDITION_ALWAYS, MSGNO(MsgAltinTheyAlreadyStartedMiningTheUpper)},
     {TRIGGER_TALK, ACTOR_OLD_MAN_DESTROY_MONSTERS, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinIfWeCouldJustDestroyThe)},
@@ -1254,7 +1582,10 @@ struct Trigger gAltin_Triggers[] = {
     {TRIGGER_TALK, ACTOR_WOMAN_WATER_LUCK, CONDITION_ALWAYS, MSGNO(MsgAltinThankGoodnessTheVillageIsFree)},
     {TRIGGER_TALK, ACTOR_THIRSTY_OLD_WOMAN, CONDITION_ALWAYS, EVENT(Altin_TalkToThirstyOldWoman)},
     {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinTheWatersAroundHereHaveSubsided)},
+    {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES), EVENT(Altin_ReplaceMedicine)},
+    {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, IF_FLAG_SET(FLAG_WEYARD_KEGARE_EARLY), EVENT(Altin_TalkToRecoveredMiner)},
     {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, CONDITION_ALWAYS, MSGNO(MsgAltinTheVillageWentRightBackTo)},
+    {TRIGGER_TALK, ACTOR_WEYARD_KEGARE_ALTIN, CONDITION_ALWAYS, EVENT(Altin_KegareSupplies)},
     {TRIGGER_TALK, ACTOR_STRONGMAN_GUARDIAN_STATUES, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinTheWaterBeastsLookedExactlyLike)},
     {TRIGGER_TALK, ACTOR_STRONGMAN_GUARDIAN_STATUES, CONDITION_ALWAYS, MSGNO(MsgAltinSoThoseHydrosCreaturesReallyWere)},
     {TRIGGER_TALK, ACTOR_OLD_MAN_ROCK_FLUSHED_OUT, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinTheWatersHaveFlushedOutTons)},
@@ -1287,6 +1618,8 @@ struct Trigger gAltin_Triggers[] = {
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_THIRSTY_OLD_WOMAN, CONDITION_ALWAYS,
         MSGNO(MsgAltinYouFoughtPrettyWellDespiteAll)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_WATERS_SUBSIDED, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinAsTheMonstersGoAwayThe)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_WATERS_SUBSIDED, IF_FLAG_SET(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED), MSGNO(MsgWeyardAltinMedicineThought)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_WATERS_SUBSIDED, IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES), MSGNO(MsgWeyardAltinMinerThought)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_WATERS_SUBSIDED, CONDITION_ALWAYS,
         MSGNO(MsgAltinThatMineIsFullOfHoles)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_STRONGMAN_GUARDIAN_STATUES, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinComeToThinkOfItIt)},
@@ -1382,6 +1715,8 @@ struct Trigger gCottageRoomsD_Triggers[] = {
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ARMOR_MERCHANT, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinWeDriedOffAllThatArmor)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ARMOR_MERCHANT, CONDITION_ALWAYS,
         MSGNO(MsgAltinWellIfYouAreImpressedThen)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SHOP_CLEARED), MSGNO(MsgWeyardAltinHoldClearedThought)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SHOP_HOLD), MSGNO(MsgWeyardAltinHoldThought)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinAFewThingsGotDampBut)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, CONDITION_ALWAYS,
         MSGNO(MsgAltinTheGirlFromXianBoughtAll)},

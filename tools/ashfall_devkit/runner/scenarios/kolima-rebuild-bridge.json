@@ -1,0 +1,75 @@
+{
+  "name": "kolima-rebuild-bridge",
+  "note": "Diagnostic fixture; ordinary input verifies one quest stage only.",
+  "requires_symbols": [
+    "MsgWeyardKolimaRebuildReturn"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KolimaBridge",
+    "entrance": 1,
+    "xz": [
+      234,
+      224
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x843",
+      "0x845",
+      "0x847",
+      "0xa71"
+    ],
+    "clear": [
+      "0xa72",
+      "0xa73"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_KolimaBridge",
+        "coins": 100
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.4
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa72": 1
+        },
+        "coins": 100
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.2,
+      "max": 14,
+      "shots": true
+    },
+    {
+      "shot": "agreement"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa72": 1
+        },
+        "coins": 100
+      }
+    }
+  ]
+}

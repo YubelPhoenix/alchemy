@@ -1,0 +1,6 @@
+{
+  "mode": "materialized",
+  "historical_null_id": 11347,
+  "overrides": {},
+  "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
+}

@@ -1,0 +1,55 @@
+{
+  "name": "vault-sarah-after",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Vault",
+    "entrance": 1,
+    "xz": [
+      264,
+      170
+    ],
+    "flags": [
+      "0x8ec",
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": []
+  },
+  "requires_symbols": [
+    "SceneId_Vault",
+    "MsgWeyardVaultSarahMerchantAfter"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x8ec": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "wait": 3.5
+    },
+    {
+      "shot": "talk-page-1"
+    },
+    {
+      "press": "A",
+      "wait": 3.2
+    },
+    {
+      "shot": "talk-page-2"
+    }
+  ]
+}

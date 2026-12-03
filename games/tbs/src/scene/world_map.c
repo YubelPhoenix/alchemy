@@ -314,7 +314,9 @@ enum WorldMapActorId {
   ACTOR_IODEM,
   /// Golden Sun: Ashfall: the black monolith near Vale, the way into the
   /// Umbral Rift. It stands only after Colosso (FLAG_COLOSSO_OVER).
-  ACTOR_RIFT_MONOLITH
+  ACTOR_RIFT_MONOLITH,
+  ACTOR_TO_ALDERWATCH,
+  ACTOR_TO_NORTHROAD
 };
 
 /// Where the Umbral Rift's monolith stands: open meadow east of Vale.
@@ -665,6 +667,7 @@ static s32 WorldMap_BlinkActorSprite(struct Actor *interpreter) {
 /// (gWorldMapActorTemplates) and sets
 /// FLAG_WORLD_MAP_ORDINARY_ACTORS.
 const struct ActorTemplate *WorldMap_GetActorTemplates(void) {
+  GameFlag_Clear(FLAG_WORLD_MAP_ORDINARY_ACTORS);
   switch (gSaveBlock.entrance) {
   case WORLD_MAP_FROM_WEST_LUNPA_CAVE:
     if (GameFlag_Get(FLAG_BUNZAS_WAGON_LEFT) == 0 &&
@@ -862,6 +865,31 @@ static void WorldMap_UpdateAreaContacts(void) {
 /// FLAG_LUNPA_GUARDS_SUSPECT_KALAY is set, WORLD_MAP_HAMMETS_CARAVAN_LEAVES
 /// plays Hammet's caravan leaving (WORLD_MAP_TO_HAMMETS_CARAVAN_LEAVES); later
 /// it is Vault's door (WORLD_MAP_TO_VAULT_SOUTH).
+/* Guard the shared world-map trigger table against special entrances. */
+static void WorldMap_EnterAlderwatch(void) {
+  struct Actor *icon;
+  if (GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) == 0)
+    return;
+  icon = Actor_Lookup(ACTOR_TO_ALDERWATCH);
+  if (icon == NULL || icon->x.fixed != PIXELS(5960) ||
+      icon->z.fixed != PIXELS(1672))
+    return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_ALDERWATCH);
+}
+
+static void WorldMap_EnterNorthroad(void) {
+  struct Actor *icon;
+  if (GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) == 0)
+    return;
+  icon = Actor_Lookup(ACTOR_TO_NORTHROAD);
+  if (icon == NULL || icon->x.fixed != PIXELS(5848) ||
+      icon->z.fixed != PIXELS(272))
+    return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_NORTHROAD);
+}
+
 static void WorldMap_EnterVault(void) {
   if (GameFlag_Get(FLAG_LUNPA_GUARDS_SUSPECT_KALAY) == 0) {
     Import_EventSetExitRequest(WORLD_MAP_TO_HAMMETS_CARAVAN_LEAVES);
@@ -3673,6 +3701,8 @@ struct SceneEntrance gWorldSceneEntrances[] = {
      RIFT_MONOLITH_Z + 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_DEBUG, CONDITION_ALWAYS, 5576, 0, 2088, FACING_SOUTH, 0, -1,
      -1, -1, -1, 0},
+    {WORLD_MAP_FROM_ALDERWATCH, CONDITION_ALWAYS, 5960, 0, 1720, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_NORTHROAD, CONDITION_ALWAYS, 5848, 0, 304, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3810,6 +3840,8 @@ u32 gWorldMapExits[] = {
                WORLD_MAP_JENNA_AND_KRADEN_ADRIFT),
     SCENE_EXIT(WORLD_MAP_TO_ROCK_ROOMS, RockRooms,
                ROCK_ROOMS_FROM_SUHALLA_GATE_CHECKPOINT),
+    SCENE_EXIT(WORLD_MAP_TO_ALDERWATCH, Alderwatch, 1),
+    SCENE_EXIT(WORLD_MAP_TO_NORTHROAD, NorthroadWaystation, 1),
     SCENE_EXITS_END,
 };
 
@@ -3934,6 +3966,10 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
     { SPRITE_WORLD_MAP_VENUS_LIGHTHOUSE, IF_FLAG_SET(FLAG_COLOSSO_OVER), (s32)gWorldMapAlignToMapScript,
         PIXELS(RIFT_MONOLITH_X), 0, PIXELS(RIFT_MONOLITH_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_ALDERWATCH, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
+        PIXELS(5960), 0, PIXELS(1672), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_NORTHROAD, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
+        PIXELS(5848), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
     { ACTOR_GARET, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
@@ -4128,6 +4164,8 @@ struct Trigger gWorldTriggers[] = {
     { PSYNERGY_PHASE_ON_ACTOR(ABILITY_DOUSE, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_STORM, IF_FLAG_SET(FLAG_WORLD_MAP_CAUGHT_IN_STORM), EVENT(WorldMap_StartDousingStorm) },
     { PSYNERGY_ON_ACTOR(ABILITY_DOUSE), ACTOR_STORM, IF_FLAG_SET(FLAG_WORLD_MAP_CAUGHT_IN_STORM), EVENT(WorldMap_DouseMapStorm) },
     { TRIGGER_RAISED, RAISED_STORM_TIME_UP, CONDITION_ALWAYS, EVENT(WorldMap_StormDropsParty) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_ALDERWATCH), CONDITION_ALWAYS, EVENT(WorldMap_EnterAlderwatch) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_NORTHROAD), CONDITION_ALWAYS, EVENT(WorldMap_EnterNorthroad) },
     { TRIGGERS_END },
 };
 

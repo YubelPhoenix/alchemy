@@ -26,6 +26,23 @@ static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
   }
 }
 
+/* Aja's locked bank contains a single actual rear image (frame 5).
+ * Keep the animation script's base frame intact; substitute only the
+ * displayed frame while the actor faces away from the camera. Blank and
+ * unknown frames must remain blank/unchanged. Other poses have no distinct
+ * approved rear artwork: using the rear slash is a temporary visual fallback. */
+/* Aja is row 493; the HD multi-part build draws rows 494-497 (ashfall_aja_hd.h). */
+static s32 AshfallIsAjaSprite(u32 id) {
+  id &= 0xfff;
+  return id >= 493 && id <= 497;
+}
+static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing) {
+  if (AshfallIsAjaSprite(id) && frame >= 0 && frame < 14 &&
+      (nativeFacing & 1))
+    return 5;
+  return frame;
+}
+
 /* Align the rear slash's feet with the original pose without shortening
  * the weapon. Apply only to the projected image, before native mirroring. */
 static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {

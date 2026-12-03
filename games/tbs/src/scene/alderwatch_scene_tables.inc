@@ -1,0 +1,204 @@
+/* Alderwatch native entrance, exit and trigger tables. */
+enum { ALDERWATCH_FROM_WORLD_MAP = 1, ALDERWATCH_TO_WORLD_MAP = 1, ALDERWATCH_AJA_STEP = 20 };
+enum { ALDERWATCH_INN_DOOR = 2, ALDERWATCH_INN_RETURN = 2 };
+
+/* Inn interior */
+static struct SceneEntrance sAlderwatchInnEntrances[] = {
+{ 1, CONDITION_ALWAYS, 296, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchInnExits[] = {
+SCENE_EXITS(AlderwatchInn),
+SCENE_EXIT(1, Alderwatch, ALDERWATCH_INN_RETURN),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchInnTriggers[] = {
+{ TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Alderwatch_TalkInnkeeper) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchInnkeeperMind) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(Alderwatch_TalkGuest) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchGuestMind) },
+{ TRIGGERS_END },
+};
+enum { ALDERWATCH_ITEM_SHOP_DOOR = 3, ALDERWATCH_ITEM_SHOP_RETURN = 3 };
+
+/* ItemShop interior */
+static struct SceneEntrance sAlderwatchItemShopEntrances[] = {
+{ 1, CONDITION_ALWAYS, 72, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchItemShopExits[] = {
+SCENE_EXITS(AlderwatchItemShop),
+SCENE_EXIT(1, Alderwatch, ALDERWATCH_ITEM_SHOP_RETURN),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchItemShopTriggers[] = {
+{ TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Alderwatch_TalkSupplyKeeper) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchSupplyKeeperMind) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchHerbalistTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchHerbalistMind) },
+{ TRIGGERS_END },
+};
+enum { ALDERWATCH_HALL_DOOR = 4, ALDERWATCH_HALL_RETURN = 4 };
+
+/* Hall interior */
+static struct SceneEntrance sAlderwatchHallEntrances[] = {
+{ 1, CONDITION_ALWAYS, 168, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchHallExits[] = {
+SCENE_EXITS(AlderwatchHall),
+SCENE_EXIT(1, Alderwatch, ALDERWATCH_HALL_RETURN),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchHallTriggers[] = {
+{ TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchElderTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchElderMind) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(Alderwatch_TalkRecordKeeper) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchRecordKeeperMind) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgAlderwatchCookTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 10, CONDITION_ALWAYS, MSGNO(MsgAlderwatchCookMind) },
+{ TRIGGERS_END },
+};
+enum { ALDERWATCH_WEST_HOME_DOOR = 5, ALDERWATCH_WEST_HOME_RETURN = 5 };
+
+/* WestHome interior */
+static struct SceneEntrance sAlderwatchWestHomeEntrances[] = {
+{ 1, CONDITION_ALWAYS, 152, 0, 232, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchWestHomeExits[] = {
+SCENE_EXITS(AlderwatchWestHome),
+SCENE_EXIT(1, Alderwatch, ALDERWATCH_WEST_HOME_RETURN),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchWestHomeTriggers[] = {
+{ TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchWestResidentTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchWestResidentMind) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(Alderwatch_TalkMender) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchMenderMind) },
+{ TRIGGERS_END },
+};
+enum { ALDERWATCH_WEAPON_SHOP_DOOR = 6, ALDERWATCH_WEAPON_SHOP_RETURN = 6 };
+
+/* WeaponShop interior */
+static struct SceneEntrance sAlderwatchWeaponShopEntrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 184, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchWeaponShopExits[] = {
+SCENE_EXITS(AlderwatchWeaponShop),
+SCENE_EXIT(1, Alderwatch, ALDERWATCH_WEAPON_SHOP_RETURN),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchWeaponShopTriggers[] = {
+{ TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Alderwatch_TalkSmith) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchSmithMind) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(Alderwatch_TalkArmor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchArmorMind) },
+{ TRIGGERS_END },
+};
+enum { ALDERWATCH_EAST_HOME_DOOR = 7, ALDERWATCH_EAST_HOME_RETURN = 7 };
+
+/* EastHome interior */
+static struct SceneEntrance sAlderwatchEastHomeEntrances[] = {
+{ 1, CONDITION_ALWAYS, 104, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchEastHomeExits[] = {
+SCENE_EXITS(AlderwatchEastHome),
+SCENE_EXIT(1, Alderwatch, ALDERWATCH_EAST_HOME_RETURN),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchEastHomeTriggers[] = {
+{ TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchChildThreeTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchChildThreeMind) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchEastResidentTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchEastResidentMind) },
+{ TRIGGERS_END },
+};
+enum { ALDERWATCH_SOUTH_HOME_DOOR = 8, ALDERWATCH_SOUTH_HOME_RETURN = 8 };
+
+/* SouthHome interior */
+static struct SceneEntrance sAlderwatchSouthHomeEntrances[] = {
+{ 1, CONDITION_ALWAYS, 104, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchSouthHomeExits[] = {
+SCENE_EXITS(AlderwatchSouthHome),
+SCENE_EXIT(1, Alderwatch, ALDERWATCH_SOUTH_HOME_RETURN),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchSouthHomeTriggers[] = {
+{ TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchSouthResidentTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchSouthResidentMind) },
+{ TRIGGERS_END },
+};
+
+/* Exterior: these table fragments require native door and Aja handlers. */
+static struct SceneEntrance sAlderwatchEntrances[] = {
+{ ALDERWATCH_FROM_WORLD_MAP, CONDITION_ALWAYS, 312, 0, 632, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_AFTER_AJA_TEST, CONDITION_ALWAYS, 344, 0, 280, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_NEAR_AJA_TEST, CONDITION_ALWAYS, 344, 0, 296, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_INN_RETURN, CONDITION_ALWAYS, 168, 0, 264, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_ITEM_SHOP_RETURN, CONDITION_ALWAYS, 280, 0, 232, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_HALL_RETURN, CONDITION_ALWAYS, 456, 0, 264, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_WEST_HOME_RETURN, CONDITION_ALWAYS, 104, 0, 408, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_WEAPON_SHOP_RETURN, CONDITION_ALWAYS, 248, 0, 424, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_EAST_HOME_RETURN, CONDITION_ALWAYS, 472, 0, 392, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_SOUTH_HOME_RETURN, CONDITION_ALWAYS, 200, 0, 568, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchExits[] = {
+SCENE_EXITS(Alderwatch),
+SCENE_EXIT(ALDERWATCH_TO_WORLD_MAP, WorldMap, WORLD_MAP_FROM_ALDERWATCH),
+SCENE_EXIT(ALDERWATCH_INN_DOOR, AlderwatchInn, 1),
+SCENE_EXIT(ALDERWATCH_ITEM_SHOP_DOOR, AlderwatchItemShop, 1),
+SCENE_EXIT(ALDERWATCH_HALL_DOOR, AlderwatchHall, 1),
+SCENE_EXIT(ALDERWATCH_WEST_HOME_DOOR, AlderwatchWestHome, 1),
+SCENE_EXIT(ALDERWATCH_WEAPON_SHOP_DOOR, AlderwatchWeaponShop, 1),
+SCENE_EXIT(ALDERWATCH_EAST_HOME_DOOR, AlderwatchEastHome, 1),
+SCENE_EXIT(ALDERWATCH_SOUTH_HOME_DOOR, AlderwatchSouthHome, 1),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchTriggers[] = {
+{ TRIGGER_STEP, ALDERWATCH_AJA_STEP, FLAG_ALDERWATCH_AJA_INTRO_DONE, EVENT(Alderwatch_TestAjaIntro) },
+{ TRIGGER_EXIT, ALDERWATCH_TO_WORLD_MAP, CONDITION_ALWAYS, ALDERWATCH_TO_WORLD_MAP },
+{ TRIGGER_EXIT, ALDERWATCH_INN_DOOR, CONDITION_ALWAYS, ALDERWATCH_INN_DOOR },
+{ TRIGGER_EXIT, ALDERWATCH_ITEM_SHOP_DOOR, CONDITION_ALWAYS, ALDERWATCH_ITEM_SHOP_DOOR },
+{ TRIGGER_EXIT, ALDERWATCH_HALL_DOOR, CONDITION_ALWAYS, ALDERWATCH_HALL_DOOR },
+{ TRIGGER_EXIT, ALDERWATCH_WEST_HOME_DOOR, CONDITION_ALWAYS, ALDERWATCH_WEST_HOME_DOOR },
+{ TRIGGER_EXIT, ALDERWATCH_WEAPON_SHOP_DOOR, CONDITION_ALWAYS, ALDERWATCH_WEAPON_SHOP_DOOR },
+{ TRIGGER_EXIT, ALDERWATCH_EAST_HOME_DOOR, CONDITION_ALWAYS, ALDERWATCH_EAST_HOME_DOOR },
+{ TRIGGER_EXIT, ALDERWATCH_SOUTH_HOME_DOOR, CONDITION_ALWAYS, ALDERWATCH_SOUTH_HOME_DOOR },
+    { TRIGGER_TALK, 8, IF_FLAG_SET(FLAG_WEYARD_ALDERWATCH_AJA_REPORT), MSGNO(MsgWeyardAlderwatchGateAfterReport) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchGateWatchTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgAlderwatchGateWatchMind) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchWellKeeperTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgAlderwatchWellKeeperMind) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgAlderwatchSupplyWorkerTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 10, CONDITION_ALWAYS, MSGNO(MsgAlderwatchSupplyWorkerMind) },
+    { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgAlderwatchChildOneTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 11, CONDITION_ALWAYS, MSGNO(MsgAlderwatchChildOneMind) },
+    { TRIGGER_TALK, 12, IF_FLAG_SET(FLAG_WEYARD_ALDERWATCH_AJA_REPORT), MSGNO(MsgWeyardAlderwatchReliefAfterReport) },
+    { TRIGGER_TALK, 12, CONDITION_ALWAYS, MSGNO(MsgAlderwatchGateReliefTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 12, IF_FLAG_SET(FLAG_WEYARD_ALDERWATCH_AJA_REPORT), MSGNO(MsgWeyardAlderwatchReliefThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 12, CONDITION_ALWAYS, MSGNO(MsgAlderwatchGateReliefMind) },
+    { TRIGGER_TALK, 13, CONDITION_ALWAYS, EVENT(Alderwatch_TalkScout) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 13, CONDITION_ALWAYS, MSGNO(MsgAlderwatchScoutMind) },
+    { TRIGGER_TALK, 14, CONDITION_ALWAYS, EVENT(Alderwatch_TalkPatrol) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 14, CONDITION_ALWAYS, MSGNO(MsgAlderwatchPatrolMind) },
+    { TRIGGER_TALK, 15, CONDITION_ALWAYS, MSGNO(MsgAlderwatchChildTwoTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 15, CONDITION_ALWAYS, MSGNO(MsgAlderwatchChildTwoMind) },
+    { TRIGGER_TALK, 16, CONDITION_ALWAYS, MSGNO(MsgAlderwatchCarpenterTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 16, CONDITION_ALWAYS, MSGNO(MsgAlderwatchCarpenterMind) },
+    { TRIGGER_TALK, 17, CONDITION_ALWAYS, EVENT(Alderwatch_TalkOutsideResident) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 17, CONDITION_ALWAYS, MSGNO(MsgAlderwatchOutsideResidentMind) },
+{ TRIGGERS_END },
+};

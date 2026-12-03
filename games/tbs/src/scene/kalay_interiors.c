@@ -170,6 +170,8 @@ enum KalayInteriorsActorId {
   /// ★ Named from the game: "I have power, and Sean has speed."
   /// (MsgKalayInteriorsIHavePowerAndSeanHas)
   ACTOR_SEAN,
+  ACTOR_SARAH_TRAVELER,
+  ACTOR_SARAH_TRAVELER_BROTHER,
   // The Kalay Sanctum
   /// A man in a tall hat (SPRITE_MAN_IN_TALL_HAT).
   /// ★ Named from the game: "Then I call upon my healing powers."
@@ -219,6 +221,12 @@ const struct ActorTemplate *KalayInteriors_GetActorTemplates(void) {
     case STUCCO_ROOMS_A_INN_PASSAGE_FROM_GUEST_ROOM_SOUTHEAST:
     case STUCCO_ROOMS_A_GUEST_ROOM_NORTHWEST_FROM_INN_PASSAGE:
       table = gKalayInteriors_InnActorTemplates;
+      // Reset the mutable conditions every entry. Do not spawn these
+      // actors in another room or before the lead is obtained.
+      table[ACTOR_SARAH_TRAVELER - ACTOR_FIRST_PLACED].condition =
+          GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_LEAD) ? CONDITION_IN_VIEW : IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_LEAD);
+      table[ACTOR_SARAH_TRAVELER_BROTHER - ACTOR_FIRST_PLACED].condition =
+          table[ACTOR_SARAH_TRAVELER - ACTOR_FIRST_PLACED].condition;
       break;
     default:
       table = gKalayInteriors_HouseActorTemplates;
@@ -259,6 +267,28 @@ const struct Trigger *KalayInteriors_GetTriggers(void) {
     return gKalayInteriors_SanctumTriggers;
   }
   return gKalayInteriors_NoTriggers;
+}
+
+// Both brothers reached Kalay under their own power. This scene gives
+// the player the physical reunion and a durable acknowledgment, not a
+// forced battle or a new obligation for Sarah.
+static void KalayInteriors_TravelerReunion(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_LEAD) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_REUNITED) ||
+      !Actor_GetById(ACTOR_SARAH_TRAVELER) ||
+      !Actor_GetById(ACTOR_SARAH_TRAVELER_BROTHER)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_SARAH_TRAVELER, ACTOR_SARAH_TRAVELER_BROTHER, 0);
+  Actor_FaceActor(ACTOR_SARAH_TRAVELER_BROTHER, ACTOR_SARAH_TRAVELER, 0);
+  Event_SetMessageId(MsgWeyardSarahReunionBrother);
+  Event_ShowMessageAndWait(ACTOR_SARAH_TRAVELER_BROTHER, 0);
+  Event_SetMessageId(MsgWeyardSarahReunionTraveler);
+  Event_ShowMessageAndWait(ACTOR_SARAH_TRAVELER, 0);
+  Actor_SetAnimationAndWait(ACTOR_SARAH_TRAVELER_BROTHER, ANIM_NOD);
+  Event_SetMessageId(MsgWeyardSarahReunionThanks);
+  Event_ShowMessageAndWait(ACTOR_SARAH_TRAVELER, 0);
+  GameFlag_Set(FLAG_WEYARD_SARAH_TRAVELER_REUNITED);
+  Event_End();
 }
 
 /// The tour's guide in the dining room of Kalay's inn: now the party has heard
@@ -603,6 +633,10 @@ struct ActorTemplate gKalayInteriors_InnActorTemplates[] = {
         PIXELS(417), 0, PIXELS(810), FACING_EAST + FACING_STEP, TALK_FACING_PARTY, 0 },
     { SPRITE_YOUNG_MAN_WITH_BLUE_HAIR, 0x0, MOVEMENT_TYPE_STAND,
         PIXELS(459), 0, PIXELS(820), FACING_WEST + FACING_STEP, TALK_FACING_PARTY, 0 },
+    { SPRITE_MAN_WITH_DARK_HAIR, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_LEAD), MOVEMENT_TYPE_STAND,
+        PIXELS(152), 0, PIXELS(680), FACING_EAST + FACING_STEP, TALK_FACING_PARTY, 0 },
+    { SPRITE_YOUNG_MAN_WITH_BROWN_HAIR, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_LEAD), MOVEMENT_TYPE_STAND,
+        PIXELS(184), 0, PIXELS(680), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -679,6 +713,14 @@ struct Trigger gKalayInteriors_InnTriggers[] = {
     { TRIGGER_EXIT, 14, CONDITION_ALWAYS, STUCCO_ROOMS_A_INN_PASSAGE_TO_GUEST_ROOM_SOUTHWEST },
     { TRIGGER_EXIT, 15, CONDITION_ALWAYS, STUCCO_ROOMS_A_INN_PASSAGE_TO_GUEST_ROOM_SOUTHEAST },
     { TRIGGER_EXIT, 17, CONDITION_ALWAYS, STUCCO_ROOMS_A_GUEST_ROOM_NORTHWEST_TO_INN_PASSAGE },
+    { TRIGGER_TALK, ACTOR_SARAH_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_REUNITED), MSGNO(MsgWeyardSarahReunionRepeat) },
+    { TRIGGER_TALK, ACTOR_SARAH_TRAVELER_BROTHER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_REUNITED), MSGNO(MsgWeyardSarahReunionBrotherRepeat) },
+    { TRIGGER_TALK, ACTOR_SARAH_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_LEAD), EVENT(KalayInteriors_TravelerReunion) },
+    { TRIGGER_TALK, ACTOR_SARAH_TRAVELER_BROTHER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_LEAD), EVENT(KalayInteriors_TravelerReunion) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SARAH_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_REUNITED), MSGNO(MsgWeyardSarahReunionThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SARAH_TRAVELER_BROTHER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_REUNITED), MSGNO(MsgWeyardSarahReunionBrotherThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SARAH_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_LEAD), MSGNO(MsgWeyardSarahReunionWaiting) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SARAH_TRAVELER_BROTHER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_LEAD), MSGNO(MsgWeyardSarahReunionWaitingBrother) },
     { TRIGGER_TALK, ACTOR_INNKEEPER, CONDITION_ALWAYS, EVENT(KalayInteriors_TalkToInnkeeper) },
     { TRIGGER_TALK, ACTOR_INNKEEPERS_WIFE, FLAG_KALAY_COLOSSO_TOUR_LEFT, MSGNO(MsgKalayInteriorsEveryoneIsGoingToTolbiTo) },
     { TRIGGER_TALK, ACTOR_INNKEEPERS_WIFE, CONDITION_ALWAYS, MSGNO(MsgKalayInteriorsEvenOurChefLeftSoWe) },

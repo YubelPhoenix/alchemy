@@ -2,6 +2,7 @@
 /// Enemy formations: the enemies chosen, levelled and lettered.
 // Part of battle.c.
 
+#include "heart_campaign.h"
 #include "../battle_internal.h"
 
 // Declared here without const, as Camelot's code read it: with const,
@@ -10,7 +11,7 @@
 extern u16 gBattleFormation_LevelMatchedEnemies[];
 
 /// The rows of gFormations.
-#define FORMATION_COUNT 392 // 390: Karis in the Umbral Rift; 389: Umbral Rift "???" and Heart; includes the scripted fights: Mia (380 to 383), Ondra (384), Heart (385), Ash Jenna (386, 387), "???" (388)
+#define FORMATION_COUNT (FORMATION_ASH_BARRICADE_AMBUSH + 1)
 
 // How many name letters tell the enemies of one class apart: 26 in Japanese,
 // 9 in the localizations.

@@ -247,7 +247,9 @@ enum KalayPalaceActorId {
   ACTOR_PALACE_GUARD = ACTOR_FIRST_PLACED,
   /// ★ Named from what the player sees: the second soldier at the palace
   /// door (its render)
-  ACTOR_SECOND_PALACE_GUARD
+  ACTOR_SECOND_PALACE_GUARD,
+  ACTOR_PALACE_HEART,
+  ACTOR_PALACE_MYSTERY
 };
 
 /// The Kalay Tunnel Entrance (KalayTunnelEntrance), numbering
@@ -270,7 +272,9 @@ enum KalayTunnelEntranceActorId {
   ACTOR_BUNZA,
   /// Floats here until Catch takes it.
   /// ★ Named from the game: "Nut" (MsgItemName)
-  ACTOR_TUNNEL_ENTRANCE_NUT
+  ACTOR_TUNNEL_ENTRANCE_NUT,
+  ACTOR_TUNNEL_HEART,
+  ACTOR_TUNNEL_MYSTERY
 };
 
 /// The Kalay Tunnel's treasure room (KalayTunnelTreasureRoom), numbering
@@ -391,8 +395,27 @@ static s32 Kalay_UpdateTouristFidget(struct Actor *interpreter) {
 /// (MsgKalayIsaacSneakedIntoLunpaThats)
 #define FLAG_KALAY_HEARD_HAMMET_HELD_IN_LUNPA FLAG_AREA_TEMP_21
 
+// Isolated survey candidate: no inbound campaign route yet. All six exit cells
+// share behavior 1, and the return uses a known native entrance.
+static const struct SceneEntrance sSurveyEntrances[] = {
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 184, 0, 280, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {SCENE_TABLE_END},
+};
+static const struct ActorTemplate sSurveyActors[] = {
+    {SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(344), 0, PIXELS(136), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+static const struct Trigger sSurveyTriggers[] = {
+    {TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1},
+    {PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_FIRST_PLACED, CONDITION_ALWAYS, 0},
+    {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_WEYARD_SURVEY_CHEST, FIND_ITEM(ITEM_PSY_CRYSTAL)},
+    {TRIGGERS_END},
+};
+
 const struct SceneEntrance *Kalay_GetEntrances(void) {
   s16 sceneId = gSaveBlock.sceneId;
+  if (sceneId == (s32)&SceneId_KalaySurveyCavern) return sSurveyEntrances;
 
   if (sceneId == (s32)&SceneId_Kalay) {
     return gKalay_TownEntrances;
@@ -420,18 +443,89 @@ const struct SceneExitRegion *Kalay_GetRegions(void) { return NULL; }
 /// The numbered exits of all six scenes.
 const u32 *Kalay_GetExits(void) { return gKalay_Exits; }
 
+// The optional survey never opens the tunnel or runs during Hammet's return.
+static s32 Kalay_TunnelSurveyAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY) &&
+      GameFlag_Get(FLAG_IVAN_REPORTED_TO_LAYANA) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) && !GameFlag_Get(FLAG_KALAY_TUNNEL_OPEN) &&
+      !GameFlag_Get(FLAG_DODONPA_LOCKED_UP) && !GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY) &&
+      gSaveBlock.entrance != KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_SOUTH;
+}
+
+// Heart returns alone only after the original survey, before the journey west.
+// No new prerequisite for the original campaign; no return during Hammet's wagon event.
+static s32 Kalay_HeartReturnAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY) &&
+      GameFlag_Get(FLAG_WEYARD_FRAGMENT_WITNESSED) &&
+      GameFlag_Get(FLAG_IVAN_REPORTED_TO_LAYANA) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) && !GameFlag_Get(FLAG_KALAY_TUNNEL_OPEN) &&
+      !GameFlag_Get(FLAG_DODONPA_LOCKED_UP) && !GameFlag_Get(FLAG_DARK_HEART_MET) &&
+      !GameFlag_Get(FLAG_DARK_HEART_BEATEN) && !GameFlag_Get(FLAG_DARK_RIFT_BEATEN) &&
+      !GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+      gSaveBlock.entrance != KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_SOUTH;
+}
+
+// Optional follow-up before Colosso, after Heart's separate return to the tunnel.
+// Exclude later campaign events and the Hammet rescue state.
+static s32 Kalay_PairBreakAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_PAIR_KALAY) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+      GameFlag_Get(FLAG_IVAN_REPORTED_TO_LAYANA) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) && !GameFlag_Get(FLAG_KALAY_TUNNEL_OPEN) &&
+      !GameFlag_Get(FLAG_DODONPA_LOCKED_UP) && !GameFlag_Get(FLAG_DARK_HEART_MET) &&
+      !GameFlag_Get(FLAG_DARK_HEART_BEATEN) && !GameFlag_Get(FLAG_DARK_MYSTERY_DONE) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_BEATEN) && !GameFlag_Get(FLAG_WEYARD_PAIR_BREAK);
+}
+
+// Only after Heart's return and the palace confrontation; never during Hammet's return.
+static s32 Kalay_FragmentInquiryAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_PAIR_BREAK) &&
+      GameFlag_Get(FLAG_WEYARD_FRAGMENT_WITNESSED) &&
+      GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+      GameFlag_Get(FLAG_IVAN_REPORTED_TO_LAYANA) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_KALAY_TUNNEL_OPEN) &&
+      !GameFlag_Get(FLAG_DODONPA_LOCKED_UP) &&
+      !GameFlag_Get(FLAG_DARK_MYSTERY_DONE) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_BEATEN) &&
+      !GameFlag_Get(FLAG_WEYARD_FRAGMENT_INQUIRY_DONE) &&
+      gSaveBlock.entrance != KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_SOUTH;
+}
+
 /// The people of Kalay, Hammet Palace's front, the Kalay Tunnel Entrance and
 /// the Kalay Tunnel's treasure room.
 const struct ActorTemplate *Kalay_GetActorTemplates(void) {
   s16 sceneId = gSaveBlock.sceneId;
+  if (sceneId == (s32)&SceneId_KalaySurveyCavern) return sSurveyActors;
 
   if (sceneId == (s32)&SceneId_Kalay) {
     return gKalay_TownActorTemplates;
   }
   if (sceneId == (s32)&SceneId_HammetPalaceGrounds) {
+    s32 visible = GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) &&
+        GameFlag_Get(FLAG_IVAN_REPORTED_TO_LAYANA) &&
+        !GameFlag_Get(FLAG_COLOSSO_OVER) && !GameFlag_Get(FLAG_WEYARD_PAIR_KALAY);
+    s32 condition = visible ? FLAG_WEYARD_PAIR_KALAY : FLAG_WEYARD_PAIR_EARLY;
+    s32 later = Kalay_PairBreakAvailable();
+    if (!visible && !GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
+      condition = IF_FLAG_SET(FLAG_WEYARD_PAIR_EARLY);
+    if (later) condition = CONDITION_ALWAYS;
+    // First row is party Ivan, not a placed actor.
+    gKalay_HammetPalaceActorTemplates[ACTOR_PALACE_HEART - ACTOR_FIRST_PLACED + 1].condition = condition;
+    gKalay_HammetPalaceActorTemplates[ACTOR_PALACE_MYSTERY - ACTOR_FIRST_PLACED + 1].condition = condition;
+    // Reset every entry: the earlier survey retains its original placement.
+    gKalay_HammetPalaceActorTemplates[ACTOR_PALACE_MYSTERY - ACTOR_FIRST_PLACED + 1].x = PIXELS(later ? 272 : 256);
     return gKalay_HammetPalaceActorTemplates;
   }
   if (sceneId == (s32)&SceneId_KalayTunnelEntrance) {
+    // Three companion templates precede the placed actors in this table.
+    s32 condition = Kalay_TunnelSurveyAvailable() ? CONDITION_ALWAYS :
+        (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY) ? FLAG_WEYARD_PAIR_SURVEY : IF_FLAG_SET(FLAG_WEYARD_PAIR_SURVEY));
+    gKalay_TunnelEntranceActorTemplates[ACTOR_TUNNEL_HEART - ACTOR_FIRST_PLACED + 3].condition =
+        Kalay_HeartReturnAvailable() ? CONDITION_ALWAYS : condition;
+    gKalay_TunnelEntranceActorTemplates[ACTOR_TUNNEL_MYSTERY - ACTOR_FIRST_PLACED + 3].condition =
+        Kalay_FragmentInquiryAvailable() ? CONDITION_ALWAYS : condition;
     return gKalay_TunnelEntranceActorTemplates;
   }
   if (sceneId == (s32)&SceneId_KalayTunnelTreasureRoom) {
@@ -462,6 +556,7 @@ static void Kalay_CatchTunnelEntranceNut(void) {
 /// The conversations, exits and Psynergy targets of each scene.
 const struct Trigger *Kalay_GetTriggers(void) {
   s16 sceneId = gSaveBlock.sceneId;
+  if (sceneId == (s32)&SceneId_KalaySurveyCavern) return sSurveyTriggers;
 
   if (sceneId == (s32)&SceneId_Kalay) {
     return gKalay_TownTriggers;
@@ -497,10 +592,36 @@ static void Kalay_TalkToSarah(void) {
   Event_Start();
   Event_SetMessageId(MsgDarkSarahGreet);
   Kalay_SarahSays();
+  Event_SetMessageId(MsgWeyardSarahKalayChecked);
+  Kalay_SarahSays();
+  // This action is independent of battle victory; preserve it after defeat.
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) && Actor_GetById(ACTOR_ITEM_MERCHANT)) {
+    Actor_FaceActor(ACTOR_SARAH, ACTOR_ITEM_MERCHANT, 0);
+    Actor_FaceActor(ACTOR_ITEM_MERCHANT, ACTOR_SARAH, 0);
+    Event_SetMessageId(MsgWeyardSarahKalayNotice);
+    Kalay_SarahSays();
+    Event_SetMessageId(MsgWeyardKalayMerchantNotice);
+    Event_ShowMessageThenWait(ACTOR_ITEM_MERCHANT, 0, 10);
+    Event_SetMessageId(MsgWeyardSarahKalayOthers);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_KALAY_NOTICE);
+    Actor_FaceDirection(ACTOR_ITEM_MERCHANT, FACING_WEST, 0);
+    Actor_FaceActor(ACTOR_SARAH, ACTOR_PARTY_LEADER, 0);
+  }
   Event_SetMessageId(MsgDarkSarahIsaac);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
   Event_SetMessageId(MsgDarkSarahChallenge);
   Kalay_SarahSays();
+  // The merchant's missing-person list is independent of Isaac's duel.
+  Event_SetMessageId(MsgWeyardSarahSparChoice);
+  FieldMessage_ShowAtActor(ACTOR_SARAH, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardSarahKalayDefer);
+    Kalay_SarahSays();
+    Event_End();
+    return;
+  }
   GameFlag_Set(FLAG_DARK_SARAH_PENDING);
   // Her second fight: stage 1 (level 16).
   GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT0);
@@ -543,6 +664,455 @@ static void Kalay_SarahAftermath(void) {
   Event_End();
 }
 
+// A witness mistakes Mia for someone who has been asking about her party.
+// The pair compare their map with a road Isaac has actually traveled.
+static void Kalay_PairSay(s32 message, s32 actor) {
+  Event_SetMessageId(message);
+  if (actor == ACTOR_PALACE_HEART || actor == ACTOR_TUNNEL_HEART) GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageThenWait(actor, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+}
+
+// Heart stops the commander from pressing the guard. Both actors are drawn
+// from the established palace pair templates. No real terrain damage or
+// tunnel unlock occurs; the effect is a staged interruption of the argument.
+static void Kalay_PairBreak(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_HammetPalaceGrounds ||
+      !Kalay_PairBreakAvailable() || !Actor_GetById(ACTOR_PALACE_HEART) ||
+      !Actor_GetById(ACTOR_PALACE_MYSTERY) || !Actor_GetById(ACTOR_SECOND_PALACE_GUARD)) return;
+  Event_Start();
+  // Frame the guard and both silhouettes below the dialogue window.
+  FieldCamera_MoveTo(PIXELS(240), -1, PIXELS(240), 0);
+  Event_WaitFrames(1);
+  Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_SECOND_PALACE_GUARD, 0);
+  Actor_FaceActor(ACTOR_SECOND_PALACE_GUARD, ACTOR_PALACE_MYSTERY, 0);
+  Kalay_PairSay(MsgWeyardPairBreakDemand, ACTOR_PALACE_MYSTERY);
+  Actor_SetAnimationAndWait(ACTOR_SECOND_PALACE_GUARD, ANIM_SHAKE_HEAD);
+  Kalay_PairSay(MsgWeyardPairBreakGuard, ACTOR_SECOND_PALACE_GUARD);
+  Actor_FaceActor(ACTOR_PALACE_HEART, ACTOR_PALACE_MYSTERY, 0);
+  Kalay_PairSay(MsgWeyardPairBreakHeart, ACTOR_PALACE_HEART);
+  Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PALACE_HEART, 0);
+  Kalay_PairSay(MsgWeyardPairBreakOrder, ACTOR_PALACE_MYSTERY);
+  // The commander intimidates Heart; Heart visibly recoils in fear.
+  Sound_PlaySong(SE_RUMBLE);
+  MapGrid_SetShake(PIXELS(2), PIXELS(2), Q16_ONE);
+  Event_WaitFrames(12);
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  MapGrid_WaitForShakeToSettle();
+  Actor_ShowEmote(ACTOR_PALACE_HEART, EMOTE_IN_FRONT | EMOTE_WINCE, 30);
+  Kalay_PairSay(MsgWeyardPairBreakRefusal, ACTOR_PALACE_HEART);
+  Actor_SetAnimationAndWait(ACTOR_PALACE_HEART, ANIM_NOD);
+  Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Kalay_PairSay(MsgWeyardPairBreakIsaac, ACTOR_PARTY_LEADER);
+  Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PALACE_HEART, 0);
+  Kalay_PairSay(MsgWeyardPairBreakDismissal, ACTOR_PALACE_MYSTERY);
+  Sound_PlaySong(SE_WARP);
+  Actor_ConfigureSpriteColor(ACTOR_PALACE_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(32);
+  Actor_ConfigureSpriteColor(ACTOR_PALACE_HEART, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_PALACE_HEART, PIXELS(-64), PIXELS(-64));
+  Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Kalay_PairSay(MsgWeyardPairBreakLast, ACTOR_PALACE_MYSTERY);
+  Sound_PlaySong(SE_WARP);
+  Actor_ConfigureSpriteColor(ACTOR_PALACE_MYSTERY, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(32);
+  Actor_ConfigureSpriteColor(ACTOR_PALACE_MYSTERY, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_PALACE_MYSTERY, PIXELS(-64), PIXELS(-64));
+  Actor_FaceActor(ACTOR_SECOND_PALACE_GUARD, ACTOR_PARTY_LEADER, 0);
+  Kalay_PairSay(MsgWeyardPairBreakGuardAfter, ACTOR_SECOND_PALACE_GUARD);
+  Actor_FaceDirection(ACTOR_SECOND_PALACE_GUARD, FACING_SOUTHEAST + FACING_STEP, 0);
+  GameFlag_Set(FLAG_WEYARD_PAIR_BREAK);
+  FieldCamera_MoveTo(-1, -1, -1, 0);
+  Event_End();
+}
+
+static void Kalay_TalkToPair(void) {
+  if (Kalay_PairBreakAvailable()) {
+    Kalay_PairBreak();
+    return;
+  }
+  if (!GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ||
+      !GameFlag_Get(FLAG_IVAN_REPORTED_TO_LAYANA) || GameFlag_Get(FLAG_COLOSSO_OVER)) return;
+  Event_Start();
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
+    // Both have departed after the later confrontation.
+    if (GameFlag_Get(FLAG_WEYARD_PAIR_BREAK)) { Event_End(); return; }
+    Kalay_PairSay(MsgWeyardPairKalayRepeat, ACTOR_PALACE_MYSTERY);
+    Event_End();
+    return;
+  }
+  Actor_FaceActor(ACTOR_PALACE_HEART, ACTOR_PARTY_LEADER, 0);
+  Kalay_PairSay(MsgWeyardPairKalayHeart, ACTOR_PALACE_HEART);
+  Kalay_PairSay(MsgWeyardPairKalayIsaac, ACTOR_PARTY_LEADER);
+  Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PALACE_HEART, 0);
+  Kalay_PairSay(MsgWeyardPairKalayMystery, ACTOR_PALACE_MYSTERY);
+  Actor_FaceActor(ACTOR_PALACE_HEART, ACTOR_PALACE_MYSTERY, 0);
+  Kalay_PairSay(MsgWeyardPairKalayKeep, ACTOR_PALACE_HEART);
+  Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Kalay_PairSay(MsgWeyardPairKalayDecision, ACTOR_PALACE_MYSTERY);
+  // Compare a fixed landmark rather than trusting Heart's remembered roads.
+  if (Actor_GetById(ACTOR_SECOND_PALACE_GUARD)) {
+    Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_SECOND_PALACE_GUARD, 0);
+    Actor_FaceActor(ACTOR_SECOND_PALACE_GUARD, ACTOR_PALACE_MYSTERY, 0);
+    Kalay_PairSay(MsgWeyardSurveyAsk, ACTOR_PALACE_MYSTERY);
+    Kalay_PairSay(MsgWeyardSurveyGuard, ACTOR_SECOND_PALACE_GUARD);
+    Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PALACE_HEART, 0);
+    Kalay_PairSay(MsgWeyardSurveyOrder, ACTOR_PALACE_MYSTERY);
+    Actor_FaceActor(ACTOR_PALACE_HEART, ACTOR_PARTY_LEADER, 0);
+    Kalay_PairSay(MsgWeyardSurveyHeart, ACTOR_PALACE_HEART);
+    Kalay_PairSay(MsgWeyardSurveyIsaac, ACTOR_PARTY_LEADER);
+    Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_SECOND_PALACE_GUARD, 0);
+    Kalay_PairSay(MsgWeyardSurveyTake, ACTOR_PALACE_MYSTERY);
+    Kalay_PairSay(MsgWeyardSurveyMark, ACTOR_SECOND_PALACE_GUARD);
+    Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PALACE_HEART, 0);
+    Kalay_PairSay(MsgWeyardSurveyReprimand, ACTOR_PALACE_MYSTERY);
+    Actor_FaceDirection(ACTOR_SECOND_PALACE_GUARD, FACING_SOUTHEAST + FACING_STEP, 0);
+    GameFlag_Set(FLAG_WEYARD_PAIR_SURVEY);
+  }
+  GameFlag_Set(FLAG_WEYARD_PAIR_KALAY);
+  Event_End();
+}
+
+// A second, optional field investigation. Heart leaves while her commander is
+// still trying to establish whether the discrepancy is localized.
+static void Kalay_TalkToTunnelPair(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_KalayTunnelEntrance || !Kalay_TunnelSurveyAvailable()) return;
+  if (!Actor_GetById(ACTOR_TUNNEL_HEART) || !Actor_GetById(ACTOR_TUNNEL_MYSTERY) ||
+      !Actor_GetById(ACTOR_TUNNEL_GUARD)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_TUNNEL_MYSTERY, ACTOR_TUNNEL_GUARD, 0);
+  Actor_FaceActor(ACTOR_TUNNEL_GUARD, ACTOR_TUNNEL_MYSTERY, 0);
+  Kalay_PairSay(MsgWeyardTunnelRequest, ACTOR_TUNNEL_MYSTERY);
+  Kalay_PairSay(MsgWeyardTunnelRefusal, ACTOR_TUNNEL_GUARD);
+  Actor_FaceActor(ACTOR_TUNNEL_MYSTERY, ACTOR_TUNNEL_HEART, 0);
+  Kalay_PairSay(MsgWeyardTunnelTest, ACTOR_TUNNEL_MYSTERY);
+  Actor_FaceDirection(ACTOR_TUNNEL_HEART, FACING_NORTH, 0);
+  Sound_PlaySong(SE_PSYNERGY_SPARKLE);
+  Event_WaitFrames(24);
+  Kalay_PairSay(MsgWeyardTunnelResult, ACTOR_TUNNEL_HEART);
+  Actor_FaceActor(ACTOR_TUNNEL_HEART, ACTOR_PARTY_LEADER, 0);
+  Kalay_PairSay(MsgWeyardTunnelHeartChoice, ACTOR_TUNNEL_HEART);
+  Kalay_PairSay(MsgWeyardTunnelOrder, ACTOR_TUNNEL_MYSTERY);
+  // Heart disregards the order and forces the fading trace. No terrain or
+  // tunnel access state changes; settle the native screen shake before talk.
+  Sound_PlaySong(SE_RUMBLE);
+  MapGrid_SetShake(PIXELS(2), PIXELS(2), Q16_ONE);
+  Event_WaitFrames(12);
+  MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
+  MapGrid_WaitForShakeToSettle();
+  Kalay_PairSay(MsgWeyardDisturbanceGuard, ACTOR_TUNNEL_GUARD);
+  Kalay_PairSay(MsgWeyardDisturbanceHeart, ACTOR_TUNNEL_HEART);
+  Kalay_PairSay(MsgWeyardDisturbanceMystery, ACTOR_TUNNEL_MYSTERY);
+  Sound_PlaySong(SE_WARP);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(32);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_TUNNEL_HEART, PIXELS(-64), PIXELS(-64));
+  Kalay_PairSay(MsgWeyardTunnelGuardAlarm, ACTOR_TUNNEL_GUARD);
+  Actor_FaceActor(ACTOR_TUNNEL_MYSTERY, ACTOR_TUNNEL_GUARD, 0);
+  Kalay_PairSay(MsgWeyardTunnelAlternative, ACTOR_TUNNEL_MYSTERY);
+  Kalay_PairSay(MsgWeyardTunnelGuardMark, ACTOR_TUNNEL_GUARD);
+  // A physical lead survives Heart's interference. This is a scripted
+  // exchange between NPCs, not a party inventory transaction.
+  Kalay_PairSay(MsgWeyardFragmentGuard, ACTOR_TUNNEL_GUARD);
+  Kalay_PairSay(MsgWeyardFragmentRequest, ACTOR_TUNNEL_MYSTERY);
+  Actor_SetAnimationAndWait(ACTOR_TUNNEL_GUARD, ANIM_NOD);
+  Kalay_PairSay(MsgWeyardFragmentConsent, ACTOR_TUNNEL_GUARD);
+  Kalay_PairSay(MsgWeyardFragmentDecision, ACTOR_TUNNEL_MYSTERY);
+  GameFlag_Set(FLAG_WEYARD_FRAGMENT_WITNESSED);
+  Actor_FaceActor(ACTOR_TUNNEL_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Kalay_PairSay(MsgWeyardTunnelDeparture, ACTOR_TUNNEL_MYSTERY);
+  GameFlag_Set(FLAG_WEYARD_TUNNEL_SURVEY);
+  GameFlag_Set(FLAG_WEYARD_TUNNEL_DISTURBANCE);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_TUNNEL_MYSTERY, PIXELS(-64), PIXELS(-64));
+  Actor_FaceDirection(ACTOR_TUNNEL_GUARD, FACING_SOUTHEAST + FACING_STEP, 0);
+  Event_End();
+}
+
+// The records are narrative state, not inventory objects or evidence of origin.
+static void Kalay_FragmentInquiry(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_KalayTunnelEntrance ||
+      !Kalay_FragmentInquiryAvailable() || !Actor_GetById(ACTOR_TUNNEL_MYSTERY) ||
+      !Actor_GetById(ACTOR_TUNNEL_GUARD)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_TUNNEL_MYSTERY, ACTOR_TUNNEL_GUARD, 0);
+  Actor_FaceActor(ACTOR_TUNNEL_GUARD, ACTOR_TUNNEL_MYSTERY, 0);
+  Kalay_PairSay(MsgWeyardFragmentInquiryGuard, ACTOR_TUNNEL_GUARD);
+  Kalay_PairSay(MsgWeyardFragmentInquiryQuestion, ACTOR_TUNNEL_MYSTERY);
+  Kalay_PairSay(MsgWeyardFragmentInquiryReply, ACTOR_TUNNEL_GUARD);
+  Actor_SetAnimationAndWait(ACTOR_TUNNEL_MYSTERY, ANIM_SHAKE_HEAD);
+  Kalay_PairSay(MsgWeyardFragmentInquiryOrder, ACTOR_TUNNEL_MYSTERY);
+  Kalay_PairSay(MsgWeyardFragmentInquiryConcern, ACTOR_TUNNEL_GUARD);
+  Kalay_PairSay(MsgWeyardFragmentInquiryAnswer, ACTOR_TUNNEL_MYSTERY);
+  Actor_FaceActor(ACTOR_TUNNEL_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_TUNNEL_GUARD, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardFragmentInquiryChoice);
+  FieldMessage_ShowAtActor(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Actor_SetAnimationAndWait(ACTOR_TUNNEL_GUARD, ANIM_NOD);
+    Kalay_PairSay(MsgWeyardFragmentInquiryCopy, ACTOR_TUNNEL_GUARD);
+    Kalay_PairSay(MsgWeyardFragmentInquiryWarning, ACTOR_TUNNEL_MYSTERY);
+    GameFlag_Set(FLAG_WEYARD_FRAGMENT_PUBLIC_COPY);
+  } else {
+    Kalay_PairSay(MsgWeyardFragmentInquiryPrivate, ACTOR_TUNNEL_GUARD);
+  }
+  Kalay_PairSay(MsgWeyardFragmentInquiryExit, ACTOR_TUNNEL_MYSTERY);
+  Sound_PlaySong(SE_WARP);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(32);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_TUNNEL_MYSTERY, PIXELS(-64), PIXELS(-64));
+  Actor_FaceDirection(ACTOR_TUNNEL_GUARD, FACING_SOUTHEAST + FACING_STEP, 0);
+  GameFlag_Set(FLAG_WEYARD_FRAGMENT_INQUIRY_DONE);
+  Event_End();
+}
+
+static void Kalay_TalkToTunnelMystery(void) {
+  if (Kalay_FragmentInquiryAvailable()) Kalay_FragmentInquiry();
+  else Kalay_TalkToTunnelPair();
+}
+
+// A separate optional encounter on reentry. Heart chooses to conceal her
+// search, rather than merely being distracted by Isaac during an assignment.
+static void Kalay_TalkToTunnelHeart(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_KalayTunnelEntrance) return;
+  if (Kalay_TunnelSurveyAvailable()) {
+    Kalay_TalkToTunnelPair();
+    return;
+  }
+  if (!Kalay_HeartReturnAvailable() || !Actor_GetById(ACTOR_TUNNEL_HEART) ||
+      !Actor_GetById(ACTOR_TUNNEL_GUARD)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_TUNNEL_HEART, ACTOR_TUNNEL_GUARD, 0);
+  Actor_FaceActor(ACTOR_TUNNEL_GUARD, ACTOR_TUNNEL_HEART, 0);
+  Kalay_PairSay(MsgWeyardHeartReturnAsk, ACTOR_TUNNEL_HEART);
+  Kalay_PairSay(MsgWeyardHeartReturnGuard, ACTOR_TUNNEL_GUARD);
+  Kalay_PairSay(MsgWeyardHeartReturnSecret, ACTOR_TUNNEL_HEART);
+  Actor_SetAnimationAndWait(ACTOR_TUNNEL_GUARD, ANIM_SHAKE_HEAD);
+  Kalay_PairSay(MsgWeyardHeartReturnRefusal, ACTOR_TUNNEL_GUARD);
+  Kalay_PairSay(MsgWeyardHeartReturnChoice, ACTOR_TUNNEL_HEART);
+  Sound_PlaySong(SE_WARP);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
+  Event_WaitFrames(32);
+  Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_TUNNEL_HEART, PIXELS(-64), PIXELS(-64));
+  GameFlag_Set(FLAG_WEYARD_HEART_RETURN);
+  Actor_FaceDirection(ACTOR_TUNNEL_GUARD, FACING_SOUTHEAST + FACING_STEP, 0);
+  Event_End();
+}
+
+// A written report is local quest state, not an inventory item or a passage unlock.
+// Keep Heart's visit out of the report; the record alone establishes the collapse.
+static s32 Kalay_SurveyReportAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_SURVEY_RECORD_READ) &&
+      GameFlag_Get(FLAG_SURVEY_WINCH_OPEN) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+      GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY) &&
+      GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY);
+}
+
+static void Kalay_OfferSurveyReport(void) {
+  if (!Kalay_SurveyReportAvailable()) return;
+  if (GameFlag_Get(FLAG_WEYARD_SURVEY_REPORT_DELIVERED)) {
+    Kalay_PairSay(MsgWeyardSurveyReportClosed, ACTOR_TUNNEL_GUARD);
+  } else if (GameFlag_Get(FLAG_WEYARD_SURVEY_REPORT_ACCEPTED)) {
+    Kalay_PairSay(MsgWeyardSurveyReportReminder, ACTOR_TUNNEL_GUARD);
+  } else {
+    Kalay_PairSay(MsgWeyardSurveyReportIsaac, ACTOR_PARTY_LEADER);
+    Kalay_PairSay(MsgWeyardSurveyReportGuard, ACTOR_TUNNEL_GUARD);
+    Event_SetMessageId(MsgWeyardSurveyReportChoice);
+    FieldMessage_ShowAtActor(ACTOR_TUNNEL_GUARD, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      Kalay_PairSay(MsgWeyardSurveyReportAccepted, ACTOR_TUNNEL_GUARD);
+      GameFlag_Set(FLAG_WEYARD_SURVEY_REPORT_ACCEPTED);
+    } else {
+      Kalay_PairSay(MsgWeyardSurveyReportDeclined, ACTOR_TUNNEL_GUARD);
+    }
+  }
+}
+
+static void Kalay_DeliverSurveyReport(void) {
+  if (!Kalay_SurveyReportAvailable() ||
+      !GameFlag_Get(FLAG_WEYARD_SURVEY_REPORT_ACCEPTED)) return;
+  if (GameFlag_Get(FLAG_WEYARD_SURVEY_REPORT_DELIVERED)) {
+    Kalay_PairSay(MsgWeyardSurveyReportPalaceRepeat, ACTOR_SECOND_PALACE_GUARD);
+    return;
+  }
+  Kalay_PairSay(MsgWeyardSurveyReportDelivery, ACTOR_PARTY_LEADER);
+  Kalay_PairSay(MsgWeyardSurveyReportPalace, ACTOR_SECOND_PALACE_GUARD);
+  Actor_SetAnimationAndWait(ACTOR_SECOND_PALACE_GUARD, ANIM_NOD);
+  Kalay_PairSay(MsgWeyardSurveyReportDecision, ACTOR_SECOND_PALACE_GUARD);
+  GameFlag_Set(FLAG_WEYARD_SURVEY_REPORT_DELIVERED);
+}
+
+/* A separate report about the guardian, independent of the lower drain.
+ * Retain the soldier's established conversation before the new follow-up. */
+static void Kalay_ReportSurveyGuardian(void) {
+  Event_Start();
+  Kalay_PairSay(GameFlag_Get(FLAG_WEYARD_SURVEY_REPORT_DELIVERED) ?
+      MsgWeyardKalaySurveyPatrol : MsgKalaySoldiersProtectPeace,
+      ACTOR_SOLDIER_PROTECTING_THE_PEACE);
+  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) {
+    if (GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
+      Kalay_PairSay(MsgSurveyGuardianRepeat, ACTOR_SOLDIER_PROTECTING_THE_PEACE);
+    } else {
+      Kalay_PairSay(MsgSurveyGuardianIsaac, ACTOR_PARTY_LEADER);
+      Kalay_PairSay(MsgSurveyGuardianSoldier, ACTOR_SOLDIER_PROTECTING_THE_PEACE);
+      GameFlag_Set(FLAG_SURVEY_GUARDIAN_REPORTED);
+    }
+  }
+  Event_End();
+}
+
+static void Kalay_SurveyGuardFollowup(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalaySoldiersRescueHammet);
+  Event_ShowMessageThenWait(ACTOR_SECOND_PALACE_GUARD, 0, 20);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_PAIR_BREAK) ?
+      MsgWeyardPairBreakGuardRepeat : MsgWeyardSurveyGuardAfter);
+  Event_ShowMessageThenWait(ACTOR_SECOND_PALACE_GUARD, 0, 20);
+  if (GameFlag_Get(FLAG_WEYARD_FRAGMENT_INQUIRY_DONE) &&
+      GameFlag_Get(FLAG_WEYARD_FRAGMENT_PUBLIC_COPY)) {
+    Kalay_PairSay(MsgWeyardFragmentInquiryPalace, ACTOR_SECOND_PALACE_GUARD);
+  }
+  Kalay_DeliverSurveyReport();
+  Event_End();
+}
+
+static void Kalay_TalkAboutForeignTraveler(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalayElderTownNews);
+  Event_ShowMessageAndWait(ACTOR_LATE_TOURIST, 0);
+  if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER)) {
+    Event_SetMessageId(MsgWeyardHeartForeignMap);
+    Event_ShowMessageAndWait(ACTOR_LATE_TOURIST, 0);
+    GameFlag_Set(FLAG_WEYARD_HEART_MAP_WITNESSED);
+  }
+  Event_End();
+}
+
+static void Kalay_MiaReputationFollowup(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED) || !Actor_GetById(ACTOR_MIA)) return;
+  Event_SetMessageId(MsgWeyardKalayMiaShopCleared);
+  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_SetMessageId(MsgWeyardKalayWitnessShopCleared);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+}
+
+static void Kalay_RepeatMiaDouble(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardKegareKalayRepeat);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  Kalay_MiaReputationFollowup();
+  Event_End();
+}
+
+static void Kalay_WitnessMiaDouble(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalayLamakanTrouble);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  Event_SetMessageId(MsgWeyardKegareKalayWitness);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  Event_SetMessageId(MsgWeyardKegareKalayMia);
+  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_SetMessageId(MsgWeyardKegareKalayWitness02);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)) {
+    Event_SetMessageId(MsgWeyardKalayMiaAltinRecall);
+    Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)) {
+    Event_SetMessageId(MsgWeyardKalayMiaMedicine);
+    Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  }
+  Event_SetMessageId(MsgWeyardKalayMiaProtect);
+  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_SetMessageId(MsgWeyardKalayWitnessPromise);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  Kalay_MiaReputationFollowup();
+  GameFlag_Set(FLAG_WEYARD_MIA_DOUBLE_WITNESSED);
+  Event_End();
+}
+
+// The worker's warning is separate from the clerk's account and never
+// blocks access to Kalay or changes the existing merchant quest.
+static void Kalay_ReceiveAjaLetterWarning(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalayWelcomeInPeace);
+  Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
+  if (!GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardAjaLetterIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAjaLetterGuard);
+    Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
+    Event_SetMessageId(MsgWeyardAjaLetterIsaacAnswer);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAjaLetterGuardOrder);
+    Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
+    GameFlag_Set(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED);
+  } else {
+    Event_SetMessageId(MsgWeyardAjaLetterGuardAfter);
+    Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
+  }
+  Event_End();
+}
+
+// The merchant introduction from Bilibin has a consequence in Kalay.
+// Preserve the original response until the Bilibin story is resolved.
+static void Kalay_AjaAccount(void) {
+  if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) return;
+  if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
+    Event_SetMessageId(MsgWeyardAjaAccountWorkerRepeat);
+  } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RESOLVED)) {
+    Event_SetMessageId(MsgWeyardAjaAccountIsaacReturn);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAjaAccountWorkerReturn);
+    GameFlag_Set(FLAG_WEYARD_AJA_ACCOUNT_RETURNED);
+  } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED)) {
+    Event_SetMessageId(MsgWeyardAjaAccountReminder);
+  } else {
+    Event_SetMessageId(MsgWeyardAjaAccountRequest);
+    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    Event_SetMessageId(MsgWeyardAjaAccountChoice);
+    FieldMessage_ShowAtActor(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED);
+      Event_SetMessageId(MsgWeyardAjaAccountAccepted);
+    } else {
+      Event_SetMessageId(MsgWeyardAjaAccountDeclined);
+    }
+  }
+  Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+}
+
+static void Kalay_TalkAboutAjaRecords(void) {
+  Event_Start();
+  if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
+    Event_SetMessageId(MsgKalayHammetBusinessSkill);
+    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+  } else {
+    if (GameFlag_Get(FLAG_DODONPA_LOCKED_UP)) {
+      Event_SetMessageId(MsgWeyardAjaKalayAfterRescue);
+      Event_ShowMessageThenWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0, 10);
+    } else {
+      Event_SetMessageId(MsgKalayHammetBusinessSkill);
+      Event_ShowMessageThenWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0, 10);
+    }
+    if (!GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED)) {
+      Event_SetMessageId(MsgWeyardAjaKalayRecords01);
+      Event_ShowMessageThenWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0, 10);
+      Event_SetMessageId(MsgWeyardAjaKalayRecords02);
+      Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    }
+    Kalay_AjaAccount();
+  }
+  Event_End();
+}
+
 /// A man in Kalay tells why he moved there: he left Tolbi, afraid of Babi, who
 /// has ruled it for more than a hundred years.
 static void Kalay_TalkAboutLeavingHome(void) {
@@ -577,6 +1147,24 @@ static void Kalay_AskAboutCaveAccess(void) {
       Actor_SetAnimationAndWait(ACTOR_TUNNEL_GUARD, ANIM_NOD);
       Event_ShowMessageAndWait(ACTOR_TUNNEL_GUARD, 0);
     }
+    if (GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY)) {
+      Event_SetMessageId(MsgWeyardTunnelGuardAfter);
+      Event_ShowMessageAndWait(ACTOR_TUNNEL_GUARD, 0);
+      if (GameFlag_Get(FLAG_WEYARD_TUNNEL_DISTURBANCE)) {
+        Event_SetMessageId(MsgWeyardDisturbanceGuardAfter);
+        Event_ShowMessageAndWait(ACTOR_TUNNEL_GUARD, 0);
+      }
+      if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
+        Event_SetMessageId(MsgWeyardHeartReturnAfter);
+        Event_ShowMessageAndWait(ACTOR_TUNNEL_GUARD, 0);
+      }
+    }
+    if (GameFlag_Get(FLAG_WEYARD_FRAGMENT_INQUIRY_DONE)) {
+      Kalay_PairSay(GameFlag_Get(FLAG_WEYARD_FRAGMENT_PUBLIC_COPY) ?
+          MsgWeyardFragmentInquiryAfterCopy : MsgWeyardFragmentInquiryAfterPrivate,
+          ACTOR_TUNNEL_GUARD);
+    }
+    Kalay_OfferSurveyReport();
     Event_End();
   }
 }
@@ -629,6 +1217,28 @@ static void Kalay_TalkToArmorMerchant(void) {
   }
 }
 
+// Only after the party witnessed both the list and the impersonation.
+static s32 Kalay_MerchantPrivacyAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
+         GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED) &&
+         GameFlag_Get(FLAG_MIA_JOINED_PARTY) &&
+         !GameFlag_Get(FLAG_WEYARD_KALAY_LIST_PRIVACY);
+}
+
+// The traveler carries his own story forward, even if Isaac never
+// witnessed Sarah's registry. The registry provides the better lead.
+static void Kalay_TravelerLead(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_LEAD) ||
+      !Actor_GetById(ACTOR_ITEM_MERCHANT)) return;
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ?
+      MsgWeyardSarahTravelerRegistry : MsgWeyardSarahTravelerMerchant);
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+  Event_SetMessageId(MsgWeyardSarahTravelerInn);
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+  GameFlag_Set(FLAG_WEYARD_SARAH_TRAVELER_LEAD);
+}
+
 /// In Kalay, across the counter, the leader facing east, the item shop opens;
 /// from elsewhere the merchant praises Lady Layana.
 static void Kalay_TalkToItemMerchant(void) {
@@ -643,6 +1253,27 @@ static void Kalay_TalkToItemMerchant(void) {
     Event_Start();
     Event_SetMessageId(MsgKalayLadyLayanaSharedInLord);
     Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+    if (GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE)) {
+      Event_SetMessageId(MsgWeyardKalayMerchantNoticeRepeat);
+      Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+      if (Kalay_MerchantPrivacyAvailable()) {
+        Event_SetMessageId(MsgWeyardKalayListMiaWarning);
+        Event_ShowMessageAndWait(ACTOR_MIA, 0);
+        Event_SetMessageId(MsgWeyardKalayListMerchant);
+        Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+        GameFlag_Set(FLAG_WEYARD_KALAY_LIST_PRIVACY);
+      } else if (GameFlag_Get(FLAG_WEYARD_KALAY_LIST_PRIVACY)) {
+        Event_SetMessageId(MsgWeyardKalayListRepeat);
+        Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+      }
+      // Sarah's Lalivero scene only promises to send names to Kalay if
+      // this list already existed. Both witnessed events are required.
+      if (GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF)) {
+        Event_SetMessageId(MsgWeyardKalayLaliveroReport);
+        Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+      }
+    }
+    Kalay_TravelerLead();
     Event_End();
   }
 }
@@ -1259,6 +1890,11 @@ s32 Kalay_Initialize(void) {
 
   GameFlag_Set(FLAG_KALAY_REACHED);
   sceneId = gSaveBlock.sceneId;
+  if (sceneId == (s32)&SceneId_KalaySurveyCavern) {
+    gSaveBlock.retreatScene = (s32)&SceneId_KalayTunnelEntrance;
+    gSaveBlock.retreatEntrance = KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_NORTH;
+    return 0;
+  }
   if (sceneId == (s32)&SceneId_Kalay) {
     Kalay_PrepareTown();
   } else if (sceneId == (s32)&SceneId_HammetPalaceGrounds) {
@@ -1338,6 +1974,12 @@ static void Kalay_PrepareTown(void) {
 /// the town, and, the first time the party comes before Ivan has reported to
 /// Layana, the guards event.
 static void Kalay_PrepareHammetPalace(void) {
+  if (Kalay_PairBreakAvailable() ||
+      (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) && GameFlag_Get(FLAG_IVAN_REPORTED_TO_LAYANA) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) && !GameFlag_Get(FLAG_WEYARD_PAIR_KALAY))) {
+    Actor_ConfigureSpriteColor(ACTOR_PALACE_HEART, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_PALACE_MYSTERY, SPRITE_COLOR_BLACK);
+  }
   if (GameFlag_Get(FLAG_DODONPA_LOCKED_UP) != 0) {
     GameFlag_Set(FLAG_KALAY_HEARD_HAMMET_HELD_IN_LUNPA);
     GameFlag_Set(FLAG_KALAY_LAYANA_SAID_LUNPA_TOO_DANGEROUS);
@@ -1361,6 +2003,16 @@ static void Kalay_PrepareHammetPalace(void) {
 static void Kalay_PrepareTunnelEntrance(void) {
   struct Actor *guard;
 
+  if (Kalay_TunnelSurveyAvailable()) {
+    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK);
+    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_BLACK);
+  }
+  if (Kalay_HeartReturnAvailable()) {
+    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK);
+  }
+  if (Kalay_FragmentInquiryAvailable() && Actor_GetById(ACTOR_TUNNEL_MYSTERY)) {
+    Actor_ConfigureSpriteColor(ACTOR_TUNNEL_MYSTERY, SPRITE_COLOR_BLACK);
+  }
   if (GameFlag_Get(FLAG_KALAY_TUNNEL_ENTRANCE_NUT_CAUGHT) == 0) {
     Scene_FloatNut(ACTOR_TUNNEL_ENTRANCE_NUT);
   }
@@ -2705,6 +3357,8 @@ struct SceneEntrance gKalay_TunnelEntranceEntrances[] = {
      152, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_NORTH, CONDITION_ALWAYS, 424, 0, 520,
      FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {KALAY_TUNNEL_ENTRANCE_FROM_SURVEY_CAVERN, CONDITION_ALWAYS, 312, 0, 216,
+     FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_SOUTH, CONDITION_ALWAYS, 440, 0, 540,
      FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
@@ -2787,6 +3441,7 @@ u32 gKalay_Exits[] = {
                KALAY_TUNNEL_CAVE_FROM_KALAY_TUNNEL_ENTRANCE),
     SCENE_EXIT(KALAY_TUNNEL_ENTRANCE_TO_WORLD_MAP_NORTH, WorldMap,
                WORLD_MAP_FROM_KALAY_TUNNEL_ENTRANCE_NORTH),
+    SCENE_EXIT(KALAY_TUNNEL_ENTRANCE_TO_SURVEY_CAVERN, SurveyCavernEntrance, 1),
     SCENE_EXIT(KALAY_TUNNEL_ENTRANCE_TO_WORLD_MAP_SOUTH, WorldMap,
                WORLD_MAP_FROM_KALAY_TUNNEL_ENTRANCE_SOUTH),
     SCENE_EXITS(KalayTunnelCave),
@@ -2820,6 +3475,8 @@ u32 gKalay_Exits[] = {
                KALAY_TUNNEL_PASSAGE_FROM_KALAY_TUNNEL_TREASURE_ROOM_EAST),
     SCENE_EXIT(KALAY_TUNNEL_TREASURE_ROOM_TO_KALAY, Kalay,
                KALAY_FROM_KALAY_TUNNEL_TREASURE_ROOM),
+    SCENE_EXITS(KalaySurveyCavern),
+    SCENE_EXIT(1, KalayTunnelEntrance, KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_NORTH),
     SCENE_EXITS_END,
 };
 
@@ -2900,6 +3557,10 @@ struct ActorTemplate gKalay_HammetPalaceActorTemplates[] = {
         PIXELS(168), 0, PIXELS(232), FACING_SOUTH + FACING_STEP, TALK_FACING_PARTY_AND_BACK, 0 },
     { SPRITE_SOLDIER_IN_TURBAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(212), 0, PIXELS(232), FACING_SOUTHEAST + FACING_STEP, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_WEYARD_PAIR_KALAY, MOVEMENT_TYPE_STAND,
+        PIXELS(240), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_PAIR_KALAY, MOVEMENT_TYPE_STAND,
+        PIXELS(256), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2920,6 +3581,10 @@ struct ActorTemplate gKalay_TunnelEntranceActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_BLANK, FLAG_KALAY_TUNNEL_ENTRANCE_NUT_CAUGHT, MOVEMENT_TYPE_RESET_ACTION,
         PIXELS(136), 0, PIXELS(120), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_WEYARD_TUNNEL_SURVEY, MOVEMENT_TYPE_STAND,
+        PIXELS(216), 0, PIXELS(232), FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_TUNNEL_SURVEY, MOVEMENT_TYPE_STAND,
+        PIXELS(200), 0, PIXELS(200), FACING_EAST, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2956,18 +3621,24 @@ struct Trigger gKalay_TownTriggers[] = {
     { TRIGGER_EXIT, 14, CONDITION_ALWAYS, KALAY_TO_KALAY_TUNNEL_TREASURE_ROOM },
     { TRIGGER_STEP, 9, CONDITION_ALWAYS, EVENT(Kalay_WatchTourGroupDeparture) },
     { TRIGGER_STEP, 10, CONDITION_ALWAYS, EVENT(Kalay_WatchTourGroupDeparture) },
+    { TRIGGER_TALK, ACTOR_WELCOMING_SOLDIER, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN), EVENT(Kalay_ReceiveAjaLetterWarning) },
     { TRIGGER_TALK, ACTOR_WELCOMING_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgKalayWelcomeInPeace) },
+    { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_ANCIENT_WARNING_READ), EVENT(Kalay_ReportSurveyGuardian) },
+    { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrol) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersProtectPeace) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetGenerousMerchant) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravan) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetOnJourney) },
     { TRIGGER_TALK, ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalayNorthernBridgeRebuilt) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_WEYARD_MIA_DOUBLE_WITNESSED), EVENT(Kalay_RepeatMiaDouble) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_MIA_JOINED_PARTY), EVENT(Kalay_WitnessMiaDouble) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_LAMAKAN_DESERT, CONDITION_ALWAYS, MSGNO(MsgKalayLamakanTrouble) },
-    { TRIGGER_TALK, ACTOR_LATE_TOURIST, CONDITION_ALWAYS, MSGNO(MsgKalayElderTownNews) },
+    { TRIGGER_TALK, ACTOR_LATE_TOURIST, CONDITION_ALWAYS, EVENT(Kalay_TalkAboutForeignTraveler) },
     { TRIGGER_TALK, ACTOR_WOULD_BE_TOURIST, FLAG_KALAY_COLOSSO_TOUR_LEFT, MSGNO(MsgKalayInnFestivalTourists) },
     { TRIGGER_TALK, ACTOR_WOULD_BE_TOURIST, CONDITION_ALWAYS, MSGNO(MsgKalayFormerInnFestivalTourists) },
     { TRIGGER_TALK, ACTOR_BOY_DREAMING_OF_COLOSSO, CONDITION_ALWAYS, MSGNO(MsgKalayChildWantsFestival) },
     { TRIGGER_TALK, ACTOR_GIRL_ON_MT_ALEPH, CONDITION_ALWAYS, MSGNO(MsgKalayTraderTownNews) },
-    { TRIGGER_TALK, ACTOR_STRONGMAN_ON_HAMMETS_KNACK, CONDITION_ALWAYS, MSGNO(MsgKalayHammetBusinessSkill) },
+    { TRIGGER_TALK, ACTOR_STRONGMAN_ON_HAMMETS_KNACK, CONDITION_ALWAYS, EVENT(Kalay_TalkAboutAjaRecords) },
     { TRIGGER_TALK, ACTOR_MAN_WHO_LEFT_TOLBI, CONDITION_ALWAYS, EVENT(Kalay_TalkAboutLeavingHome) },
     { TRIGGER_TALK, ACTOR_HEAD_GUIDE, CONDITION_ALWAYS, MSGNO(MsgKalayHammetCapturedRumor) },
     { TRIGGER_TALK, ACTOR_SECOND_GUIDE, CONDITION_ALWAYS, MSGNO(MsgKalayHammetWentNorth) },
@@ -2975,22 +3646,32 @@ struct Trigger gKalay_TownTriggers[] = {
     { TRIGGER_TALK, ACTOR_ARMOR_MERCHANT, CONDITION_ALWAYS, EVENT(Kalay_TalkToArmorMerchant) },
     { TRIGGER_TALK, ACTOR_ITEM_MERCHANT, CONDITION_ALWAYS, EVENT(Kalay_TalkToItemMerchant) },
     { TRIGGER_TALK, ACTOR_SARAH, FLAG_DARK_SARAH_FOUGHT, EVENT(Kalay_TalkToSarah) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_SOLDIER, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterGuardMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WELCOMING_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgKalayWarriorHonestEyes) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_GUARDIAN_REPORTED), MSGNO(MsgSurveyGuardianMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrolMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalayGuardsJudgeVisitors) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetPeaceAndLiberty) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravanMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetCanBeRash) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersWentToVault) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_WEYARD_MIA_DOUBLE_WITNESSED), MSGNO(MsgWeyardKalayWitnessAfterThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_MIA_JOINED_PARTY), MSGNO(MsgWeyardKegareKalayThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, CONDITION_ALWAYS, MSGNO(MsgKalayStrangeEvents) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_LATE_TOURIST, CONDITION_ALWAYS, MSGNO(MsgKalayElderThoughts) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOULD_BE_TOURIST, CONDITION_ALWAYS, MSGNO(MsgKalayWishSavedForFestival) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BOY_DREAMING_OF_COLOSSO, CONDITION_ALWAYS, MSGNO(MsgKalayChildFestivalDream) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GIRL_ON_MT_ALEPH, CONDITION_ALWAYS, MSGNO(MsgKalayTraderThoughts) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_STRONGMAN_ON_HAMMETS_KNACK, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), MSGNO(MsgWeyardAjaAccountWorkerThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_STRONGMAN_ON_HAMMETS_KNACK, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgWeyardAjaKalayWorkerThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_STRONGMAN_ON_HAMMETS_KNACK, CONDITION_ALWAYS, MSGNO(MsgKalayHammetValuesTrust) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_WHO_LEFT_TOLBI, CONDITION_ALWAYS, MSGNO(MsgKalayTrustAgainstForce) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_HEAD_GUIDE, CONDITION_ALWAYS, MSGNO(MsgKalayLunpaNorthOfVault) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SECOND_GUIDE, CONDITION_ALWAYS, MSGNO(MsgKalayRumorsHideTruth) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEAPON_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayWishBetterWeapons) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ARMOR_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayWeaponsHaveSoul) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, IF_FLAG_SET(FLAG_WEYARD_KALAY_LIST_PRIVACY), MSGNO(MsgWeyardKalayListThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, IF_FLAG_SET(FLAG_WEYARD_SARAH_KALAY_NOTICE), MSGNO(MsgWeyardKalayMerchantNoticeThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ITEM_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayPalaceWaterSupply) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_TOWN_STATUE, CONDITION_ALWAYS, 0 },
     { PSYNERGY_ON_ACTOR(ABILITY_CATCH), ACTOR_TOWN_NUT, FLAG_KALAY_TOWN_NUT_CAUGHT, EVENT(Kalay_CatchTownNut) },
@@ -3004,8 +3685,16 @@ struct Trigger gKalay_HammetPalaceTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, HAMMET_PALACE_GROUNDS_TO_KALAY },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 2, CONDITION_ALWAYS, EVENT(Kalay_EnterPalace) },
     { TRIGGER_TALK, ACTOR_PALACE_GUARD, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersHandleAffairs) },
+    { TRIGGER_TALK, ACTOR_SECOND_PALACE_GUARD, IF_FLAG_SET(FLAG_WEYARD_PAIR_SURVEY), EVENT(Kalay_SurveyGuardFollowup) },
     { TRIGGER_TALK, ACTOR_SECOND_PALACE_GUARD, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersRescueHammet) },
+    { TRIGGER_TALK, ACTOR_PALACE_HEART, CONDITION_ALWAYS, EVENT(Kalay_TalkToPair) },
+    { TRIGGER_TALK, ACTOR_PALACE_MYSTERY, CONDITION_ALWAYS, EVENT(Kalay_TalkToPair) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_PALACE_HEART, CONDITION_ALWAYS, MSGNO(MsgWeyardPairKalayHeartMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_PALACE_MYSTERY, CONDITION_ALWAYS, MSGNO(MsgWeyardPairKalayMysteryMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_PALACE_GUARD, CONDITION_ALWAYS, MSGNO(MsgKalayPrayForHammetSafety) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SECOND_PALACE_GUARD, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardSurveyReportPalaceMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SECOND_PALACE_GUARD, IF_FLAG_SET(FLAG_WEYARD_PAIR_BREAK), MSGNO(MsgWeyardPairBreakGuardMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SECOND_PALACE_GUARD, IF_FLAG_SET(FLAG_WEYARD_PAIR_SURVEY), MSGNO(MsgWeyardSurveyGuardMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SECOND_PALACE_GUARD, CONDITION_ALWAYS, MSGNO(MsgKalayWarriorsWillSaveHammet) },
     { TRIGGERS_END },
 };
@@ -3013,7 +3702,15 @@ struct Trigger gKalay_HammetPalaceTriggers[] = {
 struct Trigger gKalay_TunnelEntranceTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, KALAY_TUNNEL_ENTRANCE_TO_KALAY_TUNNEL_CAVE },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, KALAY_TUNNEL_ENTRANCE_TO_WORLD_MAP_NORTH },
+    { TRIGGER_EXIT, 3, CONDITION_ALWAYS, KALAY_TUNNEL_ENTRANCE_TO_SURVEY_CAVERN },
     { TRIGGER_TALK, ACTOR_TUNNEL_GUARD, CONDITION_ALWAYS, EVENT(Kalay_AskAboutCaveAccess) },
+    { TRIGGER_TALK, ACTOR_TUNNEL_HEART, CONDITION_ALWAYS, EVENT(Kalay_TalkToTunnelHeart) },
+    { TRIGGER_TALK, ACTOR_TUNNEL_MYSTERY, CONDITION_ALWAYS, EVENT(Kalay_TalkToTunnelMystery) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TUNNEL_GUARD, IF_FLAG_SET(FLAG_WEYARD_FRAGMENT_PUBLIC_COPY), MSGNO(MsgWeyardFragmentInquiryMindCopy) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TUNNEL_GUARD, IF_FLAG_SET(FLAG_WEYARD_FRAGMENT_INQUIRY_DONE), MSGNO(MsgWeyardFragmentInquiryMindPrivate) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TUNNEL_GUARD, IF_FLAG_SET(FLAG_WEYARD_HEART_RETURN), MSGNO(MsgWeyardHeartReturnMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TUNNEL_GUARD, IF_FLAG_SET(FLAG_WEYARD_TUNNEL_DISTURBANCE), MSGNO(MsgWeyardDisturbanceGuardMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TUNNEL_GUARD, IF_FLAG_SET(FLAG_WEYARD_TUNNEL_SURVEY), MSGNO(MsgWeyardTunnelGuardThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TUNNEL_GUARD, CONDITION_ALWAYS, MSGNO(MsgKalayPassageClosedByOrders) },
     { PSYNERGY_ON_ACTOR(ABILITY_CATCH), ACTOR_TUNNEL_ENTRANCE_NUT, FLAG_KALAY_TUNNEL_ENTRANCE_NUT_CAUGHT, EVENT(Kalay_CatchTunnelEntranceNut) },
     { TRIGGERS_END },

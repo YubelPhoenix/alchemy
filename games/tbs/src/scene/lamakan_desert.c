@@ -320,7 +320,8 @@ static void LamakanDesert_SayMia(void) {
 static void LamakanDesert_AshJennaFinale(void) {
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_ASH_JENNA, SPRITE_COLOR_NORMAL);
-  if (GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) != 0) {
+  if (GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) != 0 ||
+      GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
     Event_SetMessageId(MsgDarkFinaleJennaMet);
     Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
     Event_SetMessageId(MsgDarkFinaleIsaacMet);
@@ -356,6 +357,11 @@ static void LamakanDesert_AshJennaFinale(void) {
   }
   Event_SetMessageId(MsgDarkFinaleIsaacDemand);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  // Make her aim concrete without changing the party's objective or route.
+  Event_SetMessageId(MsgWeyardAshLeaveJenna);
+  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  Event_SetMessageId(MsgWeyardAshIsaacRefuses);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgDarkFinaleJennaCruel);
   Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
   Event_SetMessageId(MsgDarkFinaleIvanLeave);
@@ -386,9 +392,17 @@ static void LamakanDesert_AshJennaFinale(void) {
 /// Manticore, or by talking to her. Leaves FLAG_DARK_ASH_JENNA_LAMAKAN_MET set.
 static void LamakanDesert_AshJennaWatches(void) {
   Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_ASH_JENNA, SPRITE_COLOR_NORMAL);
-  Event_SetMessageId(MsgDarkLamakanJennaWatch);
+  if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
+  Event_SetMessageId(MsgWeyardEarlyAshRecall);
   Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAshRecallIsaac);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  } else {
+    Event_SetMessageId(MsgDarkLamakanJennaWatch);
+    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  }
+  Event_SetMessageId(MsgDarkLamakanJennaUndo);
   Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
   Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
   Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_EAST, 0);

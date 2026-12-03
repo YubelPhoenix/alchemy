@@ -1,0 +1,87 @@
+{
+  "name": "aja-letter-kalay-delivery",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 9,
+    "xz": [
+      188,
+      454
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa6f"
+    ],
+    "clear": [
+      "0xa70"
+    ],
+    "coins": 100
+  },
+  "requires_symbols": [
+    "MsgWeyardAjaLetterGuardOrder"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0xa6f": 1,
+          "0xa70": 0
+        }
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 3
+    },
+    {
+      "shot": "welcome"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa70": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.1,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "shot": "delivered"
+    },
+    {
+      "free": true,
+      "wait": 1.0,
+      "max": 12
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6f": 1,
+          "0xa70": 1
+        },
+        "coins": 100
+      }
+    }
+  ]
+}

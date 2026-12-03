@@ -64863,3 +64863,40 @@ msgstr "なぎはらい"
 msgctxt "message"
 msgid "11132"
 msgstr "とびこみづき"
+
+msgctxt "MsgAjaTechniqueName"
+msgid "11133"
+msgstr "ウィンドブレイク"
+
+msgctxt "message"
+msgid "11134"
+msgstr "ダーククロー"
+
+msgctxt "message"
+msgid "11135"
+msgstr "フレイムフィニッシャー"
+
+msgctxt "message"
+msgid "11136"
+msgstr "ファイアスラッシュ"
+
+msgctxt "message"
+msgid "11137"
+msgstr "ショックウェーブ"
+
+msgctxt "message"
+msgid "11138"
+msgstr "トルネードスラッシャー"
+
+msgctxt "message"
+msgid "11139"
+msgstr "ウィンドアーク"
+
+msgctxt "message"
+msgid "11140"
+msgstr "フレアコンボ"
+
+msgctxt "MsgEnemyAja"
+msgid "11141"
+msgstr "アジャ"
+

@@ -65763,3 +65763,40 @@ msgstr "Arco ampio"
 msgctxt "message"
 msgid "10926"
 msgstr "Colpo in salto"
+
+msgctxt "MsgAjaTechniqueName"
+msgid "10927"
+msgstr "Wind Break"
+
+msgctxt "message"
+msgid "10928"
+msgstr "Dark Claw"
+
+msgctxt "message"
+msgid "10929"
+msgstr "Flame Finisher"
+
+msgctxt "message"
+msgid "10930"
+msgstr "Fire Slash"
+
+msgctxt "message"
+msgid "10931"
+msgstr "Shockwave"
+
+msgctxt "message"
+msgid "10932"
+msgstr "Tornado Slasher"
+
+msgctxt "message"
+msgid "10933"
+msgstr "Wind Arc"
+
+msgctxt "message"
+msgid "10934"
+msgstr "Flare Combo"
+
+msgctxt "MsgEnemyAja"
+msgid "10935"
+msgstr "Aja"
+

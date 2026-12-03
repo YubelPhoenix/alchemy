@@ -1,0 +1,209 @@
+{
+ "name": "alderwatch_herb_run",
+ "rom_note": "needs the ROM built from Pass 245 + quest_gen example_delivery (flags 0xa6a accepted, 0xa6b delivered, 0xa6c done)",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_Alderwatch",
+  "entrance": 1,
+  "xz": [
+   280,
+   232
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xa11"
+  ],
+  "coins": 100,
+  "diagnostic_notes": "Aja encounter skipped by setting FLAG_ALDERWATCH_AJA_INTRO_DONE (diagnostic fixture; the Aja fight itself is NOT covered)"
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "coins": 100,
+    "flags": {
+     "0xa6a": 0,
+     "0xa6b": 0,
+     "0xa6c": 0
+    }
+   },
+   "label": "exterior, quest untouched"
+  },
+  {
+   "shot": "exterior"
+  },
+  {
+   "walk_to": [
+    280,
+    196
+   ],
+   "tol": 6,
+   "budget": 40,
+   "expect_scene": "SceneId_AlderwatchItemShop"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "shot": "shop-arrived"
+  },
+  {
+   "walk_to": [
+    72,
+    140
+   ],
+   "tol": 5,
+   "budget": 25
+  },
+  {
+   "walk_to": [
+    145,
+    170
+   ],
+   "tol": 8,
+   "budget": 50
+  },
+  {
+   "press": "UP",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "shot": "facing-herbalist"
+  },
+  {
+   "press": "A",
+   "wait": 0.9
+  },
+  {
+   "shot": "herbalist-0"
+  },
+  {
+   "until": {
+    "flags": {
+     "0xa6a": 1
+    }
+   },
+   "press": "A",
+   "max": 12,
+   "wait": 0.9,
+   "shots": true
+  },
+  {
+   "press": "A",
+   "wait": 0.9,
+   "times": 3
+  },
+  {
+   "shot": "accepted"
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xa6a": 1,
+     "0xa6b": 0,
+     "0xa6c": 0
+    }
+   },
+   "label": "accepted, herb given (flag set only after confirmed give)"
+  },
+  {
+   "note": "leave the shop, walk to the hall door"
+  },
+  {
+   "walk_to": [
+    72,
+    140
+   ],
+   "tol": 6,
+   "budget": 40
+  },
+  {
+   "walk_to": [
+    72,
+    232
+   ],
+   "tol": 6,
+   "budget": 40,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "walk_to": [
+    456,
+    228
+   ],
+   "tol": 6,
+   "budget": 120,
+   "expect_scene": "SceneId_AlderwatchHall"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "shot": "hall-arrived"
+  },
+  {
+   "walk_to": [
+    168,
+    150
+   ],
+   "tol": 5,
+   "budget": 20
+  },
+  {
+   "walk_to": [
+    152,
+    122
+   ],
+   "tol": 5,
+   "budget": 30
+  },
+  {
+   "press": "LEFT",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 0.9
+  },
+  {
+   "until": {
+    "flags": {
+     "0xa6b": 1
+    }
+   },
+   "press": "A",
+   "max": 10,
+   "wait": 0.9,
+   "shots": true
+  },
+  {
+   "press": "A",
+   "wait": 0.9,
+   "times": 2
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xa6a": 1,
+     "0xa6b": 1,
+     "0xa6c": 0
+    },
+    "coins": 100
+   },
+   "label": "herb delivered to the elder, no reward yet"
+  },
+  {
+   "shot": "delivered"
+  }
+ ],
+ "requires_symbols": [
+  "MsgHerbRunOffer"
+ ]
+}

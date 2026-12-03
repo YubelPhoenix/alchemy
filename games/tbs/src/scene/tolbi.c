@@ -530,14 +530,134 @@ s32 Tolbi_ApplyEntryState(s32 unused) {
   return 0;
 }
 
+// The false passenger-list lead is independent of the existing relief quest.
+// Called inside the Sarah event; return 1 when the current talk must end.
+static s32 Tolbi_SarahListFollowup(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_LIST_REQUEST) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_LIST_CLOSED)) return 0;
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_LIST_VERIFIED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahListReport);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListReaction);
+    Actor_SetAnimationAndWait(ACTOR_TOLBI_SARAH, ANIM_SHAKE_HEAD);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListDecision);
+    GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);
+    return 1;
+  }
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListPending);
+  Event_SetMessageId(MsgWeyardSarahListWithdrawChoice);
+  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    GameFlag_Clear(FLAG_WEYARD_SARAH_LIST_REQUEST);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListWithdraw);
+  } else {
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListWait);
+  }
+  return 1;
+}
+
 /// Sarah in Tolbi, her third fight (stage 2, level 21): a battle Isaac can
 /// pick or leave. A defeat comes back here and she waits.
 static void Tolbi_TalkToSarah(void) {
   Event_Start();
+  if (Tolbi_SarahListFollowup()) {
+    Event_End();
+    return;
+  }
   SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgDarkSarahTolbiGreet);
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahTolbiSearch);
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahTolbiApology);
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE)) {
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahTolbiNotice);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahTolbiFoundTraveler);
+    if (GameFlag_Get(FLAG_WEYARD_KALAY_LIST_PRIVACY)) {
+      SARAH_ISAAC_SAYS(MsgWeyardSarahIsaacProtectRoutes);
+      SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahProtectRoutes);
+    }
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahIsaacDouble);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahTolbiResolve);
+  }
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_LIST_CLOSED)) {
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListOffer);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListAsk);
+    Event_SetMessageId(MsgWeyardSarahListChoice);
+    FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListAccepted);
+      GameFlag_Set(FLAG_WEYARD_SARAH_LIST_REQUEST);
+      Event_End();
+      return;
+    }
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListDeclined);
+  }
   SARAH_ISAAC_SAYS(MsgDarkSarahTolbiIsaac);
   SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgDarkSarahTolbiChallenge);
-  SARAH_START_BATTLE(2, SceneId_Tolbi);
+  Event_SetMessageId(MsgWeyardSarahListSparChoice);
+  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    SARAH_START_BATTLE(2, SceneId_Tolbi);
+  } else {
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListSparDefer);
+  }
+  Event_End();
+}
+
+// Optional direct manipulation of a civilian; keep the approved confrontation
+// and the original Colosso greeting independent of this event.
+static s32 Tolbi_AshLeadNear(const struct Actor *a, const struct Actor *b) {
+  s32 dx, dz, dh;
+  if (!a || !b || a->layer != b->layer)
+    return 0;
+  // The existing Tolbi positions differ by one native eight-pixel rise.
+  // Compare Q16 ground heights, not sprite y or exact ground equality.
+  dh = a->groundHeight - b->groundHeight;
+  if (dh < -PIXELS(8) || dh > PIXELS(8))
+    return 0;
+  dx = a->x.part.pixel - b->x.part.pixel;
+  dz = a->z.part.pixel - b->z.part.pixel;
+  return dx >= -64 && dx <= 64 && dz >= -48 && dz <= 48;
+}
+
+static void Tolbi_ExcitedManAfterColosso(void) {
+  struct Actor *ash = Actor_GetById(ACTOR_TOLBI_ASH_JENNA);
+  struct Actor *man = Actor_GetById(ACTOR_TOLBI_EXCITED_YOUNG_MAN);
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  Event_Start();
+  Event_SetMessageId(MsgTolbiWellThisYearsColossoHasEnded);
+  Event_ShowMessageAndWait(ACTOR_TOLBI_EXCITED_YOUNG_MAN, 0);
+  if (GameFlag_Get(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD)) {
+    // After her departure, the witness has acted on the deception himself.
+    if (GameFlag_Get(FLAG_DARK_ASH_JENNA_TOLBI)) {
+      Event_SetMessageId(MsgWeyardAshLeadWarning);
+    } else {
+      Event_SetMessageId(MsgWeyardAshLeadRepeat);
+    }
+    Event_ShowMessageAndWait(ACTOR_TOLBI_EXCITED_YOUNG_MAN, 0);
+  } else if (GameFlag_Get(FLAG_COLOSSO_OVER) &&
+             GameFlag_Get(FLAG_DARK_FINALE_DONE) &&
+             !GameFlag_Get(FLAG_DARK_ASH_JENNA_TOLBI) &&
+             Tolbi_AshLeadNear(ash, man) && Tolbi_AshLeadNear(ash, leader)) {
+    Event_SetMessageId(MsgWeyardAshLeadMan);
+    Event_ShowMessageAndWait(ACTOR_TOLBI_EXCITED_YOUNG_MAN, 0);
+    Actor_FaceActor(ACTOR_TOLBI_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAshLeadBait);
+    Event_ShowMessageAndWait(ACTOR_TOLBI_ASH_JENNA, 0);
+    Event_SetMessageId(MsgWeyardAshLeadGaret);
+    Event_ShowMessageAndWait(ACTOR_GARET, 0);
+    Actor_FaceActor(ACTOR_TOLBI_EXCITED_YOUNG_MAN, ACTOR_TOLBI_ASH_JENNA, 0);
+    Event_SetMessageId(MsgWeyardAshLeadDoubt);
+    Event_ShowMessageAndWait(ACTOR_TOLBI_EXCITED_YOUNG_MAN, 0);
+    Event_SetMessageId(MsgWeyardAshLeadReveal);
+    Event_ShowMessageAndWait(ACTOR_TOLBI_ASH_JENNA, 0);
+    Event_SetMessageId(MsgWeyardAshLeadIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_TOLBI_EXCITED_YOUNG_MAN, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAshLeadRegret);
+    Event_ShowMessageAndWait(ACTOR_TOLBI_EXCITED_YOUNG_MAN, 0);
+    GameFlag_Set(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD);
+    Actor_FaceDirection(ACTOR_TOLBI_ASH_JENNA, FACING_SOUTH, 0);
+  }
   Event_End();
 }
 
@@ -1084,7 +1204,7 @@ struct Trigger gTolbiTriggersAfterColosso[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), TOLBI_TO_WORLD_MAP, CONDITION_ALWAYS, EVENT(Tolbi_RequestTouchedExit) },
     { TRIGGER_STEP | TRIGGER_FLAG_FACING | FACING_NORTH, TOLBI_TO_LUCKY_DICE, CONDITION_ALWAYS, EVENT(Tolbi_RequestTouchedExit) },
     { TRIGGER_STEP | TRIGGER_FLAG_FACING | FACING_NORTH, MB_TOLBI_GATE_TO_SPRING, IF_FLAG_SET(FLAG_TOLBI_SPRING_OPENED), EVENT(Tolbi_EnterSpring) },
-    { TRIGGER_TALK, ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiWellThisYearsColossoHasEnded) },
+    { TRIGGER_TALK, ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, EVENT(Tolbi_ExcitedManAfterColosso) },
     { TRIGGER_TALK, ACTOR_TOLBI_HURRYING_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiItsBackToOurNormalQuiet) },
     { TRIGGER_TALK, ACTOR_TOLBI_FINALS_FAN, CONDITION_ALWAYS, EVENT(Tolbi_AskWhetherPartyWasInFinals) },
     { TRIGGER_TALK, ACTOR_TOLBI_WORRIED_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiWithAllThoseRevelersGoneThe) },
@@ -1096,6 +1216,7 @@ struct Trigger gTolbiTriggersAfterColosso[] = {
     { TRIGGER_TALK, ACTOR_TOLBI_SNACK_VENDOR, CONDITION_ALWAYS, EVENT(Tolbi_TalkToSnackVendor) },
     { TRIGGER_TALK, ACTOR_TOLBI_SPRING_VISITOR, FLAG_TOLBI_SPRING_OPENED, EVENT(Tolbi_TalkToSpringVisitor) },
     { TRIGGER_TALK, ACTOR_TOLBI_SPRING_VISITOR, CONDITION_ALWAYS, MSGNO(MsgTolbiAhIGuessIJustDont) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_EXCITED_YOUNG_MAN, IF_FLAG_SET(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD), MSGNO(MsgWeyardAshLeadThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTheSpectatorsHaveAllLeftSo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_HURRYING_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiThinkHowFunItWouldBe) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_FINALS_FAN, CONDITION_ALWAYS, MSGNO(MsgTolbiAllTheWarriorsWhoGainFame) },

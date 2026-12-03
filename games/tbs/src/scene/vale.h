@@ -11,7 +11,7 @@
 #include "item_ids.h"
 
 extern struct Trigger gVale_TriggersAfterKalay[];
-extern s32 gVale_JennaWalksToTheHouse[];
+extern const s32 gVale_JennaWalksToTheHouse[];
 
 #include "heap_slots.h"
 

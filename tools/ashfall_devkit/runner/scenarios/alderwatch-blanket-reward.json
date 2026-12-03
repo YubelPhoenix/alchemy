@@ -1,0 +1,72 @@
+{
+  "name": "alderwatch-blanket-reward",
+  "note": "Established campaign quest, diagnostic accepted+delivered state, not the disposable herb quest.",
+  "requires_symbols": [
+    "MsgAlderwatchBlanketReturn"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AlderwatchWestHome",
+    "entrance": 1,
+    "xz": [
+      88,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11",
+      "0xa12",
+      "0xa13"
+    ],
+    "clear": [
+      "0xa14"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AlderwatchWestHome",
+        "flags": {
+          "0xa12": 1,
+          "0xa13": 1,
+          "0xa14": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.4
+    },
+    {
+      "shot": "mender"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.2,
+      "times": 4
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa14": 1
+        },
+        "coins": 130
+      },
+      "label": "native blanket reward granted once"
+    },
+    {
+      "shot": "reward"
+    }
+  ]
+}

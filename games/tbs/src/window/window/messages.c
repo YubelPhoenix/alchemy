@@ -527,6 +527,10 @@ s32 Portrait_GetForSpeaker(u32 value) {
   s32 result = -1;
   s32 portraitIndex = 0;
 
+  /* Alderwatch: own portrait, never remap another speaker. */
+  if (value == SPRITE_ALDERWATCH_AJA)
+    return 128 + 56;
+
   // The Vengeful Wraith's mugshot is icon 69, numbered 128 + 53 here.
   if (GameFlag_GetFar(FLAG_DARK_WRAITH_SPEAKING) != 0)
     return 128 + 53;

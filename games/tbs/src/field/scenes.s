@@ -230,6 +230,27 @@ gScenes:
 	scene EditorExportTrial, 0x3d5, 0x47, 1, 0xc2
 	scene HarmelChapel, 0x3d5, 0x47, 1, 0xc3
 
+	scene Alderwatch, 0x424, 0x48, 2, 0xc4
+	scene AlderwatchInn, 0x424, 0x48, 2, 0xc5
+	scene AlderwatchItemShop, 0x424, 0x48, 2, 0xc6
+	scene AlderwatchHall, 0x424, 0x48, 2, 0xc7
+	scene AlderwatchWestHome, 0x424, 0x48, 2, 0xc8
+	scene AlderwatchWeaponShop, 0x424, 0x48, 2, 0xc9
+	scene AlderwatchEastHome, 0x424, 0x48, 2, 0xca
+	scene AlderwatchSouthHome, 0x424, 0x48, 2, 0xcb
+
+	scene KalaySurveyCavern, 0x3a8, 0x2e, 1, 0xcc
+
+	scene SurveyCavernEntrance, 0x44a, 0x2e, 1, 0xcd
+	scene SurveyCavernFlooded, 0x44a, 0x2e, 1, 0xce
+	scene SurveyCavernExcavation, 0x44a, 0x2e, 1, 0xcf
+	scene SurveyCavernAncient, 0x44a, 0x2e, 1, 0xd0
+	scene SurveyCavernSanctuary, 0x44a, 0x2e, 1, 0xd1
+
+	scene NorthroadWaystation, 0x44f, 0x11, 2, 0xd2
+	scene NorthroadRefuge, 0x44f, 0x11, 2, 0xd3
+	scene NorthroadStorehouse, 0x44f, 0x11, 2, 0xd4
+	scene NorthroadHome, 0x44f, 0x11, 2, 0xd5
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

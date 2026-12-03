@@ -4,6 +4,7 @@
 // Part of screens.c.
 
 #include "../screens_internal.h"
+#include "scene_ids.h"
 
 /// Schedules the debug scene and entrance selector;
 /// TASK_PASS_FRAME is a task priority, not a number of frames to wait.
@@ -28,7 +29,14 @@ void DebugMapSelect_DrawRow(struct Window *window, s32 sceneId,
   Text_DrawNumber(mapIndex, 3, window, 0, 14);
   Text_DrawNumber(*entrance, 3, window, MENU_LABEL_X, 14);
   Text_DrawString(gMenu_ColonString, window, MENU_TEXT_X, 0);
-  Text_DrawMessage(mapIndex + MsgDebugCategoryName, window, 0, 0);
+#if LANGUAGE == LANGUAGE_ENGLISH
+  if (mapIndex >= (s32)&SceneId_Alderwatch &&
+      mapIndex <= (s32)&SceneId_AlderwatchSouthHome) {
+    Text_DrawMessage(MsgAlderwatchDebugExterior +
+                     mapIndex - (s32)&SceneId_Alderwatch, window, 0, 0);
+  } else
+#endif
+    Text_DrawMessage(mapIndex + MsgDebugCategoryName, window, 0, 0);
   Text_DrawString(gMenu_ColonString, window, MENU_TEXT_X, 14);
   Text_DrawMessage(label, window, MENU_LABEL_X, 0);
 }
@@ -122,7 +130,7 @@ s32 DebugMapSelect_HandleRowInput(struct Window *window, s16 sceneId,
       if (*entrance > 99)
         *entrance = 0;
     }
-    if (sceneId > 200)
+    if (sceneId >= (s32)&SceneId_Count)
       sceneId = 0;
     DebugMapSelect_DrawRow(window, sceneId, entrance);
   } else if (gKeysRepeat & KEY_LEFT) {
@@ -134,7 +142,7 @@ s32 DebugMapSelect_HandleRowInput(struct Window *window, s16 sceneId,
         *entrance = 99;
     }
     if (sceneId < 0)
-      sceneId = 200;
+      sceneId = (s32)&SceneId_Count - 1;
     DebugMapSelect_DrawRow(window, sceneId, entrance);
   } else if (gKeysRepeat & KEY_R) {
     if (*selectedField == 0) {
@@ -145,7 +153,7 @@ s32 DebugMapSelect_HandleRowInput(struct Window *window, s16 sceneId,
       if (*entrance > 99)
         *entrance -= 99;
     }
-    if (sceneId > 200)
+    if (sceneId >= (s32)&SceneId_Count)
       sceneId = 0;
     DebugMapSelect_DrawRow(window, sceneId, entrance);
   } else if (gKeysRepeat & KEY_L) {
@@ -158,7 +166,7 @@ s32 DebugMapSelect_HandleRowInput(struct Window *window, s16 sceneId,
         *entrance += 99;
     }
     if (sceneId < 0)
-      sceneId = 200;
+      sceneId = (s32)&SceneId_Count - 1;
     DebugMapSelect_DrawRow(window, sceneId, entrance);
   }
   return sceneId;

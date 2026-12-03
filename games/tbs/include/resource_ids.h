@@ -466,4 +466,5 @@ extern char ResourceId_RedPaletteC;
 /// The path Atalanta's particles follow.
 extern char ResourceId_StagedParticlePath;
 extern char ResourceId_DualStreamPath; ///< The path of Dragon Cloud's streams.
+extern char ResourceId_AjaBackdrop;
 #endif

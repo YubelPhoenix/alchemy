@@ -87,6 +87,8 @@
 #include "flags.h"
 #include "songs.h"
 #include "map_grid_scroll.h"
+#include "text/msg_ids.h"
+#include "ash_warp.h"
 
 /// In Bilibin Cave's ice room, a movable torch has melted the third puddle's
 /// ice pillar.
@@ -117,7 +119,8 @@ enum {
   /// The sprout Growth grows into a vine.
   /// ★ Named from what the player sees: a green sprout, SPRITE_SPROUT (its
   /// render)
-  ACTOR_SPROUT = 8
+  ACTOR_SPROUT = 8,
+  ACTOR_WEYARD_ASH_CAVE
 };
 
 /// Actors of SceneId_BilibinCaveRapier, numbered by the rows of
@@ -211,10 +214,47 @@ const struct SceneExitRegion *BilibinCave_GetRegions(void) { return NULL; }
 
 const u32 *BilibinCave_GetExits(void) { return gBilibinCaveExits; }
 
+// The cave is on the route toward Imil even when Bilibin town is skipped.
+// Only a genuine south-side arrival may run the first meeting.
+static s32 BilibinCave_ShouldMeetAshJenna(void) {
+  return gSaveBlock.sceneId == (s32)&SceneId_BilibinCaveEntrance &&
+      gSaveBlock.entrance == BILIBIN_CAVE_ENTRANCE_FROM_WORLD_MAP &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      !GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
+      !GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY);
+}
+
+static void BilibinCave_MeetAshJenna(void) {
+  if (!BilibinCave_ShouldMeetAshJenna()) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_CAVE, 0);
+  Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_WaitFrames(12);
+  Event_SetMessageId(MsgWeyardEarlyAsh1);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAshIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAsh2);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAshRefusal);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAsh3);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE, 0, 20);
+  AshWarp_Out(ACTOR_WEYARD_ASH_CAVE);
+  Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(-64), PIXELS(-64));
+  GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
+  Event_End();
+}
+
 const struct ActorTemplate *BilibinCave_GetActorTemplates(void) {
   s16 sceneId = gSaveBlock.sceneId;
 
   if (sceneId == (s32)&SceneId_BilibinCaveEntrance) {
+    gBilibinCaveEntranceActorTemplates[ACTOR_WEYARD_ASH_CAVE - ACTOR_FIRST_PLACED].condition =
+        BilibinCave_ShouldMeetAshJenna() ? FLAG_WEYARD_ASH_EARLY :
+        (GameFlag_Get(FLAG_WEYARD_ASH_EARLY) ? FLAG_WEYARD_ASH_EARLY : IF_FLAG_SET(FLAG_WEYARD_ASH_EARLY));
     return gBilibinCaveEntranceActorTemplates;
   }
   if (sceneId == (s32)&SceneId_BilibinCaveRapier) {
@@ -431,6 +471,7 @@ s32 BilibinCave_Initialize(void) {
 
   if (variant == (s32)&SceneId_BilibinCaveEntrance) {
     BilibinCave_RestoreEntrance();
+    BilibinCave_MeetAshJenna();
   } else if (variant == (s32)&SceneId_BilibinCaveRapier) {
     BilibinCave_RestoreRapierRoom();
   } else if (variant == (s32)&SceneId_BilibinCaveIce) {
@@ -738,6 +779,8 @@ struct ActorTemplate gBilibinCaveActorTemplatesOther[] = {
 struct ActorTemplate gBilibinCaveEntranceActorTemplates[] = {
     { SPRITE_SPROUT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(136), 0, PIXELS(208), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_ASH_JENNA, FLAG_WEYARD_ASH_EARLY, MOVEMENT_TYPE_STAND,
+        PIXELS(104), 0, PIXELS(416), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 

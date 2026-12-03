@@ -333,6 +333,55 @@ static void Kolima_TalkToHealer(void) {
   Event_End();
 }
 
+/* A voluntary recovery route after Tret lifts the curse. The bridge
+ * agreement never changes the native drawbridge or campaign gates. */
+static void Kolima_RebuildSay(s32 actor, s32 message) {
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(actor, 0);
+}
+
+static void Kolima_TalkRebuilding(void) {
+  Event_Start();
+  Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgKolimaWeRelyOnTheForestsSo);
+  if (GameFlag_Get(FLAG_WEYARD_KOLIMA_REBUILD_DONE)) {
+    Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildAfter);
+  } else if (GameFlag_Get(FLAG_WEYARD_KOLIMA_REBUILD_BRIDGE)) {
+    Kolima_RebuildSay(ACTOR_PARTY_LEADER, MsgWeyardKolimaRebuildReport);
+    Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildReturn);
+    GameFlag_Set(FLAG_WEYARD_KOLIMA_REBUILD_DONE);
+  } else if (GameFlag_Get(FLAG_WEYARD_KOLIMA_REBUILD_REQUEST)) {
+    Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildReminder);
+  } else {
+    Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildNeed);
+    Event_SetMessageId(MsgWeyardKolimaRebuildChoice);
+    Event_OpenMessage(ACTOR_VILLAGER_RELYING_ON_FORESTS, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_KOLIMA_REBUILD_REQUEST);
+      Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildAccepted);
+    } else {
+      Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildDeclined);
+    }
+  }
+  Event_End();
+}
+
+static void Kolima_BridgeRebuilding(void) {
+  Event_Start();
+  Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgKolimaForAWhileIThoughtNo);
+  if (GameFlag_Get(FLAG_WEYARD_KOLIMA_REBUILD_BRIDGE)) {
+    Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRebuildBridgeAfter);
+  } else if (GameFlag_Get(FLAG_KOLIMA_BRIDGE_LOWERED)) {
+    Kolima_RebuildSay(ACTOR_PARTY_LEADER, MsgWeyardKolimaRebuildIsaac);
+    Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRebuildBridgeConcern);
+    Kolima_RebuildSay(ACTOR_PARTY_LEADER, MsgWeyardKolimaRebuildIsaacAnswer);
+    Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRebuildBridgeAgree);
+    GameFlag_Set(FLAG_WEYARD_KOLIMA_REBUILD_BRIDGE);
+  } else {
+    Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRebuildBridgeClosed);
+  }
+  Event_End();
+}
+
 /// Kolima: talking to Granite, a Venus Djinni, makes it join the party.
 static void Kolima_GraniteJoins(void) {
   Djinn_JoinParty(ACTOR_GRANITE, ELEMENT_VENUS, DJINNI_INDEX(DJINNI_GRANITE));
@@ -1940,9 +1989,10 @@ struct Trigger gKolimaTriggers[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 9, CONDITION_ALWAYS, EVENT(Kolima_EnterDoor) },
     { TRIGGER_EXIT, 10, CONDITION_ALWAYS, KOLIMA_TO_KOLIMA_TUNNEL },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_VILLAGE_OF_LUMBERJACKS, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaThisIsKolimaVillageOfLumberjacks) },
-    { TRIGGER_TALK, ACTOR_VILLAGER_RELYING_ON_FORESTS, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaWeRelyOnTheForestsSo) },
+    { TRIGGER_TALK, ACTOR_VILLAGER_RELYING_ON_FORESTS, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), EVENT(Kolima_TalkRebuilding) },
     { TRIGGER_TALK, ACTOR_VILLAGER_TIME_TO_THINK, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaYouKnowBeingATreeGives) },
     { TRIGGER_TALK, ACTOR_VILLAGER_SPARKLES_FELL, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaITurnedIntoATreeRight) },
+    { TRIGGER_TALK, ACTOR_OLD_MAN_MCCOYS_MONEY, IF_FLAG_SET(FLAG_WEYARD_KOLIMA_REBUILD_DONE), MSGNO(MsgWeyardKolimaRebuildOldMan) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_MCCOYS_MONEY, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaDontBlameTheVillagersForBeing) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_HOLY_TREE_PALACE, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaWhoWouldTryToUseThe) },
     { TRIGGER_TALK, ACTOR_BOY_DID_NOT_MIND_BEING_A_TREE, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaIDidntMindBeingATree) },
@@ -1950,6 +2000,7 @@ struct Trigger gKolimaTriggers[] = {
     { TRIGGER_TALK, ACTOR_HEALER, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), EVENT(Kolima_TalkToHealer) },
     { TRIGGER_TALK, ACTOR_GRANITE, CONDITION_ALWAYS, EVENT(Kolima_GraniteJoins) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_VILLAGE_OF_LUMBERJACKS, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaForAWhileIThoughtId) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_RELYING_ON_FORESTS, IF_FLAG_SET(FLAG_WEYARD_KOLIMA_REBUILD_DONE), MSGNO(MsgWeyardKolimaRebuildMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_RELYING_ON_FORESTS, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaTheForestTreesAreAliveJust) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_TIME_TO_THINK, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaIWonderIfIdLiveLonger) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_SPARKLES_FELL, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), MSGNO(MsgKolimaIfThoseSparklesStartFallingAgain) },
@@ -1977,7 +2028,9 @@ struct Trigger gKolimaBridgeTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, KOLIMA_BRIDGE_TO_WORLD_MAP_SOUTH },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, KOLIMA_BRIDGE_TO_WORLD_MAP_NORTH },
     { TRIGGER_STEP, 10, FLAG_KOLIMA_BRIDGE_LOWERED, EVENT(Kolima_LowerBridge) },
+    { TRIGGER_TALK, ACTOR_BRIDGE_VILLAGER, IF_FLAG_SET(FLAG_WEYARD_KOLIMA_REBUILD_REQUEST), EVENT(Kolima_BridgeRebuilding) },
     { TRIGGER_TALK, ACTOR_BRIDGE_VILLAGER, CONDITION_ALWAYS, MSGNO(MsgKolimaForAWhileIThoughtNo) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BRIDGE_VILLAGER, IF_FLAG_SET(FLAG_WEYARD_KOLIMA_REBUILD_BRIDGE), MSGNO(MsgWeyardKolimaRebuildBridgeMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BRIDGE_VILLAGER, CONDITION_ALWAYS, MSGNO(MsgKolimaYouWouldntUnderstandButItsTruly) },
     { TRIGGERS_END },
 };

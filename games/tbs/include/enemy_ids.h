@@ -13,6 +13,10 @@
 /// optional super boss. Its name is row 0's (Enemy_BuildUnit), since the name
 /// message after row 163 is another text.
 #define ENEMY_ROW_MYSTERY_LEADER 164
+#include "heart_campaign.h"
+/* Only the two scripted solo variants, never the Rift pair. */
+#define IS_MYSTERY_SOLO_ID(id) ((id) == ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER || \
+                               (id) == ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_CAMPAIGN)
 
 /// The enemies the code tests by id, each named by its row of
 /// enemies.c: an enemy id is the row plus ENEMY_ID_FIRST. Where several
@@ -175,5 +179,6 @@ enum EnemyId {
 /// Rift's pentagram, row 166 of gEnemy_Definitions.
 #define ENEMY_ROW_VENGEFUL_WRAITH 166
 #define ENEMY_ROW_MENARDI_ATROPOS 167
+#define ENEMY_ROW_AJA 168
 
 #endif

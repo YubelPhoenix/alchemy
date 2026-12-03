@@ -68354,3 +68354,40 @@ msgstr "Weiter Schwung"
 msgctxt "message"
 msgid "10923"
 msgstr "Sprungstoß"
+
+msgctxt "MsgAjaTechniqueName"
+msgid "10924"
+msgstr "Wind Break"
+
+msgctxt "message"
+msgid "10925"
+msgstr "Dark Claw"
+
+msgctxt "message"
+msgid "10926"
+msgstr "Flame Finisher"
+
+msgctxt "message"
+msgid "10927"
+msgstr "Fire Slash"
+
+msgctxt "message"
+msgid "10928"
+msgstr "Shockwave"
+
+msgctxt "message"
+msgid "10929"
+msgstr "Tornado Slasher"
+
+msgctxt "message"
+msgid "10930"
+msgstr "Wind Arc"
+
+msgctxt "message"
+msgid "10931"
+msgstr "Flare Combo"
+
+msgctxt "MsgEnemyAja"
+msgid "10932"
+msgstr "Aja"
+

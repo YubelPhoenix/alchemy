@@ -1,0 +1,138 @@
+{
+  "name": "survey-crew-recovery",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      420,
+      376
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f",
+      "0xa50",
+      "0xa6b",
+      "0xa52",
+      "0xa6c"
+    ],
+    "clear": [
+      "0xa6d",
+      "0xa6e"
+    ],
+    "coins": 100
+  },
+  "requires_symbols": [
+    "MsgSurveyCrewRequest"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xa6c": 1,
+          "0xa6d": 0,
+          "0xa6e": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "shot": "crate-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "tools"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 1.2,
+      "max": 14
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6d": 1,
+          "0xa6e": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "walk_to": [
+        408,
+        380
+      ],
+      "tol": 5,
+      "budget": 12
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "shot": "worker-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "return"
+    },
+    {
+      "free": true,
+      "wait": 1.2,
+      "max": 20
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6d": 1,
+          "0xa6e": 1
+        },
+        "coins": 140
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "wait": 1.2,
+      "max": 16
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6d": 1,
+          "0xa6e": 1
+        },
+        "coins": 140
+      }
+    }
+  ]
+}

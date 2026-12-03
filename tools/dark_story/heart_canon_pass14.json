@@ -1,0 +1,1126 @@
+{
+  "source": "Weyard-Pass14-Narrative-Recovery.zip:source-overlay/games/tbs/text/en.po",
+  "catalogue_sha256": "048d153cb400cca989f30688ab48716f6b0b9518598684d648c7623593aa39d7",
+  "messages": {
+    "MsgDarkHeartShock": {
+      "id": "10831",
+      "text": "Matthew...?\\nNo... I know those eyes.\\nYou came back.{page_break}I thought I'd never\\nsee that face again.{end_wait}"
+    },
+    "MsgDarkHeartIsaacName": {
+      "id": "10832",
+      "text": "My name is Isaac.\\nI don't know Matthew.\\nYou've mistaken me.{end_wait}"
+    },
+    "MsgDarkHeartSameFace": {
+      "id": "10833",
+      "text": "You ruined my face.\\nI remember every\\nmoment of that fight.{page_break}Don't stand there\\nand tell me I have\\nthe wrong person.{end_wait}"
+    },
+    "MsgDarkHeartGaretGhost": {
+      "id": "10834",
+      "text": "You walked away.\\nI learned to hide\\nwhat you left me.{end_wait}"
+    },
+    "MsgDarkHeartHatred": {
+      "id": "10835",
+      "text": "I held back once.\\nI won't make that\\nmistake again, Matthew.{end_wait}"
+    },
+    "MsgDarkHeartIsaacReady": {
+      "id": "10836",
+      "text": "I can't make you\\nbelieve me.\\nBut I won't back down.{end_wait}"
+    },
+    "MsgDarkHeartBeaten": {
+      "id": "10837",
+      "text": "No... Not again.\\nI swore I could\\nface you this time.{page_break}I couldn't even look\\nat my own reflection\\nafter what happened.{end_wait}"
+    },
+    "MsgDarkHeartIsaacNotHim": {
+      "id": "10838",
+      "text": "I didn't do that.\\nMy name is Isaac.\\nI'm sorry you were hurt.{end_wait}"
+    },
+    "MsgDarkHeartWorld": {
+      "id": "10839",
+      "text": "Stop. Don't say\\nyou're sorry.\\nYou don't get to.{page_break}I know your eyes,\\nMatthew. I know\\nwhat you did to me.{end_wait}"
+    },
+    "MsgDarkHeartPrize": {
+      "id": "10840",
+      "text": "Don't follow me,\\nMatthew. I won't\\nhear another word.{end_wait}"
+    },
+    "MsgDarkMystery01": {
+      "id": "10934",
+      "text": "...Who are you?\\nYou don't feel like\\nanyone I've met.{end_wait}"
+    },
+    "MsgDarkMystery02": {
+      "id": "10935",
+      "text": "Does that frighten you?{end_wait}"
+    },
+    "MsgDarkMystery03": {
+      "id": "10936",
+      "text": "It makes me careful.\\nWhat do you want?{end_wait}"
+    },
+    "MsgDarkMystery04": {
+      "id": "10937",
+      "text": "Heart took you for\\nsomeone else. You saw\\nhow she looked at you.{end_wait}"
+    },
+    "MsgDarkMystery05": {
+      "id": "10938",
+      "text": "Matthew. She kept\\ncalling me Matthew.{end_wait}"
+    },
+    "MsgDarkMystery06": {
+      "id": "10939",
+      "text": "He will be a nuisance\\nto my commanders.{page_break}Heart cared about her\\nbeauty more than anything\\nelse.{page_break}Matthew ruined her face.\\nShe can't bear to look\\nat her own reflection.{page_break}She saw him in you.\\nI knew she would.{end_wait}"
+    },
+    "MsgDarkMystery07": {
+      "id": "10940",
+      "text": "That wasn't me.{end_wait}"
+    },
+    "MsgDarkMystery08": {
+      "id": "10941",
+      "text": "I know. He wears\\nyour face. Amusing,\\nisn't it.{end_wait}"
+    },
+    "MsgDarkMystery09": {
+      "id": "10942",
+      "text": "Where would you have\\nmet someone who looks\\nlike me?{end_wait}"
+    },
+    "MsgDarkMystery10": {
+      "id": "10943",
+      "text": "Not yet, Isaac.\\nNot for a long while.\\nThat is the point.{end_wait}"
+    },
+    "MsgDarkMystery11": {
+      "id": "10944",
+      "text": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}You've met a few others\\nalong the way. I know them\\nbetter than you think.{page_break}Ash Jenna lost everything.\\nShe's cruel, but she's\\nafraid of being left alone.{page_break}Sarah is searching for\\na lost family member.\\nShe followed one rumor{page_break}after another, hoping\\none would finally lead\\nher somewhere.{page_break}And Kegare. A demon\\nwho used Mia's face\\nto deceive people.{page_break}Yet she was lonely, too.\\nShe wanted friends\\nand companionship.{page_break}They all found you,\\ndidn't they?{end_wait}"
+    },
+    "MsgDarkMystery12": {
+      "id": "10945",
+      "text": "A word at the right\\ntime can change a path.\\nThey chose their own.{page_break}I'll hold back in\\nour fight. Consider\\nit a courtesy.{page_break}I don't want to break\\nyou before I know\\nwhat you are.{end_wait}"
+    },
+    "MsgDarkMystery13": {
+      "id": "10946",
+      "text": "...You're\\nunderestimating me.{end_wait}"
+    },
+    "MsgDarkMystery14": {
+      "id": "10947",
+      "text": "Perhaps.\\nDraw your sword.{end_wait}"
+    },
+    "MsgDarkMystery15": {
+      "id": "10948",
+      "text": "You still haven't\\nanswered me. Who are you?{end_wait}"
+    },
+    "MsgDarkMystery16": {
+      "id": "10949",
+      "text": "You've asked three\\ntimes now. That's\\nthree more than most.{page_break}Your friends are free.\\nI didn't release them.{end_wait}"
+    },
+    "MsgDarkMystery17": {
+      "id": "10950",
+      "text": "I wanted to see\\nhow you'd fight alone.{page_break}I learned more than\\nI expected.{end_wait}"
+    },
+    "MsgDarkMystery18": {
+      "id": "10951",
+      "text": "And what did\\nyou learn?{end_wait}"
+    },
+    "MsgDarkMystery19": {
+      "id": "10952",
+      "text": "That you're worth\\nthe trouble, Isaac.{end_wait}"
+    },
+    "MsgDarkMystery20": {
+      "id": "10953",
+      "text": "Heart answers to me.\\nThat much is true.{page_break}I'll remind her\\nwhose orders she\\ncarries.{end_wait}"
+    },
+    "MsgDarkMystery21": {
+      "id": "10954",
+      "text": "Your orders?{end_wait}"
+    },
+    "MsgDarkMystery22": {
+      "id": "10955",
+      "text": "Even a lens needs\\nsomeone to point it.{end_wait}"
+    },
+    "MsgDarkMystery23": {
+      "id": "10956",
+      "text": "When the Grave Eclipse\\ncomes, remember\\nthis day.{end_wait}"
+    },
+    "MsgDarkMystery24": {
+      "id": "10957",
+      "text": "Thirty years, Isaac.\\nI will see you then.{end_wait}"
+    },
+    "MsgDarkMystery25": {
+      "id": "10958",
+      "text": "???"
+    },
+    "MsgDarkMysteryGaretBound": {
+      "id": "10959",
+      "text": "Isaac! I can't move!\\nWhat did you do to us?{end_wait}"
+    },
+    "MsgDarkMysteryIvanBound": {
+      "id": "10960",
+      "text": "My Psynergy won't answer.\\nShe's holding it back.{end_wait}"
+    },
+    "MsgDarkMysteryMiaBound": {
+      "id": "10961",
+      "text": "She's been waiting for us.\\nIsaac, don't believe this\\nwas a chance meeting.{end_wait}"
+    },
+    "MsgDarkMysteryIsaacDefies": {
+      "id": "10962",
+      "text": "Let them go.\\nI'm the one you want.{end_wait}"
+    },
+    "MsgDarkMysteryAnswerDefies": {
+      "id": "10963",
+      "text": "They're unharmed.\\nBut they won't interfere.\\nThis is between us, Isaac.{page_break}Show me what you can do.{end_wait}"
+    },
+    "MsgDarkMysteryMiaAfter": {
+      "id": "10964",
+      "text": "And thirty years?\\nWhat did she mean by that?{end_wait}"
+    },
+    "MsgDarkMysteryIsaacSuspects": {
+      "id": "10965",
+      "text": "You knew they'd find me.{end_wait}"
+    },
+    "MsgDarkMysteryGaretAfter": {
+      "id": "10966",
+      "text": "You scared the life\\nout of me, Isaac.\\nAre you all right?{end_wait}"
+    },
+    "MsgDarkMysteryIsaacChecksParty": {
+      "id": "10967",
+      "text": "I'm fine.\\nAre you three okay?{end_wait}"
+    },
+    "MsgDarkMysteryIvanAfter": {
+      "id": "10968",
+      "text": "I'm fine. But she\\nstopped my Psynergy.\\nI couldn't reach it.{page_break}I felt her hold weaken.\\nI still don't know how\\nshe managed it.{end_wait}"
+    },
+    "MsgDarkMysteryGaretOthers": {
+      "id": "10969",
+      "text": "And those others...\\nDo you think she wants\\nthem to come for us?{end_wait}"
+    },
+    "MsgDarkMysteryMiaOthers": {
+      "id": "10970",
+      "text": "Maybe she doesn't\\nneed to do much.\\nShe knows what each wants.{end_wait}"
+    },
+    "MsgDarkMysteryIvanWatched": {
+      "id": "10971",
+      "text": "Then how long has she\\nbeen watching us?{end_wait}"
+    },
+    "MsgDarkMysteryIsaacAfter": {
+      "id": "10972",
+      "text": "I don't know, Mia.\\nI wish I did.{end_wait}"
+    },
+    "MsgDarkRiftFountain001": {
+      "id": "10998",
+      "text": "Stay close, everyone.{end_wait}"
+    },
+    "MsgDarkRiftFountain002": {
+      "id": "10999",
+      "text": "We were just outside Vale.{end_wait}"
+    },
+    "MsgDarkRiftFountain003": {
+      "id": "11000",
+      "text": "That fountain...\\nIt looks familiar.{end_wait}"
+    },
+    "MsgDarkRiftFountain004": {
+      "id": "11001",
+      "text": "The one inside the tower?{end_wait}"
+    },
+    "MsgDarkRiftFountain005": {
+      "id": "11002",
+      "text": "Yes. Even the pillars\\nlook the same.{end_wait}"
+    },
+    "MsgDarkRiftFountain006": {
+      "id": "11003",
+      "text": "I don't remember it\\nlooking like this.{end_wait}"
+    },
+    "MsgDarkRiftFountain007": {
+      "id": "11004",
+      "text": "Look. Over there.{end_wait}"
+    },
+    "MsgDarkRiftFountain008": {
+      "id": "11005",
+      "text": "They just vanished!{page_break}Were they ghosts?{end_wait}"
+    },
+    "MsgDarkRiftFountain009": {
+      "id": "11006",
+      "text": "I don't know what they are.{end_wait}"
+    },
+    "MsgDarkRiftFountain010": {
+      "id": "11007",
+      "text": "Look for a way back.\\nWe may need it.{end_wait}"
+    },
+    "MsgDarkRiftMaze001": {
+      "id": "11008",
+      "text": "Something's wrong.\\nThis shouldn't be here.{end_wait}"
+    },
+    "MsgDarkRiftMaze002": {
+      "id": "11009",
+      "text": "Isaac... Sol Sanctum?{end_wait}"
+    },
+    "MsgDarkRiftMaze003": {
+      "id": "11010",
+      "text": "How could part of it\\nbe down here?{end_wait}"
+    },
+    "MsgDarkRiftMaze004": {
+      "id": "11011",
+      "text": "I don't know.{end_wait}"
+    },
+    "MsgDarkRiftMaze005": {
+      "id": "11012",
+      "text": "Someone's ahead of us.{end_wait}"
+    },
+    "MsgDarkRiftMaze006": {
+      "id": "11013",
+      "text": "I wonder where this leads.{end_wait}"
+    },
+    "MsgDarkRiftMaze007": {
+      "id": "11014",
+      "text": "Wait. There's someone\\nahead of us.{end_wait}"
+    },
+    "MsgDarkRiftMaze008": {
+      "id": "11015",
+      "text": "They vanished!{end_wait}"
+    },
+    "MsgDarkRiftMaze009": {
+      "id": "11016",
+      "text": "We won't catch them\\nlike this.{end_wait}"
+    },
+    "MsgDarkRiftMemory001": {
+      "id": "11017",
+      "text": "That's... my house.{end_wait}"
+    },
+    "MsgDarkRiftMemory002": {
+      "id": "11018",
+      "text": "Even the layout is\\njust like your house.{end_wait}"
+    },
+    "MsgDarkRiftMemory003": {
+      "id": "11019",
+      "text": "Those figures...\\nThey just disappeared.{end_wait}"
+    },
+    "MsgDarkRiftMemory004": {
+      "id": "11020",
+      "text": "I'd know this room\\nanywhere. For a moment,\\nI expected to see Mom.{end_wait}"
+    },
+    "MsgDarkRiftMemory005": {
+      "id": "11021",
+      "text": "Your mother's back in Vale.\\nBut this isn't your home.{end_wait}"
+    },
+    "MsgDarkRiftMemory006": {
+      "id": "11022",
+      "text": "I sense Psynergy nearby.{end_wait}"
+    },
+    "MsgDarkRiftMemory007": {
+      "id": "11023",
+      "text": "That light...{end_wait}"
+    },
+    "MsgDarkRiftMemory008": {
+      "id": "11024",
+      "text": "It's coming from there.{end_wait}"
+    },
+    "MsgDarkRiftOrb001": {
+      "id": "11025",
+      "text": "Did you see that flash?{end_wait}"
+    },
+    "MsgDarkRiftOrb002": {
+      "id": "11026",
+      "text": "The light changed when\\nyou touched it.{end_wait}"
+    },
+    "MsgDarkRiftOrb003": {
+      "id": "11027",
+      "text": "Something shifted.\\nI felt it farther away.{end_wait}"
+    },
+    "MsgDarkRiftOrb004": {
+      "id": "11028",
+      "text": "Let's check the fountain\\nagain.{end_wait}"
+    },
+    "MsgDarkRiftGate001": {
+      "id": "11029",
+      "text": "That light wasn't here\\nwhen we first came in.{end_wait}"
+    },
+    "MsgDarkRiftGate002": {
+      "id": "11030",
+      "text": "It must be linked to\\nthe one in the house.{end_wait}"
+    },
+    "MsgDarkRiftGate003": {
+      "id": "11031",
+      "text": "Maybe this is the way\\nfarther in.{end_wait}"
+    },
+    "MsgDarkRiftGate004": {
+      "id": "11032",
+      "text": "Let's see where it leads.{end_wait}"
+    },
+    "MsgDarkRiftKaris020": {
+      "id": "11033",
+      "text": "I don't know, Mia.\\nI don't understand.{end_wait}"
+    },
+    "MsgDarkRiftCauseway002": {
+      "id": "11034",
+      "text": "How far does this go?{end_wait}"
+    },
+    "MsgDarkRiftCauseway003": {
+      "id": "11035",
+      "text": "I can feel Psynergy\\ncoming from that light.{end_wait}"
+    },
+    "MsgDarkRiftCauseway004": {
+      "id": "11036",
+      "text": "Let's take a closer look.{end_wait}"
+    },
+    "MsgDarkRiftPre001": {
+      "id": "11037",
+      "text": "What are you doing here?{end_wait}"
+    },
+    "MsgDarkRiftPre002": {
+      "id": "11038",
+      "text": "Studying this place.{end_wait}"
+    },
+    "MsgDarkRiftPre003": {
+      "id": "11039",
+      "text": "Ash Jenna spoke of\\nanother world. Did she\\ncross through a Rift?{end_wait}"
+    },
+    "MsgDarkRiftPre004": {
+      "id": "11040",
+      "text": "You should ask her what\\nshe saw when she crossed.{end_wait}"
+    },
+    "MsgDarkRiftPre005": {
+      "id": "11041",
+      "text": "How much of that world\\nis left?{end_wait}"
+    },
+    "MsgDarkRiftPre006": {
+      "id": "11042",
+      "text": "What you see here is\\nall that remains of some\\nplaces in that world.{end_wait}"
+    },
+    "MsgDarkRiftPre007": {
+      "id": "11043",
+      "text": "Parts of this place look\\nlike places we know.\\nHow is that possible?{end_wait}"
+    },
+    "MsgDarkRiftPre008": {
+      "id": "11044",
+      "text": "They once existed in\\nanother world.{end_wait}"
+    },
+    "MsgDarkRiftPre009": {
+      "id": "11045",
+      "text": "What happened to that\\nworld?{end_wait}"
+    },
+    "MsgDarkRiftPre010": {
+      "id": "11046",
+      "text": "It was destroyed.\\nThat's all you need\\nto know.{end_wait}"
+    },
+    "MsgDarkRiftPre011": {
+      "id": "11047",
+      "text": "And this place? What\\nhappens if the passage\\nremains open?{end_wait}"
+    },
+    "MsgDarkRiftPre012": {
+      "id": "11048",
+      "text": "The Rift will continue to\\ngrow.{page_break}That light by the fountain\\nis keeping the passage\\nopen.{end_wait}"
+    },
+    "MsgDarkRiftPre013": {
+      "id": "11049",
+      "text": "You mean it could spread\\noutside of here?!{end_wait}"
+    },
+    "MsgDarkRiftPre014": {
+      "id": "11050",
+      "text": "What happens to your world\\nis of little concern to me.{end_wait}"
+    },
+    "MsgDarkRiftPre015": {
+      "id": "11051",
+      "text": "We're going to close\\nthat passage.{end_wait}"
+    },
+    "MsgDarkRiftPre016": {
+      "id": "11052",
+      "text": "I'm not finished here.{end_wait}"
+    },
+    "MsgDarkRiftPre017": {
+      "id": "11053",
+      "text": "Why is Heart here?{end_wait}"
+    },
+    "MsgDarkRiftPre018": {
+      "id": "11054",
+      "text": "A way across worlds.\\nMy people once had one.{end_wait}"
+    },
+    "MsgDarkRiftPre019": {
+      "id": "11055",
+      "text": "Who's your companion?{end_wait}"
+    },
+    "MsgDarkRiftPre020": {
+      "id": "11056",
+      "text": "Heart can sense weak\\npoints between worlds.\\nThat's why she's here.{end_wait}"
+    },
+    "MsgDarkRiftPre021": {
+      "id": "11057",
+      "text": "We saw figures that looked\\nlike you.{end_wait}"
+    },
+    "MsgDarkRiftPre022": {
+      "id": "11058",
+      "text": "Echoes. Nothing more.{end_wait}"
+    },
+    "MsgDarkRiftPre023": {
+      "id": "11059",
+      "text": "Matthew...{end_wait}"
+    },
+    "MsgDarkRiftPre024": {
+      "id": "11060",
+      "text": "My name is Isaac. I'm not\\nMatthew.{end_wait}"
+    },
+    "MsgDarkRiftPre025": {
+      "id": "11061",
+      "text": "Don't lie to me! I'll never\\nforget those eyes!{end_wait}"
+    },
+    "MsgDarkRiftPre026": {
+      "id": "11062",
+      "text": "The scars are still here.\\nDon't pretend otherwise!{end_wait}"
+    },
+    "MsgDarkRiftPre027": {
+      "id": "11063",
+      "text": "I'll kill you!\\nI'll make you suffer!{end_wait}"
+    },
+    "MsgDarkRiftPre028": {
+      "id": "11064",
+      "text": "Heart. Control yourself.{end_wait}"
+    },
+    "MsgDarkRiftPre029": {
+      "id": "11065",
+      "text": "My lady, please! Let me\\nkill him!{end_wait}"
+    },
+    "MsgDarkRiftPre030": {
+      "id": "11066",
+      "text": "Have you forgotten your\\nfailure at the Apollo Lens?{end_wait}"
+    },
+    "MsgDarkRiftPre031": {
+      "id": "11067",
+      "text": "He took everything!{end_wait}"
+    },
+    "MsgDarkRiftPre032": {
+      "id": "11068",
+      "text": "And you're about\\nto disobey me again.{end_wait}"
+    },
+    "MsgDarkRiftPre033": {
+      "id": "11069",
+      "text": "I'll tear him apart!{end_wait}"
+    },
+    "MsgDarkRiftPre034": {
+      "id": "11070",
+      "text": "Do you remember\\nwhy I brought you here?{end_wait}"
+    },
+    "MsgDarkRiftPre035": {
+      "id": "11071",
+      "text": "To find a way through.\\nMy lady, please...{end_wait}"
+    },
+    "MsgDarkRiftPre036": {
+      "id": "11072",
+      "text": "Because your power\\nis still useful to me.\\nNot because I trust you.{end_wait}"
+    },
+    "MsgDarkRiftPre037": {
+      "id": "11073",
+      "text": "My lady...{end_wait}"
+    },
+    "MsgDarkRiftPre038": {
+      "id": "11074",
+      "text": "At the Apollo Lens,\\nMatthew was to live.\\nThat was my order.{end_wait}"
+    },
+    "MsgDarkRiftPre039": {
+      "id": "11075",
+      "text": "Ace turned against us!{end_wait}"
+    },
+    "MsgDarkRiftPre040": {
+      "id": "11076",
+      "text": "And that excuses you?{page_break}You and Spade had plans\\nof your own. Did you think\\nI didn't know?{end_wait}"
+    },
+    "MsgDarkRiftPre041": {
+      "id": "11077",
+      "text": "You... knew?{end_wait}"
+    },
+    "MsgDarkRiftPre042": {
+      "id": "11078",
+      "text": "Ace was Alex. I knew long\\nbefore Kraden revealed\\nhis name.{end_wait}"
+    },
+    "MsgDarkRiftPre043": {
+      "id": "11079",
+      "text": "...Alex?{end_wait}"
+    },
+    "MsgDarkRiftPre044": {
+      "id": "11080",
+      "text": "Did you say Alex?{end_wait}"
+    },
+    "MsgDarkRiftPre045": {
+      "id": "11081",
+      "text": "Kraden spoke his name\\nat the Apollo Lens.\\nI knew long before.{end_wait}"
+    },
+    "MsgDarkRiftPre046": {
+      "id": "11082",
+      "text": "Kraden was there?{end_wait}"
+    },
+    "MsgDarkRiftPre047": {
+      "id": "11083",
+      "text": "Alex? Kraden?\\nHow do you know them?{end_wait}"
+    },
+    "MsgDarkRiftPre048": {
+      "id": "11084",
+      "text": "I'm not speaking to you.{end_wait}"
+    },
+    "MsgDarkRiftPre049": {
+      "id": "11085",
+      "text": "I knew Alex would turn.\\nI was ready for him.{end_wait}"
+    },
+    "MsgDarkRiftPre050": {
+      "id": "11086",
+      "text": "Then you and Spade tried\\nto seize the Lens for\\nyourselves.{end_wait}"
+    },
+    "MsgDarkRiftPre051": {
+      "id": "11087",
+      "text": "We couldn't trust Ace!{end_wait}"
+    },
+    "MsgDarkRiftPre052": {
+      "id": "11088",
+      "text": "You didn't trust me,\\neither.{end_wait}"
+    },
+    "MsgDarkRiftPre053": {
+      "id": "11089",
+      "text": "My lady...{end_wait}"
+    },
+    "MsgDarkRiftPre054": {
+      "id": "11090",
+      "text": "You forced a battle\\nI never ordered.\\nAlex escaped.{end_wait}"
+    },
+    "MsgDarkRiftPre055": {
+      "id": "11091",
+      "text": "You threw away\\nmy chance to deal with him.\\nDo you understand?{end_wait}"
+    },
+    "MsgDarkRiftPre056": {
+      "id": "11092",
+      "text": "Yes, my lady!\\nI'm sorry!{end_wait}"
+    },
+    "MsgDarkRiftPre057": {
+      "id": "11093",
+      "text": "Then why do you\\nstill blame Matthew?{end_wait}"
+    },
+    "MsgDarkRiftPre058": {
+      "id": "11094",
+      "text": "Look what he did to me!{end_wait}"
+    },
+    "MsgDarkRiftPre059": {
+      "id": "11095",
+      "text": "He fought back.\\nYou chose that fight.\\nYou chose to betray me.{end_wait}"
+    },
+    "MsgDarkRiftPre060": {
+      "id": "11096",
+      "text": "Please... I beg you...{end_wait}"
+    },
+    "MsgDarkRiftPre061": {
+      "id": "11097",
+      "text": "When I learned what\\nyou and Spade had done,\\nI nearly killed you both.{end_wait}"
+    },
+    "MsgDarkRiftPre062": {
+      "id": "11098",
+      "text": "No...\\nPlease, my lady!{end_wait}"
+    },
+    "MsgDarkRiftPre063": {
+      "id": "11099",
+      "text": "I should have.{end_wait}"
+    },
+    "MsgDarkRiftPre064": {
+      "id": "11100",
+      "text": "Please don't kill me!\\nI'll obey! I swear it!{end_wait}"
+    },
+    "MsgDarkRiftPre065": {
+      "id": "11101",
+      "text": "You are alive because\\nI still need your power.{end_wait}"
+    },
+    "MsgDarkRiftPre066": {
+      "id": "11102",
+      "text": "That can change\\nin an instant.{end_wait}"
+    },
+    "MsgDarkRiftPre067": {
+      "id": "11103",
+      "text": "Your hatred has already\\ncost you dearly.{page_break}Disobey me again, and\\nyou'll have more than those\\nscars to worry about.{end_wait}"
+    },
+    "MsgDarkRiftPre068": {
+      "id": "11104",
+      "text": "Forgive me!\\nPlease forgive me!\\nI'll never fail again!{end_wait}"
+    },
+    "MsgDarkRiftPre069": {
+      "id": "11105",
+      "text": "Enough, Heart.{end_wait}"
+    },
+    "MsgDarkRiftPre070": {
+      "id": "11106",
+      "text": "Y-yes, my lady...{end_wait}"
+    },
+    "MsgDarkRiftPre071": {
+      "id": "11107",
+      "text": "Enough.\\nYou said Alex and Kraden.{end_wait}"
+    },
+    "MsgDarkRiftPre072": {
+      "id": "11108",
+      "text": "Alex helped light\\nMercury Lighthouse.\\nWhat is this Apollo Lens?{end_wait}"
+    },
+    "MsgDarkRiftPre073": {
+      "id": "11109",
+      "text": "What do you know about\\nAlex and Kraden?{end_wait}"
+    },
+    "MsgDarkRiftPre074": {
+      "id": "11110",
+      "text": "We know nothing\\nabout this Apollo Lens.{end_wait}"
+    },
+    "MsgDarkRiftPre075": {
+      "id": "11111",
+      "text": "You warned me\\nabout thirty years.{end_wait}"
+    },
+    "MsgDarkRiftPre076": {
+      "id": "11112",
+      "text": "That woman called me Dad.\\nDid she know another me?{end_wait}"
+    },
+    "MsgDarkRiftPre077": {
+      "id": "11113",
+      "text": "Not every world follows\\nthe same road.{end_wait}"
+    },
+    "MsgDarkRiftPre078": {
+      "id": "11114",
+      "text": "Then what happened\\nto Alex?{end_wait}"
+    },
+    "MsgDarkRiftPre079": {
+      "id": "11115",
+      "text": "You've heard more\\nthan I intended.{end_wait}"
+    },
+    "MsgDarkRiftPre080": {
+      "id": "11116",
+      "text": "What became of Alex\\nin that world?{end_wait}"
+    },
+    "MsgDarkRiftPre081": {
+      "id": "11117",
+      "text": "Why should I tell you?\\nHe isn't the Alex\\nyou know.{end_wait}"
+    },
+    "MsgDarkRiftPre082": {
+      "id": "11118",
+      "text": "You can't expect me\\nto forget his name!{end_wait}"
+    },
+    "MsgDarkRiftPre083": {
+      "id": "11119",
+      "text": "I don't expect you to.{end_wait}"
+    },
+    "MsgDarkRiftPre084": {
+      "id": "11120",
+      "text": "Forgive me, my lady...{end_wait}"
+    },
+    "MsgDarkRiftPre085": {
+      "id": "11121",
+      "text": "Quiet, Heart.\\nYou've done enough.{end_wait}"
+    },
+    "MsgDarkRiftPre086": {
+      "id": "11122",
+      "text": "...Yes.{end_wait}"
+    },
+    "MsgDarkRiftPre087": {
+      "id": "11123",
+      "text": "Mia, we'll have to\\nleave that for now.{end_wait}"
+    },
+    "MsgDarkRiftPre088": {
+      "id": "11124",
+      "text": "Our families are in Vale.\\nWe can't let this spread.{end_wait}"
+    },
+    "MsgDarkRiftPre089": {
+      "id": "11125",
+      "text": "I still have something\\nto find. I need a way\\nto reach it.{end_wait}"
+    },
+    "MsgDarkRiftPre090": {
+      "id": "11126",
+      "text": "Not at Vale's expense.{end_wait}"
+    },
+    "MsgDarkRiftPre091": {
+      "id": "11127",
+      "text": "You won't reach the anchor\\nwhile I still stand here.{end_wait}"
+    },
+    "MsgDarkRiftPre092": {
+      "id": "11128",
+      "text": "My lady...\\nYour orders?{end_wait}"
+    },
+    "MsgDarkRiftPre093": {
+      "id": "11129",
+      "text": "Very well. Heart. Stand\\nbeside me.{end_wait}"
+    },
+    "MsgDarkRiftPre094": {
+      "id": "11130",
+      "text": "As you wish, my lady.{end_wait}"
+    },
+    "MsgDarkRiftPre095": {
+      "id": "11131",
+      "text": "You'd better not.{end_wait}"
+    },
+    "MsgDarkRiftPre096": {
+      "id": "11132",
+      "text": "Everyone, together.{end_wait}"
+    },
+    "MsgDarkRiftPost001": {
+      "id": "11133",
+      "text": "It's over. We're closing\\nthe passage.{end_wait}"
+    },
+    "MsgDarkRiftPost002": {
+      "id": "11134",
+      "text": "Go ahead. I've learned\\nwhat I needed.{end_wait}"
+    },
+    "MsgDarkRiftPost003": {
+      "id": "11135",
+      "text": "What do you mean?{end_wait}"
+    },
+    "MsgDarkRiftPost004": {
+      "id": "11136",
+      "text": "During our battle, your\\nPsynergy stabilized the\\nbreach.{page_break}Now I know what it takes\\nto keep one open.{end_wait}"
+    },
+    "MsgDarkRiftPost005": {
+      "id": "11137",
+      "text": "My lady...\\nI'm sorry we failed.{end_wait}"
+    },
+    "MsgDarkRiftPost006": {
+      "id": "11138",
+      "text": "You followed my orders.\\nLeave it at that.{end_wait}"
+    },
+    "MsgDarkRiftPost007": {
+      "id": "11139",
+      "text": "Yes, my lady.{end_wait}"
+    },
+    "MsgDarkRiftPost008": {
+      "id": "11140",
+      "text": "We're finished here.{end_wait}"
+    },
+    "MsgDarkRiftPost009": {
+      "id": "11141",
+      "text": "Understood.{end_wait}"
+    },
+    "MsgDarkRiftPost010": {
+      "id": "11142",
+      "text": "What happens to these rooms\\nwhen we close the passage?{end_wait}"
+    },
+    "MsgDarkRiftPost011": {
+      "id": "11143",
+      "text": "They may remain. But\\nnothing else will cross\\nthrough this breach.{end_wait}"
+    },
+    "MsgDarkRiftPost012": {
+      "id": "11144",
+      "text": "And Vale?{end_wait}"
+    },
+    "MsgDarkRiftPost013": {
+      "id": "11145",
+      "text": "Safe from this opening.\\nNot from every Rift.{end_wait}"
+    },
+    "MsgDarkRiftPost014": {
+      "id": "11146",
+      "text": "Did Alex survive the\\ndestruction of that world?{end_wait}"
+    },
+    "MsgDarkRiftPost015": {
+      "id": "11147",
+      "text": "Why do you want to know?{end_wait}"
+    },
+    "MsgDarkRiftPost016": {
+      "id": "11148",
+      "text": "I want to know what\\nhappened. That's all.{end_wait}"
+    },
+    "MsgDarkRiftPost017": {
+      "id": "11149",
+      "text": "Then ask the Alex\\nin your own world.{end_wait}"
+    },
+    "MsgDarkRiftPost018": {
+      "id": "11150",
+      "text": "What do you intend to\\ndo with that knowledge?{end_wait}"
+    },
+    "MsgDarkRiftPost019": {
+      "id": "11151",
+      "text": "There is something I need\\nthat isn't in this world.{page_break}Your Psynergy may be\\nthe key to reaching it.{end_wait}"
+    },
+    "MsgDarkRiftPost020": {
+      "id": "11152",
+      "text": "My lady... Your orders?{end_wait}"
+    },
+    "MsgDarkRiftPost021": {
+      "id": "11153",
+      "text": "Come, Heart.{end_wait}"
+    },
+    "MsgDarkRiftPost022": {
+      "id": "11154",
+      "text": "Yes, my lady.{end_wait}"
+    },
+    "MsgDarkRiftPost023": {
+      "id": "11155",
+      "text": "Remember what I told you.{end_wait}"
+    },
+    "MsgDarkRiftPost024": {
+      "id": "11156",
+      "text": "I won't forget.{end_wait}"
+    },
+    "MsgDarkRiftPost025": {
+      "id": "11157",
+      "text": "Why is she so interested\\nin your Psynergy, Isaac?{end_wait}"
+    },
+    "MsgDarkRiftPost026": {
+      "id": "11158",
+      "text": "I don't know. But we\\nneed to close the breach.{end_wait}"
+    },
+    "MsgDarkRiftSeal001": {
+      "id": "11159",
+      "text": "There's the light.{end_wait}"
+    },
+    "MsgDarkRiftSeal002": {
+      "id": "11160",
+      "text": "She said this light holds\\nthe breach open.{end_wait}"
+    },
+    "MsgDarkRiftSeal003": {
+      "id": "11161",
+      "text": "The Psynergy is flowing\\nthrough this opening.{end_wait}"
+    },
+    "MsgDarkRiftSeal004": {
+      "id": "11162",
+      "text": "Can you close it?{end_wait}"
+    },
+    "MsgDarkRiftSeal005": {
+      "id": "11163",
+      "text": "I'll see if I can\\ninterrupt the flow.{end_wait}"
+    },
+    "MsgDarkRiftSeal006": {
+      "id": "11164",
+      "text": "All right.{end_wait}"
+    },
+    "MsgDarkRiftSeal007": {
+      "id": "11165",
+      "text": "It's gone dark!{end_wait}"
+    },
+    "MsgDarkRiftSeal008": {
+      "id": "11166",
+      "text": "The light isn't reacting.{end_wait}"
+    },
+    "MsgDarkRiftSeal009": {
+      "id": "11167",
+      "text": "The flow has stopped.\\nThe room is still here.{end_wait}"
+    },
+    "MsgDarkRiftSeal010": {
+      "id": "11168",
+      "text": "Then the breach is closed.\\nIt shouldn't spread.{end_wait}"
+    },
+    "MsgDarkRiftSeal011": {
+      "id": "11169",
+      "text": "I still can't stop\\nthinking about Alex\\nand Kraden.{end_wait}"
+    },
+    "MsgDarkRiftSeal012": {
+      "id": "11170",
+      "text": "I know, Mia.{end_wait}"
+    },
+    "MsgDarkRiftSeal013": {
+      "id": "11171",
+      "text": "She spoke of him as if\\nall that had happened.{end_wait}"
+    },
+    "MsgDarkRiftSeal014": {
+      "id": "11172",
+      "text": "It may have happened\\nin her world.{end_wait}"
+    },
+    "MsgDarkRiftSeal015": {
+      "id": "11173",
+      "text": "We'll find Kraden.\\nMaybe he can help us\\nmake sense of all this.{end_wait}"
+    },
+    "MsgDarkRiftSeal016": {
+      "id": "11174",
+      "text": "We should tell the elders\\nwhat we've learned.{end_wait}"
+    },
+    "MsgDarkRiftSeal017": {
+      "id": "11175",
+      "text": "I need to find Alex.{end_wait}"
+    },
+    "MsgDarkRiftSeal018": {
+      "id": "11176",
+      "text": "Come on. Let's get\\nback outside.{end_wait}"
+    },
+    "MsgDarkRiftKaris021": {
+      "id": "11177",
+      "text": "Take your time, Ivan.\\nWe'll wait.{end_wait}"
+    },
+    "MsgDarkRiftBeacon002": {
+      "id": "11178",
+      "text": "A lighthouse beacon...{end_wait}"
+    },
+    "MsgDarkRiftBeacon003": {
+      "id": "11179",
+      "text": "Can we get through?{end_wait}"
+    },
+    "MsgDarkRiftBeacon004": {
+      "id": "11180",
+      "text": "I can feel Psynergy\\ncoming from it.{end_wait}"
+    },
+    "MsgDarkRiftCross001": {
+      "id": "11181",
+      "text": "Stay close.{end_wait}"
+    },
+    "MsgDarkRiftCross002": {
+      "id": "11182",
+      "text": "The Psynergy is stronger\\nhere.{end_wait}"
+    },
+    "MsgDarkRiftCross003": {
+      "id": "11183",
+      "text": "Let's keep going.{end_wait}"
+    },
+    "MsgDarkRiftCross004": {
+      "id": "11184",
+      "text": "Let's go.{end_wait}"
+    },
+    "MsgDarkRiftKaris018": {
+      "id": "11185",
+      "text": "No. I've never seen her\\nbefore. But the way she\\nlooked at me...{end_wait}"
+    },
+    "MsgDarkRiftKaris019": {
+      "id": "11186",
+      "text": "Ivan... Are you all right?{end_wait}"
+    },
+    "MsgDarkRiftKaris015": {
+      "id": "11187",
+      "text": "But it was good seeing you\\none last time...{end_wait}"
+    },
+    "MsgDarkRiftKaris016": {
+      "id": "11188",
+      "text": "Dad...{end_wait}"
+    },
+    "MsgDarkRiftKaris017": {
+      "id": "11189",
+      "text": "Ivan... Do you know her?{end_wait}"
+    },
+    "MsgDarkRiftApproachGaret": {
+      "id": "11190",
+      "text": "What is that structure?{end_wait}"
+    },
+    "MsgDarkRiftApproachIvan": {
+      "id": "11191",
+      "text": "I can feel Psynergy\\ncoming from it.{end_wait}"
+    },
+    "MsgDarkRiftApproachIsaac": {
+      "id": "11192",
+      "text": "It's too close to Vale.\\nWe should investigate.{end_wait}"
+    },
+    "MsgDarkRiftHeartKnown": {
+      "id": "11193",
+      "text": "We've been through this,\\nHeart. I'm not Matthew.{end_wait}"
+    },
+    "MsgDarkRiftKnownWarning": {
+      "id": "11194",
+      "text": "You spoke of the Grave\\nEclipse. Does this have\\nto do with it?{end_wait}"
+    },
+    "MsgDarkRiftKnownAnswer": {
+      "id": "11195",
+      "text": "My warning stands.\\nThis opening is not\\nthe last of them.{end_wait}"
+    },
+    "MsgDarkRiftValeKnown": {
+      "id": "11196",
+      "text": "We've met before.\\nWhat are you doing here?{end_wait}"
+    },
+    "MsgDarkRiftKaris001": {
+      "id": "11199",
+      "text": "You... Of all the people\\nI could have met here,\\nit had to be you.{end_wait}"
+    },
+    "MsgDarkRiftKaris002": {
+      "id": "11200",
+      "text": "Are you talking to me?{end_wait}"
+    },
+    "MsgDarkRiftKaris003": {
+      "id": "11201",
+      "text": "Even the sound of your\\nvoice disgusts me.{end_wait}"
+    },
+    "MsgDarkRiftKaris004": {
+      "id": "11202",
+      "text": "Looks like it's time for me\\nto go...{page_break}It's strange...{page_break}Ever since that day, I've\\nhated you...{end_wait}"
+    },
+    "MsgDarkRiftKaris005": {
+      "id": "11203",
+      "text": "She called me... Dad?{end_wait}"
+    },
+    "MsgDarkRiftKaris006": {
+      "id": "11204",
+      "text": "Then you'll suffer\\nalongside him!{end_wait}"
+    },
+    "MsgDarkRiftKaris010": {
+      "id": "11205",
+      "text": "Ivan hasn't done anything\\nto you!{end_wait}"
+    },
+    "MsgDarkRiftKaris011": {
+      "id": "11206",
+      "text": "How fitting. Still\\nsurrounded by people\\nwilling to defend you.{end_wait}"
+    },
+    "MsgDarkRiftKaris012": {
+      "id": "11207",
+      "text": "What has Ivan done to\\nmake you hate him?{end_wait}"
+    },
+    "MsgDarkRiftKaris013": {
+      "id": "11208",
+      "text": "You know nothing. None of\\nyou do.{end_wait}"
+    },
+    "MsgDarkRiftKaris014": {
+      "id": "11209",
+      "text": "Whatever happened,\\nwe won't let you hurt Ivan.{end_wait}"
+    },
+    "MsgDarkMysteryRiftRecognition": {
+      "id": "11214",
+      "text": "We meet again.\\nWho are you, really?{end_wait}"
+    },
+    "MsgDarkHeartRiftRecognition": {
+      "id": "11215",
+      "text": "Heart... We've been\\nthrough this before.\\nI'm not Matthew.{end_wait}"
+    },
+    "MsgDarkRiftHeartHeard": {
+      "id": "11216",
+      "text": "Is that Heart?{end_wait}"
+    },
+    "MsgDarkMysteryHeartUnknown": {
+      "id": "11255",
+      "text": "One of my commanders\\nis named Heart. To her,\\nyou would look familiar.{end_wait}"
+    },
+    "MsgDarkMysteryMatthewUnknown": {
+      "id": "11256",
+      "text": "Familiar?\\nWho would she see in me?{end_wait}"
+    },
+    "MsgDarkMysteryHeartExplains": {
+      "id": "11257",
+      "text": "Matthew. He will be\\na nuisance to my\\ncommanders.{page_break}Heart cared about her\\nbeauty more than anything\\nelse.{page_break}Matthew ruined her face.\\nShe can't bear to look\\nat her own reflection.{page_break}I wonder what she\\nwould make of you.{end_wait}"
+    },
+    "MsgDarkMysteryOthersUnknown": {
+      "id": "11258",
+      "text": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}Ash Jenna lost everything.\\nShe's cruel, but she's\\nafraid of being left alone.{page_break}Sarah is searching for\\na lost family member.\\nShe follows every rumor.{page_break}And Kegare. A demon\\nwho borrows other faces.{page_break}She's lonely, too.\\nShe wants friends\\nand companionship.{page_break}I wonder which of them\\nwill find you next.{end_wait}"
+    },
+    "MsgDarkMysteryIsaacUnknown": {
+      "id": "11259",
+      "text": "Are you sending them\\nafter me?{end_wait}"
+    },
+    "MsgWeyardHeartForeignMap": {
+      "id": "11439",
+      "text": "A woman came here\\nwith a map of her own.\\nShe said ours was wrong.{page_break}None of the towns she named\\nwere familiar. She would\\nnot show her face.{end_wait}"
+    },
+    "MsgWeyardHeartIsaacMap": {
+      "id": "11450",
+      "text": "Someone in Kalay spoke\\nof a woman with a map\\nno one recognized.{page_break}Was that you?{end_wait}"
+    },
+    "MsgWeyardHeartSearch": {
+      "id": "11451",
+      "text": "I searched for the\\nplaces I remembered.\\nNone of them were here.{page_break}Then I found you.\\nAfter all that, you\\nexpect me to walk away?{end_wait}"
+    },
+    "MsgWeyardEarlyHeart1": {
+      "id": "11464",
+      "text": "That face...\\nIt can't be.{end_wait}"
+    },
+    "MsgWeyardEarlyMystery1": {
+      "id": "11465",
+      "text": "Look again. This isn't\\nwhere we came from.{end_wait}"
+    },
+    "MsgWeyardEarlyPairIsaac": {
+      "id": "11466",
+      "text": "Do you know me?\\nMy name is Isaac.{end_wait}"
+    },
+    "MsgWeyardEarlyHeart2": {
+      "id": "11467",
+      "text": "Don't come any closer.{end_wait}"
+    },
+    "MsgWeyardEarlyMystery2": {
+      "id": "11468",
+      "text": "Remember that name.\\nWe have other matters\\nto attend to.{end_wait}"
+    },
+    "MsgWeyardEarlyHeartMind": {
+      "id": "11469",
+      "text": "I know that face.\\nI wish I could forget it.{end_wait}"
+    },
+    "MsgWeyardEarlyMysteryMind": {
+      "id": "11470",
+      "text": "So this is where it\\nbegan. How curious.{end_wait}"
+    },
+    "MsgWeyardEarlyHeartRecall": {
+      "id": "11475",
+      "text": "Isaac. That's the name\\nyou gave me. But you\\nhave Matthew's face.{end_wait}"
+    },
+    "MsgWeyardEarlyHeartRecallIsaac": {
+      "id": "11476",
+      "text": "I told you before.\\nMy name is Isaac.\\nI don't know Matthew.{end_wait}"
+    },
+    "MsgWeyardEarlyMysteryRecall": {
+      "id": "11477",
+      "text": "We met before.\\nWhy are you here?{end_wait}"
+    }
+  }
+}

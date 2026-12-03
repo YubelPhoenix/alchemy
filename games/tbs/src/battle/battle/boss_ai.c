@@ -33,6 +33,12 @@ static struct Unit *BossAI_FindRow(s32 row) {
   s32 index;
   s32 unitId;
   struct Unit *unit;
+  s32 id = ENEMY_ID_FIRST + row;
+  s32 alias = id;
+  if (row == ENEMY_ROW_MYSTERY_LEADER)
+    alias = ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_CAMPAIGN;
+  else if (row == ENEMY_ROW_HEART)
+    alias = ENEMY_ID_FIRST + 165;
 
   for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END;
        index++) {
@@ -40,10 +46,7 @@ static struct Unit *BossAI_FindRow(s32 row) {
     if (unitId == BATTLE_UNIT_REMOVED)
       continue;
     unit = Unit_GetFar(unitId);
-    if (unit->id == ENEMY_ID_FIRST + row)
-      return unit;
-    // Umbral Rift: Heart's second row (165) uses her AI too.
-    if (row == ENEMY_ROW_HEART && unit->id == ENEMY_ID_FIRST + 165)
+    if (unit->id == id || unit->id == alias)
       return unit;
   }
   return 0;
@@ -886,7 +889,7 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
     BossAI_AshNoteTurn(unit, request);
   else if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART || unit->id == ENEMY_ID_FIRST + 165))
     BossAI_HeartNoteTurn(unit, request);
-  else if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER)
+  else if (IS_MYSTERY_SOLO_ID(unit->id))
     BossAI_MysteryNoteTurn(unit, request);
   else if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH)
     BossAI_WraithNoteTurn(unit, request);
@@ -905,7 +908,7 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_AshChooseSlot(unit, slot, firstPick);
   if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART || unit->id == ENEMY_ID_FIRST + 165))
     return BossAI_HeartChooseSlot(unit, slot, firstPick);
-  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER)
+  if (IS_MYSTERY_SOLO_ID(unit->id))
     return BossAI_MysteryChooseSlot(unit, slot, firstPick);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH)
     return BossAI_WraithChooseSlot(unit, firstPick);
@@ -936,7 +939,7 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
       return BossAI_AimAtPp(unitIds, count, 0);
     return BossAI_AshChooseTarget(user, targetPositions, count);
   }
-  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER &&
+  if (IS_MYSTERY_SOLO_ID(user->id) &&
       userId > ALLY_MAX) {
     if (action->effect == ABILITY_EFFECT_DRAIN_PP ||
         action->effect == ABILITY_EFFECT_SEAL)

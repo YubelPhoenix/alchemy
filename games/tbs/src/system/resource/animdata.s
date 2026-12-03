@@ -65,4 +65,9 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_MysterySprites, 489
 	.2byte ResourceId_WraithSprites, 491
 	.2byte ResourceId_MenardiAtroposSprites, 492
+	.2byte ResourceId_AjaSprites, 493
+	.2byte ResourceId_AjaHdSprites0, 494
+	.2byte ResourceId_AjaHdSprites1, 495
+	.2byte ResourceId_AjaHdSprites2, 496
+	.2byte ResourceId_AjaHdSprites3, 497
 	.2byte 0, 0

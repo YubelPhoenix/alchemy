@@ -109,8 +109,62 @@ enum SuhallaActorId {
   /// At 72, 144; Growth grows it (Suhalla_GrowSprout).
   /// ★ Named from what the player sees: a small green sprout in the sand by the
   /// inn (its render)
-  ACTOR_SPROUT
+  ACTOR_SPROUT,
+  ACTOR_WEYARD_AJA,
+  ACTOR_WEYARD_CAPTAIN
 };
+
+// The supply bargain becomes a direct seizure of local command.
+// Witnessing the conversation is optional; the main quest is not gated on it.
+static void Suhalla_WitnessAjaCommand(void) {
+  Event_Start();
+  Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
+  Actor_FaceActor(ACTOR_WEYARD_CAPTAIN, ACTOR_WEYARD_AJA, 0);
+  Event_SetMessageId(MsgWeyardSuhallaCaptain01);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN, 0);
+  Event_SetMessageId(MsgWeyardSuhallaAja01);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  Event_SetMessageId(MsgWeyardSuhallaCaptain02);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN, 0);
+  Event_SetMessageId(MsgWeyardSuhallaAja02);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardSuhallaIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardSuhallaAja03);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
+  Event_SetMessageId(MsgWeyardSuhallaCaptain03);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_CAPTAIN, 0);
+  Event_SetMessageId(MsgWeyardSuhallaAja04);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  GameFlag_Set(FLAG_WEYARD_AJA_COMMAND_WITNESSED);
+  Event_End();
+}
+
+// The village's existing care for wounded soldiers provides a plausible
+// source of dressings. This does not require an Aja event or a donation.
+static void Suhalla_GiveGateDressings(void) {
+  Event_Start();
+  Event_SetMessageId(MsgSuhallaWeWereBroughtHereByThe);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, 0);
+  if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST)) {
+    if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
+      Event_SetMessageId(MsgWeyardGateDressingsVillageAfter);
+    } else if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED)) {
+      Event_SetMessageId(MsgWeyardGateDressingsVillageReminder);
+    } else {
+      Event_SetMessageId(MsgWeyardGateDressingsVillageAsk);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardGateDressingsVillageAnswer);
+      Event_ShowMessageAndWait(ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, 0);
+      Event_SetMessageId(MsgWeyardGateDressingsVillageBundle);
+      GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED);
+    }
+    Event_ShowMessageAndWait(ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, 0);
+  }
+  Event_End();
+}
 
 const struct SceneEntrance *Scene_GetEntrances(void) {
   return gSuhallaEntrances;
@@ -312,6 +366,10 @@ struct ActorTemplate gSuhallaActorTemplatesLater[] = {
         PIXELS(168), 0, PIXELS(208), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_SPROUT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(72), 0, PIXELS(144), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_ALDERWATCH_AJA, FLAG_SUHALLA_GATE_ATTACK_SEEN, MOVEMENT_TYPE_STAND,
+        PIXELS(152), 0, PIXELS(248), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_SOLDIER, FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN, MOVEMENT_TYPE_STAND,
+        PIXELS(168), 0, PIXELS(248), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -359,6 +417,16 @@ struct Trigger gSuhallaTriggers[] = {
 };
 
 struct Trigger gSuhallaTriggersLater[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_CAPTAIN, IF_FLAG_SET(FLAG_SUHALLA_GATE_ATTACK_SEEN), MSGNO(MsgWeyardSuhallaCaptainAfter) },
+    { TRIGGER_TALK, ACTOR_WEYARD_AJA, FLAG_WEYARD_AJA_COMMAND_WITNESSED, EVENT(Suhalla_WitnessAjaCommand) },
+    { TRIGGER_TALK, ACTOR_WEYARD_CAPTAIN, FLAG_WEYARD_AJA_COMMAND_WITNESSED, EVENT(Suhalla_WitnessAjaCommand) },
+    { TRIGGER_TALK, ACTOR_WEYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardSuhallaAjaRepeat) },
+    { TRIGGER_TALK, ACTOR_WEYARD_CAPTAIN, CONDITION_ALWAYS, MSGNO(MsgWeyardSuhallaCaptainRepeat) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_AJA, FLAG_WEYARD_AJA_COMMAND_WITNESSED, MSGNO(MsgWeyardSuhallaAjaThoughtBefore) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardSuhallaAjaThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_CAPTAIN, IF_FLAG_SET(FLAG_SUHALLA_GATE_ATTACK_SEEN), MSGNO(MsgWeyardSuhallaCaptainAfterThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_CAPTAIN, IF_FLAG_SET(FLAG_WEYARD_AJA_COMMAND_WITNESSED), MSGNO(MsgWeyardSuhallaCaptainAfterThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_CAPTAIN, CONDITION_ALWAYS, MSGNO(MsgWeyardSuhallaCaptainThought) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), SUHALLA_TO_INN, CONDITION_ALWAYS, EVENT(Suhalla_EnterDoor) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), SUHALLA_TO_SANCTUM, CONDITION_ALWAYS, EVENT(Suhalla_EnterWideDoor) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), SUHALLA_TO_HOUSE_WEST, CONDITION_ALWAYS, EVENT(Suhalla_EnterDoor) },
@@ -369,8 +437,10 @@ struct Trigger gSuhallaTriggersLater[] = {
     { TRIGGER_EXIT, 12, CONDITION_ALWAYS, SUHALLA_TO_WORLD_MAP_EAST },
     { TRIGGER_TALK, ACTOR_MAN_THIS_IS_SUHALLA, CONDITION_ALWAYS, MSGNO(MsgSuhallaWelcomeToSuhallaIBetThe) },
     { TRIGGER_TALK, ACTOR_WOMAN_ASKING_ABOUT_LALIVERO, CONDITION_ALWAYS, MSGNO(MsgSuhallaTheDesertIsEnvelopedInSandstorms) },
+    { TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_WEYARD_AJA_EXECUTION_WITNESSED), MSGNO(MsgWeyardExecutionSuhallaAfter) },
+    { TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED), MSGNO(MsgWeyardExecutionSuhallaAfter) },
     { TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA, CONDITION_ALWAYS, MSGNO(MsgSuhallaSoldiersFromTolbiWereCaughtIn) },
-    { TRIGGER_TALK, ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, CONDITION_ALWAYS, MSGNO(MsgSuhallaWeWereBroughtHereByThe) },
+    { TRIGGER_TALK, ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, CONDITION_ALWAYS, EVENT(Suhalla_GiveGateDressings) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_ON_DESERT_SPIRITS, CONDITION_ALWAYS, MSGNO(MsgSuhallaThisSandstormIsTheFaultOf) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_ON_SOUTHERN_GONDOWAN, CONDITION_ALWAYS, EVENT(Suhalla_AskIfBroughtBySandstorm) },
     { TRIGGER_TALK, ACTOR_BOY_ON_TOLBI_FESTIVALS, CONDITION_ALWAYS, MSGNO(MsgSuhallaWhyAreTheSandstormsAttackingHumans) },
@@ -378,6 +448,7 @@ struct Trigger gSuhallaTriggersLater[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_THIS_IS_SUHALLA, CONDITION_ALWAYS, MSGNO(MsgSuhallaIBetTheseWarriorsWereBrought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ASKING_ABOUT_LALIVERO, CONDITION_ALWAYS, MSGNO(MsgSuhallaIWonderWhyThereAreSo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_NEVER_TRUSTING_ANGARA, CONDITION_ALWAYS, MSGNO(MsgSuhallaTheSoldiersFromTolbiWereCollapsing) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, IF_FLAG_SET(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED), MSGNO(MsgWeyardGateDressingsVillageThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, CONDITION_ALWAYS, MSGNO(MsgSuhallaAfterYouGetSwallowedByA) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN_ON_DESERT_SPIRITS, CONDITION_ALWAYS, MSGNO(MsgSuhallaLatelyAllTheSandstormsHaveBeen) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN_ON_SOUTHERN_GONDOWAN, CONDITION_ALWAYS, MSGNO(MsgSuhallaIfYouFightTheStormsYoull) },

@@ -1,0 +1,79 @@
+import sys, json, pytest
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent)); import quest_gen as q
+T = '''static struct Trigger sT[] = {
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(A_Talk) },
+    { TRIGGER_TALK, 9, 0x5, MSGNO(MsgOne) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgTwo) },
+{ TRIGGERS_END },
+};'''
+def test_rows_single_always(): r = q.self_rows(T, 'sT', 8); assert len(r) == 1 and r[0]['cond'] == 'CONDITION_ALWAYS' and r[0]['name'] == 'A_Talk'
+def test_rows_multi_detected(): assert len(q.self_rows(T, 'sT', 9)) == 2
+def test_rows_none(): assert q.self_rows(T, 'sT', 3) == []
+def test_wrap_limits():
+    out = q.wrap('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen')
+    for page in out.split('{page_break}'):
+        rows = page.split(r'\n'); assert len(rows) <= 3 and all(len(r) <= 27 for r in rows)
+def test_wrap_long_word_rejected():
+    with pytest.raises(SystemExit): q.wrap('x' * 40)
+def test_wrap_author_formatted_untouched(): assert q.wrap(r'a\nb') == r'a\nb'
+def test_names(): assert q.pascal('herb_run') == 'HerbRun' and q.upper('herb run') == 'HERB_RUN'
+def test_unknown_step_rejected():
+    g = q.Gen({'id': 'x'}, Path('.'), 'o'); g.fn = 'Q'; g.flags = {}; g.msgname = {}
+    for step in ({'battle': {}}, {'mind_read': 1}, {'bogus': 1}):
+        with pytest.raises(SystemExit): g.code([step], 'a')
+def test_unknown_flag_rejected():
+    g = q.Gen({'id': 'x'}, Path('.'), 'o'); g.fn = 'Q'; g.flags = {}; g.msgname = {}
+    with pytest.raises(SystemExit): g.cond({'flag': 'nope'})
+
+# ---- Pass 245 regressions ----
+import copy, os, shutil, subprocess
+TREE = Path(os.environ.get('ASHFALL_TREE', '/home/claude/native245'))
+BASE = json.loads((Path(__file__).parent / 'examples/example_delivery.json').read_text())
+def bad(mut):
+    c = copy.deepcopy(BASE); mut(c)
+    with pytest.raises(SystemExit): q.validate(c)
+def test_validate_accepts_example(): q.validate(copy.deepcopy(BASE))
+def test_reject_missing_key(): bad(lambda c: c.pop('npcs'))
+def test_reject_bad_id(): bad(lambda c: c.update(id='Bad Id'))
+def test_reject_nonpositive_coins(): bad(lambda c: c['npcs'][0].update(script=[{'give_coins': 0}]))
+def test_reject_negative_coins(): bad(lambda c: c['npcs'][0].update(script=[{'take_coins': -5}]))
+def test_reject_bad_item(): bad(lambda c: c['npcs'][0].update(script=[{'give_item': 'sword'}]))
+def test_reject_unsupported_op(): bad(lambda c: c['npcs'][0].update(script=[{'battle': 1}]))
+def test_reject_two_actions(): bad(lambda c: c['npcs'][0].update(script=[{'set': 'x', 'clear': 'x'}]))
+def test_reject_unknown_message(): bad(lambda c: c['npcs'][0].update(script=[{'say': 'nope'}]))
+def test_reject_duplicate_actor(): bad(lambda c: c['npcs'].append(copy.deepcopy(c['npcs'][0])))
+def test_reject_string_actor(): bad(lambda c: c['npcs'][0].update(actor='ACTOR_X'))
+def test_symbolic_actor_row_rejected():
+    t = 'static struct Trigger sT[] = {\n    { TRIGGER_TALK, ACTOR_ELDER, CONDITION_ALWAYS, EVENT(A) },\n{ TRIGGERS_END },\n};'
+    with pytest.raises(SystemExit): q.self_rows(t, 'sT', 1)
+def test_unparsed_talk_row_rejected():
+    t = 'static struct Trigger sT[] = {\n    { TRIGGER_TALK, 1, IF_FLAG_SET(3), FOO(A) },\n{ TRIGGERS_END },\n};'
+    with pytest.raises(SystemExit): q.self_rows(t, 'sT', 1)
+needs_tree = pytest.mark.skipif(not (TREE / 'tools/ashfall_qa/flag_registry.py').exists(), reason='Pass 245 tree not present')
+@needs_tree
+def test_allocation_skips_reserved_0xa10():
+    v = q.allocate_values(TREE, 'FLAG_T', 3); assert 0xa10 not in v and not set(v) & q.reserved_in_flags_h(TREE) and len(set(v)) == 3
+@needs_tree
+def test_reserved_includes_comment_values():
+    r = q.reserved_in_flags_h(TREE); assert 0xa10 in r and 0xa03 in r
+def test_missing_registry_fails_closed(tmp_path):
+    (tmp_path / 'games/tbs/include').mkdir(parents=True); (tmp_path / 'games/tbs/include/flags.h').write_text('#endif\n')
+    with pytest.raises(SystemExit): q.allocate_values(tmp_path, 'FLAG_T', 1)
+@needs_tree
+def test_give_item_flag_only_after_confirmed_give():
+    g = q.Gen({'id': 'x', 'messages': {}}, TREE, 'o'); g.fn = 'Q'; g.msgname = {}; g.flags = {'f': ('FLAG_X_F', 0xaaa)}
+    c = '\n'.join(g.code([{'give_item': 'ITEM_HERB', 'once_flag': 'f'}], 'actor', 1))
+    assert c.index('PartyInventory_GiveItem') < c.index('GameFlag_Set') and '!= -1' in c and 'HasSpace' in c
+@needs_tree
+def test_two_npcs_same_table_both_wired(tmp_path):
+    w = tmp_path / 'w'; subprocess.run(['git', 'clone', '-q', str(TREE), str(w)], check=True)
+    c = copy.deepcopy(BASE); n0 = c['npcs'][0]; tbl = n0['table']
+    txt = (w / subprocess.check_output(['git', '-C', str(w), 'grep', '-l', f'struct Trigger {tbl}\\[\\]'], text=True).split()[0]).read_text()
+    import re as _re
+    free = [a for a in range(60, 90) if not _re.search(r'TRIGGER_TALK,\s*%d\s*,' % a, txt)][0]
+    c['npcs'].append({'name': 'extra', 'table': tbl, 'actor': free, 'script': [{'say': n0['script'][0].get('say', list(c['messages'])[0])}] if n0.get('script') and 'say' in n0['script'][0] else [{'say': list(c['messages'])[0]}]})
+    cp = tmp_path / 'c.json'; cp.write_text(json.dumps(c))
+    q.run(['q', 'apply', str(cp), str(w)])
+    out = subprocess.check_output(['git', '-C', str(w), 'grep', '-h', 'Quest.*Talk', '--', 'games/tbs/src/scene'], text=True)
+    assert out.count('TRIGGER_TALK') >= 2

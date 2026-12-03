@@ -566,6 +566,24 @@ extern char SceneId_UmbralCrossbone;
 extern char SceneId_UmbralRitual;
 extern char SceneId_EditorExportTrial;
 extern char SceneId_HarmelChapel;
+extern char SceneId_Alderwatch;
+extern char SceneId_AlderwatchInn;
+extern char SceneId_AlderwatchItemShop;
+extern char SceneId_AlderwatchHall;
+extern char SceneId_AlderwatchWestHome;
+extern char SceneId_AlderwatchWeaponShop;
+extern char SceneId_AlderwatchEastHome;
+extern char SceneId_AlderwatchSouthHome;
+extern char SceneId_KalaySurveyCavern;
+extern char SceneId_SurveyCavernEntrance;
+extern char SceneId_SurveyCavernFlooded;
+extern char SceneId_SurveyCavernExcavation;
+extern char SceneId_SurveyCavernAncient;
+extern char SceneId_SurveyCavernSanctuary;
+extern char SceneId_NorthroadWaystation;
+extern char SceneId_NorthroadRefuge;
+extern char SceneId_NorthroadStorehouse;
+extern char SceneId_NorthroadHome;
 /// Ashfall: one past the last row of gScenes (field/scenes.s).
 extern char SceneId_Count;
 

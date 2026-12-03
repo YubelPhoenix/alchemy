@@ -158,6 +158,7 @@
 /// second part, which EnemySprite_LoadIntoSlots loads into further
 /// enemy sprite slots and BattleObject_SpawnObjectsForList shows as the
 /// actor's second sprite.
+#include "ashfall_aja_hd.h"
 #define SPRITE_WITH_SECOND_PART_A                                              \
   476 ///< the Kraken's (ENEMY_KRAKEN, battle_sprites.c)
 #define SPRITE_WITH_SECOND_PART_B                                              \
@@ -203,6 +204,7 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
 /// calls the first two after each round and each action; the boss AI and the
 /// damage code call the others.
 void PartyJoin_RunRoundEnd(void);
+s32 PartyJoin_ActionCount(struct Unit *unit);
 void PartyJoin_RunAfterAction(void);
 void PartyJoin_SayKeyLine(s32 message);
 s32 PartyJoin_TakeBrinkTurn(void);

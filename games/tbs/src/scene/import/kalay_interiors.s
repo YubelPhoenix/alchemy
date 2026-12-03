@@ -22,4 +22,6 @@
 	.set import.Sanctum_Run, 1
 	.set import.Inn_CheckIn, 1
 	.set import.Sound_PlaySong, 1
+	.set import.Actor_SetAngleToward, 1
+	.set import.Actor_SetAnimationAndWait, 1
 	.include "games/tbs/src/system/overlay.inc"

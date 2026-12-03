@@ -18,6 +18,12 @@ void Field_RequestBattleFromEncounterTable(s32 zoneNo, s32 slotNo) {
   s32 slot = slotNo;
   struct FieldWork *work = gFieldWork;
 
+  // Aja has one valid scripted entry; reject unintended contexts before
+  // mutating the pending encounter, background, or music.
+  if (zone == ENCOUNTER_ZONE_ALDERWATCH_AJA &&
+      (slot != 0 || work->mode != ACTOR_SYSTEM_MAP ||
+       GameFlag_GetFar(FLAG_LINK_BATTLE)))
+    return;
   work->encounter = Encounter_GetFormationAtSlot(zone, slot);
   if (zone == ENCOUNTER_ZONE_SCRIPTED && slot == 0)
     gSaveBlock.special = (s32)&ResourceId_VenusLighthouseAerieStormBackdrop;
@@ -50,6 +56,9 @@ void Field_RequestBattleFromEncounterTable(s32 zoneNo, s32 slotNo) {
 
     Encounter_ResolveWorldMapZoneAndBackdrop(&leader->x.fixed);
   }
+  // Like the Mystery Leader, select the native resource before Battle_Run.
+  if (zone == ENCOUNTER_ZONE_ALDERWATCH_AJA)
+    gSaveBlock.special = (u16)(s32)&ResourceId_AjaBackdrop;
   Encounter_SelectBattleMusic(zone, slot);
 }
 

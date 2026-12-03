@@ -233,7 +233,20 @@ static void LogRoomsB_WelcomeIsaacBack(void) {
 
 /// After the welcome: those thieves really wanted revenge, so take care.
 static void LogRoomsB_WarnOfThievesRevenge(void) {
-  LogRoomsB_FaceAndSpeak(ACTOR_MAYOR, MsgVaultThoseGuysReallyWantedRevenge);
+  Event_Start();
+  Actor_LinkPair(ACTOR_MAYOR, ACTOR_PARTY_LEADER, 2);
+  Import_ActorSetAnimation(ACTOR_MAYOR, ANIM_STAND);
+  Event_SetMessageId(MsgVaultThoseGuysReallyWantedRevenge);
+  Event_ShowMessageAndWait(ACTOR_MAYOR, 0);
+  // The knight's search leaves a practical consequence on the return visit.
+  // The native welcome and warning still play; this request is optional.
+  if (GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) &&
+      !GameFlag_Get(FLAG_WEYARD_VAULT_MESSAGE_REQUEST)) {
+    Event_SetMessageId(MsgWeyardVaultMessageRequest);
+    Event_ShowMessageAndWait(ACTOR_MAYOR, 0);
+    GameFlag_Set(FLAG_WEYARD_VAULT_MESSAGE_REQUEST);
+  }
+  Event_End();
 }
 
 /// Unused: the cook in the inn's other room offers the party her leftover
@@ -373,15 +386,28 @@ static void LogRoomsB_TalkToItemMerchant(void) {
 /// that no one comes, what with the volcano.
 static void LogRoomsB_TalkToInnkeeper(void) {
   u32 leaderFacing;
+  s32 alreadyDelivered = GameFlag_Get(FLAG_WEYARD_VAULT_MESSAGE_DELIVERED);
 
   leaderFacing = Actor_GetById(ACTOR_PARTY_LEADER)->facing;
   Event_Start();
 
+  // Relay the mayor's request once, regardless of approach direction.
+  // Do not replace or obstruct the native inn service.
+  if (GameFlag_Get(FLAG_WEYARD_VAULT_MESSAGE_REQUEST) &&
+      !GameFlag_Get(FLAG_WEYARD_VAULT_MESSAGE_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardVaultMessageDelivered);
+    Event_ShowMessageAndWait(ACTOR_VAULT_INNKEEPER, 0);
+    GameFlag_Set(FLAG_WEYARD_VAULT_MESSAGE_DELIVERED);
+  }
   if (FACING_IS_NORTH(leaderFacing)) {
     Inn_CheckIn(VAULT_INN, ACTOR_VAULT_INNKEEPER);
   } else {
     Event_SetMessageId(MsgVaultMmmmNothingDoNothingDo);
     Event_ShowMessageAndWait(ACTOR_VAULT_INNKEEPER, 0);
+    if (alreadyDelivered) {
+      Event_SetMessageId(MsgWeyardVaultMessageRepeat);
+      Event_ShowMessageAndWait(ACTOR_VAULT_INNKEEPER, 0);
+    }
   }
 
   Event_End();

@@ -425,6 +425,8 @@
 /// GondowanCave's stone pillar has dropped into its place for good.
 /// ★ Named from the game: "It's just a stone pillar." (MsgValeWoodenBoxEmpty)
 #define FLAG_GONDOWAN_CAVE_PILLAR_DROPPED 0x9a5
+// Legacy east-exit reset bit; original semantics unverified. Preserve save identity.
+#define FLAG_GONDOWAN_CAVE_LEGACY_EXIT_9A6 0x9a6
 // GondowanCaveRiver's two chests, whose examine triggers every scene of the
 // overlay carries.
 /// ★ Named from the game: "Apple" (MsgItemName)
@@ -2860,5 +2862,185 @@
 /// Harmel optional encounter: independent pending and victory flags.
 #define FLAG_DARK_ATROPOS_PENDING 0x91b
 #define FLAG_DARK_ATROPOS_BEATEN 0x91c
+
+/* REVIEW ONLY: no permanent flag allocation yet. */
+/* 0xa10 reserved: not used for village visibility or entry. */
+#define FLAG_ALDERWATCH_AJA_INTRO_DONE 0xa11
+#define FLAG_ALDERWATCH_BLANKET_ACCEPTED 0xa12
+#define FLAG_ALDERWATCH_BLANKET_DELIVERED 0xa13
+#define FLAG_ALDERWATCH_BLANKET_DONE 0xa14
+#define FLAG_ALDERWATCH_ROADS_ACCEPTED 0xa15
+#define FLAG_ALDERWATCH_ROADS_RIDGE 0xa16
+#define FLAG_ALDERWATCH_ROADS_RIVER 0xa17
+#define FLAG_ALDERWATCH_ROADS_PATH 0xa18
+#define FLAG_ALDERWATCH_ROADS_DONE 0xa19
+/// Weyard: Isaac witnessed Aja buying access to the Gondowan supply records.
+#define FLAG_WEYARD_AJA_SUPPLY_WITNESSED 0xa1a
+/// Weyard: party witnessed the Suhalla captain surrender his authority.
+#define FLAG_WEYARD_AJA_COMMAND_WITNESSED 0xa1b
+/// Weyard: party heard the Kalay witness mistake Mia for her double.
+#define FLAG_WEYARD_MIA_DOUBLE_WITNESSED 0xa1c
+/// Weyard: the party witnessed Aja execute the former Suhalla captain.
+#define FLAG_WEYARD_AJA_EXECUTION_WITNESSED 0xa1d
+#define FLAG_WEYARD_KEGARE_ALTIN_WITNESSED 0xa1e
+#define FLAG_WEYARD_HEART_MAP_WITNESSED 0xa1f
+#define FLAG_WEYARD_ASH_EARLY 0xa20
+#define FLAG_WEYARD_KEGARE_EARLY 0xa21
+#define FLAG_WEYARD_PAIR_EARLY 0xa22
+/// Direct conversation with the pair outside Hammet Palace.
+#define FLAG_WEYARD_PAIR_KALAY 0xa23
+/// Witnessed Kegare take a miner's spare medicine while impersonating Mia.
+#define FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES 0xa24
+/// Sarah arranged a place for families of missing travelers to leave word.
+#define FLAG_WEYARD_SARAH_KALAY_NOTICE 0xa25
+/// Witnessed the pair obtain information about Kalay's aqueduct.
+#define FLAG_WEYARD_PAIR_SURVEY 0xa26
+// Optional follow-up at Kalay tunnel entrance; distinct from palace survey.
+#define FLAG_WEYARD_TUNNEL_SURVEY 0xa27
+// The party voluntarily left an Herb with the wounded Suhalla guard.
+#define FLAG_WEYARD_GATE_HERB_GIVEN 0xa28
+// Witnessed Heart disrupt the fading trace outside Kalay Tunnel.
+#define FLAG_WEYARD_TUNNEL_DISTURBANCE 0xa29
+// Witnessed Sarah redirect remaining search supplies in Lalivero.
+#define FLAG_WEYARD_SARAH_LALIVERO_RELIEF 0xa2a
+// Witnessed Kegare seek the old man's gratitude in Mia's name.
+#define FLAG_WEYARD_KEGARE_LALIVERO_TRUST 0xa2b
+// Witnessed Ash Jenna use a Tolbi resident to relay a false lead.
+#define FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD 0xa2c
+// Witnessed the commander acquire a fragment from the Kalay guard.
+#define FLAG_WEYARD_FRAGMENT_WITNESSED 0xa2d
+// Witnessed Heart return alone to Kalay and conceal her search.
+#define FLAG_WEYARD_HEART_RETURN 0xa2e
+// The merchant agreed to protect missing travelers' routes.
+#define FLAG_WEYARD_KALAY_LIST_PRIVACY 0xa2f
+// Voluntarily replaced medicine Kegare stole in Altin.
+#define FLAG_WEYARD_ALTIN_MEDICINE_REPLACED 0xa30
+/// Survey cavern optional chest (isolated staging).
+#define FLAG_WEYARD_SURVEY_CHEST 0xa31
+// Optional warning relay from Suhalla to lighthouse workers.
+#define FLAG_WEYARD_ASH_WARNING_ACCEPTED 0xa32
+#define FLAG_WEYARD_ASH_WARNING_DELIVERED 0xa33
+// Mia carried Kegare's own name back to the man she comforted.
+#define FLAG_WEYARD_KEGARE_NAME_SHARED 0xa34
+// Witnessed Heart break with her commander outside Hammet Palace.
+#define FLAG_WEYARD_PAIR_BREAK 0xa35
+// A worker entrusts his signed account to the party.
+#define FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED 0xa36
+// Hammet has agreed to remedy the wrongful dismissal.
+#define FLAG_WEYARD_AJA_ACCOUNT_RESOLVED 0xa37
+// Returned Hammet's decision to the worker (quest closed).
+#define FLAG_WEYARD_AJA_ACCOUNT_RETURNED 0xa38
+// Witnessed Aja's storehouse agreement at Tolbi docks.
+#define FLAG_WEYARD_AJA_DOCKS_WITNESSED 0xa39
+// Bilibin: witness told Isaac where she hid Ash Jenna's instructions.
+#define FLAG_WEYARD_ASH_CACHE_HINT 0xa3a
+// Uncovered the letter beneath the movable barricade crates.
+#define FLAG_WEYARD_ASH_CACHE_FOUND 0xa3b
+// Returned to the witness; her payment cannot be claimed again.
+#define FLAG_WEYARD_ASH_CACHE_CLOSED 0xa3c
+// McCoy grounds: witnessed Aja depart with the merchant introduction.
+#define FLAG_WEYARD_AJA_MCCOY_DEPARTED 0xa3d
+// Warned Lady McCoy of Aja's stated intentions.
+#define FLAG_WEYARD_AJA_MCCOY_WARNED 0xa3e
+// Xian: moved the relief crate to the roadward side of the orchard.
+#define FLAG_WEYARD_KEGARE_XIAN_RELIEF 0xa3f
+// Sarah brought a stranded traveler into the Imil inn.
+#define FLAG_WEYARD_SARAH_IMIL_SHELTER 0xa40
+// Isaac reported Aja's witnessed execution to Alderwatch.
+#define FLAG_WEYARD_ALDERWATCH_AJA_REPORT 0xa41
+// Optional local post-Venus investigation; independent of ship departure.
+#define FLAG_WEYARD_LALIVERO_ORDER_REQUEST 0xa42
+#define FLAG_WEYARD_LALIVERO_ORDER_COPY 0xa43
+#define FLAG_WEYARD_LALIVERO_ORDER_WITNESS 0xa44
+#define FLAG_WEYARD_LALIVERO_ORDER_REVOKED 0xa45
+// Bilibin Barricade: defeated the men Ash Jenna hired to intercept Isaac.
+#define FLAG_WEYARD_ASH_AMBUSH_DONE 0xa46
+// Altin: distribute the remaining Xian food to two village residents.
+#define FLAG_WEYARD_ALTIN_FOOD_ACCEPTED 0xa47
+#define FLAG_WEYARD_ALTIN_FOOD_ELDER 0xa48
+#define FLAG_WEYARD_ALTIN_FOOD_WORKERS 0xa49
+/// Sarah: the recovered traveler independently sets out for Kalay.
+#define FLAG_WEYARD_SARAH_TRAVELER_DEPARTED 0xa4a
+/// The merchant has directed Isaac and the traveler to the inn.
+#define FLAG_WEYARD_SARAH_TRAVELER_LEAD 0xa4b
+/// Isaac has witnessed the two brothers reunited in Kalay.
+#define FLAG_WEYARD_SARAH_TRAVELER_REUNITED 0xa4c
+
+/// Alderwatch: Aja battle requested, awaiting the dedicated victory return.
+#define FLAG_ALDERWATCH_AJA_PENDING 0xa4d
+
+/// Bilibin: accepted battle request, awaiting the two-enemy victory return.
+#define FLAG_WEYARD_ASH_AMBUSH_PENDING 0xa4e
+
+/// Survey Cavern winch, persistent and independent of the original prototype.
+#define FLAG_SURVEY_WINCH_RELEASED 0xa4f
+#define FLAG_SURVEY_WINCH_OPEN 0xa50
+
+/// Survey Cavern: distinct transaction and treasure state.
+#define FLAG_SURVEY_GOLEM_PENDING 0xa51
+#define FLAG_SURVEY_GOLEM_BEATEN 0xa52
+#define FLAG_SURVEY_GOLEM_CHEST 0xa53
+
+/// Isaac delivered the reunited traveler's thanks to Sarah.
+#define FLAG_WEYARD_SARAH_REUNION_REPORTED 0xa54
+
+/// Altin relief: the donor has given the party a spare Vial once.
+#define FLAG_WEYARD_ALTIN_FOOD_VIAL 0xa55
+
+// Optional post-ambush testimony: agreement and completed report.
+#define FLAG_WEYARD_ASH_TESTIMONY_AGREED 0xa56
+#define FLAG_WEYARD_ASH_TESTIMONY_REPORTED 0xa57
+
+// Survey Cavern: read the record, accept a report, deliver it to the palace.
+#define FLAG_WEYARD_SURVEY_RECORD_READ 0xa58
+#define FLAG_WEYARD_SURVEY_REPORT_ACCEPTED 0xa59
+#define FLAG_WEYARD_SURVEY_REPORT_DELIVERED 0xa5a
+
+// Sarah: check the offered passenger list before following a false lead.
+#define FLAG_WEYARD_SARAH_LIST_REQUEST 0xa5b
+#define FLAG_WEYARD_SARAH_LIST_VERIFIED 0xa5c
+#define FLAG_WEYARD_SARAH_LIST_CLOSED 0xa5d
+
+// Independent fragment inquiry, and requested archival copy.
+#define FLAG_WEYARD_FRAGMENT_INQUIRY_DONE 0xa5e
+#define FLAG_WEYARD_FRAGMENT_PUBLIC_COPY 0xa5f
+
+// Altin: merchant's temporary hold and the miner's testimony.
+#define FLAG_WEYARD_ALTIN_SHOP_HOLD 0xa60
+#define FLAG_WEYARD_ALTIN_SHOP_CLEARED 0xa61
+
+// Suhalla: emergency dressings requested, collected and delivered.
+#define FLAG_WEYARD_GATE_DRESSINGS_REQUEST 0xa62
+#define FLAG_WEYARD_GATE_DRESSINGS_COLLECTED 0xa63
+#define FLAG_WEYARD_GATE_DRESSINGS_DELIVERED 0xa64
+
+// Fuchin incident: only set by the Fuchin-specific pair encounter, not Altin.
+#define FLAG_WEYARD_FUCHIN_APE_INCIDENT 0xa65
+#define FLAG_WEYARD_FUCHIN_APE_PENDING 0xa66
+#define FLAG_WEYARD_FUCHIN_APE_RESOLVED 0xa67
+
+// Vault revisit: relay the mayor's request to the innkeeper.
+#define FLAG_WEYARD_VAULT_MESSAGE_REQUEST 0xa68
+#define FLAG_WEYARD_VAULT_MESSAGE_DELIVERED 0xa69
+
+// Tolbi Docks: the stranded passenger received supper money once.
+#define FLAG_WEYARD_TOLBI_MEAL_PAID 0xa6a
+
+// Ancient chamber: expedition warning found and guardian report delivered.
+#define FLAG_SURVEY_ANCIENT_WARNING_READ 0xa6b
+#define FLAG_SURVEY_GUARDIAN_REPORTED 0xa6c
+
+/* Survey crew returns after the guardian report. Bundle is quest state. */
+#define FLAG_SURVEY_CREW_TOOLS_FOUND 0xa6d
+#define FLAG_SURVEY_CREW_TOOLS_RETURNED 0xa6e
+
+// Bilibin to Kalay: carry the worker's warning about McCoy's letter.
+#define FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN 0xa6f
+#define FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED 0xa70
+
+// Kolima recovery: village request, bridge agreement and report returned.
+#define FLAG_WEYARD_KOLIMA_REBUILD_REQUEST 0xa71
+#define FLAG_WEYARD_KOLIMA_REBUILD_BRIDGE 0xa72
+#define FLAG_WEYARD_KOLIMA_REBUILD_DONE 0xa73
 
 #endif

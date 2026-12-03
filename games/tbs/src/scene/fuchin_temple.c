@@ -78,6 +78,7 @@
 #include "text/msg_ids.h"
 #include "ability_ids.h"
 #include "flags.h"
+#include "unit/window/window.h"
 #include "songs.h"
 #include "item_ids.h"
 #include "actor_script.h"
@@ -124,7 +125,10 @@ enum FuchinTempleOutsideActorId {
   /// The traveling healer, a man in a tall hat and a long robe.
   /// ★ Named from the game: "I'm traveling around the world to spread good
   /// will." (MsgXianImTravelingAroundWorldSpread)
-  ACTOR_HEALER
+  ACTOR_HEALER,
+  ACTOR_WEYARD_HEART_EARLY,
+  ACTOR_WEYARD_MYSTERY_EARLY,
+  ACTOR_WEYARD_FUCHIN_APE
 };
 
 /// The placed actors inside Fuchin Temple and in Master Feh's school in
@@ -216,6 +220,17 @@ enum {
   ANIM_STUDENT_PUNCHES = 5
 };
 
+// Independent local encounter, using the original single Ape formation.
+enum { FUCHIN_APE_RETURN = 6, FUCHIN_APE_FORMATION = 138,
+       FUCHIN_APE_X = 328, FUCHIN_APE_Z = 440 };
+
+static s32 FuchinTemple_ApeIncidentActive(void) {
+  return GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_INCIDENT) &&
+      !GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_RESOLVED) &&
+      !GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER);
+}
+
 static void FuchinTemple_FeizhiLeavesForHsu(void);
 static void FuchinTemple_FehSeesChi(void);
 static UNUSED void FuchinTemple_HopLeaderByOffset(s32 offsetX, s32 offsetZ);
@@ -278,6 +293,15 @@ const u32 *Scene_GetExits(void) { return gFuchinTempleExits; }
 /// template changes.
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_FuchinTempleGrounds) {
+    gFuchinTempleGroundsActorTemplates[ACTOR_WEYARD_HEART_EARLY - ACTOR_FIRST_PLACED].condition =
+        GameFlag_Get(FLAG_COLOSSO_OVER) ? FLAG_COLOSSO_OVER : FLAG_WEYARD_PAIR_EARLY;
+    gFuchinTempleGroundsActorTemplates[ACTOR_WEYARD_MYSTERY_EARLY - ACTOR_FIRST_PLACED].condition =
+        GameFlag_Get(FLAG_COLOSSO_OVER) ? FLAG_COLOSSO_OVER : FLAG_WEYARD_PAIR_EARLY;
+    // Allocate on first arrival; park the actor off-map until the incident.
+    gFuchinTempleGroundsActorTemplates[ACTOR_WEYARD_FUCHIN_APE - ACTOR_FIRST_PLACED].x =
+        FuchinTemple_ApeIncidentActive() ? PIXELS(FUCHIN_APE_X) : PIXELS(-64);
+    gFuchinTempleGroundsActorTemplates[ACTOR_WEYARD_FUCHIN_APE - ACTOR_FIRST_PLACED].z =
+        FuchinTemple_ApeIncidentActive() ? PIXELS(FUCHIN_APE_Z) : PIXELS(-64);
     return gFuchinTempleGroundsActorTemplates;
   }
   if (gSaveBlock.entrance == LACQUER_ROOMS_A_HAMAS_ROOM_FROM_LAMA_TEMPLE) {
@@ -301,6 +325,131 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   }
   Scene_AssignViewFlags(gFuchinTempleActorTemplates);
   return gFuchinTempleActorTemplates;
+}
+
+static void FuchinTemple_EarlyPairScene(s32 arriving) {
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) || GameFlag_Get(FLAG_COLOSSO_OVER)) return;
+  Event_Start();
+  if (arriving) {
+    Actor_SetPosition(ACTOR_WEYARD_HEART_EARLY, PIXELS(312), PIXELS(472));
+    Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(328), PIXELS(472));
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_EARLY, 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Event_WaitFrames(12);
+  }
+  Actor_FaceActor(ACTOR_WEYARD_HEART_EARLY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_EARLY, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardEarlyHeart1);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_EARLY, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Event_SetMessageId(MsgWeyardEarlyMystery1);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Event_SetMessageId(MsgWeyardEarlyPairIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyHeart2);
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_EARLY, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Event_SetMessageId(MsgWeyardEarlyMystery2);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Set(FLAG_WEYARD_PAIR_EARLY);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_EARLY, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_HEART_EARLY, PIXELS(-64), PIXELS(-64));
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_EARLY, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(-64), PIXELS(-64));
+  // The shared pair flag can also be set at Altin. Do not infer this event
+  // from that flag; set it only after the actual Fuchin encounter.
+  if (!GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED)) {
+    GameFlag_Set(FLAG_WEYARD_FUCHIN_APE_INCIDENT);
+    if (FuchinTemple_ApeIncidentActive() && Actor_GetById(ACTOR_WEYARD_FUCHIN_APE)) {
+      Actor_SetPosition(ACTOR_WEYARD_FUCHIN_APE, PIXELS(FUCHIN_APE_X), PIXELS(FUCHIN_APE_Z));
+      Actor_FaceDirection(ACTOR_WEYARD_FUCHIN_APE, FACING_SOUTH, 0);
+    }
+  }
+  Event_End();
+}
+
+static void FuchinTemple_EarlyPair(void) {
+  FuchinTemple_EarlyPairScene(0);
+}
+
+// The monk witnesses the aftermath without knowing the pair's identities.
+// Preserve the ordinary temple trial and exits even if the player declines.
+static void FuchinTemple_ApeWitness(void) {
+  Event_Start();
+  Event_SetMessageId(MsgFuchinTempleGemsFromTheSkyBlueLights);
+  Event_ShowMessageAndWait(ACTOR_BOY_MONK_READING_OMENS, 0);
+  if (GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_RESOLVED)) {
+    Event_SetMessageId(MsgWeyardFuchinApeThanks);
+    Event_ShowMessageAndWait(ACTOR_BOY_MONK_READING_OMENS, 0);
+  } else if (FuchinTemple_ApeIncidentActive()) {
+    Event_SetMessageId(MsgWeyardFuchinApeWitness);
+    Event_ShowMessageAndWait(ACTOR_BOY_MONK_READING_OMENS, 0);
+    Event_SetMessageId(MsgWeyardFuchinApeOrder);
+    Event_ShowMessageAndWait(ACTOR_BOY_MONK_READING_OMENS, 0);
+    Event_SetMessageId(MsgWeyardFuchinApeIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
+  Event_End();
+}
+
+static void FuchinTemple_ConfrontApe(void) {
+  if (!FuchinTemple_ApeIncidentActive() ||
+      !Actor_GetById(ACTOR_WEYARD_FUCHIN_APE) || gFieldWork->encounter ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_WEYARD_FUCHIN_APE, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardFuchinApeChallenge);
+  FieldMessage_ShowAtActor(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardFuchinApeDecline);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_End();
+    return;
+  }
+  GameFlag_Clear(FLAG_WEYARD_FUCHIN_APE_PENDING);
+  Sound_PlaySong(SE_BEAST_CRY);
+  Event_WaitFrames(20);
+  Event_SetAfterBattleDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_APE_RETURN);
+  Event_SetDefeatDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_TEMPLE_GROUNDS_AFTER_DEFEAT);
+  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MOGALL_ALTIN_LAMAKAN, 0);
+  if (gFieldWork->encounter == FUCHIN_APE_FORMATION)
+    GameFlag_Set(FLAG_WEYARD_FUCHIN_APE_PENDING);
+  Event_End();
+}
+
+static void FuchinTemple_ApeAftermath(void) {
+  s32 victory = FuchinTemple_ApeIncidentActive() &&
+      GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_PENDING) &&
+      gSaveBlock.entrance == FUCHIN_APE_RETURN &&
+      gSaveBlock.sequenceResult == 2 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
+  GameFlag_Clear(FLAG_WEYARD_FUCHIN_APE_PENDING);
+  if (!victory) return;
+  Event_Start();
+  GameFlag_Set(FLAG_WEYARD_FUCHIN_APE_RESOLVED);
+  if (Actor_GetById(ACTOR_WEYARD_FUCHIN_APE)) {
+    Actor_ConfigureSpriteColor(ACTOR_WEYARD_FUCHIN_APE, SPRITE_COLOR_HIDDEN);
+    Actor_SetPosition(ACTOR_WEYARD_FUCHIN_APE, PIXELS(-64), PIXELS(-64));
+  }
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_SetMessageId(MsgWeyardFuchinApeVictory);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_End();
 }
 
 /// Talking to the young man from Kolima at Fuchin Temple
@@ -2419,6 +2568,11 @@ s32 Scene_Initialize(void) {
       }
     }
   } else {
+    if (!GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) && !GameFlag_Get(FLAG_COLOSSO_OVER)) {
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_EARLY, SPRITE_COLOR_BLACK);
+      Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_EARLY, SPRITE_COLOR_BLACK);
+    }
+    FuchinTemple_ApeAftermath();
     Scene_QueueMusic(SE_AMBIENT_WATER);
     Actor_GetById(ACTOR_FALLS_MONK)->collisionFlags |= ACTOR_NEAR_PSYNERGY;
     if (gSaveBlock.entrance ==
@@ -2432,6 +2586,8 @@ s32 Scene_Initialize(void) {
       Actor_ArmCallback(ACTOR_FALLS_MONK, FACING_EAST, 0);
       MapGrid_CopyCellAttributes(10, 26, 1, 1, 10, 22);
     }
+    if (gSaveBlock.entrance == FUCHIN_TEMPLE_GROUNDS_FROM_WORLD_MAP && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+      FuchinTemple_EarlyPairScene(1);
   }
   return 0;
 }
@@ -2638,6 +2794,8 @@ struct SceneEntrance gFuchinTempleGroundsEntrances[] = {
      168, 0, 360, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {FUCHIN_TEMPLE_GROUNDS_AFTER_DEFEAT, CONDITION_ALWAYS, 232, 0, 328,
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {FUCHIN_APE_RETURN, CONDITION_ALWAYS, 328, 0, 472,
+     FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -2689,6 +2847,12 @@ struct ActorTemplate gFuchinTempleGroundsActorTemplates[] = {
         PIXELS(312), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_MAN_IN_TALL_HAT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(232), 0, PIXELS(312), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_WEYARD_PAIR_EARLY, MOVEMENT_TYPE_STAND,
+        PIXELS(312), 0, PIXELS(440), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MYSTERY_LEADER, FLAG_WEYARD_PAIR_EARLY, MOVEMENT_TYPE_STAND,
+        PIXELS(328), 0, PIXELS(440), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_APE, FLAG_WEYARD_FUCHIN_APE_RESOLVED, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2744,6 +2908,10 @@ struct ActorTemplate gFuchinTempleActorTemplatesFromLamaTemple[] = {
 };
 
 struct Trigger gFuchinTempleGroundsTriggers[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_HEART_EARLY, FLAG_WEYARD_PAIR_EARLY, EVENT(FuchinTemple_EarlyPair) },
+    { TRIGGER_TALK, ACTOR_WEYARD_MYSTERY_EARLY, FLAG_WEYARD_PAIR_EARLY, EVENT(FuchinTemple_EarlyPair) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_HEART_EARLY, FLAG_WEYARD_PAIR_EARLY, MSGNO(MsgWeyardEarlyHeartMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_MYSTERY_EARLY, FLAG_WEYARD_PAIR_EARLY, MSGNO(MsgWeyardEarlyMysteryMind) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, FUCHIN_TEMPLE_GROUNDS_TO_WORLD_MAP },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 2, CONDITION_ALWAYS, EVENT(FuchinTemple_EnterTemple) },
     { TRIGGER_STEP, 3, CONDITION_ALWAYS, EVENT(FuchinTemple_EnterWaterfallGrotto) },
@@ -2760,6 +2928,8 @@ struct Trigger gFuchinTempleGroundsTriggers[] = {
     { TRIGGER_TALK, ACTOR_FALLS_MONK, FLAG_FUCHIN_FALLS_GROTTO_OPENED, EVENT(FuchinTemple_MonkLetsPartyIntoGrotto) },
     { TRIGGER_TALK, ACTOR_FALLS_MONK, FLAG_FUCHIN_FALLS_ORB_OF_FORCE_FOUND, MSGNO(MsgFuchinTempleTheTestOfFuchinFallsIs) },
     { TRIGGER_TALK, ACTOR_FALLS_MONK, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleMasterNyunpaIsWaitingForYou) },
+    { TRIGGER_TALK, ACTOR_WEYARD_FUCHIN_APE, IF_FLAG_SET(FLAG_WEYARD_FUCHIN_APE_INCIDENT), EVENT(FuchinTemple_ConfrontApe) },
+    { TRIGGER_TALK, ACTOR_BOY_MONK_READING_OMENS, IF_FLAG_SET(FLAG_WEYARD_FUCHIN_APE_INCIDENT), EVENT(FuchinTemple_ApeWitness) },
     { TRIGGER_TALK, ACTOR_BOY_MONK_READING_OMENS, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleGemsFromTheSkyBlueLights) },
     { TRIGGER_TALK, ACTOR_WORRIED_BOY_MONK, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleNyunpaHasNotEatenInDays) },
     { TRIGGER_TALK, ACTOR_ADMIRING_BOY_MONK, CONDITION_ALWAYS, EVENT(FuchinTemple_BoyMonkSpeaksOfNyunpa) },
@@ -2776,6 +2946,7 @@ struct Trigger gFuchinTempleGroundsTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FALLS_MONK, FLAG_FUCHIN_FALLS_GROTTO_OPENED, MSGNO(MsgFuchinTempleCanSuchYoungWarriorsEndureThe) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FALLS_MONK, FLAG_FUCHIN_FALLS_ORB_OF_FORCE_FOUND, MSGNO(MsgFuchinTempleCanSuchYoungWarriorsEndureThe) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FALLS_MONK, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleTheWarriorsHaveMasteredTheSecrets) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BOY_MONK_READING_OMENS, IF_FLAG_SET(FLAG_WEYARD_FUCHIN_APE_RESOLVED), MSGNO(MsgWeyardFuchinApeThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BOY_MONK_READING_OMENS, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleThereIsNoPointInTraining) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORRIED_BOY_MONK, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleICantImagineFastingItGets) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ADMIRING_BOY_MONK, CONDITION_ALWAYS, MSGNO(MsgFuchinTempleIWillTrainToBecomeA) },

@@ -110,7 +110,12 @@ enum EncounterZoneId {
   ENCOUNTER_ZONE_UMBRAL_RIFT = 106,
   /// Golden Sun: Ashfall: Karis in the Ritual Room's pentagram, slot 0.
   ENCOUNTER_ZONE_UMBRAL_KARIS = 107,
-  ENCOUNTER_ZONE_HARMEL_ATROPOS = 108
+  ENCOUNTER_ZONE_HARMEL_ATROPOS = 108,
+  // Aja: isolated scripted diagnostic, not assigned to a map.
+  ENCOUNTER_ZONE_ALDERWATCH_AJA = 109,
+  // Rift Golem: scripted sanctuary encounter, slot 0; no map assignment yet.
+  ENCOUNTER_ZONE_SURVEY_GOLEM = 110,
+  ENCOUNTER_ZONE_ASH_BARRICADE_AMBUSH = 111 ///< Scripted, slot 0 only.
 };
 
 void Scene_TakeExit(s32 exitId);

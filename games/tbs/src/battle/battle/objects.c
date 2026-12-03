@@ -404,6 +404,32 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
       continue;
     if (actor->spriteStorageKind != ACTOR_SPRITE_NONE)
       continue;
+#if ASHFALL_AJA_HD
+    if ((battleObject->resource & SPRITE_ID_MASK) == AJA_HD_SPRITE) {
+      // Aja HD: four parts sharing one anchor, in the actor system's sprite
+      // group table (cleared first; the table holds exactly four records).
+      s32 part;
+
+      records = (struct Sprite **)gActorSystemWork->spriteGroups +
+                gActorSystemWork->count;
+      spriteId = battleObject->resource;
+      actor->spriteStorageKind = ACTOR_SPRITE_GROUP;
+      actor->sprite = records;
+      Iwram_ClearWords(records, 16);
+      for (part = 0; part < AJA_HD_PARTS; part++) {
+        record = Sprite_CreateFar(spriteId + part * AJA_HD_PART_STEP);
+        if (record != 0) {
+          record->scale = Iwram_MulQ16(record->scale, battleObject->scale);
+          // One ground-projected native shadow for the entire HD group.
+          // Other parts must not produce duplicate shadows.
+          record->flags = (part == 0) ? SPRITE_FLAG_SHADOW : 0;
+          records[part] = record;
+        }
+      }
+      // The body's height is two parts: half of it is the unit's radius.
+      actor->radius = Resource_GetMetadataRecordFar(spriteId)->boxY;
+    } else
+#endif
     if ((battleObject->resource & SPRITE_ID_MASK) ==
             SPRITE_WITH_SECOND_PART_A ||
         (battleObject->resource & SPRITE_ID_MASK) ==

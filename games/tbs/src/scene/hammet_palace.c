@@ -1132,6 +1132,27 @@ struct Trigger gHammetPalaceTriggersOther[] = {
     { TRIGGERS_END },
 };
 
+static void HammetPalace_AjaAccount(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_DODONPA_LOCKED_UP) &&
+      GameFlag_Get(FLAG_HAMMET_BACK_HOME_SEEN) &&
+      GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED) &&
+      !GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RESOLVED)) {
+    Event_SetMessageId(MsgWeyardAjaAccountIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAjaAccountHammet01);
+    Event_ShowMessageAndWait(ACTOR_HAMMET, 0);
+    Event_SetMessageId(MsgWeyardAjaAccountIsaac02);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAjaAccountHammet02);
+    Event_ShowMessageAndWait(ACTOR_HAMMET, 0);
+    GameFlag_Set(FLAG_WEYARD_AJA_ACCOUNT_RESOLVED);
+  }
+  Event_SetMessageId(MsgHammetPalaceTakeYourShamansRodAndSet);
+  Event_ShowMessageAndWait(ACTOR_HAMMET, 0);
+  Event_End();
+}
+
 struct Trigger gHammetPalaceTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, HAMMET_PALACE_TO_HAMMET_PALACE_GROUNDS },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 2, CONDITION_ALWAYS, EVENT(HammetPalace_LeaveThroughDoor) },
@@ -1151,6 +1172,7 @@ struct Trigger gHammetPalaceTriggers[] = {
     { TRIGGER_TALK, ACTOR_LAYANA, FLAG_KALAY_LAYANA_SAID_LUNPA_TOO_DANGEROUS, EVENT(HammetPalace_LayanaScoldsLunpaVisit) },
     { TRIGGER_TALK, ACTOR_LAYANA, FLAG_DODONPA_LOCKED_UP, MSGNO(MsgHammetPalaceDodonpaPlansToUseHammetTo) },
     { TRIGGER_TALK, ACTOR_LAYANA, CONDITION_ALWAYS, MSGNO(MsgHammetPalaceNoOneInKalayKnowsHammet) },
+    { TRIGGER_TALK, ACTOR_HAMMET, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED), EVENT(HammetPalace_AjaAccount) },
     { TRIGGER_TALK, ACTOR_HAMMET, CONDITION_ALWAYS, MSGNO(MsgHammetPalaceTakeYourShamansRodAndSet) },
     { TRIGGER_TALK, ACTOR_WORRIED_ABOUT_THE_TOWNSFOLK, FLAG_DODONPA_LOCKED_UP, MSGNO(MsgHammetPalaceTheTownsfolkDontKnowAboutLord) },
     { TRIGGER_TALK, ACTOR_WORRIED_ABOUT_THE_TOWNSFOLK, CONDITION_ALWAYS, MSGNO(MsgHammetPalaceIHearHammetWasSavedBy) },

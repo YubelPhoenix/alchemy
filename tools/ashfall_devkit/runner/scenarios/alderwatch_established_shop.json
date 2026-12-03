@@ -1,0 +1,76 @@
+{
+ "name": "alderwatch_established_shop",
+ "note": "Established Alderwatch content, baseline Pass 245 ROM (no generated quest): the supply keeper's shop opens and closes without changing coins.",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_AlderwatchItemShop",
+  "entrance": 1,
+  "xz": [
+   72,
+   184
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xa11"
+  ],
+  "coins": 100
+ },
+ "steps": [
+  {
+   "walk_to": [
+    72,
+    126
+   ],
+   "tol": 6,
+   "budget": 25
+  },
+  {
+   "press": "UP",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.2
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "supply keeper talk"
+  },
+  {
+   "shot": "keeper"
+  },
+  {
+   "press": "A",
+   "wait": 1.0,
+   "times": 3
+  },
+  {
+   "shot": "shop-menu"
+  },
+  {
+   "press": "B",
+   "wait": 1.0,
+   "times": 6
+  },
+  {
+   "free": true,
+   "max": 10
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchItemShop",
+    "coins": 100,
+    "dialogue": "closed"
+   },
+   "label": "shop closed, nothing bought, control returned"
+  },
+  {
+   "shot": "after-shop"
+  }
+ ]
+}

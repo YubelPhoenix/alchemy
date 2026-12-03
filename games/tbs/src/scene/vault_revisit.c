@@ -193,7 +193,16 @@ static void VaultRevisit_TalkOfLunpaThieves(void) {
 
   Event_SetMessageId(MsgVaultRumorsThievesLunpa);
   Actor_LinkPair(ACTOR_WOMAN_ON_LUNPAS_THIEVES, ACTOR_PARTY_LEADER, 2);
-  VaultRevisit_ShowStandingActorMessage(ACTOR_WOMAN_ON_LUNPAS_THIEVES);
+  if (!GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT)) {
+    VaultRevisit_ShowStandingActorMessage(ACTOR_WOMAN_ON_LUNPAS_THIEVES);
+  } else {
+    Event_Start();
+    Import_ActorSetAnimation(ACTOR_WOMAN_ON_LUNPAS_THIEVES, ANIM_STAND);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LUNPAS_THIEVES, 0);
+    Event_SetMessageId(MsgWeyardVaultSarahRevisit);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LUNPAS_THIEVES, 0);
+    Event_End();
+  }
 }
 
 /// The old man was just talking about the party with the mayor: they are so

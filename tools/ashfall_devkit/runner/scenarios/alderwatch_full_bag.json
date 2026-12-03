@@ -1,0 +1,85 @@
+{
+ "name": "alderwatch_full_bag",
+ "note": "Fixture fills Isaac's 15 slots; if other party members have space the herb would be given and this scenario fails, which is itself informative.",
+ "requires_symbols": [
+  "MsgHerbRunOffer"
+ ],
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_AlderwatchItemShop",
+  "entrance": 1,
+  "xz": [
+   72,
+   184
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xa11"
+  ],
+  "coins": 100,
+  "fill_inventory": true
+ },
+ "steps": [
+  {
+   "walk_to": [
+    72,
+    140
+   ],
+   "tol": 5,
+   "budget": 25
+  },
+  {
+   "walk_to": [
+    145,
+    170
+   ],
+   "tol": 8,
+   "budget": 50
+  },
+  {
+   "press": "UP",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "talk to the herbalist started"
+  },
+  {
+   "press": "A",
+   "wait": 0.9,
+   "times": 4
+  },
+  {
+   "shot": "offer"
+  },
+  {
+   "press": "A",
+   "wait": 1.5
+  },
+  {
+   "shot": "bag-full"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xa6a": 0
+    },
+    "dialogue": "closed"
+   },
+   "label": "full bag: accepted flag NOT set (flag only after a confirmed give)"
+  }
+ ]
+}

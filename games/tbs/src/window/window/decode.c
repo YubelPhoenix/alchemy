@@ -608,9 +608,14 @@ s32 Message_Decode(s32 script, s32 clear) {
                                     (argument - ABILITY_GOTTERKANONE),
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_PIERCING_THRUST &&
-                     argument <= ABILITY_LAST)
+                     argument <= ABILITY_VAULTING_STRIKE)
               Message_DecodeRaw(MsgSarahTechniqueName +
                                     (argument - ABILITY_PIERCING_THRUST),
+                                name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_AJA_WIND_BREAK &&
+                     argument <= ABILITY_AJA_FLARE_COMBO)
+              Message_DecodeRaw(MsgAjaTechniqueName +
+                                    (argument - ABILITY_AJA_WIND_BREAK),
                                 name, MESSAGE_NAME_HALFWORDS);
             else
               Message_DecodeRaw(argument + MsgAbilityName, name,
@@ -1090,9 +1095,14 @@ s32 Message_Decode(s32 script, s32 clear) {
                                     (argument - ABILITY_GOTTERKANONE),
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_PIERCING_THRUST &&
-                     argument <= ABILITY_LAST)
+                     argument <= ABILITY_VAULTING_STRIKE)
               Message_DecodeRaw(MsgSarahTechniqueName +
                                     (argument - ABILITY_PIERCING_THRUST),
+                                name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_AJA_WIND_BREAK &&
+                     argument <= ABILITY_AJA_FLARE_COMBO)
+              Message_DecodeRaw(MsgAjaTechniqueName +
+                                    (argument - ABILITY_AJA_WIND_BREAK),
                                 name, MESSAGE_NAME_HALFWORDS);
             else
               Message_DecodeRaw(argument + MsgAbilityName, name,

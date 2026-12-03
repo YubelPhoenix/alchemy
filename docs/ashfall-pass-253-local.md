@@ -1,0 +1,11 @@
+# Pass 253 — Testimony and Alderwatch blanket acceptance
+Baseline cc9df96 (Pass 252), recovered clean. Local candidate only; no remote operations.
+
+## Narrative
+The existing Altin shop refusal and miner testimony event now includes a brief Garet/Ivan exchange, conditional on both party membership flags and actor availability. Garet suggests Mind Read as proof; Ivan explains why the merchant needs to hear the miner himself; Garet agrees to listen. Existing Mia dialogue, miner promise, restitution choice, shop clearing and progression are unchanged. Three appended message IDs 11962–11964; all fit 27x3; previous catalogue unchanged byte-for-byte. No new flags or actors. Dialogue is a new candidate, not previously approved canon. The full-party branch needs actual gameplay verification, including speaker visibility and dialogue framing.
+
+## Alderwatch acceptance
+Added two diagnostic scenarios for the established blanket quest, not the disposable herb quest. A patched West Home save starts with accepted/delivered flags set and 100 coins. Native controller input reaches the mender, opens her conversation and advances through the return text. The shorter reward scenario completed successfully on the Pass 253 candidate ROM: read-only GDB checks confirm completion flag 0xa14 set and wallet 130; inspected native reward screenshot confirms 30 coins. The initial longer run timed out during dialogue; the separate repeat run reached the reward screenshot but timed out before final assertions. No repeat prevention or native save/reload certification claimed. Acceptance, delivery, natural transitions, road quest and Aja still require verification. Aja was explicitly skipped in fixtures.
+
+## Build and static QA
+Native tbs-en build completed after a timed-out first invocation and incremental resume. SHA256 03f70bc3fac9787742bc1b4fdfb4723b933b8310e0aa4b1bc5e946913eca073a. Overlay growth check passed; Altin resource 3a3 used 10640 bytes, free 22128. 45 generator unit tests passed (before the dialogue source edit; no generator code changed); flag registry check had no errors, existing unnamed-ID warnings remain. Prior regression suite and unfinished quests are not promoted to passed. No map, combat, or music changes this pass.

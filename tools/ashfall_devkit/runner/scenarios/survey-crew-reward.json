@@ -1,0 +1,106 @@
+{
+  "name": "survey-crew-reward",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      408,
+      380
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f",
+      "0xa50",
+      "0xa6b",
+      "0xa52",
+      "0xa6c",
+      "0xa6d"
+    ],
+    "clear": [
+      "0xa6e"
+    ],
+    "coins": 100
+  },
+  "requires_symbols": [
+    "MsgSurveyCrewRequest"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xa6d": 1,
+          "0xa6e": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "return"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa6e": 1
+        },
+        "coins": 140
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2,
+      "max": 8,
+      "shots": true
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2,
+      "max": 8
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2,
+      "max": 8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6d": 1,
+          "0xa6e": 1
+        },
+        "coins": 140
+      }
+    }
+  ]
+}

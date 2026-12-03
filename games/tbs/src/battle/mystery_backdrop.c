@@ -64,7 +64,7 @@ static s32 Mystery_Rage(struct BattleWork *battle, s32 *mysteryId) {
     if (unitId == BATTLE_UNIT_REMOVED)
       continue;
     unit = Unit_GetFar(unitId);
-    if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER)
+    if (!IS_MYSTERY_SOLO_ID(unit->id))
       continue;
     if (unit->hp == 0)
       return 0;

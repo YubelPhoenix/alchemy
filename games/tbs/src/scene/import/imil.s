@@ -88,4 +88,6 @@
 	.set import.Party_RestoreHpPp, 1
 	.set import.GameFlag_Set, 1
 	.set import.FieldCamera_FollowActor, 1
+	.set import.FieldMessage_ShowAtActor, 1
+	.set import.Event_AskYesNoWithActorAnimation, 1
 	.include "games/tbs/src/system/overlay.inc"

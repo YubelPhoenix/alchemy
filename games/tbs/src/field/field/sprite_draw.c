@@ -192,10 +192,17 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
       if (layer->kind == 44 && gBattleCamera != 0) {
         if (gBattleCamera->flipCaster == FLIP_CASTER_ON)
           facing = 0x80;
-        if (i == 0)
-          facing = AshfallRearFacing(layer->animationId, frame,
-                                     gAnimationFacing_FrontBack[dir >> 13],
-                                     facing);
+        if (i == 0) {
+          u32 nativeFacing = gAnimationFacing_FrontBack[dir >> 13];
+          if (AshfallIsAjaSprite(layer->animationId) && frame >= 0 && frame < 14 &&
+              (nativeFacing & 1)) {
+            frame = AshfallAjaRearFrame(layer->animationId, frame, nativeFacing);
+            facing = (nativeFacing ^ 0x80) & 0x80;
+          } else {
+            facing = AshfallRearFacing(layer->animationId, frame, nativeFacing,
+                                       facing);
+          }
+        }
       }
       break;
     }

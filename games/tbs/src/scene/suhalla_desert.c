@@ -97,6 +97,7 @@
 #include "fixed_math.h"
 #include "unit/window/window.h"
 #include "event_inline.h"
+#include "heart_campaign.h"
 
 /// Storms doused in the first and second scenes, one flag per storm from the
 /// first; each storm stays away once doused.
@@ -847,25 +848,90 @@ static void SuhallaDesert_HeartSays(void) {
 /// Heart recognizes Matthew in Isaac's face. Her defeat by Matthew taught her
 /// not to hold back her Dark Adept abilities; this encounter tests that resolve.
 static void SuhallaDesert_TalkToHeart(void) {
+  s16 oldSpecial, oldMusic;
   if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
       !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
     return;
   Event_Start();
   GameFlag_Set(FLAG_DARK_HEART_MET);
   Actor_FaceActor(ACTOR_DESERT_HEART, ACTOR_PARTY_LEADER, 0);
-  Event_SetMessageId(MsgDarkHeartShock);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ?
+      MsgWeyardEarlyHeartRecall : MsgDarkHeartShock);
   SuhallaDesert_HeartSays();
   if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) != 0)
     Event_SetMessageId(MsgDarkHeartRiftRecognition);
   else
-    Event_SetMessageId(MsgDarkHeartIsaacName);
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) ?
+        MsgWeyardEarlyHeartRecallIsaac : MsgDarkHeartIsaacName);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
   Event_SetMessageId(MsgDarkHeartSameFace);
   SuhallaDesert_HeartSays();
   // Heart continues her accusation; only Isaac responds.
   SuhallaDesert_HeartSays();
   SuhallaDesert_HeartSays();
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
+    Event_SetMessageId(MsgWeyardPairKalayDesertRecall);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  } else if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+    Event_SetMessageId(MsgWeyardHeartIsaacMap);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY)) {
+    Event_SetMessageId(MsgWeyardTunnelDesertHeart);
+    SuhallaDesert_HeartSays();
+  } else if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+    Event_SetMessageId(MsgWeyardSurveyDesertHeart);
+    SuhallaDesert_HeartSays();
+  }
+  if (GameFlag_Get(FLAG_WEYARD_TUNNEL_DISTURBANCE)) {
+    Event_SetMessageId(MsgWeyardDisturbanceIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardDisturbanceHeartAnswer);
+    SuhallaDesert_HeartSays();
+  }
+  if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
+    Event_SetMessageId(MsgWeyardHeartReturnRecall);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardHeartReturnAnswer);
+    SuhallaDesert_HeartSays();
+    // Isaac witnessed her choice to investigate without her companion.
+    Event_SetMessageId(MsgWeyardHeartIndependenceQuestion);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardHeartIndependenceAnswer);
+    SuhallaDesert_HeartSays();
+  }
+  // The road duel is optional and can precede Heart's desert encounter.
+  // Every completed road route tells Isaac what Matthew did to Heart.
+  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)) {
+    Event_SetMessageId(MsgWeyardHeartRoadRecallIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardHeartRoadRecallAnswer);
+    SuhallaDesert_HeartSays();
+  }
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_BREAK)) {
+    Event_SetMessageId(MsgWeyardPairBreakDesert);
+    SuhallaDesert_HeartSays();
+  }
+  Event_SetMessageId(MsgWeyardHeartSearch);
+  SuhallaDesert_HeartSays();
+  Event_SetMessageId(MsgDarkHeartIsaacReady);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  // Do not replace an unrelated queued battle or commit a rejected request.
+  if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) {
+    Event_End();
+    return;
+  }
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 3);
+  if (gFieldWork->encounter != FORMATION_HEART_CAMPAIGN) {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    Event_End();
+    return;
+  }
   GameFlag_Set(FLAG_DARK_HEART_FOUGHT);
   gFieldWork->transition =
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
@@ -874,7 +940,6 @@ static void SuhallaDesert_TalkToHeart(void) {
   // A defeat goes to the restart point (the last Sanctum).
   Event_SetDefeatDestination(-1, -1);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
-  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 3);
   gSaveBlock.battleMusic = MUS_ASHFALL_HEART;
   Event_End();
 }
@@ -893,6 +958,10 @@ static void SuhallaDesert_HeartAftermath(void) {
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
   SuhallaDesert_HeartSays();
   SuhallaDesert_HeartSays();
+  if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN)) {
+    Event_SetMessageId(MsgWeyardHeartAfterDefeatChoice);
+    SuhallaDesert_HeartSays();
+  }
   Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
   Event_WaitFrames(40);
   Actor_ConfigureSpriteColor(ACTOR_DESERT_HEART, SPRITE_COLOR_HIDDEN);
@@ -905,8 +974,10 @@ static void SuhallaDesert_HeartAftermath(void) {
 /// Restore Heart only in the southern desert, clear of the Iodem event and storms.
 static void SuhallaDesert_SetupHeart(void) {
   GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
-  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN)) {
+    GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
     return;
+  }
   if (!GameFlag_Get(FLAG_COLOSSO_OVER)) {
     GameFlag_Clear(FLAG_DARK_HEART_FOUGHT);
     return;
@@ -916,7 +987,8 @@ static void SuhallaDesert_SetupHeart(void) {
   Actor_FaceDirection(ACTOR_DESERT_HEART, FACING_SOUTH, 0);
   if (GameFlag_Get(FLAG_DARK_HEART_FOUGHT) &&
       gSaveBlock.entrance == SUHALLA_FROM_HEART_BATTLE &&
-      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999) {
+      gSaveBlock.sequenceResult == 1 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
     SuhallaDesert_HeartAftermath();
   } else {
     // Loss, flight, or a stale test-save flag must permit a retry.

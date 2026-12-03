@@ -52,4 +52,7 @@
 	.set import.FieldPsynergy_FinishWaveAndReleaseHeapBlock, 1
 	.set import.Djinn_JoinParty, 1
 	.set import.Sound_PlaySong, 1
+	.set import.MapGrid_SetMetatileBehaviorAt, 1
+	.set import.Party_AdjustCoins, 1
+	.set import.MessageArgument_Push, 1
 	.include "games/tbs/src/system/overlay.inc"

@@ -1,0 +1,42 @@
+# Ashfall scenario runner (Claude, local; evidence = diagnostic emulator)
+
+    python3 ashfall_runner.py scenarios/waystation_rest.json --rom <tbs-en.gba>  [--elf ..] [--appimage <mGBA squashfs-root>]
+
+Env defaults: ASHFALL_ROM, ASHFALL_ELF (next to the ROM), ASHFALL_MGBA (extracted mGBA 0.10.5 AppImage), ASHFALL_BASE_SAVE (original.sav, included).
+Each run writes `runs/<name>/report.json` + screenshots. Exit 0 only if every assertion holds.
+
+## Evidence labelling (every report states it)
+* start = **DIAGNOSTIC**: a patched save (scene, position, flags, coins, injury). Never natural progression. Scenario files list exactly what was patched.
+* steps = ordinary controller key presses (X11 XTest into mGBA) with read-only GDB memory reads for assertions. Nothing in `steps` writes memory.
+* Not hardware. The boot inputs (START/A to Continue) are recorded in `boot_inputs`.
+
+## Reuses GPT's infrastructure
+`save_patch.py` is GPT's file unchanged. `qt_driver.py` is the superset of GPT's (adds a private network namespace per session so mGBA's fixed GDB port 2345 never collides, free display allocation, orphan reaping); API-compatible (`Session/Gdb/Monitor`). The runner also gives the mGBA window keyboard focus (no window manager in Xvfb; without it keys are silently dropped).
+
+## Step types
+press/hold, wait, shot, note, walk_to (greedy ordinary-key walker, ends early on a scene change, `expect_scene`), until (bounded press loop), free (clear an open dialogue by probing movement), expect (assertions: scene, coins, hp/pp "max", flags, x/z ranges, near). `requires_symbols` refuses a ROM that lacks the scenario's build (e.g. MsgHerbRunOffer) so a wrong ROM cannot give misleading results.
+
+## Results on Pass 245 (ROM sha256 in each report.json; all emulator runs, diagnostic start, ordinary key inputs)
+| scenario | ROM | result |
+|---|---|---|
+| waystation_rest: exterior -> refuge -> hearthkeeper -> paid rest (80->72, HP/PP restored) -> outside | Pass 245 baseline | PASS |
+| alderwatch_herb_run: shop -> offer -> accept (herb given, 0xa6a) -> hall -> elder receives herb (0xa6b) | Pass 245 + quest_gen herb_run (local clone) | PASS |
+| alderwatch_reward_and_save: reward once (+50, 0xa6c), repeat talk no 2nd reward, NATIVE save (Pause menu), power-cycle, Continue, state persisted | quest ROM | PASS |
+| alderwatch_decline: No on the offer -> nothing given, no flags | quest ROM | PASS |
+| alderwatch_full_bag: full bag -> bag-full message, accepted flag NOT set (flag only after a confirmed give) | quest ROM | PASS |
+| alderwatch_missing_item: elder without a herb -> not delivered | quest ROM | PASS |
+| alderwatch_established_shop: established supply-keeper shop opens/closes, coins unchanged (no generated content) | Pass 245 baseline | PASS |
+| disposable_map_roundtrip: generated Hall <-> Yard, reciprocal exits, NPC dialogue | Pass 245 + scene_gen proving_ground | PASS |
+
+`run_all.sh QUEST_ROM BASELINE_ROM` runs everything. The generated herb quest is disposable test content (local clone, never pushed) and must not replace approved campaign content.
+
+## Dialogue-open detector (read-only)
+`gFieldWork->messageWindow` (+0x1f8) read 0 while an NPC talk was visibly open, so it is NOT what NPC talk uses. The working signal is FLAG_FIELD_HANDLING_REQUESTS (0x104; Event_Start sets, Event_End clears) OR the message window (flags +22 / duration +26 both zero = closed, per Window_IsClosed). `free` presses A only while this reads open; never blind-presses.
+## Native save route (verified)
+START -> Pause menu -> "Save your quest" -> file 1 -> confirm prompt (default No; LEFT = Yes) -> "Your game was saved". `native_save` drives it and reads the cartridge file back; `reload` power-cycles with that file and Continues.
+
+## Known limits
+* Fixture facts: original.sav's party already carries a herb (missing-item clears Isaac's inventory); full-bag fills only Isaac's 15 slots (other members with space would make it fail, which is informative).
+* Alderwatch fixture sets FLAG_ALDERWATCH_AJA_INTRO_DONE (0xa11) so the scripted Aja encounter does not fire; the Aja fight is NOT covered.
+* Walker is greedy: scenarios use waypoints around furniture/NPCs (see the hall: stand at (152,122), face LEFT for the elder).
+* Not covered: natural-start scenarios, the Aja fight, music assignment and overlay budget of generated scenes, full-party inventory for the full-bag case.

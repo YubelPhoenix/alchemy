@@ -1,0 +1,100 @@
+name: Ashfall — Verify Official Dialogue and Clean Base
+
+# Development-only. Rebuilds (a) the pinned upstream clean baseline and (b) official production commit 69b347b46 from source,
+# (official CI also writes a UTC build stamp into directory.s; it is omitted here, so ROM hash differs from the official ROM only by that stamp)
+# then decodes the official ROM's dialogue and cross-walks it to this branch. No ROM, patch or base ROM is uploaded: only hashes/reports.
+on:
+  push:
+    branches: ['dev/pass-*']
+    paths: ['.github/workflows/verify-official-dialogue.yml', 'tools/qa/crosswalk_catalogues.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ashfall-verify-official-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  OFFICIAL_COMMIT: 69b347b46f7794e5694473f4bd0b0abbc8444bcd
+  UPSTREAM_COMMIT: c93e52be8410b59e1c236b8c4d7c57b4ea665779
+  BASE_SHA1: 5c4695205413df7db52b9a184815a07783999971
+jobs:
+  clean-base:
+    if: startsWith(github.ref, 'refs/heads/dev/pass-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev
+      - name: Build the pinned upstream baseline from source (no cartridge needed) and verify SHA-1
+        run: |
+          git clone --no-checkout https://github.com/PascalPixel/alchemy.git base
+          git -C base fetch origin "$UPSTREAM_COMMIT" && git -C base checkout --detach FETCH_HEAD
+          git -C base submodule update --init --recursive -- alchemy-gcc
+          make -C base bootstrap CARGO=false
+          make -C base compare-tbs-en CARGO=false 2>&1 | tee compare.log
+          grep -q '^OK\|: OK\| OK$' compare.log
+          test "$(sha1sum base/out/tbs-en/tbs-en.gba | cut -d' ' -f1)" = "$BASE_SHA1"
+      - name: Record hashes only
+        run: |
+          { echo "### Clean baseline"; echo "upstream commit: $UPSTREAM_COMMIT"; echo "SHA-1:   $(sha1sum base/out/tbs-en/tbs-en.gba | cut -d' ' -f1)"; echo "SHA-256: $(sha256sum base/out/tbs-en/tbs-en.gba | cut -d' ' -f1)"; echo "size: $(stat -c %s base/out/tbs-en/tbs-en.gba)"; } | tee -a "$GITHUB_STEP_SUMMARY"
+  official-rom:
+    if: startsWith(github.ref, 'refs/heads/dev/pass-')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out this branch (tools) and the official commit
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          path: dev
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Create official worktree and fetch only its compiler submodule
+        run: |
+          git -C dev worktree add --detach "$GITHUB_WORKSPACE/official" "$OFFICIAL_COMMIT"
+          git -C official submodule update --init --recursive -- alchemy-gcc
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil
+      - name: Build the official production ROM following official CI steps (the per-build UTC stamp is deliberately NOT applied)
+        run: |
+          cd official
+          python3 -m pip install --break-system-packages Pillow numpy opencv-python-headless
+          python3 tools/dark_story_rewrite.py
+          python3 tools/dark_story/build_heart_art.py
+          python3 tools/dark_story/build_ash_jenna_art.py
+          python3 tools/dark_story/build_ash_jenna_overworld.py
+          python3 tools/dark_story/build_kegare_art.py
+          python3 tools/dark_story/build_sarah_art.py
+          python3 tools/dark_story/build_sarah_overworld.py
+          python3 tools/dark_story/build_wraith_art.py --portrait-only
+          python3 tools/dark_story/build_gotterkanone_asset.py
+          make bootstrap CARGO=false
+          python3 tools/ci/check_battle_art.py
+          make -j2 tbs-en CARGO=false
+          test -s out/tbs-en/tbs-en.gba
+      - name: Hashes only (ROM is never uploaded)
+        run: |
+          { echo "### Official ROM rebuilt from $OFFICIAL_COMMIT"; echo "SHA-256: $(sha256sum official/out/tbs-en/tbs-en.gba | cut -d' ' -f1)"; echo "size: $(stat -c %s official/out/tbs-en/tbs-en.gba)"; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Decode the official ROM dialogue and compare every symbol with its effective catalogue
+        run: |
+          cd official
+          cc -std=c11 -O2 $(pkg-config --cflags libutf8proc) \
+            ../dev/tools/dark_story/dump_catalog_symbols.c \
+            tools/ags-text/catalog.c tools/ags-text/symbols.c \
+            tools/common/common.c tools/common/files.c tools/common/strings.c tools/common/assembly.c \
+            $(pkg-config --libs libutf8proc) -o "$RUNNER_TEMP/dump_catalog_symbols"
+          python3 ../dev/tools/dark_story/audit_compiled_dialogue.py . --dump "$RUNNER_TEMP/dump_catalog_symbols" --report "$RUNNER_TEMP/official-decode.json"
+      - name: Context crosswalk official (effective) vs this branch
+        run: |
+          python3 dev/tools/qa/crosswalk_catalogues.py official/games/tbs/text/en.po dev/games/tbs/text/en.po "$RUNNER_TEMP/crosswalk.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload reports (no ROM)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-dialogue-verification
+          path: |
+            ${{ runner.temp }}/official-decode.json
+            ${{ runner.temp }}/crosswalk.json
+          retention-days: 14
