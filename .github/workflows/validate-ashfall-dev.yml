@@ -40,7 +40,7 @@ jobs:
           python3 tools/ashfall_qa/test_flag_registry.py
           python3 tools/ashfall_qa/flag_registry.py check .
           python3 -m pip install --break-system-packages pytest
-          python3 -m pytest -q tools/qa/test_alloc_manifest.py tools/qa/test_review_cases.py tools/qa/test_save_compat_check.py
+          python3 -m pytest -q tools/qa/test_alloc_manifest.py tools/qa/test_review_cases.py tools/qa/test_save_compat_check.py tools/ashfall_qa/test_scene_null_table_lint.py
           python3 tools/qa/alloc_manifest.py check .
           python3 tools/ashfall_qa/scene_null_table_lint.py games/tbs
           python3 tools/ashfall_qa/scene_table_lint.py .

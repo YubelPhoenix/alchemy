@@ -100,13 +100,23 @@ static const struct Trigger sSurveyCavernSanctuaryPortTriggers[] = {
     { TRIGGERS_END },
 };
 
+/* Defensive unknown-scene fallback. The first entrance must be a complete
+ * row: Scene_ApplyEntrance reads it even when no entrance ID matches.
+ * Coordinates are the registered exterior arrival, not a guarantee of a
+ * walkable tile on an arbitrary incorrectly dispatched map. No exit header
+ * means Scene_TakeExit leaves the destination untouched. */
+static const struct SceneEntrance sSurveyCavernFallbackEntrance[] = {
+    { 1, CONDITION_ALWAYS, 152, 0, 328, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { SCENE_TABLE_END },
+};
+static const u32 sSurveyCavernFallbackExits[] = { SCENE_EXITS_END };
 const struct SceneEntrance *SurveyCavern_GetEntrances(s32 scene) {
     if (scene == (s32)&SceneId_SurveyCavernEntrance) return sSurveyCavernEntranceEntrances;
     if (scene == (s32)&SceneId_SurveyCavernFlooded) return sSurveyCavernFloodedEntrances;
     if (scene == (s32)&SceneId_SurveyCavernExcavation) return sSurveyCavernExcavationEntrances;
     if (scene == (s32)&SceneId_SurveyCavernAncient) return sSurveyCavernAncientEntrances;
     if (scene == (s32)&SceneId_SurveyCavernSanctuary) return sSurveyCavernSanctuaryEntrances;
-    return NULL;
+    return sSurveyCavernFallbackEntrance;
 }
 
 const u32 *SurveyCavern_GetExits(s32 scene) {
@@ -115,14 +125,15 @@ const u32 *SurveyCavern_GetExits(s32 scene) {
     if (scene == (s32)&SceneId_SurveyCavernExcavation) return sSurveyCavernExcavationExits;
     if (scene == (s32)&SceneId_SurveyCavernAncient) return sSurveyCavernAncientExits;
     if (scene == (s32)&SceneId_SurveyCavernSanctuary) return sSurveyCavernSanctuaryExits;
-    return NULL;
+    return sSurveyCavernFallbackExits;
 }
 
+static const struct Trigger sSurveyCavernNoPortTriggers[] = {{TRIGGERS_END}};
 const struct Trigger *SurveyCavern_GetPortTriggers(s32 scene) {
     if (scene == (s32)&SceneId_SurveyCavernEntrance) return sSurveyCavernEntrancePortTriggers;
     if (scene == (s32)&SceneId_SurveyCavernFlooded) return sSurveyCavernFloodedPortTriggers;
     if (scene == (s32)&SceneId_SurveyCavernExcavation) return sSurveyCavernExcavationPortTriggers;
     if (scene == (s32)&SceneId_SurveyCavernAncient) return sSurveyCavernAncientPortTriggers;
     if (scene == (s32)&SceneId_SurveyCavernSanctuary) return sSurveyCavernSanctuaryPortTriggers;
-    return NULL;
+    return sSurveyCavernNoPortTriggers;
 }

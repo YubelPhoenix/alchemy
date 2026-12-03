@@ -3,7 +3,9 @@
 
 The engine dereferences Scene_GetActorTemplates / Scene_GetTriggers / Scene_GetEntrances / Scene_GetExits
 unconditionally (Actor_ResetForLeader -> Event_SpawnActorTemplates always walks the actor table), so an empty
-scene must return a terminator table ({SCENE_TABLE_END}), never NULL/0.  Scene_GetExitRegions is allowed to be
+scene must return a non-NULL table. Empty actor/trigger tables need their own terminators;
+entrances require a complete first row because the engine reads fallback position and camera bounds;
+an exit table with SCENE_EXITS_END alone leaves the destination unchanged.  Scene_GetExitRegions is allowed to be
 NULL (many vanilla scenes do this) and is not checked.
 
 Checks (every *.c/*.inc under src/scene and any extra scene overlay dirs):
@@ -19,8 +21,8 @@ import argparse, json, re, sys
 from pathlib import Path
 
 REQUIRED = ['Scene_GetActorTemplates', 'Scene_GetTriggers', 'Scene_GetEntrances', 'Scene_GetExits']
-# Proven engine dereferences (ERROR). Entrances/Exits NULL is unverified: reported as WARN (fallthrough hardening).
-HARD = {'Scene_GetActorTemplates', 'Scene_GetTriggers'}
+# All four engine consumers dereference their table pointers.
+HARD = set(REQUIRED)
 NULLISH = r'(?:NULL|0|\(\s*(?:const\s+)?[\w\s\*]*\*\s*\)\s*0)'
 
 def strip(t):
@@ -43,6 +45,7 @@ def returns_null(body):
     if re.search(r'\breturn\s+' + NULLISH + r'\s*;', body): return True
     if re.search(r'\?\s*[^:;]+:\s*' + NULLISH + r'\s*[;)]', body): return True
     if re.search(r'\?\s*:\s*' + NULLISH, body): return True
+    if re.search(r'\?\s*' + NULLISH + r'\s*:', body): return True
     return False
 
 def lint(root):
@@ -81,12 +84,15 @@ def lint(root):
             if g not in fns: continue
             body, line = fns[g]; res['checked'] += 1
             if returns_null(body):
-                (res['errors'] if g in HARD else res['warnings']).append(f'{rel}:{line}: {g} can return NULL/0' + (' (engine dereferences it; return a {SCENE_TABLE_END} terminator table)' if g in HARD else ' (unknown-scene fallthrough; prefer a terminator table)'))
+                res['errors'].append(f'{rel}:{line}: {g} can return NULL/0 (engine dereferences it; use a valid non-NULL table)')
                 continue
             for callee in set(re.findall(r'\breturn\s+(\w+)\s*\(', body)):
-                if callee in fns or callee not in allfn: continue
-                if any(returns_null(b) for _, b, _ in allfn[callee]) and not re.search(r'\?|if\s*\(\s*!|==\s*NULL|!=\s*NULL', body):
-                    (res['errors'] if g in HARD else res['warnings']).append(f'{rel}:{line}: {g} returns {callee}() which can return NULL, with no guard')
+                if callee not in allfn: continue
+                # A direct return of a nullable helper is unsafe even when
+                # another branch of this getter contains an unrelated guard.
+                candidates = [(p, *fns[callee])] if callee in fns else allfn[callee]
+                if any(returns_null(b) for _, b, _ in candidates):
+                    res['errors'].append(f'{rel}:{line}: {g} returns {callee}() which can return NULL, with no guard')
     return res
 
 def main():

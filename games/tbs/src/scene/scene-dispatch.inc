@@ -2,6 +2,16 @@
 #ifndef ALDERWATCH_SCENE_IS
 #define ALDERWATCH_SCENE_IS(n) (gSaveBlock.sceneId == (s32)&SceneId_##n)
 #endif
+/* Defensive unknown-scene fallback. The first entrance must be a complete
+ * row: Scene_ApplyEntrance reads it even when no entrance ID matches.
+ * Coordinates are the registered exterior arrival, not a guarantee of a
+ * walkable tile on an arbitrary incorrectly dispatched map. No exit header
+ * means Scene_TakeExit leaves the destination untouched. */
+static const struct SceneEntrance sAlderwatchFallbackEntrance[] = {
+    { 1, CONDITION_ALWAYS, 312, 0, 632, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+    { SCENE_TABLE_END },
+};
+static const u32 sAlderwatchFallbackExits[] = { SCENE_EXITS_END };
 const struct SceneEntrance *Scene_GetEntrances(void) {
     if (ALDERWATCH_SCENE_IS(Alderwatch)) return sAlderwatchEntrances;
     if (ALDERWATCH_SCENE_IS(AlderwatchInn)) return sAlderwatchInnEntrances;
@@ -11,7 +21,7 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
     if (ALDERWATCH_SCENE_IS(AlderwatchWeaponShop)) return sAlderwatchWeaponShopEntrances;
     if (ALDERWATCH_SCENE_IS(AlderwatchEastHome)) return sAlderwatchEastHomeEntrances;
     if (ALDERWATCH_SCENE_IS(AlderwatchSouthHome)) return sAlderwatchSouthHomeEntrances;
-    return NULL;
+    return sAlderwatchFallbackEntrance;
 }
 const u32 *Scene_GetExits(void) {
     if (ALDERWATCH_SCENE_IS(Alderwatch)) return sAlderwatchExits;
@@ -22,7 +32,7 @@ const u32 *Scene_GetExits(void) {
     if (ALDERWATCH_SCENE_IS(AlderwatchWeaponShop)) return sAlderwatchWeaponShopExits;
     if (ALDERWATCH_SCENE_IS(AlderwatchEastHome)) return sAlderwatchEastHomeExits;
     if (ALDERWATCH_SCENE_IS(AlderwatchSouthHome)) return sAlderwatchSouthHomeExits;
-    return NULL;
+    return sAlderwatchFallbackExits;
 }
 /* Empty fallback tables use their native, type-specific terminators. */
 static const struct ActorTemplate sAlderwatchNoActors[] = {{SCENE_TABLE_END}};
