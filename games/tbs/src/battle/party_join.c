@@ -496,6 +496,7 @@ static void PartyJoin_RunRescue(void) {
   PartyStatus_DrawFar(battle->partyStatus);
   PartyJoin_Say(MsgPartyJoinMysteryReacts);
   PartyJoin_Say(MsgPartyJoinMysteryProphecyMia);
+  PartyJoin_Say(MsgPartyJoinMysteryProphecyMiaContinuation);
   PartyJoin_Say(MsgPartyJoinMiaForgotten);
 }
 
@@ -593,6 +594,7 @@ void PartyJoin_RunRoundEnd(void) {
         PartyJoin_Say(MsgPartyJoinGaretArrives2);
         PartyJoin_Say(MsgPartyJoinGaretArrives3);
         PartyJoin_Say(MsgPartyJoinMysteryProphecyGaret);
+        PartyJoin_Say(MsgPartyJoinMysteryProphecyGaretContinuation);
         PartyJoin_Say(MsgPartyJoinGaretCount);
       }
     }
@@ -605,6 +607,7 @@ void PartyJoin_RunRoundEnd(void) {
         PartyJoin_Say(MsgPartyJoinIvanArrives);
         PartyJoin_Say(MsgPartyJoinIvanArrives2);
         PartyJoin_Say(MsgPartyJoinMysteryProphecyIvan);
+        PartyJoin_Say(MsgPartyJoinMysteryProphecyIvanContinuation);
         PartyJoin_Say(MsgPartyJoinIvanForesee);
         PartyJoin_Say(MsgPartyJoinIvanNotToday);
         PartyJoin_SayKeyLine(MsgPartyJoinMysteryNotAlone);

@@ -692,6 +692,7 @@ static s32 BossAI_MysteryChooseSlot(struct Unit *unit,s32 slot,s32 firstPick) {
    memory = unit->aiActionIndex;
    // Give the transformation reveal the same protected reading time.
    PartyJoin_SayKeyLine(MsgMysteryEnraged);
+   PartyJoin_SayKeyLine(MsgMysteryEnragedContinuation);
    MessageArgument_ClearAllFar();
  }
  if (!firstPick) return MYSTERY_RANSNETZ;

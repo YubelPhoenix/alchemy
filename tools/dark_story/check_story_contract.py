@@ -536,15 +536,29 @@ def check_mystery_rescue_encounter() -> None:
     battle_lines = messages("phase_fight_together.tsv")
     # The expanded fight includes each companion's answer to the leader's
     # prophecy; validate the complete set rather than the earlier 12-line cut.
-    require(set(battle_lines) == {f"N{i}" for i in range(399, 418)},
-            "Mystery rescue must retain all 19 indexed battle dialogue lines")
+    require(set(battle_lines) == {f"N{i}" for i in range(399, 418)} | {f"N{i}" for i in range(9900, 9904)},
+            "Mystery rescue must retain all 19 original dialogue IDs and four label continuations")
     for context in ("MsgPartyJoinMysteryProphecyMia", "MsgPartyJoinMiaForgotten",
                     "MsgPartyJoinMysteryProphecyGaret", "MsgPartyJoinGaretCount",
                     "MsgPartyJoinMysteryProphecyIvan", "MsgPartyJoinIvanForesee",
                     "MsgPartyJoinIvanNotToday"):
         require(f"PartyJoin_Say({context})" in join,
                 f"Mystery rescue must actually play {context}")
+    for context in ("MsgPartyJoinMysteryProphecyMia", "MsgPartyJoinMysteryProphecyGaret",
+                    "MsgPartyJoinMysteryProphecyIvan"):
+        require(f"PartyJoin_Say({context});" in join and
+                f"PartyJoin_Say({context}Continuation);" in join,
+                f"Mystery battle continuation is missing: {context}")
+    require("PartyJoin_SayKeyLine(MsgMysteryEnragedContinuation)" in boss_ai,
+            "Mystery awakening continuation must retain protected reading time")
+    battle_table = read("tools/dark_story/phase_fight_together.tsv")
+    awakened = [row.split("\t", 2)[2] for row in battle_table.splitlines()
+                if row.startswith("10732\tMsgMysteryEnraged\t")]
+    require(len(awakened) == 1, "Mystery awakening label missing")
+    battle_lines["10732"] = awakened[0]
     for key, value in battle_lines.items():
+        require(value.startswith(("???: ", "Mia: ", "Garet: ", "Ivan: ")),
+                f"Mystery battle {key} lacks speaker attribution")
         require("{page_break}" not in value and "{end_" not in value,
                 f"Mystery battle {key} must use plain battle text")
         short_lines = value.split(r"\n")
