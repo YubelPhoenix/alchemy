@@ -1,6 +1,7 @@
 name: Ashfall — Verify Official Dialogue and Clean Base
 
 # Development-only. Rebuilds (a) the pinned upstream clean baseline and (b) official production commit 69b347b46 from source,
+# (official CI also writes a UTC build stamp into directory.s; it is omitted here, so ROM hash differs from the official ROM only by that stamp)
 # then decodes the official ROM's dialogue and cross-walks it to this branch. No ROM, patch or base ROM is uploaded: only hashes/reports.
 on:
   push:
@@ -57,11 +58,21 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential git curl patch binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil
-      - name: Build the official production ROM exactly as official CI does (rewrite, then make)
+      - name: Build the official production ROM following official CI steps (the per-build UTC stamp is deliberately NOT applied)
         run: |
           cd official
+          python3 -m pip install --break-system-packages Pillow numpy opencv-python-headless
           python3 tools/dark_story_rewrite.py
+          python3 tools/dark_story/build_heart_art.py
+          python3 tools/dark_story/build_ash_jenna_art.py
+          python3 tools/dark_story/build_ash_jenna_overworld.py
+          python3 tools/dark_story/build_kegare_art.py
+          python3 tools/dark_story/build_sarah_art.py
+          python3 tools/dark_story/build_sarah_overworld.py
+          python3 tools/dark_story/build_wraith_art.py --portrait-only
+          python3 tools/dark_story/build_gotterkanone_asset.py
           make bootstrap CARGO=false
+          python3 tools/ci/check_battle_art.py
           make -j2 tbs-en CARGO=false
           test -s out/tbs-en/tbs-en.gba
       - name: Hashes only (ROM is never uploaded)
