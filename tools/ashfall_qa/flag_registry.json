@@ -724,6 +724,16 @@
    "name": "FLAG_WEYARD_FUCHIN_APE_RESOLVED",
    "owner": "Ashfall",
    "state": "registered"
+  },
+  "0xa68": {
+   "name": "FLAG_WEYARD_VAULT_MESSAGE_REQUEST",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa69": {
+   "name": "FLAG_WEYARD_VAULT_MESSAGE_DELIVERED",
+   "owner": "Ashfall",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

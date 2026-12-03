@@ -69096,3 +69096,18 @@ msgstr "A sailor warned me about\na man selling passenger\nlists.{page_break}If 
 msgctxt "MsgWeyardTolbiListStrandedWoman"
 msgid "11907"
 msgstr "Someone tried to sell a\nlist of passengers here.\nA sailor warned us.{page_break}I almost wish it were real.\nI'd give anything to know\nwhen I'll see home again.{end_wait}"
+
+msgctxt "MsgWeyardVaultMessageRequest"
+msgid "11908"
+msgstr "The knight who came here\nwas searching for a girl.{page_break}Ask our innkeeper to keep\nmessages for families\nlooking for travelers.{end_wait}"
+
+
+msgctxt "MsgWeyardVaultMessageDelivered"
+msgid "11909"
+msgstr "I'll keep their messages.\nNo names on display.{page_break}People should decide\nwho knows where they are.{end_wait}"
+
+
+msgctxt "MsgWeyardVaultMessageRepeat"
+msgid "11910"
+msgstr "If someone leaves word,\nI'll hold it for the\nperson it was meant for.{end_wait}"
+

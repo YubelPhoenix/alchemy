@@ -3019,4 +3019,8 @@
 #define FLAG_WEYARD_FUCHIN_APE_PENDING 0xa66
 #define FLAG_WEYARD_FUCHIN_APE_RESOLVED 0xa67
 
+// Vault revisit: relay the mayor's request to the innkeeper.
+#define FLAG_WEYARD_VAULT_MESSAGE_REQUEST 0xa68
+#define FLAG_WEYARD_VAULT_MESSAGE_DELIVERED 0xa69
+
 #endif
