@@ -69111,3 +69111,23 @@ msgctxt "MsgWeyardVaultMessageRepeat"
 msgid "11910"
 msgstr "If someone leaves word,\nI'll hold it for the\nperson it was meant for.{end_wait}"
 
+
+msgctxt "MsgWeyardSurveyGolemWarning"
+msgid "11911"
+msgstr "There's still Psynergy\ninside this statue.{page_break}If we disturb it,\nit may come to life.{end_wait}"
+
+
+msgctxt "MsgWeyardSurveyGolemChoice"
+msgid "11912"
+msgstr "Disturb the statue?{end_now}"
+
+
+msgctxt "MsgWeyardSurveyGolemDormant"
+msgid "11913"
+msgstr "It isn't moving.\nWe can try again.{end_wait}"
+
+
+msgctxt "MsgWeyardSurveyGolemDecline"
+msgid "11914"
+msgstr "We should leave it\nundisturbed for now.{end_wait}"
+

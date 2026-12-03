@@ -72,6 +72,18 @@ static void SurveyGolem_Start(const struct SurveyGolemConfig *cfg) {
       gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE))
     return;
   Event_Start();
-  SurveyGolem_RequestBattle(cfg);
+  Event_SetMessageId(MsgWeyardSurveyGolemWarning);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardSurveyGolemChoice);
+  FieldMessage_ShowAtActor(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    if (!SurveyGolem_RequestBattle(cfg)) {
+      Event_SetMessageId(MsgWeyardSurveyGolemDormant);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
+  } else {
+    Event_SetMessageId(MsgWeyardSurveyGolemDecline);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
   Event_End();
 }
