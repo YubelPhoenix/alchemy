@@ -47,6 +47,7 @@ enum {
 void Sound_PlaySong(s32 id) {
   s32 flags;
   s32 player;
+  s32 pcmCount;
 
   flags = id & SONG_FLAGS_MASK;
   id &= SONG_NUM_MASK;
@@ -108,6 +109,16 @@ void Sound_PlaySong(s32 id) {
         (id == MUS_TITLE || id == MUS_ENDING_LOGO || id == MUS_ENDING)
             ? SOUND_REVERB_LONG
             : SOUND_REVERB_NORMAL);
+    // The two custom scores need up to 11/12 simultaneous PCM note gates.
+    // The native driver has 12 slots but normally enables only 8. Use its
+    // existing mode API at BGM transitions, never during a note or an effect.
+    // Restore the stock count on the next ordinary BGM, including victory.
+    // A count change clears active PCM notes, so avoid redundant changes.
+    pcmCount = (id == MUS_ASHFALL_HEART || id == MUS_ASHFALL_MYSTERY)
+                   ? MAX_DIRECTSOUND_CHANNELS
+                   : ((AUDIO_INITIAL_MODE >> 8) & 15);
+    if (SOUND_INFO_PTR->pcmNoteCount != pcmCount)
+      m4aSoundMode((u32)pcmCount << 8);
     m4aSongNumStart(id);
     // A silent start fades the new music in over 64 frames.
     if (flags & SONG_FLAG_FADE_IN)
