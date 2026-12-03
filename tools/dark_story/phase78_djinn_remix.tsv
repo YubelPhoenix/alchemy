@@ -1,5 +1,5 @@
 # Djinn remix: each Djinni's description follows the effect it was dealt.
-01638	MsgDjinnEffect	Use gravity to hold a foe.
+01638	MsgDjinnEffect	Stop a foe's next action.
 01639	message	Attack with nature's venom.
 01640	message	Attack a foe and steal HP.
 01641	message	Strike a blow that can cleave stone.

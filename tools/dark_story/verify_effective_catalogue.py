@@ -2,7 +2,7 @@
 """Validate materialized dialogue without rerunning the raw-catalogue writer.
 Existing IDs, including the historical interior null slot, must stay fixed.
 Every TSV row must match by ID (numeric rows) or unique context (N rows).
-The one documented private override is exact, not a wildcard exemption.
+Any documented private override must be exact, not a wildcard exemption.
 """
 import argparse, json, re, sys
 from collections import defaultdict
