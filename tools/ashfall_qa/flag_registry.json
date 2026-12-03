@@ -793,32 +793,32 @@
    "status": "reviewed-keep"
   },
   "0x31": {
-   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
+   "note": "Kolima Granite actor condition; Kolima joins Granite through Djinn_JoinParty(ACTOR_GRANITE, ELEMENT_VENUS, DJINNI_INDEX(DJINNI_GRANITE)). Native Djinn_GiveToParty sets computed bit djinn + element * DJINN_PER_ELEMENT + FLAG_DJINN_FIRST only on successful acquisition.",
    "sources": [
     "games/tbs/src/scene/kolima.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x34": {
-   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
+   "note": "Vault revisit Sap actor condition; vault_revisit.c joins Sap through Djinn_JoinParty(ACTOR_SAP, ELEMENT_VENUS, DJINNI_INDEX(DJINNI_SAP)). Native Djinn_GiveToParty sets computed bit djinn + element * DJINN_PER_ELEMENT + FLAG_DJINN_FIRST only on successful acquisition.",
    "sources": [
     "games/tbs/src/scene/vault_revisit.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x35": {
-   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
+   "note": "Kalay/Tolbi docks Ground actor condition; kalay_tolbi_docks.c joins Ground through Djinn_JoinParty(ACTOR_GROUND, ELEMENT_VENUS, DJINNI_INDEX(DJINNI_GROUND)). Native Djinn_GiveToParty sets computed bit djinn + element * DJINN_PER_ELEMENT + FLAG_DJINN_FIRST only on successful acquisition.",
    "sources": [
     "games/tbs/src/scene/kalay_tolbi_docks.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x44": {
-   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
+   "note": "Debug test room Fizz actor condition; TestRoom_ReceiveFizz delegates to native Djinn_JoinParty with element and index 0. Native Djinn_GiveToParty sets computed bit djinn + element * DJINN_PER_ELEMENT + FLAG_DJINN_FIRST only on successful acquisition.",
    "sources": [
     "games/tbs/src/debug/rooms.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x5": {
    "note": "Battle Arena Jenna membership condition (IF_FLAG_SET). Preserve native party bit.",
@@ -828,18 +828,18 @@
    "status": "reviewed-keep"
   },
   "0x58": {
-   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
+   "note": "Debug test room Forge actor condition; TestRoom_ReceiveForge delegates to native Djinn_JoinParty with element and index 0. Native Djinn_GiveToParty sets computed bit djinn + element * DJINN_PER_ELEMENT + FLAG_DJINN_FIRST only on successful acquisition.",
    "sources": [
     "games/tbs/src/debug/rooms.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x6c": {
-   "note": "Retained pending full ownership trace; listed source is a scanner hit, not proof of a setter.",
+   "note": "Debug test room Gust actor condition; TestRoom_ReceiveGust delegates to native Djinn_JoinParty with element and index 0. Native Djinn_GiveToParty sets computed bit djinn + element * DJINN_PER_ELEMENT + FLAG_DJINN_FIRST only on successful acquisition.",
    "sources": [
     "games/tbs/src/debug/rooms.c"
    ],
-   "status": "unreviewed"
+   "status": "reviewed-keep"
   },
   "0x84d": {
    "note": "McCoy palace reads this legacy flag; setter not verified.",
@@ -877,182 +877,182 @@
    "status": "named"
   },
   "0xef1": {
-   "note": "Imil/Fuchin Falls native chest trigger FIND_MIMIC | 1; handled by native examine logic. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Imil/Fuchin Falls native chest trigger FIND_MIMIC | 1; handled by native examine logic. Collection uses native examine/treasure state; retain original bit. Mimic completion setter: Djinn_ResolvePending, kind 0x1000, sequenceResult == 1.",
    "sources": [
     "games/tbs/src/scene/imil_fuchin_falls.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf00": {
-   "note": "Kolima forest floodgate chest: Fur Coat. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Kolima forest floodgate chest: Fur Coat. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/kolima_forest_floodgate.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf26": {
-   "note": "Imil interior chest: Empty Bottle. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Imil interior chest: Empty Bottle. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf28": {
-   "note": "Goma cave stream chest: Power Bread. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Goma cave stream chest: Power Bread. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/goma_cave_stream.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf4f": {
-   "note": "Goma cave pillar chest: Lucky Medal. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Goma cave pillar chest: Lucky Medal. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/goma_cave_pillar.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf50": {
-   "note": "Bilibin jar: Herb. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin jar: Herb. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/bilibin.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf51": {
-   "note": "Bilibin jar: 5 coins. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin jar: 5 coins. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/bilibin.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf52": {
-   "note": "Bilibin interior barrel: Antidote. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin interior barrel: Antidote. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/cottage_rooms_c.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf53": {
-   "note": "Bilibin interior bed: Sleep Bomb. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin interior bed: Sleep Bomb. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/cottage_rooms_c.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf54": {
-   "note": "Bilibin interior barrel: Hard Nut. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin interior barrel: Hard Nut. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/cottage_rooms_c.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf57": {
-   "note": "Kolima jar: Apple. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Kolima jar: Apple. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/kolima.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf58": {
-   "note": "Kolima jar: Herb. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Kolima jar: Herb. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/kolima.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf59": {
-   "note": "Log rooms C jar: Lucky Medal. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Log rooms C jar: Lucky Medal. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/log_rooms_c.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf5a": {
-   "note": "Log rooms C barrel: 7 coins. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Log rooms C barrel: 7 coins. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/log_rooms_c.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf5b": {
-   "note": "Tree rooms chest: Healing Ring. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Tree rooms chest: Healing Ring. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/tree_rooms.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf5c": {
-   "note": "Tree rooms chest: Nut. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Tree rooms chest: Nut. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/tree_rooms.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf5d": {
-   "note": "Bilibin cave chest: Elven Rapier. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin cave chest: Elven Rapier. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/bilibin_cave.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf5e": {
-   "note": "Bilibin cave chest: Vial. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin cave chest: Vial. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/bilibin_cave.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf5f": {
-   "note": "Imil jar: 9 coins. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Imil jar: 9 coins. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf60": {
-   "note": "Imil chest: Vial. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Imil chest: Vial. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf61": {
-   "note": "Imil grave: Lucky Medal. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Imil grave: Lucky Medal. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf62": {
-   "note": "Imil barrel: Sleep Bomb. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Imil barrel: Sleep Bomb. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf63": {
-   "note": "Imil oven: Lucky Pepper. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Imil oven: Lucky Pepper. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/imil.c"
    ],
    "status": "reviewed-keep"
   },
   "0xf6b": {
-   "note": "Imil/Fuchin Falls chest: Arctic Blade. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Imil/Fuchin Falls chest: Arctic Blade. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/imil_fuchin_falls.c"
    ],
    "status": "reviewed-keep"
   },
   "0xfc6": {
-   "note": "Bilibin cave chest: Psy Crystal. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin cave chest: Psy Crystal. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/bilibin_cave.c"
    ],
    "status": "reviewed-keep"
   },
   "0xfc7": {
-   "note": "Bilibin cave chest: Water of Life. Collection uses native examine/treasure state; retain original bit.",
+   "note": "Bilibin cave chest: Water of Life. Collection uses native examine/treasure state; retain original bit. Setter: Field_ExamineCell in overworld/overworld/triggers.c, conditional on successful treasure collection.",
    "sources": [
     "games/tbs/src/scene/bilibin_cave.c"
    ],
