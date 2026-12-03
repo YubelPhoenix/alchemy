@@ -12,8 +12,17 @@
 #include "sprite_ids.h"
 #include "ability_ids.h"
 #include "text/msg_ids.h"
+#include "northroad_services.inc"
 #include "northroad_scene_tables.inc"
+#include "northroad_service_bindings.inc"
+#define Scene_GetTriggers Northroad_GetGeneratedTriggers
 #include "northroad_dispatch.inc"
+#undef Scene_GetTriggers
+const struct Trigger *Scene_GetTriggers(void) {
+    if (NORTHROAD_SCENE_IS(NorthroadWaystation)) Northroad_BindLanternTalks();
+    if (NORTHROAD_SCENE_IS(NorthroadRefuge)) Northroad_BindRefugeTalk();
+    return Northroad_GetGeneratedTriggers();
+}
 
 s32 Northroad_Initialize(void) {
     /* Per-scene setup only; area music is chosen by Scene_ChooseMusic before entry. Scene flags such as

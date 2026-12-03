@@ -69096,3 +69096,67 @@ msgstr "A sailor warned me about\na man selling passenger\nlists.{page_break}If 
 msgctxt "MsgWeyardTolbiListStrandedWoman"
 msgid "11907"
 msgstr "Someone tried to sell a\nlist of passengers here.\nA sailor warned us.{page_break}I almost wish it were real.\nI'd give anything to know\nwhen I'll see home again.{end_wait}"
+
+msgctxt "MsgWeyardBilibinInnTestimony"
+msgid "11908"
+msgstr "The watch warned us about\nhired men on the road.{page_break}I tell our guests before\nthey leave for Kolima.{end_wait}"
+
+msgctxt "MsgWeyardBilibinInnTestimonyMind"
+msgid "11909"
+msgstr "I used to count the\nguests who came in.{page_break}Now I wonder how many\nmade it home safely.{end_wait}"
+
+msgctxt "MsgWeyardBilibinJobTestimonyMind"
+msgid "11910"
+msgstr "Someone paid those men\nto hurt travelers.{page_break}Next time someone offers\nme work, I'll ask what\nthe work is first.{end_wait}"
+
+msgctxt "MsgNorthroadLanternOffer"
+msgid "11911"
+msgstr "I've a spare lamp here.\nWould you take it to\nthe man on watch?{end_wait}"
+
+msgctxt "MsgNorthroadLanternChoice"
+msgid "11912"
+msgstr "Carry the spare lantern?{end_now}"
+
+msgctxt "MsgNorthroadLanternAccepted"
+msgid "11913"
+msgstr "Thank you. He'll see\nthat it goes to someone\nwho needs it.{end_wait}"
+
+msgctxt "MsgNorthroadLanternDeclined"
+msgid "11914"
+msgstr "I'll keep it here.\nSomeone will be along.{end_wait}"
+
+msgctxt "MsgNorthroadLanternReminder"
+msgid "11915"
+msgstr "The man on watch is\nnear the south road.{end_wait}"
+
+msgctxt "MsgNorthroadLanternDelivery"
+msgid "11916"
+msgstr "Ah, a spare lamp.\nI'll keep it ready.{page_break}The next traveler need\nnot leave in the dark.{end_wait}"
+
+msgctxt "MsgNorthroadLanternWatcherRepeat"
+msgid "11917"
+msgstr "The lamp is ready\nfor whoever needs it.{end_wait}"
+
+msgctxt "MsgNorthroadLanternTraveler"
+msgid "11918"
+msgstr "They even lend out lamps\nfor the road ahead.{page_break}I wish the rest of the\nroad were like this.{end_wait}"
+
+msgctxt "MsgNorthroadLanternFinished"
+msgid "11919"
+msgstr "One more lamp ready.\nThat's enough for now.{end_wait}"
+
+msgctxt "MsgNorthroadRefugeOffer"
+msgid "11920"
+msgstr "You're welcome to rest.\nWe don't charge people\nfor coming out of the cold.{end_wait}"
+
+msgctxt "MsgNorthroadRefugeChoice"
+msgid "11921"
+msgstr "Rest by the hearth?{end_now}"
+
+msgctxt "MsgNorthroadRefugeRested"
+msgid "11922"
+msgstr "The worst of the cold\nhas gone from your bones.\nTake care on the road.{end_wait}"
+
+msgctxt "MsgNorthroadRefugeDeclined"
+msgid "11923"
+msgstr "The fire will be here\nif you need it.{end_wait}"
