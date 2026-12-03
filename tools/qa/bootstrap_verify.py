@@ -27,7 +27,7 @@ def tools():
 def gitcheck():
     h = sh(['git', 'rev-parse', 'HEAD']).stdout.strip(); b = sh(['git', 'branch', '--show-current']).stdout.strip()
     rec('git HEAD', 'PASS' if re.fullmatch('[0-9a-f]{40}', h) else 'FAIL', f'{b or "(detached)"} @ {h}')
-    dirty = [l for l in sh(['git', 'status', '--porcelain', '--untracked-files=no']).stdout.splitlines() if '__pycache__' not in l]
+    dirty = sh(['git', 'status', '--porcelain', '--untracked-files=no']).stdout.splitlines()
     rec('git tracked files unmodified', 'PASS' if not dirty else 'FAIL', f'{len(dirty)} modified' if dirty else '')
     for l in sh(['git', 'submodule', 'status']).stdout.splitlines():
         ok = l[:1] not in ('-', '+', 'U'); name = l.split()[1]
@@ -39,8 +39,8 @@ def romsha():
     if not p.exists(): rec('rom.sha1', 'FAIL', 'missing'); return
     m = re.search(r'^([0-9a-f]{40})\s+out/tbs-en/tbs-en\.gba', p.read_text(), re.M); rec('rom.sha1 (tbs-en baseline)', 'PASS' if m else 'FAIL', m.group(1) if m else 'no tbs-en line')
 def gate(name, cmd):
-    if not (ROOT / cmd[1]).exists(): rec(name, 'SKIP', f'{cmd[1]} not in this tree'); return
-    r = sh([sys.executable] + cmd[1:], env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1')); rec(name, 'PASS' if r.returncode == 0 else 'FAIL', (r.stdout + r.stderr).strip().splitlines()[-1][:160] if r.returncode else '')
+    if not (ROOT / cmd[1]).exists(): rec(name, 'FAIL', f'required gate {cmd[1]} missing from this tree'); return
+    r = sh([sys.executable] + cmd[1:], env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1')); rec(name, 'PASS' if r.returncode == 0 else 'FAIL', ((r.stdout + r.stderr).strip().splitlines() or ['no output'])[-1][:160] if r.returncode else '')
 def build():
     for name, cmd in (('make bootstrap', ['make', 'bootstrap', 'CARGO=false']), ('make tbs-en', ['make', f'-j{os.cpu_count() or 2}', 'tbs-en', 'CARGO=false'])):
         t = time.time(); r = sh(cmd); rec(name, 'PASS' if r.returncode == 0 else 'FAIL', f'{time.time()-t:.0f}s' + ('' if r.returncode == 0 else ' ' + r.stderr[-200:]))
@@ -59,7 +59,7 @@ def build():
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--build', action='store_true'); ap.add_argument('--rom'); ap.add_argument('--json'); a = ap.parse_args()
     os.chdir(ROOT); tools(); head = gitcheck(); romsha()
-    gate('NULL-table lint', ['x', 'tools/qa/scene_null_table_lint.py', '.'])
+    gate('NULL-table lint', ['x', 'tools/ashfall_qa/scene_null_table_lint.py', 'games/tbs'])
     gate('flag registry tests', ['x', 'tools/ashfall_qa/test_flag_registry.py'])
     gate('allocation tests', ['x', 'tools/qa/test_alloc_manifest.py']); gate('allocation check', ['x', 'tools/qa/alloc_manifest.py', 'check', '.'])
     gate('effective catalogue (materialized)', ['x', 'tools/dark_story/verify_effective_catalogue.py']); gate('story contracts', ['x', 'tools/dark_story/check_story_contract.py'])
