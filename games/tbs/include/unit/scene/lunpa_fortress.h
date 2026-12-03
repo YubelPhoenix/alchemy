@@ -3,6 +3,8 @@
 
 #include "types.h"
 #include "scene_tables.h"
+// Shared by the fortress scripts and immutable ROM exit tables.
+enum { EXIT_THROWN_OUT = 60 };
 
 struct SceneEntrance;
 struct SceneExitRegion;
@@ -21,13 +23,13 @@ extern s32 gFirstPatrolRoute[];
 extern s32 gDonpaSleeps[];
 extern s32 gGroundFloorPatrolRoute[];
 extern s32 gHallPatrolRoute[];
-extern struct SceneEntrance gLunpaFortressGroundFloorEntrances[];
-extern struct SceneEntrance gLunpaFortressUpperFloorEntrances[];
-extern struct SceneEntrance gLunpaFortressCaveEntrances[];
-extern struct SceneEntrance gLunpaFortressEntrancesOther[];
-extern u32 gLunpaFortressExitsOther[];
-extern u32 gLunpaFortressUpperFloorExits[];
-extern u32 gLunpaFortressCaveAndToadonpaExits[];
+extern const struct SceneEntrance gLunpaFortressGroundFloorEntrances[];
+extern const struct SceneEntrance gLunpaFortressUpperFloorEntrances[];
+extern const struct SceneEntrance gLunpaFortressCaveEntrances[];
+extern const struct SceneEntrance gLunpaFortressEntrancesOther[];
+extern const u32 gLunpaFortressExitsOther[];
+extern const u32 gLunpaFortressUpperFloorExits[];
+extern const u32 gLunpaFortressCaveAndToadonpaExits[];
 extern struct ActorTemplate gLunpaFortressActorTemplatesOther[];
 extern struct ActorTemplate gLunpaFortressUnusedWestLunpaCaveActorTemplates[];
 extern struct ActorTemplate gLunpaFortressGroundFloorActorTemplates[];

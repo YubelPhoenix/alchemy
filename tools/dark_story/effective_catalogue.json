@@ -1,0 +1,12 @@
+{
+  "mode": "materialized",
+  "historical_null_id": 11347,
+  "overrides": {
+    "01638": {
+      "context": "MsgDjinnEffect",
+      "tsv": "Use gravity to hold a foe.",
+      "effective": "Stop a foe's next action."
+    }
+  },
+  "note": "Preserves the existing private compiled wording. The Djinn override predates Pass 215; review its current mechanical accuracy separately. Do not shift IDs or reapply raw dialogue generators."
+}

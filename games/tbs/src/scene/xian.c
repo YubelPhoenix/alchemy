@@ -149,7 +149,9 @@ enum XianActorId {
   /// hides (SPRITE_COLOR_HIDDEN): the player never sees them.
   /// ★ Named from the game: "Strange... I don't remember all these crates being
   /// up here before!" (MsgVaultVaultCutFree)
-  ACTOR_FIRST_CRATE
+  ACTOR_FIRST_CRATE,
+  ACTOR_WEYARD_KEGARE = ACTOR_FIRST_CRATE + 3,
+  ACTOR_WEYARD_RELIEF_CRATES
 };
 
 /// SPRITE_PUDDLE's animation once Frost has frozen it into ice.
@@ -324,11 +326,88 @@ const u32 *Xian_GetExits(void) { return gXian_Exits; }
 
 /// Once Xian has heard Hsu is trapped, ACTOR_MUSCULAR_MAN_ON_DISASTERS turns
 /// to face the party.
+// Optional early relief work: Kegare has independently offered to help
+// the orchard send supplies to Altin. Do not replace the native Xian puzzles.
+static s32 Xian_ReliefAvailable(void) {
+  return GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) &&
+      GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      !GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
+      !GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF);
+}
+
 const struct ActorTemplate *Xian_GetActorTemplates(void) {
+  s32 condition = Xian_ReliefAvailable() ? CONDITION_ALWAYS :
+      (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) ?
+       FLAG_WEYARD_KEGARE_XIAN_RELIEF : IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF));
+  gXian_ActorTemplates[ACTOR_WEYARD_KEGARE - ACTOR_FIRST_PLACED].condition = condition;
+  gXian_ActorTemplates[ACTOR_WEYARD_RELIEF_CRATES - ACTOR_FIRST_PLACED].condition = condition;
   if (GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) != 0)
     gXian_ActorTemplates[ACTOR_MUSCULAR_MAN_ON_DISASTERS - ACTOR_FIRST_PLACED]
         .talkFacing = TALK_FACING_PARTY;
   return gXian_ActorTemplates;
+}
+
+// The crate is moved using the native field mechanics; talking alone is
+// never enough. The flat eastward orchard lane is the loading area.
+static s32 Xian_ReliefCrateReady(void) {
+  struct Actor *crate = Actor_GetById(ACTOR_WEYARD_RELIEF_CRATES);
+  s32 column;
+  if (!crate) return 0;
+  column = crate->x.fixed >> 20;
+  return column >= 16 && column <= 18 && (crate->z.fixed >> 20) == 25;
+}
+
+static void Xian_TalkToReliefKegare(void) {
+  if (!Actor_GetById(ACTOR_WEYARD_KEGARE)) return;
+  if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
+    Event_Start();
+    Event_SetMessageId(MsgWeyardKegareXianRepeat);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+    Event_End();
+    return;
+  }
+  if (!Xian_ReliefAvailable() || !Actor_GetById(ACTOR_WEYARD_RELIEF_CRATES)) return;
+  Event_Start();
+  if (!Xian_ReliefCrateReady()) {
+    Event_SetMessageId(MsgWeyardKegareXianRequest);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+  } else {
+    Event_SetMessageId(MsgWeyardKegareXianReady);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+    Event_SetMessageId(MsgWeyardKegareXianIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardKegareXianAnswer);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+    GameFlag_Set(FLAG_WEYARD_KEGARE_XIAN_RELIEF);
+  }
+  Event_End();
+}
+
+// Preserve the original orchard woman's stage-specific dialogue and append
+// a material consequence only after the optional crate task was completed.
+static void Xian_TalkToReliefWorker(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) ?
+      MsgXianManyStrangeThingsHappenedAllAt : MsgXianThisIsTheMulberryOrchardWhen);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, 0);
+  Event_SetMessageId(MsgWeyardKegareXianWorker);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, 0);
+  Event_End();
+}
+
+// The silk worker acknowledges the prepared supplies in either native story
+// stage. Retain the original silk/road dialogue before the optional response.
+static void Xian_TalkToReliefSilkWorker(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) ?
+      MsgXianIWentToHelpMoveBoulders : MsgXianXianIsTheVillageOfKinu);
+  Event_ShowMessageAndWait(ACTOR_MAN_ON_KINU, 0);
+  Event_SetMessageId(MsgWeyardXianReliefSilkWorker);
+  Event_ShowMessageAndWait(ACTOR_MAN_ON_KINU, 0);
+  Event_End();
 }
 
 /// A villager in Xian asks whether the young warriors came through Mogall
@@ -843,6 +922,11 @@ s32 Xian_Initialize(void) {
     actor->priorityFlags = (actor->priorityFlags & ~ACTOR_PRIORITY_AUTOMATIC) |
                            ACTOR_PRIORITY_UNDERFOOT;
   }
+  // Unlike the hidden native crates, the relief stack is a physical object.
+  actor = Actor_GetById(ACTOR_WEYARD_RELIEF_CRATES);
+  if (actor) {
+    actor->collisionFlags = ACTOR_SOLID | ACTOR_PUSHABLE | ACTOR_BLOCKED_BY_SOLID;
+  }
   if (GameFlag_Get(FLAG_XIAN_STRIKE_SHOWN)) {
     Actor_SetPosition(ACTOR_KUNG_FU_STUDENT, PIXELS(146), PIXELS(312));
     Actor_ArmCallback(ACTOR_KUNG_FU_STUDENT, FACING_EAST, 0);
@@ -1061,6 +1145,10 @@ struct ActorTemplate gXian_ActorTemplates[] = {
         PIXELS(299), 0, PIXELS(222), FACING_WEST, TALK_FACING_PARTY, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
     { SPRITE_CRATE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(168), 0, PIXELS(280), FACING_WEST, TALK_FACING_PARTY, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+    { SPRITE_KEGARE, FLAG_WEYARD_KEGARE_XIAN_RELIEF, MOVEMENT_TYPE_STAND,
+        PIXELS(280), 0, PIXELS(392), FACING_SOUTHWEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_CRATES, FLAG_WEYARD_KEGARE_XIAN_RELIEF, MOVEMENT_TYPE_STAND,
+        PIXELS(232), 0, PIXELS(408), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1077,8 +1165,12 @@ struct Trigger gXian_Triggers[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 21, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_JumpOverSpilledWater) },
     { STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 2, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_JumpOverSpilledWater) },
     { STEP_TRIGGER_WALKING_INTO(FACING_SOUTH), 3, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_JumpOverSpilledWater) },
+    { TRIGGER_TALK, ACTOR_WEYARD_KEGARE, CONDITION_ALWAYS, EVENT(Xian_TalkToReliefKegare) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_WEYARD_RELIEF_CRATES, FLAG_WEYARD_KEGARE_XIAN_RELIEF, 0 },
+    { TRIGGER_TALK, ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(Xian_TalkToReliefWorker) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianThisIsXianTravelersAreWelcome) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_YOUNG_WARRIORS, FLAG_XIAN_HEARD_HSU_TRAPPED, EVENT(Xian_AskAboutYoungWarriors) },
+    { TRIGGER_TALK, ACTOR_MAN_ON_KINU, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(Xian_TalkToReliefSilkWorker) },
     { TRIGGER_TALK, ACTOR_MAN_ON_KINU, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianXianIsTheVillageOfKinu) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_ON_MARTIAL_ARTS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMartialArtsAreVeryPopularIn) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_ON_FEHS_SCHOOL, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianYouWarriorsShouldVisitMasterFehs) },
@@ -1108,6 +1200,7 @@ struct Trigger gXian_Triggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BOY_ON_SILK_CLOTHES, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianSilkIsShinyAndSmoothIt) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_KUNG_FU_STUDENT, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianBreakingTreesWithMyHandHurts) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MUSCULAR_MAN_ON_DISASTERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMasterFehSaidYahAndThen) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), MSGNO(MsgWeyardXianReliefOrchardThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianTheOrchardGivesTheVillageLife) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FEIZHI, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianGoingWestAloneIsVeryDangerous) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_CARRYING_WATER, CONDITION_ALWAYS, MSGNO(MsgXianIMustCarryWaterEveryDay) },

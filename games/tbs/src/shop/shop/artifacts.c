@@ -122,7 +122,7 @@ enum {
   SHOP_STOCK_COLUMNS = 33,
   /// Rows, by the stock row an event passes to Shop_Run; SHOP_STOCK_ROW_EMPTY
   /// stands in for a row out of range.
-  SHOP_STOCK_ROWS = 35
+  SHOP_STOCK_ROWS = 38
 };
 
 // clang-format off
@@ -302,6 +302,10 @@ static const s16 sStockTable[SHOP_STOCK_ROWS][SHOP_STOCK_COLUMNS] = {
         182, 183, 189, 186, 0, 0, 0, 0,
         0,
     },
+/* Append only to pinned native 33-column stock table. */
+    { 180, 187, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }, /* items */
+    { 16, 1, 31, 43, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 }, /* weapons */
+    { 89, 90, 75, 104, 118, 127, 136, 145, 156, 166, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2 }, /* armor */
 };
 // clang-format on
 
@@ -320,6 +324,9 @@ void ShopStock_AddArtifacts(s32 stockRow) {
   s32 artifactIndex;
   s32 initializedFlag;
 
+  /* Alderwatch rows have no local artifacts; do not allocate or write implicit flags. */
+  if (stockRow >= 35 && stockRow < 38)
+    return;
   initializedFlag = stockRow + FLAG_SHOP_ARTIFACTS_STOCKED;
   if (GameFlag_GetFar(initializedFlag) == 0) {
     GameFlag_SetFar(initializedFlag);

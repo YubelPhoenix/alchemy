@@ -168,6 +168,8 @@ gScene_MusicRules:
 	@ original piece (tools/music/compose_umbral_rift.py). MUS_ELEMENTAL_STARS (22) is the
 	@ fallback if it is ever withdrawn.
 	area_music 0x47, -1, -1, 12
+	@ Alderwatch — A Home Beyond Reach IV (area includes all eight village scenes).
+	area_music 0x48, -1, -1, 16
 	.2byte -1, -1, -1, 0	@ end
 
 	.global gArea_NameRules
@@ -302,6 +304,10 @@ gArea_NameRules:
 	area_name 70, -1, 107
 	@ Golden Sun: Ashfall: "Umbral Rift", in the spare debug entry PLOGV00.
 	area_name 0x47, -1, 111
+	.ifdef TBS_EDITION_EN
+	@ MsgAlderwatchAreaLabel (11320) minus MsgDebugEntryName (2459).
+	area_name 0x48, -1, 8861
+	.endif
 	.2byte -1, -1	@ end
 	.4byte -1
 	.2byte 0, 0	@ a row of zeros after the end

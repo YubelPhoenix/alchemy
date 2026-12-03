@@ -136,6 +136,8 @@ enum {
   /// Beside the black monolith near Vale, out of the Umbral Rift.
   WORLD_MAP_FROM_UMBRAL_RIFT = 98,
   WORLD_MAP_FROM_DEBUG = 99,
+  WORLD_MAP_FROM_ALDERWATCH = 100,
+  WORLD_MAP_FROM_NORTHROAD = 101,
 };
 /// SceneId_WorldMap's exits.
 enum {
@@ -222,6 +224,8 @@ enum {
   WORLD_MAP_TO_MIA_REUNITES = 114,
   /// Into the black monolith near Vale: the Umbral Rift's throne hall.
   WORLD_MAP_TO_UMBRAL_RIFT = 115,
+  WORLD_MAP_TO_ALDERWATCH = 116,
+  WORLD_MAP_TO_NORTHROAD = 117,
 };
 
 /// SceneId_ValeStormyNight's entrances.
@@ -1229,6 +1233,7 @@ enum {
 enum {
   BILIBIN_BARRICADE_FROM_WORLD_MAP_WEST = 1,
   BILIBIN_BARRICADE_FROM_WORLD_MAP_EAST = 2,
+  BILIBIN_BARRICADE_AFTER_ASH_AMBUSH = 3, ///< Victory return only.
 };
 /// SceneId_BilibinBarricade's exits.
 enum {
@@ -4557,12 +4562,14 @@ enum {
 enum {
   KALAY_TUNNEL_ENTRANCE_FROM_KALAY_TUNNEL_CAVE = 1,
   KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_NORTH = 2,
+  KALAY_TUNNEL_ENTRANCE_FROM_SURVEY_CAVERN = 3,
   KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_SOUTH = 10,
 };
 /// SceneId_KalayTunnelEntrance's exits.
 enum {
   KALAY_TUNNEL_ENTRANCE_TO_KALAY_TUNNEL_CAVE = 1,
   KALAY_TUNNEL_ENTRANCE_TO_WORLD_MAP_NORTH = 2,
+  KALAY_TUNNEL_ENTRANCE_TO_SURVEY_CAVERN = 3,
   KALAY_TUNNEL_ENTRANCE_TO_WORLD_MAP_SOUTH = 10,
 };
 

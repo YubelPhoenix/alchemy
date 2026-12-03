@@ -108,6 +108,7 @@
 #include "flags.h"
 #include "character_ids.h"
 #include "songs.h"
+#include "sarah_fight.h"
 
 /// The village's actors (Imil), numbering
 /// gImil_TownActorTemplates' rows, and
@@ -135,7 +136,9 @@ enum ImilVillageActorId {
   ACTOR_HIRED_THIEF_EAST,
   ACTOR_HIRED_THIEF_MIDDLE,
   ACTOR_THIEF_CHIEF,
-  ACTOR_FOURTH_THIEF
+  ACTOR_FOURTH_THIEF,
+  ACTOR_WEYARD_SARAH,
+  ACTOR_WEYARD_TRAVELER
 };
 
 /// The actors of the houses and the Sanctum (IceRooms), numbering
@@ -201,7 +204,8 @@ enum IceRoomsActorId {
   /// sprite.
   /// ★ Named from what the player sees: a wooden crate by the old couple's
   /// fireplace (its render)
-  ACTOR_CRATE
+  ACTOR_CRATE,
+  ACTOR_WEYARD_SHELTERED_TRAVELER
 };
 
 /// The village's own temporary flags, which last until the party leaves the
@@ -330,11 +334,27 @@ const u32 *Imil_GetExits(void) { return gImil_Exits; }
 /// Once Saturos is beaten at Mercury Lighthouse, the villagers are well again:
 /// inside, the sick old man is up and wandering, and the restaurant owner
 /// keeps facing the party after talking.
+// A distinct optional scene after Sarah's Vault encounter. Keep Mia's solo
+// sequence and the original epidemic/mercury progression untouched.
+static s32 Imil_SarahShelterAvailable(void) {
+  return GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) &&
+      !GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
+      !GameFlag_Get(FLAG_DARK_MIA_SOLO) &&
+      !GameFlag_Get(FLAG_DARK_MIA_THIEVES_ACTIVE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER);
+}
+
 const struct ActorTemplate *Imil_GetActorTemplates(void) {
   struct ActorTemplate *script;
 
   if (gSaveBlock.sceneId == ((s32)&SceneId_IceRooms)) {
     script = gImil_InteriorActorTemplates;
+    // Three party templates do not consume placed actor IDs. The new
+    // traveler is the last row, after the native crate (index 17).
+    script[17].condition = GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED) ?
+        FLAG_WEYARD_SARAH_TRAVELER_DEPARTED :
+        (GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER) ?
+         CONDITION_IN_VIEW : IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED));
     Scene_AssignViewFlags(script);
     if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
       // A byte view: written as script[row].talkFacing, the row's address is
@@ -354,6 +374,10 @@ const struct ActorTemplate *Imil_GetActorTemplates(void) {
   if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) != 0) {
     return gImil_TownActorTemplatesCured;
   }
+  gImil_TownActorTemplates[10].condition = Imil_SarahShelterAvailable() ?
+      CONDITION_ALWAYS : (GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER) ?
+          FLAG_WEYARD_SARAH_IMIL_SHELTER : IF_FLAG_SET(FLAG_WEYARD_SARAH_IMIL_SHELTER));
+  gImil_TownActorTemplates[11].condition = gImil_TownActorTemplates[10].condition;
   return gImil_TownActorTemplates;
 }
 
@@ -367,6 +391,71 @@ const struct Trigger *Imil_GetTriggers(void) {
     return gImil_InteriorTriggers;
   }
   return gImil_TownTriggers;
+}
+
+// Sarah has already secured a room for the stranded traveler. The scene
+// physically moves both actors through the inn door; the traveler later
+// occupies the upstairs room. The player never pays for Sarah's decision.
+static void Imil_SarahEscortTraveler(void) {
+  if (!Imil_SarahShelterAvailable() ||
+      !Actor_GetById(ACTOR_WEYARD_SARAH) ||
+      !Actor_GetById(ACTOR_WEYARD_TRAVELER)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_WEYARD_SARAH, ACTOR_WEYARD_TRAVELER, 0);
+  Actor_FaceActor(ACTOR_WEYARD_TRAVELER, ACTOR_WEYARD_SARAH, 0);
+  SARAH_SAYS(ACTOR_WEYARD_SARAH | SPEAKER_WINDOW_ABOVE, MsgWeyardSarahImilRoom);
+  Event_SetMessageId(MsgWeyardSarahImilTraveler);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_TRAVELER | SPEAKER_WINDOW_ABOVE, 0);
+  SARAH_SAYS(ACTOR_WEYARD_SARAH | SPEAKER_WINDOW_ABOVE, MsgWeyardSarahImilAnswer);
+  // Keep the party clear of the eastern loading lane and frame the doorway.
+  FieldCamera_MoveTo(PIXELS(416), 0, PIXELS(416), 1);
+  Actor_SetSpeed(ACTOR_WEYARD_SARAH, PIXELS(1), PIXELS(1)/4);
+  Actor_SetSpeed(ACTOR_WEYARD_TRAVELER, PIXELS(1), PIXELS(1)/4);
+  Actor_WalkToAndWait(ACTOR_WEYARD_SARAH, 408, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_TRAVELER, 424, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_SARAH, 424, 400);
+  // Exact native Imil inn door animation, followed by the original closed
+  // 2x2 metatile image from (37,43), verified in map_051/map.txt.
+  Sound_PlaySong(SE_DOOR_OPEN);
+  MapGrid_PlayMetatileCopySequence(gImil_InnDoorSteps, 57, 22);
+  Actor_CenterAndWalk(ACTOR_WEYARD_SARAH, 3, -16);
+  Event_WaitFrames(20);
+  Actor_ReleaseById(ACTOR_WEYARD_SARAH);
+  Actor_CenterAndWalk(ACTOR_WEYARD_TRAVELER, 3, -24);
+  Event_WaitFrames(28);
+  Actor_ReleaseById(ACTOR_WEYARD_TRAVELER);
+  MapGrid_CopyCellsTo(37, 43, 57, 22, 2, 2);
+  GameFlag_Set(FLAG_WEYARD_SARAH_IMIL_SHELTER);
+  // Prevent an in-scene respawn from replaying the event before reentry.
+  gImil_TownActorTemplates[10].condition = FLAG_WEYARD_SARAH_IMIL_SHELTER;
+  gImil_TownActorTemplates[11].condition = FLAG_WEYARD_SARAH_IMIL_SHELTER;
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  Event_End();
+}
+
+// After the epidemic, the man Sarah sheltered is well enough to travel.
+// Acceptance sends him on his own journey; it does not add a party member.
+static void Imil_TravelerHome(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_IMIL_SHELTER) ||
+      !GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED) ||
+      !Actor_GetById(ACTOR_WEYARD_SHELTERED_TRAVELER)) return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardSarahTravelerRequest);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_SHELTERED_TRAVELER, 0);
+  Event_SetMessageId(MsgWeyardSarahTravelerChoice);
+  FieldMessage_ShowAtActor(ACTOR_WEYARD_SHELTERED_TRAVELER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Event_SetMessageId(MsgWeyardSarahTravelerAccept);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SHELTERED_TRAVELER, 0);
+    // Leave the room naturally on the next scene entry, rather than vanish
+    // immediately from the player's view. Guard the same-session repeat.
+    GameFlag_Set(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED);
+  } else {
+    Event_SetMessageId(MsgWeyardSarahTravelerDecline);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_SHELTERED_TRAVELER, 0);
+  }
+  Event_End();
 }
 
 /// In Imil, until Saturos is beaten at Mercury Lighthouse: the freezing young
@@ -2056,6 +2145,10 @@ struct ActorTemplate gImil_TownActorTemplates[] = {
         PIXELS(8), 0, PIXELS(8), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { ACTOR_MIA, IF_FLAG_SET(FLAG_DARK_MIA_SOLO), MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_SARAH, FLAG_WEYARD_SARAH_IMIL_SHELTER, MOVEMENT_TYPE_STAND,
+        PIXELS(392), 0, PIXELS(424), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_MAN_WITH_DARK_HAIR, FLAG_WEYARD_SARAH_IMIL_SHELTER, MOVEMENT_TYPE_STAND,
+        PIXELS(424), 0, PIXELS(424), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2106,10 +2199,14 @@ struct ActorTemplate gImil_InteriorActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_CRATE, 0x0, MOVEMENT_TYPE_RESET_ACTION,
         PIXELS(192), 0, PIXELS(124), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MAN_WITH_DARK_HAIR, IF_FLAG_SET(FLAG_WEYARD_SARAH_IMIL_SHELTER), MOVEMENT_TYPE_STAND,
+        PIXELS(552), 0, PIXELS(840), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
 struct Trigger gImil_TownTriggers[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_SARAH, FLAG_WEYARD_SARAH_IMIL_SHELTER, EVENT(Imil_SarahEscortTraveler) },
+    { TRIGGER_TALK, ACTOR_WEYARD_TRAVELER, FLAG_WEYARD_SARAH_IMIL_SHELTER, EVENT(Imil_SarahEscortTraveler) },
     { TRIGGER_EXIT, 60, CONDITION_ALWAYS, IMIL_TO_WORLD_MAP_SOUTH },
     { TRIGGER_EXIT, 61, CONDITION_ALWAYS, IMIL_TO_WORLD_MAP_NORTH },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_SNOWMAN, FLAG_IMIL_NO_FOOTPRINTS, EVENT(Imil_PlaceMovedSnowman) },
@@ -2139,6 +2236,11 @@ struct Trigger gImil_TownTriggers[] = {
 };
 
 struct Trigger gImil_InteriorTriggers[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_TRAVELER_DEPARTED), MSGNO(MsgWeyardSarahTravelerLeaving) },
+    { TRIGGER_TALK, ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), EVENT(Imil_TravelerHome) },
+    { TRIGGER_TALK, ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_IMIL_SHELTER), MSGNO(MsgWeyardSarahImilSheltered) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_SATUROS_BEATEN_AT_MERCURY), MSGNO(MsgWeyardSarahTravelerThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_SHELTERED_TRAVELER, IF_FLAG_SET(FLAG_WEYARD_SARAH_IMIL_SHELTER), MSGNO(MsgWeyardSarahImilShelteredThought) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN, FLAG_IMIL_MIA_SENT_FOR, MSGNO(MsgImilTheresBeenAnEpidemicGoingAround) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN, FLAG_IMIL_MET_MIA, MSGNO(MsgImilGetMiaHurry) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN, FLAG_SATUROS_BEATEN_AT_MERCURY, EVENT(Imil_TalkToOldWoman) },

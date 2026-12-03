@@ -242,7 +242,9 @@ enum {
   ACTOR_FIRST_GUARD = 8,
   /// ★ Named from the game: "Some of the rooms in the palace are available
   /// to Colosso entrants." (MsgBabiPalaceSomeOfTheRoomsInThe)
-  ACTOR_SECOND_GUARD = 9
+  ACTOR_SECOND_GUARD = 9,
+  ACTOR_COURTYARD_AJA = 10,
+  ACTOR_COURTYARD_QUARTERMASTER = 11
 };
 
 /// The attendant has led the party to the beds; talking again sends the
@@ -344,8 +346,12 @@ const u32 *BabiPalace_GetExits(void) { return gBabiPalace_Exits; }
 
 /// Returns the actor templates for the scene and the story: before Babi's
 /// rescue, during the finals or after Colosso.
+static struct ActorTemplate sWeyardPalaceOutsideDeparted[];
+
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_BabiPalaceEntrance) {
+    if (GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) && GameFlag_Get(FLAG_COLOSSO_OVER))
+      return sWeyardPalaceOutsideDeparted;
     return gBabiPalace_OutsideActorTemplates;
   }
   if (GameFlag_Get(FLAG_COLOSSO_OVER) != 0) {
@@ -2440,6 +2446,32 @@ static void BabiPalace_ExamineWell(void) {
   Event_End();
 }
 
+// The supply arrangement is independent of Babi's audience and Iodem's route.
+// Only the witnessed conversation is recorded; it never gates the main story.
+static void BabiPalace_WitnessAjaSupply(void) {
+  Event_Start();
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_COURTYARD_QUARTERMASTER, 0);
+  Actor_FaceActor(ACTOR_COURTYARD_QUARTERMASTER, ACTOR_COURTYARD_AJA, 0);
+  Event_SetMessageId(MsgWeyardAjaPalaceQuartermaster01);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER, 0);
+  Event_SetMessageId(MsgWeyardAjaPalaceAja01);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA, 0);
+  Event_SetMessageId(MsgWeyardAjaPalaceQuartermaster02);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER, 0);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAjaPalaceIsaac01);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAjaPalaceAja02);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA, 0);
+  Actor_FaceActor(ACTOR_COURTYARD_AJA, ACTOR_COURTYARD_QUARTERMASTER, 0);
+  Event_SetMessageId(MsgWeyardAjaPalaceQuartermaster03);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_QUARTERMASTER, 0);
+  Event_SetMessageId(MsgWeyardAjaPalaceAja03);
+  Event_ShowMessageAndWait(ACTOR_COURTYARD_AJA, 0);
+  GameFlag_Set(FLAG_WEYARD_AJA_SUPPLY_WITNESSED);
+  Event_End();
+}
+
 /// Returns the triggers for the scene and the story, as for the actor
 /// templates.
 const struct Trigger *Scene_GetTriggers(void) {
@@ -2678,6 +2710,22 @@ struct ActorTemplate gBabiPalace_OutsideActorTemplates[] = {
         PIXELS(232), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
     { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(168), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_ALDERWATCH_AJA, IF_FLAG_SET(FLAG_COLOSSO_OVER), MOVEMENT_TYPE_STAND,
+        PIXELS(240), 0, PIXELS(408), FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_SOLDIER, IF_FLAG_SET(FLAG_COLOSSO_OVER), MOVEMENT_TYPE_STAND,
+        PIXELS(240), 0, PIXELS(384), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END },
+};
+
+static struct ActorTemplate sWeyardPalaceOutsideDeparted[] = {
+    { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(232), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(168), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_ALDERWATCH_AJA, FLAG_BABI_SPOKE_AFTER_COLOSSO, MOVEMENT_TYPE_STAND,
+        PIXELS(240), 0, PIXELS(408), FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(240), 0, PIXELS(384), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -3030,6 +3078,16 @@ struct Trigger gBabiPalace_OutsideTriggersFinals[] = {
 };
 
 struct Trigger gBabiPalace_OutsideTriggersAfterColosso[] = {
+    { TRIGGER_TALK, ACTOR_COURTYARD_QUARTERMASTER, IF_FLAG_SET(FLAG_BABI_SPOKE_AFTER_COLOSSO), MSGNO(MsgWeyardPalaceQuartermasterDeparted) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COURTYARD_QUARTERMASTER, IF_FLAG_SET(FLAG_BABI_SPOKE_AFTER_COLOSSO), MSGNO(MsgWeyardPalaceQuartermasterDepartedThought) },
+    { TRIGGER_TALK, ACTOR_COURTYARD_AJA, FLAG_WEYARD_AJA_SUPPLY_WITNESSED, EVENT(BabiPalace_WitnessAjaSupply) },
+    { TRIGGER_TALK, ACTOR_COURTYARD_QUARTERMASTER, FLAG_WEYARD_AJA_SUPPLY_WITNESSED, EVENT(BabiPalace_WitnessAjaSupply) },
+    { TRIGGER_TALK, ACTOR_COURTYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaPalaceAjaAfter) },
+    { TRIGGER_TALK, ACTOR_COURTYARD_QUARTERMASTER, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaPalaceQuartermasterAfter) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COURTYARD_AJA, FLAG_WEYARD_AJA_SUPPLY_WITNESSED, MSGNO(MsgWeyardAjaPalaceAjaThoughtBefore) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COURTYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaPalaceAjaThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COURTYARD_QUARTERMASTER, FLAG_WEYARD_AJA_SUPPLY_WITNESSED, MSGNO(MsgWeyardAjaPalaceQuartermasterThoughtBefore) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COURTYARD_QUARTERMASTER, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaPalaceQuartermasterThoughtAfter) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, BABI_PALACE_ENTRANCE_TO_TOLBI },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), BABI_PALACE_ENTRANCE_TO_BABI_PALACE, CONDITION_ALWAYS, EVENT(BabiPalace_LeaveThroughAnimatedDoor) },
     { TRIGGER_TALK, ACTOR_FIRST_GUARD, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceIveLostAllMyEnthusiasmSince) },

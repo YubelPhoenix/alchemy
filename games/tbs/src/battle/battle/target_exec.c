@@ -453,6 +453,12 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           amount = hp - 1;
         }
       }
+      // Both solo encounters share these attacks. Ease outgoing HP damage
+      // by 10% in the Vale superboss too; keep the campaign's existing rate.
+      // The separate Umbral Rift encounter and scripted brink clamp are unchanged.
+      if (IS_MYSTERY_SOLO_ID(actor->id) &&
+          IS_PARTY_UNIT(targetId) && amount > 1)
+        amount -= amount / 10;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
       // The flinch, then "<target> takes <amount> damage"; a fall queues the
@@ -690,6 +696,12 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           amount = newHp;
         }
       }
+      // Both solo encounters share these attacks. Ease outgoing HP damage
+      // by 10% in the Vale superboss too; keep the campaign's existing rate.
+      // The separate Umbral Rift encounter and scripted brink clamp are unchanged.
+      if (IS_MYSTERY_SOLO_ID(actor->id) &&
+          IS_PARTY_UNIT(targetId) && amount > 1)
+        amount -= amount / 10;
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, newHp, amount);
       BattlePlayback_Push(PLAYBACK_HIT, targetId);

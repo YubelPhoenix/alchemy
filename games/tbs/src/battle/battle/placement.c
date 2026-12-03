@@ -2,6 +2,7 @@
 /// Battle objects made and placed on the battlefield.
 // Part of battle.c.
 
+#include "heart_campaign.h"
 #include "../battle_internal.h"
 
 /// Isaac and Garet hold a Machete with sprites of their own.
@@ -94,6 +95,7 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   // "???" is drawn shorter than Heart; stand her at Heart's height in both the
   // Vale fight (row 164) and the Umbral Rift.
   case ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER:
+  case ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_CAMPAIGN:
   case ENEMY_RIFT_MYSTERY_LEADER:
     actor->scale = 0x12666;
     break;
@@ -321,6 +323,7 @@ void BattlePlacement_LayoutEnemies(u16 *actorIds, s32 count, s32 *xPositions,
     // is not small and far off beside it.
     if (!IS_PLACEHOLDER_ID(actorIds[index]) &&
         (Unit_GetFar(actorIds[index])->id == 109 ||
+         Unit_GetFar(actorIds[index])->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN ||
          Unit_GetFar(actorIds[index])->id == ENEMY_RIFT_MYSTERY_LEADER ||
          Unit_GetFar(actorIds[index])->id == ENEMY_ID_FIRST + 165 ||  // Rift Heart
          Unit_GetFar(actorIds[index])->id == ENEMY_ID_FIRST + 166 ||  // Karis

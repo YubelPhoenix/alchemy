@@ -225,3 +225,23 @@ Monster_WraithSprites:
 	.global Monster_MenardiAtroposSprites
 Monster_MenardiAtroposSprites:
 	.incbin "games/tbs/src/graphics/monster/menardi_atropos.frames.lz"
+	.balign 4, 0
+	.global Monster_AjaSprites
+Monster_AjaSprites:
+	.incbin "games/tbs/src/graphics/monster/aja.frames.lz"
+	.balign 4, 0
+	.global Monster_AjaHdSprites0
+Monster_AjaHdSprites0:
+	.incbin "games/tbs/src/graphics/monster/ajahd_0.frames.lz"
+	.balign 4, 0
+	.global Monster_AjaHdSprites1
+Monster_AjaHdSprites1:
+	.incbin "games/tbs/src/graphics/monster/ajahd_1.frames.lz"
+	.balign 4, 0
+	.global Monster_AjaHdSprites2
+Monster_AjaHdSprites2:
+	.incbin "games/tbs/src/graphics/monster/ajahd_2.frames.lz"
+	.balign 4, 0
+	.global Monster_AjaHdSprites3
+Monster_AjaHdSprites3:
+	.incbin "games/tbs/src/graphics/monster/ajahd_3.frames.lz"

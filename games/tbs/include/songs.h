@@ -62,10 +62,14 @@
 /// Field music of the Umbral Rift (Golden Sun: Ashfall): an original piece,
 /// tools/music/compose_umbral_rift.py.
 #define MUS_UMBRAL_RIFT 12
-/// Ashfall: Heart's optional Suhalla Desert battle.
+/// Ashfall: Heart's optional Suhalla Desert battle (The Heart of Calamity).
 #define MUS_ASHFALL_HEART 13
-/// Ashfall: the optional "???" battle outside Venus Lighthouse.
+/// Ashfall: the optional "???" battle outside Venus Lighthouse (The Empyrean Requiem).
 #define MUS_ASHFALL_MYSTERY 14
+/// Aja's regular Yatagarasu battle theme (moved from 13 so Heart/??? keep main's slots).
+#define MUS_AJA_BATTLE 15
+/// Alderwatch field theme: A Home Beyond Reach IV (moved from 14). 17-18 stay reserved.
+#define MUS_ALDERWATCH_V4 16
 /// a song with no tracks: silence
 #define MUS_SILENCE 19
 /// Field music of Sol Sanctum until the eruption (FLAG_SOL_SANCTUM_ERUPTED).

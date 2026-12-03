@@ -459,6 +459,11 @@ static void Vault_ShowStandingActorMessage(s32 actorId) {
   Import_ActorSetAnimation(actorId, ANIM_STAND);
   Vault_FaceActorAndWait(actorId, ACTOR_PARTY_LEADER, 2);
   Event_ShowMessageAndWait(actorId, 0);
+  if (actorId == ACTOR_WOMAN_ON_STEALING &&
+      GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT)) {
+    Event_SetMessageId(MsgWeyardVaultSarahWitness);
+    Event_ShowMessageAndWait(actorId, 0);
+  }
   Event_End();
 }
 

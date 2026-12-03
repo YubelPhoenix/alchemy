@@ -2,6 +2,7 @@
 /// The enemies' battle sprite table, gBattleSprites.
 // Part of battle.c.
 
+#include "heart_campaign.h"
 #include "../battle_internal.h"
 
 /// Returns the class's defeat-sound kind, 0 to 4, or -1 for none; a fallen
@@ -17,7 +18,7 @@ u32 BattleSprite_GetDefeatSound(s32 index) {
 }
 
 /// The last class with a row in gBattleSprites (battle_sprites.c).
-#define ENEMY_CLASS_LAST 175
+#define ENEMY_CLASS_LAST (ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM)
 
 /// Returns the class's battle sprite, row 0's for a class out of range.
 /// Called by BattleObject_Make and EnemySprite_LoadIntoSlots.

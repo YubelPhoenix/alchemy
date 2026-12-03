@@ -175,7 +175,9 @@ enum TolbiDocksActorId {
   ACTOR_FIRST_CRATES,
   /// ★ Named from what the player sees: the second stack of wooden crates
   /// (its render)
-  ACTOR_SECOND_CRATES
+  ACTOR_SECOND_CRATES,
+  ACTOR_DOCKS_AJA,
+  ACTOR_DOCKS_MERCHANT
 };
 
 /// Tolbi Docks once the Colosso Tour's passengers are stranded there: the rows
@@ -210,7 +212,8 @@ enum TolbiDocksStrandedActorId {
   /// would turn out like this, we wouldn't have come."
   /// ★ Named from the game: "Sigh. If I knew it would turn out like this"
   /// (MsgKalayTolbiDocksSighIfIKnewItWould)
-  ACTOR_SIGHING_PASSENGER
+  ACTOR_SIGHING_PASSENGER,
+  ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO
 };
 
 /// The people of the two dock rooms, numbering the rows of
@@ -318,6 +321,10 @@ const struct ActorTemplate *KalayTolbiDocks_GetActorTemplates(void) {
     if (GameFlag_Get(FLAG_COLOSSO_OVER) != 0) {
       return gKalayTolbiDocks_TolbiActorTemplatesStranded;
     }
+    gKalayTolbiDocks_TolbiActorTemplates[ACTOR_DOCKS_AJA - ACTOR_FIRST_PLACED].condition =
+        GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED)
+            ? FLAG_WEYARD_AJA_DOCKS_WITNESSED
+            : IF_FLAG_SET(FLAG_TOLBI_SHIP_REACHED_TOLBI);
     return gKalayTolbiDocks_TolbiActorTemplates;
   }
 
@@ -777,6 +784,40 @@ static void KalayTolbiDocks_PrepareTolbiDocks(void) {
   }
 }
 
+// The signed agreement already exists when the party reaches Tolbi.
+// The witness event is one-shot; Aja leaves the docks on a later visit.
+static void KalayTolbiDocks_TalkToAja(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_TolbiDocks ||
+      !GameFlag_Get(FLAG_TOLBI_SHIP_REACHED_TOLBI) ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) ||
+      !Actor_GetById(ACTOR_DOCKS_AJA) || !Actor_GetById(ACTOR_DOCKS_MERCHANT)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_MERCHANT, 0);
+  Actor_FaceActor(ACTOR_DOCKS_MERCHANT, ACTOR_DOCKS_AJA, 0);
+  Event_SetMessageId(MsgWeyardAjaTolbiMerchant01);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  Event_SetMessageId(MsgWeyardAjaTolbiAja01);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  if (GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE)) {
+    Event_SetMessageId(MsgWeyardAjaTolbiIsaacKnown);
+  } else {
+    Event_SetMessageId(MsgWeyardAjaTolbiIsaacUnknown);
+  }
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAjaTolbiAja02);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Event_SetMessageId(MsgWeyardAjaTolbiMerchant02);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  Event_SetMessageId(MsgWeyardAjaTolbiAja03);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Event_SetMessageId(MsgWeyardAjaDockFinalOrder);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Actor_SetAnimationAndWait(ACTOR_DOCKS_MERCHANT, ANIM_NOD);
+  GameFlag_Set(FLAG_WEYARD_AJA_DOCKS_WITNESSED);
+  Event_End();
+}
+
 /// The rooms at the docks open with a window transition and no area
 /// name.
 static void KalayTolbiDocks_PrepareInterior(void) {
@@ -1220,6 +1261,10 @@ struct ActorTemplate gKalayTolbiDocks_TolbiActorTemplates[] = {
         PIXELS(136), 0, PIXELS(190), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_CRATES, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(152), 0, PIXELS(190), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_ALDERWATCH_AJA, IF_FLAG_SET(FLAG_TOLBI_SHIP_REACHED_TOLBI), MOVEMENT_TYPE_STAND,
+        PIXELS(160), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MAN_CARRYING_A_PACK, IF_FLAG_SET(FLAG_TOLBI_SHIP_REACHED_TOLBI), MOVEMENT_TYPE_STAND,
+        PIXELS(136), 0, PIXELS(248), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1244,6 +1289,8 @@ struct ActorTemplate gKalayTolbiDocks_TolbiActorTemplatesStranded[] = {
         PIXELS(280), 0, PIXELS(288), FACING_WEST, TALK_FACING_KEEP, 0 },
     { SPRITE_OLD_MAN_WITH_CANE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(280), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    { SPRITE_MAN_CARRYING_A_PACK, IF_FLAG_SET(FLAG_TOLBI_SHIP_REACHED_TOLBI), MOVEMENT_TYPE_STAND,
+        PIXELS(136), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1383,16 +1430,65 @@ struct Trigger gKalayTolbiDocks_KalayTriggersShipGone[] = {
     { TRIGGERS_END },
 };
 
+// Same green-bandana sailor occupies this actor ID in both Tolbi rosters.
+static void KalayTolbiDocks_SarahListWitness(void) {
+  if (!Actor_GetById(ACTOR_MAN_DONE_SAILING)) return;
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_COLOSSO_OVER) ?
+      MsgKalayTolbiDocksHangingAroundHereLikeThisAnd :
+      MsgKalayTolbiDocksSighIThinkWereDoneSailing);
+  Event_ShowMessageAndWait(ACTOR_MAN_DONE_SAILING, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_LIST_VERIFIED)) {
+    Event_SetMessageId(MsgWeyardSarahListDocksRepeat);
+    Event_ShowMessageAndWait(ACTOR_MAN_DONE_SAILING, 0);
+  } else {
+    Event_SetMessageId(MsgWeyardSarahListDocksIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardSarahListDocksAnswer);
+    Event_ShowMessageAndWait(ACTOR_MAN_DONE_SAILING, 0);
+    Event_SetMessageId(MsgWeyardSarahListDocksPromise);
+    Event_ShowMessageAndWait(ACTOR_MAN_DONE_SAILING, 0);
+    GameFlag_Set(FLAG_WEYARD_SARAH_LIST_VERIFIED);
+  }
+  Event_End();
+}
+
+static void KalayTolbiDocks_TalkToTourWatcherAfterList(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalayTolbiDocksItsBeenQuiteSomeTimeSince);
+  Event_ShowMessageAndWait(ACTOR_MAN_ON_THE_TOUR_LONG_GONE, 0);
+  Event_SetMessageId(MsgWeyardTolbiListTourWatcher);
+  Event_ShowMessageAndWait(ACTOR_MAN_ON_THE_TOUR_LONG_GONE, 0);
+  Event_End();
+}
+
+static void KalayTolbiDocks_TalkToStrandedWomanAfterList(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalayTolbiDocksSighIWonderWhenWellBe);
+  Event_ShowMessageAndWait(ACTOR_STRANDED_WOMAN, 0);
+  Event_SetMessageId(MsgWeyardTolbiListStrandedWoman);
+  Event_ShowMessageAndWait(ACTOR_STRANDED_WOMAN, 0);
+  Event_End();
+}
+
 struct Trigger gKalayTolbiDocks_TolbiTriggers[] = {
+    { TRIGGER_TALK, ACTOR_DOCKS_AJA, FLAG_WEYARD_AJA_DOCKS_WITNESSED, EVENT(KalayTolbiDocks_TalkToAja) },
+    { TRIGGER_TALK, ACTOR_DOCKS_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaDockRepeat) },
+    { TRIGGER_TALK, ACTOR_DOCKS_MERCHANT, IF_FLAG_SET(FLAG_WEYARD_AJA_DOCKS_WITNESSED), MSGNO(MsgWeyardAjaDockMerchantAfter) },
+    { TRIGGER_TALK, ACTOR_DOCKS_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiMerchantTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOCKS_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiAjaThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOCKS_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiMerchantThought) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, TOLBI_DOCKS_TO_WORLD_MAP },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, TOLBI_DOCKS_TO_TOLBI_SHIP_DECK },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 10, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_OpenDoorAndLeave) },
     { TRIGGER_STEP, 20, FLAG_TOLBI_DOCKS_ARRIVALS_GREETED, EVENT(KalayTolbiDocks_GreetArrivals) },
     { TRIGGER_TALK, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_AskAboutRoughCrossing) },
+    { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_REQUEST), EVENT(KalayTolbiDocks_SarahListWitness) },
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksSighIThinkWereDoneSailing) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_ASKING_IF_SEASICK, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_AskAboutSeasickTourists) },
     { TRIGGER_TALK, ACTOR_WAITING_DAUGHTER, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_TalkToWaitingDaughter) },
     { TRIGGER_TALK, ACTOR_WOMAN_POINTING_WEST, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksIfYoureGoingToTolbiKeep) },
+    { TRIGGER_TALK, ACTOR_MAN_ON_THE_TOUR_LONG_GONE, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_VERIFIED), EVENT(KalayTolbiDocks_TalkToTourWatcherAfterList) },
     { TRIGGER_TALK, ACTOR_MAN_ON_THE_TOUR_LONG_GONE, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksItsBeenQuiteSomeTimeSince) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WAITING_DAUGHTER, IF_FLAG_SET(FLAG_TOLBI_DOCKS_MESSAGE_DELIVERED), MSGNO(MsgKalayTolbiDocksItWasAHardCrossingVery) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), PSYNERGY_EVENT_PLAYS_CAST | ACTOR_WAITING_DAUGHTER, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_TalkToWaitingDaughter) },
@@ -1400,6 +1496,7 @@ struct Trigger gKalayTolbiDocks_TolbiTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_POINTING_WEST, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksIGetTheFeelingThatIt) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_THE_TOUR_LONG_GONE, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksYouCrossedTheSeaJustFor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksIGuessWeWontBeSeeing) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_VERIFIED), MSGNO(MsgWeyardSarahListDocksThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_DONE_SAILING, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksIThinkThatMissingShipMust) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_FIRST_CRATES, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_UpdateCrateCells) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_SECOND_CRATES, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_UpdateCrateCells) },
@@ -1409,16 +1506,21 @@ struct Trigger gKalayTolbiDocks_TolbiTriggers[] = {
 };
 
 struct Trigger gKalayTolbiDocks_TolbiTriggersStranded[] = {
+    { TRIGGER_TALK, ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiMerchantAfter) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiMerchantAfterThought) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, TOLBI_DOCKS_TO_WORLD_MAP },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, TOLBI_DOCKS_TO_TOLBI_SHIP_DECK },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 10, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_OpenDoorAndLeave) },
     { TRIGGER_STEP, 50, FLAG_TOLBI_DOCKS_TOUR_GROUP_BLAMED, EVENT(KalayTolbiDocks_PassengersConfrontTourGuide) },
     { TRIGGER_TALK, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksThereAreManyHereWhoWant) },
+    { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_REQUEST), EVENT(KalayTolbiDocks_SarahListWitness) },
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksHangingAroundHereLikeThisAnd) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksIfBothTheCaptainAndKaja) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_VERIFIED), MSGNO(MsgWeyardSarahListDocksThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_DONE_SAILING, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksIfKajaAndTheOthersSay) },
     { TRIGGER_TALK, ACTOR_SECOND_TOUR_GUIDE, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksTourGroupsShouldTakeCareOf) },
     { TRIGGER_TALK, ACTOR_ANGRY_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksToHeckWithYouImStaying) },
+    { TRIGGER_TALK, ACTOR_STRANDED_WOMAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_VERIFIED), EVENT(KalayTolbiDocks_TalkToStrandedWomanAfterList) },
     { TRIGGER_TALK, ACTOR_STRANDED_WOMAN, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksSighIWonderWhenWellBe) },
     { TRIGGER_TALK, ACTOR_TOUR_GUIDE, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksWellBeCountingOnYouIf) },
     { TRIGGER_TALK, ACTOR_BODYGUARD, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksAsLongAsWereStuckHere) },

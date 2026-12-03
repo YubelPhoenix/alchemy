@@ -2,6 +2,7 @@
 /// The party's units and their stats, a new game, the prologue, HP and PP.
 // Part of game.c.
 
+#include "heart_campaign.h"
 #include "../game_internal.h"
 
 /// The running totals Unit_Calculate builds a unit's stats in. Each call takes
@@ -111,9 +112,10 @@ const u8 *Enemy_GetDefinition(s32 selector) {
   // BUG: the table has 165 rows, but only rows past 249 are refused, so 165 to
   // 249 read the tables after it. BattleUnit_Set refuses them itself.
 #ifdef BUGFIX
-  if (recordIndex > 164U && recordIndex != ENEMY_ROW_MENARDI_ATROPOS) {
+  if (recordIndex > 164U && recordIndex != ENEMY_ROW_MENARDI_ATROPOS &&
+      recordIndex != ENEMY_ROW_AJA && recordIndex != ENEMY_ROW_HEART_CAMPAIGN && recordIndex != ENEMY_ROW_KEGARE_CAMPAIGN && recordIndex != ENEMY_ROW_MYSTERY_CAMPAIGN && recordIndex != ENEMY_ROW_SURVEY_GOLEM) {
 #else
-  if (recordIndex > 0xF9U) {
+  if (recordIndex > ENEMY_ROW_SURVEY_GOLEM) {
 #endif
     recordIndex = 0;
   }

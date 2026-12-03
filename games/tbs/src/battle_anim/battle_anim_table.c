@@ -692,6 +692,14 @@ BattleAnimHandler gBattleAnim_Handlers[BATTLE_ANIM_COUNT - 1] = {
     [BATTLE_ANIM_STERNBRECHER - 1] =
         BattleAnim_RunSternbrecher, // perfecti.c: EX Sternbrecher
     [BATTLE_ANIM_P_STORM - 1] = BattleAnim_RunPStorm, // perfecti.c: P-Storm
+    [BATTLE_ANIM_AJA_WIND_BREAK - 1] = BattleAnim_RunAjaWindBreak,
+    [BATTLE_ANIM_AJA_DARK_CLAW - 1] = BattleAnim_RunAjaDarkClaw,
+    [BATTLE_ANIM_AJA_FLAME_FINISHER - 1] = BattleAnim_RunAjaFlameFinisher,
+    [BATTLE_ANIM_AJA_FIRE_SLASH_2 - 1] = BattleAnim_RunAjaFireSlash2,
+    [BATTLE_ANIM_AJA_SHOCKWAVE - 1] = BattleAnim_RunAjaShockwave,
+    [BATTLE_ANIM_AJA_TORNADO_SLASHER - 1] = BattleAnim_RunAjaTornadoSlasher,
+    [BATTLE_ANIM_AJA_WIND_ARC - 1] = BattleAnim_RunAjaScopedSword,
+    [BATTLE_ANIM_AJA_FLARE_COMBO - 1] = BattleAnim_RunAjaFlareCombo,
 };
 
 // boreas.c, cybele.c and drain.c: Rock and ice animation geometry.

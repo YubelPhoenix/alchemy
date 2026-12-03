@@ -329,6 +329,14 @@ void WorldPicture_UpdateMarkers(void) {
     if (areaActor == NULL)
       continue;
 
+    // Alderwatch is drawn separately below, even before its first visit.
+    // Consume the legacy row as usual, but never draw a duplicate marker.
+    if (markerIndex == 57 &&
+        GameFlag_GetFar(FLAG_SCENE_TEMP_35) &&
+        areaActor->x.fixed == PIXELS(5960) &&
+        areaActor->z.fixed == PIXELS(1672))
+      continue;
+
     // Field x starts at 4096; the picture covers 4096 square world pixels.
     x = ((areaActor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
         WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE;
@@ -356,6 +364,31 @@ void WorldPicture_UpdateMarkers(void) {
     // Blink the current area for eight frames out of sixteen.
     if (markerIndex != 0 || (gFrameCount & 15) <= 7)
       Oam_AddSpriteAtDepth(&WORLD_MAP_MARKER_VIEW(marker++), y);
+  }
+  // Show Alderwatch independently of the legacy visited-area table.
+  if (GameFlag_GetFar(FLAG_SCENE_TEMP_35)) {
+    areaActor = Actor_Lookup(57);
+    if (areaActor != NULL && areaActor->x.fixed == PIXELS(5960) &&
+        areaActor->z.fixed == PIXELS(1672) &&
+        marker < &work->markers[WORLD_MAP_MARKER_CAPACITY - 1]) {
+      x = ((areaActor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
+          WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE;
+      y = areaActor->z.part.pixel * WORLD_MAP_SCREEN_HEIGHT / WORLD_MAP_WORLD_SIZE;
+      WORLD_MAP_MARKER_VIEW(marker).objectMode = 1;
+      WORLD_MAP_MARKER_VIEW(marker).tile = tileBase + 1;
+      WORLD_MAP_MARKER_VIEW(marker).x = x - 1;
+      WORLD_MAP_MARKER_VIEW(marker).y = y - 1;
+      width = x - cursorX;
+      height = y - cursorY;
+      if (width * width + height * height < nearestDistanceSquared) {
+        nearestName = 0x48;
+        nearestMarker = 57;
+        nearestDistanceSquared = width * width + height * height;
+        nearestX = x;
+        nearestY = y;
+      }
+      Oam_AddSpriteAtDepth(&WORLD_MAP_MARKER_VIEW(marker++), y);
+    }
   }
 #if WORLD_PICTURE_CURSOR_SNAPS
   // With the d-pad released, the cursor moves onto the nearest marker.

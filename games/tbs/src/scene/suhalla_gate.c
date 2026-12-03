@@ -150,6 +150,12 @@ static void SuhallaGate_TalkToAshJenna(void) {
   SuhallaGate_AshJennaSays();
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
   SuhallaGate_AshJennaSays();
+  if (GameFlag_Get(FLAG_DARK_FINALE_DONE)) {
+    Event_SetMessageId(MsgWeyardAshGateRecall);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardAshGateDelay);
+    SuhallaGate_AshJennaSays();
+  }
   GameFlag_Set(FLAG_DARK_ASH_GATE_PENDING);
   gFieldWork->transition =
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
@@ -513,12 +519,103 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
 /// Babi Lighthouse, `Do you want to go to Babi Lighthouse?`: yes, and the party
 /// must show travel papers it does not have; no, and he calls them strange.
 /// Afterwards, wounded, he vows to settle the score.
+// The destroyed stores are a separate problem from the warning and Herb gift.
+// A refusal never consumes the offer. A bundle is tracked outside inventory.
+static void SuhallaGate_RequestDressings(void) {
+  if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardGateDressingsWestThanks);
+  } else if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED)) {
+    Event_SetMessageId(MsgWeyardGateDressingsWestReturn);
+  } else if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST)) {
+    Event_SetMessageId(MsgWeyardGateDressingsWestReminder);
+  } else {
+    Event_SetMessageId(MsgWeyardGateDressingsRequest);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+    Event_SetMessageId(MsgWeyardGateDressingsChoice);
+    FieldMessage_ShowAtActor(ACTOR_WEST_GUARD, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_REQUEST);
+      Event_SetMessageId(MsgWeyardGateDressingsAccepted);
+    } else {
+      Event_SetMessageId(MsgWeyardGateDressingsDeclined);
+    }
+  }
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+}
+
+static void SuhallaGate_DeliverDressings(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST) ||
+      !GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED) ||
+      GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) return;
+  Event_SetMessageId(MsgWeyardGateDressingsHandOver);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardGateDressingsEastThanks);
+  Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+  GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED);
+}
+
+static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
+  Event_Start();
+  Event_SetMessageId(MsgSuhallaSendHelpFromTower);
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  if (GameFlag_Get(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD)) {
+    if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+      Event_SetMessageId(MsgWeyardAshWarningReturned);
+    } else if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_ACCEPTED)) {
+      Event_SetMessageId(MsgWeyardAshWarningReminder);
+    } else {
+      Event_SetMessageId(MsgWeyardAshWarningIsaac);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardAshWarningRequest);
+      Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+      Event_SetMessageId(MsgWeyardAshWarningChoice);
+      FieldMessage_ShowAtActor(ACTOR_WEST_GUARD, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        GameFlag_Set(FLAG_WEYARD_ASH_WARNING_ACCEPTED);
+        Event_SetMessageId(MsgWeyardAshWarningAccepted);
+      } else {
+        Event_SetMessageId(MsgWeyardAshWarningDeclined);
+      }
+    }
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
+  SuhallaGate_RequestDressings();
+  Event_End();
+}
+
 static void SuhallaGate_TalkToEastGuard(void) {
   Event_Start();
 
   if (GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) != 0) {
     Event_SetMessageId(MsgSuhallaPityColossoVictor);
     Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    SuhallaGate_DeliverDressings();
+    if (GameFlag_Get(FLAG_WEYARD_GATE_HERB_GIVEN)) {
+      Event_SetMessageId(MsgWeyardGateHerbRepeat);
+      Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    } else {
+      if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
+        Event_SetMessageId(MsgWeyardGateDressingsStillNeedHerbs);
+      } else {
+        Event_SetMessageId(MsgWeyardAshGateMedicineAfter);
+      }
+      Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+      if (PartyInventory_FindMember(ITEM_HERB) != -1) {
+        Event_SetMessageId(MsgWeyardGateHerbAsk);
+        FieldMessage_ShowAtActor(ACTOR_EAST_GUARD, 0);
+        if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0 &&
+            PartyInventory_FindMember(ITEM_HERB) != -1) {
+          PartyInventory_Remove(ITEM_HERB);
+          GameFlag_Set(FLAG_WEYARD_GATE_HERB_GIVEN);
+          Event_SetMessageId(MsgWeyardGateHerbThanks);
+        } else {
+          Event_SetMessageId(MsgWeyardGateHerbDecline);
+        }
+      } else {
+        Event_SetMessageId(MsgWeyardGateHerbAbsent);
+      }
+      Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    }
   } else {
     Event_SetMessageId(MsgSuhallaWantGoBabi);
     {
@@ -756,11 +853,13 @@ struct Trigger gSuhallaGateTriggersOther[] = {
     { TRIGGER_STEP, 10, FLAG_BABI_SPOKE_AFTER_COLOSSO, EVENT(SuhallaGate_GuardsBlockPassage) },
     { TRIGGER_STEP, 10, FLAG_SUHALLA_GATE_ATTACK_SEEN, EVENT(SuhallaGate_IodemQuestionsGuards) },
     { TRIGGER_TALK, ACTOR_WEST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaTravelPapersRequired) },
-    { TRIGGER_TALK, ACTOR_WEST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaSendHelpFromTower) },
+    { TRIGGER_TALK, ACTOR_WEST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToWestGuardAfterAttack) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToEastGuard) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaObeyBabiOrders) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaAshamedBeforeIodem) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaSeeColossoNextYear) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED), MSGNO(MsgWeyardGateDressingsEastThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_HERB_GIVEN), MSGNO(MsgWeyardGateHerbThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaSurvivedAttack) },
     { TRIGGER_TALK, ACTOR_VANISHING_SOLDIER, FLAG_SUHALLA_GATE_SOLDIER_VANISHED, EVENT(SuhallaGate_SoldierVanishes) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), TRIGGER_SUBJECT_OWN_EFFECT | ACTOR_VANISHING_SOLDIER, FLAG_SUHALLA_GATE_SOLDIER_VANISHED, EVENT(SuhallaGate_SoldierVanishes) },

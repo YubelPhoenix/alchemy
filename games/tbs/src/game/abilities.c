@@ -4313,5 +4313,77 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .power = 18,
     },
+    // Aja diagnostic candidate: Wind Break
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .ppCost = 0,
+        .power = 10,
+    },
+    // Aja diagnostic candidate: Dark Claw
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .ppCost = 0,
+        .power = 10,
+    },
+    // Aja diagnostic candidate: Flame Finisher
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .ppCost = 0,
+        .power = 10,
+    },
+    // Aja diagnostic candidate: Fire Slash
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .ppCost = 0,
+        .power = 10,
+    },
+    // Aja diagnostic candidate: Shockwave
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .ppCost = 0,
+        .power = 10,
+    },
+    // Aja diagnostic candidate: Tornado Slasher
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .ppCost = 0,
+        .power = 10,
+    },
+    // Aja early encounter trial: Wind Arc
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .ppCost = 0,
+        .power = 12,
+    },
+    // Aja diagnostic candidate: Flare Combo
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .ppCost = 0,
+        .power = 10,
+    },
 };
 // clang-format on

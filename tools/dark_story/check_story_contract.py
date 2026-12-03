@@ -225,9 +225,11 @@ def check_flags_and_quest_order() -> None:
             == "a1dda57b2634ccb4e1b95099c0fca375108e8163",
             "Kegare's portrait must not change Mia's approved original art")
     kegare_icon = (ROOT / "games/tbs/src/graphics/ui/icons/icon_71.png").read_bytes()
-    require(kegare_icon != mia and
+    # OWNER DECISION (Pass 178): the private line deliberately keeps Mia's exact mugshot for Kegare; main uses a
+    # modified blue-iris portrait.  Do not replace without explicit authorization (docs/qa/KEGARE_DECISION.md).
+    require(kegare_icon == mia and
             kegare_icon == (ROOT / "assets/kegare/mugshot_32.png").read_bytes(),
-            "Kegare's icon must be her own supplied art")
+            "Kegare must use Mia's exact approved portrait")
     # Kegare has an independent actor ID; never fall back to the default male voice.
     speakers = read("games/tbs/src/overworld/fxdata.c")
     require(re.search(r"\{95,\s*12,\s*0x00\}", speakers) is not None and
@@ -235,9 +237,6 @@ def check_flags_and_quest_order() -> None:
             "gSpeakerDefinitions[134]" in speakers and
             "definitionIndex > 0x84" in read("games/tbs/src/overworld/overworld/speakers.c"),
             "Kegare must resolve to Mia\'s native female voice")
-    plte = kegare_icon.find(b"PLTE")
-    require(plte >= 4 and kegare_icon[plte + 4 + 12 * 3:plte + 4 + 13 * 3] == bytes((72, 144, 208)),
-            "Kegare\'s iris palette must remain blue")
     portraits = read("games/tbs/src/window/window/messages.c")
     require("if (value == SPRITE_KEGARE)" in portraits and "return 128 + 55;" in portraits,
             "Kegare's independent sprite must select icon 71")
@@ -335,7 +334,10 @@ def check_optional_battles() -> None:
         require("Event_SetDefeatDestination(-1, -1)" in talk and destination in talk and entrance in talk,
                 f"{boss}: dedicated battle return and Sanctum defeat")
         require(f"ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, {encounter}" in talk, f"{boss}: encounter slot changed")
-        require(f"gSaveBlock.entrance == {entrance}" in entry and "gSaveBlock.sequenceResult > 0" in entry and "gSaveBlock.sequenceResult != 999" in entry,
+        victory = ("gSaveBlock.sequenceResult == 1" in entry and
+                   "!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in entry) if boss == "HEART" else (
+                   "gSaveBlock.sequenceResult > 0" in entry and "gSaveBlock.sequenceResult != 999" in entry)
+        require(f"gSaveBlock.entrance == {entrance}" in entry and victory,
                 f"{boss}: only actual victory at the correct return point")
         require(f"GameFlag_Clear(FLAG_DARK_{boss}_FOUGHT)" in entry and "FLAG_COLOSSO_OVER" in entry,
                 f"{boss}: retry and late-game gate")
@@ -669,6 +671,9 @@ def check_named_scene_exit_wiring() -> None:
         "tolbi.c", "vale.c", "vale_stormy_night.c", "vault.c",
         "vault_revisit.c", "world_map.c",
     ]
+    # Vale's immutable tables were moved to ROM in Pass 137. Use its
+    # actual getter and explicitly named table, not a global source search.
+    relocated_exits = {"vale.c": ("vale_rom.c", "Vale_GetExits", "gVale_Exits")}
     inspected = 0
     for filename in edited_scenes:
         source = scene(filename)
@@ -676,10 +681,21 @@ def check_named_scene_exit_wiring() -> None:
             r"Import_EventSetExitRequest\(\s*([A-Z_][A-Z0-9_]*)\s*\)",
             source,
         ))
+        exit_source = source
+        if filename in relocated_exits:
+            rom_file, getter, table = relocated_exits[filename]
+            require(re.search(r"\b" + re.escape(getter) + r"\(void\)\s*\{\s*return\s+" + re.escape(table) + r"\s*;\s*\}", source) is not None,
+                    f"Relocated exit getter changed: {filename}")
+            rom_source = scene(rom_file)
+            match = re.search(r"\bconst\s+u32\s+" + re.escape(table) + r"\[\]\s*=\s*\{(.*?)\};", rom_source, re.S)
+            require(match is not None, f"Missing relocated exit table: {rom_file}:{table}")
+            require(f"games/tbs/src/scene/{Path(rom_file).stem}\t.rodata" in read("games/tbs/objects.tsv"),
+                    f"Relocated exit table not registered as ROM data: {rom_file}")
+            exit_source = match.group(1)
         for destination in destinations:
             require(re.search(
                 r"\bSCENE_EXIT\s*\(\s*" + re.escape(destination)
-                + r"\s*,", source,
+                + r"\s*,", exit_source,
             ) is not None,
                     f"Unmapped named exit in {filename}: {destination}")
             inspected += 1

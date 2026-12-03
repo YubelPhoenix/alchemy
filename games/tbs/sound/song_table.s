@@ -22,8 +22,8 @@ gSongTable:
 	song sound_012, 1
 	song sound_ashfall_heart, 1
 	song sound_ashfall_mystery, 1
-	song dummy_song_header, 0
-	song dummy_song_header, 0
+	song mus_aja_battle, 1
+	song mus_alderwatch_v4, 1
 	song dummy_song_header, 0
 	song dummy_song_header, 0
 	song sound_019, 1

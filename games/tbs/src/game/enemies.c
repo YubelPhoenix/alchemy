@@ -3,6 +3,7 @@
 /// release's; the name field itself is blank, and BattleUnit_Set takes the name
 /// from the messages.
 
+#include "heart_campaign.h"
 #include "game.h"
 #include "item_ids.h"
 #include "ability_ids.h"
@@ -3268,6 +3269,114 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .item = ITEM_CLERICS_RING,
         .itemChance = 1,
         .experience = 10000,
+    },
+    // Row 168: Aja, first encounter restrained balance trial. Not approved or release-ready.
+    {
+        .name = "              ",
+        .level = 7,
+        .hp = 320,
+        .pp = 0,
+        .atk = 48,
+        .def = 14,
+        .agi = 26,
+        .luck = 6,
+        .turns = 1,
+        .elementPreset = 0,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_EVEN,
+        .abilities = {ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK},
+    },
+    // Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.
+    {
+        .name = "              ",
+        .level = 30,
+        .hp = 4400,
+        .pp = 150,
+        .atk = 300,
+        .def = 95,
+        .agi = 145,
+        .luck = 30,
+        .turns = 2,
+        .elementPreset = 45,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_FALLING,
+        // Dark Blessing (70 power), Death Plunge, Avalanche, Heartrender.
+        // No superboss-only Outer Space, Dragon Driver, Annihilation or Severe Blow.
+        .abilities = {429, 176, 166, ABILITY_ATTACK, ABILITY_HEARTRENDER, 176, 429, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
+        .coins = 1800,
+        .item = ITEM_ELIXIR,
+        .itemChance = 1,
+        .experience = 1000,
+    },
+    // Row 170: Lalivero campaign Kegare; original superboss row 104 preserved.
+    {
+        .name = "              ",
+        .level = 34,
+        .hp = 5600,
+        .pp = 180,
+        .atk = 350,
+        .def = 100,
+        .agi = 160,
+        .luck = 32,
+        .turns = 2,
+        .elementPreset = 19,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_RANDOM_START,
+        // Mercury pressure, ordinary Bind and PP drain, no Annihilation.
+        // Hail Prism, Ice Blessing (medium), Freeze Prism, basic attack,
+        // Bind, Psy Drain, Ice Blessing, Hail Prism. Native slot selection.
+        .abilities = {31, 427, 32, ABILITY_ATTACK, 121, 126, 427, 31},
+        .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
+        .coins = 2200,
+        .item = ITEM_MURAMASA,
+        .itemChance = 1,
+        .experience = 1300,
+    },
+    // Row 171: campaign solo test, retain all eight scripted ability slots.
+    {
+        .name = "              ",
+        .level = 34,
+        .hp = 7800,
+        .pp = 350,
+        .atk = 315,
+        .def = 120,
+        .agi = 150,
+        .luck = 38,
+        .turns = 1,
+        .elementPreset = 45,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_FALLING,
+        // Deliberately restrained for Isaac's solo test: no instant-death
+        // or sealing move that would end a one-person run by chance.
+        .abilities = {ABILITY_GOTTERKANONE, ABILITY_P_STORM_SUMMON, ABILITY_P_VORTEX, ABILITY_PERFECTI_EXPLOSION, ABILITY_GLEPNIR, ABILITY_EX_GOTTERKANONE, ABILITY_STERNBRECHER, ABILITY_RANSNETZ},
+        .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
+        .coins = 3000,
+        .item = ITEM_ELIXIR,
+        .itemChance = 1,
+        .experience = 1800,
+    },
+    // Pass 53 detached prototype: Rift Golem, not a released encounter.
+    {
+        .name = "              ",
+        .level = 21,
+        .hp = 1850,
+        .pp = 70,
+        .atk = 205,
+        .def = 78,
+        .agi = 74,
+        .luck = 15,
+        .turns = 2,
+        .elementPreset = 23,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_FALLING,
+        // Rockslide, Attack, Guard, Impair, Earthquake, Attack, Guard, Attack.
+        .abilities = {165, ABILITY_ATTACK, 106, 108, 4, ABILITY_ATTACK, 106, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
+        .coins = 750,
+        .item = ITEM_VIAL,
+        .itemChance = 1,
+        .experience = 460,
     },
     {
         .name = "\xff",

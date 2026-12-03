@@ -111,6 +111,8 @@
 #include "scene_tables.h"
 #include "call.h"
 #include "text/msg_ids.h"
+#include "ash_warp.h"
+#include "heart_campaign.h"
 #include "ability_ids.h"
 #include "actor_script.h"
 #include "actor.h"
@@ -122,6 +124,7 @@ static void Bilibin_RestoreVillageActors(void);
 static void Bilibin_UpdateVillageStatueCells(void);
 static void Bilibin_RestoreRiverActors(void);
 static void Bilibin_UpdateCratesCells(void);
+static void Bilibin_RefreshAshCache(void);
 static void Bilibin_SetUpTreasury(void);
 static void Bilibin_UpdateWadingRipples(void);
 static void Bilibin_SpawnRipple(struct Actor *actor);
@@ -189,7 +192,9 @@ enum BilibinActorId {
   /// hair.
   /// ★ Named from the game: "I was turned into a tree for a while..."
   /// (MsgBilibinWasTurnedIntoTreeFor)
-  ACTOR_FORMER_TREE_MAN
+  ACTOR_FORMER_TREE_MAN,
+  ACTOR_WEYARD_ASH_EARLY,
+  ACTOR_ASH_AMBUSH_WITNESS
 };
 
 /// Actors of the Bilibin Barricade (BilibinBarricade), numbering its
@@ -235,7 +240,11 @@ enum BilibinBarricadeActorId {
   /// pushed down and answers for it.
   /// ★ Named from the game: "Oh, it looks like she is okay."
   /// (MsgBilibinOhItLooksLikeSheIs)
-  ACTOR_FALLEN_TREE_STAND_IN
+  ACTOR_FALLEN_TREE_STAND_IN,
+  // Append only; none of the tree-rescue or crate actor IDs change.
+  ACTOR_BARRICADE_ASH_HIRELING,
+  ACTOR_BARRICADE_ASH_CHIEF,
+  ACTOR_BARRICADE_ASH_JENNA
 };
 
 /// Actors of the Bilibin Treasury (BilibinTreasury), numbering its
@@ -301,15 +310,178 @@ static void Bilibin_GustJoins(void) {
   Djinn_JoinParty(ACTOR_GUST, ELEMENT_JUPITER, DJINNI_INDEX(DJINNI_GUST));
 }
 
+static void Bilibin_EarlyAshJennaScene(s32 arriving) {
+  if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY) || GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) return;
+  Event_Start();
+  if (arriving) {
+    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(224), PIXELS(448));
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_EARLY, 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Event_WaitFrames(12);
+  }
+  Actor_FaceActor(ACTOR_WEYARD_ASH_EARLY, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardEarlyAsh1);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAshIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAsh2);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAshRefusal);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyAsh3);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
+  AshWarp_Out(ACTOR_WEYARD_ASH_EARLY);
+  Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(-64), PIXELS(-64));
+  GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
+  Event_End();
+}
+
+static void Bilibin_EarlyAshJenna(void) {
+  Bilibin_EarlyAshJennaScene(0);
+}
+
+// Pass 154: the impostor acts on her earlier demand that Isaac travel alone.
+// Keep this optional skirmish independent of the existing hidden-letter quest.
+static s32 Bilibin_AshAmbushActive(void) {
+  return GameFlag_Get(FLAG_WEYARD_ASH_EARLY) &&
+         !GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
+         !GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE);
+}
+
+static void Bilibin_AshAmbush(void) {
+  if (!Bilibin_AshAmbushActive() ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_JENNA) ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF) ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_HIRELING)) return;
+  Event_Start();
+  Actor_FaceActor(ACTOR_BARRICADE_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAshAmbushJenna);
+  Event_ShowMessageThenWait(ACTOR_BARRICADE_ASH_JENNA, 0, 20);
+  Actor_FaceActor(ACTOR_BARRICADE_ASH_CHIEF, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAshAmbushChief);
+  Event_ShowMessageAndWait(ACTOR_BARRICADE_ASH_CHIEF, 0);
+  Event_SetMessageId(MsgWeyardAshAmbushIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAshAmbushChoice);
+  FieldMessage_ShowAtActor(ACTOR_BARRICADE_ASH_CHIEF, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardAshAmbushDecline);
+    Event_ShowMessageAndWait(ACTOR_BARRICADE_ASH_JENNA, 0);
+    Event_End();
+    return;
+  }
+  // Require the requested formation and both defeats before committing.
+  // A loss uses the ordinary Sanctum restart; reentry clears pending.
+  Event_SetAfterBattleDestination((s32)&SceneId_BilibinBarricade,
+                                  BILIBIN_BARRICADE_AFTER_ASH_AMBUSH);
+  Event_SetDefeatDestination(-1, -1);
+  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ASH_BARRICADE_AMBUSH, 0);
+  if (gFieldWork->encounter == FORMATION_ASH_BARRICADE_AMBUSH)
+    GameFlag_Set(FLAG_WEYARD_ASH_AMBUSH_PENDING);
+  Event_End();
+}
+
+static void Bilibin_AshAmbushAftermath(void) {
+  s32 victory = Bilibin_AshAmbushActive() &&
+      gSaveBlock.entrance == BILIBIN_BARRICADE_AFTER_ASH_AMBUSH &&
+      gSaveBlock.sequenceResult == 2 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_PENDING);
+  GameFlag_Clear(FLAG_WEYARD_ASH_AMBUSH_PENDING);
+  if (!victory) return;
+  Event_Start();
+  // Commit before presentation; ordinary reentry and save reload cannot repeat.
+  GameFlag_Set(FLAG_WEYARD_ASH_AMBUSH_DONE);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  if (Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF)) {
+    Event_SetMessageId(MsgWeyardAshAmbushChiefLost);
+    Event_ShowMessageAndWait(ACTOR_BARRICADE_ASH_CHIEF, 0);
+  }
+  // The western path is ordinary flat ground. Move one man at a time so the
+  // other cannot obstruct his route. Park off map after walking out of view.
+  if (Actor_GetById(ACTOR_BARRICADE_ASH_HIRELING)) {
+    Actor_WalkToAndWait(ACTOR_BARRICADE_ASH_HIRELING, 120, 376);
+    Actor_WalkToAndWait(ACTOR_BARRICADE_ASH_HIRELING, 40, 376);
+    Actor_SetPosition(ACTOR_BARRICADE_ASH_HIRELING, PIXELS(-64), PIXELS(-64));
+  }
+  if (Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF)) {
+    Actor_WalkToAndWait(ACTOR_BARRICADE_ASH_CHIEF, 152, 376);
+    Actor_WalkToAndWait(ACTOR_BARRICADE_ASH_CHIEF, 40, 376);
+    Actor_SetPosition(ACTOR_BARRICADE_ASH_CHIEF, PIXELS(-64), PIXELS(-64));
+  }
+  if (Actor_GetById(ACTOR_BARRICADE_ASH_JENNA)) {
+    Actor_FaceActor(ACTOR_BARRICADE_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAshAmbushJennaLost);
+    Event_ShowMessageThenWait(ACTOR_BARRICADE_ASH_JENNA, 0, 20);
+    AshWarp_Out(ACTOR_BARRICADE_ASH_JENNA);
+    Actor_SetPosition(ACTOR_BARRICADE_ASH_JENNA, PIXELS(-64), PIXELS(-64));
+  }
+  FieldCamera_MoveTo(-1, -1, -1, 0);
+  Event_End();
+}
+
+// Optional aftermath of the early ambush; never changes palace permit flags.
+static void Bilibin_AskAshAmbushWitness(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) ||
+      GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_AGREED) ||
+      GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED) ||
+      !Actor_GetById(ACTOR_ASH_AMBUSH_WITNESS)) return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardAshTestimonyChief);
+  Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
+  Event_SetMessageId(MsgWeyardAshTestimonyChoice);
+  FieldMessage_ShowAtActor(ACTOR_ASH_AMBUSH_WITNESS, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardAshTestimonyDecline);
+    Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
+    Event_End();
+    return;
+  }
+  Event_SetMessageId(MsgWeyardAshTestimonyIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAshTestimonyAgree);
+  Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
+  GameFlag_Set(FLAG_WEYARD_ASH_TESTIMONY_AGREED);
+  // Relocate on scene load rather than teleporting in front of the player.
+  Event_End();
+}
+
+static void Bilibin_AshTestimonyWaiting(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardAshTestimonyWaiting);
+  Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
+  Event_End();
+}
+
 /// Selects the actors of Bilibin, the Bilibin Barricade or the Bilibin
 /// Treasury.
 const struct ActorTemplate *Bilibin_GetActorTemplates(void) {
   s16 sceneId = gSaveBlock.sceneId;
 
   if (sceneId == (s32)&SceneId_Bilibin) {
+    gBilibinActorTemplates[ACTOR_WEYARD_ASH_EARLY - ACTOR_FIRST_PLACED].condition =
+        GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) ? FLAG_SATUROS_BEATEN_AT_MERCURY : FLAG_WEYARD_ASH_EARLY;
+    gBilibinActorTemplates[ACTOR_ASH_AMBUSH_WITNESS - ACTOR_FIRST_PLACED].condition =
+        GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED) ? FLAG_WEYARD_ASH_TESTIMONY_REPORTED :
+        GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_AGREED) ? FLAG_WEYARD_ASH_TESTIMONY_AGREED :
+        IF_FLAG_SET(FLAG_WEYARD_ASH_AMBUSH_DONE);
     return gBilibinActorTemplates;
   }
   if (sceneId == (s32)&SceneId_BilibinBarricade) {
+    s32 condition;
+    s32 i;
+    if (GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE))
+      condition = FLAG_WEYARD_ASH_AMBUSH_DONE;
+    else if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY))
+      condition = FLAG_SATUROS_BEATEN_AT_MERCURY;
+    else
+      condition = IF_FLAG_SET(FLAG_WEYARD_ASH_EARLY);
+    for (i = ACTOR_BARRICADE_ASH_HIRELING; i <= ACTOR_BARRICADE_ASH_JENNA; i++)
+      gBilibinBarricadeActorTemplates[i - ACTOR_FIRST_PLACED].condition = condition;
     return gBilibinBarricadeActorTemplates;
   }
   if (sceneId == (s32)&SceneId_BilibinTreasury) {
@@ -340,6 +512,88 @@ const struct Trigger *Bilibin_GetTriggers(void) {
     return gBilibinTreasuryTriggers;
   }
   return gBilibinTriggersOther;
+}
+
+// Ash Jenna's planted false directions. The note is under the original
+// barricade crate cell. The ordinary crate lane is restored before marking
+// this one examine-only cell; the note never changes its collision shape.
+enum { BILIBIN_ASH_CACHE_COLUMN = 8, BILIBIN_ASH_CACHE_ROW = 18,
+       MB_BILIBIN_ASH_CACHE = 60, BILIBIN_ASH_WITNESS_COINS = 20 };
+
+static s32 Bilibin_AshCacheExposed(void) {
+  struct Actor *crate;
+  if (gSaveBlock.sceneId != (s32)&SceneId_BilibinBarricade ||
+      !GameFlag_Get(FLAG_WEYARD_ASH_EARLY) ||
+      !GameFlag_Get(FLAG_WEYARD_ASH_CACHE_HINT) ||
+      GameFlag_Get(FLAG_WEYARD_ASH_CACHE_FOUND) ||
+      GameFlag_Get(FLAG_WEYARD_ASH_CACHE_CLOSED)) return 0;
+  crate = Actor_GetById(ACTOR_BARRICADE_CRATES);
+  return crate && ((crate->x.fixed >> 20) != BILIBIN_ASH_CACHE_COLUMN ||
+                   (crate->z.fixed >> 20) != BILIBIN_ASH_CACHE_ROW);
+}
+
+static void Bilibin_RefreshAshCache(void) {
+  if (Bilibin_AshCacheExposed()) {
+    MapGrid_SetMetatileBehaviorAt(0, PIXELS(BILIBIN_ASH_CACHE_COLUMN * 16 + 8),
+                                  PIXELS(BILIBIN_ASH_CACHE_ROW * 16 + 8),
+                                  MB_BILIBIN_ASH_CACHE);
+  }
+}
+
+static void Bilibin_FindAshCache(void) {
+  // Even a stale examine request must not bypass crate movement or repeat.
+  if (!Bilibin_AshCacheExposed()) return;
+  Event_Start();
+  FieldMessage_Show(MsgWeyardAshCacheFound, 1);
+  FieldMessage_Show(MsgWeyardAshCacheLetter, 1);
+  Event_SetMessageId(MsgWeyardAshCacheIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  GameFlag_Set(FLAG_WEYARD_ASH_CACHE_FOUND);
+  MapGrid_SetMetatileBehaviorAt(0, PIXELS(BILIBIN_ASH_CACHE_COLUMN * 16 + 8),
+                                PIXELS(BILIBIN_ASH_CACHE_ROW * 16 + 8), 0);
+  Event_End();
+}
+
+static void Bilibin_TalkToAshWitness(void) {
+  s32 before;
+  s32 received;
+  Event_Start();
+  // Retain the original traveler information at every campaign stage.
+  Event_SetMessageId(GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)
+                       ? MsgBilibinIHearALargeGroupCrossed
+                       : MsgBilibinIfYoureTalkingAboutTheTravelers);
+  Event_ShowMessageAndWait(ACTOR_VILLAGER_GROUP_TO_IMIL, 0);
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
+    Event_End();
+    return;
+  }
+  if (GameFlag_Get(FLAG_WEYARD_ASH_CACHE_CLOSED)) {
+    Event_SetMessageId(MsgWeyardAshCacheWitnessAfter);
+    Event_ShowMessageAndWait(ACTOR_VILLAGER_GROUP_TO_IMIL, 0);
+  } else if (GameFlag_Get(FLAG_WEYARD_ASH_CACHE_FOUND) &&
+             GameFlag_Get(FLAG_WEYARD_ASH_CACHE_HINT)) {
+    Event_SetMessageId(MsgWeyardAshCacheIsaacReturn);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAshCacheWitnessReturn);
+    Event_ShowMessageAndWait(ACTOR_VILLAGER_GROUP_TO_IMIL, 0);
+    before = gSaveBlock.coins;
+    GameFlag_Set(FLAG_WEYARD_ASH_CACHE_CLOSED);
+    Party_AdjustCoins(BILIBIN_ASH_WITNESS_COINS);
+    received = gSaveBlock.coins - before;
+    if (received > 0) {
+      MessageArgument_Push(received, MESSAGE_ARGUMENT_NUMBER);
+      FieldMessage_Show(MsgGotCoins, 1);
+    }
+  } else if (GameFlag_Get(FLAG_WEYARD_ASH_CACHE_HINT)) {
+    Event_SetMessageId(MsgWeyardAshCacheWitnessReminder);
+    Event_ShowMessageAndWait(ACTOR_VILLAGER_GROUP_TO_IMIL, 0);
+  } else if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) &&
+             !GameFlag_Get(FLAG_WEYARD_ASH_CACHE_FOUND)) {
+    Event_SetMessageId(MsgWeyardAshCacheWitnessOffer);
+    Event_ShowMessageAndWait(ACTOR_VILLAGER_GROUP_TO_IMIL, 0);
+    GameFlag_Set(FLAG_WEYARD_ASH_CACHE_HINT);
+  }
+  Event_End();
 }
 
 /// The Bilibin Barricade's sign forbids passing without a permit. Searching it
@@ -673,8 +927,11 @@ s32 Bilibin_Initialize(void) {
   gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
   if (gSaveBlock.sceneId == (s32)&SceneId_Bilibin) {
     Bilibin_RestoreVillageActors();
+    if (gSaveBlock.entrance == BILIBIN_FROM_WORLD_MAP && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+      Bilibin_EarlyAshJennaScene(1);
   } else if (gSaveBlock.sceneId == (s32)&SceneId_BilibinBarricade) {
     Bilibin_RestoreRiverActors();
+    Bilibin_AshAmbushAftermath();
     Task_AddFrame(Bilibin_UpdateWadingRipples, TASK_PASS_FRAME);
   } else if (gSaveBlock.sceneId == (s32)&SceneId_BilibinTreasury) {
     Bilibin_SetUpTreasury();
@@ -867,6 +1124,7 @@ static void Bilibin_UpdateCratesCells(void) {
   }
 
   MapGrid_CopyCellAttributes(0, 0, 1, 1, cratesColumn, cratesRow);
+  Bilibin_RefreshAshCache();
 }
 
 /// Sets up the Bilibin Treasury: its statue's cells, and the leader
@@ -1057,6 +1315,8 @@ struct SceneEntrance gBilibinBarricadeEntrances[] = {
      FACING_EAST, 0, 16, 16, 400, 400, 0},
     {BILIBIN_BARRICADE_FROM_WORLD_MAP_EAST, CONDITION_ALWAYS, 376, 0, 184,
      FACING_WEST, 0, 16, 16, 400, 400, 0},
+    {BILIBIN_BARRICADE_AFTER_ASH_AMBUSH, CONDITION_ALWAYS, 184, 0, 376,
+     FACING_NORTH, 0, 16, 16, 400, 400, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1137,6 +1397,10 @@ struct ActorTemplate gBilibinActorTemplates[] = {
         PIXELS(264), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_STRONGMAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(264), 0, PIXELS(432), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_ASH_JENNA, FLAG_WEYARD_ASH_EARLY, MOVEMENT_TYPE_STAND,
+        PIXELS(280), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_BALD_MAN_IN_RED, IF_FLAG_SET(FLAG_WEYARD_ASH_AMBUSH_DONE), MOVEMENT_TYPE_STAND,
+        PIXELS(296), 0, PIXELS(344), FACING_SOUTHWEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1159,6 +1423,13 @@ struct ActorTemplate gBilibinBarricadeActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_BLANK, CONDITION_ALWAYS, MOVEMENT_TYPE_RESET_ACTION,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    // Early ambush: three flat, non-trigger ground cells, 32 pixels apart.
+    { SPRITE_PERSON_IN_PURPLE, IF_FLAG_SET(FLAG_WEYARD_ASH_EARLY), MOVEMENT_TYPE_STAND,
+        PIXELS(120), 0, PIXELS(360), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_BALD_MAN_IN_RED, IF_FLAG_SET(FLAG_WEYARD_ASH_EARLY), MOVEMENT_TYPE_STAND,
+        PIXELS(152), 0, PIXELS(360), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_ASH_JENNA, IF_FLAG_SET(FLAG_WEYARD_ASH_EARLY), MOVEMENT_TYPE_STAND,
+        PIXELS(184), 0, PIXELS(360), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1174,7 +1445,21 @@ struct Trigger gBilibinTriggersOther[] = {
     { TRIGGERS_END },
 };
 
+// Preserve the original curse-stage conversation; the warning is heard
+// only after the ambush witness has actually reported to the palace.
+static void Bilibin_TalkAfterAshTestimony(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) ?
+      MsgBilibinISawLordMccoyTheChief : MsgBilibinLordMccoyHasBeenQuiteFrightened);
+  Event_ShowMessageAndWait(ACTOR_VILLAGER_MCCOY_FRIGHTENED, 0);
+  Event_SetMessageId(MsgWeyardBilibinTestimonyReaction);
+  Event_ShowMessageAndWait(ACTOR_VILLAGER_MCCOY_FRIGHTENED, 0);
+  Event_End();
+}
+
 struct Trigger gBilibinTriggers[] = {
+    { TRIGGER_TALK, ACTOR_WEYARD_ASH_EARLY, FLAG_WEYARD_ASH_EARLY, EVENT(Bilibin_EarlyAshJenna) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_ASH_EARLY, FLAG_WEYARD_ASH_EARLY, MSGNO(MsgWeyardEarlyAshMind) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, BILIBIN_TO_WORLD_MAP },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, BILIBIN_TO_MCCOY_PALACE_GROUNDS },
     { TRIGGER_EXIT, 10, CONDITION_ALWAYS, BILIBIN_TO_BILIBIN_TREASURY_WEST },
@@ -1188,12 +1473,17 @@ struct Trigger gBilibinTriggers[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 9, CONDITION_ALWAYS, EVENT(Bilibin_OpenDoorAndLeave) },
     { TRIGGER_TALK, ACTOR_TREE_MAN, CONDITION_ALWAYS, EVENT(Bilibin_ExamineTreeMan) },
     { TRIGGER_TALK, ACTOR_FORMER_TREE_MAN, CONDITION_ALWAYS, EVENT(Bilibin_AskAboutBeingATree) },
+    { TRIGGER_TALK, ACTOR_ASH_AMBUSH_WITNESS, IF_FLAG_SET(FLAG_WEYARD_ASH_TESTIMONY_AGREED), EVENT(Bilibin_AshTestimonyWaiting) },
+    { TRIGGER_TALK, ACTOR_ASH_AMBUSH_WITNESS, IF_FLAG_SET(FLAG_WEYARD_ASH_AMBUSH_DONE), EVENT(Bilibin_AskAshAmbushWitness) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ASH_AMBUSH_WITNESS, CONDITION_ALWAYS, MSGNO(MsgWeyardAshTestimonyThought) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOME, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinWelcomeToBilibinPleaseJustIgnore) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOME, CONDITION_ALWAYS, MSGNO(MsgBilibinWelcomeToBilibinWellForgetThat) },
+    { TRIGGER_TALK, ACTOR_VILLAGER_GROUP_TO_IMIL, IF_FLAG_SET(FLAG_WEYARD_ASH_EARLY), EVENT(Bilibin_TalkToAshWitness) },
     { TRIGGER_TALK, ACTOR_VILLAGER_GROUP_TO_IMIL, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinIHearALargeGroupCrossed) },
     { TRIGGER_TALK, ACTOR_VILLAGER_GROUP_TO_IMIL, CONDITION_ALWAYS, MSGNO(MsgBilibinIfYoureTalkingAboutTheTravelers) },
     { TRIGGER_TALK, ACTOR_VILLAGER_ASKS_ABOUT_TREE, FLAG_KOLIMA_CURSE_LIFTED, EVENT(Bilibin_AskAboutEntranceTree) },
     { TRIGGER_TALK, ACTOR_VILLAGER_ASKS_ABOUT_TREE, CONDITION_ALWAYS, MSGNO(MsgBilibinYoureWonderingAboutTheTreeNear) },
+    { TRIGGER_TALK, ACTOR_VILLAGER_MCCOY_FRIGHTENED, IF_FLAG_SET(FLAG_WEYARD_ASH_TESTIMONY_REPORTED), EVENT(Bilibin_TalkAfterAshTestimony) },
     { TRIGGER_TALK, ACTOR_VILLAGER_MCCOY_FRIGHTENED, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinLordMccoyHasBeenQuiteFrightened) },
     { TRIGGER_TALK, ACTOR_VILLAGER_MCCOY_FRIGHTENED, CONDITION_ALWAYS, MSGNO(MsgBilibinISawLordMccoyTheChief) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_ASKS_ABOUT_SOUTHEAST, FLAG_KOLIMA_CURSE_LIFTED, EVENT(Bilibin_AskAboutSoutheastRoute) },
@@ -1212,6 +1502,8 @@ struct Trigger gBilibinTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FORMER_TREE_MAN, CONDITION_ALWAYS, MSGNO(MsgBilibinINeverWantToBeTurned) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_WELCOME, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinYouGuysAreSoUnluckyArriving) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_WELCOME, CONDITION_ALWAYS, MSGNO(MsgBilibinNotManyLumberjacksAreWillingTo) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_GROUP_TO_IMIL, IF_FLAG_SET(FLAG_WEYARD_ASH_CACHE_CLOSED), MSGNO(MsgWeyardAshCacheWitnessThoughtAfter) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_GROUP_TO_IMIL, IF_FLAG_SET(FLAG_WEYARD_ASH_CACHE_HINT), MSGNO(MsgWeyardAshCacheWitnessThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_GROUP_TO_IMIL, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinYouMustBeMadItsAlmost) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_GROUP_TO_IMIL, CONDITION_ALWAYS, MSGNO(MsgBilibinOneOfTheTwoPeopleThat) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_ASKS_ABOUT_TREE, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinWeEndedUpLikeThisBecause) },
@@ -1242,6 +1534,9 @@ struct Trigger gBilibinTriggers[] = {
 struct Trigger gBilibinBarricadeTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, BILIBIN_BARRICADE_TO_WORLD_MAP_EAST },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, BILIBIN_BARRICADE_TO_WORLD_MAP_WEST },
+    { TRIGGER_TALK, ACTOR_BARRICADE_ASH_JENNA, FLAG_WEYARD_ASH_AMBUSH_DONE, EVENT(Bilibin_AshAmbush) },
+    { TRIGGER_TALK, ACTOR_BARRICADE_ASH_CHIEF, FLAG_WEYARD_ASH_AMBUSH_DONE, EVENT(Bilibin_AshAmbush) },
+    { TRIGGER_TALK, ACTOR_BARRICADE_ASH_HIRELING, FLAG_WEYARD_ASH_AMBUSH_DONE, EVENT(Bilibin_AshAmbush) },
     { TRIGGER_TALK, ACTOR_BOTTOM_TREE, CONDITION_ALWAYS, EVENT(Bilibin_InspectHumanShapedTree) },
     { TRIGGER_TALK, ACTOR_MIDDLE_TREE, CONDITION_ALWAYS, EVENT(Bilibin_InspectHumanShapedTree) },
     { TRIGGER_TALK, ACTOR_JILL_TREE, CONDITION_ALWAYS, EVENT(Bilibin_InspectHumanShapedTree) },
@@ -1264,6 +1559,7 @@ struct Trigger gBilibinBarricadeTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GANG_MEMBER_WEST, FLAG_BILIBIN_JILL_RESCUED, MSGNO(MsgBilibinWhatACruelWorldWeJust) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GANG_MEMBER_WEST, CONDITION_ALWAYS, MSGNO(MsgBilibinWellItWasntMyIdeaTo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_JILL, CONDITION_ALWAYS, MSGNO(MsgBilibinThesePersimmonsAreJustLikeMy) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_BILIBIN_ASH_CACHE, CONDITION_ALWAYS, EVENT(Bilibin_FindAshCache) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 11, CONDITION_ALWAYS, EVENT(Bilibin_ReadRestrictedAreaSign) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 30, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgFieldDoorTightlyLocked)) },
     { TRIGGER_STEP, 13, FLAG_BILIBIN_JILL_GIFT_RECEIVED, EVENT(Bilibin_JillGivesHardNut) },

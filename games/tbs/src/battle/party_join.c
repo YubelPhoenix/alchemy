@@ -160,7 +160,7 @@ static s32 PartyJoin_FindMystery(void) {
   for (i = 0; i < count; i++) {
     struct Unit *unit = Unit_GetFar(enemyIds[i]);
 
-    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER && unit->hp > 0)
+    if (IS_MYSTERY_SOLO_ID(unit->id) && unit->hp > 0)
       return enemyIds[i];
   }
   return -1;
@@ -551,6 +551,17 @@ static void PartyJoin_RunUnison(void) {
     if (mysteryId >= 0)
       Unit_GetFar(mysteryId)->actionsPerRound = 2;
   }
+}
+
+/// Campaign variant: allocate both intended actions after the full reunion.
+/// Query the story state at allocation, not the transient calculated stats.
+s32 PartyJoin_ActionCount(struct Unit *unit) {
+#if PARTY_JOIN_ENABLED
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_CAMPAIGN &&
+      gBattleWork->joinStage == JOIN_IVAN)
+    return 2;
+#endif
+  return unit->actionsPerRound;
 }
 
 /// Counts the round that just ended and plays whatever the story has next.

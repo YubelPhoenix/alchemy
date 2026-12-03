@@ -586,7 +586,7 @@ static void UmbralRift_TalkToMystery(void) {
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
-  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0)
+  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
     UmbralRift_Say(MsgDarkRiftValeKnown, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre001, ACTOR_PARTY_LEADER);
@@ -609,10 +609,15 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgDarkRiftKnownWarning, ACTOR_PARTY_LEADER);
     UmbralRift_Say(MsgDarkRiftKnownAnswer, ACTOR_RIFT_MYSTERY);
   }
-  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN) != 0)
+  // A meeting, a known name and a completed duel are distinct experiences.
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN) || GameFlag_Get(FLAG_WEYARD_PAIR_KALAY) ||
+      ((GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) || GameFlag_Get(FLAG_DARK_HEART_MET)) &&
+       GameFlag_Get(FLAG_DARK_MYSTERY_DONE)))
     UmbralRift_Say(MsgDarkRiftPre017, ACTOR_PARTY_LEADER);
-  else if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0)
+  else if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE))
     UmbralRift_Say(MsgDarkRiftHeartHeard, ACTOR_PARTY_LEADER);
+  else if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) || GameFlag_Get(FLAG_DARK_HEART_MET))
+    UmbralRift_Say(MsgWeyardRiftHeartEarly, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre019, ACTOR_PARTY_LEADER);
   UmbralRift_Say(MsgDarkRiftPre020, ACTOR_RIFT_MYSTERY);
@@ -623,8 +628,10 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgDarkRiftPre022, ACTOR_RIFT_MYSTERY);
   }
   UmbralRift_Say(MsgDarkRiftPre023, ACTOR_RIFT_HEART);
-  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN) != 0)
+  if (GameFlag_Get(FLAG_DARK_HEART_MET) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
     UmbralRift_Say(MsgDarkRiftHeartKnown, ACTOR_PARTY_LEADER);
+  else if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
+    UmbralRift_Say(MsgWeyardRiftHeartEarlyIsaac, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre024, ACTOR_PARTY_LEADER);
   UmbralRift_Say(MsgDarkRiftPre025, ACTOR_RIFT_HEART);

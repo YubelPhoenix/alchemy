@@ -1063,5 +1063,13 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_HELM_SPLITTER,  // Disarm
     0x82 | ANIM_BY_ID_RANGE,    // Sweeping Arc, as Cyclone Slash
     BATTLE_ANIM_DEATH_PLUNGE,   // Vaulting Strike
+    BATTLE_ANIM_AJA_WIND_BREAK, // Aja diagnostic candidate
+    BATTLE_ANIM_AJA_DARK_CLAW, // Aja diagnostic candidate
+    BATTLE_ANIM_AJA_FLAME_FINISHER, // Aja diagnostic candidate
+    BATTLE_ANIM_AJA_FIRE_SLASH_2, // Aja diagnostic candidate
+    BATTLE_ANIM_AJA_SHOCKWAVE, // Aja diagnostic candidate
+    BATTLE_ANIM_AJA_TORNADO_SLASHER, // Aja diagnostic candidate
+    BATTLE_ANIM_AJA_WIND_ARC, // Aja Wind Arc: scoped sword trial
+    BATTLE_ANIM_AJA_FLARE_COMBO, // Aja diagnostic candidate
 };
 // clang-format on

@@ -2,7 +2,9 @@
 /// The 380 enemy formations, by formation id, and the enemies whose level
 /// follows the party's.
 
+#include "heart_campaign.h"
 #include "battle_formation.h"
+#include "enemy_ids.h"
 #include "battle.h"
 
 // clang-format off
@@ -1601,6 +1603,42 @@ const struct Formation gFormations[] = {
         .memberIds = {167},
         .minimumCounts = {1},
         .maximumCounts = {1},
+    },
+    // 392: Aja alone, diagnostic only; not assigned to a scene or zone.
+    {
+        .memberIds = {ENEMY_ROW_AJA},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 393: Suhalla campaign Heart; keep original formation 385 unchanged.
+    {
+        .memberIds = {ENEMY_ROW_HEART_CAMPAIGN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 394: Lalivero campaign Kegare, original formation 384 preserved.
+    {
+        .memberIds = {ENEMY_ROW_KEGARE_CAMPAIGN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 395: road to Babi campaign solo test; original formation 388 retained.
+    {
+        .memberIds = {ENEMY_ROW_MYSTERY_CAMPAIGN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // Pass 53 detached Rift Golem (formation 396).
+    {
+        .memberIds = {ENEMY_ROW_SURVEY_GOLEM},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 397: Ash Jenna's barricade hirelings. Existing early-game records.
+    {
+        .memberIds = {111, 112},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 1},
     },
 };
 

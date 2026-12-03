@@ -282,8 +282,9 @@ s32 Battle_BuildOpponentActions(struct BattleAction *entries) {
     s32 unitId = unitIds[shuffleOrUnitIndex];
     struct Unit *unit = Unit_GetFar(unitId);
     s32 copyIndex;
+    s32 actionLimit = PartyJoin_ActionCount(unit);
 
-    for (copyIndex = 0; copyIndex < unit->actionsPerRound; copyIndex++) {
+    for (copyIndex = 0; copyIndex < actionLimit; copyIndex++) {
       struct BattleAction *entry = &entries[entryCount];
       s32 agility;
 

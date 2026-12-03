@@ -355,6 +355,20 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (sceneId == (s32)&SceneId_BabiLighthouseStoneDoor) {
     return gBabiLighthouse_StoneDoorActorTemplates;
   }
+  // Ash Jenna's false messages have a visible consequence: the two
+  // workers on the lower road remain together once warned. Restore the
+  // ordinary native wanderers if a different save has not accepted it.
+  {
+    s32 warned = GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED);
+    s32 accepted = GameFlag_Get(FLAG_WEYARD_ASH_WARNING_ACCEPTED);
+    struct ActorTemplate *workers = gBabiLighthouse_RoadActorTemplates;
+    workers[0].x = warned ? PIXELS(72) : PIXELS(128);
+    workers[0].z = warned ? PIXELS(184) : PIXELS(264);
+    workers[0].movement = (warned || accepted) ? MOVEMENT_TYPE_STAND : MOVEMENT_TYPE_WANDER;
+    workers[0].facing = warned ? FACING_EAST : FACING_WEST;
+    workers[1].movement = (warned || accepted) ? MOVEMENT_TYPE_STAND : MOVEMENT_TYPE_WANDER;
+    workers[1].facing = warned ? FACING_WEST : FACING_EAST;
+  }
   return gBabiLighthouse_RoadActorTemplates;
 }
 
@@ -1905,6 +1919,47 @@ struct Trigger gBabiLighthouse_StoneDoorTriggers[] = {
 };
 // clang-format on
 
+static void BabiLighthouse_WorkerAshWarning(void) {
+  Event_Start();
+  Event_SetMessageId(MsgBabiLighthouseThereWereStrangeFolkGoingTo);
+  Event_ShowMessageAndWait(ACTOR_WORKER_STRANGE_FOLK, 0);
+  if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_ACCEPTED)) {
+    if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+      Event_SetMessageId(MsgWeyardAshWarningWorkerRepeat);
+      Event_ShowMessageAndWait(ACTOR_WORKER_STRANGE_FOLK, 0);
+    } else {
+      Event_SetMessageId(MsgWeyardAshWarningRelay);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardAshWarningWorker);
+      Event_ShowMessageAndWait(ACTOR_WORKER_STRANGE_FOLK, 0);
+      // The warning reaches a second worker on screen rather than ending
+      // at a promise. Both workers are on the lower, level roadway.
+      if (Actor_GetById(ACTOR_WORKER_DAY_OFF)) {
+        Actor_Stop(ACTOR_WORKER_DAY_OFF);
+        Actor_SetSpeed(ACTOR_WORKER_DAY_OFF, PIXELS(1), PIXELS(1)/4);
+        Actor_WalkToAndWait(ACTOR_WORKER_DAY_OFF, 136, 248);
+        Actor_WalkToAndWait(ACTOR_WORKER_DAY_OFF, 72, 248);
+        Actor_WalkToAndWait(ACTOR_WORKER_DAY_OFF, 72, 184);
+        Actor_FaceActor(ACTOR_WORKER_DAY_OFF, ACTOR_WORKER_STRANGE_FOLK, 0);
+        Actor_FaceActor(ACTOR_WORKER_STRANGE_FOLK, ACTOR_WORKER_DAY_OFF, 0);
+        Event_SetMessageId(MsgWeyardAshWarningPartner);
+        Event_ShowMessageAndWait(ACTOR_WORKER_DAY_OFF, 0);
+      }
+      GameFlag_Set(FLAG_WEYARD_ASH_WARNING_DELIVERED);
+    }
+  }
+  Event_End();
+}
+
+static void BabiLighthouse_WorkerPartner(void) {
+  Event_Start();
+  Event_SetMessageId(MsgBabiLighthouseWeHaventBeenOrderedToStart);
+  Event_ShowMessageAndWait(ACTOR_WORKER_DAY_OFF, 0);
+  Event_SetMessageId(MsgWeyardAshWarningPartnerAfter);
+  Event_ShowMessageAndWait(ACTOR_WORKER_DAY_OFF, 0);
+  Event_End();
+}
+
 struct Trigger gBabiLighthouse_RoadTriggers[] = {
     {TRIGGER_STEP | STEP_TRIGGER_FLAG_WALKING, 50, CONDITION_ALWAYS,
      EVENT(BabiLighthouse_PushRoadPillar)},
@@ -1920,16 +1975,20 @@ struct Trigger gBabiLighthouse_RoadTriggers[] = {
     {TRIGGER_EXIT, 1, CONDITION_ALWAYS, ROAD_TO_BABI_LIGHTHOUSE_TO_WORLD_MAP},
     {TRIGGER_EXIT, 2, CONDITION_ALWAYS,
      ROAD_TO_BABI_LIGHTHOUSE_TO_BABI_LIGHTHOUSE_ENTRY},
+    {TRIGGER_TALK, ACTOR_WORKER_DAY_OFF, IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED),
+     EVENT(BabiLighthouse_WorkerPartner)},
     {TRIGGER_TALK, ACTOR_WORKER_DAY_OFF, CONDITION_ALWAYS,
      MSGNO(MsgBabiLighthouseWeHaventBeenOrderedToStart)},
     {TRIGGER_TALK, ACTOR_WORKER_STRANGE_FOLK, CONDITION_ALWAYS,
-     MSGNO(MsgBabiLighthouseThereWereStrangeFolkGoingTo)},
+     EVENT(BabiLighthouse_WorkerAshWarning)},
     {TRIGGER_TALK, ACTOR_WORKER_ODD_PLACE, CONDITION_ALWAYS,
      MSGNO(MsgBabiLighthouseItsOddThatBabiWouldBuild)},
     {TRIGGER_TALK, ACTOR_WORKER_CUTTING_STONES, CONDITION_ALWAYS,
      MSGNO(MsgBabiLighthouseCuttingTheseStonesAndStackingThem)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_DAY_OFF,
      CONDITION_ALWAYS, MSGNO(MsgBabiLighthouseThereWasABigFightThat)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_STRANGE_FOLK,
+     IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED), MSGNO(MsgWeyardAshWarningWorkerThought)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_STRANGE_FOLK,
      CONDITION_ALWAYS, MSGNO(MsgBabiLighthouseIfFaranWentAfterThemThen)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_ODD_PLACE,

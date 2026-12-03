@@ -94,6 +94,7 @@
 #include "fixed_math.h"
 #include "vector3.h"
 #include "flags.h"
+#include "sprite_ids.h"
 #include "item_ids.h"
 #include "songs.h"
 #include "heap.h"
@@ -126,7 +127,9 @@ enum MogallForestSignActorId {
   ACTOR_FIRST_AREA_EAST_APE_STUMP,
   /// A Nut floating over the river, caught with Catch.
   /// ★ Named from the game: "Nut" (MsgItemName)
-  ACTOR_NUT
+  ACTOR_NUT,
+  ACTOR_WEYARD_KEGARE_FOREST,
+  ACTOR_WEYARD_MIA_STAGED
 };
 
 /// Actors of the second area (SceneId_MogallForestQuartz), numbered in
@@ -457,10 +460,53 @@ const struct SceneExitRegion *MogallForest_GetRegions(void) { return NULL; }
 /// Returns the exits, one table for all four scenes.
 const u32 *MogallForest_GetExits(void) { return gMogallForest_Exits; }
 
+static s32 MogallForest_ShouldMeetKegare(void) {
+  return gSaveBlock.entrance == MOGALL_FOREST_SIGN_FROM_WORLD_MAP &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      GameFlag_Get(FLAG_DARK_MIA_REUNITED) && GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+      !GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) && !GameFlag_Get(FLAG_COLOSSO_OVER);
+}
+
+static void MogallForest_MeetKegare(void) {
+  if (!MogallForest_ShouldMeetKegare()) return;
+  Event_Start();
+  Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(160), PIXELS(72));
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_NORMAL);
+  Actor_SetPosition(ACTOR_MIA, PIXELS(136), PIXELS(80));
+  Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_NORMAL);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE_FOREST, 0);
+  Actor_FaceActor(ACTOR_MIA, ACTOR_WEYARD_KEGARE_FOREST, 0);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_PARTY_LEADER, 0);
+  Event_StartScreenTransition();
+  Event_WaitTransitionFrames();
+  Event_WaitFrames(12);
+  Event_SetMessageId(MsgWeyardEarlyKegare1);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyKegareMia);
+  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyKegare2);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyKegareIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardEarlyKegare3);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
+  GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(-64), PIXELS(-64));
+  Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_MIA, PIXELS(-64), PIXELS(-64));
+  Event_End();
+}
+
 const struct ActorTemplate *MogallForest_GetActorTemplates(void) {
   s16 selector = gSaveBlock.sceneId;
 
   if (selector == (s32)&SceneId_MogallForestSign) {
+    gMogallForestSign_ActorTemplates[ACTOR_WEYARD_KEGARE_FOREST - ACTOR_FIRST_PLACED].condition =
+        MogallForest_ShouldMeetKegare() ? FLAG_WEYARD_KEGARE_EARLY :
+        (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ? FLAG_WEYARD_KEGARE_EARLY : IF_FLAG_SET(FLAG_WEYARD_KEGARE_EARLY));
+    gMogallForestSign_ActorTemplates[ACTOR_WEYARD_MIA_STAGED - ACTOR_FIRST_PLACED].condition =
+        gMogallForestSign_ActorTemplates[ACTOR_WEYARD_KEGARE_FOREST - ACTOR_FIRST_PLACED].condition;
     return gMogallForestSign_ActorTemplates;
   }
   if (selector == (s32)&SceneId_MogallForestQuartz) {
@@ -1475,6 +1521,7 @@ s32 MogallForest_Initialize(void) {
           ACTOR_PRIORITY_UNDERFOOT;
       break;
     }
+    MogallForest_MeetKegare();
   } else if (sceneId == (s32)&SceneId_MogallForestQuartz) {
     // Restore revealed guides, moved rocks and the second crossing.
     entrance = gSaveBlock.entrance;
@@ -1907,6 +1954,10 @@ struct ActorTemplate gMogallForestSign_ActorTemplates[] = {
         PIXELS(504), 0, PIXELS(312), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
     { SPRITE_BLANK, FLAG_MOGALL_FOREST_NUT_CAUGHT, 7,
         PIXELS(632), 0, PIXELS(440), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_KEGARE, FLAG_WEYARD_KEGARE_EARLY, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_MIA, FLAG_WEYARD_KEGARE_EARLY, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 

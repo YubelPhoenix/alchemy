@@ -325,6 +325,13 @@ void SequenceManager_Run(s32 mode) {
     // A scene: set its flags and music, load its code and run it.
     Scene_Arrive(gSaveBlock.sceneId, GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION));
     Scene_ChooseMusic();
+    // Older private Alderwatch saves stored its field theme in slot 14.
+    // Option A moved that theme to 16. Only migrate a saved field cue in
+    // Alderwatch itself; slot 14 is now a legitimate antagonist battle song.
+    if (gSaveBlock.area == 0x48 &&
+        gSaveBlock.sceneMusic == MUS_ALDERWATCH_V4 &&
+        gSaveBlock.returnMusic == 14)
+      gSaveBlock.returnMusic = MUS_ALDERWATCH_V4;
     if (!GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION)) {
       // Either flag keeps the music that is playing: FLAG_KEEP_MUSIC_ONCE for
       // this one change, FLAG_KEEP_MUSIC_HELD for as long as it stays set.

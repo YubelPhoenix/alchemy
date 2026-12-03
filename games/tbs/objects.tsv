@@ -72,7 +72,7 @@ main	rom_main_02	games/tbs/src/window/articles	.rodata
 main	rom_main_02	games/tbs/src/window/cursor	.rodata
 main	rom_main_02	games/tbs/src/window/scales	.rodata
 main	rom_main_02	games/tbs/src/window/windata	.rodata
-main	rom_main_02	games/tbs/text/messages	.rodata
+main	rom_main_02	games/tbs/text/messages	.rodata	ja de es fr it
 main	rom_main_02	games/tbs/src/graphics/text/genders	.rodata	en de es fr it
 main	rom_main_02	games/tbs/src/window/message_speed	.rodata
 main	rom_main_02	games/tbs/src/graphics/text/numwords	.rodata	en de
@@ -85,7 +85,6 @@ main	rom_main_03	games/tbs/src/game/artifact_slots
 main	rom_main_03	games/tbs/src/game/starting_equipment
 main	rom_main_03	games/tbs/src/game/item_table
 main	rom_main_03	games/tbs/src/game/abilities
-main	rom_main_03	games/tbs/src/game/enemies
 main	rom_main_03	games/tbs/src/game/chars
 main	rom_main_03	games/tbs/src/game/summons
 main	rom_main_03	games/tbs/src/game/classes
@@ -435,6 +434,8 @@ main	rom_tail_01	games/tbs/src/graphics/animref2	.rodata
 main	rom_tail_01	games/tbs/src/graphics/sprite/sprites	.rodata.b
 main	rom_tail_02	games/tbs/src/system/resource/directory
 main	rom_tail_02	games/tbs/src/battle_anim/perfecti
+main	rom_tail_02	games/tbs/src/battle_anim/aja_effects
+main	rom_tail_02	games/tbs/src/battle_anim/aja_scoped_sword	.text
 main	rom_tail_02	games/tbs/src/battle_anim/judgment_dark
 main	rom_tail_02	games/tbs/src/battle_anim/falling_wind
 main	rom_tail_02	games/tbs/src/battle/mystery_backdrop
@@ -447,6 +448,7 @@ main	rom_tail_02	games/tbs/src/graphics/battle_bg/battle_bg
 main	rom_tail_02	games/tbs/src/graphics/lucky_wheels/lucky_wheels
 main	rom_tail_02	games/tbs/src/graphics/lucky_dice/lucky_dice
 main	rom_tail_02	games/tbs/src/graphics/battle_anims/battle_anims
+main	rom_tail_02	games/tbs/src/battle_anim/aja_effect_data
 main	rom_tail_02	games/tbs/src/graphics/battle_anims/paths
 main	rom_tail_02	games/tbs/src/map/world_map
 main	rom_tail_02	games/tbs/src/graphics/world_map/worldmap
@@ -646,12 +648,30 @@ main	rom_tail_02	games/tbs/src/map/map_191/map
 main	rom_tail_02	games/tbs/src/map/map_192/map
 main	rom_tail_02	games/tbs/src/map/map_editor_exporttrial/map
 main	rom_tail_02	games/tbs/src/map/map_harmel_chapel/map
+main	rom_tail_02	games/tbs/src/map/alderwatch/exterior/map
+main	rom_tail_02	games/tbs/src/map/alderwatch/village_inn/map
+main	rom_tail_02	games/tbs/src/map/alderwatch/village_item_shop/map
+main	rom_tail_02	games/tbs/src/map/alderwatch/village_hall/map
+main	rom_tail_02	games/tbs/src/map/alderwatch/village_west_home/map
+main	rom_tail_02	games/tbs/src/map/alderwatch/village_weapon_shop/map
+main	rom_tail_02	games/tbs/src/map/alderwatch/village_east_home/map
+main	rom_tail_02	games/tbs/src/map/alderwatch/village_south_home/map
+main	rom_tail_02	games/tbs/src/map/map_editor_kalaysurveycavern/map
+main	rom_tail_02	games/tbs/src/map/map_editor_kalaysurveyentrancestudy/map
+main	rom_tail_02	games/tbs/src/map/map_editor_kalaysurveyfloodedoriginal/map
+main	rom_tail_02	games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal/map
+main	rom_tail_02	games/tbs/src/map/map_editor_kalaysurveyancientchamber/map
+main	rom_tail_02	games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary/map
 main	rom_tail_02	games/tbs/src/graphics/battle_bg/umbral_rift
+main	rom_tail_02	games/tbs/src/graphics/battle_bg/aja_backdrop
 main	rom_tail_02	games/tbs/src/battle/battle_sprites
 main	rom_tail_02	games/tbs/src/system/overlay/overlays
+main	rom_tail_02	games/tbs/src/map/map_editor_northroadwaystation/map
+main	rom_tail_02	games/tbs/src/map/map_editor_northroadrefuge/map
+main	rom_tail_02	games/tbs/src/map/map_editor_northroadstorehouse/map
+main	rom_tail_02	games/tbs/src/map/map_editor_northroadhome/map
 main	rom_tail_03	games/tbs/src/graphics/sprite/sprites	.rodata.c
 main	rom_tail_03	games/tbs/src/field/atropos_aura_data	.rodata
-main	rom_tail_03	games/tbs/sound/songs/mus_ashfall_antagonists	.rodata
 36f	text	games/tbs/src/menu/entry/title
 36f	text	games/tbs/src/menu/title
 36f	text	games/tbs/src/menu/import/title
@@ -1030,3 +1050,21 @@ main	rom_tail_03	games/tbs/sound/songs/mus_ashfall_antagonists	.rodata
 3d5	text	games/tbs/src/scene/entry/umbral_rift
 3d5	text	games/tbs/src/scene/umbral_rift
 3d5	text	games/tbs/src/scene/import/umbral_rift
+424	text	games/tbs/src/scene/entry/alderwatch
+424	text	games/tbs/src/scene/alderwatch
+424	text	games/tbs/src/scene/import/alderwatch
+main	rom_tail_03	games/tbs/sound/songs/mus_aja_battle	.rodata
+main	rom_tail_03	games/tbs/sound/songs/mus_ashfall_antagonists	.rodata
+main	rom_tail_03	games/tbs/sound/songs/mus_alderwatch_v4	.rodata
+main	rom_tail_03	games/tbs/src/game/enemies	.rodata
+main	rom_tail_03	games/tbs/src/scene/ship_rooms_rom	.rodata
+main	rom_tail_03	games/tbs/src/scene/vale_rom	.rodata
+main	rom_tail_03	games/tbs/src/scene/lunpa_fortress_rom	.rodata
+main	rom_tail_03	games/tbs/src/scene/venus_lighthouse_rom	.rodata
+main	rom_tail_03	games/tbs/text/messages	.rodata	en
+44a	text	games/tbs/src/scene/entry/survey_cavern
+44a	text	games/tbs/src/scene/survey_cavern
+44a	text	games/tbs/src/scene/import/survey_cavern
+44f	text	games/tbs/src/scene/entry/northroad
+44f	text	games/tbs/src/scene/northroad
+44f	text	games/tbs/src/scene/import/northroad

@@ -81,10 +81,19 @@ s32 EnemySprite_LoadIntoSlots(s32 unitId) {
     u16 halves[2];
   } result;
   s32 sprite;
+  s32 firstSlot = 0;
+  s32 maxPart = 1;
 
   result.halves[0] = 0;
   result.halves[1] = 0;
   sprite = BattleSprite_GetSprite(unit->id);
+#if ASHFALL_AJA_HD
+  // Aja HD: four parts, each in its own single slot, in consecutive slots.
+  if (sprite == AJA_HD_SPRITE) {
+    needsSingleSlot = 1;
+    maxPart = AJA_HD_PARTS - 1;
+  }
+#endif
   spritePart = result.value;
   // Once for the sprite, and again for its second part if it has one.
   do {
@@ -97,6 +106,13 @@ s32 EnemySprite_LoadIntoSlots(s32 unitId) {
 
     // The first free slot (and, for a large enemy, the one after it).
     for (slot = 0; slot < ENEMY_SPRITE_SLOTS; slot++) {
+#if ASHFALL_AJA_HD
+      // Parts of the HD group must sit in consecutive slots.
+      if (sprite == AJA_HD_SPRITE &&
+          ((spritePart > 0 && slot != firstSlot + spritePart) ||
+           (spritePart == 0 && slot > ENEMY_SPRITE_SLOTS - AJA_HD_PARTS)))
+        continue;
+#endif
       if (battle->spriteSlots[slot] != 0)
         continue;
       if (needsSingleSlot)
@@ -122,17 +138,28 @@ s32 EnemySprite_LoadIntoSlots(s32 unitId) {
      * allocation; without them, 9 of 114 instructions differ in tbs-en. */
     sprite ^= 1;
     sprite ^= 1;
-    if (spritePart == 0)
+    if (spritePart == 0) {
       result.value = (slot << 12) | sprite;
+#if ASHFALL_AJA_HD
+      firstSlot = slot;
+#endif
+    }
 
     battle->spriteSlots[slot] = unitId;
     if (!needsSingleSlot)
       battle->spriteSlots[slot + 1] = unitId;
 
+#if ASHFALL_AJA_HD
+    if (sprite == AJA_HD_SPRITE) {
+      if (spritePart < AJA_HD_PARTS - 1)
+        continue;
+      break;
+    }
+#endif
     if (sprite != SPRITE_WITH_SECOND_PART_A &&
         sprite != SPRITE_WITH_SECOND_PART_B)
       break;
-  } while (++spritePart <= 1);
+  } while (++spritePart <= maxPart);
 
   return result.value;
 }

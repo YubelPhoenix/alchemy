@@ -2,6 +2,7 @@
 /// The 104 encounter zones, by zone number: the zone names in the comments
 /// say where each is used.
 
+#include "heart_campaign.h"
 #include "field/encounter_zone.h"
 
 // clang-format off
@@ -717,7 +718,7 @@ const struct EncounterZone gEncounterZones[] = {
     // alone against Mia, slot 2 Ondra in Tolbi, slot 3 Heart in Kolima, slot 4
     // Ash Jenna in Vale, slot 5 Ash Jenna at Suhalla Gate, slot 6 "???" in Vale
     {
-        .enemies = {382, 383, 384, 385, 386, 387, 388, 389},
+        .enemies = {382, 383, FORMATION_KEGARE_CAMPAIGN, FORMATION_HEART_CAMPAIGN, 386, 387, FORMATION_MYSTERY_CAMPAIGN, 389},
         .weights = {10, 10, 10, 10, 10, 10, 10, 10},
     },
     // Golden Sun: Ashfall: the Umbral Rift (ENCOUNTER_ZONE_UMBRAL_RIFT):
@@ -740,6 +741,20 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .enemies = {391, 391, 391, 391, 391, 391, 391, 391},
         .weights = {10, 10, 10, 10, 10, 10, 10, 10},
+    },
+    // 109: Aja, slot 0 only. Rate and all random weights are zero.
+    {
+        .enemies = {392},
+    },
+    // 110: Rift Golem, scripted only. No random encounter weights.
+    {
+        .level = 21,
+        .enemies = {FORMATION_SURVEY_GOLEM},
+    },
+    // 111: Ash Jenna's barricade ambush, scripted only, no random weights.
+    {
+        .level = 6,
+        .enemies = {FORMATION_ASH_BARRICADE_AMBUSH},
     },
 };
 // clang-format on

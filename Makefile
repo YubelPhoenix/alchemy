@@ -230,11 +230,6 @@ UMBRAL_MIDI := games/tbs/sound/songs/mus_umbral_rift.mid
 $(UMBRAL_MIDI): tools/music/compose_umbral_rift.py tools/music/install_umbral_rift_music.py
 	python3 tools/music/install_umbral_rift_music.py
 $(BUILD)/deps.mk: $(UMBRAL_MIDI)
-# Generate the approved native antagonist themes with symbolic relocations.
-ANTAGONIST_MUSIC := games/tbs/sound/songs/mus_ashfall_antagonists.s
-$(ANTAGONIST_MUSIC): tools/music/install_antagonist_themes.py tools/music-auditions/build_auditions.py
-	python3 tools/music/install_antagonist_themes.py
-$(BUILD)/deps.mk: $(ANTAGONIST_MUSIC)
 endif
 
 $(BUILD)/deps.mk: $(BUILD)/objects.mk $(SCANINC) $(SRCS)
@@ -247,6 +242,20 @@ endif
 
 .PHONY: rom
 rom: $(ROM)
+
+# Generate the approved native antagonist themes with symbolic relocations.
+ANTAGONIST_MUSIC := games/tbs/sound/songs/mus_ashfall_antagonists.s
+$(ANTAGONIST_MUSIC): tools/music/install_antagonist_themes.py tools/music-auditions/build_auditions.py
+	python3 tools/music/install_antagonist_themes.py
+$(BUILD)/deps.mk: $(ANTAGONIST_MUSIC)
+ifeq ($(EDITION),tbs-en)
+.PHONY: weyard-dialogue-layout
+weyard-dialogue-layout:
+	python3 tools/dark_story/check_weyard_layout.py games/tbs/text/en.po
+	python3 tools/dark_story/check_heart_canon.py games/tbs/text/en.po
+$(ROM): | weyard-dialogue-layout
+$(BUILD)/text/stamp: | weyard-dialogue-layout
+endif
 
 $(ROM): $(ELF) $(GBAFIX)
 	$(OBJCOPY) -O binary --pad-to $(ROM_END_$(GAME)) $< $@
@@ -267,7 +276,21 @@ $(BUILD)/overlays/resource_%.elf: $(BUILD)/overlays/resource_%_overlay.o $$(OVER
 	$(OBJCOPY) --extract-symbol --strip-symbols=$(@:.elf=.own) $(BUILD)/symbols.elf $(@:.elf=.symbols.elf)
 	$(LD) --no-warn-mismatch -n $(OVERLAY_SCRIPT) -Map $(@:.elf=.map) -R $(@:.elf=.symbols.elf) -o $@ $< $(OVERLAY_OBJS_$*) $(LIBGCC)
 
-$(BUILD)/overlays/resource_%.lz: $(BUILD)/overlays/resource_%.elf $(OVLPACK)
+# Check the fixed TBS overlay RAM reservation before compression, including BSS.
+ifeq ($(GAME),tbs)
+OVERLAY_CAPACITY_CHECK := tools/ags-overlays/check_capacity.py
+.PHONY: overlay-capacity
+# Also screen the full registered set when the ROM is already up to date.
+# The order-only prerequisite avoids rebuilding a byte-identical ROM.
+overlay-capacity: $(addprefix $(BUILD)/overlays/resource_,$(addsuffix .elf,$(OVERLAYS)))
+	python3 $(OVERLAY_CAPACITY_CHECK) $^
+ifeq ($(EDITION),tbs-en)
+	python3 tools/ags-overlays/check_growth.py tools/ags-overlays/tbs-en-baseline.json $^
+endif
+$(ROM): | overlay-capacity
+endif
+$(BUILD)/overlays/resource_%.lz: $(BUILD)/overlays/resource_%.elf $(OVLPACK) $(OVERLAY_CAPACITY_CHECK)
+	$(if $(OVERLAY_CAPACITY_CHECK),python3 $(OVERLAY_CAPACITY_CHECK) $<)
 	$(OBJCOPY) -O binary $< $(@:.lz=.bin)
 	$(OVLPACK) $(@:.lz=.bin) $@
 

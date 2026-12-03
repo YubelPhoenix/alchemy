@@ -2,6 +2,7 @@
 /// The enemies' battle sprites, by enemy id 0 to 172.
 
 #include "battle_summon.h"
+#include "ashfall_aja_hd.h"
 
 // clang-format off
 const struct BattleSpriteDefinition gBattleSprites[] = {
@@ -1009,6 +1010,40 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .defeatSound = 0,
         .heavyImpact = 1,
         .effectHeight = 58,
+    },
+    // Enemy id 176: Aja (row 168), approved Pass 18 cache bank.
+    {
+        .animation = AJA_BATTLE_SPRITE,
+        .attackAnim = 1,
+        .defeatSound = 0,
+        .effectHeight = 42,
+    },
+    // Enemy id 177: campaign Heart, exact existing row 109 visual settings.
+    {
+        .animation = 484,
+        .attackAnim = 1,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 178: exact original Kegare sprite settings (row 112).
+    {
+        .animation = 487,
+        .attackAnim = 1,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Enemy id 179: original solo-test sprite settings (id 172).
+    {
+        .animation = 489,
+        .attackAnim = 1,
+        .defeatSound = 1,
+        .effectHeight = 42,
+    },
+    // Pass 53: temporary Earth Golem native art, not approved final artwork.
+    {
+        .animation = 403,
+        .palette = 1,
+        .defeatSound = 1,
     },
 };
 // clang-format on

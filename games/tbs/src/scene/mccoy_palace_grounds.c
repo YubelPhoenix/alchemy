@@ -53,6 +53,7 @@
 #include "scene_tables.h"
 #include "actor_script.h"
 #include "flags.h"
+#include "sprite_ids.h"
 #include "songs.h"
 #include "heap.h"
 
@@ -95,7 +96,12 @@ enum McCoyPalaceGroundsActorId {
   /// The Nut over the grounds, gone once Catch has taken it
   /// (FLAG_MCCOY_PALACE_GROUNDS_NUT_CAUGHT).
   /// ★ Named from the game: "Nut" (MsgItemName)
-  ACTOR_FLOATING_NUT
+  ACTOR_FLOATING_NUT,
+#if TBS_PATCH_3
+  ACTOR_IVY,
+#endif
+  ACTOR_WEYARD_AJA,
+  ACTOR_ASH_AMBUSH_WITNESS
 };
 
 /// The grounds' temporary flags.
@@ -140,9 +146,49 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
     if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0)
       gMcCoyPalaceGroundsActorTemplates[ACTOR_LADY_MCCOY - ACTOR_FIRST_PLACED]
           .talkFacing = TALK_FACING_PARTY;
+    // The encounter follows Alderwatch and ends when Kolima's curse lifts.
+    // The letter predates the conversation. Once Isaac witnesses her
+    // departure, Aja cannot return to repeat the exchange.
+    gMcCoyPalaceGroundsActorTemplates[ACTOR_WEYARD_AJA - ACTOR_FIRST_PLACED]
+        .condition = GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)
+                         ? FLAG_KOLIMA_CURSE_LIFTED
+                         : GameFlag_Get(FLAG_WEYARD_AJA_MCCOY_DEPARTED)
+                               ? FLAG_WEYARD_AJA_MCCOY_DEPARTED
+                               : IF_FLAG_SET(FLAG_ALDERWATCH_AJA_INTRO_DONE);
+    gMcCoyPalaceGroundsActorTemplates[ACTOR_ASH_AMBUSH_WITNESS - ACTOR_FIRST_PLACED].condition =
+        GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) ? IF_FLAG_SET(FLAG_WEYARD_ASH_TESTIMONY_AGREED) : IF_FLAG_SET(FLAG_WEYARD_ASH_AMBUSH_DONE);
     return gMcCoyPalaceGroundsActorTemplates;
   }
   return gMcCoyPalaceGroundsNoActorTemplates;
+}
+
+// The east guard remains an ordinary native actor. This optional report
+// must not affect palace admission, the curse or the reward sequence.
+static void McCoyPalaceGrounds_AshTestimony(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) ||
+      !GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_AGREED) ||
+      !Actor_GetById(ACTOR_ASH_AMBUSH_WITNESS)) return;
+  Event_Start();
+  if (GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED)) {
+    Event_SetMessageId(MsgWeyardAshTestimonyRepeat);
+    Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
+  } else if (Actor_GetById(ACTOR_EAST_GUARD)) {
+    Actor_FaceActor(ACTOR_ASH_AMBUSH_WITNESS, ACTOR_EAST_GUARD, 0);
+    Actor_FaceActor(ACTOR_EAST_GUARD, ACTOR_ASH_AMBUSH_WITNESS, 0);
+    Event_SetMessageId(MsgWeyardAshTestimonyReport);
+    Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
+    Event_SetMessageId(MsgWeyardAshTestimonyGuard);
+    Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    Actor_FaceActor(ACTOR_ASH_AMBUSH_WITNESS, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAshTestimonyFinish);
+    Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
+    GameFlag_Set(FLAG_WEYARD_ASH_TESTIMONY_REPORTED);
+    Actor_FaceDirection(ACTOR_EAST_GUARD, FACING_SOUTHEAST + FACING_STEP, 0);
+  } else {
+    Event_SetMessageId(MsgWeyardAshTestimonyWaiting);
+    Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
+  }
+  Event_End();
 }
 
 /// McCoy's Palace, outside: Catch on the Nut floating over the grounds gives
@@ -172,12 +218,72 @@ const struct Trigger *Scene_GetTriggers(void) {
   return gMcCoyPalaceGroundsNoTriggers;
 }
 
+/// Aja's inquiry is a separate conversation beat, only after the party's
+/// completed Alderwatch encounter. It does not affect McCoy's original quest.
+static void McCoyPalaceGrounds_AjaInquiry(void) {
+  if (!GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE)) return;
+  Event_SetMessageId(MsgWeyardAjaBilibinInquiry);
+  Event_ShowMessageThenWait(ACTOR_NORTH_WORKER, 0, 10);
+}
+
 /// McCoy's Palace, outside, before the curse is lifted: the north worker asks
 /// whether the party has seen the barricade they built on the road to Kolima.
 static void McCoyPalaceGrounds_TalkToNorthWorker(void) {
   Event_Start();
   Event_SetMessageId(MsgBilibinHaveYouSeenBarricadeWe);
   Event_AskYesNoAndShowResponse(ACTOR_NORTH_WORKER, 0);
+  McCoyPalaceGrounds_AjaInquiry();
+  Event_End();
+}
+
+/// After the curse, preserve the worker's report before the same optional clue.
+static void McCoyPalaceGrounds_TalkToNorthWorkerAfterCurse(void) {
+  Event_Start();
+  Event_SetMessageId(MsgBilibinItsOverOverMilordDecidedNot);
+  Event_ShowMessageThenWait(ACTOR_NORTH_WORKER, 0, 10);
+  Event_SetMessageId(MsgWeyardAjaBilibinLetterReport);
+  Event_ShowMessageThenWait(ACTOR_NORTH_WORKER, 0, 10);
+  Event_End();
+}
+
+// Optional conversation. Aja already has the merchant introduction when
+// the party arrives. She leaves via the original southern stairs, never
+// through McCoy's guarded palace entrance.
+static void McCoyPalaceGrounds_TalkToAja(void) {
+  struct Actor *leader;
+  s32 lane;
+  if (!GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE) ||
+      GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) ||
+      GameFlag_Get(FLAG_WEYARD_AJA_MCCOY_DEPARTED) ||
+      !Actor_GetById(ACTOR_WEYARD_AJA)) return;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (!leader) return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardAjaBilibinIsaac01);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAjaBilibinAja01);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  Event_SetMessageId(MsgWeyardAjaBilibinIsaac02);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAjaBilibinAja02);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  Event_SetMessageId(MsgWeyardAjaBilibinIsaac03);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAjaBilibinAja03);
+  Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  // The whole route uses the existing courtyard and stairs. Choose a
+  // departure side away from Isaac; do not walk through the talking actor.
+  lane = leader->x.fixed < PIXELS(320) ? 328 : 312;
+  if (leader->x.fixed >= PIXELS(344) &&
+      leader->z.fixed > PIXELS(288)) {
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, lane, 288);
+  } else {
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, 352, 304);
+    Actor_WalkToAndWait(ACTOR_WEYARD_AJA, lane, 304);
+  }
+  Actor_WalkToAndWait(ACTOR_WEYARD_AJA, lane, 352);
+  Actor_SetPosition(ACTOR_WEYARD_AJA, PIXELS(-64), PIXELS(-64));
+  GameFlag_Set(FLAG_WEYARD_AJA_MCCOY_DEPARTED);
   Event_End();
 }
 
@@ -189,6 +295,22 @@ static void McCoyPalaceGrounds_TalkToLadyMcCoy(void) {
   Event_Start();
   Event_SetMessageId(MsgBilibinTellingMeImResponsibleFor);
   Event_AskYesNoAndShowResponse(ACTOR_LADY_MCCOY, 0);
+  // Preserve the original curse question and its two responses. The new
+  // warning is optional, after witnessing Aja's own admission, before the
+  // curse lifts. Declining leaves it available; the letter is not revoked.
+  if (GameFlag_Get(FLAG_WEYARD_AJA_MCCOY_DEPARTED) &&
+      !GameFlag_Get(FLAG_WEYARD_AJA_MCCOY_WARNED) &&
+      !GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
+    Event_SetMessageId(MsgWeyardAjaBilibinWarnChoice);
+    FieldMessage_ShowAtActor(ACTOR_PARTY_LEADER, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      Event_SetMessageId(MsgWeyardAjaBilibinWarnIsaac);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardAjaBilibinWarnLady);
+      Event_ShowMessageAndWait(ACTOR_LADY_MCCOY, 0);
+      GameFlag_Set(FLAG_WEYARD_AJA_MCCOY_WARNED);
+    }
+  }
   Event_End();
 }
 
@@ -507,6 +629,10 @@ struct ActorTemplate gMcCoyPalaceGroundsActorTemplates[] = {
     { SPRITE_IVY, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(132), 0, PIXELS(388), FACING_SOUTH, TALK_FACING_KEEP, 0 },
 #endif
+    { SPRITE_ALDERWATCH_AJA, IF_FLAG_SET(FLAG_ALDERWATCH_AJA_INTRO_DONE), MOVEMENT_TYPE_STAND,
+        PIXELS(352), 0, PIXELS(288), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_BALD_MAN_IN_RED, IF_FLAG_SET(FLAG_WEYARD_ASH_TESTIMONY_AGREED), MOVEMENT_TYPE_STAND,
+        PIXELS(280), 0, PIXELS(288), FACING_NORTHEAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -521,7 +647,10 @@ struct Trigger gMcCoyPalaceGroundsTriggers[] = {
     { TRIGGER_TALK, ACTOR_WEST_WORKER, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinTheLumberIOrderedFromKolima) },
     { TRIGGER_TALK, ACTOR_WEST_WORKER, CONDITION_ALWAYS, MSGNO(MsgBilibinNowThatTheCurseIsBroken) },
     { TRIGGER_TALK, ACTOR_NORTH_WORKER, FLAG_KOLIMA_CURSE_LIFTED, EVENT(McCoyPalaceGrounds_TalkToNorthWorker) },
-    { TRIGGER_TALK, ACTOR_NORTH_WORKER, CONDITION_ALWAYS, MSGNO(MsgBilibinItsOverOverMilordDecidedNot) },
+    { TRIGGER_TALK, ACTOR_NORTH_WORKER, CONDITION_ALWAYS, EVENT(McCoyPalaceGrounds_TalkToNorthWorkerAfterCurse) },
+    { TRIGGER_TALK, ACTOR_ASH_AMBUSH_WITNESS, IF_FLAG_SET(FLAG_WEYARD_ASH_TESTIMONY_AGREED), EVENT(McCoyPalaceGrounds_AshTestimony) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ASH_AMBUSH_WITNESS, CONDITION_ALWAYS, MSGNO(MsgWeyardAshTestimonyPalaceThought) },
+    { TRIGGER_TALK, ACTOR_WEYARD_AJA, IF_FLAG_SET(FLAG_ALDERWATCH_AJA_INTRO_DONE), EVENT(McCoyPalaceGrounds_TalkToAja) },
     { TRIGGER_TALK, ACTOR_LADY_MCCOY, FLAG_KOLIMA_CURSE_LIFTED, EVENT(McCoyPalaceGrounds_TalkToLadyMcCoy) },
     { TRIGGER_TALK, ACTOR_LADY_MCCOY, CONDITION_ALWAYS, MSGNO(MsgBilibinHmphMyPalaceIsNotFinished) },
     { TRIGGER_TALK, ACTOR_WEST_GUARD, FLAG_MCCOY_PALACE_BARRICADE_NEEDS_NO_KEY, MSGNO(MsgBilibinLordMccoyIsSoUpsetAbout) },
@@ -530,6 +659,7 @@ struct Trigger gMcCoyPalaceGroundsTriggers[] = {
     { TRIGGER_TALK, ACTOR_EAST_GUARD, FLAG_MCCOY_PALACE_BARRICADE_NEEDS_NO_KEY, EVENT(McCoyPalaceGrounds_TalkToEastGuard) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, FLAG_MCCOY_PALACE_REWARD_TAKEN, MSGNO(MsgBilibinWhatAShameHuhIGuess) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, CONDITION_ALWAYS, MSGNO(MsgBilibinICouldNeverHaveGoneTo) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaBilibinThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_WORKER, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinIfThingsLikeThisAreGoing) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_WORKER, CONDITION_ALWAYS, MSGNO(MsgBilibinWedStillBeWorkingIfWe) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_NORTH_WORKER, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinIAmGladIDidntKnow) },

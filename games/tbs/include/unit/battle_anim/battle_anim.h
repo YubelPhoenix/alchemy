@@ -217,7 +217,15 @@ enum BattleAnimId {
   BATTLE_ANIM_GLEPNIR = 413,
   BATTLE_ANIM_STERNBRECHER = 414,
   BATTLE_ANIM_P_STORM = 415,
-  BATTLE_ANIM_COUNT = 416 ///< one more than the last kind
+  BATTLE_ANIM_AJA_WIND_BREAK = 416,
+  BATTLE_ANIM_AJA_DARK_CLAW = 417,
+  BATTLE_ANIM_AJA_FLAME_FINISHER = 418,
+  BATTLE_ANIM_AJA_FIRE_SLASH_2 = 419,
+  BATTLE_ANIM_AJA_SHOCKWAVE = 420,
+  BATTLE_ANIM_AJA_TORNADO_SLASHER = 421,
+  BATTLE_ANIM_AJA_WIND_ARC = 422,
+  BATTLE_ANIM_AJA_FLARE_COMBO = 423,
+  BATTLE_ANIM_COUNT = 424 ///< one more than the last kind
 };
 
 /// An animation's variant: the strength of the ability that plays it, from bits
@@ -684,6 +692,17 @@ void BattleAnim_RunPVortex(struct BattleAnimArgs *args);
 void BattleAnim_RunGlepnir(struct BattleAnimArgs *args);
 void BattleAnim_RunSternbrecher(struct BattleAnimArgs *args);
 void BattleAnim_RunPStorm(struct BattleAnimArgs *args);
+
+// Aja candidate handlers
+void BattleAnim_RunAjaWindBreak(struct BattleAnimArgs *args);
+void BattleAnim_RunAjaDarkClaw(struct BattleAnimArgs *args);
+void BattleAnim_RunAjaFlameFinisher(struct BattleAnimArgs *args);
+void BattleAnim_RunAjaFireSlash2(struct BattleAnimArgs *args);
+void BattleAnim_RunAjaShockwave(struct BattleAnimArgs *args);
+void BattleAnim_RunAjaTornadoSlasher(struct BattleAnimArgs *args);
+void BattleAnim_RunAjaWindArc(struct BattleAnimArgs *args);
+void BattleAnim_RunAjaScopedSword(struct BattleAnimArgs *args);
+void BattleAnim_RunAjaFlareCombo(struct BattleAnimArgs *args);
 
 // blitter.c
 s32 BattleAnim_BuildBlitter(s32 slot, s32 widthShift, s32 heightShift,

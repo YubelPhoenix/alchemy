@@ -155,6 +155,11 @@ def validate_dark_message_references(catalogue: str) -> None:
 def main() -> None:
     args = sys.argv[1:]
     check_only = "--check" in args
+    # Private checkpoints contain already allocated N rows and appended IDs.
+    # Re-running the raw materializer would insert duplicate contexts and move
+    # the null slot onto existing private IDs. Fail closed even for --check.
+    if (DATA_DIR / "effective_catalogue.json").exists():
+        raise SystemExit("Materialized catalogue: use tools/dark_story/verify_effective_catalogue.py; raw rewrite is disabled.")
     replacements = load_replacements([a for a in args if a != "--check"] or None)
     text = PO_PATH.read_text(encoding="utf-8")
     entries = re.split(r"(\n\s*\n)", text)
