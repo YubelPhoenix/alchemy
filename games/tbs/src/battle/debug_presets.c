@@ -21,7 +21,12 @@ const struct DebugPartyEntry gDebug_PartyPresets[] = {
         .level = 35,
         .djinnCounts = {0, 0, 7},
         .items = {ITEM_BURNING_AXE, 79, 121, 149},
+#ifdef ASHFALL_DIAG_BATTLE
+        // Diagnostic ROM only: the demonstration Psynergy to cast.
+        .abilities = {ABILITY_MOVE, ABILITY_DEMO_CINDER_SPIRAL},
+#else
         .abilities = {ABILITY_MOVE},
+#endif
     },
     {
         .unitId = IVAN,

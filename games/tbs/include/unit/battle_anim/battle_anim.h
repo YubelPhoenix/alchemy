@@ -225,7 +225,10 @@ enum BattleAnimId {
   BATTLE_ANIM_AJA_TORNADO_SLASHER = 421,
   BATTLE_ANIM_AJA_WIND_ARC = 422,
   BATTLE_ANIM_AJA_FLARE_COMBO = 423,
-  BATTLE_ANIM_COUNT = 424 ///< one more than the last kind
+  /// Ashfall demonstration content (ashfall_demo_effects.c); diagnostic only.
+  BATTLE_ANIM_DEMO_CINDER_SPIRAL = 424,
+  BATTLE_ANIM_DEMO_TWIN_PYRE = 425,
+  BATTLE_ANIM_COUNT = 426 ///< one more than the last kind
 };
 
 /// An animation's variant: the strength of the ability that plays it, from bits
@@ -385,6 +388,8 @@ void BattleAnim_RunDew(struct BattleAnimArgs *args);
 void BattleAnim_RunDjinnBeams(struct BattleAnimArgs *args, s32 element);
 void BattleAnim_RunFallingWind(struct BattleAnimArgs *args);
 void BattleAnim_RunFallingWindRevive(struct BattleAnimArgs *args);
+void BattleAnim_RunDemoCinderSpiral(struct BattleAnimArgs *args);
+void BattleAnim_RunDemoTwinPyre(struct BattleAnimArgs *args);
 
 // lobbed_shells.c
 void BattleAnim_RunMadSpatter(struct BattleAnimArgs *args);

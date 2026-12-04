@@ -5,8 +5,8 @@
 #include "game.h"
 #include "ability_ids.h"
 
-const u8 gSummon_OrderList[16] = {0, 1, 2,  3,  4,  5,  6,  7,
-                                  8, 9, 10, 11, 12, 13, 14, 15};
+const u8 gSummon_OrderList[SUMMON_DEFINED_COUNT] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
 
 // clang-format off
 const struct SummonDefinition gSummon_DefinitionTable[] = {
@@ -89,6 +89,13 @@ const struct SummonDefinition gSummon_DefinitionTable[] = {
     {
         .abilityId = ABILITY_THOR,
         .djinnRequired = {0, 0, 0, 4},
+    },
+    // Twin Pyre (Ashfall demonstration): a two-element summon, one Venus and
+    // one Mars Djinni, as The Lost Age's summons need. No tablet, so the
+    // diagnostic party can call it; tabletFlag gates a campaign summon.
+    {
+        .abilityId = ABILITY_DEMO_TWIN_PYRE,
+        .djinnRequired = {1, 0, 1},
     },
 };
 // clang-format on

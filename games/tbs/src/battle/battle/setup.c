@@ -385,6 +385,10 @@ struct BattleSummonState *BattleSummon_UpdateAvailability(void) {
     const struct SummonDefinition *summon = SummonDefinition_Get(element);
     s32 elementsMet;
 
+    // Ashfall: a summon whose tablet has not been found is not offered.
+    if (summon != 0 && summon->tabletFlag != 0 &&
+        GameFlag_GetFar(summon->tabletFlag) == 0)
+      summon = 0;
     if (summon != 0) {
       const u8 *required = summon->djinnRequired;
 

@@ -45,7 +45,9 @@ struct SummonDefinition {
   /// The summon's ability id: its name is message MsgAbilityName plus it, and
   /// its low 14 bits pick the icon.
   u16 abilityId;
-  u8 reserved[2];      ///< 0 in every row; read by no code
+  /// Ashfall: the flag a summon tablet sets before the summon can be called;
+  /// 0 (every vanilla row) for none. Vanilla left these two bytes unused.
+  u16 tabletFlag;
   u8 djinnRequired[4]; ///< standby Djinn needed, by element
 };
 

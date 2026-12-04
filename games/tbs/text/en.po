@@ -3942,11 +3942,11 @@ msgstr ""
 
 msgctxt "message"
 msgid "00971"
-msgstr "?"
+msgstr "Cinder Spiral"
 
 msgctxt "message"
 msgid "00972"
-msgstr "?"
+msgstr "Twin Pyre"
 
 msgctxt "message"
 msgid "00973"
@@ -6057,11 +6057,11 @@ msgstr ""
 
 msgctxt "message"
 msgid "01490"
-msgstr "?"
+msgstr "Spiral embers around foes. (Demo)"
 
 msgctxt "message"
 msgid "01491"
-msgstr "?"
+msgstr "Earth and flame converge. (Demo)"
 
 msgctxt "message"
 msgid "01492"

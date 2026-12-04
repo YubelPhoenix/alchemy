@@ -340,7 +340,7 @@ PARTY_DEFINE_ADJUST(Party_AdjustShopGifts, shopGifts, 28)
 /// and SUMMON_END.
 s32 Summon_ListLearned(u8 *output) {
   u8 *source = (u8 *)gSummon_OrderList;
-  u8 *end = (u8 *)gSummon_OrderList + 15;
+  u8 *end = (u8 *)gSummon_OrderList + SUMMON_DEFINED_COUNT - 1;
   s32 count = 0;
 
   do {
@@ -355,10 +355,10 @@ s32 Summon_ListLearned(u8 *output) {
   return count;
 }
 
-/// Returns summon `summonId`'s definition, or NULL past the sixteenth. Reached
+/// Returns summon `summonId`'s definition, or NULL past the last defined. Reached
 /// only through GAME.S, as SummonDefinition_Get.
 const struct SummonDefinition *SummonDefinition_GetNear(u32 summonId) {
-  if (summonId > 15)
+  if (summonId >= SUMMON_DEFINED_COUNT)
     return NULL;
   return &gSummon_DefinitionTable[summonId];
 }

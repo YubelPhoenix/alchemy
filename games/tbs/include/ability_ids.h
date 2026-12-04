@@ -117,6 +117,10 @@ enum AbilityId {
   /// (an empty Psynergy slot). It hits harder than Outer Space and hardest on
   /// Isaac, who has Matthew's face (target_exec.c).
   ABILITY_HEART_OUTER_SPACE = 0x97,
+  /// Demonstration Psynergy and summon (ashfall_demo_effects.c): rows below
+  /// 0x100 so a class could teach them; no campaign event does.
+  ABILITY_DEMO_CINDER_SPIRAL = 0x98,
+  ABILITY_DEMO_TWIN_PYRE = 0x99,
   ABILITY_ASURA = 0xec, ///< the Kikuichimonji's unleash
   /// The last of the Mystery Leader's attacks.
   ABILITY_MYSTERY_LAST = ABILITY_P_STORM,
