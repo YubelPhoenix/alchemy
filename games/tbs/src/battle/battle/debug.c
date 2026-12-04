@@ -250,7 +250,8 @@ void DebugBattle_ViewMessages(void) {
 #define ASHFALL_DIAG_ENCOUNTER 390
 
 /// Diagnostic ROM only: fights ASHFALL_DIAG_ENCOUNTER again and again with
-/// debug preset 0 (Isaac, Garet, Ivan and Mia at level 35), commands chosen
+/// debug preset 0 (Isaac, Garet, Ivan and Mia at level 35), a Venus and a
+/// Mars Djinni on standby, commands chosen
 /// by hand, on the chooser's own backdrop. No key timing at power-on.
 static void DebugBattle_RunAshfallDemo(void) {
   for (;;) {
@@ -262,7 +263,12 @@ static void DebugBattle_RunAshfallDemo(void) {
     VramCache_Reset();
     GameFlag_ClearFar(FLAG_CHILDHOOD);
     DebugParty_LoadPreset(0);
-    Unit_CalculateFar(0);
+    // One Venus Djinni (Isaac's) and one Mars Djinni (Garet's) start on
+    // standby, so Twin Pyre can be called in the first round.
+    Djinn_PutOnStandbyFar(ISAAC, ELEMENT_VENUS, 0);
+    Djinn_PutOnStandbyFar(GARET, ELEMENT_MARS, 0);
+    Unit_CalculateFar(ISAAC);
+    Unit_CalculateFar(GARET);
     gSaveBlock.special = (s32)&ResourceId_SuhallaGateBackdrop;
     GameFlag_SetFar(FLAG_DEBUG_BATTLE);
     Battle_Run(ASHFALL_DIAG_ENCOUNTER);

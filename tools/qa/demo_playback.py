@@ -38,28 +38,33 @@ def main():
             frames[i].save(out / f'{name}-{i:03d}.png')
         log.append(dict(film=f'{name}.gif', frames=len(frames)))
 
+    def menu_up():
+        px = s.frame().getpixel((185, 153))[:3]
+        return px[0] < 60 and px[1] > 80 and px[2] > 120
+
+    def wait_menu(label, timeout=40):
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            if menu_up(): time.sleep(0.4); shot(label); return True
+            time.sleep(0.25)
+        shot(label + '-timeout'); log.append(dict(timeout=label)); return False
+
     try:
-        # The diagnostic ROM starts the Wraith fight itself (debug preset 0).
-        time.sleep(12); shot('battle-start')
-        step = lambda key, note, wait=0.8: (press(key, wait, note), shot(note.split(':')[0].replace(' ', '-')))
-        # Round 1: Isaac and Garet unleash their first Djinni (to standby).
-        step('A', 'fight')
-        for who in ('Isaac', 'Garet'):
-            step('RIGHT', f'{who}-psy: cursor'); step('RIGHT', f'{who}-djinn: cursor')
-            step('A', f'{who}-djinn-open'); step('A', f'{who}-djinni-pick'); step('A', f'{who}-confirm')
-        step('A', 'ivan-attack'); step('A', 'ivan-target')
-        step('A', 'mia-attack'); step('A', 'mia-target')
-        film('round1', 30)
-        # Round 2: Isaac summons Twin Pyre (first while affordable); Garet
-        # casts Cinder Spiral (taught last, reached by wrapping up the list).
-        step('A', 'fight2')
-        for i in range(3): step('RIGHT', f'isaac-cmd{i}: cursor')
-        step('A', 'summon-open'); step('A', 'summon-pick'); step('A', 'summon-confirm')
-        step('RIGHT', 'garet-psy: cursor'); step('A', 'psy-open'); step('UP', 'psy-last')
-        step('A', 'psy-pick'); step('A', 'psy-target')
-        step('A', 'ivan2-attack'); step('A', 'ivan2-target')
-        step('A', 'mia2-attack'); step('A', 'mia2-target')
-        film('round2', 45)
+        # The diagnostic ROM starts the Wraith fight itself (debug preset 0,
+        # one Venus and one Mars Djinni on standby). Each command waits for
+        # the command box to be drawn.
+        wait_menu('fight-menu'); press('A', 1.0, 'Fight')
+        wait_menu('isaac-commands')
+        for _ in range(3): press('RIGHT', 0.5, 'Isaac: toward Summon')
+        shot('isaac-on-summon'); press('A', 1.2, 'open Summon'); shot('summon-list')
+        press('A', 1.2, 'Twin Pyre'); shot('after-summon-pick')
+        wait_menu('garet-commands')
+        press('RIGHT', 0.5, 'Garet: Psynergy'); press('A', 1.2, 'open Psynergy'); shot('psynergy-list')
+        press('UP', 0.8, 'wrap to last'); shot('psynergy-last')
+        press('A', 1.2, 'Cinder Spiral'); shot('cinder-target'); press('A', 1.2, 'target')
+        wait_menu('ivan-commands'); press('A', 1.0, 'Ivan: Attack'); press('A', 1.2, 'target')
+        wait_menu('mia-commands'); press('A', 1.0, 'Mia: Attack'); press('A', 1.2, 'target')
+        film('round1', 50)
         shot('after')
     finally:
         s.stop()
