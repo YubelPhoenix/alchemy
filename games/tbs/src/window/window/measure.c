@@ -273,7 +273,13 @@ done:
         if (gap < 0)
           gap = 0;
         gap = ((gap << 8) / (lineSpacingCounts[lineIndex] - 1));
-#if (LANGUAGE != LANGUAGE_JAPANESE)
+#if (LANGUAGE == LANGUAGE_ENGLISH)
+        // Ashfall: keep English dialogue word spacing readable. The native
+        // 12-pixel allowance can stretch a five-pixel space to seventeen.
+        // Cap the extra gap without altering line widths or window geometry.
+        if (gap < 0 || gap > 0x200)
+          gap = 0x200;
+#elif (LANGUAGE != LANGUAGE_JAPANESE)
         if (gap < 0 || gap > 0xc00)
           gap = 0x200;
 #else

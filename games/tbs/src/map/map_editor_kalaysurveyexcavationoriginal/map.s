@@ -29,6 +29,7 @@ Field_EditorKalaySurveyExcavationOriginal:
 	.incbin "games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal/blend.script.lz"
 	.balign 4, 0
 .LField_EditorKalaySurveyExcavationOriginal_MARKERS:
+	treasure_spot 17, 10, 101
 	treasure_spots_end
 	.balign 4, 0
 	.global Tileset_EditorKalaySurveyExcavationOriginalPalette

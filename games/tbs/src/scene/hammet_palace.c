@@ -782,6 +782,47 @@ static void HammetPalace_IvanReportsToLayana(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_LAYANA, 0, 10);
   Import_ActorSetAnimation(ACTOR_FIRST_SOLDIER, ANIM_NOD);
   Actor_SetAnimationAndWait(ACTOR_SECOND_SOLDIER, ANIM_NOD);
+  // Carry Altin's decision into the report before the guards depart.
+  if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED)) {
+    if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED)) {
+      Event_SetMessageId(MsgWeyardCampaignLayanaIvan);
+      FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 10);
+      Event_SetMessageId(MsgWeyardCampaignLayanaOrder);
+      FieldEvent_ShowMessageThenWait(ACTOR_LAYANA, 0, 10);
+      Event_SetMessageId(MsgWeyardCampaignLayanaGuard);
+      FieldEvent_ShowMessageThenWait(ACTOR_FIRST_SOLDIER, 0, 10);
+    } else {
+      Actor_FaceActor(ACTOR_IVAN, ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardCampaignLayanaPrivate);
+      FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 10);
+      Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 0);
+    }
+  }
+  // The revelation changes how the party evaluates future sightings of Jenna.
+  // The choice is made by the party during the mandatory palace report,
+  // not in Ash Jenna's strictly linear Lamakan scene.
+  if (GameFlag_Get(FLAG_DARK_FINALE_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED)) {
+    Event_SetMessageId(MsgWeyardCampaignSearchMia);
+    FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 10);
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
+      Event_SetMessageId(MsgWeyardCampaignSearchKegare);
+      FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 10);
+    }
+    Event_SetMessageId(MsgWeyardCampaignSearchGaret);
+    FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 10);
+    Event_SetMessageId(MsgWeyardCampaignSearchChoice);
+    Event_OpenMessage(ACTOR_IVAN, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK);
+      Event_SetMessageId(MsgWeyardCampaignSearchCheck);
+    } else {
+      GameFlag_Clear(FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK);
+      Event_SetMessageId(MsgWeyardCampaignSearchUrgent);
+    }
+    FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 10);
+    GameFlag_Set(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED);
+  }
   Actor_SetSpeed(ACTOR_FIRST_SOLDIER, PIXELS(1), PIXELS(1) / 2);
   Actor_SetSpeed(ACTOR_SECOND_SOLDIER, PIXELS(1), PIXELS(1) / 2);
   Actor_WalkTo(ACTOR_FIRST_SOLDIER, 848, 540);

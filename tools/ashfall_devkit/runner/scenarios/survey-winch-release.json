@@ -1,0 +1,77 @@
+{
+  "name": "survey-winch-release",
+  "note": "Independent diagnostic control check; not natural route.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      120,
+      396
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa4f",
+      "0xa50",
+      "0xa76"
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardSurveyCacheNote"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa4f": 0,
+          "0xa50": 0,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.5
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.6
+    },
+    {
+      "shot": "response"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa4f": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.1,
+      "max": 6,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa4f": 1,
+          "0xa50": 0,
+          "0xa76": 0
+        }
+      }
+    },
+    {
+      "shot": "result"
+    }
+  ]
+}

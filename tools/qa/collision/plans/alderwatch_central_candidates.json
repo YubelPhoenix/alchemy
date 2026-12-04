@@ -1,0 +1,39 @@
+{
+  "name": "central_house_candidates",
+  "map": "alderwatch/exterior",
+  "start": {
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "probes": [
+    {
+      "name": "candidate_19_21_W",
+      "from": [
+        20,
+        21
+      ],
+      "dir": "W",
+      "expect": "observe",
+      "note": "Visual candidate 19,21: observe only; confirm intent before editing."
+    },
+    {
+      "name": "candidate_19_24_W",
+      "from": [
+        20,
+        24
+      ],
+      "dir": "W",
+      "expect": "observe",
+      "note": "Visual candidate 19,24: observe only; confirm intent before editing."
+    }
+  ],
+  "limits": {
+    "total_s": 90,
+    "probe_s": 30,
+    "presses": 8
+  },
+  "navigation": "terrain-route"
+}

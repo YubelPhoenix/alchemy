@@ -32,7 +32,7 @@
 09454	MsgLunpaInteriorsSecondHomeBReopened	A glowing creature?\nInside the fortress?{page_break}I don't believe it.\nSomeone's making it up.{end_wait}
 09455	MsgLunpaInteriorsSecondHomeAReopenedThoughts	If a creature got inside,\nmaybe that's why\nthe guards are frightened.{end_wait}
 09456	MsgLunpaInteriorsSecondHomeBReopenedThoughts	Monsters don't wander\nthrough our streets.{page_break}Not normally, anyway.\nWhat is happening?{end_wait}
-09457	MsgLunpaInteriorsThirdHomeAReopened	Monsters came from\nMt. Aleph's eruption?{page_break}Then the trouble\nisn't only here.\nThat's worse than I{page_break}thought.{end_wait}
+09457	MsgLunpaInteriorsThirdHomeAReopened	Monsters came from\nMt. Aleph's eruption?{page_break}Then the trouble isn't\nonly here. That's\nworse than I thought.{end_wait}
 09458	MsgLunpaInteriorsThirdHomeBReopened	Grandfather keeps saying\nthe eruption means\nanother great flood.{page_break}He remembers the stories.\nI wish he wouldn't.{end_wait}
 09459	MsgLunpaInteriorsThirdHomeAReopenedThoughts	They say monsters appeared\nbefore the last flood.{page_break}Could it all\nbe happening again?{end_wait}
 09460	MsgLunpaInteriorsThirdHomeBReopenedThoughts	That flood was ages ago.\nIt can't happen twice.\nCan it?{end_wait}

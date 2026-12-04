@@ -543,6 +543,15 @@ static void MercuryLighthouse_ExitWhenChannelsOpen(void) {
 /// MercuryLighthouseLower, pushing a channel pipe (walking into metatile
 /// behavior 25): each pipe opens one channel when it reaches its place, and the
 /// water runs on through the ones before it.
+/* Flow order is now part of the puzzle. A downstream connection cannot
+ * be made while its upstream channel is dry. Moving a pipe away is always
+ * allowed, and already joined pipes in legacy saves are not invalidated. */
+static s32 MercuryLighthouse_ChannelCanJoin(s32 pipe) {
+  if (pipe == ACTOR_SECOND_PIPE) return GameFlag_Get(FLAG_PIPE_1_JOINED);
+  if (pipe == ACTOR_THIRD_PIPE) return GameFlag_Get(FLAG_PIPE_1_JOINED) &&
+      GameFlag_Get(FLAG_PIPE_2_JOINED);
+  return 1;
+}
 static void MercuryLighthouse_PushChannelPipes(void) {
   struct PushedActorProbe probe;
   s32 column;
@@ -559,6 +568,10 @@ static void MercuryLighthouse_PushChannelPipes(void) {
         MercuryLighthouse_SpawnRandomizedBurst(PIXELS(726), 0, PIXELS(180),
                                                0x8000);
         GameFlag_Set(FLAG_PIPE_1_JOINED);
+        /* Restore downstream water if a legacy save or reversible push
+         * left the second pipe connected while the first was dry. */
+        if (GameFlag_Get(FLAG_PIPE_2_JOINED))
+          MapGrid_CopyCellsTo(118, 9, 104, 13, 1, 1);
       } else {
         s32 cellCount = 1;
 
@@ -571,6 +584,10 @@ static void MercuryLighthouse_PushChannelPipes(void) {
       break;
     case ACTOR_SECOND_PIPE:
       if (probe.position.z >> 20 == 12) {
+        if (!MercuryLighthouse_ChannelCanJoin(ACTOR_SECOND_PIPE)) {
+          FieldMessage_Show(MsgWeyardMercuryChannelFirst, 1);
+          break;
+        }
         Actor_MoveAndRedraw(probe);
         Event_WaitFrames(10);
         if (Event_GetFlag(FLAG_PIPE_1_JOINED)) {
@@ -594,6 +611,10 @@ static void MercuryLighthouse_PushChannelPipes(void) {
     case ACTOR_THIRD_PIPE:
       column = probe.position.x;
       if (column >> 20 == 40) {
+        if (!MercuryLighthouse_ChannelCanJoin(ACTOR_THIRD_PIPE)) {
+          FieldMessage_Show(MsgWeyardMercuryChannelFinal, 1);
+          break;
+        }
         Actor_MoveAndRedraw(probe);
         Event_SetFlag(FLAG_PIPE_3_JOINED);
       } else {

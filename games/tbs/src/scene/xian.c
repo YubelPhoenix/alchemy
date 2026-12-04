@@ -386,6 +386,32 @@ static void Xian_TalkToReliefKegare(void) {
   Event_End();
 }
 
+// The witness chooses how the aid is recorded, before it reaches Altin.
+// This does not undo Kegare's work or let Isaac speak for Mia.
+static void Xian_ReliefManifest(void) {
+  s32 actor = ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD;
+  if (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
+        MsgWeyardXianManifestAnonymousRepeat : MsgWeyardXianManifestWitnessRepeat);
+    Event_ShowMessageAndWait(actor, 0);
+    return;
+  }
+  if (GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) ||
+      GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED)) return;
+  Event_SetMessageId(MsgWeyardXianManifestQuestion);
+  Event_ShowMessageAndWait(actor, 0);
+  Event_SetMessageId(MsgWeyardXianManifestChoice);
+  Event_OpenMessage(actor, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    GameFlag_Set(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS);
+    Event_SetMessageId(MsgWeyardXianManifestAnonymous);
+  } else {
+    Event_SetMessageId(MsgWeyardXianManifestWitness);
+  }
+  GameFlag_Set(FLAG_WEYARD_XIAN_MANIFEST_DECIDED);
+  Event_ShowMessageAndWait(actor, 0);
+}
+
 // Preserve the original orchard woman's stage-specific dialogue and append
 // a material consequence only after the optional crate task was completed.
 static void Xian_TalkToReliefWorker(void) {
@@ -395,6 +421,7 @@ static void Xian_TalkToReliefWorker(void) {
   Event_ShowMessageAndWait(ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, 0);
   Event_SetMessageId(MsgWeyardKegareXianWorker);
   Event_ShowMessageAndWait(ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, 0);
+  Xian_ReliefManifest();
   Event_End();
 }
 
@@ -689,6 +716,33 @@ static void Xian_TalkToKungFuStudent(void) {
   }
 }
 
+// Optional demonstration after Hsu is safe. No ability is granted.
+static void Xian_TalkForcePractice(void) {
+  Event_Start();
+  Actor_FaceActor(ACTOR_KUNG_FU_STUDENT, ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_XIAN_FORCE_SHOWN)) {
+    Event_SetMessageId(MsgWeyardXianPracticeAfter);
+  } else if (GameFlag_Get(FLAG_WEYARD_XIAN_FORCE_PRACTICE)) {
+    Event_SetMessageId(MsgWeyardXianPracticeReminder);
+  } else {
+    Event_SetMessageId(MsgXianAltinWasFloodedWithWaterBut);
+    Event_ShowMessageAndWait(ACTOR_KUNG_FU_STUDENT, 0);
+    Event_SetMessageId(MsgWeyardXianPracticeOffer);
+    Event_ShowMessageAndWait(ACTOR_KUNG_FU_STUDENT, 0);
+    Event_SetMessageId(MsgWeyardXianPracticeChoice);
+    Event_OpenMessage(ACTOR_KUNG_FU_STUDENT, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_XIAN_FORCE_PRACTICE);
+      Event_SetMessageId(MsgWeyardXianPracticeReminder);
+    } else {
+      Event_SetMessageId(MsgWeyardXianPracticeDecline);
+    }
+  }
+  Event_ShowMessageAndWait(ACTOR_KUNG_FU_STUDENT, 0);
+  Actor_FaceDirection(ACTOR_KUNG_FU_STUDENT, FACING_EAST, 0);
+  Event_End();
+}
+
 /// Feizhi asks, in Xian, whether the party are strong warriors. She is by the
 /// south exit after she has left Master Feh's school, and before Xian hears of
 /// Hsu. "You are the warriors from the school... Are you strong warriors?" A
@@ -825,11 +879,27 @@ static void Xian_StrikeTrainingTreeWithForce(void) {
   Actor_SetAngleToward(ACTOR_KUNG_FU_STUDENT, ACTOR_TRAINING_TREE, 0);
   Actor_RunRepeatedMotion(ACTOR_KUNG_FU_STUDENT, 2);
   Event_WaitFrames(10);
-  Event_SetMessageId(MsgXianWhaWhaHappened);
-  if (Event_GetFlag(FLAG_XIAN_TREE_JUMPED)) {
-    gFieldWork->message++;
+  if (GameFlag_Get(FLAG_HSU_RESCUED) &&
+      GameFlag_Get(FLAG_WEYARD_XIAN_FORCE_PRACTICE)) {
+    if (GameFlag_Get(FLAG_WEYARD_XIAN_FORCE_SHOWN)) {
+      Event_SetMessageId(MsgWeyardXianPracticeRepeat);
+      Event_ShowMessageAndWait(ACTOR_KUNG_FU_STUDENT, 0);
+    } else {
+      Event_SetMessageId(MsgWeyardXianPracticeResult);
+      Event_ShowMessageAndWait(ACTOR_KUNG_FU_STUDENT, 0);
+      Event_SetMessageId(MsgWeyardXianPracticeIsaac);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardXianPracticeResolve);
+      Event_ShowMessageAndWait(ACTOR_KUNG_FU_STUDENT, 0);
+      GameFlag_Set(FLAG_WEYARD_XIAN_FORCE_SHOWN);
+    }
+  } else {
+    Event_SetMessageId(MsgXianWhaWhaHappened);
+    if (Event_GetFlag(FLAG_XIAN_TREE_JUMPED)) {
+      gFieldWork->message++;
+    }
+    Event_ShowMessageAndWait(ACTOR_KUNG_FU_STUDENT, 0);
   }
-  Event_ShowMessageAndWait(ACTOR_KUNG_FU_STUDENT, 0);
   GameFlag_Set(FLAG_XIAN_TREE_JUMPED);
   Scene_PlayQueuedMusic();
   Event_End();
@@ -1175,6 +1245,7 @@ struct Trigger gXian_Triggers[] = {
     { TRIGGER_TALK, ACTOR_OLD_MAN_ON_MARTIAL_ARTS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMartialArtsAreVeryPopularIn) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_ON_FEHS_SCHOOL, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianYouWarriorsShouldVisitMasterFehs) },
     { TRIGGER_TALK, ACTOR_BOY_ON_SILK_CLOTHES, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMyClothesAreNotSilkSilk) },
+    { TRIGGER_TALK, ACTOR_KUNG_FU_STUDENT, IF_FLAG_SET(FLAG_HSU_RESCUED), EVENT(Xian_TalkForcePractice) },
     { TRIGGER_TALK, ACTOR_KUNG_FU_STUDENT, FLAG_XIAN_HEARD_HSU_TRAPPED, EVENT(Xian_TalkToKungFuStudent) },
     { TRIGGER_TALK, ACTOR_MUSCULAR_MAN_ON_DISASTERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianDisastersFromTheSkyManyMany) },
     { TRIGGER_TALK, ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianThisIsTheMulberryOrchardWhen) },
@@ -1198,6 +1269,7 @@ struct Trigger gXian_Triggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN_ON_MARTIAL_ARTS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianFightingWithKicksAndPunchesIs) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN_ON_FEHS_SCHOOL, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMasterFehsSchoolIsTrainingIt) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BOY_ON_SILK_CLOTHES, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianSilkIsShinyAndSmoothIt) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_KUNG_FU_STUDENT, IF_FLAG_SET(FLAG_WEYARD_XIAN_FORCE_SHOWN), MSGNO(MsgWeyardXianPracticeMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_KUNG_FU_STUDENT, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianBreakingTreesWithMyHandHurts) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MUSCULAR_MAN_ON_DISASTERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMasterFehSaidYahAndThen) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), MSGNO(MsgWeyardXianReliefOrchardThought) },

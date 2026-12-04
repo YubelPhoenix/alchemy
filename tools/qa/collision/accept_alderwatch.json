@@ -1,0 +1,81 @@
+{
+ "name": "alderwatch_emergency",
+ "maps": [
+  {
+   "map": "alderwatch/exterior",
+   "reach": "reach/exterior.json",
+   "known": "known_defects.json",
+   "waivers": "waivers.json",
+   "traversal_reports": [
+    "evidence/tv_after/traverse_report.json",
+    "evidence/tv_diagonal/traverse_report.json",
+    "evidence/tv_central_house/traverse_report.json"
+   ],
+   "natural_reports": [],
+   "traversal_plans": {
+    "evidence/tv_after/traverse_report.json": "plans/alderwatch_well_bidirectional.json",
+    "evidence/tv_diagonal/traverse_report.json": "plans/alderwatch_well_diagonal.json",
+    "evidence/tv_central_house/traverse_report.json": "plans/alderwatch_central_house_regression.json"
+   }
+  },
+  {
+   "map": "alderwatch/inn",
+   "reach": "reach/inn.json",
+   "known": "known_defects.json",
+   "waivers": "waivers.json",
+   "traversal_reports": [],
+   "natural_reports": []
+  },
+  {
+   "map": "alderwatch/item_shop",
+   "reach": "reach/item_shop.json",
+   "known": "known_defects.json",
+   "waivers": "waivers.json",
+   "traversal_reports": [],
+   "natural_reports": []
+  },
+  {
+   "map": "alderwatch/hall",
+   "reach": "reach/hall.json",
+   "known": "known_defects.json",
+   "waivers": "waivers.json",
+   "traversal_reports": [],
+   "natural_reports": []
+  },
+  {
+   "map": "alderwatch/west_home",
+   "reach": "reach/west_home.json",
+   "known": "known_defects.json",
+   "waivers": "waivers.json",
+   "traversal_reports": [],
+   "natural_reports": []
+  },
+  {
+   "map": "alderwatch/weapon_shop",
+   "reach": "reach/weapon_shop.json",
+   "known": "known_defects.json",
+   "waivers": "waivers.json",
+   "traversal_reports": [],
+   "natural_reports": []
+  },
+  {
+   "map": "alderwatch/east_home",
+   "reach": "reach/east_home.json",
+   "known": "known_defects.json",
+   "waivers": "waivers.json",
+   "traversal_reports": [],
+   "natural_reports": []
+  },
+  {
+   "map": "alderwatch/south_home",
+   "reach": "reach/south_home.json",
+   "known": "known_defects.json",
+   "waivers": "waivers.json",
+   "traversal_reports": [],
+   "natural_reports": []
+  }
+ ],
+ "textbox": {
+  "--ctx": "MsgAlderwatch.*"
+ }
+}

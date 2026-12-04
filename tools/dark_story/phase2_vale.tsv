@@ -195,7 +195,7 @@
 04550	MsgValeIDontBlameFelixIfOnly	I don't blame {actor_name:5}.{page_break}We should've saved him that\nday. We should've.{end_wait}
 04551	MsgValeTheStoneFellOnThe	Look, {actor_name:1}.{pause_20_skippable} That huge\nPsynergy Stone came down\nright on the hut.{end_wait}
 04552	message	Something that big, falling\nout of the sky... it could\nhave been any of us.{end_wait}
-04553	MsgValeKradenHasntComeBack	Kraden hasn't come back.\nI doubt he will.{end_wait}
+04553	MsgValeKradenHasntComeBack	Kraden hasn't returned.\nI never thought I'd miss\nseeing him on this road.{end_wait}
 04554	MsgValeValeIsSavedThanksToThe	Vale lives thanks to the\nWise One... if you believe\nthat.{end_wait}
 04555	MsgValeEverSinceTheTremorsStartedMt	Since the tremors started,\nno one can climb Mt. Aleph.\nNo one should.{end_wait}
 04556	MsgValeTheGroundStillShakes	The ground still shakes.\nEveryone says it's over.\nI don't think it is.{end_wait}
@@ -317,7 +317,7 @@
 07264	MsgValeEverProtectFamily	WHAT{pause_20_skippable}EVER{pause_20_skippable} YOU{pause_20_skippable} DO{pause_20_skippable},\nguard them while I'm gone.{page_break}Promise me. I'm counting\non you.{end_wait}
 07265	message	Don't push yourself too\nhard,{pause_20_skippable}{pause_20_skippable} OK?{end_wait}
 07266	MsgValeICanTellJustByLooking	I can tell just by looking\nthat you've been through\na lot.{page_break}You look older now.\nMuch older.{end_wait}
-07267	MsgValeIWillDoMyBestTo	I'll show everyone I'm\nstrong enough{page_break}to protect our family\nand Vale. At any cost.{end_wait}
+07267	MsgValeIWillDoMyBestTo	I'll show everyone I'm\nstrong enough to protect\nour family and Vale.{page_break}At any cost.{end_wait}
 07268	MsgValeYouGuysAreWorkingSoHard	You're working yourselves\nraw, and I'm worried.\nAre you really all right?{end_wait}
 07269	MsgValeICouldGoWithYouIf	I could go with you if I\nwere older. It's not fair.{end_wait}
 07308	MsgValeWonderBeyondFence	I can't stop wondering\nwhat's beyond this fence.{end_wait}

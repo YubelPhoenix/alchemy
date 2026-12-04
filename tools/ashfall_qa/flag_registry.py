@@ -29,16 +29,14 @@ RANGES = [
 # flags.h L2698-2701: 0xa00-0xa0c are the dark-story block; 0xa03/0xa06/0xa08/0xa09 are retired and must stay unused;
 # vanilla range holes must never be reused (flags are addressed as base + scene offset).
 ASHFALL_RESERVED = [(0xa00, 0xa0c, 'dark-story block (flags.h comment)')]
-RETIRED = {0xa03, 0xa06, 0xa08, 0xa09}
+# Recurring watcher retired by Final QA; reserve historical save bits.
+RETIRED = {0x884, 0x885, 0x886, 0xa03, 0xa06, 0xa08, 0xa09}
 # Allocation zone: only above the dark-story block and below the vanilla treasure flags (first vanilla id there is 0xee2+).
 ALLOC_ZONE = (0xa0d, 0xee1)
 # Exact historical assignments in dev/pass-214 at 31db393858. These are
 # occupied save bits, not additional allocation ranges. Never grant an
 # out-of-zone reservation based only on a registry-supplied name.
 LEGACY_REGISTERED = {
-    0x884: "FLAG_DARK_WATCHER_SANCTUM_CORRIDOR",
-    0x885: "FLAG_DARK_WATCHER_VAULT",
-    0x886: "FLAG_DARK_WATCHER_SANCTUM_STATUE",
     0x888: "FLAG_DARK_MENARDI_DUEL_DONE",
     0x889: "FLAG_DARK_MIA_SOLO",
     0x88a: "FLAG_DARK_MIA_THIEVES_DONE",
@@ -196,7 +194,7 @@ def scan(tree, registry: dict | None = None) -> dict:
     for n, v in flags.items():
         by_id.setdefault(v, []).append(n)
     reg_ids = {int(k, 0): v for k, v in (registry or {}).get('allocations', {}).items()}
-    used = set(by_id) | bare | set(reg_ids)
+    used = set(by_id) | bare | set(reg_ids) | RETIRED
     free = []
     for a, b, k, alloc, assumed, _ in RANGES:
         if not alloc:

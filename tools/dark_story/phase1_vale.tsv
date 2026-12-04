@@ -1,9 +1,9 @@
-03666	MsgValeWake	{actor_name:1}... wake up!\nThe mountain is shaking!{end_wait}
-03667	message	Please, sweetheart...\nwake up. Please.{end_wait}
-03668	message	The Boulder is coming\ndown! Get up! Hurry!{end_wait}
-03669	MsgValeComeOnHurry	Come on, {actor_name:1}.\nWe're leaving. Right now.{end_wait}
+03666	MsgValeWake	{actor_name:1}, wake up!\nThe mountain is shaking!{end_wait}
+03667	message	Come on, sweetheart.\nI need you to wake up.{end_wait}
+03668	message	The boulder on Mt. Aleph\nis about to fall!\nWe have to get outside.{end_wait}
+03669	MsgValeComeOnHurry	Come on, {actor_name:1}.\nStay close to me.{end_wait}
 03670	message	{actor_name:1}, wait!\nYou forgot something.{end_wait}
-03671	message	It's pouring out there.\nPut your tunic on.{end_wait}
+03671	message	It's pouring outside.\nYou'll need your tunic.{end_wait}
 03672	message	Do you have everything\nyou need? Think fast.{end_now}
 03673	message	There's no time. Leave it.\nWe can replace it later.\nCome with me.{end_wait}
 03674	message	Good. Leave it behind,\n{actor_name:1}. Stay close to me.{end_wait}
@@ -121,14 +121,14 @@
 03794	MsgValeICantMoveGetHelp	{text_effect:4}It's no use.{pause_20_skippable} I can't\nmove...{pause_20_skippable}{pause_20_skippable} {actor_name:1}, please!\nGet help!{end_wait}
 03796	message	I can't let him go alone...\nI won't.{end_wait}
 03797	message	I'm scared too.\nBut I won't leave him.{end_wait}
-03798	MsgValeOnlyTwoSurvived	Only two of us made it...\nand I don't know why.{end_wait}
-03799	message	The Sanctum...\nWe were not prepared.{end_wait}
+03798	MsgValeOnlyTwoSurvived	Only two of us escaped.\nThe others never made\nit out of the Sanctum.{end_wait}
+03799	message	We underestimated the\ndefenses inside Sol\nSanctum.{end_wait}
 03800	message	We barely escaped\nwith our lives.{end_wait}
-03801	message	That switch...\nIt was a trap. Had to be.{end_wait}
-03802	message	But could a single trap\nreally cause a storm like\nthis?{end_wait}
-03803	message	...That's the power of\nAlchemy. It's frightening.{end_wait}
-03804	message	We must not fail when we\nchallenge the Sanctum\nagain.{end_wait}
-03805	message	Next time, we have no\nchoice but to succeed.{end_wait}
+03801	message	That switch set off\na trap. We should have\nseen it coming.{end_wait}
+03802	message	Could a trap inside\nthe Sanctum really have\ncaused this storm?{end_wait}
+03803	message	That's the power of\nAlchemy. We were fools\nto take it lightly.{end_wait}
+03804	message	We must understand the\nSanctum's defenses before\nwe attempt this again.{end_wait}
+03805	message	And next time, we can't\nafford to fail.{end_wait}
 03807	message	You were listening to us,\njust now...\nweren't you?{end_now}
 03809	message	{actor_name:1}... they look\nfrightening.{page_break}Are you sure you should\ntalk to them?{end_wait}
 03810	message	You must forget what you\nheard tonight. All of it.{end_wait}
@@ -171,9 +171,9 @@
 03878	message	It's kind of you to humor\nme. I know you don't mean\nit.{end_wait}
 03879	MsgValeAsStubbornAsYourFather	You're as stubborn as your\nfather was. God help me.{end_wait}
 03891	message	This old house is barely\nstanding. It won't take\nmuch more.{end_wait}
-03897	MsgValeKradenIsWaitingForUs	Kraden's waiting for us.\nLet's go to his house.\nBefore I change my mind.{end_wait}
+03897	MsgValeKradenIsWaitingForUs	Kraden is waiting for us.\nLet's hear what he has\nto say before we leave.{end_wait}
 03898	MsgValeQuietDay	Well, if it isn't\n{actor_name:1}. Another quiet\nday. It's always quiet.{end_wait}
-03899	MsgValeKradenHadVisitors	Kraden had visitors this\nmorning. They didn't give\ntheir names.{page_break}I wonder where they went...\nI wonder what they want.{end_wait}
+03899	MsgValeKradenHadVisitors	Kraden had visitors this\nmorning. They never said\nwhere they came from.{page_break}I hope he knows what\nthey want from him.{end_wait}
 03900	MsgValeMeditateOnMtAlephDaily	{protagonist_name}. Have you\nmeditated on Mt. Aleph\ntoday?{end_now}
 03901	message	Good. Some say prayer\nkeeps Vale safe.{page_break}I prayed that night too.{end_wait}
 03902	message	Then go today,\n{protagonist_name}. The elders say\nMt. Aleph protects us.{page_break}I wish I believed them.{end_wait}
@@ -200,7 +200,7 @@
 03925	MsgValeAWiseManFleesWhen	A wise man flees a fight\nwhen he's hurt. Dead heroes\nfeed no one.{end_wait}
 03926	MsgValeMyFatherAlsoDiedInThat	My father died in the\nstorm too.{page_break}I train every morning.\nI can't lose anyone else.{end_wait}
 03927	MsgValeMySonIsStillYoungSo	My son's still young. I\ndon't work him too hard.{page_break}He's like his father. He'll\nbe fine. He has to be.{end_wait}
-03928	MsgValeTheThreeTravelersSeemOdd	Those three travelers I\nhave staying here...\nI doubt they're thieves.{page_break}But something's wrong with\nthem. I feel it.{end_wait}
+03928	MsgValeTheThreeTravelersSeemOdd	Those three travelers\nare staying at my inn.\nThey keep to themselves.{page_break}I wish I knew what\nbrought them to Vale.{end_wait}
 03929	MsgValeOneOfTheMenFromThat	One of them wore a mask.\nNever took it off. Not\neven to eat.{page_break}Scars, maybe. Or maybe\nsomething worse.{end_wait}
 03930	MsgValeTwoOfThoseThreeGuestsStaying	Two of our three guests\nwent out this morning.\nThey didn't say where.{end_wait}
 03933	message	Then we have nothing to\ndiscuss. Be off.{end_wait}
@@ -234,7 +234,7 @@
 03963	MsgValeFoodStoredForWinter	We keep food here for\nthe winter.{page_break}We learned to prepare\nafter that storm.{end_wait}
 03964	MsgValeDoYouNeedToGo	Do you need to go past\nhere?{end_now}
 03965	message	You must be heading to\nKraden's cottage...\nWatch yourself.{end_wait}
-03966	MsgValeDontGoBeyondKradensCottage	Don't go beyond Kraden's\ncottage.{page_break}The monsters out there\nshow no mercy.{end_wait}
+03966	MsgValeDontGoBeyondKradensCottage	Stay near Kraden's\ncottage, children.{page_break}The mountain path is\ndangerous. If you see\nmonsters, turn back.{end_wait}
 03967	MsgValeMtAlephLooksBeautifulTodayIts	Mt. Aleph looks peaceful\ntoday. Beautiful, even.\nThat's what scares me.{end_wait}
 03968	MsgValeValeStaysPristineBecauseOfMt	Vale stays pure because of\nMt. Aleph.{page_break}If we taint that purity,\nthe mountain will answer.{end_wait}
 03969	MsgValeYourGrandpaIsTheMayor	I envy you, {actor_name:2}. Your\ngrandpa's the mayor.{page_break}Do you envy him too,\n{actor_name:1}?{end_now}
@@ -243,8 +243,8 @@
 03972	MsgValeValeMustRemainHiddenPsynergysSecrets	Vale must stay hidden.\nPsynergy's secrets can't\nreach the wrong hands.{page_break}That's our oldest law.\nHanded down for a reason.{end_wait}
 03973	MsgValeTheyKnowLittleOfThe	They know nothing of what\nthe Sanctum holds.{end_wait}
 03974	message	The elders will let no one\ninside. Not even Kraden.{end_wait}
-03975	message	Kraden...{pause_20_skippable} He may know\nhow to get us inside.{end_wait}
-03976	message	He knows the mountain.\nHe must know a way in.{end_wait}
+03975	message	Kraden...{pause_20_skippable} He knew more\nthan he was telling us.{end_wait}
+03976	message	He knows this mountain\nbetter than anyone.{end_wait}
 03977	message	He refused to help us.{end_wait}
 03978	message	And he asks too many\nquestions.{end_wait}
 03979	message	Then we'll find another\nway inside.{end_wait}

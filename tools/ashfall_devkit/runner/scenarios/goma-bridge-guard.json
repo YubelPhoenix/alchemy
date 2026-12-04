@@ -1,0 +1,7 @@
+{
+ "name":"goma-bridge-guard",
+ "note":"Diagnostic copied party, new rejoin pending; ordinary approach to world-map exit.",
+ "requires_symbols":["MsgWeyardGomaBridgeGuard","SceneId_GomaCaveBridge"],
+ "start":{"mode":"diagnostic","scene":"SceneId_GomaCaveBridge","entrance":2,"xz":[552,312],"flags":["0x865","0xaab"],"clear":["0xaac","0xaad"]},
+ "steps":[{"expect":{"scene":"SceneId_GomaCaveBridge","flags":{"0xaab":1,"0xaac":0,"0xaad":0}}},{"shot":"bridge-before"},{"press":"DOWN","hold":0.4,"wait":1.1},{"shot":"guard-trigger"},{"press":"A","hold":0.35,"wait":1.5,"times":3},{"shot":"battle-entry"}]
+}

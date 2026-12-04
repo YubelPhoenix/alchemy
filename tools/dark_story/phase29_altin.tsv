@@ -80,7 +80,7 @@
 06424	MsgAltinDidSeeWaterGushingOut	Did water pour out\nof those creatures\nwhen you defeated them?{end_now}
 06425	message	Then they must have\nheld that water\ninside them.{end_wait}
 06426	message	No? Then where did\nall that water\ncome from?{end_wait}
-06427	MsgAltinOnceTheMineOpensAgainWell	Once the mine is safe,\nwe can return to work.{page_break}It won't be easy,\nbut we have to try.{end_wait}
+06427	MsgAltinOnceTheMineOpensAgainWell	The water has gone down.\nNow we have to make the\nmine safe enough to work.{page_break}No one can rebuild a home\non promises alone.{end_wait}
 06428	MsgAltinTheyAlreadyStartedMiningTheUpper	The upper shafts are\nopen again.{page_break}No one will work below\nuntil we know they're\nsafe.{end_wait}
 06429	MsgAltinTheWaterDrainedOutOfThe	The water drained\ninto the cracks.{page_break}The streets are muddy.\nIt will take time\nto clear them.{end_wait}
 06430	MsgAltinThankGoodnessTheVillageIsFree	The beasts are gone.\nAt last, the water\nis going down.{end_wait}

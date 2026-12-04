@@ -1,11 +1,11 @@
 # Sequential Kalay palace reunion: Ivan returns, Hammet's detention discovered, ransom and proposed rescue.
 # Runtime actor placeholders and yes/no continuation controls preserved.
-06918	message	We'll welcome travelers\nagain when Lord Hammet\ncomes home. Until then, the{page_break}palace is closed.{end_wait}
+06918	message	We'll welcome travelers\nagain when Lord\nHammet comes home.{page_break}Until then, the\npalace is closed.{end_wait}
 06919	message	Let me speak to them.{end_wait}
 06920	message	Please. I need to see Lady\nLayana. She'll want to hear\nwhat I know.{end_wait}
 06921	message	Don't you recognize me? I'm\n{actor_name:3}. I serve Lord\nHammet.{end_wait}
 06922	message	{actor_name:3}? Is that really\nyou?{end_wait}
-06923	message	Look at you! You've been\nout in the sun. I almost\ndidn't recognize you,{page_break}{actor_name:3}.{end_wait}
+06923	message	Look at you! You've been\nout in the sun.{page_break}I almost didn't recognize\nyou, {actor_name:3}.{end_wait}
 06924	message	It is you, {actor_name:3}! You've\nchanged so much, {actor_name:3}!{end_wait}
 06925	message	Do I really look that\ndifferent?{end_now}
 06926	message	Really? I hadn't noticed.\nIt hasn't felt like a long\njourney.{end_wait}
@@ -13,7 +13,7 @@
 06928	message	Never mind that. You're\nback! Did those thieves\nfinally let you go?{end_wait}
 06929	message	And Lord Hammet? Is he\ncoming home too?{end_wait}
 06930	message	Coming home? Wait. Are you\nsaying Lord Hammet is being\nheld prisoner?{end_wait}
-06931	message	You haven't heard. Then we\nneed to explain. But this\nconcerns the palace. Could{page_break}your friends wait outside?{end_now}
+06931	message	You haven't heard. Then\nwe need to explain.{page_break}But this concerns the\npalace. Could your\nfriends wait outside?{end_now}
 06932	message	No, {actor_name:1}. They've\nhelped me all this way. I\nwon't send them away.{end_wait}
 06933	message	We've faced danger\ntogether. They deserve to\nhear the truth.{end_wait}
 06934	message	All right. Tell us why you\nwere separated from Lord\nHammet.{end_wait}
@@ -31,12 +31,12 @@
 06946	message	We thought the ransom would\nbring him home. We had no\nreason to think otherwise.{end_wait}
 06947	message	We paid what they demanded.\nSurely they have to release\nhim now.{end_wait}
 06948	message	Tell me about Lunpa. What\nhas happened to the town?{end_wait}
-06949	message	Lunpa founded it long ago.\nThen his son Donpa took\ncharge. Now Donpa's son,{page_break}Dodonpa, rules there.{end_wait}
-06950	message	Dodonpa's men have turned\nLunpa into a place people\nfear. Even his father is{page_break}ashamed.{end_wait}
+06949	message	Lunpa founded it long ago.{page_break}Then his son Donpa took\ncharge. Now Donpa's son,\nDodonpa, rules there.{end_wait}
+06950	message	Dodonpa's men have\nturned Lunpa into a\nplace people fear.{page_break}Even his father is ashamed.{end_wait}
 06951	message	When was the ransom paid?{end_wait}
 06952	message	Shortly after Mt. Aleph\nerupted, if I remember\ncorrectly.{end_wait}
 06953	message	The ransom demand came just\nafter the eruption.{end_wait}
-06954	message	We sent the money straight\naway. I remember because\nthere was no time to{page_break}prepare.{end_wait}
+06954	message	We sent the money\nstraight away.{page_break}I remember because there\nwas no time to prepare.{end_wait}
 06955	message	Then it's been a long time.\nHe should be home by now.{end_wait}
 06956	message	What if Dodonpa never\nintended to release him?{end_now}
 06957	message	You believe that too,\n{actor_name:1}?{end_wait}

@@ -53,13 +53,6 @@ static void SurveyWinch_Initialize(const struct SurveyWinchConfig *c) {
     SurveyWinch_ApplyOpen(c);
 }
 
-static void SurveyWinch_ReadSupplies(const struct SurveyWinchConfig *c) {
-  if (!SurveyWinch_ConfigValid(c)) return;
-  Event_Start();
-  FieldMessage_Show(c->instructionsMsg, 1);
-  Event_End();
-}
-
 static void SurveyWinch_Release(const struct SurveyWinchConfig *c) {
   if (!SurveyWinch_ConfigValid(c)) return;
   Event_Start();

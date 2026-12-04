@@ -587,4 +587,10 @@ extern char SceneId_NorthroadHome;
 /// Ashfall: one past the last row of gScenes (field/scenes.s).
 extern char SceneId_Count;
 
+extern char SceneId_GaolIntake;
+extern char SceneId_GaolWard;
+extern char SceneId_GaolArchive;
+extern char SceneId_Blackmere;
+extern char SceneId_BlackmereDepot;
+extern char SceneId_BlackmereHome;
 #endif

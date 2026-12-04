@@ -303,7 +303,11 @@ static void UmbralRift_AtroposSay(s32 message, s32 actor) {
 
 /// An optional, player-initiated encounter, with no main Rift flag changes.
 static void UmbralRift_ChallengeAtropos(void) {
-  if (GameFlag_Get(FLAG_DARK_ATROPOS_BEATEN) != 0)
+  s16 oldSpecial, oldMusic;
+  if (GameFlag_Get(FLAG_DARK_ATROPOS_BEATEN) ||
+      GameFlag_Get(FLAG_DARK_ATROPOS_PENDING) ||
+      GameFlag_Get(FLAG_LINK_BATTLE) || gFieldWork->encounter != 0 ||
+      gFieldWork->mode != ACTOR_SYSTEM_MAP)
     return;
   Event_Start();
   UmbralRift_AtroposSay(MsgDarkAtroposIntro001, ACTOR_PARTY_LEADER);
@@ -331,11 +335,22 @@ static void UmbralRift_ChallengeAtropos(void) {
   Event_WaitFrames(12);
   Actor_ConfigureSpriteColor(ACTOR_HARMEL_ATROPOS, SPRITE_COLOR_NORMAL);
   Event_WaitFrames(4);
+  // Zone 108 slot 0 is formation 391 (Atropos alone). A rejected
+  // request must not leave the challenge pending or change the battle cue.
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_HARMEL_ATROPOS, 0);
+  if (gFieldWork->encounter != 391) {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    Event_End();
+    return;
+  }
   GameFlag_Set(FLAG_DARK_ATROPOS_PENDING);
   Event_SetAfterBattleDestination((s32)&SceneId_HarmelChapel, HARMEL_CHAPEL_FROM_ATROPOS);
   Event_SetDefeatDestination(-1, -1);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
-  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_HARMEL_ATROPOS, 0);
   Event_End();
 }
 
@@ -372,6 +387,23 @@ static void UmbralRift_AtroposAftermath(void) {
   Event_End();
 }
 
+// Only the explicit battle destination with one defeated enemy counts as
+// victory. A flee result (999), stale save stamp or ordinary reentry does not.
+static s32 UmbralRift_KarisVictoryReturn(void) {
+  return UMBRAL_SCENE_IS(UmbralRitual) &&
+      gSaveBlock.entrance == UMBRAL_RITUAL_FROM_KARIS_BATTLE &&
+      gSaveBlock.sequenceResult == 1 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      GameFlag_Get(FLAG_DARK_RIFT_KARIS_FOUGHT) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN);
+}
+
+static s32 UmbralRift_KarisRewardAvailable(void) {
+  return UMBRAL_SCENE_IS(UmbralRitual) &&
+      (GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) ||
+       UmbralRift_KarisVictoryReturn());
+}
+
 s32 UmbralRift_Initialize(void) {
   if (UMBRAL_SCENE_IS(EditorExportTrial) || UMBRAL_SCENE_IS(HarmelChapel)) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
@@ -379,11 +411,12 @@ s32 UmbralRift_Initialize(void) {
     if (UMBRAL_SCENE_IS(HarmelChapel)) {
       Sound_PlaySong(MUS_SILENCE);
       if (GameFlag_Get(FLAG_DARK_ATROPOS_BEATEN) == 0) {
-        if (gSaveBlock.entrance == HARMEL_CHAPEL_FROM_ATROPOS &&
-            GameFlag_Get(FLAG_DARK_ATROPOS_PENDING) != 0) {
-          // A solo victory returns one defeated enemy; 999 means fled.
-          // Keep the actor visible through her final lines.
-          if (gSaveBlock.sequenceResult == 1)
+        if (GameFlag_Get(FLAG_DARK_ATROPOS_PENDING)) {
+          // A real solo victory returns one defeated enemy; 999 means fled.
+          // Normal entry or an interrupted save must not finish the duel.
+          if (gSaveBlock.entrance == HARMEL_CHAPEL_FROM_ATROPOS &&
+              !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+              gSaveBlock.sequenceResult == 1)
             UmbralRift_AtroposAftermath();
           else
             GameFlag_Clear(FLAG_DARK_ATROPOS_PENDING);
@@ -430,13 +463,12 @@ s32 UmbralRift_Initialize(void) {
   // her fight (a win: a loss goes to the restart point), she fades.
   if (UMBRAL_SCENE_IS(UmbralRitual) &&
       GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) == 0) {
-    if (gSaveBlock.entrance == UMBRAL_RITUAL_FROM_KARIS_BATTLE &&
-        GameFlag_Get(FLAG_DARK_RIFT_KARIS_FOUGHT) != 0 &&
-        gSaveBlock.sequenceResult != -1)
+    if (UmbralRift_KarisVictoryReturn())
       UmbralRift_KarisAftermath();
     else {
-      // The chest at her feet is not there until she fades.
-      TreasureSpot_SetPosition(UMBRAL_RITUAL_CHEST, 0, 0);
+      // No reward trigger is installed until a real victory. Reset stale
+      // pending state so a rejected request or interrupted attempt is retryable.
+      GameFlag_Clear(FLAG_DARK_RIFT_KARIS_FOUGHT);
       UmbralRift_PairShow(ACTOR_RITUAL_KARIS, ACTOR_RITUAL_KARIS);
       // She stands on the pentagram, drawn above the floor's markings.
       Actor_SetSpritePriority(ACTOR_RITUAL_KARIS, 1);
@@ -952,6 +984,11 @@ static void UmbralRift_KarisSay(s32 message, s32 actor) {
 
 /// The Wraith recognizes Ivan, despises his companions, and attacks.
 static void UmbralRift_SeeRitual(void) {
+  s16 oldSpecial, oldMusic;
+  if (GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) ||
+      GameFlag_Get(FLAG_DARK_RIFT_KARIS_FOUGHT) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
   UmbralRift_KarisSay(MsgDarkRiftKaris001, ACTOR_RITUAL_KARIS);
   UmbralRift_KarisSay(MsgDarkRiftKaris002, ACTOR_IVAN);
@@ -962,18 +999,30 @@ static void UmbralRift_SeeRitual(void) {
   UmbralRift_KarisSay(MsgDarkRiftKaris013, ACTOR_RITUAL_KARIS);
   UmbralRift_KarisSay(MsgDarkRiftKaris014, ACTOR_PARTY_LEADER);
   UmbralRift_KarisSay(MsgDarkRiftKaris006, ACTOR_RITUAL_KARIS);
-  GameFlag_Set(FLAG_DARK_RIFT_KARIS_FOUGHT);
-  Event_SetAfterBattleDestination((s32)&SceneId_UmbralRitual,
-                                  UMBRAL_RITUAL_FROM_KARIS_BATTLE);
-  Event_SetDefeatDestination(-1, -1);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_UMBRAL_KARIS, 0);
+  // Zone 107 slot zero is the single Wraith formation (390).
+  if (gFieldWork->encounter == 390) {
+    GameFlag_Set(FLAG_DARK_RIFT_KARIS_FOUGHT);
+    Event_SetAfterBattleDestination((s32)&SceneId_UmbralRitual,
+                                    UMBRAL_RITUAL_FROM_KARIS_BATTLE);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
   Event_End();
 }
 
 /// After the fight the Wraith reveals her relationship to Ivan, then fades.
 static void UmbralRift_KarisAftermath(void) {
   Event_Start();
+  // The chest is registered on a verified victory return, but must remain
+  // hidden until the Wraith fades during this cutscene.
+  TreasureSpot_SetPosition(UMBRAL_RITUAL_CHEST, 0, 0);
   // The scene is still dark here: bring it in first, as the dais does.
   MapGrid_CenterOnFollowedPoint();
   WaitFrames(1);
@@ -1026,8 +1075,13 @@ static struct Trigger sUmbralRitualTriggers[] = {
      EVENT(UmbralRift_SeeRitual)},
     {TRIGGER_TALK, ACTOR_RITUAL_KARIS, FLAG_DARK_RIFT_KARIS_BEATEN,
      EVENT(UmbralRift_SeeRitual)},
-    // The chest in the left alcove (the map's treasure spot, subject 100).
-    {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_CHEST_UMBRAL_RITUAL,
+    {TRIGGERS_END},
+};
+
+static struct Trigger sUmbralRitualRewardTriggers[] = {
+    {TRIGGER_EXIT, UMBRAL_RITUAL_TO_MAZE, CONDITION_ALWAYS,
+     UMBRAL_RITUAL_TO_MAZE},
+    {EXAMINE_TRIGGER(EXAMINE_CHEST), UMBRAL_RITUAL_CHEST, FLAG_CHEST_UMBRAL_RITUAL,
      FIND_ITEM(ITEM_MYSTERY_BLADE)},
     {TRIGGERS_END},
 };
@@ -1154,7 +1208,8 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
 const struct Trigger *Scene_GetTriggers(void) {
   if (UMBRAL_SCENE_IS(HarmelChapel)) return sHarmelChapelTriggers;
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialTriggers;
-  return UMBRAL_IN_RITUAL()      ? sUmbralRitualTriggers
+  return UMBRAL_IN_RITUAL()      ? (UmbralRift_KarisRewardAvailable() ?
+                                      sUmbralRitualRewardTriggers : sUmbralRitualTriggers)
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneTriggers
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconTriggers
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayTriggers

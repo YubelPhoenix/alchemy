@@ -1,0 +1,98 @@
+{
+  "name": "gaol-intake-physical-record-safe-draft",
+  "note": "Diagnostic ledger already read; no spoken testimony or gate release. Examine scraps, establish separate evidence, and check no witness is invented. Revised post-dialogue step; exact passing replay is separately retained.",
+  "requires_symbols": [
+    "SceneId_GaolIntake",
+    "MsgWeyardGaolScraps"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolIntake",
+    "entrance": 1,
+    "xz": [
+      88,
+      159
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa8f"
+    ],
+    "clear": [
+      "0xa90",
+      "0xa91",
+      "0xaa9"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolIntake",
+        "flags": {
+          "0xa8f": 1,
+          "0xa90": 0,
+          "0xaa9": 0,
+          "0xa91": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "x": {
+          "min": 84,
+          "max": 92
+        },
+        "z": {
+          "min": 143,
+          "max": 159
+        }
+      }
+    },
+    {
+      "shot": "scraps-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.4,
+      "wait": 2
+    },
+    {
+      "until": {
+        "flags": {
+          "0xaa9": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.35,
+      "wait": 1.2,
+      "max": 6,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 5,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa8f": 1,
+          "0xa90": 0,
+          "0xaa9": 1,
+          "0xa91": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "scraps-recorded"
+    }
+  ]
+}

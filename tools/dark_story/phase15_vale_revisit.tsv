@@ -56,7 +56,7 @@
 07230	message	Dora told us not to\nworry...that it's just\na fever.{page_break}Don't worry too much,\n{actor_name:1}.{end_wait}
 07231	message	You didn't hear? But you\nlook worried.{page_break}We'll look after your\nmother. Go on, rest.{end_wait}
 07232	MsgValeHopeDidntGet	I hope the road didn't\nmake you sick.{page_break}{actor_name:2} never eats enough\nnow. His mother worries.{end_wait}
-07233	MsgValeItMustBeNiceToBe	Young, with lovely\ngirls on the road...\nit must be nice.{end_wait}
+07233	MsgValeItMustBeNiceToBe	Garet has good friends\nto share the road with.{page_break}I just hope they all\nmake it home again.{end_wait}
 07234	MsgValeHisNewFriendsAreAllSo	I like his new friends.\nThey listened when\nI told them to eat.{end_wait}
 07235	MsgValeItWasntTooSmartToTalk	We talked about Dora\nwithout noticing\n{actor_name:1} was near.{page_break}I hope we haven't\nmade things worse.{end_wait}
 07236	MsgValeGaretSeemsToHaveGrownUp	He made it home,\nbut {actor_name:2} looks older\nthan when he left.{end_wait}
@@ -92,7 +92,7 @@
 07299	MsgValeEarthquakesStillStrikeOnceInA	Earthquakes still strike\nonce in a while...{page_break}Every time, it gives me\nthe chills.{end_wait}
 07300	MsgValeEvenIfTheEruptionHadNo	Even if the eruption\nwasn't Alchemy...{page_break}I don't want Kraden\nback in this village.{end_wait}
 07301	MsgValeEveryTimeTheGroundShakesI	Every time the ground\nshakes, I think it's\nthe mountain again.{end_wait}
-07302	MsgValeTheMountainIsApparentlyStillCasting	The mountain is still\nthrowing Psynergy\nStones about.{page_break}Travelers past the gate\nsay they've seen them\n{page_break}by the roadside, under\nthe ash.{end_wait}
+07302	MsgValeTheMountainIsApparentlyStillCasting	The mountain is still\nthrowing Psynergy\nStones about.{page_break}Travelers past the gate say\nthey've seen them by the\nroadside, under the ash.{end_wait}
 07303	MsgValeIfThePsynergyStonesInThe	If the stones keep\nscattering...{page_break}Mt. Aleph will have\nnone left someday.{end_wait}
 07304	MsgValeTheNorthwestFaceOfMtAleph	The northwest face of Mt.\nAleph was scorched by a\nriver of lava.{end_wait}
 07305	MsgValeTheySayTheLavaLookedLike	They say the lava looked\nlike the earth's insides\nhad spilled out.{end_wait}

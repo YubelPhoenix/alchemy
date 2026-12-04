@@ -3,11 +3,12 @@
     python3 ashfall_runner.py scenarios/waystation_rest.json --rom <tbs-en.gba>  [--elf ..] [--appimage <mGBA squashfs-root>]
 
 Env defaults: ASHFALL_ROM, ASHFALL_ELF (next to the ROM), ASHFALL_MGBA (extracted mGBA 0.10.5 AppImage), ASHFALL_BASE_SAVE (original.sav, included).
-Each run writes `runs/<name>/report.json` + screenshots. Exit 0 only if every assertion holds.
+Each run writes `runs/<name>/report.json` + screenshots. Exit 0 only if every assertion holds. Reports identify the exact ROM, ELF, canonical scenario JSON and runner source by SHA-256.
 
 ## Evidence labelling (every report states it)
 * start = **DIAGNOSTIC**: a patched save (scene, position, flags, coins, injury). Never natural progression. Scenario files list exactly what was patched.
 * steps = ordinary controller key presses (X11 XTest into mGBA) with read-only GDB memory reads for assertions. Nothing in `steps` writes memory.
+* The generated diagnostic copy receives the current linked ROM build stamp and matching summary checksum. A stale stamp otherwise routes Continue to the last sanctum. Input saves, native reloads and the ROM itself are never restamped.
 * Not hardware. The boot inputs (START/A to Continue) are recorded in `boot_inputs`.
 
 ## Reuses GPT's infrastructure
@@ -32,6 +33,9 @@ press/hold, wait, shot, note, walk_to (greedy ordinary-key walker, ends early on
 
 ## Dialogue-open detector (read-only)
 `gFieldWork->messageWindow` (+0x1f8) read 0 while an NPC talk was visibly open, so it is NOT what NPC talk uses. The working signal is FLAG_FIELD_HANDLING_REQUESTS (0x104; Event_Start sets, Event_End clears) OR the message window (flags +22 / duration +26 both zero = closed, per Window_IsClosed). `free` presses A only while this reads open; never blind-presses.
+## Active field dialogue voice (read-only)
+`expect: {"talk_actor": 9, "dialogue": "open", "voice_sound": 268}` checks the exact requested NPC and first native voice-blip sound selected by an active English field message. A closed or unavailable message window returns `null`, not a guessed value. This does not certify audio output, volume, speaker pitch, or scripted cutscenes without a talk request. The runner is muted by design. Use actual audible playtesting separately.
+
 ## Native save route (verified)
 START -> Pause menu -> "Save your quest" -> file 1 -> confirm prompt (default No; LEFT = Yes) -> "Your game was saved". `native_save` drives it and reads the cartridge file back; `reload` power-cycles with that file and Continues.
 
@@ -40,3 +44,9 @@ START -> Pause menu -> "Save your quest" -> file 1 -> confirm prompt (default No
 * Alderwatch fixture sets FLAG_ALDERWATCH_AJA_INTRO_DONE (0xa11) so the scripted Aja encounter does not fire; the Aja fight is NOT covered.
 * Walker is greedy: scenarios use waypoints around furniture/NPCs (see the hall: stand at (152,122), face LEFT for the elder).
 * Not covered: natural-start scenarios, the Aja fight, music assignment and overlay budget of generated scenes, full-party inventory for the full-bag case.
+
+## Exact item reward assertions
+`expect: {"item_count": {"0xba": 1}}` checks the total quantity of the item across all eight unit inventories, including reserve characters, using the native packed item ID and stack quantity. This is read-only. It distinguishes a reward flag from an item actually being granted and detects duplicate rewards. `survey-winch-cache-persistence.json` also checks facing before the repeat interaction. Its collection and repeat assertions passed in Pass 284; its native save step did not complete, so persistence remains unverified.
+
+## Controlled battle checkpoint (Pass 323)
+`{"battle_checkpoint":"round-1"}` records live formation, party and enemy HP/PP, levels, attack/defense/agility, playback phase and a screenshot from the current native battle. It uses read-only GDB and bounds-checked native offsets. Use explicit command selection and check the boss's actual HP between rounds instead of blind repeated confirmations. Host tests establish decoding and rejection of malformed/stale data, not live validity or victory. Do not equate phase alone to a specific menu state; inspect the screenshot before selecting commands.

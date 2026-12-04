@@ -49,22 +49,22 @@
 04098	message	{actor_name:1} found something.\nI can feel it.{end_wait}
 04099	message	{actor_name:1}! Stop! Don't!\nYou're about to make a\nterrible mistake!{end_wait}
 04100	MsgSolSanctumWait	{actor_name:1}, wait!{end_wait}
-04101	message	Kraden? What's it?{end_wait}
-04102	message	A remarkable mechanism,\n{actor_name:1}. Truly remarkable.{end_wait}
+04101	message	What's wrong, Kraden?{end_wait}
+04102	message	{actor_name:1}, this mechanism\nis extraordinary.{end_wait}
 04103	message	But look at the floor.\nThis may be a trap.{end_wait}
 04104	message	A trap? Here?{end_wait}
-04105	message	See the Luna room.\nThen you'll understand.{end_wait}
-04106	message	Well done. You've found\nthe right place to look.{end_wait}
+04105	message	Look at the pattern\nin the Luna room.{end_wait}
+04106	message	You've been looking\nin the right place.{end_wait}
 04107	message	Move the wrong statue,\nand the trap will spring.{end_wait}
 04108	message	Why would anyone trap\na place like this?{end_wait}
 04109	message	To keep intruders out.\nOr keep something in.{end_wait}
 04110	message	We need to understand\nit before we go on.{end_wait}
 04111	message	Shall I tell you more?{end_now}
-04112	MsgSolSanctumHonestlyDoubtUnderstand	I have a theory.\nTry the statues first.\nThen we'll talk.{end_wait}
+04112	MsgSolSanctumHonestlyDoubtUnderstand	Watch the beams. They\nmay tell us how to\ndisarm the trap.{end_wait}
 04113	MsgSolSanctumHmphWellTold	Hmm.{pause_20_skippable} Then try it\nwithout me. Watch what\nthe light does.{end_wait}
 04114	MsgSolSanctumTryFindSolution	We should solve this\nbefore moving forward.{end_wait}
 04115	message	More puzzles. Of course.{end_wait}
-04116	message	I'll stay with the Luna\nroom. You go on and\nexplore.{end_wait}
+04116	message	I'll watch the lights\nin the Luna room.\nTry the other statues.{end_wait}
 04117	message	I think I've worked\nsomething out.{end_wait}
 04118	message	The light changes things.\nLet's test it.{end_wait}
 04119	message	{actor_name:1}{pause_20_skippable}, let's work\nthis out ourselves.{end_wait}
@@ -72,7 +72,7 @@
 04121	message	{actor_name:1}{pause_20_skippable} did it!\nHe found something!{end_wait}
 04122	MsgSolSanctumKradenYouFoundIt	You found it,\n{actor_name:1}!{end_wait}
 04123	message	Kraden, look!{end_wait}
-04124	message	Excellent, {actor_name:1}.\nExcellent work.{end_wait}
+04124	message	Well done, {actor_name:1}.\nLet's look more closely.{end_wait}
 04125	message	That hole... where did\nit come from?{end_wait}
 04126	message	{actor_name:1} moved the statues\nand two beams of light\nshot out of them.{page_break}Then the floor opened.\nThat hole just...\nappeared.{end_wait}
 04127	message	Then {actor_name:1} dropped the\nstatue straight into it.{end_wait}
@@ -109,16 +109,16 @@
 04158	message	No. The sea moves.\nThis is perfectly still.{end_wait}
 04159	message	The sea?\nWhat's that?{end_wait}
 04160	message	Water stretching farther\nthan you can see.\nThat's the sea.{end_wait}
-04161	message	I'll show you someday.\nIf we get out of here.{end_wait}
-04162	message	The Elemental Stars.\nThey were here all along.{end_wait}
+04161	message	I'll show you the sea\nsomeday. I promise.{end_wait}
+04162	message	The Elemental Stars!\nSo the old accounts\nwere true after all.{end_wait}
 04163	message	They're real...\nAll four of them.{end_wait}
 04164	message	You taught us this...\nElements are what all\nmatter is made of.{end_wait}
 04165	message	Stone, wood... even us.\nAll of it, from four\nelements.{page_break}Did I get that right,\n{actor_name:1}?{end_now}
 04166	message	Yes. Just so.{end_wait}
 04167	message	No, {protagonist_name}.\n{actor_name:2} is quite right.{end_wait}
-04168	MsgSolSanctumKradenTheElementsAreThe	As I've told you often,\nthe elements are the root\nof all matter.{end_wait}
+04168	MsgSolSanctumKradenTheElementsAreThe	As I've taught you,\nthe four elements form\nthe basis of all matter.{end_wait}
 04169	message	Earth,{pause_20_skippable} water,{pause_20_skippable} fire,{pause_20_skippable}\nand wind{pause_20_skippable}{em_dash}these are the\nfour.{end_wait}
-04170	message	Legend says the four\nElemental Stars hold{page_break}the purest essence of\neach element.{end_wait}
+04170	message	According to legend, the\nElemental Stars contain{page_break}the purest essence\nof the four elements.{end_wait}
 04171	message	And now we're standing\nin front of them.{end_wait}
 04172	message	The Venus Star.\nThe stone of earth...{end_wait}
 04173	message	Mercury. The star of\nwater, in all its forms.{end_wait}
@@ -128,19 +128,19 @@
 04177	message	How can you ask that?\nLook at them!{end_wait}
 04178	message	The source of Alchemy...\nright in front of us.{end_wait}
 04179	message	...I've told you this\nbefore, haven't I?{end_now}
-04180	message	Huh? I must have dozed\noff,{page_break}because I haven't got a\nclue what he means.{end_wait}
+04180	message	Huh? I must have dozed\noff, because I haven't\ngot a clue what he means.{end_wait}
 04181	message	There's a great deal\nwe still don't know.{end_wait}
-04182	MsgSolSanctumKradenTheWisdomStone	The Wisdom Stone...\nThe Sage's Stone.{end_wait}
-04183	message	It could change matter.{page_break}Some say it could even\nrestore the dead.{end_wait}
+04182	MsgSolSanctumKradenTheWisdomStone	The Wisdom Stone...\nAlso called the Sage's\nStone.{end_wait}
+04183	message	It could change matter.\nSome legends even claim\nit could restore the dead.{end_wait}
 04184	message	Now you understand,\ndon't you?{end_now}
-04185	message	Alchemy began as a search\nfor this very stone.{end_wait}
-04186	message	Still not clear?{page_break}Alchemy exists because\nof the Elemental Stars.{end_wait}
-04187	MsgSolSanctumTheStarsHaveEnormousPower	I don't get how it works,\nbut they're strong.\nReally strong, right?{end_wait}
-04188	message	One Star could change\nthe fate of nations.{end_wait}
-04189	message	Now, perhaps, you begin\nto see.{end_wait}
-04190	message	That's not funny, Kraden.{page_break}You can't mean that\nsomeone could rule us all.{end_wait}
-04191	message	I wish I knew what\nto believe.{end_wait}
-04192	message	I've spent my life\nlooking for the truth.{page_break}Now I can finally\nsee it for myself.{end_wait}
+04185	message	The study of Alchemy\nbegan with the search\nfor that stone.{end_wait}
+04186	message	Think of the power held\nwithin the Elemental\nStars.{page_break}That's what the study\nof Alchemy seeks to\nunderstand.{end_wait}
+04187	MsgSolSanctumTheStarsHaveEnormousPower	I don't understand all\nof that, but the Stars\nare powerful, aren't they?{end_wait}
+04188	message	In the wrong hands, even\none Star could change\nthe fate of a nation.{end_wait}
+04189	message	Imagine what someone\nmight do with all four.{end_wait}
+04190	message	You're not saying someone\ncould use them to rule\nthe whole world, are you?{end_wait}
+04191	message	I cannot rule out the\npossibility.{end_wait}
+04192	message	I've spent my life\nstudying Alchemy.{page_break}Now I can finally examine\nthe Stars themselves.{end_wait}
 04193	message	And now they're right\nthere. Before me...{end_wait}
 04194	message	{text_effect:4}Ahh!{reset_text_style}{end_wait}
 04195	message	Careful, Kraden! The\nstone's slick!{end_wait}
@@ -156,7 +156,7 @@
 04205	MsgSolSanctumTheBagsAreFromKradens	Those bags came from your\ncottage, didn't they,\nKraden?{end_wait}
 04206	message	Bags? What are they for?{end_wait}
 04207	message	They're woven from Mythril\nthread. Nothing else will\nwork.{end_wait}
-04208	message	I made them in case\nI ever found the Stars.{end_wait}
+04208	message	I brought them in case\nwe found the Stars.\nI had hoped we might.{end_wait}
 04209	message	Now fetch the Elemental\nStars and seal each one\nin a bag.{end_wait}
 04210	MsgSolSanctumNoStarsOutThere	There's nothing out there.\nNo Elemental Stars!{end_wait}
 04211	message	{actor_name:1} sealed the Venus\nStar in a Mythril Bag.{end_wait}
@@ -169,19 +169,19 @@
 04218	MsgSolSanctumJennaBeCareful	Be careful, both of you.\nPlease.{end_wait}
 04219	MsgSolSanctumKradenFetchTheOthers	Careful. Bring the others.{end_wait}
 04220	MsgSolSanctumJennaKradenIsGiddy	Kraden, slow down.\nYou're frightening me.{end_wait}
-04221	MsgSolSanctumLooksLikeTheyveSpottedUs	They've seen us.\nAlready?{end_wait}
-04222	message	I hoped we'd have\nmore time.{end_wait}
+04221	MsgSolSanctumLooksLikeTheyveSpottedUs	They've spotted us\nalready.{end_wait}
+04222	message	I thought we had\na little more time.{end_wait}
 04223	message	You came to take\nthe Elemental Stars!{end_wait}
 04224	message	Master Kraden...{pause_20_skippable} Thieves,\nyou say? Us?{end_wait}
 04225	message	You kept this place\nfrom us, Kraden.{end_wait}
-04226	message	What happens to them\nonce we give you the Stars?{end_wait}
-04227	message	They'll kill us once\nthey have what they want!{end_wait}
+04226	message	If they give you the\nStars, what will you\ndo with us?{end_wait}
+04227	message	How do we know you won't\nkill us once you have\nwhat you want?{end_wait}
 04228	message	No one has to die here.{end_wait}
 04229	message	That was our agreement.\nWasn't it?{end_wait}
 04230	message	If they cooperate,\nno one gets hurt.{end_wait}
-04231	message	Hand over the Stars,\nand they'll live.{end_wait}
+04231	message	Give us the Stars, and\nyour friends will live.{end_wait}
 04232	message	We're asking you\nto make a choice.{end_wait}
-04233	message	You heard us. If you\nwish to save your friends,{page_break}give us the Elemental\nStars.{end_wait}
+04233	message	You heard us. If you wish\nto save your friends, give\nus the Elemental Stars.{end_wait}
 04234	message	Will you accept our terms?{end_now}
 04235	message	No, {actor_name:1}! Don't give\nthem the Elemental Stars!{end_wait}
 04236	message	Good, {actor_name:1}.{pause_20_skippable}\nDon't hand them over!{end_wait}
@@ -206,15 +206,15 @@
 04255	message	I'll{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}.take off the mask.{end_wait}
 04256	message	{text_effect:4}N{pause_20_skippable}-No. It can't be...{reset_text_style}{end_wait}
 04257	message	Is he really...{end_wait}
-04258	message	I know what I put you\nthrough, {actor_name:6}.{end_wait}
-04259	message	I barely survived\nthat night.{end_wait}
+04258	message	I'm sorry, {actor_name:6}.\nI know you thought\nI was dead.{end_wait}
+04259	message	I nearly drowned\nthat night.{end_wait}
 04260	message	We found him in the river.\nHe was barely breathing.{end_wait}
 04261	message	We pulled him ashore.\nHe would have drowned.{end_wait}
-04262	message	I've traveled with them\never since.{end_wait}
+04262	message	I've stayed with them\never since.{end_wait}
 04263	message	Why, though?{end_wait}
-04264	message	You were alive...\nand you never came home.{end_wait}
+04264	message	You were alive all this\ntime. Why didn't you\ncome home?{end_wait}
 04265	message	{actor_name:6}, I'm sorry...{end_wait}
-04266	message	I thought you were dead.\nAll these years.{end_wait}
+04266	message	All these years, I thought\nI'd lost you for good.{end_wait}
 04267	message	We don't have time\nfor this.{end_wait}
 04268	message	She's right. The Stars\nstill matter.{end_wait}
 04269	message	Is that acceptable?{page_break}{actor_name:5} won't let us\nhurt you, Jenna.\nHe made that clear.{end_wait}
@@ -247,7 +247,7 @@
 04296	MsgSolSanctumFelixSilence	......{end_wait}
 04297	MsgSolSanctumJennaMyBrotherIsAlive	Felix is alive.\nWhy didn't he come home?{end_wait}
 04298	MsgSolSanctumSaturosBringTheFinalStar	If you want to save them,\nbring us the final\nElemental Star.{end_wait}
-04299	MsgSolSanctumKradenIAmResponsible	I brought us here.\nThis is my fault.{end_wait}
+04299	MsgSolSanctumKradenIAmResponsible	I brought us here.\nI should never have\nput you in this position.{end_wait}
 04300	MsgSolSanctumAlexOnlyOneLeft	Only one remains. You're\nalmost finished.{end_wait}
 04301	MsgSolSanctumJennaWhatHappened	What's happening?{end_wait}
 04302	message	No. Not again.{end_wait}
@@ -281,7 +281,7 @@
 04330	message	Do what you want with\nme. Just let {actor_name:6} go!{end_wait}
 04331	message	You cannot help\n{actor_name:6} now.{end_wait}
 04332	message	Leave {actor_name:6} here and she\ndies. Is that what you\nwant, {actor_name:5}?{end_wait}
-04333	message	Let's go, {actor_name:5}.\nSomething is watching us.\nI don't like it.{end_wait}
+04333	message	Let's go, {actor_name:5}.{end_wait}
 04334	message	{actor_name:5}... please.{end_wait}
 04335	message	Good. Then we're leaving.\nNo more delays.{end_wait}
 04336	message	Move. Quickly!{end_wait}

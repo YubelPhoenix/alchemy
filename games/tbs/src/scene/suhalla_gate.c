@@ -138,6 +138,11 @@ static void SuhallaGate_AshJennaSays(void) {
 static void SuhallaGate_IodemQuestionsGuards(void);
 
 static void SuhallaGate_TalkToAshJenna(void) {
+  s16 oldSpecial, oldMusic;
+  if (GameFlag_Get(FLAG_DARK_ASH_GATE_PENDING) ||
+      GameFlag_Get(FLAG_DARK_ASH_GATE_FOUGHT) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
   // The boss comes only after Iodem has questioned the wounded guards.
   // Talking to her first plays that scene instead of doing nothing; she can be
   // talked to again once it has set its completion flag.
@@ -155,15 +160,29 @@ static void SuhallaGate_TalkToAshJenna(void) {
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
     Event_SetMessageId(MsgWeyardAshGateDelay);
     SuhallaGate_AshJennaSays();
+    if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED)) {
+      Event_SetMessageId(MsgWeyardAshGateSurveyIsaac);
+      Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+      Event_SetMessageId(MsgWeyardAshGateSurveyReply);
+      SuhallaGate_AshJennaSays();
+    }
   }
-  GameFlag_Set(FLAG_DARK_ASH_GATE_PENDING);
-  gFieldWork->transition =
-      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
-  Event_SetAfterBattleDestination((s32)&SceneId_SuhallaGateCheckpoint, 0);
-  // A defeat goes to the restart point (the last Sanctum).
-  Event_SetDefeatDestination(-1, -1);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 5);
+  // Only the confirmed Suhalla Ash Jenna formation can own this aftermath.
+  if (gFieldWork->encounter == 387) {
+    GameFlag_Set(FLAG_DARK_ASH_GATE_PENDING);
+    gFieldWork->transition =
+        SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+    Event_SetAfterBattleDestination((s32)&SceneId_SuhallaGateCheckpoint, 0);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
   Event_End();
 }
 
@@ -189,12 +208,18 @@ static void SuhallaGate_AshJennaAftermath(void) {
   // Release the fixed camera now: while it is held, the bottom rows of the
   // map stay scrambled from the battle until it lets go.
   FieldCamera_MoveTo(-1, -1, -1, 0);
-  if (gSaveBlock.sequenceResult == -1) {
+  if (gSaveBlock.sequenceResult != 1) {
     Event_End();
     return;
   }
   Event_SetMessageId(MsgDarkAshGateBeaten);
   SuhallaGate_AshJennaSays();
+  if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED)) {
+    Event_SetMessageId(MsgWeyardAshGatePublicWarning);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshGatePublicReply);
+    SuhallaGate_AshJennaSays();
+  }
   AshWarp_Out(ACTOR_ASH_JENNA);
   Actor_SetPosition(ACTOR_ASH_JENNA, PIXELS(0), PIXELS(0));
   GameFlag_Set(FLAG_DARK_ASH_GATE_FOUGHT);
@@ -360,9 +385,43 @@ static void SuhallaGate_EnterHouse(void) {
 /// it leaves by the south way out (SUHALLA_GATE_CHECKPOINT_TO_WORLD_MAP_SOUTH)
 /// or the east one (SUHALLA_GATE_CHECKPOINT_TO_WORLD_MAP_EAST), forgetting the
 /// side it came in by.
+/* Only the fresh checkpoint report arms this objective. Preserve the
+ * southern retreat route and all existing save progression. */
+static s32 SuhallaGate_WarningPending(void) {
+  return GameFlag_Get(FLAG_WEYARD_GATE_WARNING_PENDING) &&
+      !GameFlag_Get(FLAG_SUHALLA_GATE_SOLDIER_VANISHED);
+}
+static s32 SuhallaGate_WarningRequired(s32 exitTrigger) {
+  return exitTrigger == SUHALLA_GATE_CHECKPOINT_TO_WORLD_MAP_EAST &&
+      SuhallaGate_WarningPending();
+}
+/* Gateway Cave is the other eastbound route. Intercept only newly armed
+ * saves; ordinary exits retain the native trigger and exit animation. */
+static void GatewayCave_WarningGate(void) {
+  if (!SuhallaGate_WarningPending()) {
+    Sound_PlaySong(SE_MAP_EXIT);
+    Import_EventSetExitRequest(GATEWAY_CAVE_TO_WORLD_MAP);
+    return;
+  }
+  Event_Start();
+  Event_SetMessageId(MsgWeyardGateWarningExit);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 664, 616);
+  Event_End();
+}
 static void SuhallaGate_LeaveForWorldMap(void) {
   s16 exitTrigger = gFieldWork->stepTrigger;
-
+  if (SuhallaGate_WarningRequired(exitTrigger)) {
+    Event_Start();
+    Event_SetMessageId(MsgWeyardGateWarningExit);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    // Use the native east entrance landing instead of a new terrain cell.
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 664, 424);
+    Event_End();
+    return;
+  }
   Sound_PlaySong(SE_MAP_EXIT);
   GameFlag_Clear(FLAG_SUHALLA_GATE_ENTERED_FROM_SOUTH);
   GameFlag_Clear(FLAG_SUHALLA_GATE_ENTERED_FROM_EAST);
@@ -490,6 +549,23 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_IODEM, 0, 20);
   Actor_FaceDirection(ACTOR_IODEM, FACING_SOUTH + FACING_STEP, 10);
   FieldEvent_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+  // Acknowledge the compromised route records without blaming Aja for
+  // the existing attack or changing the guard's mandatory exit mechanics.
+  if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS)) {
+    Event_SetMessageId(MsgWeyardCampaignAjaGateAsk);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    Event_SetMessageId(MsgWeyardCampaignAjaGateReply);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+    Event_SetMessageId(MsgWeyardCampaignAjaGateResolve);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK) ?
+        MsgWeyardGateSearchCheck : MsgWeyardGateSearchUrgent);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardGateSearchReply);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
   Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
   leader = Actor_Get(ACTOR_PARTY_LEADER);
   if (leader != 0) {
@@ -507,6 +583,12 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
   MapGrid_CopyCellAttributes(6, 27, 1, 1, destinationColumn, 27);
   MapGrid_CopyCellAttributes(9, 26, 2, 1, destinationColumn, 26);
 #endif
+  if (!GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) &&
+      !GameFlag_Get(FLAG_SUHALLA_GATE_SOLDIER_VANISHED)) {
+    GameFlag_Set(FLAG_WEYARD_GATE_WARNING_PENDING);
+    Event_SetMessageId(MsgWeyardGateWarningPlan);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
   GameFlag_Set(FLAG_SUHALLA_GATE_ATTACK_SEEN);
   // After the report, Ash Jenna waits off the passage for optional talk.
   Actor_SetPosition(ACTOR_ASH_JENNA, PIXELS(184), PIXELS(388));
@@ -558,6 +640,11 @@ static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
   Event_Start();
   Event_SetMessageId(MsgSuhallaSendHelpFromTower);
   Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH) ?
+        MsgWeyardGondowanGateNorth : MsgWeyardGondowanGateSouth);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
   if (GameFlag_Get(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD)) {
     if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
       Event_SetMessageId(MsgWeyardAshWarningReturned);
@@ -583,6 +670,29 @@ static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
   Event_End();
 }
 
+/* Field Ply eases the wounded guard's pain. It does not repair the
+ * destroyed medicine supply, consume Herbs, or complete the dressing quest. */
+static void SuhallaGate_PlyAid(void) {
+  if (!GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) ||
+      !GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) ||
+      !Actor_GetById(ACTOR_EAST_GUARD) ||
+      !Actor_GetById(ACTOR_PARTY_LEADER)) return;
+  Event_Start();
+  if (GameFlag_Get(FLAG_WEYARD_GATE_PLY_AID)) {
+    Event_SetMessageId(MsgWeyardGatePlyRepeat);
+    Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+  } else {
+    Event_SetMessageId(MsgWeyardGatePlyRelief);
+    Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    Event_SetMessageId(MsgWeyardGatePlyIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardGatePlyThanks);
+    Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    GameFlag_Set(FLAG_WEYARD_GATE_PLY_AID);
+  }
+  Event_End();
+}
+
 static void SuhallaGate_TalkToEastGuard(void) {
   Event_Start();
 
@@ -590,6 +700,13 @@ static void SuhallaGate_TalkToEastGuard(void) {
     Event_SetMessageId(MsgSuhallaPityColossoVictor);
     Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
     SuhallaGate_DeliverDressings();
+    if (GameFlag_Get(FLAG_WEYARD_GATE_PLY_AID)) {
+      Event_SetMessageId(MsgWeyardGatePlyRepeat);
+      Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    } else if (GameFlag_Get(FLAG_MIA_JOINED_PARTY)) {
+      Event_SetMessageId(MsgWeyardGatePlyHint);
+      Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    }
     if (GameFlag_Get(FLAG_WEYARD_GATE_HERB_GIVEN)) {
       Event_SetMessageId(MsgWeyardGateHerbRepeat);
       Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
@@ -679,6 +796,12 @@ static void SuhallaGate_SoldierVanishes(void) {
   Actor_SetPosition(ACTOR_VANISHING_SOLDIER, 0, 0);
 
   GameFlag_Set(FLAG_SUHALLA_GATE_SOLDIER_VANISHED);
+  if (GameFlag_Get(FLAG_WEYARD_GATE_WARNING_PENDING)) {
+    GameFlag_Clear(FLAG_WEYARD_GATE_WARNING_PENDING);
+    GameFlag_Set(FLAG_WEYARD_GATE_WARNING_RECORDED);
+    Event_SetMessageId(MsgWeyardGateWarningRecorded);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
 
 #if TBS_PATCH_3
   MapGrid_CopyCellAttributes(29, 19, 2, 1, 29, 18);
@@ -857,9 +980,11 @@ struct Trigger gSuhallaGateTriggersOther[] = {
     { TRIGGER_TALK, ACTOR_EAST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToEastGuard) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaObeyBabiOrders) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaAshamedBeforeIodem) },
+    { PSYNERGY_ON_ACTOR(ABILITY_PLY), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_SUHALLA_GATE_ATTACK_SEEN), EVENT(SuhallaGate_PlyAid) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaSeeColossoNextYear) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED), MSGNO(MsgWeyardGateDressingsEastThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_HERB_GIVEN), MSGNO(MsgWeyardGateHerbThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_PLY_AID), MSGNO(MsgWeyardGatePlyThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaSurvivedAttack) },
     { TRIGGER_TALK, ACTOR_VANISHING_SOLDIER, FLAG_SUHALLA_GATE_SOLDIER_VANISHED, EVENT(SuhallaGate_SoldierVanishes) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), TRIGGER_SUBJECT_OWN_EFFECT | ACTOR_VANISHING_SOLDIER, FLAG_SUHALLA_GATE_SOLDIER_VANISHED, EVENT(SuhallaGate_SoldierVanishes) },
@@ -891,6 +1016,8 @@ struct Trigger gGatewayCaveTriggers[] = {
      GATEWAY_CAVE_NORTH_TO_SOUTH},
     {TRIGGER_EXIT | EXIT_STYLE_STAIRS_UP, 3, CONDITION_ALWAYS,
      GATEWAY_CAVE_SOUTH_TO_NORTH},
+    {TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_WEYARD_GATE_WARNING_PENDING),
+     EVENT(GatewayCave_WarningGate)},
     {TRIGGER_EXIT, 4, CONDITION_ALWAYS, GATEWAY_CAVE_TO_WORLD_MAP},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 100, FLAG_GATEWAY_CAVE_PSYNERGY_STONE,
      FIND_PSYNERGY_STONE},

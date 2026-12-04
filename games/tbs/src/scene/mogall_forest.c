@@ -221,7 +221,8 @@ enum MogallForestKillerApeActorId {
   ACTOR_THIRD_AREA_WEST_APE_STUMP,
   /// ★ Named from what the player sees: a hollow purple stump an ape hides in
   /// (its render)
-  ACTOR_THIRD_AREA_EAST_APE_STUMP
+  ACTOR_THIRD_AREA_EAST_APE_STUMP,
+  ACTOR_THIRD_AREA_TRAIL_GLINT
 };
 
 /// The animations of a river log's sprite (SPRITE_LOG_NORTH_SOUTH and
@@ -1401,6 +1402,46 @@ static void MogallForest_KillerApeAttacks(void) {
   Event_End();
 }
 
+// Use a non-solid native glint on the actual examine tile.  The actor is
+// allocated even before a fresh victory arms the flag in initialization.
+static void MogallForest_UpdateTrailMarker(void) {
+  struct Actor *marker = Actor_GetById(ACTOR_THIRD_AREA_TRAIL_GLINT);
+  if (marker == NULL) return;
+  marker->collisionFlags = ACTOR_NOT_TARGETED;
+  Actor_SetSpriteFlags(marker, 0);
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_PENDING)) {
+    Actor_SetPosition(ACTOR_THIRD_AREA_TRAIL_GLINT, PIXELS(168), PIXELS(472));
+    marker->y.fixed = PIXELS(12);
+    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_TRAIL_GLINT, SPRITE_COLOR_NORMAL);
+  } else {
+    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_TRAIL_GLINT, SPRITE_COLOR_HIDDEN);
+    Actor_SetPosition(ACTOR_THIRD_AREA_TRAIL_GLINT, PIXELS(-64), PIXELS(-64));
+  }
+}
+
+// New-victory-only trail record. Old saves and the reverse entrance retain
+// their original exit route; only an outstanding record intercepts the exit.
+static void MogallForest_ReadTrailRecord(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardMogallRecord);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  GameFlag_Set(FLAG_WEYARD_MOGALL_RECORD_READ);
+  GameFlag_Clear(FLAG_WEYARD_MOGALL_RECORD_PENDING);
+  MogallForest_UpdateTrailMarker();
+  Event_End();
+}
+
+static void MogallForest_CheckTrailRecord(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardMogallRecordHint);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  // Return to the clear central path south of the log. Neither stump is
+  // occupied by the scripted return position.
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 136, 472);
+  Event_End();
+}
+
 const struct Trigger *MogallForest_GetTriggers(void) {
   s16 selector = gSaveBlock.sceneId;
 
@@ -1715,9 +1756,17 @@ s32 MogallForest_Initialize(void) {
       break;
 
     case MOGALL_FOREST_KILLER_APE_AFTER_KILLER_APE_ATTACKS:
+      // Do not arm a new objective when loading an existing completed save.
+      if (!GameFlag_Get(FLAG_MOGALL_FOREST_KILLER_APE_BEATEN) &&
+          !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+          gSaveBlock.sequenceResult == 1 &&
+          !GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {
+        GameFlag_Set(FLAG_WEYARD_MOGALL_RECORD_PENDING);
+      }
       GameFlag_Set(FLAG_MOGALL_FOREST_KILLER_APE_BEATEN);
       break;
     }
+    MogallForest_UpdateTrailMarker();
   }
   return 0;
 }
@@ -2018,6 +2067,8 @@ struct ActorTemplate gMogallForestKillerApe_ActorTemplates[] = {
         PIXELS(360), 0, PIXELS(80), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
     { SPRITE_BLANK, MOGALL_FOREST_EAST_SHARED_SPRITE_CONDITION, (s32)gMogallForest_HidingPlaceScript,
         PIXELS(744), 0, PIXELS(400), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+    { SPRITE_SPARKLE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH + FACING_STEP, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2096,6 +2147,10 @@ struct Trigger gMogallForestKillerApe_Triggers[] = {
      MOGALL_FOREST_KILLER_APE_RIVER_TO_BRIDGES},
     {TRIGGER_EXIT, 12, CONDITION_ALWAYS,
      MOGALL_FOREST_KILLER_APE_BRIDGES_TO_RIVER},
+    {TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING),
+     EVENT(MogallForest_CheckTrailRecord)},
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 55, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING),
+     EVENT(MogallForest_ReadTrailRecord)},
     {TRIGGER_EXIT, 13, CONDITION_ALWAYS, MOGALL_FOREST_KILLER_APE_TO_WORLD_MAP},
     {STEP_TRIGGER_WALKING, 20, CONDITION_ALWAYS,
      EVENT(MogallForest_ThirdArea_PushLog)},

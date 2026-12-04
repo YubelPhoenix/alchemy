@@ -17,7 +17,7 @@
 /// - Bagging the Jupiter Star brings out Saturos and Menardi with Jenna and
 ///   Kraden as hostages
 ///   (SolSanctumElementalStarRoom_BagJupiterStarAndMeetSaturos). Their masked
-///   companion is unmasked as Felix, and Alex appears and takes the three stars
+///   companion is unmasked as Felix and takes the three stars
 ///   (FLAG_SOL_SANCTUM_STARS_GIVEN_TO_ALEX). From then on the captors stand
 ///   round Jenna and Kraden, each with a word about the last star.
 /// - Bagging the Mars Star sets the room quaking and takes the party to the
@@ -26,7 +26,7 @@
 ///
 /// Each pedestal's examine trigger row holds only until its flag is set, so a
 /// star is taken once. On every entry SolSanctumElementalStarRoom_Initialize
-/// redraws the crossings each bagged star opened and, once Alex holds the
+/// redraws the crossings each bagged star opened and, once Felix holds the
 /// stars, lines up the captors again
 /// (SolSanctumElementalStarRoom_LineUpCaptors), so a return after a battle
 /// finds the room as it was. Ten lights float about the room
@@ -119,8 +119,7 @@ enum StarRoomActorId {
   ACTOR_FELIX_MASKED,
   /// ★ Named from the game: "Felix" (MsgCharacterName)
   ACTOR_FELIX,
-  /// ★ Named from the game: "Oh, Alex... You're late!"
-  /// (MsgSolSanctumPermitRelieveElemental)
+  /// Retired Alex slot; retained to preserve the subsequent actor IDs.
   ACTOR_ALEX,
   /// The first of the ten lights that float about the room, all one sprite
   /// (SolSanctum_StartFloatingLights).
@@ -1212,7 +1211,6 @@ static void SolSanctumElementalStarRoom_TakeMarsStar(void) {
   Actor_SetPosition(ACTOR_KRADEN, PIXELS(307), PIXELS(277));
   Actor_SetPosition(ACTOR_MENARDI, PIXELS(307), PIXELS(277));
   Actor_SetPosition(ACTOR_SATUROS, PIXELS(307), PIXELS(277));
-  Actor_SetPosition(ACTOR_ALEX, PIXELS(307), PIXELS(277));
   Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(6) / 5, PIXELS(3) / 5);
   Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 232, 156);
   Event_WaitFrames(10);
@@ -1255,7 +1253,7 @@ static void SolSanctumElementalStarRoom_TakeMarsStar(void) {
 }
 
 /// Elemental Star Room: talking to Kraden, about the stars still to bag, or,
-/// once Alex holds them, Kraden's regret: "I am responsible for all of this."
+/// once Felix holds them, Kraden's regret: "I am responsible for all of this."
 static void SolSanctumElementalStarRoom_TalkToKraden(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_SOL_SANCTUM_STARS_GIVEN_TO_ALEX)) {
@@ -1274,7 +1272,7 @@ static void SolSanctumElementalStarRoom_TalkToKraden(void) {
 }
 
 /// Elemental Star Room: talking to Jenna, or Mind Read on her, about the stars,
-/// or once Alex holds them, her brother alive.
+/// or once Felix holds them, her brother alive.
 static void SolSanctumElementalStarRoom_TalkToJenna(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_SOL_SANCTUM_STARS_GIVEN_TO_ALEX)) {
@@ -2027,7 +2025,7 @@ static void SolSanctumElementalStarRoom_EnterStarRoom(void) {
 
 /// Sets up the Elemental Star Room: Retreat is blocked, the floating lights
 /// start, the crossings of each bagged star are redrawn, Kraden and Jenna stand
-/// where the explanation left them, the captors line up once Alex holds the
+/// where the explanation left them, the captors line up once Felix holds the
 /// stars, and the first arrival by
 /// SOL_SANCTUM_ELEMENTAL_STAR_ROOM_FROM_SOL_SANCTUM_LUNA_SOL_ROOMS plays its
 /// event.
@@ -2307,7 +2305,8 @@ struct ActorTemplate gSolSanctumElementalStarRoom_ActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_FELIX, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_ALEX, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    // Reserved slot: Alex is not present in the Ashfall sanctum sequence.
+    { SPRITE_BLANK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(617), 0, PIXELS(408), FACING_EAST, TALK_FACING_PARTY, 0 },

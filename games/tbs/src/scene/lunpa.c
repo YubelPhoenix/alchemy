@@ -75,6 +75,8 @@
 
 static void Lunpa_WatchForUncloakedParty(void);
 
+#include "lunpa_relief_guard.inc"
+
 enum { PALETTE_TRANSLUCENT_EFFECT = 14, PALETTE_EFFECT = 15 };
 
 #include "common/effect_create.h"
@@ -1179,6 +1181,7 @@ struct Trigger gLunpaReopenedTriggers[] = {
          MSGNO(MsgLunpaVillageVillagerGReopened)),
     TALK(ACTOR_GIRL_ON_THE_CHEFS_MEALS,
          MSGNO(MsgLunpaVillageVillagerHReopened)),
+    { TRIGGER_TALK, ACTOR_WEST_GUARD, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_REQUEST), EVENT(Lunpa_ReliefGuard) },
     TALK(ACTOR_WEST_GUARD, MSGNO(MsgLunpaVillageWestGuardReopened)),
     TALK(ACTOR_EAST_GUARD, MSGNO(MsgLunpaVillageEastGuardReopened)),
     MIND_READ(ACTOR_MAN_ASKING_HOW_LONG_IN_LUNPA,
@@ -1197,6 +1200,7 @@ struct Trigger gLunpaReopenedTriggers[] = {
               MSGNO(MsgLunpaVillageVillagerGReopenedThoughts)),
     MIND_READ(ACTOR_GIRL_ON_THE_CHEFS_MEALS,
               MSGNO(MsgLunpaVillageVillagerHReopenedThoughts)),
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_RELEASED), MSGNO(MsgWeyardLunpaReliefGuardMindAfter) },
     MIND_READ(ACTOR_WEST_GUARD,
               MSGNO(MsgLunpaVillageWestGuardReopenedThoughts)),
     MIND_READ(ACTOR_EAST_GUARD, EVENT(Lunpa_ReadEastGuardsThoughts)),

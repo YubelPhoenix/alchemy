@@ -1,0 +1,77 @@
+{
+  "name": "xian-manifest-anonymous",
+  "start": {
+    "mode": "diagnostic",
+    "entrance": 1,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa3f",
+      "0x873"
+    ],
+    "clear": [
+      "0xa84",
+      "0xa85",
+      "0x909",
+      "0x895"
+    ],
+    "scene": "SceneId_Xian",
+    "xz": [
+      200,
+      458
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardXianManifestChoice"
+  ],
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          200,
+          455,
+          9
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 16
+      }
+    },
+    {
+      "shot": "orchard-first"
+    },
+    {
+      "free": true,
+      "wait": 1.5,
+      "max": 24
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa3f": 1,
+          "0xa84": 1,
+          "0xa85": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "manifest-complete"
+    }
+  ]
+}

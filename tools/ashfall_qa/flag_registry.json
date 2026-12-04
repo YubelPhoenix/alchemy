@@ -1,20 +1,5 @@
 {
  "allocations": {
-  "0x884": {
-   "name": "FLAG_DARK_WATCHER_SANCTUM_CORRIDOR",
-   "owner": "Ashfall",
-   "state": "registered"
-  },
-  "0x885": {
-   "name": "FLAG_DARK_WATCHER_VAULT",
-   "owner": "Ashfall",
-   "state": "registered"
-  },
-  "0x886": {
-   "name": "FLAG_DARK_WATCHER_SANCTUM_STATUE",
-   "owner": "Ashfall",
-   "state": "registered"
-  },
   "0x888": {
    "name": "FLAG_DARK_MENARDI_DUEL_DONE",
    "owner": "Ashfall",
@@ -733,6 +718,416 @@
   "0xa69": {
    "name": "FLAG_WEYARD_VAULT_MESSAGE_DELIVERED",
    "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa74": {
+   "name": "FLAG_WEYARD_XIAN_FORCE_PRACTICE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa75": {
+   "name": "FLAG_WEYARD_XIAN_FORCE_SHOWN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa76": {
+   "name": "FLAG_SURVEY_WINCH_CACHE_TAKEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa77": {
+   "name": "FLAG_WEYARD_LUNPA_RELIEF_REQUEST",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa78": {
+   "name": "FLAG_WEYARD_LUNPA_RELIEF_READ",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa79": {
+   "name": "FLAG_WEYARD_LUNPA_RELIEF_RELEASED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa7a": {
+   "name": "FLAG_WEYARD_CROSSING_RECORDED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa7b": {
+   "name": "FLAG_WEYARD_CROSSING_SIGNED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa7c": {
+   "name": "FLAG_WEYARD_GATE_PLY_AID",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa7d": {
+   "name": "FLAG_WEYARD_SARAH_PUBLIC_NOTICE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa7e": {
+   "name": "FLAG_WEYARD_KOLIMA_ROAD_WARNING_HEARD",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa7f": {
+   "name": "FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa80": {
+   "name": "FLAG_WEYARD_NORTHROAD_PACKS",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa81": {
+   "name": "FLAG_WEYARD_NORTHROAD_RESERVE",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa82": {
+   "name": "FLAG_WEYARD_NORTHROAD_DECIDED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa83": {
+   "name": "FLAG_WEYARD_NORTHROAD_ROAD_PACKS",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa84": {
+   "name": "FLAG_WEYARD_XIAN_MANIFEST_DECIDED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa85": {
+   "name": "FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa86": {
+   "name": "FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa87": {
+   "name": "FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa88": {
+   "name": "FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa89": {
+   "name": "FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa8a": {
+   "name": "FLAG_WEYARD_CAMPAIGN_AJA_ORDERS",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa8b": {
+   "name": "FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa8c": {
+   "name": "FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa8d": {
+   "name": "FLAG_WEYARD_DOCK_MANIFEST_WORKER",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa8e": {
+   "name": "FLAG_WEYARD_DOCK_MANIFEST_WITNESS",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xa8f": {
+   "name": "FLAG_GAOL_INTAKE_LEDGER",
+   "owner": "Ashfall Gaol diagnostic candidate",
+   "state": "registered"
+  },
+  "0xa90": {
+   "name": "FLAG_GAOL_INTAKE_WITNESS",
+   "owner": "Ashfall Gaol diagnostic candidate",
+   "state": "registered"
+  },
+  "0xa91": {
+   "name": "FLAG_GAOL_INTAKE_OPEN",
+   "owner": "Ashfall Gaol diagnostic candidate",
+   "state": "registered"
+  },
+  "0xa92": {
+   "name": "FLAG_GAOL_WARD_LEDGER",
+   "owner": "Ashfall Gaol diagnostic candidate",
+   "state": "registered"
+  },
+  "0xa93": {
+   "name": "FLAG_GAOL_WARD_WITNESS",
+   "owner": "Ashfall Gaol diagnostic candidate",
+   "state": "registered"
+  },
+  "0xa94": {
+   "name": "FLAG_GAOL_WARD_EAST",
+   "owner": "Ashfall Gaol diagnostic candidate",
+   "state": "registered"
+  },
+  "0xa95": {
+   "name": "FLAG_GAOL_WARD_RELEASED",
+   "owner": "Ashfall Gaol diagnostic candidate",
+   "state": "registered"
+  },
+  "0xa96": {
+   "name": "FLAG_WEYARD_MOGALL_RECORD_PENDING",
+   "owner": "Ashfall Mogall campaign candidate",
+   "state": "registered"
+  },
+  "0xa97": {
+   "name": "FLAG_WEYARD_MOGALL_RECORD_READ",
+   "owner": "Ashfall Mogall campaign candidate",
+   "state": "registered"
+  },
+  "0xa98": {
+   "name": "FLAG_WEYARD_LAMAKAN_SURVEY_PENDING",
+   "owner": "Ashfall Lamakan campaign candidate",
+   "state": "registered"
+  },
+  "0xa99": {
+   "name": "FLAG_WEYARD_LAMAKAN_SURVEY_FOUND",
+   "owner": "Ashfall Lamakan campaign candidate",
+   "state": "registered"
+  },
+  "0xa9a": {
+   "name": "FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED",
+   "owner": "Ashfall Lamakan campaign candidate",
+   "state": "registered"
+  },
+  "0xa9b": {
+   "name": "FLAG_WEYARD_ALTIN_REMNANTS_PENDING",
+   "owner": "Ashfall Altin campaign candidate",
+   "state": "registered"
+  },
+  "0xa9c": {
+   "name": "FLAG_WEYARD_ALTIN_REMNANTS_FIGHT",
+   "owner": "Ashfall Altin campaign candidate",
+   "state": "registered"
+  },
+  "0xa9d": {
+   "name": "FLAG_WEYARD_ALTIN_REMNANTS_CLEARED",
+   "owner": "Ashfall Altin campaign candidate",
+   "state": "registered"
+  },
+  "0xa9e": {
+   "name": "FLAG_BLACKMERE_PREVIEW",
+   "owner": "Blackmere diagnostic placement",
+   "state": "registered"
+  },
+  "0xa9f": {
+   "name": "FLAG_BLACKMERE_WITNESS",
+   "owner": "Blackmere preview objective",
+   "state": "registered"
+  },
+  "0xaa0": {
+   "name": "FLAG_BLACKMERE_NOTICE_READ",
+   "owner": "Blackmere preview objective",
+   "state": "registered"
+  },
+  "0xaa1": {
+   "name": "FLAG_WEYARD_SARAH_TRACKS_SHARED",
+   "owner": "Sarah Lamakan continuity",
+   "state": "registered"
+  },
+  "0xaa2": {
+   "name": "FLAG_WEYARD_GATE_WARNING_PENDING",
+   "owner": "Suhalla warning candidate",
+   "state": "registered"
+  },
+  "0xaa3": {
+   "name": "FLAG_WEYARD_GATE_WARNING_RECORDED",
+   "owner": "Suhalla warning candidate",
+   "state": "registered"
+  },
+  "0xaa4": {
+   "name": "FLAG_BLACKMERE_ACCOUNT_RECORDED",
+   "owner": "Blackmere anonymous ration account",
+   "state": "registered"
+  },
+  "0xaa5": {
+   "name": "FLAG_BLACKMERE_DEPOT_LEDGER",
+   "owner": "Blackmere depot ledger",
+   "state": "registered"
+  },
+  "0xaa6": {
+   "name": "FLAG_BLACKMERE_DEPOT_COMPARED",
+   "owner": "Blackmere anonymous evidence compared",
+   "state": "registered"
+  },
+  "0xaa7": {
+   "name": "FLAG_WEYARD_LAMAKAN_TRAIL_GUARD",
+   "owner": "Lamakan trail guard fresh objective",
+   "state": "registered"
+  },
+  "0xaa8": {
+   "name": "FLAG_WEYARD_LAMAKAN_TRAIL_FIGHT",
+   "owner": "Lamakan trail guard battle in progress",
+   "state": "registered"
+  },
+  "0xaa9": {
+   "name": "FLAG_GAOL_INTAKE_SCRAPS",
+   "owner": "Forgotten Gaol physical evidence",
+   "state": "registered"
+  },
+  "0xaaa": {
+   "name": "FLAG_GAOL_WARD_MARKS",
+   "owner": "Forgotten Gaol physical evidence",
+   "state": "registered"
+  },
+  "0xaab": {
+   "name": "FLAG_WEYARD_GOMA_BRIDGE_PENDING",
+   "owner": "Goma bridge campaign candidate",
+   "state": "registered"
+  },
+  "0xaac": {
+   "name": "FLAG_WEYARD_GOMA_BRIDGE_FIGHT",
+   "owner": "Goma bridge campaign candidate",
+   "state": "registered"
+  },
+  "0xaad": {
+   "name": "FLAG_WEYARD_GOMA_BRIDGE_CLEARED",
+   "owner": "Goma bridge campaign candidate",
+   "state": "registered"
+  },
+  "0xaae": {
+   "name": "FLAG_BLACKMERE_HOME_HELPED",
+   "owner": "Blackmere residence herb donation",
+   "state": "registered"
+  },
+  "0xaaf": {
+   "name": "FLAG_WEYARD_GOMA_BRIDGE_REWARDED",
+   "owner": "Goma bridge Bilibin reward",
+   "state": "registered"
+  },
+  "0xab0": {
+   "name": "FLAG_GAOL_ARCHIVE_LEDGER",
+   "owner": "Gaol archive ledger",
+   "state": "registered"
+  },
+  "0xab1": {
+   "name": "FLAG_GAOL_ARCHIVE_SLIP",
+   "owner": "Gaol archive transfer slip",
+   "state": "registered"
+  },
+  "0xab2": {
+   "name": "FLAG_GAOL_ARCHIVE_OPEN",
+   "owner": "Gaol archive gate release",
+   "state": "registered"
+  },
+  "0xab3": {
+   "name": "FLAG_GAOL_ARCHIVE_READ",
+   "owner": "Gaol sealed register examined",
+   "state": "registered"
+  },
+  "0xab4": {
+   "name": "FLAG_GAOL_ARCHIVE_REWARD",
+   "owner": "Gaol sealed register vial reward",
+   "state": "registered"
+  },
+  "0xab5": {
+   "name": "FLAG_WEYARD_GOMA_DEBRIS_PENDING",
+   "owner": "Goma field debris fresh rejoin pending",
+   "state": "registered"
+  },
+  "0xab6": {
+   "name": "FLAG_WEYARD_NORTHROAD_WOOD_ACCEPTED",
+   "owner": "Northroad wood delivery accepted",
+   "state": "registered"
+  },
+  "0xab7": {
+   "name": "FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED",
+   "owner": "Northroad wood delivered",
+   "state": "registered"
+  },
+  "0xab8": {
+   "name": "FLAG_WEYARD_NORTHROAD_WOOD_REWARDED",
+   "owner": "Northroad wood reward",
+   "state": "registered"
+  },
+  "0xab9": {
+   "name": "FLAG_SURVEY_ALCOVE_PENDING",
+   "owner": "Survey alcove battle in progress",
+   "state": "registered"
+  },
+  "0xaba": {
+   "name": "FLAG_SURVEY_ALCOVE_CLEARED",
+   "owner": "Survey alcove three enemy victory",
+   "state": "registered"
+  },
+  "0xabb": {
+   "name": "FLAG_SURVEY_ALCOVE_REWARD",
+   "owner": "Survey alcove reward",
+   "state": "registered"
+  },
+  "0xabc": {
+   "name": "FLAG_WEYARD_TRET_ROOTS_PENDING",
+   "owner": "Fresh Tret victory: roots still need preparation and defense",
+   "state": "registered"
+  },
+  "0xabd": {
+   "name": "FLAG_WEYARD_TRET_LAUREL_HEARD",
+   "owner": "Mind Read Laurel after fresh Tret victory",
+   "state": "registered"
+  },
+  "0xabe": {
+   "name": "FLAG_WEYARD_TRET_ROOTS_HEARD",
+   "owner": "Mind Read Tret after Laurel",
+   "state": "registered"
+  },
+  "0xabf": {
+   "name": "FLAG_WEYARD_TRET_ROOTS_FIGHT",
+   "owner": "Root defense battle request in progress",
+   "state": "registered"
+  },
+  "0xac0": {
+   "name": "FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING",
+   "owner": "Fresh Babi audience arms Gondowan route dispatch",
+   "state": "registered"
+  },
+  "0xac1": {
+   "name": "FLAG_WEYARD_GONDOWAN_TRACKS",
+   "owner": "Gondowan witness confirms wagon tracks",
+   "state": "registered"
+  },
+  "0xac2": {
+   "name": "FLAG_WEYARD_GONDOWAN_SEAL",
+   "owner": "Gondowan independent guard confirms seal discrepancy",
+   "state": "registered"
+  },
+  "0xac3": {
+   "name": "FLAG_WEYARD_GONDOWAN_DISPATCH_SENT",
+   "owner": "Gondowan route dispatch resolved",
+   "state": "registered"
+  },
+  "0xac4": {
+   "name": "FLAG_WEYARD_GONDOWAN_WARN_NORTH",
+   "owner": "Gondowan north caravan route chosen",
+   "state": "registered"
+  },
+  "0xac5": {
+   "name": "FLAG_SURVEY_ALCOVE_BOOTS",
+   "owner": "Survey Cavern alcove Silt Boots one-time collection",
    "state": "registered"
   }
  },

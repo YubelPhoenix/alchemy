@@ -480,6 +480,35 @@ Resource_DirectoryTable:
 	resource Tileset_EditorNorthroadHomeTilesC, Tileset_EditorNorthroadHomeTilesC
 	resource Tileset_EditorNorthroadHomeTilesD, Tileset_EditorNorthroadHomeTilesD
 
+@ Forgotten Gaol: diagnostic-only candidate; no inbound campaign portal.
+	overlays 468
+	resource Field_EditorGaolIntake, Field_EditorGaolIntake
+	resource Tileset_EditorGaolIntakePalette, Tileset_EditorGaolIntakePalette
+	resource Tileset_EditorGaolIntakeTilesA, Tileset_EditorGaolIntakeTilesA
+	resource Tileset_EditorGaolIntakeTilesB, Tileset_EditorGaolIntakeTilesB
+	resource Tileset_EditorGaolIntakeTilesC, Tileset_EditorGaolIntakeTilesC
+	resource Tileset_EditorGaolIntakeTilesD, Tileset_EditorGaolIntakeTilesD
+	resource Field_EditorGaolWard, Field_EditorGaolWard
+	resource Tileset_EditorGaolWardPalette, Tileset_EditorGaolWardPalette
+	resource Tileset_EditorGaolWardTilesA, Tileset_EditorGaolWardTilesA
+	resource Tileset_EditorGaolWardTilesB, Tileset_EditorGaolWardTilesB
+	resource Tileset_EditorGaolWardTilesC, Tileset_EditorGaolWardTilesC
+	resource Tileset_EditorGaolWardTilesD, Tileset_EditorGaolWardTilesD
+
+@ Blackmere diagnostic map, append resources without renumbering existing scenes.
+	resource Field_EditorBlackmere, Field_EditorBlackmere
+	resource Tileset_EditorBlackmerePalette, Tileset_EditorBlackmerePalette
+	resource Tileset_EditorBlackmereTilesA, Tileset_EditorBlackmereTilesA
+	resource Tileset_EditorBlackmereTilesB, Tileset_EditorBlackmereTilesB
+	resource Tileset_EditorBlackmereTilesC, Tileset_EditorBlackmereTilesC
+	resource Tileset_EditorBlackmereTilesD, Tileset_EditorBlackmereTilesD
+
+@ Blackmere depot: isolated local palette; reuse the native storehouse tile sheets.
+	resource Field_EditorBlackmereDepot, Field_EditorBlackmereDepot
+	resource Tileset_EditorBlackmereDepotPalette, Tileset_EditorBlackmereDepotPalette
+	resource Field_EditorBlackmereHome, Field_EditorBlackmereHome
+	resource Tileset_EditorBlackmereHomePalette, Tileset_EditorBlackmereHomePalette
+	resource Field_EditorGaolArchive, Field_EditorGaolArchive
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><title>Ashfall Collision Editor</title>
+<style>body{font:13px system-ui;margin:0;background:#1d1f24;color:#ddd;display:flex;height:100vh}#side{width:300px;padding:8px;overflow:auto;background:#262a31}#main{flex:1;overflow:auto}canvas{image-rendering:pixelated;cursor:crosshair}
+button,select,input{font:inherit}button{margin:2px}label{display:block}.k{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px}pre{white-space:pre-wrap;font-size:11px}h4{margin:8px 0 2px}</style>
+<div id=side>
+<h4>Map</h4><select id=map style=width:100%></select>
+<h4>Layers</h4><div id=layers></div>
+<label>Opacity <input id=op type=range min=0 max=100 value=45 style=width:140px></label>
+<label><input type=checkbox id=flag checked> show audit suspects (never auto-edited)</label>
+<h4>Tool (collision only; art/palette untouched)</h4>
+<label><input type=radio name=t value=0 checked> paint WALKABLE (behavior 00)</label>
+<label><input type=radio name=t value=255> paint BLOCKED (behavior ff)</label>
+<label><input type=radio name=t value=i> inspect</label>
+<label><input type=radio name=t value=c> custom behavior <input id=cust value=0x00 size=5></label>
+<label><input type=radio name=m value=cell checked> cell/brush <input type=radio name=m value=rect> rectangle</label>
+<button id=undo>Undo</button><button id=redo>Redo</button><button id=clear>Clear staged</button>
+<h4>Staged edits <span id=n>0</span></h4><pre id=stage></pre>
+<button id=dry>Dry run (before/after)</button><button id=apply>Export to map.txt</button>
+<h4>Cell inspector</h4><pre id=insp>click a cell</pre><h4>Result</h4><pre id=res></pre></div>
+<div id=main><canvas id=cv></canvas></div>
+<script>
+const tok=new URLSearchParams(location.search).get('token'),Q=(p,o)=>fetch(p+(p.includes('?')?'&':'?')+'token='+tok,o).then(r=>r.json());
+const KINDS={walkable:'#3ac85a',blocked:'#dc323c',event:'#aa50dc',special:'#f0c828',elevation:'#3c78e6'};let info,staged={},hist=[],redo=[],sc=3,img=new Image(),drag=null;
+for(const k in KINDS)layers.innerHTML+=`<label><input type=checkbox class=ly value=${k} checked><span class=k style=background:${KINDS[k]}></span>${k}</label>`;
+layers.innerHTML+='<label><span class=k style=background:#828282></span>unknown (outside map)</label>';
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+async function init(){const c=await Q('/api/maps');map.innerHTML=c.maps.map(m=>`<option>${m}</option>`).join('');if(c.initial)map.value=c.initial;load()}
+async function load(){info=await Q('/api/info?map='+map.value);staged={};hist=[];redo=[];draw()}
+function show(){return[...document.querySelectorAll('.ly:checked')].map(e=>e.value).join(',')}
+function draw(){img.onload=()=>{cv.width=img.width;cv.height=img.height;cx.drawImage(img,0,0)};
+ img.src='/api/overlay?token='+tok+'&map='+encodeURIComponent(map.value)+'&scale='+sc+'&opacity='+op.value/100+'&show='+show()+'&flag='+(flag.checked?1:0)+'&pending='+encodeURIComponent(JSON.stringify(staged))+'&t='+Date.now();
+ stage.textContent=Object.entries(staged).map(([k,v])=>k+' -> beh 0x'+v.toString(16)).join('\n');n.textContent=Object.keys(staged).length}
+[map,op,flag].forEach(e=>e.onchange=()=>e===map?load():draw());document.querySelectorAll('.ly').forEach(e=>e.onchange=draw);
+const cellAt=e=>{const r=cv.getBoundingClientRect();return[Math.floor((e.clientX-r.left)/(16*sc))+info.gx0,Math.floor((e.clientY-r.top)/(16*sc))+info.gz0]};
+const tool=()=>document.querySelector('[name=t]:checked').value,mode=()=>document.querySelector('[name=m]:checked').value;
+function stageCells(cells){const prev={};let v=tool()=='c'?parseInt(cust.value):parseInt(tool());for(const[k]of cells){prev[k]=staged[k];staged[k]=v}hist.push(prev);redo=[];draw()}
+cv.onmousedown=async e=>{const c=cellAt(e);if(tool()=='i'){insp.textContent=JSON.stringify(await Q(`/api/cell?map=${map.value}&gx=${c[0]}&gz=${c[1]}`),null,1);return}drag=c;if(mode()=='cell')stageCells([[c.join(',')]])};
+cv.onmousemove=e=>{if(drag&&mode()=='cell'&&tool()!='i'){const c=cellAt(e).join(',');if(staged[c]===undefined||staged[c]!=(tool()=='c'?parseInt(cust.value):parseInt(tool())))stageCells([[c]])}};
+cv.onmouseup=async e=>{if(drag&&mode()=='rect'&&tool()!='i'){const c=cellAt(e),cells=[];for(let x=Math.min(drag[0],c[0]);x<=Math.max(drag[0],c[0]);x++)for(let z=Math.min(drag[1],c[1]);z<=Math.max(drag[1],c[1]);z++)cells.push([x+','+z]);stageCells(cells)}drag=null};
+undo.onclick=()=>{const p=hist.pop();if(!p)return;const r={};for(const k in p){r[k]=staged[k];if(p[k]===undefined)delete staged[k];else staged[k]=p[k]}redo.push(r);draw()};
+redo_=document.getElementById('redo');redo_.onclick=()=>{const p=redo.pop();if(!p)return;const r={};for(const k in p){r[k]=staged[k];if(p[k]===undefined)delete staged[k];else staged[k]=p[k]}hist.push(r);draw()};
+clear_=document.getElementById('clear');clear_.onclick=()=>{staged={};draw()};
+const edits=()=>Object.entries(staged).map(([k,v])=>({gx:+k.split(',')[0],gz:+k.split(',')[1],behavior:v}));
+async function commit(a){res.textContent='...';const r=await Q('/api/commit',{method:'POST',body:JSON.stringify({map:map.value,edits:edits(),apply:a})});res.textContent=JSON.stringify(r,null,1);if(a&&r.applied){staged={};draw()}}
+dry.onclick=()=>commit(false);apply.onclick=()=>{if(confirm('Write collision changes to map.txt? (journaled, undo via CLI `ashcol undo`)'))commit(true)};
+init();
+</script>

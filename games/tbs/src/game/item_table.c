@@ -2039,8 +2039,20 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .effects = {{.kind = EQUIP_EFFECT_SCALE_AGILITY, .amount = 5}},
     },
-    // ?
-    {0},
+    // Silt Boots (previously unused 0x104). Balanced mixed resistance.
+    {
+        .price = 1500,
+        .type = ITEM_TYPE_BOOTS,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 161,
+        .secondaryBonus = 3,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 10},
+            {.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 10},
+        },
+    },
     // ?
     {0},
     // Adept Ring

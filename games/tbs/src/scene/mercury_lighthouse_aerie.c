@@ -17,18 +17,9 @@
 ///   with Jenna, Kraden and Felix, and fights the party alone
 ///   (ENCOUNTER_ZONE_SCRIPTED_TRET_MERCURY, slot 2), the light of Mercury
 ///   weakening his Psynergy.
-/// - Back from the battle (MERCURY_LIGHTHOUSE_AERIE_AFTER_SATUROS_BATTLE,
-///   MercuryLighthouseAerie_SaturosFallsAndMiaRuns): `Isaac, we got him!` Alex, the
-///   apprentice Mia lost, appears and explains that Saturos, aligned with
-///   Mars, the clan of fire, had his power bound by the lighthouse's water,
-///   which lent Mia, of the Mercury Clan like Alex, endless Psynergy; he was
-///   only stalling until Saturos recovered. Saturos rises, Alex asks whether
-///   the party still holds the Mars Star, and the two exit over to the lift
-///   and ride it down. Mia means to go with the party, since with the
-///   lighthouse lit the fountain will run over with healing water again
-///   (FLAG_MERCURY_LIGHTHOUSE_AERIE_ALEX_APPEARED, and
-///   FLAG_SATUROS_BEATEN_AT_MERCURY, which Imil, Bilibin and the lighthouse
-///   test).
+/// - Back from Saturos's battle, he acknowledges Mercury weakened him and
+///   escapes. Mia pursues Menardi alone, then reunites with the party.
+///   The original completion flags retain their save-compatible values.
 /// - Getting about. Six platforms dip under the leader, who jumps two cells
 ///   from one to the next (metatile behaviors 10 and 11;
 ///   places/mercury-lighthouse-aerie/events/MercuryLighthouseAerie_StepOntoPlatform.gif);
@@ -98,8 +89,8 @@
 /// The aerie's actors. The party and Jenna stand in their own slots. The
 /// speakers are known from the text: Kraden ("It's all right, Jenna."), Felix
 /// ("Jenna, please... Just do as she says"), Saturos (Menardi: "Oh,
-/// Saturos..."), Menardi (Saturos: "Menardi... Wait!") and Alex (Mia:
-/// "Alex!"). Saturos is fought as ENCOUNTER_ZONE_SCRIPTED_TRET_MERCURY, slot 2.
+/// Saturos..."), Menardi (Saturos: "Menardi... Wait!").
+/// Saturos is fought as ENCOUNTER_ZONE_SCRIPTED_TRET_MERCURY, slot 2.
 enum MercuryLighthouseAerieActorId {
   /// Flickers between two sizes and sheds sparks while in view
   /// (MercuryLighthouseAerie_FlickerBeacon).
@@ -135,7 +126,7 @@ enum MercuryLighthouseAerieActorId {
   /// ★ Named from the game: "Menardi... Wait!"
   /// (MsgMercuryLighthouseAlreadyLit)
   ACTOR_MENARDI,
-  /// ★ Named from the game: "Alex!" (MsgMercuryGot)
+  /// Retired Alex slot; kept for stable actor numbering.
   ACTOR_ALEX
 };
 
@@ -220,7 +211,7 @@ const struct Trigger *MercuryLighthouseAerie_GetTriggers(void) {
 /// sit 50 pixels down; the first arrival
 /// (MERCURY_LIGHTHOUSE_AERIE_AFTER_BEACON_LIT) plays the party's arrival, the
 /// return from the battle with Saturos
-/// (MERCURY_LIGHTHOUSE_AERIE_AFTER_SATUROS_BATTLE) Alex's event, and
+/// (MERCURY_LIGHTHOUSE_AERIE_AFTER_SATUROS_BATTLE) Saturos's retreat, and
 /// arriving by the lift
 /// (MERCURY_LIGHTHOUSE_AERIE_FROM_MERCURY_LIGHTHOUSE_EXTERIOR) leaves the lift
 /// up.
@@ -1529,21 +1520,6 @@ static void MercuryLighthouseAerie_RaiseLift(void) {
   WaitFrames(2);
 }
 
-/// Unused: Alex raises his hands and casts Ply on the lift's statue.
-///
-/// Nothing calls it. In the game, Alex and Saturos exit over to the lift and
-/// ride it down without it (MercuryLighthouseAerie_SaturosFallsAndMiaRuns).
-UNUSED static void MercuryLighthouseAerie_UnusedAlexCastsPly(void) {
-  // XXX (no evidence): what this was for; nothing calls it, so neither the
-  // ROM nor a render shows it in an event.
-  FieldPsynergy_LoadResources(ABILITY_PLY, 1);
-  FieldPsynergy_SetupActorPair(ACTOR_ALEX, ACTOR_LIFT_STATUE);
-  FieldPsynergy_StartCast();
-  FieldPsynergy_RunHandler(1);
-  FieldPsynergy_StopCasterUpdate();
-  FieldPsynergy_End();
-}
-
 /// A beacon spark's update: it swings round the beacon it is linked to, its
 /// angle (its timer, in 1/65536 turns) stepping back each frame; its speed
 /// holds the swing's radius in pixels, less 28.
@@ -1734,7 +1710,8 @@ struct ActorTemplate gMercuryLighthouseAerieActorTemplates[] = {
         PIXELS(8), 0, PIXELS(8), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_MENARDI, FLAG_HOSTAGES_GONE, MOVEMENT_TYPE_STAND,
         PIXELS(104), 0, PIXELS(200), FACING_EAST, TALK_FACING_KEEP, 0 },
-    { SPRITE_ALEX, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    // Reserved slot: Alex does not appear in the Mia/Menardi sequence.
+    { SPRITE_BLANK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(8), 0, PIXELS(8), FACING_EAST, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };

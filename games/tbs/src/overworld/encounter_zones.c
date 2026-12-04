@@ -756,5 +756,35 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 6,
         .enemies = {FORMATION_ASH_BARRICADE_AMBUSH},
     },
+    // 112: Altin guardian remnants, scripted only (no random weights).
+    {
+        .level = 15,
+        .enemies = {FORMATION_ALTIN_REMNANTS},
+    },
+    // 113: Lamakan trail guard, scripted only (no random weights).
+    {
+        .level = 16,
+        .enemies = {FORMATION_LAMAKAN_TRAIL_GUARD},
+    },
+    // 114: Goma bridge, scripted only.
+    {
+        .level = 5,
+        .enemies = {FORMATION_GOMA_BRIDGE_GUARD},
+    },
+    // 115: optional Survey Cavern alcove, scripted only.
+    {
+        .level = 15,
+        .enemies = {FORMATION_SURVEY_ALCOVE},
+    },
+    // 116: forest root defense, scripted only.
+    {
+        .level = 8,
+        .enemies = {FORMATION_TRET_ROOT_DEFENSE},
+    },
+    // 117: third Altin water beast, unfrozen gallery only.
+    {
+        .level = 15,
+        .enemies = {FORMATION_ALTIN_FLOOD_GUARD},
+    },
 };
 // clang-format on

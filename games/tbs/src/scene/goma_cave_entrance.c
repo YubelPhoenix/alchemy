@@ -476,6 +476,12 @@ static void GomaCaveEntrance_IvanRejoins(void) {
     Actor_WaitForMoveById(ACTOR_GARET);
     Actor_SetPosition(ACTOR_GARET, PIXELS(0), PIXELS(0));
     MapGrid_CopyCellAttributes(74, 11, 1, 1, 73, 11);
+    // Arm only at the new rejoin, never retroactively on old saves.
+    if (!GameFlag_Get(FLAG_GOMA_CAVE_IVAN_JOINED) &&
+        !GameFlag_Get(FLAG_WEYARD_GOMA_BRIDGE_CLEARED)) {
+      GameFlag_Set(FLAG_WEYARD_GOMA_BRIDGE_PENDING);
+      GameFlag_Set(FLAG_WEYARD_GOMA_DEBRIS_PENDING);
+    }
     GameFlag_Set(FLAG_GOMA_CAVE_IVAN_JOINED);
     Event_End();
   }

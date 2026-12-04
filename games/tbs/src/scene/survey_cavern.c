@@ -13,6 +13,7 @@
 #include "scene_ids.h"
 #include "scene_exits.h"
 #include "songs.h"
+#include "heart_campaign.h"
 #define SURVEY_EXTERNAL_RETURN_ENTRANCE 3 /* KALAY_TUNNEL_ENTRANCE_FROM_SURVEY_CAVERN */
 #define SURVEY_WINCH_RELEASED_FLAG FLAG_SURVEY_WINCH_RELEASED
 #define SURVEY_WINCH_OPEN_FLAG FLAG_SURVEY_WINCH_OPEN
@@ -21,10 +22,55 @@
 #include "survey_sanctuary_scene.inc"
 /* A survey team's warning in the western alcove. Optional: never gates the
  * sanctuary, alters its victory state, or requires Heart's separate search. */
+/* Battle_Run returns defeated enemy count, not a generic victory boolean.
+ * Require all three and the exact return entrance, never a partial retreat. */
+static void SurveyAncient_AlcoveReturn(void) {
+  if (GameFlag_Get(FLAG_SURVEY_ALCOVE_PENDING) && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      gSaveBlock.entrance == 3 && gSaveBlock.sequenceResult == 3)
+    GameFlag_Set(FLAG_SURVEY_ALCOVE_CLEARED);
+  GameFlag_Clear(FLAG_SURVEY_ALCOVE_PENDING);
+}
+static void SurveyAncient_Alcove(void) {
+  s16 oldSpecial, oldMusic;
+  if (GameFlag_Get(FLAG_SURVEY_ALCOVE_CLEARED)) {
+    if (!GameFlag_Get(FLAG_SURVEY_ALCOVE_REWARD)) {
+      if (PartyInventory_Add(ITEM_PSY_CRYSTAL) == -1) FieldMessage_Show(MsgWeyardSurveyAlcoveFull,1);
+      else { GameFlag_Set(FLAG_SURVEY_ALCOVE_REWARD); FieldMessage_Show(MsgWeyardSurveyAlcoveReward,1); }
+    } else if (!GameFlag_Get(FLAG_SURVEY_ALCOVE_BOOTS)) {
+      /* Separate reward and flag: older clears remain eligible, and a full
+       * inventory cannot consume either reward. Preserve the Psy Crystal. */
+      if (PartyInventory_Add(ITEM_SILT_BOOTS) == -1) FieldMessage_Show(MsgWeyardSurveyBootsFull,1);
+      else { GameFlag_Set(FLAG_SURVEY_ALCOVE_BOOTS); FieldMessage_Show(MsgWeyardSurveyBootsReward,1); }
+    } else FieldMessage_Show(MsgWeyardSurveyAlcoveQuiet,1);
+    return;
+  }
+  if (gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  Event_SetMessageId(MsgWeyardSurveyAlcoveChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER,0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0) != 0) return;
+  oldSpecial=gSaveBlock.special; oldMusic=gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SURVEY_ALCOVE,0);
+  if (gFieldWork->encounter == FORMATION_SURVEY_ALCOVE) {
+    gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
+    GameFlag_Set(FLAG_SURVEY_ALCOVE_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_SurveyCavernAncient,3);
+    Event_SetDefeatDestination(-1,-1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else { gFieldWork->encounter=0;gSaveBlock.special=oldSpecial;gSaveBlock.battleMusic=oldMusic; }
+}
 static void SurveyAncient_ReadWarning(void) {
   Event_Start();
   FieldMessage_Show(MsgSurveyAncientWarning, 1);
+  // The written warning remains unchanged. Isaac reflects on the current state.
+  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_SURVEY_GOLEM_CHEST) ?
+        MsgWeyardSurveyAfterReward : MsgWeyardSurveyAfterVictory);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
   GameFlag_Set(FLAG_SURVEY_ANCIENT_WARNING_READ);
+  /* Optional alcove remains accessible after the sanctuary is cleared.
+   * Otherwise defeating the Golem first permanently loses this encounter. */
+  SurveyAncient_Alcove();
   Event_End();
 }
 static const struct ActorTemplate sSurveyAncientActors[] = {
@@ -61,6 +107,7 @@ s32 SurveyCavern_Initialize(void) {
   gSaveBlock.retreatScene = (s32)&SceneId_KalayTunnelEntrance;
   gSaveBlock.retreatEntrance = KALAY_TUNNEL_ENTRANCE_FROM_WORLD_MAP_NORTH;
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernExcavation) SurveyExcavation_Init();
+  if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernAncient) SurveyAncient_AlcoveReturn();
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernSanctuary) SurveyGolem_Initialize(&sSurveyGolem);
   return 0;
 }

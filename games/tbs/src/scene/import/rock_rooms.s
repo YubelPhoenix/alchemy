@@ -12,4 +12,7 @@
 	.set import.Shop_Run, 1
 	.set import.Sanctum_Run, 1
 	.set import.Inn_CheckIn, 1
+	.set import.FieldMessage_Show, 1
+	.set import.FieldMessage_ShowAtActor, 1
+	.set import.Event_AskYesNoWithActorAnimation, 1
 	.include "games/tbs/src/system/overlay.inc"

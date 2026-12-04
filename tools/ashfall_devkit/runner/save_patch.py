@@ -46,6 +46,39 @@ def symbol(elf, name):
         p = l.split()
         if len(p) == 3 and p[2] == name: return int(p[0], 16)
     raise KeyError(name)
+def rom_build_stamp(rom, resource_address):
+    """Replicate native BuildStamp_GetTime for a non-debug ROM.
+
+    Despite its historical name, the function reads the FIRST six digits
+    of the twelve-digit build resource (YYMMDD in the Ashfall build).
+    The linked resource address must belong to this exact ROM/ELF pair.
+    """
+    off = resource_address - 0x08000000
+    if not 0 <= off <= len(rom) - 13:
+        raise ValueError('BuildStamp resource outside ROM')
+    digits = rom[off:off + 12]
+    if len(digits) != 12 or not digits.isdigit() or rom[off + 12] not in (0, 10):
+        raise ValueError('ROM BuildStamp resource is not twelve ASCII digits')
+    a, b, c = (int(digits[i:i + 2]) for i in (0, 2, 4))
+    return ((((a << 4) + b) << 6) + c | 0x1000) & 0xffff
+
+
+def stamp_diagnostic_buffer(buf, stamp):
+    """Only for newly generated diagnostic fixtures, NEVER player saves.
+
+    SaveBlock.buildStamp is at +0; SaveFileSummary.frames is at +0x36
+    relative to the record header (payload +0x26). Update the native
+    summary checksum too. Sav.store then updates both sector checksums.
+    """
+    if len(buf) != 2 * PAY or not 0 <= stamp <= 0xffff:
+        raise ValueError('Invalid diagnostic buffer or build stamp')
+    previous = struct.unpack_from('<I', buf, SAVEBLOCK_OFF)[0]
+    struct.pack_into('<I', buf, SAVEBLOCK_OFF, stamp)
+    struct.pack_into('<H', buf, 0x26, stamp)
+    struct.pack_into('<I', buf, 0x2c, sum(struct.unpack_from('<968I', buf, FLAGS_OFF)) & 0xffffffff)
+    return previous
+
+
 def bidx(off):
     """gSaveBuffer offset -> index into the concatenated 2x0xff0 payloads: file halves are written from buffer+0 and buffer+0x1000 (the 16 bytes
     between 0xff0 and 0x1000 are never saved). Verified: gActorSnapshot slots (32 x 0xff) line up only with this mapping."""

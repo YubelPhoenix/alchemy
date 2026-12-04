@@ -912,8 +912,26 @@ static void SuhallaDesert_TalkToHeart(void) {
     Event_SetMessageId(MsgWeyardPairBreakDesert);
     SuhallaDesert_HeartSays();
   }
+  // The earlier mandatory decision to alert Kalay has a later consequence.
+  // Isaac supplies the information; Heart does not know the private choice.
+  if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED) &&
+      GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED)) {
+    Event_SetMessageId(MsgWeyardHeartPatrolIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardHeartPatrolAnswer);
+    SuhallaDesert_HeartSays();
+  }
   Event_SetMessageId(MsgWeyardHeartSearch);
   SuhallaDesert_HeartSays();
+  // Isaac recalls her own investigation only if he heard about the map.
+  // Heart's search serves her survival, not a reconciliation with Isaac.
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY) ||
+      GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+    Event_SetMessageId(MsgWeyardHeartMapLeverageIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
+    SuhallaDesert_HeartSays();
+  }
   Event_SetMessageId(MsgDarkHeartIsaacReady);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
   // Do not replace an unrelated queued battle or commit a rejected request.

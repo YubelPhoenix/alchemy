@@ -8,7 +8,7 @@ N227	MsgDarkKegareThreatens	I've seen how your friends\ntreat you, Mia. They wor
 N228	MsgDarkKegareMiaResolves	They're my friends, Kegare.\nGetting rid of me won't\nmake them yours.{end_wait}
 N354	MsgDarkKegareBeaten	I had your face...\nI even learned your voice.{page_break}Why wasn't that enough?{end_wait}
 N355	MsgDarkKegareMiaAfter	You could have come to us\nas yourself, Kegare.\nI wish you had.{end_wait}
-N991	MsgDarkKegareSelf	As myself? You wouldn't\nhave let me anywhere near\nyou if you knew{page_break}what I really looked like.{end_wait}
+N991	MsgDarkKegareSelf	As myself? You wouldn't\nhave let me anywhere near\nyou{page_break}if you knew what I really\nlooked like.{end_wait}
 N992	MsgDarkKegareMiaChance	You never gave us that\nchance.{end_wait}
 N993	MsgDarkKegareSmile	For a while, I almost\nbelieved I was you.{page_break}I even caught myself\nsmiling when someone called\nme Mia.{page_break}How foolish of me...{end_wait}
 N994	MsgDarkKegareMiaName	Kegare...{end_wait}

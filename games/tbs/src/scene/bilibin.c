@@ -113,6 +113,7 @@
 #include "text/msg_ids.h"
 #include "ash_warp.h"
 #include "heart_campaign.h"
+#include "unit/game/game.h"
 #include "ability_ids.h"
 #include "actor_script.h"
 #include "actor.h"
@@ -560,8 +561,8 @@ static void Bilibin_TalkToAshWitness(void) {
   Event_Start();
   // Retain the original traveler information at every campaign stage.
   Event_SetMessageId(GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)
-                       ? MsgBilibinIHearALargeGroupCrossed
-                       : MsgBilibinIfYoureTalkingAboutTheTravelers);
+                       ? MsgBilibinIfYoureTalkingAboutTheTravelers
+                       : MsgBilibinIHearALargeGroupCrossed);
   Event_ShowMessageAndWait(ACTOR_VILLAGER_GROUP_TO_IMIL, 0);
   if (!GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
     Event_End();
@@ -1457,6 +1458,38 @@ static void Bilibin_TalkAfterAshTestimony(void) {
   Event_End();
 }
 
+// The bridge was cleared only on a fresh rejoin; reward once, even if the
+// bag was full on the first attempt. Do not charge the party or replace the
+// later Ash Jenna witness route.
+static void Bilibin_GomaBridgeThanks(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_WEYARD_GOMA_BRIDGE_REWARDED)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED) ?
+        MsgWeyardBilibinRoadWarningTalk :
+        (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) ?
+         MsgBilibinWelcomeToBilibinWellForgetThat : MsgWeyardGomaBilibinRepeat));
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOME,0);
+    Event_End();
+    return;
+  }
+  Event_SetMessageId(MsgWeyardGomaBilibinThanks);
+  Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOME,0);
+  if (PartyInventory_Add(ITEM_NUT)==-1) {
+    Event_SetMessageId(MsgWeyardGomaBilibinFull);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_GOMA_BRIDGE_REWARDED);
+    Event_SetMessageId(MsgWeyardGomaBilibinReward);
+  }
+  Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOME,0);
+  // The earlier Ash Jenna testimony must not permanently hide the bridge reward.
+  // Retain its warning even if the party's inventory is full.
+  if (GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED)) {
+    Event_SetMessageId(MsgWeyardBilibinRoadWarningTalk);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOME,0);
+  }
+  Event_End();
+}
+
 struct Trigger gBilibinTriggers[] = {
     { TRIGGER_TALK, ACTOR_WEYARD_ASH_EARLY, FLAG_WEYARD_ASH_EARLY, EVENT(Bilibin_EarlyAshJenna) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_ASH_EARLY, FLAG_WEYARD_ASH_EARLY, MSGNO(MsgWeyardEarlyAshMind) },
@@ -1476,6 +1509,7 @@ struct Trigger gBilibinTriggers[] = {
     { TRIGGER_TALK, ACTOR_ASH_AMBUSH_WITNESS, IF_FLAG_SET(FLAG_WEYARD_ASH_TESTIMONY_AGREED), EVENT(Bilibin_AshTestimonyWaiting) },
     { TRIGGER_TALK, ACTOR_ASH_AMBUSH_WITNESS, IF_FLAG_SET(FLAG_WEYARD_ASH_AMBUSH_DONE), EVENT(Bilibin_AskAshAmbushWitness) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_ASH_AMBUSH_WITNESS, CONDITION_ALWAYS, MSGNO(MsgWeyardAshTestimonyThought) },
+    { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOME, IF_FLAG_SET(FLAG_WEYARD_GOMA_BRIDGE_CLEARED), EVENT(Bilibin_GomaBridgeThanks) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOME, IF_FLAG_SET(FLAG_WEYARD_ASH_TESTIMONY_REPORTED), MSGNO(MsgWeyardBilibinRoadWarningTalk) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOME, FLAG_KOLIMA_CURSE_LIFTED, MSGNO(MsgBilibinWelcomeToBilibinPleaseJustIgnore) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOME, CONDITION_ALWAYS, MSGNO(MsgBilibinWelcomeToBilibinWellForgetThat) },

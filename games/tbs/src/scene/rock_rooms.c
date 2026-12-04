@@ -40,6 +40,10 @@
 #include "rock_rooms.h"
 #include "scene_ids.h"
 #include "text/msg_ids.h"
+#include "unit/window/window.h"
+
+/* Candidate: allocate these symbolic flags/messages only after main sync. */
+#include "rock_rooms_relief.inc"
 
 static void RockRooms_TalkToInnkeeper(void);
 static void RockRooms_TalkToChef(void);
@@ -125,6 +129,12 @@ const struct ActorTemplate gInteriorActorTemplates[] = {
       PIXELS(464), 0, PIXELS(544), FACING_SOUTH + FACING_STEP, TALK_FACING_PARTY, 0 },
     { SPRITE_BLANK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
       PIXELS(720), 0, PIXELS(512), FACING_SOUTH, TALK_FACING_PARTY_AND_BACK, 0 },
+    /* Native invisible counter-style interaction, not a change to the table's
+     * wall behavior. Candidate coordinates still require emulator acceptance. */
+    { SPRITE_BLANK, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_REQUEST), MOVEMENT_TYPE_STAND,
+      PIXELS(488), 0, PIXELS(808), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_MAN_WITH_DARK_HAIR, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_RELEASED), MOVEMENT_TYPE_STAND,
+      PIXELS(520), 0, PIXELS(840), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -207,6 +217,7 @@ const struct Trigger gInteriorReopenedTriggers[] = {
     ROOM_DOOR(ROOM_TEMPLE),
     ROOM_DOOR(ROOM_CRATE_ROOM),
     { TRIGGER_TALK, ACTOR_MAN_ON_HIS_LATE_GRANDFATHER, CONDITION_ALWAYS, MSGNO(MsgLunpaInteriorsFirstHomeAReopened) },
+    { TRIGGER_TALK, ACTOR_WOMAN_NEVER_WORKING_FOR_DODONPA, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_RELEASED), MSGNO(MsgWeyardLunpaReliefWomanAfter) },
     { TRIGGER_TALK, ACTOR_WOMAN_NEVER_WORKING_FOR_DODONPA, CONDITION_ALWAYS, MSGNO(MsgLunpaInteriorsFirstHomeBReopened) },
     { TRIGGER_TALK, ACTOR_MAN_ON_DONPAS_FORTRESS, CONDITION_ALWAYS, MSGNO(MsgLunpaInteriorsSecondHomeAReopened) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_THE_INNS_CHEF, CONDITION_ALWAYS, MSGNO(MsgLunpaInteriorsSecondHomeBReopened) },
@@ -221,7 +232,10 @@ const struct Trigger gInteriorReopenedTriggers[] = {
     { TRIGGER_TALK, ACTOR_INNKEEPER, CONDITION_ALWAYS, EVENT(RockRooms_TalkToInnkeeper) },
     { TRIGGER_TALK, ACTOR_WOMAN_ASKING_FOR_DONPAS_GUEST, CONDITION_ALWAYS, EVENT(RockRooms_AskWhetherDonpasGuest) },
     { TRIGGER_TALK, ACTOR_INN_WORKER, CONDITION_ALWAYS, MSGNO(MsgLunpaInteriorsInnWorkerReopened) },
+    { TRIGGER_TALK, ACTOR_CHEF, IF_FLAG_SET(FLAG_HAMMET_BACK_HOME_SEEN), EVENT(RockRooms_ReliefChef) },
     { TRIGGER_TALK, ACTOR_CHEF, CONDITION_ALWAYS, MSGNO(MsgLunpaInteriorsChefReopened) },
+    { TRIGGER_TALK, ACTOR_RELIEF_LEDGER, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_REQUEST), EVENT(RockRooms_ReliefLedger) },
+    { TRIGGER_TALK, ACTOR_RELIEF_STEWARD, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_RELEASED), MSGNO(MsgWeyardLunpaReliefStewardAfter) },
     { TRIGGER_TALK, ACTOR_HEALER, CONDITION_ALWAYS, EVENT(RockRooms_TalkToHealer) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_HIS_LATE_GRANDFATHER, CONDITION_ALWAYS,
       MSGNO(MsgLunpaInteriorsFirstHomeAReopenedThoughts) },
@@ -253,6 +267,8 @@ const struct Trigger gInteriorReopenedTriggers[] = {
       MSGNO(MsgLunpaInteriorsInnClerkReopenedThoughts) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_INN_WORKER, CONDITION_ALWAYS,
       MSGNO(MsgLunpaInteriorsInnWorkerReopenedThoughts) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_CHEF, IF_FLAG_SET(FLAG_WEYARD_LUNPA_RELIEF_RELEASED), MSGNO(MsgWeyardLunpaReliefChefMindAfter) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_CHEF, IF_FLAG_SET(FLAG_HAMMET_BACK_HOME_SEEN), MSGNO(MsgWeyardLunpaReliefChefMindBefore) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_CHEF, CONDITION_ALWAYS,
       MSGNO(MsgLunpaInteriorsChefReopenedThoughts) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_HEALER, CONDITION_ALWAYS,

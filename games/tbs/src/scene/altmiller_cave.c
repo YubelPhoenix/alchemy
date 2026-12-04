@@ -47,7 +47,7 @@
 /// state and the light at the top in struct RockPuzzle after it. Turning the
 /// leftmost rock and then the rightmost brings out the ring of five lights; the
 /// ring spins (AltmillerCave_SpinLights, a task) and stops with one light at
-/// the top, and turning that light's rock spins it on to a different light. A
+/// the top, and responding to that light (match, reflect, match) spins it on. A
 /// wrong rock puts the lights away. The third match bursts the wall
 /// (AltmillerCave_ReleaseWallBurst). Coming up to the rocks from the pillar
 /// cave (ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE) starts the puzzle over.
@@ -733,8 +733,14 @@ static void AltmillerCave_SpinLights(void) {
 /// turned, the ring spins to another light, and a wrong rock puts the lights
 /// away and starts over. After three lights matched the ring shrinks away, the
 /// wall bursts and the way to Babi's draught opens.
+/* First and third responses match the upper light; the second is reflected
+ * about the centre rock. The opening pair does not count as a response. */
+static s32 AltmillerCave_ResponseRock(s32 round, s32 light) {
+  return ACTOR_FIRST_ROCK + (round == 1 ? LIGHT_COUNT - 1 - light : light);
+}
 static void AltmillerCave_TurnRock(s32 rock) {
   s32 correctRock = 0;
+  s32 activating = 0;
   s32 i;
   struct Actor *actor;
   s32 scale;
@@ -799,12 +805,13 @@ static void AltmillerCave_TurnRock(s32 rock) {
       }
       WaitFrames(30);
       correctRock = 1;
+      activating = 1;
     } else {
       Event_PlaySong(SE_MENU_ERROR);
       state = PUZZLE_START;
     }
   } else if (state == PUZZLE_LIGHTS_SHOWN) {
-    if (rock != ACTOR_FIRST_ROCK + chosenLight) {
+    if (rock != AltmillerCave_ResponseRock(gSceneLocalState[0], chosenLight)) {
       // The wrong rock: the lights shrink away.
       state = PUZZLE_START;
       Event_PlaySong(SE_MENU_ERROR);
@@ -830,21 +837,27 @@ static void AltmillerCave_TurnRock(s32 rock) {
   puzzleState[0] = state;
   // A light matched: choose a different light and spin the ring to it.
   if (correctRock) {
-    u8 rounds = ++puzzleState[-1];
+    u8 rounds = puzzleState[-1];
+    if (!activating) rounds = ++puzzleState[-1];
 
     puzzleState[1] =
         ((s8)(((u32)(Random_Next() << 2) >> 16) + previousLight + 1) + 5) % 5;
+    /* Reflection must be a different answer, even when RNG chooses centre. */
+    if (rounds == 1 && puzzleState[1] == 2) puzzleState[1] = previousLight == 3 ? 1 : 3;
     gAltmillerCave_LightWheel->phase = WHEEL_SPEEDING_UP;
     gAltmillerCave_LightWheel->ticks = 0;
     gAltmillerCave_LightWheel->speed = 0x200;
     gAltmillerCave_LightWheel->travel = 0x3000;
     Task_AddFrame(AltmillerCave_SpinLights, TASK_PASS_FRAME);
-    if (rounds <= 2) {
+    if (rounds < 3) {
       while (gAltmillerCave_LightWheel->phase != WHEEL_STOPPED) {
         WaitFrames(1);
       }
       WaitFrames(10);
       Event_PlaySong(SE_CHIME);
+      Event_Start();
+      Message_ShowCentered(rounds == 1 ? MsgWeyardAltmillerReflect : MsgWeyardAltmillerMatch, 1);
+      Event_End();
     } else {
       // The third light matched: the ground shakes, the ring spirals in to
       // nothing, and the wall bursts.

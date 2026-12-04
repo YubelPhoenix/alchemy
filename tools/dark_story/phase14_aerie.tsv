@@ -3,20 +3,20 @@ N38	MsgDarkAerieGaretWhere	We can't lose Jenna.\nNot again.{end_wait}
 N39	MsgDarkAerieSaturosSorry	She's farther ahead\nthan you think.{end_wait}
 N40	MsgDarkAerieMiaSorry	Garet, he's stalling.\nWe need to move.{end_wait}
 N41	MsgDarkAerieSaturosGo	Go on. Chase them.\nYou won't get far.{end_wait}
-N42	MsgDarkAerieMiaGoing	The lift's our only way\nto the far ledge.{end_wait}
-N43	MsgDarkAerieIvanAlone	Then we find a way\nto get across.{end_wait}
-N44	MsgDarkAerieMiaFollow	...{end_wait}
-N45	MsgDarkAerieGaretAfterHer	I'll try the lift.\nWe can still catch up.{end_wait}
+N42	MsgDarkAerieMiaGoing	We need to get across\nto the far ledge.{end_wait}
+N43	MsgDarkAerieIvanAlone	The lift should take\nus across.{end_wait}
+N44	MsgDarkAerieMiaFollow	I'll go ahead if I can.{end_wait}
+N45	MsgDarkAerieGaretAfterHer	I'll get the lift moving.\nDon't give up yet.{end_wait}
 N46	MsgDarkAerieMiaJenna	Menardi, let them go.\nThis ends here.{end_wait}
 N47	MsgDarkAerieMenardiWhichReal	You came alone.\nThat was foolish.{end_wait}
 N48	MsgDarkAerieKradenWarn	Stay back! She'll kill you\nif you fight alone.{end_wait}
-N49	MsgDarkAerieMiaFear	I won't leave them\nin your hands.{end_wait}
+N49	MsgDarkAerieMiaFear	I can't leave them\nwith her, Kraden.{end_wait}
 N50	MsgDarkAerieMiaGiveBack	You have the beacon.\nWhy keep them captive?{end_wait}
 N51	MsgDarkAerieMenardiAlone	They're useful alive.\nThat's all I'll say.{end_wait}
-N52	MsgDarkAerieMiaAngry	Then I'll stop you.{end_wait}
-N53	MsgDarkAerieMenardiRetreat	You slowed me down.\nNothing more.{end_wait}
-N54	MsgDarkAerieMenardiTakes	I have what I came for.\nYou can stay here.{end_wait}
+N52	MsgDarkAerieMiaAngry	Then I won't let you\ntake them any farther.{end_wait}
+N53	MsgDarkAerieMenardiRetreat	You've cost me time.\nThat's all you've done.{end_wait}
+N54	MsgDarkAerieMenardiTakes	I've wasted enough time.\nStay out of my way.{end_wait}
 N55	MsgDarkAerieGaretHurt	Mia! You're hurt.\nCan you walk?{end_wait}
-N56	MsgDarkAerieMiaTookThem	I couldn't free them.\nShe was too strong.{end_wait}
-N57	MsgDarkAerieIvanTogether	We know where\nthey're heading.{end_wait}
-N58	MsgDarkAerieMiaTogether	I won't chase her alone\nagain. We go together.{end_wait}
+N56	MsgDarkAerieMiaTookThem	She took them. I couldn't\nget past her in time.{end_wait}
+N57	MsgDarkAerieIvanTogether	We saw where they went.\nWe can still follow.{end_wait}
+N58	MsgDarkAerieMiaTogether	Next time, we go in\ntogether.{end_wait}

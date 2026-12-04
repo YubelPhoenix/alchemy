@@ -20,6 +20,12 @@ void f(void) { GameFlag_Set(0xa12); GameFlag_Get(0xa0d); }
 ''');self.assertEqual(f.numeric_uses(self.root),set(range(0xa0d,0xa13)));self.assertEqual(f.allocate(self.root,'FLAG_NEW'),[0xa13]);self.assertFalse(any(x.get('id')==0xa0d for x in f.check(self.root)))
  def test_wrap_and_retired(self):
   (self.src/'x.c').write_text('void f(){ GameFlag_Set(0x2000); GameFlag_Clear(0xa03); }');self.assertEqual({x['rule'] for x in f.check(self.root) if x['severity']=='error'},{'FLAG_BARE_WRAPS','FLAG_RETIRED_BARE_USED'})
+ def test_retired_watcher(self):
+  for bit in (0x884,0x885,0x886):
+   self.assertFalse(any(a<=bit<=b for a,b in f.scan(self.root)['free_runs']))
+  self.h.write_text('#define FLAG_BAD_WATCHER 0x884\n')
+  (self.src/'x.c').write_text('void f(){ GameFlag_Set(0x885); }')
+  self.assertEqual({x['rule'] for x in f.check(self.root) if x['severity']=='error'}, {'FLAG_RETIRED_SLOT_USED','FLAG_RETIRED_BARE_USED'})
  def test_registry_reservation(self):
   reg={'allocations':{'0xa0e':{'name':'FLAG_RESERVED'}}}; self.assertEqual(f.allocate(self.root,'FLAG_NEW',registry=reg),[0xa0f]);self.assertFalse(any(a<=0xa0e<=b for a,b in f.scan(self.root,reg)['free_runs']));(self.src/'x.inc').write_text('void f(){ GameFlag_Set(0xa0e); }');self.assertIn('REGISTRY_BARE_ID_TAKEN',[x['rule'] for x in f.check(self.root,reg)])
  def test_other_branch_literal(self):

@@ -12,12 +12,9 @@
 04758	MsgVaultWant	What do you want?{end_wait}
 04759	message	That boy is with them!{end_wait}
 04760	message	Keep him away!\nHe reads minds!{end_wait}
-04761	MsgVaultTheyreActingSuspiciousSomethingsNot	They're watching us.\nThey know we're close.{end_wait}
-04762	message	They run whenever\nwe get near. What now?{end_now}
-04763	message	We need to stop them\nlong enough for Ivan.{end_wait}
-04764	message	We can't catch all three\nat once.{end_wait}
-04765	message	Then we split them up.\nCorner one at a time.{end_wait}
-04766	message	Stay close.\nDon't let them scatter.{end_wait}
+04761	MsgVaultTheyreActingSuspiciousSomethingsNot	They won't let us get\nclose to them.{end_wait}
+04763	message	Then we'll corner one\nof them.{end_wait}
+04765	message	Then I can read his mind.{end_wait}
 04767	MsgVaultIsaacTakeLead	{actor_name:1}, go first.\nWe'll follow.{end_wait}
 04768	MsgVaultTheyreBack	They're coming back!{end_wait}
 04769	message	They're closing in!\nKeep moving!{end_wait}

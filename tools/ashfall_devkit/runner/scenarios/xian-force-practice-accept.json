@@ -1,0 +1,76 @@
+{
+  "name": "xian-force-practice-accept",
+  "note": "Diagnostic post-Hsu fixture; ordinary controller inputs.",
+  "requires_symbols": [
+    "MsgWeyardXianPracticeOffer",
+    "MsgWeyardXianPracticeResolve"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Xian",
+    "entrance": 1,
+    "xz": [
+      146,
+      336
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x895",
+      "0x8b2",
+      "0x89a",
+      "0x8b0"
+    ],
+    "clear": [
+      "0xa74",
+      "0xa75"
+    ],
+    "coins": 100
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Xian",
+        "flags": {
+          "0xa74": 0,
+          "0xa75": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.8
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa74": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.5,
+      "max": 18,
+      "shots": true
+    },
+    {
+      "shot": "accepted"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa74": 1,
+          "0xa75": 0
+        },
+        "coins": 100
+      }
+    }
+  ]
+}

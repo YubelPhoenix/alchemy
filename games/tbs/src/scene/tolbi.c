@@ -229,6 +229,10 @@ static void Tolbi_HideRevealedChest(void) {
 static void Tolbi_ReadSpringSign(void) {
   Event_SetMessageId(MsgTolbiFaceAwayTolbi);
   Event_ShowMessageAndWait(-1, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {
+    Event_SetMessageId(MsgWeyardSarahPublicNoticeSign);
+    Event_ShowMessageAndWait(-1, 0);
+  }
 }
 
 /// The second sign at Tolbi Spring: a Lucky Medal wins better prizes.
@@ -532,6 +536,42 @@ s32 Tolbi_ApplyEntryState(s32 unused) {
 
 // The false passenger-list lead is independent of the existing relief quest.
 // Called inside the Sarah event; return 1 when the current talk must end.
+/* Sarah's warning is shared without publishing the missing travelers' names.
+ * The local resident remains present before and after Colosso. */
+static void Tolbi_SarahPublicNotice(void) {
+  s32 original;
+  if (!Actor_GetById(ACTOR_TOLBI_WORRIED_WOMAN) ||
+      !Actor_GetById(ACTOR_PARTY_LEADER)) return;
+  if (GameFlag_Get(FLAG_COLOSSO_OVER))
+    original = MsgTolbiWithAllThoseRevelersGoneThe;
+  else if (GameFlag_Get(FLAG_BABI_SAVED))
+    original = MsgTolbiIThoughtSomethingHappenedToBabi;
+  else
+    original = MsgTolbiColossoShouldHaveStartedTodayWhat;
+  Event_Start();
+  Event_SetMessageId(original);
+  Event_ShowMessageAndWait(ACTOR_TOLBI_WORRIED_WOMAN, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {
+    Event_SetMessageId(MsgWeyardSarahPublicNoticeRepeat);
+    Event_ShowMessageAndWait(ACTOR_TOLBI_WORRIED_WOMAN, 0);
+  } else if (GameFlag_Get(FLAG_WEYARD_SARAH_LIST_VERIFIED) &&
+             GameFlag_Get(FLAG_WEYARD_SARAH_LIST_CLOSED)) {
+    Event_SetMessageId(MsgWeyardSarahPublicNoticeOffer);
+    Event_ShowMessageAndWait(ACTOR_TOLBI_WORRIED_WOMAN, 0);
+    Event_SetMessageId(MsgWeyardSarahPublicNoticeChoice);
+    FieldMessage_ShowAtActor(ACTOR_TOLBI_WORRIED_WOMAN, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      Event_SetMessageId(MsgWeyardSarahPublicNoticeYes);
+      Event_ShowMessageAndWait(ACTOR_TOLBI_WORRIED_WOMAN, 0);
+      GameFlag_Set(FLAG_WEYARD_SARAH_PUBLIC_NOTICE);
+    } else {
+      Event_SetMessageId(MsgWeyardSarahPublicNoticeNo);
+      Event_ShowMessageAndWait(ACTOR_TOLBI_WORRIED_WOMAN, 0);
+    }
+  }
+  Event_End();
+}
+
 static s32 Tolbi_SarahListFollowup(void) {
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_LIST_REQUEST) ||
       GameFlag_Get(FLAG_WEYARD_SARAH_LIST_CLOSED)) return 0;
@@ -540,6 +580,18 @@ static s32 Tolbi_SarahListFollowup(void) {
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListReaction);
     Actor_SetAnimationAndWait(ACTOR_TOLBI_SARAH, ANIM_SHAKE_HEAD);
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListDecision);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahPublicNoticePlan);
+    // The completed boarding investigation is evidence, not proof of death.
+    if (GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER) &&
+        GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WITNESS) &&
+        GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_HANDED_OVER)) {
+      SARAH_ISAAC_SAYS(MsgWeyardSarahMissingManifest);
+      SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahMissingDecision);
+    }
+    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {
+      SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
+      SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRecordSarahReply);
+    }
     GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);
     return 1;
   }
@@ -555,10 +607,23 @@ static s32 Tolbi_SarahListFollowup(void) {
   return 1;
 }
 
+// Deliver the public route warning before the optional sparring or list
+// investigation. Sarah chooses how to use it; the witness stays anonymous.
+static void Tolbi_SarahRouteRelay(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED)) return;
+  SARAH_ISAAC_SAYS(MsgWeyardSarahRouteReport);
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahRouteResponse);
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahRoutePlan);
+  GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
+}
+
 /// Sarah in Tolbi, her third fight (stage 2, level 21): a battle Isaac can
 /// pick or leave. A defeat comes back here and she waits.
 static void Tolbi_TalkToSarah(void) {
   Event_Start();
+  Tolbi_SarahRouteRelay();
   if (Tolbi_SarahListFollowup()) {
     Event_End();
     return;
@@ -1065,6 +1130,7 @@ struct Trigger gTolbiTriggersFestival[] = {
     { TRIGGER_TALK, ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTolbisAlwaysReallyBustlingDuringColosso) },
     { TRIGGER_TALK, ACTOR_TOLBI_HURRYING_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiColossoIsHeldInTheColosseum) },
     { TRIGGER_TALK, ACTOR_TOLBI_FINALS_FAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTryoutsStartedAtTheColosseumToday) },
+    { TRIGGER_TALK, ACTOR_TOLBI_WORRIED_WOMAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_CLOSED), EVENT(Tolbi_SarahPublicNotice) },
     { TRIGGER_TALK, ACTOR_TOLBI_WORRIED_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiColossoShouldHaveStartedTodayWhat) },
     { TRIGGER_TALK, ACTOR_TOLBI_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiBabiWasAlreadyPrettyOldBack) },
     { TRIGGER_TALK, ACTOR_TOLBI_SUSPICIOUS_OLD_WOMAN, CONDITION_ALWAYS, EVENT(Tolbi_AskAboutLivingPastHundred) },
@@ -1084,6 +1150,7 @@ struct Trigger gTolbiTriggersFestival[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTouristsArentTheOnlyOnesWho) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_HURRYING_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTheTrialsAreStartingAtThe) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_FINALS_FAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTheTrialsAreOkayButThe) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_WORRIED_WOMAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_PUBLIC_NOTICE), MSGNO(MsgWeyardSarahPublicNoticeThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_WORRIED_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiItsNotLikeThereHaveBeen) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiEveryYearIGetOlderAnd) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_SUSPICIOUS_OLD_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiWhatIfBabiIsActuallyA) },
@@ -1134,6 +1201,7 @@ struct Trigger gTolbiTriggersFinalsDay[] = {
     { TRIGGER_TALK, ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiColossoWillReachItsApexAny) },
     { TRIGGER_TALK, ACTOR_TOLBI_HURRYING_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiAreYouPlanningToWatchThe) },
     { TRIGGER_TALK, ACTOR_TOLBI_FINALS_FAN, CONDITION_ALWAYS, MSGNO(MsgTolbiMyFamilySavedMeASeat) },
+    { TRIGGER_TALK, ACTOR_TOLBI_WORRIED_WOMAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_CLOSED), EVENT(Tolbi_SarahPublicNotice) },
     { TRIGGER_TALK, ACTOR_TOLBI_WORRIED_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiIThoughtSomethingHappenedToBabi) },
     { TRIGGER_TALK, ACTOR_TOLBI_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTheColosseumWasSoFullThat) },
     { TRIGGER_TALK, ACTOR_TOLBI_SUSPICIOUS_OLD_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiNobodyElseHasNoticedButThis) },
@@ -1157,6 +1225,7 @@ struct Trigger gTolbiTriggersFinalsDay[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiIveGotToGetToThe) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_HURRYING_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiABattleToTheDeathWith) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_FINALS_FAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTheFinalsStartOnBabisSignal) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_WORRIED_WOMAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_PUBLIC_NOTICE), MSGNO(MsgWeyardSarahPublicNoticeThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_WORRIED_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiSoWhyWereTheSoldiersAll) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiICouldStillBuySeatsFrom) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_SUSPICIOUS_OLD_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiNoMatterHowIAddIt) },
@@ -1207,6 +1276,7 @@ struct Trigger gTolbiTriggersAfterColosso[] = {
     { TRIGGER_TALK, ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, EVENT(Tolbi_ExcitedManAfterColosso) },
     { TRIGGER_TALK, ACTOR_TOLBI_HURRYING_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiItsBackToOurNormalQuiet) },
     { TRIGGER_TALK, ACTOR_TOLBI_FINALS_FAN, CONDITION_ALWAYS, EVENT(Tolbi_AskWhetherPartyWasInFinals) },
+    { TRIGGER_TALK, ACTOR_TOLBI_WORRIED_WOMAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_CLOSED), EVENT(Tolbi_SarahPublicNotice) },
     { TRIGGER_TALK, ACTOR_TOLBI_WORRIED_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiWithAllThoseRevelersGoneThe) },
     { TRIGGER_TALK, ACTOR_TOLBI_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiIHadNoLuckInThe) },
     { TRIGGER_TALK, ACTOR_TOLBI_SUSPICIOUS_OLD_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiItsSoQuietTheHustleAnd) },
@@ -1220,6 +1290,7 @@ struct Trigger gTolbiTriggersAfterColosso[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_EXCITED_YOUNG_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTheSpectatorsHaveAllLeftSo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_HURRYING_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiThinkHowFunItWouldBe) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_FINALS_FAN, CONDITION_ALWAYS, MSGNO(MsgTolbiAllTheWarriorsWhoGainFame) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_WORRIED_WOMAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_PUBLIC_NOTICE), MSGNO(MsgWeyardSarahPublicNoticeThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_WORRIED_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiComeToThinkOfItNo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_OLD_MAN, CONDITION_ALWAYS, MSGNO(MsgTolbiHmmSinceColossoEndedSoDramatically) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_SUSPICIOUS_OLD_WOMAN, CONDITION_ALWAYS, MSGNO(MsgTolbiTheCalmAfterTheStormIs) },

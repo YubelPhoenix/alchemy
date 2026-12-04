@@ -594,6 +594,14 @@ static void Kalay_TalkToSarah(void) {
   Kalay_SarahSays();
   Event_SetMessageId(MsgWeyardSarahKalayChecked);
   Kalay_SarahSays();
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
+    Event_SetMessageId(MsgWeyardSarahTracksIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardSarahTracksAnswer);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
+  }
   // This action is independent of battle victory; preserve it after defeat.
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) && Actor_GetById(ACTOR_ITEM_MERCHANT)) {
@@ -752,6 +760,14 @@ static void Kalay_TalkToPair(void) {
   Kalay_PairSay(MsgWeyardPairKalayKeep, ACTOR_PALACE_HEART);
   Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PARTY_LEADER, 0);
   Kalay_PairSay(MsgWeyardPairKalayDecision, ACTOR_PALACE_MYSTERY);
+  if (GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_RESOLVED)) {
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_PALACE_HEART, 0);
+    Kalay_PairSay(MsgWeyardPairFuchinAfterIsaac, ACTOR_PARTY_LEADER);
+    Actor_FaceActor(ACTOR_PALACE_HEART, ACTOR_PARTY_LEADER, 0);
+    Kalay_PairSay(MsgWeyardPairFuchinAfterHeart, ACTOR_PALACE_HEART);
+    Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_PALACE_HEART, 0);
+    Kalay_PairSay(MsgWeyardPairFuchinAfterMystery, ACTOR_PALACE_MYSTERY);
+  }
   // Compare a fixed landmark rather than trusting Heart's remembered roads.
   if (Actor_GetById(ACTOR_SECOND_PALACE_GUARD)) {
     Actor_FaceActor(ACTOR_PALACE_MYSTERY, ACTOR_SECOND_PALACE_GUARD, 0);
@@ -893,6 +909,12 @@ static void Kalay_TalkToTunnelHeart(void) {
   Kalay_PairSay(MsgWeyardHeartReturnSecret, ACTOR_TUNNEL_HEART);
   Actor_SetAnimationAndWait(ACTOR_TUNNEL_GUARD, ANIM_SHAKE_HEAD);
   Kalay_PairSay(MsgWeyardHeartReturnRefusal, ACTOR_TUNNEL_GUARD);
+  if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_TUNNEL_HEART, 0);
+    Kalay_PairSay(MsgWeyardHeartMapQuestion, ACTOR_PARTY_LEADER);
+    Actor_FaceActor(ACTOR_TUNNEL_HEART, ACTOR_PARTY_LEADER, 0);
+    Kalay_PairSay(MsgWeyardHeartMapDeflection, ACTOR_TUNNEL_HEART);
+  }
   Kalay_PairSay(MsgWeyardHeartReturnChoice, ACTOR_TUNNEL_HEART);
   Sound_PlaySong(SE_WARP);
   Actor_ConfigureSpriteColor(ACTOR_TUNNEL_HEART, SPRITE_COLOR_BLACK | SPRITE_COLOR_BLINK);
@@ -1001,6 +1023,12 @@ static void Kalay_MiaReputationFollowup(void) {
   Event_ShowMessageAndWait(ACTOR_MIA, 0);
   Event_SetMessageId(MsgWeyardKalayWitnessShopCleared);
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
+    Event_SetMessageId(MsgWeyardKalayMiaRestitution);
+    Event_ShowMessageAndWait(ACTOR_MIA, 0);
+    Event_SetMessageId(MsgWeyardKalayWitnessOwnName);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  }
 }
 
 static void Kalay_RepeatMiaDouble(void) {
@@ -1070,6 +1098,10 @@ static void Kalay_AjaAccount(void) {
   } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RESOLVED)) {
     Event_SetMessageId(MsgWeyardAjaAccountIsaacReturn);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
+      Event_SetMessageId(MsgWeyardAjaAccountLetterLink);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
     Event_SetMessageId(MsgWeyardAjaAccountWorkerReturn);
     GameFlag_Set(FLAG_WEYARD_AJA_ACCOUNT_RETURNED);
   } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED)) {
@@ -1239,6 +1271,31 @@ static void Kalay_TravelerLead(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_TRAVELER_LEAD);
 }
 
+// Only an explicitly public warning may leave Kolima. The merchant never
+// learns the witness's name. Sarah's registry remains independent of duels.
+static void Kalay_RouteRelay(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
+      !GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED)) return;
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardSarahRouteDelivered);
+  } else if (GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN)) {
+    Event_SetMessageId(MsgWeyardSarahRouteReminder);
+  } else {
+    if (GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT)) return;
+    Event_SetMessageId(MsgWeyardSarahRouteOffer);
+    Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+    Event_SetMessageId(MsgWeyardSarahRouteChoice);
+    Event_OpenMessage(ACTOR_ITEM_MERCHANT, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+      Event_SetMessageId(MsgWeyardSarahRouteDecline);
+    } else {
+      GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN);
+      Event_SetMessageId(MsgWeyardSarahRouteAccept);
+    }
+  }
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+}
+
 /// In Kalay, across the counter, the leader facing east, the item shop opens;
 /// from elsewhere the merchant praises Lady Layana.
 static void Kalay_TalkToItemMerchant(void) {
@@ -1274,6 +1331,7 @@ static void Kalay_TalkToItemMerchant(void) {
       }
     }
     Kalay_TravelerLead();
+    Kalay_RouteRelay();
     Event_End();
   }
 }

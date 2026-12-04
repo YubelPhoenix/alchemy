@@ -67,4 +67,6 @@
 	.set import.Actor_OffsetPositionAndReset, 1
 	.set import.Actor_CommitPositionAndActivate, 1
 	.set import.Sound_PlaySong, 1
+	.set import.Event_CallWithLastActiveActorId, 1
+	.set import.Actor_ReleaseById, 1
 	.include "games/tbs/src/system/overlay.inc"
