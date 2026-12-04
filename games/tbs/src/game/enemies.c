@@ -3283,8 +3283,9 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 0,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .actionStrategy = ACTION_STRATEGY_EVEN,
-        .abilities = {ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK},
+        // Alternate the established Wind Arc with a normal attack; do not activate untested later techniques.
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        .abilities = {ABILITY_AJA_WIND_ARC, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK},
     },
     // Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.
     {
