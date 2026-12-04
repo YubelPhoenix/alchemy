@@ -4,14 +4,14 @@
 /// @file
 /// Aja's original-art battle sprite as a 2x2 multi-part group.
 ///
-/// ASHFALL_AJA_HD 1 (default) draws Aja from rows 494-497: four 64x64 parts
+/// ASHFALL_AJA_HD 1 (diagnostic only) draws Aja from rows 494-497: four 64x64 parts
 /// (top-left, top-right, bottom-left, bottom-right) built from her original
 /// SFF frames by editor/aja_hd/build_aja_hd.py. Build with -DASHFALL_AJA_HD=0
 /// to restore the approved single-sprite row 493 baseline (assets untouched).
-/// Debug-only; never ships anything but the sprite.
+/// Default to the single-sprite baseline to avoid HD multipart slot contention.
 
 #ifndef ASHFALL_AJA_HD
-#define ASHFALL_AJA_HD 1
+#define ASHFALL_AJA_HD 0
 #endif
 
 #define AJA_BASE_SPRITE 493
