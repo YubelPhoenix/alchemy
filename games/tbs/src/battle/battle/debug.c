@@ -273,12 +273,12 @@ static void DebugBattle_RunAshfallDemo(void) {
 void DebugBattle_RunMenu(void) {
   s32 startModeSet = 0;
   s32 encounter;
-#ifdef ASHFALL_DIAG_BATTLE
-  DebugBattle_RunAshfallDemo();
-#endif
   s32 preset;
   s32 loadedPreset;
 
+#ifdef ASHFALL_DIAG_BATTLE
+  DebugBattle_RunAshfallDemo();
+#endif
   SaveBlock_InitializeDefaultsFar();
 restart:
   Window_LoadGraphics();
