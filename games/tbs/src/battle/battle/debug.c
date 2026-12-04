@@ -269,6 +269,17 @@ static void DebugBattle_RunAshfallDemo(void) {
     Djinn_PutOnStandbyFar(GARET, ELEMENT_MARS, 0);
     Unit_CalculateFar(ISAAC);
     Unit_CalculateFar(GARET);
+    // Cinder Spiral first in Garet's Psynergy list, taught for good, so the
+    // playback reaches it without paging through his class Psynergy.
+    {
+      struct Unit *garet = (struct Unit *)Unit_GetFar(GARET);
+      s32 i;
+
+      for (i = 31; i > 0; i--)
+        garet->psynergy[i] = garet->psynergy[i - 1];
+      garet->psynergy[0].encodedAction = ABILITY_DEMO_CINDER_SPIRAL;
+      garet->psynergy[0].unused = 0;
+    }
     gSaveBlock.special = (s32)&ResourceId_SuhallaGateBackdrop;
     GameFlag_SetFar(FLAG_DEBUG_BATTLE);
     Battle_Run(ASHFALL_DIAG_ENCOUNTER);

@@ -42,29 +42,43 @@ def main():
         px = s.frame().getpixel((185, 153))[:3]
         return px[0] < 60 and px[1] > 80 and px[2] > 120
 
-    def wait_menu(label, timeout=40):
+    def portrait():
+        f = s.frame(); return tuple(f.getpixel((x, 140))[:3] for x in (4, 10, 16, 22))
+
+    def until_menu(label, timeout=60):
+        # Intro and battle messages wait for A; the command box means input.
         t0 = time.time()
         while time.time() - t0 < timeout:
-            if menu_up(): time.sleep(0.4); shot(label); return True
-            time.sleep(0.25)
-        shot(label + '-timeout'); log.append(dict(timeout=label)); return False
+            for _ in range(6):
+                if menu_up(): time.sleep(0.4); shot(label); return True
+                time.sleep(0.25)
+            press('A', 0.3, 'advance message')
+        shot(label + '-timeout'); return False
+
+    def next_member(previous, label, tries=4):
+        # Confirm any remaining target prompt until the portrait changes.
+        for _ in range(tries):
+            time.sleep(0.8)
+            if portrait() != previous: shot(label); return
+            press('A', 0.3, 'confirm target')
+        shot(label + '-stuck')
 
     try:
         # The diagnostic ROM starts the Wraith fight itself (debug preset 0,
-        # one Venus and one Mars Djinni on standby). Each command waits for
-        # the command box to be drawn.
-        wait_menu('fight-menu'); press('A', 1.0, 'Fight')
-        wait_menu('isaac-commands')
+        # one Venus and one Mars Djinni on standby, Cinder Spiral first in
+        # Garet's Psynergy list).
+        until_menu('fight-menu'); press('A', 1.2, 'Fight'); shot('isaac-commands')
+        isaac = portrait()
         for _ in range(3): press('RIGHT', 0.5, 'Isaac: toward Summon')
         shot('isaac-on-summon'); press('A', 1.2, 'open Summon'); shot('summon-list')
-        press('A', 1.2, 'Twin Pyre'); shot('after-summon-pick')
-        wait_menu('garet-commands')
+        press('A', 1.0, 'Twin Pyre (first while affordable)')
+        next_member(isaac, 'garet-commands'); garet = portrait()
         press('RIGHT', 0.5, 'Garet: Psynergy'); press('A', 1.2, 'open Psynergy'); shot('psynergy-list')
-        press('UP', 0.8, 'wrap to last'); shot('psynergy-last')
-        press('A', 1.2, 'Cinder Spiral'); shot('cinder-target'); press('A', 1.2, 'target')
-        wait_menu('ivan-commands'); press('A', 1.0, 'Ivan: Attack'); press('A', 1.2, 'target')
-        wait_menu('mia-commands'); press('A', 1.0, 'Mia: Attack'); press('A', 1.2, 'target')
-        film('round1', 50)
+        press('A', 1.0, 'Cinder Spiral (first)'); shot('cinder-target'); press('A', 0.6, 'target')
+        next_member(garet, 'ivan-commands'); ivan = portrait()
+        press('A', 0.8, 'Ivan: Attack'); press('A', 0.4, 'target'); next_member(ivan, 'mia-commands'); mia = portrait()
+        press('A', 0.8, 'Mia: Attack'); press('A', 0.4, 'target')
+        film('round1', 55)
         shot('after')
     finally:
         s.stop()
