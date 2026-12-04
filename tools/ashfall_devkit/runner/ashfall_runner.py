@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import qt_driver as q
 import save_patch as sp
+import vram_check as vc
 
 HP_OFF = 0x2c0 + 0x34      # gSaveBlock: leader unit stats hpMax,ppMax,hp,pp (s16 x4) -- same layout the diagnostic refuge script used
 class Fail(Exception): pass
@@ -39,6 +40,15 @@ class Run:
     def make_save(s):
         st = s.sc['start']
         if st.get('mode', 'diagnostic') == 'natural': s.save = None; s.rep['start'] = dict(mode='natural'); s.rep['evidence']['start'] = 'natural new game (title screen)'; return
+        if st.get('mode') == 'real_save':      # DIAGNOSTIC: a copy of a real player save (never modified in place), restamped for this ROM so it is not redirected to the last sanctum
+            src = Path(os.environ.get('ASHFALL_REAL_SAVE') or st['file']); sav = sp.Sav(src.read_bytes()); b = sav.buffer(st.get('source_slot', 2))
+            stamp = sp.rom_build_stamp(s.rom.read_bytes(), s.sym['Resource_BuildStamp']); old = sp.stamp_diagnostic_buffer(b, stamp); sav.store(0, b)
+            s.save = s.out / 'diagnostic.sav'; s.save.write_bytes(sav.d); s.rep['start'] = dict(mode='real_save', source=str(src), source_slot=st.get('source_slot', 2), restamp=[hex(old & 0xffff), hex(stamp)])
+            s.rep['evidence']['start'] = 'DIAGNOSTIC restamped copy of a real save (file copied to slot 0, build stamp + checksums updated) - NOT natural progression, original untouched'; return
+        if st.get('mode') == 'real_save':      # DISPOSABLE restamped copy of a real player save (slot `slot`, 0-based) placed in file 0; never modifies the original
+            sav = sp.Sav(Path(st['file']).read_bytes()); b = sav.buffer(st.get('slot', 2)); stamp = sp.rom_build_stamp(s.rom.read_bytes(), s.sym['Resource_BuildStamp']); sp.stamp_diagnostic_buffer(b, stamp)
+            sav.store(0, b); s.save = s.out / 'diagnostic.sav'; s.save.write_bytes(sav.d)
+            s.rep['start'] = dict(mode='real_save', source=st['file'], slot=st.get('slot', 2), stamp=hex(stamp)); s.rep['evidence']['start'] = 'DIAGNOSTIC restamped disposable copy of a real save (party/flags/position preserved) - NOT natural progression, NOT the unmodified save'; return
         sav = sp.Sav(s.base.read_bytes()); b = sav.buffer(0)
         for k, v in [('sceneId', s.scene_id(st['scene'])), ('entrance', st.get('entrance', 1)), ('x', st['xz'][0] << 16), ('y', 0), ('z', st['xz'][1] << 16), ('layer', st.get('layer', 0))]: sp.sb_put(b, k, v)
         for n in st.get('flags', []): sp.flag_put(b, int(str(n), 0), 1)
@@ -125,9 +135,17 @@ class Run:
         return s.snap()
     def step(s, i, st):
         rec = dict(i=i, step={k: v for k, v in st.items()})
-        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'note', 'wait') if k in st), None)
+        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'note', 'wait', 'vram') if k in st), None)
         if kind == 'press':
             for _ in range(st.get('times', 1)): s.s.press(st['press'], st.get('wait', 0.5), hold=st.get('hold', 0.12))
+        elif kind == 'vram':   # read-only OBJ VRAM cache/OAM validation (see vram_check.py): allocation failures, ownership, tile references, peak use
+            v = st['vram']; samples = []
+            for n in range(v.get('samples', 10)):
+                samples.append(vc.read_sample(s.g, s.sym)); time.sleep(v.get('interval', 0.4))
+                if v.get('shots') and n % v['shots'] == 0: s.shot(f"vram-{i}-{n}")
+            rec['vram'] = vc.summarize(samples); rec['vram']['label'] = v.get('label'); rec['vram']['last_entries'] = samples[-1]['entries']
+            s.rep.setdefault('vram', []).append(rec['vram'])
+            if v.get('fail_on_error', True) and rec['vram']['errors']: s.rep['steps'].append(rec); raise Fail(f"VRAM validation: {rec['vram']['errors']} error(s): {rec['vram']['first_errors'][:3]}")
         elif kind == 'wait': time.sleep(st['wait'])
         elif kind == 'shot': rec['file'] = s.shot(st['shot'])
         elif kind == 'note': pass

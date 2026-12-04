@@ -1,0 +1,246 @@
+{
+ "name": "aja_vram_battle",
+ "note": "Aja encounter in Alderwatch with the save's party; samples OBJ VRAM cache/OAM every few presses (vram_check.py). Diagnostic start, ordinary key presses.",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_Alderwatch",
+  "entrance": 1,
+  "xz": [
+   280,
+   232
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2"
+  ],
+  "coins": 100,
+  "diagnostic_notes": "Diagnostic start in Alderwatch with 0xa11 unset so the scripted Aja encounter fires; capture only."
+ },
+ "steps": [
+  {
+   "walk_to": [
+    344,
+    280
+   ],
+   "tol": 10,
+   "budget": 80
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_3_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_6_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_9_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_12_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_15_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_18_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_21_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_24_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_27_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_30_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_33_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_36_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_39_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_42_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "shot": "end"
+  }
+ ]
+}

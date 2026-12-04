@@ -1,0 +1,237 @@
+{
+ "name": "aja_vram_battle_real_save",
+ "note": "Aja encounter in Alderwatch with the save's party; samples OBJ VRAM cache/OAM every few presses (vram_check.py). Diagnostic start, ordinary key presses.",
+ "start": {
+  "mode": "real_save",
+  "file": "/mnt/user-data/attachments/1404557d-e95e-56c3-9142-31cd270b22c3/8c45435d-Golden_Sun_USA_Europe.SAV",
+  "slot": 2,
+  "scene": "SceneId_Alderwatch",
+  "note": "file path is machine-specific; override per environment"
+ },
+ "steps": [
+  {
+   "walk_to": [
+    344,
+    280
+   ],
+   "tol": 10,
+   "budget": 80
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_3_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_6_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_9_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_12_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_15_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_18_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_21_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_24_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_27_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_30_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_33_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_36_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_39_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.1,
+   "wait": 0.8,
+   "times": 3
+  },
+  {
+   "vram": {
+    "samples": 2,
+    "interval": 0.3,
+    "label": "after_42_presses",
+    "fail_on_error": false,
+    "shots": 2
+   }
+  },
+  {
+   "shot": "end"
+  }
+ ]
+}

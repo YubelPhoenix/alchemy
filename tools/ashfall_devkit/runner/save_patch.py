@@ -78,3 +78,23 @@ def main():
     out = patch(open(a.src, 'rb').read(), a.file, sid, a.entrance, a.xz, a.flag, a.clear, snap_off=snap); open(a.dst, 'wb').write(out)
     print(f'DIAGNOSTIC START SAVE written: {a.dst} scene={a.scene}({sid}) flags set={[hex(x) for x in a.flag]} cleared={[hex(x) for x in a.clear]} -- not natural progression')
 if __name__ == '__main__': main()
+
+
+def rom_build_stamp(rom_bytes, stamp_symbol_addr):
+    """Low-half save build stamp the ROM computes (units.c BuildStamp_GetTime): six ASCII digits hhmmss at the Resource_BuildStamp symbol."""
+    d = rom_bytes[stamp_symbol_addr - 0x08000000:][:6].decode('ascii'); h, m, sec = int(d[0:2]), int(d[2:4]), int(d[4:6])
+    return ((((h << 4) + m) << 6) + sec | 0x1000) & 0xffff      # ((hours*16+minutes)*64+seconds) with bit 12 set, as BuildStamp_GetTime
+
+def stamp_diagnostic_buffer(buf, stamp):
+    """DIAGNOSTIC: set the low half of SaveBlock.buildStamp (offset 0 of the save block) so an older save is not redirected to the last sanctum."""
+    o = SAVEBLOCK_OFF; cur = int.from_bytes(buf[o:o + 4], 'little'); buf[o:o + 4] = ((cur & 0xffff0000) | stamp).to_bytes(4, 'little'); return cur
+
+def rom_build_stamp(rom, addr):
+    """Stamp the ROM writes into new saves: BuildStamp_GetTime() = (0x10000000 | ((h*16+m)*64+s) << 16) >> 16 from the first six ASCII digits hhmmss
+    of the build-stamp resource (nm: Resource_BuildStamp). Matches the game's own computation (verified: digits 261130 -> 0x7ade)."""
+    d = bytes(rom[addr - 0x08000000:addr - 0x08000000 + 6]).decode('ascii'); h, m, s = int(d[0:2]), int(d[2:4]), int(d[4:6])
+    return (((0x80 << 21) | ((((h << 4) + m) << 6) + s) << 16) & 0xffffffff) >> 16
+
+def stamp_diagnostic_buffer(buf, stamp):
+    """DISPOSABLE COPIES ONLY: give a real save the current ROM's build stamp so Continue does not fall back to the last sanctum."""
+    struct.pack_into('<I', buf, SAVEBLOCK_OFF, stamp)
