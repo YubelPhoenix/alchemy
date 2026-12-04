@@ -33,6 +33,9 @@ static void Actor_SetAnimationAndWait(int a,int anim){(void)a;(void)anim;}
 static int Event_AskYesNoWithActorAnimation(int a,int f){(void)a;(void)f;return 1;}
 #define SARAH_ISAAC_SAYS(m) (logbuf[count++]=(m))
 #define SARAH_SAYS(a,m) ((void)(a),logbuf[count++]=(m))
+/* Pass 328's optional alcove has its own tests; here it must run once, inside the warning's event. */
+static int alcove;
+static void SurveyAncient_Alcove(void){assert(depth==1);alcove++;}
 '''
         tests='''int main(void){
 for(int worker=0;worker<2;worker++)for(int witness=0;witness<2;witness++)for(int handed=0;handed<2;handed++){
@@ -50,9 +53,9 @@ for(int worker=0;worker<2;worker++)for(int witness=0;witness<2;witness++)for(int
  count=0;assert(!Tolbi_SarahListFollowup()&&!count);
 }
 for(int beaten=0;beaten<2;beaten++)for(int reward=0;reward<2;reward++){
- memset(flags,0,sizeof(flags));count=depth=0;
+ memset(flags,0,sizeof(flags));count=depth=alcove=0;
  flags[FLAG_SURVEY_GOLEM_BEATEN]=beaten;flags[FLAG_SURVEY_GOLEM_CHEST]=reward;
- SurveyAncient_ReadWarning();assert(!depth&&count==1+beaten&&logbuf[0]==MsgSurveyAncientWarning);
+ SurveyAncient_ReadWarning();assert(!depth&&alcove==1&&count==1+beaten&&logbuf[0]==MsgSurveyAncientWarning);
  if(beaten)assert(logbuf[1]==(reward?MsgWeyardSurveyAfterReward:MsgWeyardSurveyAfterVictory));
  assert(flags[FLAG_SURVEY_ANCIENT_WARNING_READ]&&flags[FLAG_SURVEY_GOLEM_BEATEN]==beaten&&flags[FLAG_SURVEY_GOLEM_CHEST]==reward&&!flags[FLAG_SURVEY_GOLEM_PENDING]);
 }return 0;}'''
