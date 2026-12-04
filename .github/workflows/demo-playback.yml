@@ -34,7 +34,7 @@ jobs:
           sha256sum out/tbs-en/tbs-en.gba | tee release.sha256
       - name: Build the diagnostic ROM in a separate copy
         run: |
-          rsync -a --exclude out ./ "$RUNNER_TEMP/diag/"
+          rsync -a --exclude /out ./ "$RUNNER_TEMP/diag/"
           cd "$RUNNER_TEMP/diag"
           make -j2 tbs-en CARGO=false CFLAGS_tbs='-O2 -mthumb -mthumb-interwork -nostdinc -fcall-used-r4 -DASHFALL_DIAG_BATTLE=1'
           sha256sum out/tbs-en/tbs-en.gba | tee "$GITHUB_WORKSPACE/diag.sha256"
@@ -52,6 +52,7 @@ jobs:
       - name: Commit evidence to its own branch
         if: always()
         run: |
+          mkdir -p evidence; echo "job status: ${{ job.status }}" > evidence/status.txt
           rm -rf evidence/session/home evidence/session/qa.gba evidence/session/qa.sav
           branch="evidence/${GITHUB_REF_NAME}"
           git config user.name "ashfall-ci"; git config user.email "ci@users.noreply.github.com"
