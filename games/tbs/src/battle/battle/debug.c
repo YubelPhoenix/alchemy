@@ -245,9 +245,37 @@ void DebugBattle_ViewMessages(void) {
 /// FLAG_DEBUG_BATTLE and, as chosen, FLAG_AUTO_BATTLE, FLAG_LINK_BATTLE and
 /// FLAG_DJINN_LESSON, and resets the task table, heap and VRAM cache
 /// before each battle.
+#ifdef ASHFALL_DIAG_BATTLE
+/// The Wraith (formation 390, 9,000 HP): sturdy enough to last two rounds.
+#define ASHFALL_DIAG_ENCOUNTER 390
+
+/// Diagnostic ROM only: fights ASHFALL_DIAG_ENCOUNTER again and again with
+/// debug preset 0 (Isaac, Garet, Ivan and Mia at level 35), commands chosen
+/// by hand, on the chooser's own backdrop. No key timing at power-on.
+static void DebugBattle_RunAshfallDemo(void) {
+  for (;;) {
+    SaveBlock_InitializeDefaultsFar();
+    Window_LoadGraphics();
+    DebugText_Clear();
+    Task_ResetAll();
+    InitHeap();
+    VramCache_Reset();
+    GameFlag_ClearFar(FLAG_CHILDHOOD);
+    DebugParty_LoadPreset(0);
+    Unit_CalculateFar(0);
+    gSaveBlock.special = (s32)&ResourceId_SuhallaGateBackdrop;
+    GameFlag_SetFar(FLAG_DEBUG_BATTLE);
+    Battle_Run(ASHFALL_DIAG_ENCOUNTER);
+  }
+}
+#endif
+
 void DebugBattle_RunMenu(void) {
   s32 startModeSet = 0;
   s32 encounter;
+#ifdef ASHFALL_DIAG_BATTLE
+  DebugBattle_RunAshfallDemo();
+#endif
   s32 preset;
   s32 loadedPreset;
 
