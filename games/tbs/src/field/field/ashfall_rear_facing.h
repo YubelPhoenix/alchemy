@@ -36,9 +36,15 @@ static s32 AshfallIsAjaSprite(u32 id) {
   id &= 0xfff;
   return id >= 493 && id <= 497;
 }
+/* The approved native bank has 34 paired frames; retain the old range
+ * only for the disabled HD diagnostic bank. Never substitute a blank. */
+static s32 AshfallAjaFrameValid(u32 id, s32 frame) {
+  u32 number = id & 0xfff;
+  return AshfallIsAjaSprite(id) && frame >= 0 &&
+         frame < (number == 493 ? 34 : 14);
+}
 static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing) {
-  if (AshfallIsAjaSprite(id) && frame >= 0 && frame < 14 &&
-      (nativeFacing & 1))
+  if (AshfallAjaFrameValid(id, frame) && (nativeFacing & 1))
     return 5;
   return frame;
 }

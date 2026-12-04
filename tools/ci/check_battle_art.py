@@ -143,6 +143,56 @@ icons = (GFX / "ui/icons/icons.tsv").read_text().splitlines()
 if len(icons) <= 69 or icons[69] != "ICON_69":
     fail("Wraith portrait is missing from icon table slot 69")
 
+# Aja's native 64x64 bank uses two 16 KiB slots. The outer tagged-LZ
+# decoder expands to the offset directory and zero-run streams, not to
+# the PNG or to raw 64x64 pixels. Mirror tools/common/compress.c and
+# tools/ags-graphics/pictures.c so that a future expansion cannot
+# overflow the enemy sprite cache before the runtime sees a frame.
+aja = Image.open(GFX / "monster/aja.png")
+aja_anim = GFX / "sprite/spr_493.tsv"
+if aja.mode != "P" or aja.size != (64, 34 * 64):
+    fail("Aja must retain the approved 34 indexed 64x64 frame slots")
+else:
+    shared = Image.open(ROOT / "games/tbs/src/system/memory/basic.png").getpalette()[:672]
+    if aja.getpalette()[:672] != shared or max(aja.tobytes()) > 223:
+        fail("Aja must use the native 224-entry shared battle palette")
+    frame_count = aja.height // 64
+    decoded_size = 4 * (frame_count + 1)
+    for n in range(frame_count):
+        pixels = aja.crop((0, n * 64, 64, (n + 1) * 64)).tobytes()
+        if not any(pixels):
+            fail(f"Aja frame {n} is empty")
+        i = 0
+        decoded_size += 1  # per-frame terminator
+        while i < len(pixels):
+            if pixels[i]:
+                i += 1
+            else:
+                run = 1
+                while run < 32 and i + run < len(pixels) and not pixels[i + run]:
+                    run += 1
+                i += run
+            decoded_size += 1
+        if n % 2 == 0 and n != 4:
+            paired = aja.crop((0, (n + 1) * 64, 64, (n + 2) * 64)).tobytes()
+            if pixels != paired:
+                fail(f"Aja frames {n}/{n+1} must be identical")
+    rear = aja.crop((0, 5 * 64, 64, 6 * 64)).tobytes()
+    front = aja.crop((0, 4 * 64, 64, 5 * 64)).tobytes()
+    if rear == front:
+        fail("Aja's approved rear-facing frame 5 is missing")
+    if (decoded_size + 3) & ~3 > 2 * 16384:
+        fail(f"Aja cache bank exceeds two slots: {decoded_size} bytes")
+    for number in re.findall(r"frame (\d+)", aja_anim.read_text()):
+        n = int(number)
+        if n >= frame_count or n % 2:
+            fail(f"Aja animation references invalid pose {n}")
+    print(f"Aja native sprite cache: {decoded_size} / 32768 bytes")
+hd = (ROOT / "games/tbs/include/ashfall_aja_hd.h").read_text()
+if not re.search(r"^#define ASHFALL_AJA_HD 0$", hd, re.M):
+    fail("Aja's HD multipart allocation must remain disabled by default")
+
+
 if problems:
     print("Battle art check failed:")
     for line in problems:
