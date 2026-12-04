@@ -166,14 +166,16 @@ def check_flags_and_quest_order() -> None:
         if 0xa00 <= value <= 0xa0c:
             require(name in custom, f"Non-Ashfall flag in reserved custom range: {name}")
     retired_bits = {0xa03, 0xa06, 0xa08, 0xa09}
-    require(not {0x88c, 0x8f7, 0x8fa}.intersection(defs.values()),
-            "Retired Ashfall portrait or Rift visit bit reused")
+    require(not {0x884, 0x885, 0x886, 0x88c, 0x8f7, 0x8fa}.intersection(defs.values()),
+            "Retired Ashfall watcher, portrait or Rift visit bit reused")
     require(not retired_bits.intersection(defs.values()),
             "A retired Ashfall save bit was reused")
     require({v for v in custom.values() if 0xa00 <= v <= 0xa0c} ==
             set(range(0xa00, 0xa0d)) - retired_bits,
             "Crossbone repair must preserve its nine active relocated bits")
-    retired_names = ("FLAG_DARK_MINERS_FREED", "FLAG_DARK_MINER_STAYED",
+    retired_names = ("FLAG_DARK_WATCHER_", "WatcherAppears", "ACTOR_CORRIDOR_WATCHER",
+                     "ACTOR_STATUE_WATCHER", "ACTOR_VAULT_WATCHER",
+                     "FLAG_DARK_MINERS_FREED", "FLAG_DARK_MINER_STAYED",
                      "FLAG_DARK_ASH_JENNA_ACCEPTED", "FLAG_DARK_ASH_JENNA_REFUSED",
                      "AltinPeak_TalkToTrappedMiner", "MsgDarkPeakMiner",
                      "MsgDarkPeakMiaDig", "MsgDarkPeakGaretDig", "MsgDarkPeakMiaAlex",
@@ -191,6 +193,22 @@ def check_flags_and_quest_order() -> None:
                 for name in retired_names:
                     if name in content:
                         require(False, f"Retired story symbol {name} in {source.relative_to(ROOT)}")
+    # Author-retired recurring watcher and early Alex appearances must not return.
+    scene_dir = ROOT / "games/tbs/src/scene"
+    for filename in ("sol_sanctum_elemental_star_room.c", "sol_sanctum_eruption.c",
+                     "mercury_lighthouse_aerie.c"):
+        require("SPRITE_ALEX" not in (scene_dir / filename).read_text(encoding="utf-8"),
+                f"Retired early Alex sprite returned in {filename}")
+    stars = (scene_dir / "sol_sanctum_elemental_star_room.c").read_text(encoding="utf-8")
+    require("Actor_SetPosition(ACTOR_ALEX" not in stars and
+            "SolSanctumElementalStarRoom_FelixTakesStars();" in stars,
+            "Felix's Star handover or early Alex retirement regressed")
+    require("SPRITE_GAROH_HOODED_FIGURE" in
+            (scene_dir / "vale_stormy_night.c").read_text(encoding="utf-8"),
+            "Distinct storm-night figure was accidentally retired")
+    require("Actor_SetPosition(ACTOR_ALEX, PIXELS(7644), PIXELS(3460));" in
+            (scene_dir / "world_map.c").read_text(encoding="utf-8"),
+            "Existing later Alex appearance was accidentally removed")
     slots = {f"N{n}" for n in (*range(115, 119), *range(140, 154), 158, 159,
                               *range(169, 175), 203)}
     # Ordinary enemies must use their original catalogue names, not the retired fever storyline.

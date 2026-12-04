@@ -148,7 +148,7 @@ const u32 *SolSanctumEruption_GetExits(void) {
 
 /// Returns Garet and Jenna, then the platform's shadow
 /// (ACTOR_PLATFORM_SHADOW), Kraden, Saturos, Menardi, Felix masked and
-/// unmasked, Alex, the Wise One (ACTOR_WISE_ONE) and sixteen crystals (from
+/// unmasked, a reserved slot, the Wise One (ACTOR_WISE_ONE) and sixteen crystals (from
 /// ACTOR_FIRST_CRYSTAL), all placed off the map until the event moves
 /// them.
 const struct ActorTemplate *SolSanctumEruption_GetActorTemplates(void) {
@@ -1906,7 +1906,8 @@ struct ActorTemplate gSolSanctumEruption_ActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_FELIX, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_ALEX, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    // Reserved slot: preserve the Wise One and crystal actor IDs.
+    { SPRITE_BLANK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { 0xfc, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },

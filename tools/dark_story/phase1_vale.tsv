@@ -243,8 +243,8 @@
 03972	MsgValeValeMustRemainHiddenPsynergysSecrets	Vale must stay hidden.\nPsynergy's secrets can't\nreach the wrong hands.{page_break}That's our oldest law.\nHanded down for a reason.{end_wait}
 03973	MsgValeTheyKnowLittleOfThe	They know nothing of what\nthe Sanctum holds.{end_wait}
 03974	message	The elders will let no one\ninside. Not even Kraden.{end_wait}
-03975	message	Kraden...{pause_20_skippable} He may know\nhow to get us inside.{end_wait}
-03976	message	He knows the mountain.\nHe must know a way in.{end_wait}
+03975	message	Kraden...{pause_20_skippable} He knew more\nthan he was telling us.{end_wait}
+03976	message	He knows this mountain\nbetter than anyone.{end_wait}
 03977	message	He refused to help us.{end_wait}
 03978	message	And he asks too many\nquestions.{end_wait}
 03979	message	Then we'll find another\nway inside.{end_wait}
