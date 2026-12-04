@@ -217,6 +217,7 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   s32 cellX = stepX >> 8;
   s32 cellZ = stepZ >> 8;
   s32 speed;
+  s32 distanceShift = 8;
 
   s32 atropos = Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS;
   // Aja's sword stance must land in the foreground of the selected target.
@@ -233,8 +234,11 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
       z = target->z.fixed + (nearZ * (32 * 65536)) / length;
       stepX = x - startX;
       stepZ = z - startZ;
-      cellX = stepX >> 8;
-      cellZ = stepZ >> 8;
+      // Longer foreground approach: use 1/128-pixel cells so the
+      // squared distance stays in signed 32-bit range.
+      distanceShift = 9;
+      cellX = stepX >> distanceShift;
+      cellZ = stepZ >> distanceShift;
     }
   }
   // Her normal 19-frame leap ends with a six-frame grounded strike.
@@ -242,7 +246,7 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   if (atropos && travelDivisor == 19)
     travelDivisor = 13;
   speed = Iwram_Sqrt(cellX * cellX + cellZ * cellZ);
-  speed = (speed << 8) / travelDivisor;
+  speed = (speed << distanceShift) / travelDivisor;
   actor->acceleration = speed;
   actor->speedLimit = speed;
   actor->snapToTarget = 1;

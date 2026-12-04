@@ -3283,9 +3283,10 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 0,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        // Alternate the established Wind Arc with a normal attack; do not activate untested later techniques.
+        // Aja's early duel: Wind Arc plus stock zero-PP weapon techniques.
+        // 0xe4 = Vorpal Slash; 0xe8 = Cyclone Slash; 0xea = Rapid Smash.
         .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_AJA_WIND_ARC, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK, ABILITY_AJA_WIND_ARC, ABILITY_ATTACK},
+        .abilities = {ABILITY_AJA_WIND_ARC, 0xe4, ABILITY_ATTACK, 0xea, ABILITY_AJA_WIND_ARC, 0xe8, ABILITY_ATTACK, 0xe4},
     },
     // Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.
     {
