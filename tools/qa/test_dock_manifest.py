@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Exercise the exact new dock objective helpers using host engine doubles."""
+from pathlib import Path
+import re, subprocess, tempfile, unittest
+ROOT=Path(__file__).resolve().parents[2]
+class Manifest(unittest.TestCase):
+    def test_gate_order_and_existing_saves(self):
+        s=(ROOT/'games/tbs/src/scene/kalay_tolbi_docks.c').read_text()
+        body=s[s.index('static s32 KalayTolbiDocks_ManifestRequired'):s.index('/// Kalay Docks: the ticket taker at the ship\'s plank.')]
+        header=(ROOT/'games/tbs/include/flags.h').read_text()
+        defs='\n'.join(re.search(r'^#define '+name+r' 0x[0-9a-f]+\b',header,re.M).group() for name in sorted(set(re.findall(r'FLAG_\w+',body))))
+        msgs=sorted(set(re.findall(r'\bMsg\w+',body)))
+        pre='''#include <assert.h>
+#include <string.h>
+typedef int s32;
+enum{ACTOR_PARTY_LEADER,ACTOR_CHECKING_TICKETS,ACTOR_DOCK_WORKER,ACTOR_WOMAN_IN_A_PICKLE};
+static int flags[4096],msg,count,last,depth;
+static int GameFlag_Get(int f){return flags[f];}
+static void GameFlag_Set(int f){flags[f]=1;}
+static void Event_SetMessageId(int m){msg=m;}
+static void Event_ShowMessageAndWait(int a,int f){(void)a;(void)f;count++;last=msg;}
+static void Event_Start(void){depth++;}
+static void Event_End(void){assert(depth==1);depth--;}
+'''
+        tests='''int main(void){
+for(int left=0;left<2;left++)for(int bought=0;bought<2;bought++)for(int handed=0;handed<2;handed++)for(int witness_first=0;witness_first<2;witness_first++)for(int mind=0;mind<2;mind++){
+ memset(flags,0,sizeof(flags));count=depth=0;
+ flags[FLAG_KALAY_COLOSSO_TOUR_LEFT]=left;flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=bought;flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]=handed;
+ int required=left&&bought&&!handed;
+ assert(KalayTolbiDocks_ManifestRequired()==required);
+ assert(KalayTolbiDocks_ManifestReady()==!required);
+ if(required)assert(last==MsgWeyardDockManifestRequest);
+ if(witness_first){
+  KalayTolbiDocks_ManifestWitness();assert(!depth&&flags[FLAG_WEYARD_DOCK_MANIFEST_WITNESS]==required);
+  assert(!flags[FLAG_WEYARD_DOCK_MANIFEST_WORKER]);
+  assert(KalayTolbiDocks_ManifestReady()==!required);
+  if(mind){KalayTolbiDocks_ManifestWorkerMind();}else{KalayTolbiDocks_ManifestWorker();}assert(flags[FLAG_WEYARD_DOCK_MANIFEST_WORKER]==required&&!depth);
+  if(required)assert(last==(mind?MsgWeyardDockManifestWorkerMind:MsgWeyardDockManifestWorkerConfirm));
+ }else{
+  if(mind){KalayTolbiDocks_ManifestWorkerMind();}else{KalayTolbiDocks_ManifestWorker();}assert(flags[FLAG_WEYARD_DOCK_MANIFEST_WORKER]==required&&!depth);
+  assert(KalayTolbiDocks_ManifestReady()==!required);
+  if(required)assert(last==MsgWeyardDockManifestReminder);
+  KalayTolbiDocks_ManifestWitness();assert(!depth&&flags[FLAG_WEYARD_DOCK_MANIFEST_WITNESS]==required);
+ }
+ assert(KalayTolbiDocks_ManifestReady());
+ int before=count;KalayTolbiDocks_ManifestWorker();assert(count==before);
+ KalayTolbiDocks_ManifestWorkerMind();assert(count==before+1&&!depth);
+ assert(last==(required?MsgWeyardDockManifestWorkerMind:MsgKalayTolbiDocksTheReplacementShipHasntArrivedSo));
+ assert(flags[FLAG_WEYARD_DOCK_MANIFEST_WITNESS]==required);before=count;
+ KalayTolbiDocks_ManifestWitness();assert(count==before+1&&!depth);
+ assert(flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]==handed);
+ memset(flags,0,sizeof(flags));flags[FLAG_KALAY_COLOSSO_TOUR_LEFT]=left;flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=bought;flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]=handed;
+ KalayTolbiDocks_ManifestLedger();assert(!depth&&flags[FLAG_WEYARD_DOCK_MANIFEST_WORKER]==required&&!flags[FLAG_WEYARD_DOCK_MANIFEST_WITNESS]);assert(KalayTolbiDocks_ManifestReady()==!required);assert(flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]==handed);
+}return 0;}'''
+        with tempfile.TemporaryDirectory() as td:
+            src=Path(td)/'test.c';exe=Path(td)/'test'
+            src.write_text(pre+defs+'\nenum{'+','.join(msgs)+'};\n'+body+tests)
+            subprocess.run(['cc','-std=c99','-Wall','-Werror',str(src),'-o',str(exe)],check=True)
+            subprocess.run([str(exe)],check=True)
+        self.assertIn("PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOCK_WORKER, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_ManifestWorkerMind)",s)
+        # Never discard the ticket or set the native handed-over flag before gate approval.
+        start=s.index('static void KalayTolbiDocks_TalkToTicketTaker(void) {')
+        end=s.index('static void KalayTolbiDocks_TalkToDockWorker',start)
+        handler=s[start:end]
+        self.assertLess(handler.index('!KalayTolbiDocks_ManifestReady()'),handler.index('Inventory_Discard(ticketHolder, ticketSlot)'))
+        self.assertLess(handler.index('!KalayTolbiDocks_ManifestReady()'),handler.index('GameFlag_Set(FLAG_KALAY_DOCKS_TICKET_HANDED_OVER)'))
+if __name__=='__main__':unittest.main()

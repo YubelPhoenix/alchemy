@@ -4,21 +4,13 @@
 
 #include "../overworld_internal.h"
 
-/// Returns the speaker definition of sprite id from
-/// gSpeakerDefinitions, or its last entry, the default, when there is
-/// none. The search compares the first 133 entries, returning the last of its
-/// 134 entries as the default.
+/// Returns the definition matching the sprite or the final fallback row.
+/// The sentinel avoids a stale hard-coded count when custom sprites are added.
 struct SpeakerDefinition *Speaker_FindDefinition(u32 id) {
   struct SpeakerDefinition *entry = gSpeakerDefinitions;
-  u32 definitionIndex = 0;
 
-  if (entry->id != id) {
-    do {
-      definitionIndex += 1;
-      entry++;
-      if (definitionIndex > 0x84) // Ashfall: three more definitions
-        break;
-    } while (entry->id != id);
+  while (entry->id != id && entry->id != 0xffff) {
+    entry++;
   }
   return entry;
 }

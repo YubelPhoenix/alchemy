@@ -340,15 +340,56 @@ static void Kolima_RebuildSay(s32 actor, s32 message) {
   Event_ShowMessageAndWait(actor, 0);
 }
 
+/* The Bilibin testimony reaches the bridge without exposing its witness.
+ * This is part of the existing opening sequence when the report was made
+ * first, or a later conversation otherwise. It never gates crossing.
+ * Separate flags retain a private decision as well as a public warning. */
+static void Kolima_RoadWarning(s32 repeat) {
+  if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) ||
+      !GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED)) return;
+  if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_HEARD)) {
+    if (repeat) {
+      Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER,
+          GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED) ?
+          MsgWeyardKolimaRoadWarningShared : MsgWeyardKolimaRoadWarningPrivate);
+    }
+    return;
+  }
+  Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRoadWarningOffer);
+  Kolima_RebuildSay(ACTOR_PARTY_LEADER, MsgWeyardKolimaRoadWarningIsaac);
+  Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRoadWarningConcern);
+  Event_SetMessageId(MsgWeyardKolimaRoadWarningChoice);
+  Event_OpenMessage(ACTOR_BRIDGE_VILLAGER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRoadWarningYes);
+    GameFlag_Set(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED);
+  } else {
+    Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRoadWarningNo);
+  }
+  GameFlag_Set(FLAG_WEYARD_KOLIMA_ROAD_WARNING_HEARD);
+}
+
+static void Kolima_TalkBridgeWarning(void) {
+  Event_Start();
+  Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgKolimaForAWhileIThoughtNo);
+  Kolima_RoadWarning(1);
+  Event_End();
+}
+
 static void Kolima_TalkRebuilding(void) {
   Event_Start();
   Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgKolimaWeRelyOnTheForestsSo);
   if (GameFlag_Get(FLAG_WEYARD_KOLIMA_REBUILD_DONE)) {
     Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildAfter);
+    /* The warning can be authorized after rebuilding was completed. */
+    if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED))
+      Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRoadWarningVillage);
   } else if (GameFlag_Get(FLAG_WEYARD_KOLIMA_REBUILD_BRIDGE)) {
     Kolima_RebuildSay(ACTOR_PARTY_LEADER, MsgWeyardKolimaRebuildReport);
     Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildReturn);
     GameFlag_Set(FLAG_WEYARD_KOLIMA_REBUILD_DONE);
+    if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED))
+      Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRoadWarningVillage);
   } else if (GameFlag_Get(FLAG_WEYARD_KOLIMA_REBUILD_REQUEST)) {
     Kolima_RebuildSay(ACTOR_VILLAGER_RELYING_ON_FORESTS, MsgWeyardKolimaRebuildReminder);
   } else {
@@ -379,6 +420,7 @@ static void Kolima_BridgeRebuilding(void) {
   } else {
     Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaRebuildBridgeClosed);
   }
+  if (GameFlag_Get(FLAG_KOLIMA_BRIDGE_LOWERED)) Kolima_RoadWarning(1);
   Event_End();
 }
 
@@ -543,6 +585,15 @@ static void Kolima_LowerBridge(void) {
   FieldEffect_SpawnAttached(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_WINCE,
                             60);
   GameFlag_Set(FLAG_KOLIMA_BRIDGE_LOWERED);
+  // The curse has lifted, but the pressure on timber suppliers has not.
+  // Acknowledge Aja only if Isaac actually heard her admission.
+  if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
+    Kolima_RebuildSay(ACTOR_BRIDGE_VILLAGER, MsgWeyardKolimaCureBridge);
+    if (GameFlag_Get(FLAG_WEYARD_AJA_MCCOY_DEPARTED))
+      Kolima_RebuildSay(ACTOR_PARTY_LEADER, MsgWeyardKolimaCureAja);
+    Kolima_RebuildSay(ACTOR_PARTY_LEADER, MsgWeyardKolimaCureBridgeReply);
+  }
+  Kolima_RoadWarning(0);
   Event_End();
 }
 
@@ -2029,8 +2080,10 @@ struct Trigger gKolimaBridgeTriggers[] = {
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, KOLIMA_BRIDGE_TO_WORLD_MAP_NORTH },
     { TRIGGER_STEP, 10, FLAG_KOLIMA_BRIDGE_LOWERED, EVENT(Kolima_LowerBridge) },
     { TRIGGER_TALK, ACTOR_BRIDGE_VILLAGER, IF_FLAG_SET(FLAG_WEYARD_KOLIMA_REBUILD_REQUEST), EVENT(Kolima_BridgeRebuilding) },
+    { TRIGGER_TALK, ACTOR_BRIDGE_VILLAGER, IF_FLAG_SET(FLAG_WEYARD_ASH_TESTIMONY_REPORTED), EVENT(Kolima_TalkBridgeWarning) },
     { TRIGGER_TALK, ACTOR_BRIDGE_VILLAGER, CONDITION_ALWAYS, MSGNO(MsgKolimaForAWhileIThoughtNo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BRIDGE_VILLAGER, IF_FLAG_SET(FLAG_WEYARD_KOLIMA_REBUILD_BRIDGE), MSGNO(MsgWeyardKolimaRebuildBridgeMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BRIDGE_VILLAGER, IF_FLAG_SET(FLAG_WEYARD_KOLIMA_ROAD_WARNING_HEARD), MSGNO(MsgWeyardKolimaRoadWarningMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BRIDGE_VILLAGER, CONDITION_ALWAYS, MSGNO(MsgKolimaYouWouldntUnderstandButItsTruly) },
     { TRIGGERS_END },
 };

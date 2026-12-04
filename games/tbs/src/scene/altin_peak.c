@@ -116,6 +116,7 @@
 #include "scene.h"
 #include "map_grid_scroll.h"
 #include "songs.h"
+#include "heart_campaign.h"
 #include "audio_engine_symbols.h"
 
 // The rooms' floor switches, each set once flipped from its first position;
@@ -154,7 +155,43 @@ static void AltinPeak_RollCart(s32 id, s32 heading);
 static void AltinPeak_StartPaletteAnimation(void);
 
 /// Each room's water beast fight returns the party to this entrance.
-enum { ENTRANCE_AFTER_BATTLE = 99 };
+enum { ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97 };
+static struct Trigger sAltinPeak_RemnantsTriggers[];
+static s32 AltinPeak_RemnantsActive(void) {
+  return GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_PENDING) &&
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED) &&
+      !GameFlag_Get(FLAG_ALTIN_PEAK_LIFTING_GEM);
+}
+static s32 AltinPeak_RemnantsVictory(void) {
+  return AltinPeak_RemnantsActive() &&
+      GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_FIGHT) &&
+      gSaveBlock.entrance == ENTRANCE_AFTER_REMNANTS &&
+      gSaveBlock.sequenceResult == 2 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
+}
+static void AltinPeak_ChallengeRemnants(void) {
+  s16 oldSpecial, oldMusic;
+  if (!AltinPeak_RemnantsActive() || gFieldWork->encounter ||
+      gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardAltinRemnantsChallenge);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ALTIN_REMNANTS, 0);
+  if (gFieldWork->encounter == FORMATION_ALTIN_REMNANTS) {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_REMNANTS_FIGHT);
+    Event_SetAfterBattleDestination((s32)&SceneId_AltinPeakHydrosStatue,
+                                    ENTRANCE_AFTER_REMNANTS);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
+  Event_End();
+}
 
 /// The rooms' actors, from their actor templates.
 /// AltinPeakSecondWaterBeast, AltinPeakThirdWaterBeast, AltinPeakPool and
@@ -508,11 +545,26 @@ static void AltinPeak_FightSecondWaterBeast(void) {
 /// The party fights the third water beast. It starts and ends as the first
 /// one's does, from its own room.
 static void AltinPeak_FightThirdWaterBeast(void) {
+  s32 frozen = GameFlag_Get(FLAG_ALTIN_PEAK_PUDDLE_FROZEN);
+  /* The third beast's flooded gallery shelters a Calamar. Freezing the
+   * accessible puddle isolates the beast. Fighting both remains valid. */
+  if (!frozen) {
+    Event_Start();
+    Event_SetMessageId(MsgWeyardAltinFloodGuard);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+      Event_End();
+      return;
+    }
+    Event_End();
+  }
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Event_SetAfterBattleDestination((s32)&SceneId_AltinPeakThirdWaterBeast,
                                   ENTRANCE_AFTER_BATTLE);
-  Field_RequestBattleFromEncounterTable(
-      ENCOUNTER_ZONE_SCRIPTED_MOGALL_ALTIN_LAMAKAN, 2);
+  if (frozen)
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MOGALL_ALTIN_LAMAKAN, 2);
+  else
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ALTIN_FLOOD_GUARD, 0);
 }
 
 /// Move on AltinPeakSpritz's pillar: the cell it left becomes free again and
@@ -1236,7 +1288,8 @@ const struct Trigger *Scene_GetTriggers(void) {
   } else if (gSaveBlock.sceneId == (s32)&SceneId_AltinPeakFallingRocks) {
     table = gAltinPeak_FallingRocksTriggers;
   } else if (gSaveBlock.sceneId == (s32)&SceneId_AltinPeakHydrosStatue) {
-    table = gAltinPeak_HydrosStatueTriggers;
+    table = AltinPeak_RemnantsActive() && !AltinPeak_RemnantsVictory() ?
+        sAltinPeak_RemnantsTriggers : gAltinPeak_HydrosStatueTriggers;
   } else if (gSaveBlock.sceneId == (s32)&SceneId_AltinPeakWestExit) {
     table = gAltinPeak_WestExitTriggers;
   } else {
@@ -1868,6 +1921,20 @@ static void AltinPeak_RestoreHydrosStatueRoom(void) {
     Actor_GetById(ACTOR_STATUE_SHADOW)->collisionFlags = statuesDefeated;
   }
   entrance = gSaveBlock.entrance;
+  if (AltinPeak_RemnantsVictory()) {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED);
+    GameFlag_Clear(FLAG_WEYARD_ALTIN_REMNANTS_PENDING);
+    GameFlag_Clear(FLAG_WEYARD_ALTIN_REMNANTS_FIGHT);
+    Event_SetTriggers(gAltinPeak_HydrosStatueTriggers);
+    Event_Start();
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Event_SetMessageId(MsgWeyardAltinRemnantsCleared);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_End();
+    return;
+  }
+  GameFlag_Clear(FLAG_WEYARD_ALTIN_REMNANTS_FIGHT);
   if (entrance == ALTIN_PEAK_HYDROS_STATUE_FROM_ALTIN_PEAK_FALLING_ROCKS ||
       entrance == 98) {
     if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION) == 0) {
@@ -2281,6 +2348,32 @@ static void AltinPeak_CelebrateHydrosVictory(void) {
   Import_ActorSetAnimation(ACTOR_IVAN, ANIM_NOD);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
   Event_WaitFrames(20);
+  // Mandatory aftermath: decide how to respond to the strangers' inquiry.
+  // The result informs Layana's report, but never blocks Lift.
+  if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) &&
+      !GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED)) {
+    Actor_FaceActor(ACTOR_IVAN, ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_IVAN, 0);
+    Event_SetMessageId(MsgWeyardCampaignHydrosIvan);
+    FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 10);
+    Actor_FaceActor(ACTOR_MIA, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardCampaignHydrosMia);
+    FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 10);
+    Actor_FaceActor(ACTOR_GARET, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardCampaignHydrosGaret);
+    FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 10);
+    Event_SetMessageId(MsgWeyardCampaignHydrosChoice);
+    Event_OpenMessage(ACTOR_IVAN, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED);
+      Event_SetMessageId(MsgWeyardCampaignHydrosShare);
+    } else {
+      GameFlag_Clear(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED);
+      Event_SetMessageId(MsgWeyardCampaignHydrosPrivate);
+    }
+    FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 10);
+    GameFlag_Set(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED);
+  }
   // Return the companions and save the completed Hydros battle.
   party = gAltinPeak_RejoinScript;
   Actor_SetScript(ACTOR_GARET, party);
@@ -2291,6 +2384,13 @@ static void AltinPeak_CelebrateHydrosVictory(void) {
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_INTERLACED_WIPE);
   GameFlag_Clear(FLAG_SHOW_AREA_NAME);
   gFieldWork->transitionFrames = 16;
+  if (!GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED) &&
+      gSaveBlock.sequenceResult == 1 &&
+      !GameFlag_Get(FLAG_ALTIN_PEAK_LIFTING_GEM) &&
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED)) {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_REMNANTS_PENDING);
+    Event_SetTriggers(sAltinPeak_RemnantsTriggers);
+  }
   GameFlag_Set(FLAG_HYDROS_STATUES_DEFEATED);
   Event_End();
 }
@@ -2864,6 +2964,7 @@ struct SceneEntrance gAltinPeak_HydrosStatueEntrances[] = {
     {ALTIN_PEAK_HYDROS_STATUE_FROM_ALTIN_PEAK_FALLING_ROCKS, CONDITION_ALWAYS, 88, 4, 424, FACING_SOUTH, 0, 0, 0, 448, 524, 0},
     {98, CONDITION_ALWAYS, 88, 4, 424, FACING_SOUTH, 0, 0, 0, 448, 524, 0},
     {ENTRANCE_AFTER_BATTLE, CONDITION_ALWAYS, 328, 0, 118, FACING_NORTH, 0, 0, 0, 448, 524, 0},
+    {ENTRANCE_AFTER_REMNANTS, CONDITION_ALWAYS, 328, 0, 118, FACING_NORTH, 0, 0, 0, 448, 524, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3193,6 +3294,17 @@ struct Trigger gAltinPeak_HydrosStatueTriggers[] = {
      EVENT(AltinPeak_StartHydrosBattle)},
     {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_ALTIN_PEAK_LIFTING_GEM,
      FIND_ITEM(ITEM_LIFTING_GEM)},
+    {TRIGGERS_END},
+};
+
+// Retain the original treasure actor and native full-bag handling. Only
+// the pending objective substitutes its interaction; the actual reward
+// returns to the unmodified vanilla chest handler after genuine victory.
+static struct Trigger sAltinPeak_RemnantsTriggers[] = {
+    {TRIGGER_STEP, 10, FLAG_HYDROS_STATUES_DEFEATED,
+     EVENT(AltinPeak_StartHydrosBattle)},
+    {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_ALTIN_PEAK_LIFTING_GEM,
+     EVENT(AltinPeak_ChallengeRemnants)},
     {TRIGGERS_END},
 };
 

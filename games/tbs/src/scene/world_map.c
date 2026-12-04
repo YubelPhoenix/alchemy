@@ -316,7 +316,8 @@ enum WorldMapActorId {
   /// Umbral Rift. It stands only after Colosso (FLAG_COLOSSO_OVER).
   ACTOR_RIFT_MONOLITH,
   ACTOR_TO_ALDERWATCH,
-  ACTOR_TO_NORTHROAD
+  ACTOR_TO_NORTHROAD,
+  ACTOR_TO_BLACKMERE
 };
 
 /// Where the Umbral Rift's monolith stands: open meadow east of Vale.
@@ -888,6 +889,17 @@ static void WorldMap_EnterNorthroad(void) {
     return;
   Sound_PlaySong(SE_MAP_EXIT);
   Import_EventSetExitRequest(WORLD_MAP_TO_NORTHROAD);
+}
+
+static void WorldMap_EnterBlackmere(void) {
+  struct Actor *icon;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
+      !GameFlag_Get(FLAG_BLACKMERE_PREVIEW)) return;
+  icon = Actor_Lookup(ACTOR_TO_BLACKMERE);
+  if (icon == NULL || icon->x.fixed != PIXELS(5530) ||
+      icon->z.fixed != PIXELS(1854)) return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_BLACKMERE);
 }
 
 static void WorldMap_EnterVault(void) {
@@ -3703,6 +3715,7 @@ struct SceneEntrance gWorldSceneEntrances[] = {
      -1, -1, -1, 0},
     {WORLD_MAP_FROM_ALDERWATCH, CONDITION_ALWAYS, 5960, 0, 1720, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_NORTHROAD, CONDITION_ALWAYS, 5848, 0, 304, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_BLACKMERE, CONDITION_ALWAYS, 5530, 0, 1902, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3842,6 +3855,7 @@ u32 gWorldMapExits[] = {
                ROCK_ROOMS_FROM_SUHALLA_GATE_CHECKPOINT),
     SCENE_EXIT(WORLD_MAP_TO_ALDERWATCH, Alderwatch, 1),
     SCENE_EXIT(WORLD_MAP_TO_NORTHROAD, NorthroadWaystation, 1),
+    SCENE_EXIT(WORLD_MAP_TO_BLACKMERE, Blackmere, 1),
     SCENE_EXITS_END,
 };
 
@@ -3970,6 +3984,8 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(5960), 0, PIXELS(1672), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_NORTHROAD, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         PIXELS(5848), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_BLACKMERE, IF_FLAG_SET(FLAG_BLACKMERE_PREVIEW), (s32)gWorldMapAlignToMapScript,
+        PIXELS(5530), 0, PIXELS(1854), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
     { ACTOR_GARET, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
@@ -4166,6 +4182,7 @@ struct Trigger gWorldTriggers[] = {
     { TRIGGER_RAISED, RAISED_STORM_TIME_UP, CONDITION_ALWAYS, EVENT(WorldMap_StormDropsParty) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_ALDERWATCH), CONDITION_ALWAYS, EVENT(WorldMap_EnterAlderwatch) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_NORTHROAD), CONDITION_ALWAYS, EVENT(WorldMap_EnterNorthroad) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_BLACKMERE), CONDITION_ALWAYS, EVENT(WorldMap_EnterBlackmere) },
     { TRIGGERS_END },
 };
 

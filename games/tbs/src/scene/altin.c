@@ -354,6 +354,32 @@ static void Altin_MeetEarlyPair(void) {
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
+  // Preserve the original encounter and extend the commander's inquiry.
+  GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
+  Event_SetMessageId(MsgWeyardCampaignHeartThreat);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_ALTIN, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_ALTIN, ACTOR_WEYARD_HEART_ALTIN, 0);
+  Event_SetMessageId(MsgWeyardCampaignMysteryRestraint);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Actor_SetAnimationAndWait(ACTOR_WEYARD_HEART_ALTIN, ANIM_NOD);
+  Actor_FaceActor(ACTOR_WEYARD_MYSTERY_ALTIN, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardCampaignMysteryInquiry);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Event_SetMessageId(MsgWeyardCampaignIsaacRefusal);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
+  Event_SetMessageId(MsgWeyardCampaignMysteryDeparture);
+  Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
+  Portrait_CloseWindow(0);
+  Portrait_CloseWindow(1);
   GameFlag_Set(FLAG_WEYARD_PAIR_EARLY);
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ALTIN, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_WEYARD_HEART_ALTIN, PIXELS(-64), PIXELS(-64));
@@ -1422,8 +1448,14 @@ static void Altin_TalkToWomanAfterDrain(void) {
   Event_SetMessageId(MsgAltinOnceTheMineOpensAgainWell);
   Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
   if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
-    Event_SetMessageId(MsgWeyardKegareXianAltin);
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
+        MsgWeyardAltinManifestAnonymous : MsgWeyardKegareXianAltin);
     Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+    if (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED) &&
+        !GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS)) {
+      Event_SetMessageId(MsgWeyardAltinManifestWitness);
+      Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
+    }
   }
   if (GameFlag_Get(FLAG_MIA_JOINED_PARTY) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) &&
@@ -1542,6 +1574,12 @@ static void Altin_ReplaceMedicine(void) {
     }
   }
   Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED) &&
+      GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED) &&
+      !GameFlag_Get(FLAG_DARK_KEGARE_MET)) {
+    Event_SetMessageId(MsgWeyardAltinRemnantsWitness);
+    Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  }
   Event_End();
 }
 

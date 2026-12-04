@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ALD-001-well-east-invisible-barrier",
+    "map": "Alderwatch_Exterior",
+    "cells": [
+      [
+        26,
+        18
+      ],
+      [
+        26,
+        20
+      ],
+      [
+        26,
+        21
+      ]
+    ],
+    "description": "Blocked cells with plain grass artwork on the east side of the central well / west of the east house (GPT Pass 271 repaired three cells; user-observed invisible wall).",
+    "evidence": "user report + GPT Pass 271 repair; static art/behavior mismatch (H6) - NOT yet natural-traversal certified"
+  },
+  {
+    "id": "ALD-002-central-house-path-barrier",
+    "map": "Alderwatch_Exterior",
+    "cells": [
+      [
+        19,
+        21
+      ],
+      [
+        19,
+        24
+      ]
+    ],
+    "description": "Blocked path cells immediately east of the central house; art and elevation unchanged by repair.",
+    "evidence": "Pass 277 native baseline blocked; Pass 278 diagnostic mGBA 8/8 crossing and adjacent wall controls passed; not continuous natural traversal."
+  }
+]

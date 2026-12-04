@@ -11,14 +11,27 @@
 #include "unit/overworld/event_commands.h"
 #include "sprite_ids.h"
 #include "ability_ids.h"
+#include "game.h"
+#include "item_ids.h"
 #include "text/msg_ids.h"
 #include "northroad_scene_tables.inc"
+#include "northroad_winter.inc"
 #include "northroad_services.inc"
 #define Scene_GetTriggers Northroad_GetGeneratedTriggers
+#define Scene_GetActorTemplates Northroad_GetGeneratedActorTemplates
 #include "northroad_dispatch.inc"
 #undef Scene_GetTriggers
+#undef Scene_GetActorTemplates
+const struct ActorTemplate *Scene_GetActorTemplates(void) {
+    if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeServiceActors;
+    if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadWinterActors;
+    return Northroad_GetGeneratedActorTemplates();
+}
 const struct Trigger *Scene_GetTriggers(void) {
     if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeServiceTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadWinterTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadWaystation)) return sNorthroadWinterExteriorTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeDeliveryTriggers;
     return Northroad_GetGeneratedTriggers();
 }
 

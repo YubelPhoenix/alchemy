@@ -1,0 +1,18 @@
+{
+ "map": "alderwatch/item_shop",
+ "start": {
+  "entrance": "1"
+ },
+ "entrances": {
+  "file": "games/tbs/src/scene/alderwatch_scene_tables.inc",
+  "array": "sAlderwatchItemShopEntrances"
+ },
+ "actors": {
+  "file": "games/tbs/src/scene/alderwatch_actor_tables.inc",
+  "array": "sAlderwatchItemShopActors"
+ },
+ "strict": true,
+ "min_area_cells": 2,
+ "intended_unreachable": [],
+ "note": "Generated from the scene/actor tables; edit intended_unreachable once an area is reviewed as decorative."
+}

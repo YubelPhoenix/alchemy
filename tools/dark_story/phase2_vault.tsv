@@ -44,14 +44,14 @@
 04913	message	You'll always have a bed\nhere in Vault. Always.{end_wait}
 04914	message	You say that now...\nbut you'll leave anyway.\nThey all do.{end_wait}
 04915	MsgVaultSmokeIsStillRisingFromMt	Smoke's still coming off\nAleph. I think it's not\ndone with us yet.{end_wait}
-04916	MsgVaultMasterHammetTheWealthyMerchantI	Hammet, the merchant...\nthey say he never made it\nto Kalay.{end_wait}
-04917	MsgVaultGreatCaughtThieves	Thank the gods you got\nthose thieves.{end_wait}
+04916	MsgVaultMasterHammetTheWealthyMerchantI	Master Hammet never made\nit home to Kalay, they say.{page_break}Catching the thieves\ndoesn't tell us what\nhappened to him.{end_wait}
+04917	MsgVaultGreatCaughtThieves	Thank you for catching\nthose thieves. We can\nstart putting things right.{end_wait}
 04918	MsgVaultTalkingAboutHammetsServantIvan	You mean {actor_name:3}, the\nservant? He went to Lunpa.\nAlone.{end_wait}
 04919	message	I see, {actor_name:3}... so\nHammet couldn't be saved.\nI'm sorry.{end_wait}
-04920	MsgVaultEruptionDevastatedRoads	The eruption wrecked the\nroads all over Angara.{page_break}When the southern bridge\nis mended, Kalay opens\nup again.{end_wait}
+04920	MsgVaultEruptionDevastatedRoads	The eruption damaged\nroads across Angara.{page_break}Until the southern bridge\nis repaired, the Goma\nRange is your way onward.{end_wait}
 04921	MsgVaultDidntGoLunpa	{actor_name:3} wouldn't go to\nLunpa alone. Would he?{end_wait}
 04922	message	Ha... I shouldn't have\nworried about {actor_name:3}.{page_break}When did he join you,\n{actor_name:1}?{end_wait}
-04923	MsgVaultEveryoneGratefulCaptured	Everyone's grateful you\ncaught the thieves.\nThey sleep easier now.{end_wait}
+04923	MsgVaultEveryoneGratefulCaptured	People are grateful you\ncaught those thieves.{page_break}At least we can sleep\na little easier tonight.{end_wait}
 04924	MsgVaultThoseMenCapturedTheyreIn	Those men you caught...\nthey're locked up now?{end_now}
 04925	message	Hasn't been used in\nyears, that jail. Feels\nwrong, somehow.{end_wait}
 04926	message	They're angry, saying\nawful things in there.\nIt's sad, really.{page_break}Maybe go talk to them.\nWhile you still can.{end_wait}
@@ -59,12 +59,12 @@
 04928	message	I wish more young people\nhad your sense of honor.\nThe world needs it.{end_wait}
 04929	message	So brave, and so humble.{page_break}Young ones should learn\nfrom you. Before the\nworld teaches them.{end_wait}
 04930	MsgVaultRuffRrruff2	Ruff!{pause_20_skippable} Rrruff...{end_wait}
-04931	MsgVaultYouveMadeOurTownPeacefulAt	You've brought peace to\nVault, at last...{page_break}I wish you'd stay.\nI don't want to be alone.{end_wait}
+04931	MsgVaultYouveMadeOurTownPeacefulAt	You caught the thieves.\nI thought that would be\nenough to stop the fear.{page_break}Why do I still listen\nfor footsteps at night?{end_wait}
 04932	MsgVaultNowMtAlephHasCalmedDown	Aleph's quieter now.\nI'm going up to the crater.\nI have to see it.{end_wait}
 04933	MsgVaultOfAllThePlacesWhyWould	Of all places... why'd\nHammet go to Lunpa?{page_break}I'll never understand\nrich people.{end_wait}
 04934	MsgVaultHowPunishPrisoners	How should we punish\nour prisoners?{page_break}Shame them in the\nsquare? Or something\nworse?{end_wait}
 04935	MsgVaultNobodyGetsIntoLunpaExceptFor	Nobody enters Lunpa but\nthieves and their victims.{page_break}Give up on Hammet.\nHe's gone.{end_wait}
-04936	MsgVaultWithRoadOutOnlyWay	With the road out, the\nonly way is the cave\nin the Goma Range.{end_wait}
+04936	MsgVaultWithRoadOutOnlyWay	The southern road is out.\nThe cave in the Goma Range\nis their way forward.{end_wait}
 04937	MsgVaultWhereDidIvanGoBy	Where did {actor_name:3} go\nall alone? I'm sick\nwith worry.{end_wait}
 04938	message	Wait. When did they\nmeet up with {actor_name:3}?{end_wait}
 04939	MsgVaultMustStrongerThanLookHave	You must be stronger\nthan you look. Catching\nthose thieves...{end_wait}
@@ -83,7 +83,7 @@
 07339	MsgVaultWarriorsWhoCaptured	You! You're the ones who\ncaught the thieves, aren't\nyou?{page_break}You came back to Vault.\nThank the gods.{end_wait}
 07340	MsgVaultYouveProbablyAlreadyHeardButThe	The bridge to Kalay is\nfixed. Not that anyone\ntravels in this rain.{end_wait}
 07341	MsgVaultIWonderWhatHappenedToHammet	I keep wondering what\nhappened to Hammet in\nLunpa...{end_wait}
-07342	MsgVaultRumorsThievesLunpa	Rumors say thieves from\nLunpa are running wild,{page_break}but we've ignored them.\nIt's easier that way.{page_break}Why have they gone so\nquiet lately? That scares\nme more.{end_wait}
+07342	MsgVaultRumorsThievesLunpa	Rumors say thieves from\nLunpa are running wild,\nbut we've ignored them.{page_break}It's easier that\nway. Why have they\ngone so quiet lately?{page_break}That scares me more.{end_wait}
 07343	MsgVaultTalkingMayorStrong	Oh, it's you. I was just\ntalking about you with\nthe mayor.{page_break}You're strong. Let the\nthieves come. They'll\nregret it.{page_break}They won't get past you.\nI hope.{end_wait}
 07344	MsgVaultVolcanoStaysCalm	It hasn't stopped raining\nsince the beacon lit.{page_break}The mountain is quiet,\nbut the sky isn't.{end_wait}
 07345	MsgVaultWarriorGuy	Hey, it's that warrior!{end_wait}
@@ -93,10 +93,10 @@
 07349	MsgVaultGuysCheckJail	Did you check the jail?\nYou'll want to see it.{end_now}
 07350	message	How did those thugs break\nout? The bars are solid.{page_break}Someone helped them.\nI don't like it.{end_wait}
 07351	message	The thieves broke out\nand got away.{page_break}After everything you did\nto catch them...{end_wait}
-07352	MsgVaultTheThievesEscapedButIThink	The thieves escaped.\nThe rain will wash\nout their tracks.{page_break}Perhaps it's all part\nof a plan we can't see.{end_wait}
+07352	MsgVaultTheThievesEscapedButIThink	The thieves escaped.\nThis rain will wash away\nany tracks they left.{page_break}We should have paid\ncloser attention to\nwho came and went.{end_wait}
 07353	message	Bow wow wow wow!!{end_wait}
 07354	MsgVaultICantBelieveTheyreHereWhat	You're here! Thank the\ngods. Perfect timing.{end_wait}
-07355	MsgVaultWhenThoseGuysFromKalayCame	The men from Kalay who\nfixed the bridge looked{page_break}worried. Like they\nwere afraid of something.{end_wait}
+07355	MsgVaultWhenThoseGuysFromKalayCame	The men from Kalay\nwho fixed the bridge\nlooked worried.{page_break}Like they were\nafraid of something.{end_wait}
 07356	MsgVaultYeahSomeWarriorsFromKalayCame	Warriors from Kalay came\nto Vault, asking after\nHammet.{page_break}Did something happen\nto him after all?{end_wait}
 07357	MsgVaultOnceDodonpaTook	Since Dodonpa took over,\nLunpa's outlaws are no\nbetter than thieves.{page_break}They're quiet for a\nreason. I'd bet on it.{end_wait}
 07358	MsgVaultThoseStupidThievesEscapedAndWe	Those fools escaped and\nwe don't know where.{page_break}They hate these kids for\ncatching them. I wonder\nif they'd...{end_wait}

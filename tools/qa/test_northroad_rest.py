@@ -146,7 +146,17 @@ int main(void) {
         self.assertIn('SPRITE_WOMAN_IN_GREEN_DRESS',generated.split('sNorthroadRefugeActors[]')[1].split('};')[0])
         normalize=lambda s: re.sub(r'\s+','',s).replace('ACTOR_FIRST_PLACED','8')
         expected=normalize(original).replace('MSGNO(MsgNorthroadHearthKeeperTalk)','EVENT(Northroad_TalkHearthkeeper)')
-        self.assertEqual(normalize(updated),expected)
+        # Original service and exit rows stay byte-for-byte equivalent; the only
+        # extension is the ordered guest branch set before the terminator.
+        extra = """{TRIGGER_TALK,NORTHROAD_SHELTERED_GUEST,IF_FLAG_SET(FLAG_WEYARD_NORTHROAD_ROAD_PACKS),MSGNO(MsgWeyardNorthroadGuestPacks)},
+        {TRIGGER_TALK,NORTHROAD_SHELTERED_GUEST,IF_FLAG_SET(FLAG_WEYARD_NORTHROAD_DECIDED),MSGNO(MsgWeyardNorthroadGuestReserve)},
+        {TRIGGER_TALK,NORTHROAD_SHELTERED_GUEST,CONDITION_ALWAYS,MSGNO(MsgWeyardNorthroadGuestWaiting)},
+        {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),NORTHROAD_SHELTERED_GUEST,CONDITION_ALWAYS,MSGNO(MsgWeyardNorthroadGuestThought)},"""
+        self.assertEqual(normalize(updated),expected.replace('{TRIGGERS_END},',normalize(extra)+'{TRIGGERS_END},'))
+        self.assertIn('#define NORTHROAD_SHELTERED_GUEST (ACTOR_FIRST_PLACED + 1)',service)
+        self.assertIn('if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeServiceActors;',overlay)
+        actors = service.split('sNorthroadRefugeServiceActors[]')[1].split('};')[0]
+        self.assertLess(actors.index('SPRITE_WOMAN_IN_GREEN_DRESS'),actors.index('SPRITE_WOMAN_IN_GREEN_HEADSCARF'))
         self.assertIn('if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeServiceTriggers;',overlay)
         self.assertIn('return Northroad_GetGeneratedTriggers();',overlay)
         body=function(service,'static void Northroad_TalkHearthkeeper(')

@@ -47,10 +47,10 @@
 06670	MsgAlpineCrossingLamaTempleMasterHamaWillBeVerySad	Master Hama worries\nabout your journey\nmore than she says.{end_wait}
 06671	MsgAlpineCrossingLamaTempleWithRevealYouWillFindOases	Your eyes may fail\nyou out there.\nTrust Reveal.{end_wait}
 06674	MsgMountainNorthAltinMineWestLama	North: Altin Mine. West:\nLama Temple.{end_wait}
-06686	MsgMountainAmTravelingAroundWorldSpread	I've been traveling from\nvillage to village. Most\npeople are kinder than{page_break}rumors make them sound.{end_wait}
-06687	MsgAlpineCrossingLamaTempleForSomeReasonThesePeopleGive	Those travelers have the\nsame strange feeling as\nMaster Hama. It's as if{page_break}someone is looking into my\nthoughts.{end_wait}
-06688	MsgAlpineCrossingLamaTempleWeMovedTheRocksNowPeople	The rocks are finally out\nof the way. At least\ntravelers can use the road{page_break}again.{end_wait}
-06689	MsgAlpineCrossingLamaTempleManyPeopleFromXianHelpedMove	People came all the way\nfrom Xian to help clear the\npath. They worked until{page_break}their hands were raw.{end_wait}
-06690	MsgAlpineCrossingLamaTempleWeClearedTheWayButWhat	The path is open, but there\nare still boulders here. Do\nwe have to move every last{page_break}one?{end_wait}
+06686	MsgMountainAmTravelingAroundWorldSpread	I've been traveling\nfrom village to village.{page_break}Most people are kinder than\nrumors make them sound.{end_wait}
+06687	MsgAlpineCrossingLamaTempleForSomeReasonThesePeopleGive	Those travelers have\nthe same strange\nfeeling as Master Hama.{page_break}It's as if someone is\nlooking into my thoughts.{end_wait}
+06688	MsgAlpineCrossingLamaTempleWeMovedTheRocksNowPeople	The rocks are finally\nout of the way.{page_break}At least travelers can\nuse the road again.{end_wait}
+06689	MsgAlpineCrossingLamaTempleManyPeopleFromXianHelpedMove	People came all the\nway from Xian to\nhelp clear the path.{page_break}They worked until\ntheir hands were raw.{end_wait}
+06690	MsgAlpineCrossingLamaTempleWeClearedTheWayButWhat	The path is open, but there\nare still boulders here.{page_break}Do we have to move\nevery last one?{end_wait}
 06691	MsgAlpineCrossingLamaTempleIAlmostHurtMyBackIt	I nearly threw my back out\nlifting those stones. Next\ntime, I'll train first.{end_wait}
 06606	message	Oh, I'm sorry...\nLet's go.{end_wait}

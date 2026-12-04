@@ -338,6 +338,98 @@ static void GondowanCave_ReadSoldierMind(void) {
   Event_ShowMessageAndWait(ACTOR_SECOND_SOLDIER, 0);
 }
 
+// Only a fresh post-Colosso audience arms this route investigation. The old
+// passage and old saves remain unchanged. Two independent observations and a
+// choice of where to send the only spare guard are required before departure.
+static s32 GondowanCave_DispatchPending(void) {
+  return GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING) &&
+      !GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT) &&
+      !GameFlag_Get(FLAG_BABI_LIGHTHOUSE_IODEM_ARRIVED);
+}
+static void GondowanCave_DispatchSay(s32 actor, s32 msg) {
+  Event_SetMessageId(msg);
+  Event_ShowMessageAndWait(actor, 0);
+}
+static void GondowanCave_DispatchTracks(void) {
+  Event_Start();
+  if (GondowanCave_DispatchPending()) {
+    GondowanCave_DispatchSay(ACTOR_SECOND_SOLDIER, MsgWeyardGondowanTracks);
+    GameFlag_Set(FLAG_WEYARD_GONDOWAN_TRACKS);
+  } else GondowanCave_DispatchSay(ACTOR_SECOND_SOLDIER,
+      MsgGondowanCaveWeHaventSeenAnybodyUnusualCrossing);
+  Event_End();
+}
+static void GondowanCave_DispatchTracksMind(void) {
+  Event_Start();
+  if (GondowanCave_DispatchPending()) {
+    GondowanCave_DispatchSay(ACTOR_SECOND_SOLDIER, MsgWeyardGondowanTracksMind);
+    GameFlag_Set(FLAG_WEYARD_GONDOWAN_TRACKS);
+  } else GondowanCave_DispatchSay(ACTOR_SECOND_SOLDIER,
+      MsgGondowanCaveItsALotOfStressBut);
+  Event_End();
+}
+static void GondowanCave_DispatchSeal(void) {
+  Event_Start();
+  if (GondowanCave_DispatchPending()) {
+    GondowanCave_DispatchSay(ACTOR_THIRD_SOLDIER, MsgWeyardGondowanSeal);
+    GameFlag_Set(FLAG_WEYARD_GONDOWAN_SEAL);
+  } else GondowanCave_DispatchSay(ACTOR_THIRD_SOLDIER,
+      MsgGondowanCaveEvenIfYouGoEastFrom);
+  Event_End();
+}
+static void GondowanCave_DispatchSealMind(void) {
+  Event_Start();
+  if (GondowanCave_DispatchPending()) {
+    GondowanCave_DispatchSay(ACTOR_THIRD_SOLDIER, MsgWeyardGondowanSealMind);
+    GameFlag_Set(FLAG_WEYARD_GONDOWAN_SEAL);
+  } else GondowanCave_DispatchSay(ACTOR_THIRD_SOLDIER,
+      MsgGondowanCaveEveryoneComesDownThisWayWhen);
+  Event_End();
+}
+static void GondowanCave_DispatchCaptain(void) {
+  Event_Start();
+  if (GondowanCave_DispatchPending()) {
+    if (!GameFlag_Get(FLAG_WEYARD_GONDOWAN_TRACKS) ||
+        !GameFlag_Get(FLAG_WEYARD_GONDOWAN_SEAL)) {
+      GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanInquiry);
+    } else {
+      GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanRoute);
+      Event_SetMessageId(MsgWeyardGondowanRouteChoice);
+      FieldMessage_ShowAtActor(ACTOR_FIRST_SOLDIER, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        GameFlag_Set(FLAG_WEYARD_GONDOWAN_WARN_NORTH);
+        GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanNorth);
+      } else {
+        GameFlag_Clear(FLAG_WEYARD_GONDOWAN_WARN_NORTH);
+        GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardGondowanSouth);
+      }
+      GameFlag_Set(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT);
+      GameFlag_Clear(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING);
+    }
+  } else if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
+    GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER,
+        GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH) ?
+          MsgWeyardGondowanNorth : MsgWeyardGondowanSouth);
+  } else GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER,
+      MsgGondowanCaveWhyWouldIodemChooseToWait);
+  Event_End();
+}
+// Block only the southbound crossing during the freshly armed investigation.
+// A player can still walk north to Tolbi or return and try again.
+static void GondowanCave_DispatchGate(void) {
+  Event_Start();
+  if (GondowanCave_DispatchPending()) {
+    GondowanCave_DispatchSay(ACTOR_PARTY_LEADER, MsgWeyardGondowanReturn);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 152, 440);
+  } else {
+    Import_EventSetExitRequest(GONDOWAN_PASSAGE_TO_WORLD_MAP_SOUTH);
+    Event_FinishScreenTransition();
+    Event_WaitTransitionFrames();
+  }
+  Event_End();
+}
+
 /// Leaving GondowanCave by GONDOWAN_CAVE_TO_WORLD_MAP_EAST (exit 1),
 /// out to the World Map. With FLAG_SCENE_TEMP_04 set, which nothing in the
 /// game sets, three unnamed flags and the pillar's are first put into one
@@ -700,16 +792,17 @@ struct Trigger gGondowanPassageTriggers[] = {
 
 struct Trigger gGondowanPassageTriggersWithIodem[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, GONDOWAN_PASSAGE_TO_WORLD_MAP_NORTH },
+    { TRIGGER_STEP, 2, IF_FLAG_SET(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING), EVENT(GondowanCave_DispatchGate) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, GONDOWAN_PASSAGE_TO_WORLD_MAP_SOUTH },
     { TRIGGER_STEP, 10, CONDITION_ALWAYS, EVENT(GondowanCave_IodemAsksWhyTurningBack) },
     { TRIGGER_STEP, 11, FLAG_IODEM_FOLLOWING_PARTY, EVENT(GondowanCave_IodemRejoins) },
-    { TRIGGER_TALK, ACTOR_FIRST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgGondowanCaveWhyWouldIodemChooseToWait) },
-    { TRIGGER_TALK, ACTOR_SECOND_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgGondowanCaveWeHaventSeenAnybodyUnusualCrossing) },
-    { TRIGGER_TALK, ACTOR_THIRD_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgGondowanCaveEvenIfYouGoEastFrom) },
+    { TRIGGER_TALK, ACTOR_FIRST_SOLDIER, CONDITION_ALWAYS, EVENT(GondowanCave_DispatchCaptain) },
+    { TRIGGER_TALK, ACTOR_SECOND_SOLDIER, CONDITION_ALWAYS, EVENT(GondowanCave_DispatchTracks) },
+    { TRIGGER_TALK, ACTOR_THIRD_SOLDIER, CONDITION_ALWAYS, EVENT(GondowanCave_DispatchSeal) },
     { TRIGGER_TALK, ACTOR_IODEM, CONDITION_ALWAYS, EVENT(GondowanCave_IodemRejoins) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FIRST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgGondowanCaveIodemIsGoingToBabiLighthouse) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SECOND_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgGondowanCaveItsALotOfStressBut) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_THIRD_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgGondowanCaveEveryoneComesDownThisWayWhen) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SECOND_SOLDIER, CONDITION_ALWAYS, EVENT(GondowanCave_DispatchTracksMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_THIRD_SOLDIER, CONDITION_ALWAYS, EVENT(GondowanCave_DispatchSealMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_IODEM, CONDITION_ALWAYS, MSGNO(MsgGondowanCaveWeHaveToHeadForThe) },
     { EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_GONDOWAN_CAVE_APPLE, FIND_ITEM(ITEM_APPLE) },
     { EXAMINE_TRIGGER(EXAMINE_CHEST), 101, FLAG_GONDOWAN_CAVE_LUCKY_MEDAL, FIND_ITEM(ITEM_LUCKY_MEDAL) },

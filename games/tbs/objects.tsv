@@ -670,6 +670,12 @@ main	rom_tail_02	games/tbs/src/map/map_editor_northroadwaystation/map
 main	rom_tail_02	games/tbs/src/map/map_editor_northroadrefuge/map
 main	rom_tail_02	games/tbs/src/map/map_editor_northroadstorehouse/map
 main	rom_tail_02	games/tbs/src/map/map_editor_northroadhome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_gaolintake/map
+main	rom_tail_02	games/tbs/src/map/map_editor_gaolward/map
+main	rom_tail_02	games/tbs/src/map/map_editor_blackmere/map
+main	rom_tail_02	games/tbs/src/map/map_editor_blackmeredepot/map
+main	rom_tail_02	games/tbs/src/map/map_editor_gaolarchive/map
+main	rom_tail_02	games/tbs/src/map/map_editor_blackmerehome/map
 main	rom_tail_03	games/tbs/src/graphics/sprite/sprites	.rodata.c
 main	rom_tail_03	games/tbs/src/field/atropos_aura_data	.rodata
 36f	text	games/tbs/src/menu/entry/title
@@ -1068,3 +1074,6 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 44f	text	games/tbs/src/scene/entry/northroad
 44f	text	games/tbs/src/scene/northroad
 44f	text	games/tbs/src/scene/import/northroad
+468	text	games/tbs/src/scene/entry/gaol
+468	text	games/tbs/src/scene/gaol
+468	text	games/tbs/src/scene/import/gaol

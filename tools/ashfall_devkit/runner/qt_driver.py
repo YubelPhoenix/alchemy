@@ -34,6 +34,17 @@ class X:
         self.tst.XTestFakeKeyEvent(self.dpy, kc, 1, 0); self.x11.XSync(self.dpy, 0); time.sleep(hold)
         self.tst.XTestFakeKeyEvent(self.dpy, kc, 0, 0); self.x11.XSync(self.dpy, 0)
 
+    def simultaneous(self, names, hold=0.15):
+        """Ordinary XTest key events, pressed together (e.g. two D-pad axes)."""
+        codes = [self.x11.XKeysymToKeycode(self.dpy, self.x11.XStringToKeysym(n.encode())) for n in names]
+        if not codes or any(not c for c in codes) or len(set(codes)) != len(codes): raise ValueError(f'invalid key combination {names}')
+        for c in codes: self.tst.XTestFakeKeyEvent(self.dpy, c, 1, 0)
+        self.x11.XSync(self.dpy, 0)
+        try: time.sleep(hold)
+        finally:
+            for c in reversed(codes): self.tst.XTestFakeKeyEvent(self.dpy, c, 0, 0)
+            self.x11.XSync(self.dpy, 0)
+
     def chord(self, mod, name, hold=0.15):
         mk = self.x11.XKeysymToKeycode(self.dpy, self.x11.XStringToKeysym(mod.encode()))
         self.tst.XTestFakeKeyEvent(self.dpy, mk, 1, 0); self.x11.XSync(self.dpy, 0); time.sleep(0.05)
@@ -66,28 +77,58 @@ class Gdb:
             except OSError: time.sleep(0.5)
         else: raise ConnectionError(f'no GDB stub on port {port}')
         self.s.settimeout(timeout)
+        self._rx = b''
+        self._running = False
         self._cmd('?')
 
     @staticmethod
     def _sum(b): return sum(b) & 0xff
 
-    def _cmd(self, c: str) -> str:
-        b = c.encode(); self.s.sendall(b'$' + b + b'#' + f'{self._sum(b):02x}'.encode())
-        buf = b''
+    def _packet(self):
+        """Consume exactly one checksummed RSP frame; keep coalesced frames.
+
+        ACK bytes and debugger stop notifications are not memory replies.
+        Never silently accept a short or malformed memory read.
+        """
         while True:
+            start = self._rx.find(b'$')
+            if start >= 0:
+                end = self._rx.find(b'#', start + 1)
+                if end >= 0 and len(self._rx) >= end + 3:
+                    body = self._rx[start + 1:end]
+                    checksum = self._rx[end + 1:end + 3]
+                    self._rx = self._rx[end + 3:]
+                    if checksum.lower() != f'{self._sum(body):02x}'.encode():
+                        self.s.sendall(b'-')
+                        continue
+                    self.s.sendall(b'+')
+                    return body.decode('ascii')
+            else:
+                self._rx = b''  # standalone +/- ACKs
             ch = self.s.recv(4096)
             if not ch: raise ConnectionError('gdb stub closed')
-            buf += ch
-            if b'#' in buf and buf.index(b'#') + 2 < len(buf) + 0 or (b'#' in buf and len(buf) - buf.index(b'#') >= 3): break
-        self.s.sendall(b'+')
-        body = buf[buf.index(b'$') + 1:buf.index(b'#')].decode(errors='replace')
-        return body
+            self._rx += ch
+
+    @staticmethod
+    def _stop_reply(body):
+        return len(body) >= 3 and body[0] in 'STWX' and all(c in '0123456789abcdefABCDEF' for c in body[1:3])
+
+    def _cmd(self, c: str) -> str:
+        b = c.encode(); self.s.sendall(b'$' + b + b'#' + f'{self._sum(b):02x}'.encode())
+        for _ in range(8):
+            body = self._packet()
+            if c != '?' and self._stop_reply(body):
+                continue  # delayed interrupt response, not the command reply
+            return body
+        raise IOError(f'gdb {c}: too many unsolicited stop replies')
 
     def read(self, addr: int, n: int) -> bytes:
         out = b''
         while n > 0:
             k = min(n, 0x200); r = self._cmd(f'm{addr:x},{k:x}')
             if r.startswith('E'): raise IOError(f'gdb read {addr:#x}+{k} failed: {r}')
+            if len(r) != 2 * k or any(c not in '0123456789abcdefABCDEF' for c in r):
+                raise IOError(f'gdb read {addr:#x}+{k}: invalid response {r[:80]!r}')
             out += bytes.fromhex(r); addr += k; n -= k
         return out
 
@@ -95,12 +136,19 @@ class Gdb:
         r = bytes.fromhex(self._cmd('g')); return {f'r{i}': int.from_bytes(r[i * 4:i * 4 + 4], 'little') for i in range(len(r) // 4)}
 
     def resume(self):
-        self.s.sendall(b'$c#63')
+        if not self._running:
+            self.s.sendall(b'$c#63')
+            self._running = True
 
     def halt(self):
-        self.s.sendall(b'\x03'); time.sleep(0.05)
-        try: self.s.recv(4096)
-        except OSError: pass
+        if not self._running: return
+        self.s.sendall(b'\x03')
+        for _ in range(8):
+            body = self._packet()
+            if self._stop_reply(body):
+                self._running = False
+                return
+        raise IOError('gdb interrupt did not return a stop notification')
 
     def write(self, addr, data: bytes, allow=False):
         if not allow: raise PermissionError('memory writes are disabled (natural-play QA must not inject state)')
@@ -165,6 +213,9 @@ class Session:
 
     def press(self, name, wait=0.5, hold=0.12):
         self.x.key(KEYS.get(name.upper(), name), hold); time.sleep(wait)
+
+    def press_combo(self, names, wait=0.5, hold=0.12):
+        self.x.simultaneous([KEYS.get(n.upper(), n) for n in names], hold); time.sleep(wait)
 
     def save_state(self, n=1):
         """mGBA default binding Shift+F<n> (diagnostic checkpoint; label evidence accordingly)."""

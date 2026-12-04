@@ -2,6 +2,7 @@
  * dialogue must be assigned through the reconciled source registry. */
 #include "sprite_ids.h"
 #include "text/msg_ids.h"
+#include "item_ids.h"
 #ifndef SURVEY_WINCH_RELEASED_FLAG
 #error Supply allocator-verified winch release flag.
 #endif
@@ -13,7 +14,7 @@
 #endif
 #include "survey_winch_event.inc"
 enum { SURVEY_ACTOR_CART=ACTOR_FIRST_PLACED, SURVEY_ACTOR_CRATES, SURVEY_ACTOR_SUPPLY, SURVEY_ACTOR_NOTICE, SURVEY_ACTOR_RETURNED_WORKER };
-enum { SURVEY_EXAMINE_RELEASE=50, SURVEY_EXAMINE_WINCH=51 };
+enum { SURVEY_EXAMINE_RELEASE=50, SURVEY_EXAMINE_WINCH=51, SURVEY_EXCAVATION_CACHE=101 };
 static const struct SurveyWinchConfig sSurveyWinch={
  (s32)&SceneId_SurveyCavernExcavation, SURVEY_WINCH_RELEASED_FLAG, SURVEY_WINCH_OPEN_FLAG,
  MsgSurveyWinchInstructions, MsgSurveyWinchRelease, MsgSurveyWinchReleased,
@@ -22,7 +23,14 @@ static const struct SurveyWinchConfig sSurveyWinch={
 };
 static void SurveyExcavation_Release(void){SurveyWinch_Release(&sSurveyWinch);}
 static void SurveyExcavation_Operate(void){SurveyWinch_Operate(&sSurveyWinch);}
-static void SurveyExcavation_Supplies(void){SurveyWinch_ReadSupplies(&sSurveyWinch);}
+static void SurveyExcavation_Supplies(void){
+ if (!SurveyWinch_ConfigValid(&sSurveyWinch)) return;
+ Event_Start();
+ FieldMessage_Show(sSurveyWinch.instructionsMsg,1);
+ if (!GameFlag_Get(FLAG_SURVEY_WINCH_CACHE_TAKEN))
+   FieldMessage_Show(MsgWeyardSurveyCacheNote,1);
+ Event_End();
+}
 /* The notice is a neutral survey record, not proof of Heart's visit.
  * Only an Isaac who witnessed the tunnel search can connect the evidence.
  * Reading records the discovery, independently of Heart and the boss. */
@@ -90,6 +98,7 @@ static const struct Trigger sSurveyExcavationTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),SURVEY_EXAMINE_RELEASE,CONDITION_ALWAYS,EVENT(SurveyExcavation_Release)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),SURVEY_EXAMINE_WINCH,CONDITION_ALWAYS,EVENT(SurveyExcavation_Operate)},
  {TRIGGER_TALK,SURVEY_ACTOR_SUPPLY,CONDITION_ALWAYS,EVENT(SurveyExcavation_Supplies)},
+ {EXAMINE_TRIGGER(EXAMINE_CHEST),SURVEY_EXCAVATION_CACHE,FLAG_SURVEY_WINCH_CACHE_TAKEN,FIND_ITEM(ITEM_PSY_CRYSTAL)},
  {TRIGGER_TALK,SURVEY_ACTOR_NOTICE,IF_FLAG_SET(SURVEY_WINCH_OPEN_FLAG),EVENT(SurveyExcavation_Notice)},
  {TRIGGER_TALK,SURVEY_ACTOR_CRATES,IF_FLAG_SET(FLAG_SURVEY_GUARDIAN_REPORTED),EVENT(SurveyExcavation_SearchTools)},
  {TRIGGER_TALK,SURVEY_ACTOR_RETURNED_WORKER,IF_FLAG_SET(FLAG_SURVEY_GUARDIAN_REPORTED),EVENT(SurveyExcavation_TalkWorker)},

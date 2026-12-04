@@ -109,7 +109,9 @@ enum InteriorActorId {
   ACTOR_ARMOR_COUNTER,
   /// ★ Named from what the player sees: the counter before the item merchant
   /// (its render)
-  ACTOR_ITEM_COUNTER
+  ACTOR_ITEM_COUNTER,
+  ACTOR_RELIEF_LEDGER,
+  ACTOR_RELIEF_STEWARD
 };
 
 /// Lunpa's shops, as Shop_Run numbers them.

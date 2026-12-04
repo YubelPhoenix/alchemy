@@ -14,4 +14,11 @@
 #define FORMATION_SURVEY_GOLEM 396
 /* Pass 154 early optional barricade ambush; no existing formation changes. */
 #define FORMATION_ASH_BARRICADE_AMBUSH 397
+/* Altin guardian remnants: scripted candidate only. */
+#define FORMATION_ALTIN_REMNANTS 398
+#define FORMATION_LAMAKAN_TRAIL_GUARD 399
+#define FORMATION_GOMA_BRIDGE_GUARD 400
+#define FORMATION_SURVEY_ALCOVE 401
+#define FORMATION_TRET_ROOT_DEFENSE 402
+#define FORMATION_ALTIN_FLOOD_GUARD 403
 #endif

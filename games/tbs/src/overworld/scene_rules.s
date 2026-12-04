@@ -170,6 +170,8 @@ gScene_MusicRules:
 	area_music 0x47, -1, -1, 12
 	@ Alderwatch — A Home Beyond Reach IV (area includes all eight village scenes).
 	area_music 0x48, -1, -1, 16
+	@ Blackmere preview uses the existing town cue pending music selection.
+	area_music 0x49, -1, -1, 2
 	.2byte -1, -1, -1, 0	@ end
 
 	.global gArea_NameRules
@@ -307,6 +309,8 @@ gArea_NameRules:
 	.ifdef TBS_EDITION_EN
 	@ MsgAlderwatchAreaLabel (11320) minus MsgDebugEntryName (2459).
 	area_name 0x48, -1, 8861
+	@ MsgBlackmereAreaLabel (12201) minus MsgDebugEntryName (2459).
+	area_name 0x49, -1, 9742
 	.endif
 	.2byte -1, -1	@ end
 	.4byte -1

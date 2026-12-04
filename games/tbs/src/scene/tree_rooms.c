@@ -768,6 +768,15 @@ static void TreeRooms_PlayPostBattleConversation(void) {
   Actor_RunScriptAndWait(ACTOR_IVAN, actions);
   Event_WaitFrames(20);
   Actor_GetById(ACTOR_PARTY_LEADER)->priorityFlags |= ACTOR_PRIORITY_AUTOMATIC;
+  if (!GameFlag_Get(FLAG_TRET_DEFEATED) &&
+      !GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
+    GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_PENDING);
+    GameFlag_Clear(FLAG_WEYARD_TRET_LAUREL_HEARD);
+    GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_HEARD);
+    GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_FIGHT);
+    Event_SetMessageId(MsgWeyardTretConsultLaurel);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
   GameFlag_Set(FLAG_TRET_DEFEATED);
   Task_AddFrame(TretPalette_UpdateMapTint, TASK_PASS_FRAME);
   Event_End();

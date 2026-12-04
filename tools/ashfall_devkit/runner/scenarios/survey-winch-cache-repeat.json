@@ -1,0 +1,74 @@
+{
+  "name": "survey-winch-cache-repeat",
+  "note": "Diagnostic previously collected chest, empty Isaac bag. Native opened sprite and empty result; does not establish save persistence.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 2,
+    "xz": [
+      280,
+      188
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f",
+      "0xa50",
+      "0xa76"
+    ],
+    "clear": [
+      "0xa52",
+      "0xa53"
+    ],
+    "clear_inventory": true
+  },
+  "requires_symbols": [
+    "MsgWeyardSurveyCacheNote"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa76": 1,
+          "0xa50": 1,
+          "0xa52": 0,
+          "0xa53": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.55,
+      "wait": 0.5
+    },
+    {
+      "shot": "opened-chest"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.4
+    },
+    {
+      "shot": "repeat-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.4
+    },
+    {
+      "shot": "empty-message"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa76": 1,
+          "0xa52": 0,
+          "0xa53": 0
+        }
+      }
+    }
+  ]
+}

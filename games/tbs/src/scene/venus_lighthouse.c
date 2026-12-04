@@ -121,6 +121,7 @@
 #include "scene.h"
 #include "flags.h"
 #include "songs.h"
+#include "heart_campaign.h"
 #include "audio_engine_symbols.h"
 #include "item_ids.h"
 #include "fixed_math.h"
@@ -2739,9 +2740,13 @@ static void VenusLighthouse_IsaacAnswers(void) {
 /// Talking starts her optional duel; defeat returns to the last Sanctum.
 static void VenusLighthouse_TalkToMysteryLeader(void) {
   s32 othersKnown;
+  s16 oldSpecial, oldMusic;
   if (gSaveBlock.sceneId != (s32)&SceneId_VenusLighthouseEntry ||
       GameFlag_Get(FLAG_COLOSSO_OVER) == 0 ||
-      GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0)
+      GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0 ||
+      GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE))
     return;
   Event_Start();
   // The Rift and the solo duel are independently optional.
@@ -2791,10 +2796,35 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
   else
     Event_SetMessageId(MsgDarkMysteryIsaacUnknown);
   VenusLighthouse_IsaacAnswers();
+  // Only a public warning can be raised here; she cannot know a private choice.
+  if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED) &&
+      GameFlag_Get(FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED)) {
+    Event_SetMessageId(MsgWeyardMysteryPatrolIsaac);
+    VenusLighthouse_IsaacAnswers();
+    Event_SetMessageId(MsgWeyardMysteryPatrolReply);
+    VenusLighthouse_MysterySays();
+  }
+  if (GameFlag_Get(FLAG_WEYARD_GATE_WARNING_RECORDED)) {
+    Event_SetMessageId(MsgWeyardMysteryGateWarningIsaac);
+    VenusLighthouse_IsaacAnswers();
+    Event_SetMessageId(MsgWeyardMysteryGateWarningReply);
+    VenusLighthouse_MysterySays();
+  }
   Event_SetMessageId(MsgDarkMystery12);
   VenusLighthouse_MysterySays();
   VenusLighthouse_IsaacAnswers();
   VenusLighthouse_MysterySays();
+  // Confirm the battle request before displaying the bind or benching allies.
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 6);
+  if (gFieldWork->encounter != FORMATION_MYSTERY_CAMPAIGN) {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    Event_End();
+    return;
+  }
   // Her bind: a thunderclap, the whole screen white and a jolt, then the
   // white fades and the shake settles. Garet, Ivan and Mia are not on the
   // map (only the leader walks the field); their lines say what she did, and
@@ -2830,7 +2860,6 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
                                   VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE);
   Event_SetDefeatDestination(-1, -1);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
-  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 6);
   // Keep her dedicated battle theme through the scripted party arrivals.
   gSaveBlock.battleMusic = MUS_ASHFALL_MYSTERY;
   Event_End();

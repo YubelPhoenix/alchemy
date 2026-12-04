@@ -42,14 +42,19 @@ def allocate_values(repo, name, n):
         else: die('could not find a flag outside reserved/retired values')
     return got
 def wrap(text, width=27, rows=3):
-    if r'\n' in text or '{' in text: return text            # author-formatted: leave as is (fit lint still checks it)
-    lines, cur = [], ''
-    for w in text.split():
-        if len(w) > width: die(f'word wider than {width} columns: {w}')
-        if len(cur) + (1 if cur else 0) + len(w) <= width: cur = (cur + ' ' + w) if cur else w
-        else: lines.append(cur); cur = w
-    if cur: lines.append(cur)
-    return '{page_break}'.join(r'\n'.join(lines[i:i + rows]) for i in range(0, len(lines), rows))
+    from dialogue_pagination import END, issues, paginate, plain_body
+    # Preserve authored line/page breaks and special controls; refuse dangling
+    # fragments in plain manually formatted prose rather than silently reflowing.
+    if r'\n' in text or '{page_break}' in text or plain_body(text) is None:
+        if any(kind == 'short_continuation' for _, kind in issues(text)):
+            die('author-formatted dialogue has a short continuation page; reflow at a sentence or clause boundary')
+        return text
+    ending = END.search(text)
+    try: result = paginate(plain_body(text), width, rows) + (ending[0] if ending else '')
+    except ValueError as exc: die(str(exc))
+    if any(kind == 'short_continuation' for _, kind in issues(result)):
+        die('automatic pagination left a short continuation page; author review required')
+    return result
 ITEM = re.compile(r'^ITEM_[A-Z0-9_]+$'); KEY = re.compile(r'^[a-z][a-z0-9_]*$')
 STEPS = {'say', 'say_leader', 'ask', 'if', 'set', 'clear', 'give_coins', 'take_coins', 'give_item', 'take_item'}
 def check_ops(ops, cfg, where):
@@ -116,7 +121,7 @@ class Gen:
         for k, text in s.cfg['messages'].items():
             nm = f'Msg{s.P}{pascal(k)}'
             if nm in ctxs: die(f'message name already exists: {nm}')
-            end = '{end_now}' if k in s.asks else '{end_wait}'; body = wrap(text) if not re.search(r'\{end_(wait|now|keep)\}', text) else text
+            end = '{end_now}' if k in s.asks else '{end_wait}'; body = wrap(text)
             if not re.search(r'\{end_(wait|now|keep)\}', body): body += end
             s.msgname[k] = nm; s.msgs[k] = nxt; out += f'\nmsgctxt "{nm}"\nmsgid "{nxt:05d}"\nmsgstr "{body.replace(chr(34), chr(92) + chr(34))}"\n'; nxt += 1
         s.write('games/tbs/text/en.po', po.rstrip('\n') + '\n' + out)

@@ -1640,6 +1640,42 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
+    // 398: a Living Statue and a Calamar, guarding the Lifting Gem.
+    {
+        .memberIds = {122, 55},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 1},
+    },
+    // 399: desert scavengers guarding the exposed trail (scripted only).
+    {
+        .memberIds = {130, 37},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 1},
+    },
+    // 400: cave vermin, bat and wild mushroom at the eastern bridge.
+    {
+        .memberIds = {2, 5, 8},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
+    },
+    // 401: a Cave Troll and two Calamar in the Survey Cavern alcove.
+    {
+        .memberIds = {40, 55},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
+    // 402: fixed Gnome pair and Mauler for Tret's weakened roots.
+    {
+        .memberIds = {45, 51},
+        .minimumCounts = {2, 1},
+        .maximumCounts = {2, 1},
+    },
+    // 403: third water beast with a Calamar in the flooded gallery.
+    {
+        .memberIds = {122, 55},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

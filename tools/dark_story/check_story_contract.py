@@ -250,11 +250,21 @@ def check_flags_and_quest_order() -> None:
             "Kegare must use Mia's exact approved portrait")
     # Kegare has an independent actor ID; never fall back to the default male voice.
     speakers = read("games/tbs/src/overworld/fxdata.c")
-    require(re.search(r"\{95,\s*12,\s*0x00\}", speakers) is not None and
-            re.search(r"\{3,\s*12,\s*0x00\}", speakers) is not None and
-            "gSpeakerDefinitions[134]" in speakers and
-            "definitionIndex > 0x84" in read("games/tbs/src/overworld/overworld/speakers.c"),
-            "Kegare must resolve to Mia\'s native female voice")
+    # Voice tables are now sentinel-terminated, not fixed at 134 rows.
+    table = re.search(r"gSpeakerDefinitions\[\]\s*=\s*\{(.*?)\n\};", speakers, re.S)
+    require(table is not None, "Missing sentinel-terminated speaker table")
+    rows = re.findall(r"\{([^{}]+)\}", re.sub(r"//[^\n]*", "", table.group(1)))
+    ids = [row.split(",", 1)[0].strip().lower() for row in rows]
+    require(bool(ids) and ids[-1] == "0xffff" and ids.count("0xffff") == 1,
+            "Speaker fallback must occur once, at the end of the table")
+    require(len(ids) == len(set(ids)), "Speaker table contains duplicate source IDs")
+    for sprite in (3, 5, 95):
+        require(any(re.fullmatch(rf"\s*{sprite},\s*12,\s*0x00\s*", row) for row in rows),
+                f"Sprite {sprite} must use the native young-female voice")
+    lookup = read("games/tbs/src/overworld/overworld/speakers.c")
+    require(re.search(r"while\s*\(entry->id != id && entry->id != 0xffff\)\s*\{\s*entry\+\+;\s*\}\s*return entry;", lookup) is not None
+            and "entry = gSpeakerDefinitions" in lookup,
+            "Speaker lookup must walk from the first row and stop at match or sentinel")
     portraits = read("games/tbs/src/window/window/messages.c")
     require("if (value == SPRITE_KEGARE)" in portraits and "return 128 + 55;" in portraits,
             "Kegare's independent sprite must select icon 71")

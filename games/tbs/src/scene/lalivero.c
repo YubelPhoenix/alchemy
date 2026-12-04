@@ -334,6 +334,13 @@ static void Lalivero_TalkToAshJenna(void) {
     Event_SetMessageId(MsgWeyardAshMedicineAnswer);
     Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
   }
+  // The barricade letter is physical evidence; never assume Isaac found it.
+  if (GameFlag_Get(FLAG_WEYARD_ASH_CACHE_FOUND)) {
+    Event_SetMessageId(MsgWeyardAshLetterRecall);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshLetterReply);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
+  }
   // Only recall the false lead if Isaac actually witnessed it in Tolbi.
   if (GameFlag_Get(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD)) {
     Event_SetMessageId(MsgWeyardAshLeadConsequenceIsaac);
@@ -348,6 +355,15 @@ static void Lalivero_TalkToAshJenna(void) {
     Event_SetMessageId(MsgWeyardAshReliefJenna);
     Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
     Event_SetMessageId(MsgWeyardAshReliefAnswer);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  }
+  // A separate act of aid: even if Isaac never fought at the gate.
+  if (GameFlag_Get(FLAG_WEYARD_GATE_PLY_AID)) {
+    Event_SetMessageId(MsgWeyardAshGatePlyIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshGatePlyAnswer);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
+    Event_SetMessageId(MsgWeyardAshGatePlyResolve);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   }
   Event_SetMessageId(MsgDarkLaliveroAshJenna);
@@ -660,6 +676,15 @@ static void Lalivero_WatchWoundedSoldiers(void) {
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(30);
+  // Cross-check the Suhalla testimony with Iodem before he rejoins.
+  // The earlier soldier did not identify the attackers. Do not equate
+  // the two accounts or change the original route on legacy saves.
+  if (GameFlag_Get(FLAG_WEYARD_GATE_WARNING_RECORDED)) {
+    Event_SetMessageId(MsgWeyardLaliveroGateReport);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardLaliveroGateIodem);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+  }
   // Iodem walks back into the leader.
   Actor_SetSpeed(ACTOR_IODEM, 0x13333, 0x9999);
   Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
@@ -1102,10 +1127,25 @@ static void Lalivero_SarahReunionReport(void) {
 
 static void Lalivero_TalkToSarah(void) {
   Event_Start();
+  // Late delivery remains possible if Isaac already sparred in Tolbi.
+  if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED) &&
+      GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahRouteReport);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahRouteResponse);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahRoutePlan);
+    GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
+  }
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroGreet);
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroHome);
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
   Lalivero_SarahReunionReport();
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatNotice);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatReply);
+    if (GameFlag_Get(FLAG_WEYARD_KALAY_LIST_PRIVACY))
+      SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahPrivateNotices);
+  }
   if (GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF)) {
     SARAH_ISAAC_SAYS(MsgWeyardSarahReliefIsaac);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahReliefAnswer);
@@ -1294,6 +1334,12 @@ static void Lalivero_TalkToKegare(void) {
     Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
     Event_SetMessageId(MsgWeyardKegareMedicineAnswer);
     Event_ShowMessageThenWait(actor, 0, 20);
+    if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
+      Event_SetMessageId(MsgWeyardKegareMinerMia);
+      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+      Event_SetMessageId(MsgWeyardKegareMinerAnswer);
+      Event_ShowMessageThenWait(actor, 0, 20);
+    }
     // Restitution is optional; Mia cannot claim to have donated if she did not.
     if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
       Event_SetMessageId(MsgWeyardKegareRestitutionMia);
@@ -1301,6 +1347,14 @@ static void Lalivero_TalkToKegare(void) {
       Event_SetMessageId(MsgWeyardKegareRestitutionAnswer);
       Event_ShowMessageThenWait(actor, 0, 20);
     }
+  }
+  if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) &&
+      GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
+        MsgWeyardKegareManifestMia : MsgWeyardKegareManifestNamed);
+    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_SetMessageId(MsgWeyardKegareManifestAnswer);
+    Event_ShowMessageThenWait(actor, 0, 20);
   }
   Event_SetMessageId(MsgDarkKegareMiaRefutes);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);

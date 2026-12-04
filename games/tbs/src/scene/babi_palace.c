@@ -2251,6 +2251,27 @@ static void BabiPalace_MeetBabiAfterColosso(void) {
   Event_WaitFrames(20);
   Event_ShowMessage(ACTOR_IODEM, 0);
   Event_WaitFrames(10);
+  // The supply deal happens even if the player skipped the courtyard.
+  // Preserve the sequential audience cursor across the new explicit messages.
+  {
+    s32 nextMessage = gFieldWork->message;
+    Actor_FaceActor(ACTOR_IODEM, ACTOR_BABI, 0);
+    Event_SetMessageId(MsgWeyardCampaignAjaIodem);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    if (GameFlag_Get(FLAG_WEYARD_AJA_SUPPLY_WITNESSED)) {
+      Event_SetMessageId(MsgWeyardCampaignAjaWitness);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
+    Event_SetMessageId(MsgWeyardCampaignAjaIvan);
+    Event_ShowMessageAndWait(ACTOR_IVAN, 0);
+    Event_SetMessageId(MsgWeyardCampaignAjaBabi);
+    Event_ShowMessageAndWait(ACTOR_BABI, 0);
+    Event_SetMessageId(MsgWeyardCampaignAjaOrders);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    GameFlag_Set(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS);
+    gFieldWork->message = nextMessage;
+    Actor_FaceDirection(ACTOR_IODEM, FACING_EAST, 0);
+  }
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(30);
   Actor_WalkByAndWait(ACTOR_GARET, 16, 0);
@@ -2540,6 +2561,7 @@ s32 BabiPalace_ApplyEntryState(void) {
       if (gSaveBlock.entrance == BABI_PALACE_MEETING_ROOM_FROM_CARPET_ROOM &&
           !Event_GetFlag(FLAG_BABI_SPOKE_AFTER_COLOSSO)) {
         GameFlag_Set(FLAG_BABI_SPOKE_AFTER_COLOSSO);
+        GameFlag_Set(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING);
         Actor_SetPosition(ACTOR_BABI, PIXELS(208), PIXELS(704));
         BabiPalace_MeetBabiAfterColosso();
       }

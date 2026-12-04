@@ -1,7 +1,7 @@
 05428	MsgMercuryOoohHelpMe	{text_effect:4}Oooh...{pause_20_skippable} Help me...{end_wait}
-05429	message	Grandpa!{pause_20_skippable} Grandpa!\nStay with me!{end_wait}
-05430	message	Oh, no!{pause_20_skippable} Not again!{end_wait}
-05431	message	Get {actor_name:4}...{pause_20_skippable}\nPlease, get {actor_name:4}!{end_wait}
+05429	message	Grandpa!{pause_20_skippable} Grandpa!\nCan you hear me?{end_wait}
+05430	message	Oh, no!{pause_20_skippable} It's happening\nagain!{end_wait}
+05431	message	Find {actor_name:4}, please!{pause_20_skippable}\nWe need {actor_name:4}!{end_wait}
 05432	MsgImilItHurts	{text_effect:4}It hurts...{end_wait}
 05433	MsgImilGetMiaHurry	Get {actor_name:4}... Hurry!{end_wait}
 05434	MsgImilOoohIDontFeelSoGood	{text_effect:4}Oooh...{pause_20_skippable}{pause_20_skippable} I don't feel well\n{pause_20_skippable}... Am I going to die?{end_wait}
@@ -10,7 +10,7 @@
 05438	MsgMercuryStoreClosedUntilWell	The shop is closed\nuntil we're well.{end_wait}
 05439	MsgImilDoWantWeapons	Do you want weapons?{end_now}
 05440	message	I can't sell weapons\nuntil I'm cured. {text_effect:4}Ohh...{pause_20_skippable}{reset_text_style}\nChills... {text_effect:4}Cough!{reset_text_style}{end_wait}
-05441	message	Travelers from the\nsouth brought this\nsickness to our village.{page_break}{reset_text_style}Are you from the south,\ntoo? If you have no\nbusiness here,{page_break}then leave... {text_effect:4}Cough!{reset_text_style}{end_wait}
+05441	message	The sickness began after\ntravelers arrived from\nthe south.{page_break}{reset_text_style}Are you from the south,\ntoo?{page_break}If you don't need\nanything, please leave.\n{text_effect:4}Cough!{reset_text_style}{end_wait}
 05443	MsgMercuryTooSickBusiness	I'm sorry. I can't\nopen the shop today.{end_wait}
 05444	MsgImilWereClosedSorryIGetA	We're closed for now.{page_break}I didn't mean to shout.\nIt's been a hard week.{end_wait}
 05445	MsgImilWhyDoTheyAlwaysComeWhen	Why must everyone\ncome when I'm ill?{end_wait}
@@ -26,50 +26,50 @@
 05457	MsgImilWintersAreToughHereSoIm	Winter keeps us inside.{page_break}It's good to hear\na new voice.{end_wait}
 05458	MsgImilWeDontGetToEatMany	A hot meal sounds\nlike a feast right now.{end_wait}
 05460	MsgImilLookingForMia	Looking for {actor_name:4}?{end_now}
-05461	message	{actor_name:4} just left.{page_break}The sick need {actor_name:4}\nmore than ever.{end_wait}
+05461	message	{actor_name:4} just left.\nSomeone may need her\nhelp again.{page_break}The sick have been\nasking for {actor_name:4}.{end_wait}
 05463	MsgImilHaveVisitedOldCoupleWho	Have you visited the\nold couple near the\nentrance of town?{end_now}
 05464	message	Oh. That's where\n{actor_name:4} was going.{page_break}You may have\njust missed her.{end_wait}
 05465	message	{actor_name:4} went there.{page_break}You may have missed her.{end_wait}
 05468	MsgImilHowFeeling	How do you feel now?{end_wait}
 05469	message	{text_effect:4} Cough...{pause_20_skippable} Cough...{end_wait}
-05470	message	He's been coughing\nfor days.{end_wait}
-05471	message	Rest. You'll be\nstronger soon.{end_wait}
+05470	message	He's been coughing\nfor days. He barely\nsleeps anymore.{end_wait}
+05471	message	Try to rest. I'll see\nwhat I can do.{end_wait}
 05472	message	{text_effect:4}Cough{pause_20_skippable} cough...{pause_20_skippable}{pause_20_skippable}\nCough{pause_20_skippable}{pause_20_skippable}... {pause_20_skippable}{pause_20_skippable}\nCough... {pause_20_skippable}{pause_20_skippable}{pause_20_skippable}Cough...{end_wait}
 05473	message	Any better, Grandpa?{end_wait}
 05474	message	A little... yes.{end_wait}
-05475	message	Don't try to stand yet.\nPlease, Grandpa.{end_wait}
+05475	message	Don't try to stand yet.\nYou need your strength.{end_wait}
 05476	message	Thank you, {actor_name:4}...{page_break}I don't know how this\nvillage would survive\nwithout you...{page_break}{text_effect:4}Cough{reset_text_style}...{end_wait}
-05477	message	Don't thank me yet.{page_break}You need rest too.{end_wait}
+05477	message	Save your thanks.\nYou still need to rest.{end_wait}
 05478	message	Who are you?{end_wait}
 05479	message	Can I help you?{end_wait}
 05480	message	Was that...\nthe lighthouse?{end_wait}
 05481	message	No. It can't be.{end_wait}
-05482	message	Only I can enter...{end_wait}
-05483	message	Alex! What have you done?{end_wait}
-05484	MsgMercuryFeelMuchBetter	I feel much better,\nthanks to {actor_name:4}.\nI should be fine now.{end_wait}
+05482	message	The seal should have\nkept intruders out...{end_wait}
+05483	message	Alex... what have you\ndone?{end_wait}
+05484	MsgMercuryFeelMuchBetter	{actor_name:4} helped me.\nI can breathe more easily.\nI think I can rest now.{end_wait}
 05485	MsgImilHappenedInLighthouseNortheast	What happened\nat the lighthouse?{end_wait}
 05488	MsgImilEvenIfMiaHealsUs	Even if {actor_name:4} heals us,\nthe sickness comes back\nevery winter. {text_effect:4}Brr...{end_wait}
 05489	MsgImilCantUnderstandWhyAnyOne	How can anyone run\nin weather like this?{end_wait}
 05490	MsgImilAmHealerWhileMiaOut	I'm tending the sick\nwhile {actor_name:4} is away.{end_wait}
 05491	MsgImilFeelLikeGrownUpWhen	I can change bandages.\nThe rest will take\nmore practice.{end_wait}
-05492	MsgImilEveryoneCountsOnMiaThats	Everyone depends\non {actor_name:4}.{end_wait}
-05493	MsgImilWeHaveDoWhateverWe	We have to help {actor_name:4}.\nShe can't do it alone.{end_wait}
+05492	MsgImilEveryoneCountsOnMiaThats	Everyone depends on\n{actor_name:4}. When does she\nget a chance to rest?{end_wait}
+05493	MsgImilWeHaveDoWhateverWe	{actor_name:4} needs our help.\nShe can't take care of\nthe whole village alone.{end_wait}
 05494	MsgImilHermesHealingWaterFountain	Fountain of Healing{page_break}Water of Hermes:\nIt brings rejuvenation\nto all that lives.{end_wait}
 05495	MsgImilSomebodyHere	Someone's inside.{end_wait}
 05496	message	I hear someone...{end_wait}
 05497	message	Can you hear it, too?{end_now}
-05498	message	Only Alex and I\ncan enter this tower.{end_wait}
-05499	message	You don't hear it?{page_break}Only Alex and I\ncan enter this tower.{end_wait}
+05498	message	Only Alex and I know how\nto enter this tower.{end_wait}
+05499	message	You didn't hear it?{page_break}Alex and I are the only\nones who know the seal.{end_wait}
 05500	message	The statue blocks\nthe passage.{end_wait}
 05501	MsgImilStatueBlocksEntrance	The statue won't move.{end_wait}
-05502	MsgMercuryLighthouseSomeoneDoesntWantMeToGet	Someone wants to keep\nme out. They won't.{end_wait}
+05502	MsgMercuryLighthouseSomeoneDoesntWantMeToGet	Someone moved this here\nto block the passage.\nI have to get through.{end_wait}
 05503	MsgMercuryDidThat	Did you do that?{end_now}
 05506	message	You{pause_20_skippable}...{pause_20_skippable} You could\nsee our Psynergy?{end_wait}
 05508	message	We thought you used\nPsynergy when you healed\nthat old man, {actor_name:4}.{end_wait}
-05511	message	It was once\nmuch stronger...{end_wait}
+05511	message	Our clan's power was\nonce much stronger.{end_wait}
 05512	message	The Mercury Clan sounds\nlike the people of Vale.\nDon't you think?{end_now}
-05513	message	Sure... They guard a\nspecial power, just\nlike us.{end_wait}
-05514	message	Oh, come on! Both are\nprotectors of a special\npower.{page_break}Only the names are\ndifferent.{end_wait}
+05513	message	They protect a sacred\nplace, just as we do.{end_wait}
+05514	message	Both groups guard a\nsacred place.{page_break}That is what we have\nin common.{end_wait}
 05516	message	{actor_name:4} used Ply.{end_wait}
 05517	MsgMercuryMonsterInsideTower	A monster? Here?\nInside the lighthouse?{end_wait}
 05518	MsgMercuryLetMePass	I have to get past it.{end_wait}

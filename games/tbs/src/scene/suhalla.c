@@ -131,6 +131,12 @@ static void Suhalla_WitnessAjaCommand(void) {
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardSuhallaIsaac);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
+    Event_SetMessageId(MsgWeyardAjaSuhallaAccountIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
+    Event_SetMessageId(MsgWeyardAjaSuhallaAccountReply);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA,0);
+  }
   Event_SetMessageId(MsgWeyardSuhallaAja03);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);

@@ -1,0 +1,98 @@
+{
+  "name": "blackmere-depot-clerk",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereDepot",
+    "entrance": 1,
+    "xz": [
+      184,
+      184
+    ],
+    "flags": [
+      "0x111",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160",
+      "0xa9e",
+      "0xa9f",
+      "0xaa0",
+      "0xaa4",
+      "0xaa5"
+    ],
+    "clear": [
+      "0xaa6"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_BlackmereDepot",
+    "MsgWeyardBlackmereDepotLedger"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereDepot",
+        "near": [
+          184,
+          176,
+          10
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 0.4
+    },
+    {
+      "shot": "clerk-approach"
+    },
+    {
+      "press": "A",
+      "wait": 2.0,
+      "hold": 0.35
+    },
+    {
+      "shot": "clerk-dialogue"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xaa5": 1,
+          "0xaa6": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xaa6": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.35,
+      "wait": 1.2,
+      "max": 10,
+      "shots": true
+    },
+    {
+      "free": true,
+      "hold": 0.35,
+      "wait": 1,
+      "max": 6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaa5": 1,
+          "0xaa6": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "clerk-complete"
+    }
+  ]
+}

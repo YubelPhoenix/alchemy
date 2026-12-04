@@ -77,3 +77,29 @@ def test_two_npcs_same_table_both_wired(tmp_path):
     q.run(['q', 'apply', str(cp), str(w)])
     out = subprocess.check_output(['git', '-C', str(w), 'grep', '-h', 'Quest.*Talk', '--', 'games/tbs/src/scene'], text=True)
     assert out.count('TRIGGER_TALK') >= 2
+
+# Pass 271: fit alone is not adequate; a page must read naturally.
+def test_wrap_no_orphan_page():
+    from dialogue_pagination import issues, plain_body
+    text = 'That depends entirely upon whether they become an obstacle to me.'
+    out = q.wrap(text)
+    assert '{page_break}' not in out
+    assert plain_body(out) == text and not issues(out)
+
+def test_wrap_sentence_boundary_before_new_sentence():
+    from dialogue_pagination import plain_body, SENTENCE
+    text = 'There is nothing there for me. I once sought to bring down the government my clan had served for generations. Years of careful planning were undone by a handful of people.'
+    out = q.wrap(text)
+    assert plain_body(out) == text
+    assert all(SENTENCE.search(page) for page in out.split('{page_break}')[:-1])
+
+def test_wrap_plain_with_end_control():
+    out = q.wrap('Remember this encounter, boy. You may come to regret having survived it.{end_wait}')
+    assert out.endswith('{end_wait}') and '{page_break}' not in out
+
+def test_explicit_orphan_rejected():
+    with pytest.raises(SystemExit): q.wrap(r'That depends entirely\nupon whether they\nbecome an obstacle to{page_break}me.{end_wait}')
+
+def test_explicit_special_controls_preserved():
+    value = r'{actor_name:0}, are you ready?{end_now}'
+    assert q.wrap(value) == value

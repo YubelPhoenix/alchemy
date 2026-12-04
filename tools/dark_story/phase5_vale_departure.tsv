@@ -8,7 +8,7 @@
 04518	MsgValeYouMustSaveJenna	You must save {actor_name:6}!{pause_20_skippable}\nBring her home, {actor_name:1}!{end_wait}
 04519	MsgValeComeBackAsAStrongWarrior	Come back alive,\n{actor_name:1}.{page_break}I'll have a proper\nforge waiting.{end_wait}
 04520	MsgValeIWantedJennaToBeMy	I thought {actor_name:6}\nmight join our family.{page_break}Now I only hope\nshe's safe.{end_wait}
-04521	MsgValeTheVisitorsCausedTheEruption	Those strangers came.\nThe mountain burned.{page_break}And now {actor_name:6}\nis missing.{end_wait}
+04521	MsgValeTheVisitorsCausedTheEruption	Those visitors vanished\nwhen the mountain erupted.{page_break}Now {actor_name:6} is missing.\nI keep wondering what\nwe let into our village.{end_wait}
 04522	MsgValeTheMaskedManWasFelix	That masked man...\nHe was {actor_name:5}, right?{end_now}
 04523	message	What if {actor_name:6} knew\nmore than she told us?{end_wait}
 04524	message	What?{pause_20_skippable} But didn't {actor_name:6}\nsee his face?{end_now}
@@ -50,7 +50,7 @@
 04592	MsgValeIWishIWereTheOne	I wish I'd understood\nthe Sanctum sooner.{end_wait}
 10692	MsgValeBooksAboutContinents	There are books entitled\n\"Journey to the Northern\nContinent of Angara\"{page_break}and \"All About the\nSouthern Continent of\nGondowan.\"{page_break}{actor_name:1} studied a map\nof Angara. Mt. Aleph\nlies near Vale.{end_wait}
 10693	MsgValeBookLawsOfVale	There's a book entitled\n\"The Laws of Vale,\" which\ndescribes Vale's customs.{page_break}\"Never leave the village\nwithout permission.{page_break}Never show Psynergy to\noutsiders. Never speak of\nthe Sanctum...\"{end_wait}
-10694	MsgValeBookPowerOfNature	There's a book entitled\n\"The Mighty Power of\nNature.\"{page_break}\"Beyond human reason,\nnature shows its power in\neruptions{page_break}and floods. It doesn't\nspare the innocent...\"{end_wait}
+10694	MsgValeBookPowerOfNature	There's a book entitled\n\"The Mighty Power of\nNature.\"{page_break}\"Beyond human reason,\nnature shows its power{page_break}in eruptions and floods.{page_break}It doesn't spare the\ninnocent...\"{end_wait}
 10695	MsgValeBookPsynergyStone	There's a book entitled\n\"The Psynergy Stone.\"{page_break}\"Touching a Psynergy\nStone restores power\nto weary Adepts.\"{end_wait}
 10696	MsgValeAuntNotebook	There's a notebook\nbelonging to {actor_name:6}'s\naunt...{page_break}Sketches by {actor_name:6}'s\naunt and mother as girls.\nHappier days.{end_wait}
 10697	MsgValeBookMakingGreatVillage	There's a book entitled\n\"Making a Great Village.\"{page_break}It lists repairs to\nroads and houses,\nand who will do them.{end_wait}
@@ -58,6 +58,6 @@
 10699	MsgValeBookAncientLemurians	There's a book entitled\n\"In Search of the Ancient\nLemurians.\"{page_break}The author marked\nseveral possible routes.\nNone is certain.{end_wait}
 10700	MsgValeBookFountainOfTolbi	There's a book entitled\n\"The Fountain of Tolbi.\"{page_break}\"Toss a Lucky Medal,\nand see whether fortune\nsmiles on you.\"{end_wait}
 10701	MsgValeEncyclopediaOfAlchemy	There's a book entitled\n\"Encyclopedia of Alchemy\"{page_break}\"All things are made of\nfour elements. Even we\nreturn to them...\"{end_wait}
-10702	MsgValeBookLegendOfAleph	There's a book entitled\n\"Legend of Mt. Aleph.\"{page_break}It says Aleph means\nthe origin of all things.\nFew agree on why.{end_wait}
-10703	MsgValeBookBeingAdept	There's a book entitled\n\"Being an Adept.\"{page_break}\"Practice with care.\nPower is no excuse\nfor cruelty.\"{end_wait}
+10702	MsgValeBookLegendOfAleph	There's a book entitled\n\"Legend of Mt.{page_break}Aleph.\" It says Aleph\nmeans the origin of all\nthings. Few agree on why.{end_wait}
+10703	MsgValeBookBeingAdept	There's a book entitled\n\"Being an Adept.\"\n\"Practice with care.{page_break}Power is no excuse\nfor cruelty.\"{end_wait}
 10704	MsgValeBookTravelersEtiquette	There's a book entitled\n\"Etiquette for\nTravelers.\"{page_break}\"Introduce yourself.\nLearn local customs\nbefore making demands.\"{page_break}A note in the margin:\n\"And thank your host.\"{end_wait}

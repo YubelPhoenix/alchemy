@@ -12,10 +12,21 @@ import viewer
 
 NAMES=('palette.png','tiles_a.png','tiles_b.png','tiles_c.png','tiles_d.png')
 
+def required_names(d):
+    """Local PNGs this map must carry. A map whose map.s embeds only its own
+    palette borrows another map's tile sheets through its gMaps row (Blackmere
+    Depot and Home reuse Northroad's); it needs palette.png alone. Any local
+    tile sheet, as a PNG or an incbin, still requires all four."""
+    asm=d/'map.s'
+    if not asm.is_file() or any((d/n).exists() for n in NAMES[1:]): return NAMES
+    names={Path(p).name for p in re.findall(r'^\s*\.incbin\s+"([^"\n]+)"', asm.read_text(), re.M)}
+    if 'palette.gbapal.lz' in names and not names.intersection(BINARIES[1:]): return NAMES[:1]
+    return NAMES
+
 def check_map(d):
     d=Path(d); errors=[]
     def bad(msg): errors.append(msg)
-    for name in NAMES:
+    for name in required_names(d):
         p=d/name
         try:
             with Image.open(p) as im:

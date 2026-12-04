@@ -11,16 +11,56 @@ Step types (one key per step object):
   {"until":{...conditions...},"press":"A","max":12,"wait":0.7}                      press until the conditions hold (bounded, fails otherwise)
   {"expect":{...conditions...},"label":"..."}                                       assertion (fails the run, keeps a screenshot)
   {"save_game":true}   not implemented: native save goes through the game's own menu with press steps, then reload = {"reload":true} (power-cycle, Continue)
-Conditions: scene:"SceneId_X"|int, coins:int|{"min":a,"max":b}, hp:"max"|int, pp:"max"|int, flags:{"0xa6a":1}, x/z:{"min":..,"max":..}, near:[x,z,tol]
+Conditions: voice_sound:int (active English field message, first native blip ID, not audible playback), scene:"SceneId_X"|int, coins:int|{"min":a,"max":b}, hp:"max"|int, pp:"max"|int, flags:{"0xa6a":1}, x/z:{"min":..,"max":..}, near:[x,z,tol]
 Exit 0 only if every assertion holds. Report: DIR/report.json + screenshots."""
-import argparse, json, os, struct, subprocess, sys, time
+import argparse, hashlib, json, os, struct, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import qt_driver as q
 import save_patch as sp
+from battle_readback import read_battle_snapshot
 
 HP_OFF = 0x2c0 + 0x34      # gSaveBlock: leader unit stats hpMax,ppMax,hp,pp (s16 x4) -- same layout the diagnostic refuge script used
 class Fail(Exception): pass
+
+
+def active_field_voice(g, symbols, field_work):
+    """Native international WindowWork.voiceSound during a live field message.
+
+    FieldWork.messageWindow (+0x1f8) is assigned only AFTER typing completes.
+    While text prints, use WindowWork.printers (0x620, 3 x 0x28) and require
+    a live window belonging to that same WindowWork (0x500, 8 x 0x24).
+    All offsets are pinned by window.h and tbs_edition.h. The caller must
+    hold the CPU halted. This verifies selected metadata, not audio output.
+    """
+    def pointer(address):
+        return int.from_bytes(g.read(address, 4), 'little')
+    def ewram(address, length):
+        return 0x02000000 <= address and address + length <= 0x02040000
+    if not ewram(field_work, 0x1fc) or 'gWindowWork' not in symbols:
+        return None
+    work = pointer(symbols['gWindowWork'])
+    if not ewram(work, 0x12fc):
+        return None
+    windows = {work + 0x500 + i * 0x24 for i in range(8)}
+    def live(window):
+        if window not in windows:
+            return False
+        flags = int.from_bytes(g.read(window + 22, 2), 'little')
+        duration = int.from_bytes(g.read(window + 26, 2), 'little', signed=True)
+        return flags != 0 or duration != 0
+    message = pointer(field_work + 0x1f8)
+    if not live(message) and not any(live(pointer(work + 0x620 + i*0x28)) for i in range(3)):
+        return None
+    return int.from_bytes(g.read(work + 0x12f4, 2), 'little')
+
+
+def inventory_quantity(entries, item_id):
+    """Native packed inventory: low 9 bits ID, upper five quantity minus one."""
+    if not 1 <= item_id <= 0x1ff:
+        raise ValueError('invalid item id')
+    return sum((entry >> 11) + 1 for entry in entries if entry & 0x1ff == item_id)
+
 
 def nm(elf):
     t = {}
@@ -32,7 +72,13 @@ def nm(elf):
 class Run:
     def __init__(s, sc, rom, elf, app, out, base):
         s.sc, s.rom, s.elf, s.app, s.out, s.base = sc, Path(rom), Path(elf), Path(app), Path(out), Path(base); s.out.mkdir(parents=True, exist_ok=True)
-        s.sym = nm(elf); s.rep = dict(scenario=sc.get('name'), rom_sha256=__import__('hashlib').sha256(s.rom.read_bytes()).hexdigest(), start=None, steps=[], ok=False, evidence=dict(
+        s.sym = nm(elf)
+        rom_data = s.rom.read_bytes()
+        s.voice_layout_en = rom_data[0xac:0xb0] == b'AGSE'
+        s.rep = dict(scenario=sc.get('name'), rom_sha256=hashlib.sha256(rom_data).hexdigest(),
+            elf_sha256=hashlib.sha256(s.elf.read_bytes()).hexdigest(),
+            scenario_sha256=hashlib.sha256(json.dumps(sc, sort_keys=True, separators=(',', ':')).encode()).hexdigest(),
+            runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), start=None, steps=[], ok=False, evidence=dict(
             start='', inputs='ordinary controller key presses (X11 XTest) into mGBA', reads='read-only memory reads via the GDB stub (diagnostic-emulator)', hardware='NOT hardware'))
     def scene_id(s, v): return v if isinstance(v, int) else s.sym[v]
     # ---- start -------------------------------------------------------------------------------------------------
@@ -46,26 +92,61 @@ class Run:
         snap = sp.bidx(s.sym['gActorSnapshot'] - 0x02000000); b[snap:snap + 32] = b'\xff' * 32            # party spawns at the saved x/z, not at a stale snapshot
         sb = sp.SAVEBLOCK_OFF
         if 'coins' in st: b[sb + 16:sb + 20] = int(st['coins']).to_bytes(4, 'little')
+        # Diagnostic fixtures only: assign a native L/R Psynergy shortcut.
+        for key, off in [('shortcut_l', 0x220), ('shortcut_r', 0x222)]:
+            if key in st:
+                val=int(str(st[key]),0)
+                if not 0 <= val < 0x4000: raise ValueError('invalid diagnostic Psynergy shortcut')
+                struct.pack_into('<H', b, sb+off, val)
         if st.get('clear_inventory'):             # diagnostic: empty the leader's inventory
             for k in range(15): struct.pack_into('<H', b, sb + 0x2c0 + 0xd8 + 2 * k, 0)
         if st.get('fill_inventory'):              # diagnostic: fill the leader's 15 inventory slots (struct Unit.inventory at +0xd8) so the bag is full
             for k in range(15): struct.pack_into('<H', b, sb + 0x2c0 + 0xd8 + 2 * k, 0xb4)
         if 'injure' in st:
             i = st['injure']; u = sb + 0x2c0; struct.pack_into('<hh', b, u + 0x14, i.get('gauge_hp', 0x1800), i.get('gauge_pp', 0x1000)); struct.pack_into('<hh', b, u + 0x38, i['hp'], i['pp'])
+        stamp = sp.rom_build_stamp(s.rom.read_bytes(), s.sym['Resource_BuildStamp'])
+        old_stamp = sp.stamp_diagnostic_buffer(b, stamp)
+        s.rep['diagnostic_build_stamp'] = dict(previous=hex(old_stamp), target=hex(stamp), scope='generated fixture only')
         sav.store(0, b); s.save = s.out / 'diagnostic.sav'; s.save.write_bytes(sav.d)
-        s.rep['start'] = dict(mode='diagnostic', **{k: v for k, v in st.items() if k != 'mode'}); s.rep['evidence']['start'] = 'DIAGNOSTIC patched save (scene/position/flags/coins/injury) - NOT natural progression'
+        s.rep['start'] = dict(mode='diagnostic', **{k: v for k, v in st.items() if k != 'mode'}); s.rep['evidence']['start'] = 'DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression'
     # ---- state -------------------------------------------------------------------------------------------------
     def state(s):
         g = s.g; g.halt()
         try:
             sb = s.sym['gSaveBlock']; fw = int.from_bytes(g.read(s.sym['gFieldWork'], 4), 'little'); p = int.from_bytes(g.read(fw + 20, 4), 'little') if 0x02000000 <= fw < 0x02040000 else 0
             x, y, z = struct.unpack('<iii', g.read(p + 8, 12)) if 0x02000000 <= p < 0x02040000 else (0, 0, 0)
+            # Actor.facing is native u16 at 0x06 (actor.h static assertion).
+            facing = int.from_bytes(g.read(p + 6, 2), 'little') if 0x02000000 <= p < 0x02040000 else None
             hpm, ppm, hp, pp = struct.unpack('<4h', g.read(sb + HP_OFF, 8))
-            return dict(scene=int.from_bytes(g.read(sb + 448, 2), 'little'), x=x / 65536, z=z / 65536, coins=int.from_bytes(g.read(sb + 16, 4), 'little'), hpMax=hpm, ppMax=ppm, hp=hp, pp=pp, _flag=lambda n: s.flag(n))
+            # The scene loop sets work->talk = actor_id | 0x1000 and retains
+            # it until Scene_TalkToActor returns. FieldWork static asserts pin 0x178.
+            talk = int.from_bytes(g.read(fw + 0x178, 2), 'little') if 0x02000000 <= fw < 0x02040000 else 0
+            return dict(scene=int.from_bytes(g.read(sb + 448, 2), 'little'), x=x / 65536, z=z / 65536, facing=facing, coins=int.from_bytes(g.read(sb + 16, 4), 'little'), hpMax=hpm, ppMax=ppm, hp=hp, pp=pp, talk_actor=talk & 0xfff if talk & 0x1000 else None, voice_sound=active_field_voice(g, s.sym, fw) if s.voice_layout_en and talk & 0x1000 else None, _flag=lambda n: s.flag(n))
         finally: g.resume()
+    def altmiller_rock_state(s):
+        """Three read-only puzzle bytes, valid only in Draught scene."""
+        s.g.halt()
+        try:
+            scene = int.from_bytes(s.g.read(s.sym['gSaveBlock'] + 448, 2), 'little')
+            if scene != s.scene_id('SceneId_AltmillerCaveDraught'):
+                raise Fail('rock state requested outside Altmiller Draught')
+            rounds, phase, chosen = s.g.read(s.sym['gSceneLocalState'], 3)
+            if rounds > 3 or phase not in (0, 1, 2, 99) or chosen >= 5:
+                raise Fail(f'invalid native rock state: {(rounds, phase, chosen)}')
+            return dict(rounds=rounds, phase=phase, chosen=chosen)
+        finally: s.g.resume()
     def flag(s, n):
         s.g.halt()
         try: return (s.g.read(s.sym['gGameFlagBytes'] + ((n & 0xfff) >> 3), 1)[0] >> (n & 7)) & 1
+        finally: s.g.resume()
+    def item_count(s, item_id):
+        # SaveBlock.units +0x2c0, Unit size 0x14c and inventory +0xd8,
+        # pinned by save_block.h and battle_unit.h. Sum all eight units,
+        # including reserves, so moving a reward to another unit cannot hide it.
+        s.g.halt()
+        try:
+            sb = s.sym['gSaveBlock']
+            return sum(inventory_quantity(struct.unpack('<15H', s.g.read(sb + 0x2c0 + unit * 0x14c + 0xd8, 30)), item_id) for unit in range(8))
         finally: s.g.resume()
     def dialogue_open(s):
         """Open = an event is running (FLAG_FIELD_HANDLING_REQUESTS 0x104, set by Event_Start / cleared by Event_End) OR the message window is open."""
@@ -95,20 +176,36 @@ class Run:
             elif k in ('hp', 'pp'):
                 want = st[k + 'Max'] if v == 'max' else v
                 if st[k] != want: bad.append(f'{k}={st[k]} != {want}')
+            elif k == 'altmiller_rock_state':
+                actual = s.altmiller_rock_state()
+                for field, want in v.items():
+                    if field not in actual: raise Fail(f'unknown rock field {field}')
+                    if actual[field] != want: bad.append(f'rock {field}={actual[field]} != {want}')
             elif k == 'flags':
                 for n, want in v.items():
                     if s.flag(int(str(n), 0)) != int(want): bad.append(f'flag {n} != {want}')
+            elif k == 'item_count':
+                for item, want in v.items():
+                    actual = s.item_count(int(str(item), 0))
+                    if actual != want: bad.append(f'item {item} quantity {actual} != {want}')
             elif k == 'dialogue':
                 if (s.dialogue_open()) != (v == 'open'): bad.append(f'dialogue is {"open" if s.dialogue_open() else "closed"}, wanted {v} raw={getattr(s, "dlg_raw", None)}')
+            elif k == 'facing':
+                if st.get('facing') != v: bad.append(f'leader facing {st.get("facing")} != {v}')
+            elif k == 'voice_sound':
+                if st.get('voice_sound') != v: bad.append(f'active field voice {st.get("voice_sound")} != {v}')
+            elif k == 'talk_actor':
+                if st.get('talk_actor') != v: bad.append(f'talk actor {st.get("talk_actor")} != {v}')
             elif k == 'near':
                 if abs(st['x'] - v[0]) > v[2] or abs(st['z'] - v[1]) > v[2]: bad.append(f'pos ({st["x"]:.0f},{st["z"]:.0f}) not within {v[2]} of ({v[0]},{v[1]})')
             else: raise Fail(f'unknown condition {k}')
         return bad
     # ---- steps -------------------------------------------------------------------------------------------------
     def shot(s, name): p = s.out / f'{name}.png'; s.s.frame(str(p)); return p.name
-    def walk(s, tx, tz, tol=10, budget=60):
+    def walk(s, tx, tz, tol=10, budget=60, deadline=None):
         stuck = 0; prev = None; s.trace = []; s.start_scene = s.snap()['scene']
         for _ in range(budget):
+            if deadline is not None and time.monotonic() >= deadline: break
             st = s.snap(); x, z = st['x'], st['z']; dx, dz = tx - x, tz - z; s.trace.append((st['scene'], round(x), round(z)))
             if st['scene'] != s.start_scene: return st            # a scene change (door/exit) ends the walk
             if abs(dx) <= tol and abs(dz) <= tol: return st
@@ -125,11 +222,16 @@ class Run:
         return s.snap()
     def step(s, i, st):
         rec = dict(i=i, step={k: v for k, v in st.items()})
-        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'note', 'wait') if k in st), None)
+        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'battle_checkpoint', 'note', 'wait') if k in st), None)
         if kind == 'press':
             for _ in range(st.get('times', 1)): s.s.press(st['press'], st.get('wait', 0.5), hold=st.get('hold', 0.12))
         elif kind == 'wait': time.sleep(st['wait'])
         elif kind == 'shot': rec['file'] = s.shot(st['shot'])
+        elif kind == 'battle_checkpoint':
+            rec['battle'] = read_battle_snapshot(s.g, s.sym)
+            rec['file'] = s.shot(st['battle_checkpoint'])
+            if not rec['battle']['active']:
+                s.rep['steps'].append(rec); raise Fail('battle checkpoint outside initialized battle')
         elif kind == 'note': pass
         elif kind == 'walk_to':
             r = s.walk(*st['walk_to'], tol=st.get('tol', 10), budget=st.get('budget', 60)); rec['end'] = r; rec['trace'] = s.trace[::max(1, len(s.trace) // 40)]
@@ -143,14 +245,17 @@ class Run:
             else:
                 if s.check(st['until']): rec['file'] = s.shot(f'FAIL-{i}'); rec['state'] = s.snap(); s.rep['steps'].append(rec); raise Fail(f'until {st["until"]} not reached in {st.get("max", 12)} presses: {s.check(st["until"])}')
         elif kind == 'expect':
-            bad = s.check(st['expect']); rec['state'] = s.snap(); rec['ok'] = not bad
+            rec['state'] = s.snap(); bad = s.check(st['expect'], rec['state']); rec['ok'] = not bad
+            if 'altmiller_rock_state' in st['expect']: rec['rock_state'] = s.altmiller_rock_state()
             if bad: rec['file'] = s.shot(f'FAIL-{i}'); rec['bad'] = bad; s.rep['steps'].append(rec); raise Fail(f'{st.get("label", "expect")}: {"; ".join(bad)}')
         elif kind == 'free':        # advance dialogue with A ONLY while the message window is open (never blind-press after control returns)
             for n in range(st.get('max', 20)):
                 if not s.dialogue_open(): time.sleep(0.4)
                 if not s.dialogue_open(): break
-                s.s.press('A', st.get('wait', 0.7)); rec['presses'] = n + 1
-            else: raise Fail('dialogue still open after max presses')
+                s.s.press('A', st.get('wait', 0.7), hold=st.get('hold', 0.12)); rec['presses'] = n + 1
+            else:
+                # The last allowed input may have closed the window.
+                if s.dialogue_open(): raise Fail('dialogue still open after max presses')
         elif kind == 'native_save':   # the game's own route: START -> Pause menu -> Save your quest -> file 1 -> Yes -> "saved"
             for k, w in (('START', 1.5), ('A', 1.5), ('A', 2.0), ('LEFT', 0.6)): s.s.press(k, w)
             rec['file_prompt'] = s.shot(f'save-prompt-{i}'); s.s.press('A', 3.0); rec['file_saved'] = s.shot(f'save-done-{i}'); s.s.press('A', 2.5)

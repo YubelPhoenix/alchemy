@@ -108,6 +108,7 @@ def lint(root, overlay):
     macro = {}
     for m, s in re.findall(r'#define\s+(UMBRAL_IN_\w+)\(\)\s*\\?\s*\(\(s16\)gSaveBlock\.sceneId\s*==\s*\(s32\)&SceneId_(\w+)\)', txt):
         macro[m + '()'] = s
+    alternates = {}
     def chain(fn):
         m = re.search(r'\b' + fn + r'\(void\)\s*\{(.*?)\n\}', txt, flags=re.S)
         if not m: return None
@@ -117,6 +118,11 @@ def lint(root, overlay):
         tern = re.search(r'return\s+(.*?);', body[body.rfind('UMBRAL_SCENE_IS') if 'UMBRAL_SCENE_IS' in body else 0:], flags=re.S)
         for cond, tb in re.findall(r'(UMBRAL_IN_\w+\(\))\s*\?\s*(\w+)', body):
             out[macro.get(cond, cond)] = tb; order.append(macro.get(cond, cond))
+        # A branch may choose between two tables by state, as
+        # `UMBRAL_IN_X() ? (Pred() ? sA : sB)`; both tables are checked.
+        for cond, ta, tb in re.findall(r'(UMBRAL_IN_\w+\(\))\s*\?\s*\(\s*\w+\(\)\s*\?\s*(\w+)\s*:\s*(\w+)\s*\)', body):
+            sc = macro.get(cond, cond)
+            out[sc] = ta; alternates.setdefault(fn, []).append((sc, tb)); order.append(sc)
         last = re.findall(r':\s*(\w+);', body)
         return out, (last[-1] if last else None)
     disp = {}
@@ -149,7 +155,7 @@ def lint(root, overlay):
 
     # ---- per-scene tables ----
     ent = {}; trg = {}
-    for sc, tb in disp.get('Scene_GetEntrances', ({}, None))[0].items():
+    for sc, tb in [*disp.get('Scene_GetEntrances', ({}, None))[0].items(), *alternates.get('Scene_GetEntrances', [])]:
         b = array_body(txt, tb)
         if b is None: add('ERROR', 'TABLE_MISSING', f'Entrance table {tb} not found', scene=sc); continue
         rs = rows(b); ids = []; sentinel = False
@@ -163,8 +169,8 @@ def lint(root, overlay):
         if not sentinel: add('ERROR', 'NO_SENTINEL', f'{tb}: missing SCENE_TABLE_END', scene=sc)
         if not ids: add('ERROR', 'NO_ENTRANCE', f'{tb}: no entrances', scene=sc)
         elif ids[0] != 0: add('WARN', 'FIRST_NOT_DEFAULT', f'{tb}: first entrance is {ids[0]}, not ENTRANCE_DEFAULT(0); the fallback target is the first row', scene=sc)
-        ent[sc] = ids
-    for sc, tb in disp.get('Scene_GetTriggers', ({}, None))[0].items():
+        ent[sc] = ent.get(sc, []) + [e for e in ids if e not in ent.get(sc, [])]
+    for sc, tb in [*disp.get('Scene_GetTriggers', ({}, None))[0].items(), *alternates.get('Scene_GetTriggers', [])]:
         b = array_body(txt, tb)
         if b is None: add('ERROR', 'TABLE_MISSING', f'Trigger table {tb} not found', scene=sc); continue
         kinds = []
@@ -175,7 +181,7 @@ def lint(root, overlay):
                 else: kinds.append(v)
                 if len(r) > 3 and ev(r[3], consts) not in (None, v):
                     add('WARN', 'TRIGGER_KIND_MISMATCH', f'{tb}: exit trigger {r[1]} reports exit kind {r[3]}', scene=sc)
-        trg[sc] = kinds
+        trg[sc] = trg.get(sc, []) + [k for k in kinds if k not in trg.get(sc, [])]
 
     # ---- exit table ----
     body = array_body(txt, 'sUmbralThroneExits')

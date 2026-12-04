@@ -1,0 +1,240 @@
+/* Diagnostic-only candidate; no inbound campaign portal. */
+#include "event_layer.h"
+#include "actor_script.h"
+#include "actor.h"
+#include "scene_tables.h"
+#include "scene_ids.h"
+#include "scene_exits.h"
+#include "flags.h"
+#include "save_block.h"
+#include "unit/overworld/overworld.h"
+#include "unit/overworld/event_commands.h"
+#include "unit/field/field.h"
+#include "unit/window/window.h"
+#include "sprite_ids.h"
+#include "ability_ids.h"
+#include "text/msg_ids.h"
+#include "songs.h"
+#include "unit/game/game.h"
+#include "item_ids.h"
+#define GAOL_IS(n) (gSaveBlock.sceneId == (s32)&SceneId_##n)
+struct GaolStrip { s32 x,y,width,dx,dy; };
+#include "gaol_strips.inc"
+static void Apply(const struct GaolStrip *s) { for (; s->x >= 0; ++s) MapGrid_CopyMetatileCellsRect(s->x,s->y,s->width,1,s->dx,s->dy); }
+static void Read(s32 flag,s32 msg) { Event_Start(); FieldMessage_Show(msg,1); GameFlag_Set(flag); Event_End(); }
+static void Witness(s32 flag,s32 msg) { Event_Start(); Event_SetMessageId(msg); Event_ShowMessageAndWait(ACTOR_FIRST_PLACED,0); GameFlag_Set(flag); Event_End(); }
+static void IntakeLedger(void) { Read(FLAG_GAOL_INTAKE_LEDGER,MsgWeyardGaolIntakeLedger); }
+static void IntakeWitness(void) { Witness(FLAG_GAOL_INTAKE_WITNESS,MsgWeyardGaolIntakeWitness); }
+/* Mind Read obtains the same independent testimony without requiring the
+ * prisoner to speak. The physical ledger is still independently required. */
+static void IntakeThought(void) { Witness(FLAG_GAOL_INTAKE_WITNESS,MsgWeyardGaolIntakeThought); }
+static void WardLedger(void) { Read(FLAG_GAOL_WARD_LEDGER,MsgWeyardGaolWardLedger); }
+static void WardWitness(void) { Witness(FLAG_GAOL_WARD_WITNESS,MsgWeyardGaolWardWitness); }
+static void WardThought(void) { Witness(FLAG_GAOL_WARD_WITNESS,MsgWeyardGaolWardThought); }
+/* Written accounts let the party investigate without pressing detainees to
+ * speak. Keep physical records and verbal testimony independently tracked. */
+static void IntakeScraps(void) { Read(FLAG_GAOL_INTAKE_SCRAPS,MsgWeyardGaolScraps); }
+static void WardMarks(void) { Read(FLAG_GAOL_WARD_MARKS,MsgWeyardGaolWardMarks); }
+static void IntakeLever(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_GAOL_INTAKE_OPEN)) FieldMessage_Show(MsgWeyardGaolAlreadyOpen,1);
+ else if (!GameFlag_Get(FLAG_GAOL_INTAKE_LEDGER) ||
+          (!GameFlag_Get(FLAG_GAOL_INTAKE_WITNESS) && !GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS))) FieldMessage_Show(MsgWeyardGaolNeedEvidence,1);
+ else { Apply(sIntakeOpen); GameFlag_Set(FLAG_GAOL_INTAKE_OPEN); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardGaolOpened,1); }
+ Event_End();
+}
+static void WardSelector(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_GAOL_WARD_EAST)) { Apply(sWardWest); GameFlag_Clear(FLAG_GAOL_WARD_EAST); FieldMessage_Show(MsgWeyardGaolWest,1); }
+ else { Apply(sWardEast); GameFlag_Set(FLAG_GAOL_WARD_EAST); FieldMessage_Show(MsgWeyardGaolEast,1); }
+ Event_PlaySong(SE_SWITCH); Event_End();
+}
+static void WardRelease(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_GAOL_WARD_RELEASED)) FieldMessage_Show(MsgWeyardGaolAlreadyOpen,1);
+ else if (!GameFlag_Get(FLAG_GAOL_WARD_LEDGER) ||
+          (!GameFlag_Get(FLAG_GAOL_WARD_WITNESS) && !GameFlag_Get(FLAG_GAOL_WARD_MARKS))) FieldMessage_Show(MsgWeyardGaolNeedEvidence,1);
+ else { Apply(sWardRelease); GameFlag_Set(FLAG_GAOL_WARD_RELEASED); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardGaolOpened,1); }
+ Event_End();
+}
+static void WardEnd(void) { Event_Start(); FieldMessage_Show(MsgWeyardGaolEnd,1); Event_End(); }
+static const struct SceneEntrance intakeEntrances[]={{1,CONDITION_ALWAYS,216,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance wardEntrances[]={{1,CONDITION_ALWAYS,216,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 intakeExits[]={SCENE_EXITS(GaolIntake),SCENE_EXIT(1,Bilibin,BILIBIN_FROM_WORLD_MAP),SCENE_EXIT(2,GaolWard,1),SCENE_EXITS_END};
+static const u32 wardExits[]={SCENE_EXITS(GaolWard),SCENE_EXIT(1,GaolIntake,2),SCENE_EXIT(2,GaolArchive,1),SCENE_EXITS_END};
+static const struct ActorTemplate intakeActors[]={{SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
+static const struct ActorTemplate wardActors[]={{SPRITE_WOMAN_IN_GREEN_HEADSCARF,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
+static const struct Trigger intakeTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_GAOL_INTAKE_OPEN),2},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(IntakeLedger)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(IntakeWitness)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(IntakeWitness)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(IntakeLever)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),55,CONDITION_ALWAYS,EVENT(IntakeScraps)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(IntakeThought)},{TRIGGERS_END}};
+static const struct Trigger wardTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_GAOL_WARD_RELEASED),2},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(WardLedger)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WardWitness)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(WardWitness)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(WardSelector)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(WardRelease)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(WardEnd)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),55,CONDITION_ALWAYS,EVENT(WardMarks)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WardThought)},{TRIGGERS_END}};
+/* Blackmere preview: open civic space; door destinations are deferred. */
+static void BlackmereSay(s32 actor,s32 msg) {
+ Event_SetMessageId(msg); Event_ShowMessageAndWait(actor,0);
+}
+/* Both independent accounts are needed. Never promise food or reveal the
+ * family's identity. Declining leaves the choice available; no reward yet. */
+static void BlackmereWitness(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_ACCOUNT_RECORDED)) {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereAccountRepeat);
+ } else if (GameFlag_Get(FLAG_BLACKMERE_WITNESS) && GameFlag_Get(FLAG_BLACKMERE_NOTICE_READ)) {
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardBlackmereAccountCompare);
+   Event_SetMessageId(MsgWeyardBlackmereAccountChoice);
+   Event_OpenMessage(ACTOR_FIRST_PLACED,0);
+   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereAccountAccept);
+     GameFlag_Set(FLAG_BLACKMERE_ACCOUNT_RECORDED);
+   } else {
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereAccountDecline);
+   }
+ } else {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereWitness);
+   GameFlag_Set(FLAG_BLACKMERE_WITNESS);
+ }
+ Event_End();
+}
+static void BlackmereNotice(void) {
+ Event_Start();
+ BlackmereSay(ACTOR_FIRST_PLACED+1,GameFlag_Get(FLAG_BLACKMERE_ACCOUNT_RECORDED)
+   ? MsgWeyardBlackmereAccountFamily : MsgWeyardBlackmereNotice);
+ GameFlag_Set(FLAG_BLACKMERE_NOTICE_READ);
+ Event_End();
+}
+static const struct SceneEntrance blackmereEntrances[]={{1,CONDITION_ALWAYS,232,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,88,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance depotEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 blackmereExits[]={SCENE_EXITS(Blackmere),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_BLACKMERE),SCENE_EXIT(2,BlackmereDepot,1),SCENE_EXIT(3,BlackmereHome,1),SCENE_EXITS_END};
+static const u32 depotExits[]={SCENE_EXITS(BlackmereDepot),SCENE_EXIT(1,Blackmere,2),SCENE_EXITS_END};
+static const struct ActorTemplate blackmereActors[]={
+ {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(200),FACING_EAST,TALK_FACING_KEEP,0},
+ {SPRITE_WOMAN_IN_GREEN_HEADSCARF,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(296),0,PIXELS(264),FACING_WEST,TALK_FACING_KEEP,0},
+ {SCENE_TABLE_END}};
+static const struct Trigger blackmereTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(BlackmereWitness)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,EVENT(BlackmereNotice)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWitnessThought)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereNoticeThought)},
+ {TRIGGERS_END}};
+/* The clerk will not demand names; the ledger and anonymous account
+ * establish only a discrepancy, not its author or a resolved town crisis. */
+static void DepotLedger(void) { Read(FLAG_BLACKMERE_DEPOT_LEDGER,MsgWeyardBlackmereDepotLedger); }
+static void DepotClerk(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_DEPOT_COMPARED)) {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereDepotRepeat);
+ } else if (GameFlag_Get(FLAG_BLACKMERE_DEPOT_LEDGER) && GameFlag_Get(FLAG_BLACKMERE_ACCOUNT_RECORDED)) {
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardBlackmereDepotCompare);
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereDepotReply);
+   GameFlag_Set(FLAG_BLACKMERE_DEPOT_COMPARED);
+ } else {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereDepotClerk);
+ }
+ Event_End();
+}
+static const struct ActorTemplate depotActors[]={
+ {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(152),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
+static const struct Trigger depotTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(DepotLedger)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(DepotClerk)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereDepotMind)},
+ {TRIGGERS_END}};
+/* Resident supplies: optional, no testimony or proof is purchased. */
+static void HomeResident(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_HOME_HELPED)) {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereHomeThanksAgain);
+ } else {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereHomeNeed);
+   if (PartyInventory_FindMember(ITEM_HERB)==-1) {
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereHomeNoHerb);
+   } else {
+     Event_SetMessageId(MsgWeyardBlackmereHomeChoice);
+     Event_OpenMessage(ACTOR_FIRST_PLACED,0);
+     if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0 &&
+         PartyInventory_FindMember(ITEM_HERB)!=-1) {
+       PartyInventory_Remove(ITEM_HERB);
+       GameFlag_Set(FLAG_BLACKMERE_HOME_HELPED);
+       BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereHomeThanks);
+     } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereHomeDecline);
+   }
+ }
+ Event_End();
+}
+static void HomeTable(void) {
+ Event_Start(); FieldMessage_Show(MsgWeyardBlackmereHomeTable,1); Event_End();
+}
+static const struct SceneEntrance homeEntrances[]={{1,CONDITION_ALWAYS,184,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 homeExits[]={SCENE_EXITS(BlackmereHome),SCENE_EXIT(1,Blackmere,3),SCENE_EXITS_END};
+static const struct ActorTemplate homeActors[]={
+ {SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(120),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
+static const struct Trigger homeTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(HomeResident)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(HomeTable)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_BLACKMERE_HOME_HELPED),MSGNO(MsgWeyardBlackmereHomeMindAfter)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereHomeMind)},
+ {TRIGGERS_END}};
+/* Evidence archive: two independent physical records unlock the vault.
+ * Do not fabricate the identity of the authority behind the orders. */
+static void ArchiveLedger(void) { Read(FLAG_GAOL_ARCHIVE_LEDGER,MsgWeyardGaolArchiveLedger); }
+static void ArchiveSlip(void) { Read(FLAG_GAOL_ARCHIVE_SLIP,MsgWeyardGaolArchiveSlip); }
+static void ArchiveLever(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN)) FieldMessage_Show(MsgWeyardGaolAlreadyOpen,1);
+ else if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_LEDGER) || !GameFlag_Get(FLAG_GAOL_ARCHIVE_SLIP))
+   FieldMessage_Show(MsgWeyardGaolArchiveNeed,1);
+ else { Apply(sArchiveOpen); GameFlag_Set(FLAG_GAOL_ARCHIVE_OPEN); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardGaolArchiveOpened,1); }
+ Event_End();
+}
+static void ArchiveRegister(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN)) {
+   FieldMessage_Show(MsgWeyardGaolArchiveRegister,1);
+   GameFlag_Set(FLAG_GAOL_ARCHIVE_READ);
+   if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_REWARD)) {
+     if (PartyInventory_Add(ITEM_VIAL)==-1) FieldMessage_Show(MsgWeyardGaolArchiveFull,1);
+     else { GameFlag_Set(FLAG_GAOL_ARCHIVE_REWARD); FieldMessage_Show(MsgWeyardGaolArchiveReward,1); }
+   }
+ }
+ Event_End();
+}
+static const struct SceneEntrance archiveEntrances[]={{1,CONDITION_ALWAYS,200,0,328,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 archiveExits[]={SCENE_EXITS(GaolArchive),SCENE_EXIT(1,GaolWard,2),SCENE_EXITS_END};
+static const struct Trigger archiveTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ArchiveLedger)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(ArchiveSlip)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(ArchiveLever)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),53,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_OPEN),EVENT(ArchiveRegister)},
+ {TRIGGERS_END}};
+static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
+static const struct Trigger noTriggers[]={{TRIGGERS_END}};
+static const u32 noExits[]={SCENE_EXITS_END};
+const struct SceneEntrance *Scene_GetEntrances(void){return GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
+const u32 *Scene_GetExits(void){if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
+const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
+const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
+const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
+s32 Gaol_Initialize(void){
+ GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+ if(GAOL_IS(GaolArchive)&&GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);
+ if(GAOL_IS(GaolIntake)&&GameFlag_Get(FLAG_GAOL_INTAKE_OPEN))Apply(sIntakeOpen);
+ if(GAOL_IS(GaolWard)){if(GameFlag_Get(FLAG_GAOL_WARD_EAST))Apply(sWardEast);if(GameFlag_Get(FLAG_GAOL_WARD_RELEASED))Apply(sWardRelease);}
+ return 0;
+}

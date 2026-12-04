@@ -3,6 +3,8 @@
 /// bank.
 
 #include "speaker.h"
+#include "sprite_ids.h"
+#include "songs.h"
 #include "unit/overworld/overworld.h"
 #include "unit/overworld/event_commands.h"
 #include "actor_script.h"
@@ -173,9 +175,9 @@ const u16 gColorBuffer_ChannelCurveContrast[32] = {
 /// Speaker definitions: {sprite, voice (0xff for none), idle line flags}.
 /// The voice is the first of four blip sounds less 256: a message plays
 /// sound 256 + voice as it types (Speaker_GetVoice), so the values
-/// step by 4. Speaker_FindDefinition compares the first 133 and returns
-/// the last, never compared, as the default.
-const struct SpeakerDefinition gSpeakerDefinitions[134] = {
+/// step by 4. The final 0xffff row supplies the fallback; custom sprites
+/// must have explicit entries before that sentinel.
+const struct SpeakerDefinition gSpeakerDefinitions[] = {
     {0, 16, 0x00},
     {1, 16, 0x00},
     {2, 16, 0x00},
@@ -309,7 +311,25 @@ const struct SpeakerDefinition gSpeakerDefinitions[134] = {
     {94, 12, 0x00}, // Ashfall: Ash Jenna, with Jenna's voice
     {95, 12, 0x00}, // Ashfall: Kegare (SPRITE_KEGARE), with Mia's voice
     {490, 20, 0x00}, // Ashfall: ???, with a woman's voice (Menardi's)
-    {0, 16, 0x00},
+    // Ashfall: explicit native voices for custom Alderwatch sprites.
+    {SPRITE_ALDERWATCH_AJA, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_058, SE_VOICE_MAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_086, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_089, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_133, SE_VOICE_YOUNG_MAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_137, SE_VOICE_MAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_142, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_149, SE_VOICE_OLD_MAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_150, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_151, SE_VOICE_BOY_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_152, SE_VOICE_GIRL_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_193, SE_VOICE_YOUNG_MAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_197, SE_VOICE_YOUNG_WOMAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_220, SE_VOICE_YOUNG_MAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_222, SE_VOICE_WOMAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_227, SE_VOICE_MAN_1 - SE_VOICE_FIRST, 0},
+    {SPRITE_ALDERWATCH_NPC_240, SE_VOICE_MAN_1 - SE_VOICE_FIRST, 0},
+    {0xffff, 16, 0x00},
 };
 
 /// Squashes as many times as the variant (1 to 3): variant v starts at word

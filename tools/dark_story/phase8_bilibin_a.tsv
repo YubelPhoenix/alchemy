@@ -1,15 +1,15 @@
 05038	MsgBilibinItsTreeButAlmostLooks	That's a man, isn't it?\nLook at his face.{end_wait}
-05040	MsgBilibinHelpMeSomebody	Please... I can hear you.\nI can't move.{end_wait}
-05041	MsgBilibinWelcomeToBilibinPleaseJustIgnore	Welcome to Bilibin.{page_break}Please don't stare\nat the tree by the gate.{page_break}Men went into Kolima.\nNone have come back.{end_wait}
+05040	MsgBilibinHelpMeSomebody	I can hear you. Please.\nI cannot move.{end_wait}
+05041	MsgBilibinWelcomeToBilibinPleaseJustIgnore	Welcome to Bilibin.\nCareful by the gate.{page_break}Some men went to Kolima.\nTheir families are still\nwaiting for them.{end_wait}
 05042	MsgBilibinIHearALargeGroupCrossed	Travelers crossed Goma\non their way to Imil.{end_wait}
 05043	MsgBilibinDidSeeTreeAtEntrance	You saw the tree at the\nentrance, didn't you?{end_now}
-05046	MsgBilibinLordMccoyHasBeenQuiteFrightened	Lord McCoy hasn't left\nthe palace in days.{end_wait}
+05046	MsgBilibinLordMccoyHasBeenQuiteFrightened	Lord McCoy hasn't been\nout in days.{page_break}We keep asking when\nthe road will reopen.\nNo one tells us anything.{end_wait}
 05047	MsgBilibinHaveTriedHeadingSoutheastFrom	Ever tried heading\nsoutheast from here?{end_now}
 05050	MsgBilibinTheRoadToKolimaIsBlocked	The road to Kolima\nis closed by order\nof Lord McCoy.{end_wait}
-05051	MsgBilibinEverSinceThatManTurnedInto	The man at the gate\nwas one of us.{page_break}Now people won't\neven walk past him.{end_wait}
-05052	MsgBilibinIsItTrueThatAMountain	Was Mt. Aleph really\ndestroyed?{page_break}The sky turned red\nthat night.{end_wait}
+05051	MsgBilibinEverSinceThatManTurnedInto	That man by the gate\nused to wave at me.{page_break}I saw his eyes move.\nNobody would help him.{end_wait}
+05052	MsgBilibinIsItTrueThatAMountain	Did Mt. Aleph really erupt?\nThe sky here was red\nthat night.{end_wait}
 05053	MsgBilibinTheresATowerAtTheTip	There's a lighthouse\nnear Imil.{page_break}No one I know\nhas been inside.{end_wait}
-05054	MsgBilibinSomethingChangedInTheEruptionNow	The roads are worse\nsince the eruption.{page_break}Even the woods\naren't safe now.{end_wait}
+05054	MsgBilibinSomethingChangedInTheEruptionNow	I used to walk into the\nwoods before dawn.{page_break}Now I take two men with\nme. We've seen some awful\nthings since the eruption.{end_wait}
 05055	MsgBilibinTheLumberIOrderedFromKolima	The timber from Kolima\nnever arrived.{page_break}Neither did the men\nwho were hauling it.{end_wait}
 05056	MsgBilibinHaveYouSeenBarricadeWe	You've seen the barricade\nwe put up on the Kolima\nroad?{end_now}
 05059	MsgBilibinTellingMeImResponsibleFor	So you're saying this\nis my fault?{end_now}
@@ -24,7 +24,7 @@
 05070	MsgBilibinOnlyGreatAdeptsCanEnterThe	They say only Adepts\ncan enter the lighthouse.{end_wait}
 05071	MsgBilibinThatExplosionMustHaveBeenA	After the eruption,\nI can't sleep well.{end_wait}
 05072	MsgBilibinIfThingsLikeThisAreGoing	Perhaps we should stop\nbuilding the palace.{end_wait}
-05073	MsgBilibinIAmGladIDidntKnow	If I'd known what\nhappened in Kolima,{page_break}I'd never have\ntaken this job.{end_wait}
+05073	MsgBilibinIAmGladIDidntKnow	If I'd known what happened\nin Kolima, I'd never\nhave taken this job.{end_wait}
 05074	MsgBilibinIfAllThisTroubleWasCaused	If the tree caused this,\nwhy not cut it down?{end_wait}
 05075	MsgBilibinThatTreeAtTheEntranceIs	That tree was a man.{page_break}They say Kolima's\nsacred tree cursed him.{end_wait}
 05076	MsgBilibinMccoyHadTheTreesCutDown	McCoy ordered timber\ncut for the palace.{end_wait}
@@ -49,7 +49,7 @@
 05097	MsgBilibinMustUsedTypesDangerBeing	You look capable.{page_break}Perhaps Lord McCoy\nwould speak to you.{end_wait}
 05098	MsgBilibinOnlySomeoneReallyBraveWouldGo	I'd turn back at\nthe first cursed tree.\nYou're braver than me.{end_wait}
 05099	MsgBilibinCurseOnKolimaScaryDevelopment	Kolima's cursed.\nWhat happens next?{end_wait}
-05100	MsgBilibinYouCantReachKolimaNoMatter	The road is blocked.\nYou can't reach Kolima.{end_wait}
+05100	MsgBilibinYouCantReachKolimaNoMatter	McCoy has barricaded\nthe road to Kolima.{page_break}Ask about the barricade\nbefore heading east.{end_wait}
 05101	MsgBilibinImReallyWorriedAboutKolima	My family lives\nin Kolima.{page_break}I can't work\nwithout thinking of them.{end_wait}
 05102	MsgBilibinHeyMisterHeadChefAreYou	Chef, the customers\nare waiting!{end_wait}
 05103	MsgBilibinStartCookingAlready	Please start cooking!{end_wait}
@@ -60,7 +60,7 @@
 05114	MsgBilibinIWentToLordMccoyLooking	I asked Lord McCoy\nfor work.{page_break}Now I'm afraid\nto take the job.{end_wait}
 05115	MsgBilibinIveHeardSongsThatTellOf	Old songs say ancient\ntrees can grow strange\npowers.{page_break}Maybe that power is what\ncaused{pause_20_skippable} the {text_effect:4}curse{reset_text_style}.{end_wait}
 05116	MsgBilibinIDontBelieveInCursesFrom	I don't believe\nin curses.{end_wait}
-05117	MsgBilibinAnyTravelersHeadingEastAreStuck	Travelers can't\ncontinue east.{page_break}At least the inn\nhas paying guests.{end_wait}
+05117	MsgBilibinAnyTravelersHeadingEastAreStuck	Travelers keep asking\nwhen the eastern road\nwill reopen.{page_break}The inn is full. I hope\nthey can afford to stay.{end_wait}
 05118	MsgBilibinFatherMotherIHopeTheyreAll	Mother, Father...\nPlease be safe.{end_wait}
 05119	MsgBilibinShouldIJustForgetThatIm	Should I start cooking?\nI'm new here.{end_wait}
 05120	MsgBilibinIveHadAllTheCustomerComplaints	I've heard enough\ncomplaints for one day!{end_wait}
@@ -95,7 +95,7 @@
 05166	MsgBilibinYouCanSeeKolimaPrettyWell	You can see Kolima from\nhere.{page_break}On sunny days, Lord\nMcCoy came to admire\nthe view.{end_wait}
 05167	MsgBilibinHmmItSeemsTheCurseOf	The curse hasn't reached\nBilibin yet.\nNot yet.{end_wait}
 05168	MsgBilibinLordMccoyHasntComeHereFor	Lord McCoy hasn't been\nhere in a long while.{page_break}It's the curse. What\nelse would keep him away?{end_wait}
-05169	MsgBilibinKolimaForestUsedToBeSo	Kolima Forest used to be\nso green. After they cut\nthe holy tree,{page_break}everything turned brown.\nIs the forest dying...?{end_wait}
+05169	MsgBilibinKolimaForestUsedToBeSo	Kolima Forest used\nto be so green.{page_break}After they cut the\nholy tree, everything\nturned brown.{page_break}Is the forest dying...?{end_wait}
 05170	MsgBilibinDoThinkTheseBilibinsGreat	Well? These are Bilibin's\ngreat treasures.{page_break}Whoever ends the curse\nmay claim them as his\nown.{end_wait}
 05172	MsgBilibinWeReallyGivingOurTreasure	We're giving our\ntreasure to these\nweaklings?{end_wait}
 05174	MsgBilibinGoodTreasureIfGetTurned	What use is treasure to\na man who's turned to\nwood?{end_wait}
@@ -115,9 +115,9 @@
 05233	MsgBilibinTheyreSoHeavy	They're... so heavy...\nI can't hold them much\nlonger.{end_wait}
 05234	MsgBilibinAreaOffLimitsThoseWithout	No entry without a permit.\nBy order of Lord McCoy.{end_wait}
 05823	MsgBilibinWasTurnedIntoTreeFor	I was a tree for a\nwhile. Can you believe\nthat?{end_now}
-05826	MsgBilibinWelcomeToBilibinWellForgetThat	Welcome to Bilibin.{pause_20_skippable}\nWe'll forget this curse\nbusiness soon enough.{end_wait}
+05826	MsgBilibinWelcomeToBilibinWellForgetThat	Welcome to Bilibin.{pause_20_skippable}\nThe men are coming home.\nWe can work again.{end_wait}
 05827	MsgBilibinIfYoureTalkingAboutTheTravelers	The travelers from Imil?\nThey crossed the river.{end_wait}
-05828	MsgBilibinYoureWonderingAboutTheTreeNear	The tree by the gate?\nIt's a man again.{page_break}Thank the gods. I\nthought it'd stay that\nway forever.{end_wait}
+05828	MsgBilibinYoureWonderingAboutTheTreeNear	The man at the gate can\nwalk again!{page_break}He was trying to walk\nwithout stumbling.{end_wait}
 05829	MsgBilibinISawLordMccoyTheChief	I saw Lord McCoy walking\nthe streets today,\nfirst time in ages.{page_break}He must be relieved\nthe curse is broken.{end_wait}
 05830	MsgBilibinIHearTheBarricadeGateThat	The barricade on the\nKolima road is open\nagain, I hear.{end_wait}
 05831	MsgBilibinThoseThreeKidsVanishedDuringAll	Those three kids\ndisappeared in the middle\nof all that trouble.{end_wait}

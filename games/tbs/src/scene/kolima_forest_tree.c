@@ -40,6 +40,7 @@
 
 #include "speaker.h"
 #include "save_block.h"
+#include "heart_campaign.h"
 #include "unit/scene/kolima_forest_tree.h"
 #include "unit/scene/common/kolima_palette.h"
 #include "unit/overworld/overworld.h"
@@ -192,11 +193,67 @@ const struct Trigger *KolimaForestTree_GetTriggers(void) {
 /// before the forest is destroyed (sets FLAG_MET_LAUREL); then only that
 /// warning. Once the curse is lifted, the forest is alive again thanks to the
 /// party, and Laurel says, "We shall protect the forest from now on."
+// Tret's fresh recovery requires two Mind Reads and a defensive encounter.
+// This state is independent of vanilla saves which already beat Tret.
+enum { TRET_ROOT_DEFENSE_RETURN = 3 };
+static s32 KolimaForestTree_RootsPending(void) {
+  return GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_PENDING) &&
+      GameFlag_Get(FLAG_TRET_DEFEATED) &&
+      !GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED);
+}
+static s32 KolimaForestTree_RootHint(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD))
+    return MsgWeyardTretConsultLaurel;
+  if (!GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD))
+    return MsgWeyardTretConsultRoots;
+  return MsgWeyardTretDefendRoots;
+}
+static void KolimaForestTree_RootBattleReturn(void) {
+  if (KolimaForestTree_RootsPending() &&
+      GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_FIGHT) &&
+      GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD) &&
+      GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD) &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      gSaveBlock.entrance == TRET_ROOT_DEFENSE_RETURN &&
+      gSaveBlock.sequenceResult == 3) {
+    GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_PENDING);
+  }
+  GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_FIGHT);
+}
+// Called inside the already open Tret talk event. Decline leaves the field
+// and both learned clues available. The actual victory is verified on return.
+static void KolimaForestTree_DefendRoots(void) {
+  s16 oldSpecial, oldMusic;
+  if (gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  Event_SetMessageId(MsgWeyardTretBattleChoice);
+  Event_OpenMessage(ACTOR_TRET, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) return;
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_TRET_ROOT_DEFENSE, 0);
+  if (gFieldWork->encounter == FORMATION_TRET_ROOT_DEFENSE) {
+    GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_FIGHT);
+    Event_SetAfterBattleDestination((s32)&SceneId_KolimaForestTree,
+                                    TRET_ROOT_DEFENSE_RETURN);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
+}
+
 static void KolimaForestTree_TalkToLaurel(void) {
   Event_Start();
   KolimaForestTree_PlayGesture(ACTOR_INVISIBLE_LAUREL, FACE_GESTURE_OPEN_EYES);
   if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0) {
     Event_SetMessageId(MsgKolimaForestKolimaAlive);
+    Event_ShowMessageAndWait(ACTOR_LAUREL, 0);
+  } else if (KolimaForestTree_RootsPending()) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD) ?
+        MsgWeyardTretLaurelReminder : MsgWeyardTretLaurelCannotSpeak);
     Event_ShowMessageAndWait(ACTOR_LAUREL, 0);
   } else if (Event_GetFlag(FLAG_MET_LAUREL) != 0) {
     Event_SetMessageId(MsgKolimaLeaveBeforeForest);
@@ -241,6 +298,14 @@ static void KolimaForestTree_TalkToTret(void) {
     Event_SetMessageId(MsgKolimaNowHaveSuchPowerAxe);
     Event_ShowMessage(ACTOR_TRET, 0);
     KolimaForestTree_PlayGesture(ACTOR_INVISIBLE_TRET, FACE_GESTURE_CLOSE_EYES);
+  } else if (KolimaForestTree_RootsPending()) {
+    if (GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD) &&
+        GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD)) {
+      KolimaForestTree_DefendRoots();
+    } else {
+      Event_SetMessageId(KolimaForestTree_RootHint());
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
   } else {
     if (GameFlag_Get(FLAG_TRET_DEFEATED) != 0) {
       KolimaForestTree_PlayGesture(ACTOR_INVISIBLE_TRET,
@@ -283,6 +348,9 @@ static void KolimaForestTree_ReadLaurelThoughts(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0) {
     Event_SetMessageId(MsgKolimaMustHorribleBeyondRiverAm);
+  } else if (KolimaForestTree_RootsPending()) {
+    Event_SetMessageId(MsgWeyardTretLaurelThought);
+    GameFlag_Set(FLAG_WEYARD_TRET_LAUREL_HEARD);
   } else {
     Event_SetMessageId(MsgKolimaHealingWatersMercuryLighthouseMight);
   }
@@ -297,6 +365,10 @@ static void KolimaForestTree_ReadTretThoughts(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0) {
     Event_SetMessageId(MsgKolimaKnowCannotStopButPlease);
+  } else if (KolimaForestTree_RootsPending() &&
+             GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD)) {
+    Event_SetMessageId(MsgWeyardTretRootsThought);
+    GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_HEARD);
   } else {
     Event_SetMessageId(MsgKolimaPeopleKolimaForgiveMe);
   }
@@ -314,6 +386,10 @@ static void KolimaForestTree_UseHermesWater(void) {
   Field_EndBusyAndReveal();
   if (GameFlag_Get(FLAG_TRET_DEFEATED) == 0) {
     KolimaForestTree_RejectHermesWater();
+  } else if (KolimaForestTree_RootsPending()) {
+    // The existing restore event is the only consumer of Hermes' Water.
+    Event_SetMessageId(KolimaForestTree_RootHint());
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   } else {
     KolimaForestTree_RestoreTret();
   }
@@ -751,6 +827,18 @@ static void KolimaForestTree_RestoreTret(void) {
   Actor_FaceDirection(ACTOR_IVAN, FACING_WEST, 10);
   KolimaForestTree_NodTogether();
   Event_PlaySong(SONG_FADE_OUT_BGM);
+  // The cure does not settle the dispute over the forest. The party makes
+  // a commitment before leaving; no optional witness is assumed present.
+  Event_SetMessageId(MsgWeyardKolimaCureGaret);
+  Event_ShowMessageThenWait(ACTOR_GARET, 0, 10);
+  Event_SetMessageId(MsgWeyardKolimaCureIvan);
+  Event_ShowMessageThenWait(ACTOR_IVAN, 0, 10);
+  if (includeMia) {
+    Event_SetMessageId(MsgWeyardKolimaCureMia);
+    Event_ShowMessageThenWait(ACTOR_MIA, 0, 10);
+  }
+  Event_SetMessageId(MsgWeyardKolimaCureIsaac);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 10);
   // Rejoin the party and exchange the used water for its empty bottle.
   finalActions = gKolimaForestTree_RejoinPartyActions;
   Actor_SetScript(ACTOR_GARET, finalActions);
@@ -769,6 +857,8 @@ static void KolimaForestTree_RestoreTret(void) {
   FieldEvent_ShowMessageThenWait(SPEAKER_WINDOW_ABOVE | ACTOR_LAUREL, 0, 10);
   Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
   GameFlag_Set(FLAG_KOLIMA_CURSE_LIFTED);
+  GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_PENDING);
+  GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_FIGHT);
   Event_PlaySong(MUS_TOWN);
   KolimaForestTree_ReplaceInventoryItem(ITEM_HERMES_WATER, ITEM_EMPTY_BOTTLE);
 }
@@ -819,6 +909,7 @@ s32 KolimaForestTree_Initialize(void) {
   Actor_GetById(ACTOR_INVISIBLE_LAUREL)->collisionFlags |= ACTOR_NOT_TARGETED;
   Actor_GetById(ACTOR_TRETS_WRATHFUL_SIDE)->collisionFlags |=
       ACTOR_NOT_TARGETED;
+  KolimaForestTree_RootBattleReturn();
   return 0;
 }
 
@@ -1094,6 +1185,8 @@ struct SceneEntrance gKolimaForestTreeEntrances[] = {
      424, FACING_NORTH, 0, 0, 0, 512, 448, 0},
     {KOLIMA_FOREST_TREE_FROM_TREE_ROOMS, CONDITION_ALWAYS, 328, 16, 200,
      FACING_SOUTH, 0, 0, 0, 512, 448, 0},
+    {TRET_ROOT_DEFENSE_RETURN, CONDITION_ALWAYS, 328, 0, 228,
+     FACING_NORTH, 0, 0, 0, 512, 448, 0},
     {SCENE_TABLE_END},
 };
 

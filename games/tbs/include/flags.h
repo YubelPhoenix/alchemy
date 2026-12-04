@@ -3037,4 +3037,120 @@
 #define FLAG_WEYARD_KOLIMA_REBUILD_BRIDGE 0xa72
 #define FLAG_WEYARD_KOLIMA_REBUILD_DONE 0xa73
 
+// Xian: a voluntary demonstration of Force after Hsu's rescue.
+#define FLAG_WEYARD_XIAN_FORCE_PRACTICE 0xa74
+#define FLAG_WEYARD_XIAN_FORCE_SHOWN 0xa75
+
+// Excavation: one native supply chest beyond the winch barrier.
+#define FLAG_SURVEY_WINCH_CACHE_TAKEN 0xa76
+
+#define FLAG_WEYARD_LUNPA_RELIEF_REQUEST 0xa77
+
+#define FLAG_WEYARD_LUNPA_RELIEF_READ 0xa78
+
+#define FLAG_WEYARD_LUNPA_RELIEF_RELEASED 0xa79
+
+#define FLAG_WEYARD_CROSSING_RECORDED 0xa7a
+
+#define FLAG_WEYARD_CROSSING_SIGNED 0xa7b
+
+#define FLAG_WEYARD_GATE_PLY_AID 0xa7c
+
+#define FLAG_WEYARD_SARAH_PUBLIC_NOTICE 0xa7d
+
+// Kolima Bridge: a public warning can protect travelers without naming the witness.
+#define FLAG_WEYARD_KOLIMA_ROAD_WARNING_HEARD 0xa7e
+#define FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED 0xa7f
+
+// Northroad winter inventory and public decision (two inspections, one final choice).
+#define FLAG_WEYARD_NORTHROAD_PACKS 0xa80
+#define FLAG_WEYARD_NORTHROAD_RESERVE 0xa81
+#define FLAG_WEYARD_NORTHROAD_DECIDED 0xa82
+#define FLAG_WEYARD_NORTHROAD_ROAD_PACKS 0xa83
+
+// Xian relief manifest: optional decision before the Altin flood is resolved.
+#define FLAG_WEYARD_XIAN_MANIFEST_DECIDED 0xa84
+#define FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS 0xa85
+
+// Public route warning relayed through Sarah's Kalay registry.
+#define FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN 0xa86
+#define FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED 0xa87
+
+// Mandatory Altin aftermath: whether to report the strangers to Layana.
+#define FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED 0xa88
+#define FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_SHARED 0xa89
+#define FLAG_WEYARD_CAMPAIGN_AJA_ORDERS 0xa8a
+#define FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED 0xa8b
+#define FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK 0xa8c
+#define FLAG_WEYARD_DOCK_MANIFEST_WORKER 0xa8d
+#define FLAG_WEYARD_DOCK_MANIFEST_WITNESS 0xa8e
+
+// Forgotten Gaol (isolated candidate).
+#define FLAG_GAOL_INTAKE_LEDGER 0xa8f
+#define FLAG_GAOL_INTAKE_WITNESS 0xa90
+#define FLAG_GAOL_INTAKE_OPEN 0xa91
+#define FLAG_GAOL_WARD_LEDGER 0xa92
+#define FLAG_GAOL_WARD_WITNESS 0xa93
+#define FLAG_GAOL_WARD_EAST 0xa94
+#define FLAG_GAOL_WARD_RELEASED 0xa95
+
+// Mogall trail record: armed only by a new Killer Ape victory.
+#define FLAG_WEYARD_MOGALL_RECORD_PENDING 0xa96
+#define FLAG_WEYARD_MOGALL_RECORD_READ 0xa97
+
+// Lamakan cave survey: new Manticore victories only.
+#define FLAG_WEYARD_LAMAKAN_SURVEY_PENDING 0xa98
+#define FLAG_WEYARD_LAMAKAN_SURVEY_FOUND 0xa99
+#define FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED 0xa9a
+#define FLAG_WEYARD_ALTIN_REMNANTS_PENDING 0xa9b
+#define FLAG_WEYARD_ALTIN_REMNANTS_FIGHT 0xa9c
+#define FLAG_WEYARD_ALTIN_REMNANTS_CLEARED 0xa9d
+/* Preview only. No ordinary story event ever sets this bit. */
+#define FLAG_BLACKMERE_PREVIEW 0xa9e
+#define FLAG_BLACKMERE_WITNESS 0xa9f
+#define FLAG_BLACKMERE_NOTICE_READ 0xaa0
+#define FLAG_WEYARD_SARAH_TRACKS_SHARED 0xaa1
+/* Fresh checkpoint report only; legacy saves retain original routes. */
+#define FLAG_WEYARD_GATE_WARNING_PENDING 0xaa2
+#define FLAG_WEYARD_GATE_WARNING_RECORDED 0xaa3
+/* Blackmere preview: both witnesses heard and anonymous account accepted. */
+#define FLAG_BLACKMERE_ACCOUNT_RECORDED 0xaa4
+#define FLAG_BLACKMERE_DEPOT_LEDGER 0xaa5
+#define FLAG_BLACKMERE_DEPOT_COMPARED 0xaa6
+#define FLAG_WEYARD_LAMAKAN_TRAIL_GUARD 0xaa7
+#define FLAG_WEYARD_LAMAKAN_TRAIL_FIGHT 0xaa8
+// Forgotten Gaol: corroborating physical records, separate from testimony.
+#define FLAG_GAOL_INTAKE_SCRAPS 0xaa9
+#define FLAG_GAOL_WARD_MARKS 0xaaa
+// Goma bridge challenge, armed only on a fresh Ivan rejoin.
+#define FLAG_WEYARD_GOMA_BRIDGE_PENDING 0xaab
+#define FLAG_WEYARD_GOMA_BRIDGE_FIGHT 0xaac
+#define FLAG_WEYARD_GOMA_BRIDGE_CLEARED 0xaad
+#define FLAG_BLACKMERE_HOME_HELPED 0xaae
+#define FLAG_WEYARD_GOMA_BRIDGE_REWARDED 0xaaf
+#define FLAG_GAOL_ARCHIVE_LEDGER 0xab0
+#define FLAG_GAOL_ARCHIVE_SLIP 0xab1
+#define FLAG_GAOL_ARCHIVE_OPEN 0xab2
+#define FLAG_GAOL_ARCHIVE_READ 0xab3
+#define FLAG_GAOL_ARCHIVE_REWARD 0xab4
+#define FLAG_WEYARD_GOMA_DEBRIS_PENDING 0xab5
+#define FLAG_WEYARD_NORTHROAD_WOOD_ACCEPTED 0xab6
+#define FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED 0xab7
+#define FLAG_WEYARD_NORTHROAD_WOOD_REWARDED 0xab8
+#define FLAG_SURVEY_ALCOVE_PENDING 0xab9
+#define FLAG_SURVEY_ALCOVE_CLEARED 0xaba
+#define FLAG_SURVEY_ALCOVE_REWARD 0xabb
+// Fresh Tret restoration only; old saves never inherit these gates.
+#define FLAG_WEYARD_TRET_ROOTS_PENDING 0xabc
+#define FLAG_WEYARD_TRET_LAUREL_HEARD 0xabd
+#define FLAG_WEYARD_TRET_ROOTS_HEARD 0xabe
+#define FLAG_WEYARD_TRET_ROOTS_FIGHT 0xabf
+// Gondowan dispatch is armed by the fresh post-Colosso audience only.
+#define FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING 0xac0
+#define FLAG_WEYARD_GONDOWAN_TRACKS 0xac1
+#define FLAG_WEYARD_GONDOWAN_SEAL 0xac2
+#define FLAG_WEYARD_GONDOWAN_DISPATCH_SENT 0xac3
+#define FLAG_WEYARD_GONDOWAN_WARN_NORTH 0xac4
+#define FLAG_SURVEY_ALCOVE_BOOTS 0xac5
+
 #endif

@@ -71,6 +71,7 @@ static const struct Trigger sSurveyCavernExcavationPortTriggers[] = {
 static const struct SceneEntrance sSurveyCavernAncientEntrances[] = {
     { 1, CONDITION_ALWAYS, 232, 0, 408, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
     { 2, CONDITION_ALWAYS, 328, 0, 120, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+    { 3, CONDITION_ALWAYS, 104, 0, 312, FACING_WEST, 0, -1, -1, -1, -1, 0 },
     { SCENE_TABLE_END },
 };
 static const u32 sSurveyCavernAncientExits[] = {

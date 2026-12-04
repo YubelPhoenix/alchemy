@@ -1,0 +1,101 @@
+{
+  "name": "alderwatch_well_keeper_interaction-voice",
+  "note": "Diagnostic approach; native talk request must identify actor 9, not merely an open textbox. Actor 9 at (376,360) from sAlderwatchActors and sAlderwatchTriggers. The native message window must select the expected first voice blip ID.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      376,
+      384
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "near": [
+          376,
+          384,
+          5
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "max": 4,
+      "hold": 0.25,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          376,
+          384,
+          15
+        ],
+        "dialogue": "closed"
+      },
+      "label": "verify native facing"
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "dialogue": "open",
+        "talk_actor": 9,
+        "voice_sound": 268
+      },
+      "label": "well keeper actor ID"
+    },
+    {
+      "shot": "well-keeper-dialogue"
+    },
+    {
+      "free": true,
+      "max": 15
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "dialogue": "closed",
+        "talk_actor": null
+      },
+      "label": "interaction released"
+    },
+    {
+      "walk_to": [
+        392,
+        384
+      ],
+      "tol": 5,
+      "budget": 12,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "expect": {
+        "near": [
+          392,
+          384,
+          6
+        ],
+        "dialogue": "closed"
+      },
+      "label": "player moved east after dialogue"
+    },
+    {
+      "shot": "well-keeper-return"
+    }
+  ]
+}

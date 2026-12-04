@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""ashcol - Ashfall collision toolkit CLI. See README.md. Evidence levels are printed on every report.
+  ashcol.py overlay  MAP [--out f.png] [--scale 3] [--crop x0,z0,x1,z1] [--opacity .45] [--flag]
+  ashcol.py audit    MAP [--json f] [--png f] [--known known_defects.json] [--min-class heuristic|probable]
+  ashcol.py inspect  MAP GX GZ
+  ashcol.py edit     MAP --set "26,18=walk" ... [--spec edits.json] [--apply] [--before-after prefix]
+  ashcol.py undo     MAP
+  ashcol.py reach    MAP --config reach.json [--png f] [--json f]
+  ashcol.py serve    [MAP] [--port 8770]            (browser editor, Windows friendly: ashcol-editor.bat)
+  ashcol.py accept   --config accept.json [--json f]  (independent gate statuses)
+  ashcol.py traverse --plan plan.json ...            (mGBA live-coordinate traversal; see traverse.py)
+MAP = row label or path-style alias, e.g. alderwatch/exterior, Field_Alderwatch_Exterior."""
+import argparse, json, sys, os
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import core, sim, edit
+EVID = 'evidence=STATIC (host model of terrain.c + artwork); not gameplay acceptance'
+RANK = {'confirmed': 3, 'confirmed-static': 3, 'probable': 2, 'heuristic': 1}
+
+def audit(m, known=None):
+    """Ranked, clustered findings. Classes: confirmed (listed in known_defects.json WITH emulator/user evidence) > probable > heuristic.
+    Cells with <2 walkable 4-neighbours are dropped (not 'intrusions into open ground')."""
+    walk = lambda x, z: m.in_bounds(x, z) and m.kind(m.cell(x, z)) in ('walkable', 'event', 'elevation')
+    nbw = lambda x, z: [(x + dx, z + dz) for dx, dz in core.NB4 if walk(x + dx, z + dz)]
+    byc = {}
+    for x in core.suspects(m) + core.looks_open(m, min_sim=0.7, min_walk_nbrs=2):
+        k = (x['gx'], x['gz']); n = len(nbw(*k))
+        if x['kind'].startswith('H5') or x['kind'].startswith('H4'): byc.setdefault(k, x); continue
+        if n < 2: continue
+        edge_band = min(k[0] - m.gx0, k[1] - m.gz0, m.gx1 - 1 - k[0], m.gz1 - 1 - k[1]) < 2
+        x['walkable_neighbours'] = n
+        strong = (x['kind'].startswith('H6') and x.get('similarity', 0) >= 0.8) or (x['kind'].startswith('H1') and not edge_band and n >= 2 and x['kind'].startswith('H1'))
+        x['cls'] = 'probable' if strong and not edge_band else 'heuristic'
+        cur = byc.get(k)
+        if cur is None or RANK[x['cls']] > RANK[cur['cls']]: byc[k] = x
+        elif cur is not None: cur.setdefault('also', []).append(x['kind'])
+    # H7 barrier continuation: blocked cell axis-adjacent to a flagged cell, with an open neighbour of similar art
+    for (gx, gz), x in list(byc.items()):
+        if x['kind'][:2] not in ('H1', 'H6'): continue
+        for dx, dz in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+            k = (gx + dx, gz + dz)
+            if k in byc or m.kind(m.cell(*k)) != 'blocked': continue
+            nb = nbw(*k)
+            if not nb: continue
+            h = core._hist(core._tile(m, *k)); best = max(core._inter(h, core._hist(core._tile(m, *q))) for q in nb)
+            if best >= 0.3: byc[k] = dict(kind='H7_barrier_continuation', cls='heuristic', gx=k[0], gz=k[1], metatile=m.cell(*k)['metatile'], similarity=round(best, 3),
+                                          why=f'blocked cell collinear with flagged cell ({gx},{gz}); art {best:.0%} like an open neighbour')
+    out = sorted(byc.values(), key=lambda x: (-RANK[x['cls']], -x.get('similarity', 0), x['gz'], x['gx']))
+    for x in out:
+        for kn in (known or []):
+            if kn['map'].lower() in m.label.lower() and (x['gx'], x['gz']) in {tuple(c) for c in kn['cells']}:
+                x['known_defect'] = kn['id']
+                if kn.get('evidence'): x['cls'] = 'confirmed'; x['evidence'] = kn['evidence']
+    out.sort(key=lambda x: (-RANK[x['cls']], -x.get('similarity', 0), x['gz'], x['gx']))
+    miss = []
+    for kn in (known or []):
+        if kn['map'].lower() in m.label.lower():
+            for c in kn['cells']:
+                if not any((x['gx'], x['gz']) == tuple(c) for x in out) and m.kind(m.cell(*c)) == 'blocked': miss.append(dict(id=kn['id'], cell=c))
+    return out, miss
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == 'textbox':
+        import textbox; return textbox.main(argv[1:])
+    if argv and argv[0] == 'traverse':
+        import traverse; return traverse.main(argv[1:])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--root', help='Ashfall checkout (default: auto / $ASHFALL_ROOT)')
+    sp = ap.add_subparsers(dest='cmd', required=True)
+    def add(n, **k): return sp.add_parser(n, **k)
+    p = add('overlay'); p.add_argument('map'); p.add_argument('--out', default='collision.png'); p.add_argument('--scale', type=int, default=3); p.add_argument('--opacity', type=float, default=.45); p.add_argument('--crop'); p.add_argument('--flag', action='store_true'); p.add_argument('--hide', default='')
+    p = add('audit'); p.add_argument('map'); p.add_argument('--json'); p.add_argument('--png'); p.add_argument('--known'); p.add_argument('--min-class', default='heuristic'); p.add_argument('--strict-exit', action='store_true', help='exit 1 if any probable/confirmed finding or missed known defect')
+    p = add('inspect'); p.add_argument('map'); p.add_argument('gx', type=int); p.add_argument('gz', type=int)
+    p = add('edit'); p.add_argument('map'); p.add_argument('--set', action='append', default=[]); p.add_argument('--spec'); p.add_argument('--apply', action='store_true'); p.add_argument('--before-after')
+    p = add('plan'); p.add_argument('map'); p.add_argument('--out', required=True); p.add_argument('--min-class', default='probable'); p.add_argument('--scene'); p.add_argument('--known'); p.add_argument('--max', type=int, default=40); p.add_argument('--sweep', help='x0,z0,x1,z1 grid rectangle: probe every walkable cell edge E and S (predicted-vs-observed coverage sweep)')
+    p = add('undo'); p.add_argument('map')
+    p = add('reach'); p.add_argument('map'); p.add_argument('--config', required=True); p.add_argument('--png'); p.add_argument('--json')
+    p = add('serve'); p.add_argument('map', nargs='?'); p.add_argument('--port', type=int, default=8770)
+    p = add('accept'); p.add_argument('--config', required=True); p.add_argument('--json'); p.add_argument('--rom'); p.add_argument('--elf')
+    p = add('traverse'); p.add_argument('rest', nargs=argparse.REMAINDER)
+    a = ap.parse_args(argv)
+    if a.cmd == 'traverse':
+        import traverse; return traverse.main(a.rest)
+    if a.cmd == 'accept':
+        import accept; return accept.main(a)
+    if a.cmd == 'serve':
+        import server; return server.main(a)
+    m = core.Map(a.root, a.map)
+    if a.cmd == 'overlay':
+        show = tuple(k for k in ('walkable', 'blocked', 'event', 'special', 'elevation') if k not in a.hide.split(','))
+        fl = {}
+        if a.flag:
+            for x in audit(m)[0]: fl[(x['gx'], x['gz'])] = (255, 140, 0) if x['cls'] == 'probable' else (255, 255, 0)
+        im = core.overlay(m, a.opacity, a.scale, True, None, fl, show)
+        if a.crop:
+            x0, z0, x1, z1 = map(int, a.crop.split(',')); im = im.crop(((x0 * 16 - m.x0) * a.scale, (z0 * 16 - m.z0) * a.scale, (x1 * 16 - m.x0) * a.scale, (z1 * 16 - m.z0) * a.scale))
+        im.save(a.out); print('wrote', a.out, EVID)
+    elif a.cmd == 'audit':
+        known = json.loads(Path(a.known).read_text()) if a.known else None
+        f, miss = audit(m, known); f = [x for x in f if RANK[x['cls']] >= RANK[a.min_class]]
+        print(f'{m.label}: {len(f)} finding(s) | {EVID}')
+        for x in f: print(f"  [{x['cls']:9}] {x['kind']:44} cell=({x['gx']},{x['gz']}) {x.get('known_defect','')} {x['why']}")
+        for x in miss: print('  [MISSED KNOWN DEFECT]', x)
+        if a.json: Path(a.json).write_text(json.dumps(dict(map=m.label, evidence=EVID, findings=f, missed_known=miss), indent=1))
+        if a.png: core.overlay(m, .35, 3, True, None, {(x['gx'], x['gz']): ((255, 140, 0) if x['cls'] in ('probable', 'confirmed') else (255, 255, 0)) for x in f}).save(a.png)
+        if a.strict_exit and (miss or any(RANK[x['cls']] >= 2 for x in f)): return 1
+    elif a.cmd == 'inspect':
+        c = m.cell(a.gx, a.gz); c['kind'] = m.kind(c); c['neighbours'] = {d: m.kind(m.cell(a.gx + dx, a.gz + dz)) for d, (_, dx, dz) in sim.CARD.items()}
+        c['edges'] = {d: sim.edge(m, a.gx, a.gz, d) for d in sim.CARD}
+        c['behaviorName'] = m.terrain.behavior_name(c['behavior']); c['evidence'] = EVID; print(json.dumps(c, indent=1))
+    elif a.cmd == 'edit':
+        es = []
+        for s in a.set: es += edit.parse_edit_spec(s)
+        if a.spec: es += json.loads(Path(a.spec).read_text())
+        if a.before_after: core.overlay(m, .45, 3).save(a.before_after + '_before.png')
+        r = edit.commit(m, es, a.apply)
+        print(json.dumps({k: v for k, v in r.items() if k != 'diff'}, indent=1))
+        if a.apply and a.before_after:
+            m2 = core.Map(a.root, a.map); core.overlay(m2, .45, 3).save(a.before_after + '_after.png')
+    elif a.cmd == 'plan':      # audit triage -> traversal plan (observe-only probes into each suspect cell from its best open neighbour)
+        f, _ = audit(m, json.loads(Path(a.known).read_text()) if a.known else None); f = [x for x in f if RANK[x['cls']] >= RANK[a.min_class]][:a.max]
+        walk = lambda x, z: m.in_bounds(x, z) and m.kind(m.cell(x, z)) in ('walkable', 'event', 'elevation'); probes = []
+        if a.sweep:
+            x0, z0, x1, z1 = map(int, a.sweep.split(',')); f = []
+            for z in range(z0, z1 + 1):
+                for x in (range(x0, x1 + 1) if (z - z0) % 2 == 0 else range(x1, x0 - 1, -1)):      # snake order keeps walking short
+                    if walk(x, z):
+                        for d in ('E', 'S'):
+                            _, dx, dz = sim.CARD[d]
+                            if m.in_bounds(x + dx, z + dz): probes.append(dict(name=f'sweep_{x}_{z}_{d}', **{'from': [x, z]}, dir=d, expect='predicted'))
+            Path(a.out).write_text(json.dumps(dict(name='sweep_' + m.label, map=a.map, start=dict(scene=a.scene or 'SceneId_FILL_ME_IN', entrance=1, flags=[]), probes=probes, limits=dict(total_s=3600, probe_s=40, presses=8)), indent=1)); print(f'wrote {a.out}: {len(probes)} sweep probes'); return 0
+        for x in f:
+            for d, (_, dx, dz) in sim.CARD.items():
+                fx, fz = x['gx'] - dx, x['gz'] - dz
+                if walk(fx, fz): probes.append(dict(name=f"observe_{x['gx']}_{x['gz']}", **{'from': [fx, fz]}, dir=d, expect='observe', cls=x['cls'], kind=x['kind'])); break
+        Path(a.out).write_text(json.dumps(dict(name='triage_' + m.label, map=a.map, start=dict(scene=a.scene or 'SceneId_FILL_ME_IN', entrance=1, flags=[]), probes=probes, limits=dict(total_s=900, probe_s=40, presses=8)), indent=1))
+        print(f'wrote {a.out}: {len(probes)} observe probes (edit start.scene; run with traverse)')
+    elif a.cmd == 'undo':
+        print(json.dumps(edit.undo(m), indent=1))
+    elif a.cmd == 'reach':
+        cfg = json.loads(Path(a.config).read_text()); r = sim.run(m, cfg, str(m.root)); seen = r.pop('_seen')
+        print(f"{m.label}: reachable cells {r['reachable_cells']}, targets {sum(t['reachable'] for t in r['targets'])}/{len(r['targets'])} reachable | {EVID}")
+        for x in r['findings']: print(f"  [{x['cls']}] {x['kind']} {x['why']}")
+        if a.json: Path(a.json).write_text(json.dumps(r, indent=1))
+        if a.png:
+            fl = {c: (0, 255, 255) for c in seen}; im = core.overlay(m, .3, 3, True, [(*t['cell'], t['name'][:14]) for t in r['targets'] if t['cell']], {})
+            im.save(a.png)
+        return 1 if any(x['kind'] in ('R1_target_unreachable',) for x in r['findings']) else 0
+    return 0
+if __name__ == '__main__': sys.exit(main())

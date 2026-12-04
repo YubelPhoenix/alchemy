@@ -52,6 +52,9 @@ jobs:
           cd tools/qa/map_graphics
           python3 -m pytest -q test_native_map_graphics.py
           python3 native_map_graphics.py "$GITHUB_WORKSPACE" --json "$RUNNER_TEMP/local-graphics.json"
+      - name: Collision toolkit regression tests (static; includes the deliberate Alderwatch ALD-001 reproduction)
+        run: |
+          python3 tools/qa/collision/tests/test_collision.py
       - name: Compile existing source and approved graphics
         run: |
           make bootstrap CARGO=false
@@ -70,4 +73,6 @@ jobs:
           python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_[0-9a-f][0-9a-f][0-9a-f].elf
           python3 tools/ags-overlays/check_growth.py tools/ags-overlays/tbs-en-baseline.json out/tbs-en/overlays/resource_[0-9a-f][0-9a-f][0-9a-f].elf
       - name: Record validation scope
-        run: echo 'Native compilation and static/host checks only. No ROM or patch published. Natural gameplay and audio approval remain separate.'
+        run: |
+          sha256sum out/tbs-en/tbs-en.gba
+          echo 'Native compilation and static/host checks only. No ROM or patch published. Natural gameplay and audio approval remain separate.'

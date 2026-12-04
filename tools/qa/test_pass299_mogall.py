@@ -1,0 +1,34 @@
+"""Exact-source trail record arming/read tests and trigger ordering."""
+import unittest
+from test_pass295_continuity import section, run_c, SC
+
+class Mogall(unittest.TestCase):
+ def test_fresh_victory_and_read(self):
+  arm=section('mogall_forest.c','      // Do not arm a new objective','      GameFlag_Set(FLAG_MOGALL_FOREST_KILLER_APE_BEATEN);')
+  read=section('mogall_forest.c','static void MogallForest_ReadTrailRecord(void) {','static void MogallForest_CheckTrailRecord')
+  run_c('''#include <assert.h>
+enum{FLAG_MOGALL_FOREST_KILLER_APE_BEATEN,FLAG_KEEP_PARTY_POSITION,FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_MOGALL_RECORD_PENDING,MsgWeyardMogallRecord,ACTOR_PARTY_LEADER};
+static int flags[4],start,end,msg;
+static struct{int sequenceResult;}gSaveBlock;
+static int GameFlag_Get(int f){return flags[f];}
+static void GameFlag_Set(int f){flags[f]=1;}
+static void GameFlag_Clear(int f){flags[f]=0;}
+static void Event_Start(void){start++;}
+static void Event_End(void){end++;}
+static void MogallForest_UpdateTrailMarker(void){}
+static void Event_SetMessageId(int m){msg=m;}
+static void Event_ShowMessageAndWait(int a,int f){assert(a==ACTOR_PARTY_LEADER&&f==0&&msg==MsgWeyardMogallRecord);}
+static void arm(void){'''+arm+'''}
+'''+read+'''
+int main(void){int results[]={-1,0,1,999};
+for(int b=0;b<2;b++)for(int k=0;k<2;k++)for(int d=0;d<2;d++)for(int r=0;r<4;r++){
+flags[0]=b;flags[1]=k;flags[2]=d;flags[3]=0;gSaveBlock.sequenceResult=results[r];arm();assert(flags[3]==(!b&&!k&&!d&&results[r]==1));}
+flags[2]=0;flags[3]=1;MogallForest_ReadTrailRecord();assert(flags[2]==1&&!flags[3]&&start==1&&end==1);return 0;}
+''')
+ def test_trigger_and_callback(self):
+  t=(SC/'mogall_forest.c').read_text().split('struct Trigger gMogallForestKillerApe_Triggers[] = {')[1]
+  self.assertLess(t.index('TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING)'),t.index('TRIGGER_EXIT, 13, CONDITION_ALWAYS'))
+  self.assertIn('EXAMINE_TRIGGER(EXAMINE_SILENT), 55, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING)',t)
+  follow=section('tolbi.c','    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {','    GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);')
+  self.assertIn('MsgWeyardMogallRecordSarahIsaac',follow)
+  self.assertIn('MsgWeyardMogallRecordSarahReply',follow)

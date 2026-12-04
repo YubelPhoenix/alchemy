@@ -251,6 +251,12 @@ gScenes:
 	scene NorthroadRefuge, 0x44f, 0x11, 2, 0xd3
 	scene NorthroadStorehouse, 0x44f, 0x11, 2, 0xd4
 	scene NorthroadHome, 0x44f, 0x11, 2, 0xd5
+	scene GaolIntake, 0x468, 0x2e, 1, 0xd6
+	scene GaolWard, 0x468, 0x2e, 1, 0xd7
+	scene Blackmere, 0x468, 0x49, 2, 0xd8
+	scene BlackmereDepot, 0x468, 0x49, 2, 0xd9
+	scene BlackmereHome, 0x468, 0x49, 2, 0xda
+	scene GaolArchive, 0x468, 0x2e, 1, 0xdb
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

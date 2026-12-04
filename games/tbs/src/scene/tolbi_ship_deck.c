@@ -2188,6 +2188,34 @@ enum TolbiShipDeckRowerReply {
   ROWER_REPLY_OLD_MAN = 20        ///< MsgTolbiShipMakeOldMan
 };
 
+/* Keep the original arrival sequence and its sequential message cursor intact.
+ * The crew records civilian labour, whether or not Isaac signs as witness.
+ * This is not Sarah's passenger-list inquiry and never advances her flags. */
+static void TolbiShipDeck_RecordCrossing(void) {
+  s32 answer;
+  if (!GameFlag_Get(FLAG_TOLBI_SHIP_REACHED_TOLBI) ||
+      GameFlag_Get(FLAG_WEYARD_CROSSING_RECORDED) ||
+      !Actor_GetById(ACTOR_ARRIVED_KAJA) ||
+      !Actor_GetById(ACTOR_PARTY_LEADER)) return;
+  Event_SetMessageId(MsgWeyardCrossingKajaRecord);
+  TolbiShipDeck_Say(ACTOR_ARRIVED_KAJA);
+  Event_SetMessageId(MsgWeyardCrossingIsaacQuestion);
+  TolbiShipDeck_Say(ACTOR_PARTY_LEADER);
+  Event_SetMessageId(MsgWeyardCrossingKajaPromise);
+  TolbiShipDeck_Say(ACTOR_ARRIVED_KAJA);
+  Event_SetMessageId(MsgWeyardCrossingSignChoice);
+  Event_OpenMessage(ACTOR_ARRIVED_KAJA, 0);
+  answer = Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(answer == 0 ? MsgWeyardCrossingSigned :
+      MsgWeyardCrossingUnsigned);
+  TolbiShipDeck_Say(ACTOR_ARRIVED_KAJA);
+  if (answer == 0)
+    GameFlag_Set(FLAG_WEYARD_CROSSING_SIGNED);
+  else
+    GameFlag_Clear(FLAG_WEYARD_CROSSING_SIGNED);
+  GameFlag_Set(FLAG_WEYARD_CROSSING_RECORDED);
+}
+
 /// TOLBI_SHIP_DECK_FROM_WORLD_MAP, at Tolbi: the four passengers who rowed come
 /// up from below in turn and each says something, then the leader comes up and
 /// is thanked for the hard work. Who rowed is read from the four seats' flag
@@ -2397,6 +2425,7 @@ static void TolbiShipDeck_RowersDisembark(void) {
   TolbiShipDeck_Turn(ACTOR_ARRIVED_KAJA, FACING_SOUTHEAST + FACING_STEP);
   TolbiShipDeck_Say(ACTOR_ARRIVED_KAJA);
   Actor_SetAnimationAndWait(ACTOR_ARRIVED_KAJA, 3);
+  TolbiShipDeck_RecordCrossing();
   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   Actor_WalkToAndWait(ACTOR_ARRIVED_KAJA, 188, 512);
   Actor_ArmCallback(ACTOR_ARRIVED_KAJA, FACING_SOUTHEAST + FACING_STEP, 0);
