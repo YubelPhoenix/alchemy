@@ -18,7 +18,8 @@ typedef void (*SpriteUploadFn)(const void *src, u32 w, u32 h, void *vram);
 /// for the facing dir, and when any frame changed redraws the sprite: the
 /// anims composed by priority into one pixel buffer, an optional outline,
 /// and the result uploaded to the sprite's VRAM tiles. Returns 1 when anim
-/// 0's frame for this facing is drawn mirrored.
+/// 0's frame for this facing is drawn mirrored, 0 when not mirrored, or -1
+/// if no VRAM allocation could be obtained (do not submit an image).
 ///
 /// Called for each sprite drawn, every frame, by Render_ApplyProjectedPlacement
 /// and Render_PlaceProjectedSprite. Writes the anims' script position,
@@ -346,6 +347,21 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
     // Upload the pixels to the sprite's tiles in VRAM.
     // The tile number counts 32-byte tiles.
     tile = VramCache_Load(animation->slot, size, 0);
+    // VramCache_Load returns zero both for a valid allocation at offset zero
+    // and for allocation failure. Inspect the cache entry before uploading.
+    // On failure keep the image dirty so a later frame can retry; never draw
+    // stale tiles belonging to another actor.
+    if (animation->slot >= VRAM_CACHE_ENTRY_COUNT ||
+        gVramCacheEntries[animation->slot].size != size ||
+        gVramCacheEntries[animation->slot].offset == VRAM_CACHE_OFFSET_FREE ||
+        gVramCacheEntries[animation->slot].offset != (u32)(tile << 5) ||
+        (u32)gVramCacheEntries[animation->slot].offset + size >
+            VRAM_BLOCK_COUNT * VRAM_BLOCK_BYTES) {
+      Free(pixels);
+      if (decoderWasLoaded == 0)
+        FreeHeapSlot(HEAP_SLOT_FRAME_SCRATCH);
+      return -1;
+    }
     {
       void *vram = (void *)(OBJ_VRAM0 + (tile << 5));
       ((SpriteUploadFn)gHeapSlots[HEAP_SLOT_FRAME_UPLOADER])(
@@ -451,6 +467,8 @@ void Render_ApplyProjectedPlacement(struct Sprite *sprite,
 
   // Reuse an untransformed sprite when mirroring, scale and rotation allow it.
   flip = Sprite_ComposeFrame(sprite, facing);
+  if (flip < 0)
+    return;
   if (flip == 0 && scaleX == Q16_ONE && scaleY == scaleX &&
       sprite->rotation == 0) {
     affine = 0;
@@ -548,6 +566,8 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
       halfHeight = sprite->height >> 1;
       size = 8;
       flip = Sprite_ComposeFrame(sprite, facing);
+      if (flip < 0)
+        return;
       // Round the perspective scale to the nearest 1/32 (0x800) before
       // combining it with the sprite's own scale.
       roundedScale = (z + 0x400) & -0x800;

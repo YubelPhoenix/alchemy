@@ -33,6 +33,10 @@ s32 VramCache_AllocateBlocks(u32 id, u32 size) {
     }
     if (gVramCacheBlockOwners[pos] == VRAM_BLOCK_OWNER_FREE) {
       ret = pos;
+      // A run must fit entirely inside OBJ VRAM. A free tail shorter than
+      // the request cannot become a valid run at any later start.
+      if (blocks > VRAM_BLOCK_COUNT - ret)
+        return -1;
       end = blocks + ret;
       while (pos < end) {
         if (gVramCacheBlockOwners[pos] != VRAM_BLOCK_OWNER_FREE) {
