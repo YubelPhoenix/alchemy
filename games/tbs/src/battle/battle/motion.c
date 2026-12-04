@@ -219,6 +219,24 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   s32 speed;
 
   s32 atropos = Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS;
+  // Aja's sword stance must land in the foreground of the selected target.
+  // Offset along the current camera-to-target ground ray, not a fixed world
+  // axis: the foreground follows the rotating battle camera.
+  if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA &&
+      targetId <= ALLY_MAX) {
+    struct BattleCamera *camera = gBattleCamera;
+    s32 nearX = (camera->eye[0] - target->x.fixed) >> 16;
+    s32 nearZ = (camera->eye[2] - target->z.fixed) >> 16;
+    s32 length = Iwram_Sqrt(nearX * nearX + nearZ * nearZ);
+    if (length > 0) {
+      x = target->x.fixed + (nearX * (32 * 65536)) / length;
+      z = target->z.fixed + (nearZ * (32 * 65536)) / length;
+      stepX = x - startX;
+      stepZ = z - startZ;
+      cellX = stepX >> 8;
+      cellZ = stepZ >> 8;
+    }
+  }
   // Her normal 19-frame leap ends with a six-frame grounded strike.
   // Travel during the airborne 13-frame portion, not during the strike.
   if (atropos && travelDivisor == 19)
