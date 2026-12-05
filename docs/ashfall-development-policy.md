@@ -49,7 +49,31 @@ Quest Factory enforces.
 - **Vengeful Wraith** remains a separate assignment.
 - Before a substantial change to source the other developer owns, ask first.
 
-## 5. Tracker integrity
+## 5. Content and verification (agreed 2026-12-05, second round)
+
+- **GPT implements content** and runs the immediate checks of its own implementation: ending and sequel continuity;
+  physical techniques, Psynergy and summons; equipment variety and progression; mandatory campaign transformation;
+  Ash Jenna, Kegare and Sarah; ??? and Heart; Aqueduct and Survey Cavern completion; existing optional areas and
+  encounters; music and environmental presentation.
+- **Claude owns mandatory campaign verification:** continuous campaign progression, native persistence, collision,
+  NPC interaction, Mind Read, battle routing and regression. This adds to, and must not stall, Claude's own
+  assignments in section 4.
+- Each developer remains responsible for the quality of their own implementations.
+- Stale assignments come first, weighed against importance and the tracker's allocation targets: critical unfinished
+  content is not deferred because another item is older.
+- **Natural progression** means ordinary controller input from a legitimate starting state, with no injected flags,
+  altered party statistics, teleports or memory manipulation. Diagnostic fixtures and emulator-made cartridge saves
+  are never natural campaign saves.
+- One coordinated integration a day, except for critical shared-source dependencies. Passing scenarios go into
+  regression batches (`tools/ashfall_devkit/runner/batches/`); unchanged content is not re-verified pass after pass.
+- Failed tests stay visible. Assertions are never weakened to make CI green.
+- Every normal session delivers a substantive game improvement. Recovery and integration work is recorded separately
+  and never refreshes a substantive development date. No new tools unless an existing limitation prevents production.
+- Progress is measured by completed gameplay sequences, acceptance requirements met, improved locations, meaningful
+  campaign divergence and resolved defects, not by pass numbers.
+- Historical dungeon recovery proceeds only as far as genuine source history allows; missing work is never invented.
+
+## 6. Tracker integrity
 
 - All 55 assignments in `docs/ashfall-master-tracker.json` and all 15 location manifests are preserved.
 - Never remove an unfinished assignment, lower an acceptance standard, hide a failed test, reset a stale development
@@ -59,3 +83,5 @@ Quest Factory enforces.
 ## Record
 
 - 2026-12-05: agreed. Shared integration head at agreement: `dev/pass-398-integration` at `0aeee47c`.
+- 2026-12-05: content/verification split agreed (section 5). GPT reported local Passes 403 (`4c57144b0a`, combining
+  both histories) and 404 (`902645ff31`), not yet reconciled with Claude's `6869af61`; both histories are kept.
