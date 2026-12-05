@@ -17,9 +17,9 @@ def leap(sprite):
 
 def test_run_up_matches_heart():
     heart, aja = leap(484), leap(493)
-    assert aja[0] == ('2', heart[0][1]) == ('2', '15')
-    # the approved turning slash and its final hold are unchanged
-    assert aja[1:] == [('4', '3'), ('28', '3'), ('30', '3'), ('32', '6')]
+    # Heart's shape: a 15-frame dash, then one strike frame held 6 frames
+    assert [d for _, d in aja] == [d for _, d in heart] == ['15', '6']
+    assert [f for f, _ in aja] == ['2', '4']
 
 
 def test_stops_short_of_the_target_like_heart():
