@@ -1,4 +1,4 @@
-/* Diagnostic-only candidate; no inbound campaign portal. */
+/* Blackmere and the Forgotten Gaol, with a reciprocal optional investigation route. */
 #include "event_layer.h"
 #include "actor_script.h"
 #include "actor.h"
@@ -60,7 +60,7 @@ static void WardRelease(void) {
 static void WardEnd(void) { Event_Start(); FieldMessage_Show(MsgWeyardGaolEnd,1); Event_End(); }
 static const struct SceneEntrance intakeEntrances[]={{1,CONDITION_ALWAYS,216,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance wardEntrances[]={{1,CONDITION_ALWAYS,216,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,216,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const u32 intakeExits[]={SCENE_EXITS(GaolIntake),SCENE_EXIT(1,Bilibin,BILIBIN_FROM_WORLD_MAP),SCENE_EXIT(2,GaolWard,1),SCENE_EXITS_END};
+static const u32 intakeExits[]={SCENE_EXITS(GaolIntake),SCENE_EXIT(1,BlackmereDepot,2),SCENE_EXIT(2,GaolWard,1),SCENE_EXITS_END};
 static const u32 wardExits[]={SCENE_EXITS(GaolWard),SCENE_EXIT(1,GaolIntake,2),SCENE_EXIT(2,GaolArchive,1),SCENE_EXITS_END};
 static const struct ActorTemplate intakeActors[]={{SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
 static const struct ActorTemplate wardActors[]={{SPRITE_WOMAN_IN_GREEN_HEADSCARF,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(360),0,PIXELS(104),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
@@ -82,7 +82,7 @@ static const struct Trigger wardTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(WardEnd)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),55,CONDITION_ALWAYS,EVENT(WardMarks)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WardThought)},{TRIGGERS_END}};
-/* Blackmere preview: open civic space; door destinations are deferred. */
+/* Blackmere: civic space with native depot and residential access. */
 static void BlackmereSay(s32 actor,s32 msg) {
  Event_SetMessageId(msg); Event_ShowMessageAndWait(actor,0);
 }
@@ -116,9 +116,9 @@ static void BlackmereNotice(void) {
  Event_End();
 }
 static const struct SceneEntrance blackmereEntrances[]={{1,CONDITION_ALWAYS,232,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,88,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const struct SceneEntrance depotEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance depotEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,184,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 blackmereExits[]={SCENE_EXITS(Blackmere),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_BLACKMERE),SCENE_EXIT(2,BlackmereDepot,1),SCENE_EXIT(3,BlackmereHome,1),SCENE_EXITS_END};
-static const u32 depotExits[]={SCENE_EXITS(BlackmereDepot),SCENE_EXIT(1,Blackmere,2),SCENE_EXITS_END};
+static const u32 depotExits[]={SCENE_EXITS(BlackmereDepot),SCENE_EXIT(1,Blackmere,2),SCENE_EXIT(2,GaolIntake,1),SCENE_EXITS_END};
 static const struct ActorTemplate blackmereActors[]={
  {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(200),FACING_EAST,TALK_FACING_KEEP,0},
  {SPRITE_WOMAN_IN_GREEN_HEADSCARF,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(296),0,PIXELS(264),FACING_WEST,TALK_FACING_KEEP,0},
@@ -148,9 +148,23 @@ static void DepotClerk(void) {
 }
 static const struct ActorTemplate depotActors[]={
  {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(152),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
+/* The clerk can guide the party to the nearby detention facility only
+ * after their independent records agree. The intake exit returns here. */
+static void DepotGaolEscort(void) {
+ if (!GameFlag_Get(FLAG_BLACKMERE_DEPOT_COMPARED)) return;
+ Event_Start();
+ Event_SetMessageId(MsgWeyardBlackmereGaolChoice);
+ Event_OpenMessage(ACTOR_FIRST_PLACED,0);
+ if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+   Event_PlaySong(SE_MAP_EXIT);
+   Import_EventSetExitRequest(2);
+ }
+ Event_End();
+}
 static const struct Trigger depotTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(DepotLedger)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_BLACKMERE_DEPOT_COMPARED),EVENT(DepotGaolEscort)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(DepotClerk)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereDepotMind)},
  {TRIGGERS_END}};

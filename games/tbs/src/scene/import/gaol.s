@@ -9,4 +9,5 @@
 	.set import.MapGrid_CopyMetatileCellsRect, 1
 	.set import.Event_SetMessageId, 1
 	.set import.Event_ShowMessageAndWait, 1
+	.set import.Import_EventSetExitRequest, 1
 	.include "games/tbs/src/system/overlay.inc"

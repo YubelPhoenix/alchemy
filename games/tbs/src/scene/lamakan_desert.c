@@ -116,7 +116,7 @@ enum LamakanDesertMetatileBehavior {
   MB_LAMAKAN_DESERT_PIT = 22,  ///< by an Ant Lion's pit, under Reveal too
   MB_LAMAKAN_DESERT_SLOPE = 30, ///< sand that carries the leader south
   MB_LAMAKAN_SURVEY_MARK = 55, // cave-only examine tile
-  MB_LAMAKAN_UPPER_TRACE = 56 // preview-only second examine tile
+  MB_LAMAKAN_UPPER_TRACE = 56 // optional second examine tile
 };
 
 enum {
@@ -316,12 +316,10 @@ const struct ActorTemplate *LamakanDesert_GetActorTemplates(void) {
 
 // Cave-only, persistent evidence after a genuine local Reveal. The original
 // floor at (8,16) has behavior zero and shape zero; do not alter its shape.
-/* Diagnostic-only expansion of the existing mandatory desert survey. The
- * original entrance evidence must have been recorded after the guard fight.
- * No normal gameplay path sets the preview flag. */
+/* Optional second clue after the mandatory cave-mouth survey. The preview
+ * flag is reserved for testing a stricter exit gate, never set by gameplay. */
 static s32 LamakanDesert_UpperTracePending(void) {
-  return GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) &&
-         GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
+  return GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
          GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
          !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
 }
@@ -339,9 +337,8 @@ static void LamakanDesert_UpdateSurveyMarker(void) {
   upper = LamakanDesert_UpperTracePending() &&
           GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND);
   /* The second site is a separate shape-zero, behavior-zero floor cell. */
-  if (GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW))
-    MapGrid_SetMetatileBehaviorAt(0, PIXELS(136), PIXELS(216),
-                                 upper ? MB_LAMAKAN_UPPER_TRACE : 0);
+  MapGrid_SetMetatileBehaviorAt(0, PIXELS(136), PIXELS(216),
+                               upper ? MB_LAMAKAN_UPPER_TRACE : 0);
   if (!marker) return;
   marker->collisionFlags = ACTOR_NOT_TARGETED;
   Actor_SetSpriteFlags(marker, 0);
@@ -472,6 +469,7 @@ static void LamakanDesert_RecordUpperTrace(void) {
 
 static void LamakanDesert_LeaveAfterSurvey(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave &&
+      GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) &&
       LamakanDesert_UpperTracePending()) {
     Event_Start();
     FieldMessage_Show(GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) ?
@@ -1800,7 +1798,7 @@ struct Trigger gLamakanDesertTriggers[] = {
     { TRIGGER_TALK, ACTOR_SMOG, CONDITION_ALWAYS, EVENT(LamakanDesert_TalkToSmog) },
     { TRIGGER_TALK, ACTOR_LAMAKAN_ASH_JENNA, IF_FLAG_SET(FLAG_DARK_ASH_JENNA_LAMAKAN_HERE), EVENT(LamakanDesert_MeetAshJenna) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_LAMAKAN_SURVEY_MARK, IF_FLAG_SET(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING), EVENT(LamakanDesert_RecordSurvey) },
-    { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_LAMAKAN_UPPER_TRACE, IF_FLAG_SET(FLAG_LAMAKAN_SURVEY_PREVIEW), EVENT(LamakanDesert_ExamineUpperTrace) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_LAMAKAN_UPPER_TRACE, CONDITION_ALWAYS, EVENT(LamakanDesert_ExamineUpperTrace) },
     { EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_LAMAKAN_DESERT_VULCAN_AXE, FIND_ITEM(ITEM_VULCAN_AXE) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 101, FLAG_LAMAKAN_DESERT_FIRST_PSYNERGY_STONE, FIND_PSYNERGY_STONE },
     { EXAMINE_TRIGGER(EXAMINE_CHEST), 102, FLAG_LAMAKAN_DESERT_LUCKY_PEPPER, FIND_ITEM(ITEM_LUCKY_PEPPER) },

@@ -68747,7 +68747,9 @@ msgstr ""
 "Footprints in the dust.\n"
 "They lead toward Kalay.{page_break}We have a direction,\n"
 "but we still need to find\n"
-"out who left them.{end_wait}"
+"out who left them.{page_break}There are more prints\n"
+"farther up the cave. We\n"
+"could use Reveal there.{end_wait}"
 
 msgctxt "MsgWeyardAshGateSurveyIsaac"
 msgid "12190"
@@ -68876,7 +68878,7 @@ msgstr "The food is still here.\nThe account was right.\nThey removed the names.
 
 msgctxt "MsgWeyardBlackmereDepotReply"
 msgid "12218"
-msgstr "Keep their names hidden.\nThe ledger is enough.\nSomeone changed the list.{end_wait}"
+msgstr "Keep their names hidden.\nThe ledger is enough.\nSomeone changed the list.{page_break}The old gaol is nearby.\nI can show you the way\nwhen you are ready.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereDepotRepeat"
 msgid "12219"
@@ -69336,3 +69338,11 @@ msgstr "We took the Water of\nLife from the offering.{end_wait}"
 msgctxt "MsgWeyardOssuaryRepeat"
 msgid "12332"
 msgstr "No names remain here.\nBut someone remembered\nthere were three of them.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereGaolChoice"
+msgid "12333"
+msgstr "The removed names may\nbe in the gaol records.\nShall I take you there?{end_now}"
+
+msgctxt "MsgWeyardSarahUpperTrace"
+msgid "12334"
+msgstr "We found tracks leading\ntoward Kalay, and a torn\nstrap in the cave.{end_wait}"

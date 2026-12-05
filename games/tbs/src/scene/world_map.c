@@ -713,6 +713,12 @@ const struct ActorTemplate *WorldMap_GetActorTemplates(void) {
   }
 
   GameFlag_Set(FLAG_WORLD_MAP_ORDINARY_ACTORS);
+  // Blackmere opens after the northern campaign, including for old saves.
+  // Never unlock it in the special world-map actor tables (solo Mia, ships).
+  if (GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY) &&
+      GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
+    GameFlag_Set(FLAG_BLACKMERE_PREVIEW);
+  }
   return gWorldMapActorTemplates;
 }
 

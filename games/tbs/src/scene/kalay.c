@@ -596,7 +596,8 @@ static void Kalay_TalkToSarah(void) {
   Kalay_SarahSays();
   if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
-    Event_SetMessageId(MsgWeyardSarahTracksIsaac);
+    Event_SetMessageId(GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) ?
+                       MsgWeyardSarahUpperTrace : MsgWeyardSarahTracksIsaac);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
     Event_SetMessageId(MsgWeyardSarahTracksAnswer);
     Kalay_SarahSays();
