@@ -97,7 +97,7 @@ static s32 Alderwatch_RequestAjaBattle(void) {
         gSaveBlock.battleMusic = oldMusic;
         return 0;
     }
-    /* Aja's approved regular Yatagarasu battle theme, not Sovereign. */
+    /* The Majesty of Ruin - Aja's approved battle theme. */
     gSaveBlock.battleMusic = MUS_AJA_BATTLE;
     Battle_SetType(BATTLE_TYPE_SCRIPTED);
     Event_SetAfterBattleDestination((s32)&SceneId_Alderwatch,ALDERWATCH_AFTER_AJA_TEST);

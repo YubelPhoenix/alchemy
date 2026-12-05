@@ -66,7 +66,7 @@
 #define MUS_ASHFALL_HEART 13
 /// Ashfall: the optional "???" battle outside Venus Lighthouse (The Empyrean Requiem).
 #define MUS_ASHFALL_MYSTERY 14
-/// Aja's regular Yatagarasu battle theme (moved from 13 so Heart/??? keep main's slots).
+/// The Majesty of Ruin - Aja's battle theme (slot 15).
 #define MUS_AJA_BATTLE 15
 /// Alderwatch field theme: A Home Beyond Reach IV (moved from 14). 17-18 stay reserved.
 #define MUS_ALDERWATCH_V4 16
