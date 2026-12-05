@@ -1,0 +1,56 @@
+{
+ "case": "goma-victory",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "goma-bridge-early.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": 3,
+  "scene": "SceneId_GomaCaveBridge",
+  "entrance": 97,
+  "flags": {
+   "2731": 0,
+   "2733": 1,
+   "2732": 0
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 29,
+  "entrance": 2,
+  "stale_result": 3
+ },
+ "battle": {
+  "formation": 400,
+  "enemies": [
+   35,
+   40,
+   42
+  ],
+  "party": [
+   112,
+   92,
+   48
+  ]
+ },
+ "flee_attempts": null,
+ "after": {
+  "scene": 29,
+  "entrance": 97,
+  "sequence_result": 3,
+  "flags": {
+   "0xaab": 0,
+   "0xaad": 1,
+   "0xaac": 0
+  }
+ },
+ "checks": {
+  "sequence_result": true,
+  "flags": true,
+  "scene": true,
+  "entrance": true
+ },
+ "passed": true
+}
