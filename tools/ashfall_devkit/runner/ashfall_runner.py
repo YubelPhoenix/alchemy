@@ -71,8 +71,9 @@ def nm(elf):
     return t
 
 class Run:
-    def __init__(s, sc, rom, elf, app, out, base):
+    def __init__(s, sc, rom, elf, app, out, base, backend='qt'):
         s.sc, s.rom, s.elf, s.app, s.out, s.base = sc, Path(rom), Path(elf), Path(app), Path(out), Path(base); s.out.mkdir(parents=True, exist_ok=True)
+        s.backend = backend
         s.sym = nm(elf)
         rom_data = s.rom.read_bytes()
         s.voice_layout_en = rom_data[0xac:0xb0] == b'AGSE'
@@ -288,7 +289,7 @@ class Run:
             s.item_base = {hex(int(str(n), 0)): s.item_count(int(str(n), 0)) for n in st['remember_items']}; rec['items'] = dict(s.item_base)
         elif kind == 'press':
             for _ in range(st.get('times', 1)): s.s.press(st['press'], st.get('wait', 0.5), hold=st.get('hold', 0.12))
-        elif kind == 'wait': time.sleep(st['wait'])
+        elif kind == 'wait': s.sleep(st['wait'])
         elif kind == 'shot': rec['file'] = s.shot(st['shot'])
         elif kind == 'checkpoint':
             name = st['checkpoint']
@@ -342,7 +343,7 @@ class Run:
             if bad: rec['file'] = s.shot(f'FAIL-{i}'); rec['bad'] = bad; s.rep['steps'].append(rec); raise Fail(f'{st.get("label", "expect")}: {"; ".join(bad)}')
         elif kind == 'free':        # advance dialogue with A ONLY while the message window is open (never blind-press after control returns)
             for n in range(st.get('max', 20)):
-                if not s.dialogue_open(): time.sleep(0.4)
+                if not s.dialogue_open(): s.sleep(0.4)
                 if not s.dialogue_open(): break
                 s.s.press('A', st.get('wait', 0.7), hold=st.get('hold', 0.12)); rec['presses'] = n + 1
             else:
@@ -352,7 +353,9 @@ class Run:
             for k, w in (('START', 1.5), ('A', 1.5), ('A', 2.0), ('LEFT', 0.6)): s.s.press(k, w)
             rec['file_prompt'] = s.shot(f'save-prompt-{i}'); s.s.press('A', 3.0); rec['file_saved'] = s.shot(f'save-done-{i}'); s.s.press('A', 2.5)
             if s.dialogue_open(): raise Fail('save message still open')
-            time.sleep(1.0); sav = sp.Sav((s.s.work / 'qa.sav').read_bytes()); b = sav.buffer(0)
+            s.sleep(1.0)
+            if hasattr(s.s, 'sync_save'): s.s.sync_save()     # headless: write the cartridge file as the game left it
+            sav = sp.Sav((s.s.work / 'qa.sav').read_bytes()); b = sav.buffer(0)
             rec['saved_file'] = dict(scene=sp.sb_get(b, 'sceneId'), flags={n: sp.flag_get(b, int(str(n), 0)) for n in st['native_save'].get('flags', [])}, coins=int.from_bytes(b[sp.SAVEBLOCK_OFF + 16:sp.SAVEBLOCK_OFF + 20], 'little'))
             s.saved = s.out / f'native-save-{i}.sav'; s.saved.write_bytes((s.s.work / 'qa.sav').read_bytes()); s.rep['evidence']['save'] = 'NATIVE save through the game\'s own Pause menu; the cartridge file was read back'
         elif kind == 'reload':        # power-cycle with the natively written save and Continue with ordinary keys
@@ -361,6 +364,10 @@ class Run:
             if st['reload'] != True and s.check(st['reload']): raise Fail(f'after reload: {s.check(st["reload"])}')
         else: raise Fail(f'unknown step {sorted(st)}')
         s.rep['steps'].append(rec)
+    def sleep(s, seconds):
+        """Qt: wall-clock time. Headless: game time (frames at 60 fps), so waits are exact and instant."""
+        if s.backend == 'headless' and s.s is not None: s.s.advance(seconds)
+        else: time.sleep(seconds)
     def focus(s):
         """No window manager in the Xvfb session: give the mGBA window keyboard focus (ctypes libX11, no python-xlib dependency)."""
         import ctypes
@@ -406,16 +413,23 @@ class Run:
             s.s.press(k, 0.4); r = s.snap(); s.rep['boot_inputs'].append(k)
             if r['scene'] == want and r['x'] > 0: break
         if not (r['scene'] == want and r['x'] > 0): raise Fail(f'boot did not reach {st["scene"]}: {r}')
-        time.sleep(0.8); s.rep['boot_state'] = r
+        s.sleep(0.8); s.rep['boot_state'] = r
     def start_session(s, save):
+        if s.backend == 'headless':
+            from headless.headless_driver import HeadlessSession
+            s.s = HeadlessSession(s.rom, s.out / f'session{getattr(s, "n", 0)}', save=save); s.n = getattr(s, 'n', 0) + 1; s.s.start()
+            s.g = s.s.gdb(); s.sleep(3.3); s.rep['focus'] = 'headless mgba_host (libmgba 0.10.5)'
+            s.rep['evidence']['inputs'] = 'ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time'
+            s.rep['evidence']['reads'] = 'read-only bus reads between frames (headless libmgba 0.10.5)'
+            return
         s.s = q.Session(s.app, s.rom, s.out / f'session{getattr(s, "n", 0)}', gdb=True, save=save, isolate=os.environ.get("ASHFALL_SINGLE_SESSION") != "1", gdb_port=2345 if os.environ.get("ASHFALL_SINGLE_SESSION") == "1" else None); s.n = getattr(s, 'n', 0) + 1; s.s.start()
-        time.sleep(2); s.g = s.s.gdb(); s.g.resume(); time.sleep(1.3); s.rep['focus'] = s.focus()
+        s.sleep(2); s.g = s.s.gdb(); s.g.resume(); s.sleep(1.3); s.rep['focus'] = s.focus()
     def continue_game(s):
         for k in ('START', 'START') + ('A',) * 30:
             s.s.press(k, 0.4); r = s.snap(); s.rep.setdefault('boot_inputs', []).append(k)
             if r['scene'] not in (0, 1) and r['x'] > 0: break
         else: raise Fail('Continue did not reach a field scene')
-        time.sleep(0.8)
+        s.sleep(0.8)
     def write_report(s):
         """Keep the last completed step even if the outer process is killed."""
         dest = s.out / 'report.json'
@@ -456,11 +470,12 @@ class Run:
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('scenario'); ap.add_argument('--rom'); ap.add_argument('--elf'); ap.add_argument('--appimage'); ap.add_argument('--out'); ap.add_argument('--base-save')
+    ap.add_argument('--backend', choices=('qt', 'headless'), default=os.environ.get('ASHFALL_BACKEND', 'qt'), help='headless: libmgba via headless/mgba_host, game-time and parallel-safe')
     a = ap.parse_args(); here = Path(__file__).resolve().parent; sc = json.loads(Path(a.scenario).read_text())
     env = lambda k, d: os.environ.get(k, d)
     rom = a.rom or env('ASHFALL_ROM', '/home/claude/native245/out/tbs-en/tbs-en.gba'); elf = a.elf or env('ASHFALL_ELF', str(Path(rom).with_name('tbs-en.elf')))
     app = a.appimage or env('ASHFALL_MGBA', '/home/claude/s/mgba/squashfs-root'); base = a.base_save or env('ASHFALL_BASE_SAVE', str(here / 'original.sav'))
     out = a.out or str(here / 'runs' / sc.get('name', 'run'))
-    ok = Run(sc, rom, elf, app, out, base).go(); rep = json.loads((Path(out) / 'report.json').read_text())
+    ok = Run(sc, rom, elf, app, out, base, a.backend).go(); rep = json.loads((Path(out) / 'report.json').read_text())
     print(json.dumps({k: rep.get(k) for k in ('scenario', 'ok', 'error')}), '| start:', rep['evidence']['start']); sys.exit(0 if ok else 1)
 if __name__ == '__main__': main()
