@@ -511,6 +511,7 @@ Resource_DirectoryTable:
 	resource Field_EditorGaolArchive, Field_EditorGaolArchive
 	resource Field_EditorOssuaryGallery, Field_EditorOssuaryGallery
 	resource Field_EditorOssuaryVault, Field_EditorOssuaryVault
+	resource Tileset_EditorOssuaryTilesC, Tileset_EditorOssuaryTilesC
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
