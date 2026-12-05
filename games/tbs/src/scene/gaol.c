@@ -124,16 +124,16 @@ static void BlackmereNotice(void) {
  GameFlag_Set(FLAG_BLACKMERE_NOTICE_READ);
  Event_End();
 }
-static const struct SceneEntrance blackmereEntrances[]={{1,CONDITION_ALWAYS,232,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,88,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance blackmereEntrances[]={{1,CONDITION_ALWAYS,232,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,88,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,392,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,88,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,392,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance depotEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,184,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const u32 blackmereExits[]={SCENE_EXITS(Blackmere),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_BLACKMERE),SCENE_EXIT(2,BlackmereDepot,1),SCENE_EXIT(3,BlackmereHome,1),SCENE_EXITS_END};
+static const u32 blackmereExits[]={SCENE_EXITS(Blackmere),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_BLACKMERE),SCENE_EXIT(2,BlackmereDepot,1),SCENE_EXIT(3,BlackmereHome,1),SCENE_EXIT(4,BlackmereClerkHome,1),SCENE_EXIT(5,BlackmereFamilyHome,1),SCENE_EXIT(6,BlackmereWorkshop,1),SCENE_EXITS_END};
 static const u32 depotExits[]={SCENE_EXITS(BlackmereDepot),SCENE_EXIT(1,Blackmere,2),SCENE_EXIT(2,GaolIntake,1),SCENE_EXITS_END};
 static const struct ActorTemplate blackmereActors[]={
  {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(200),FACING_EAST,TALK_FACING_KEEP,0},
  {SPRITE_WOMAN_IN_GREEN_HEADSCARF,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(296),0,PIXELS(264),FACING_WEST,TALK_FACING_KEEP,0},
  {SCENE_TABLE_END}};
 static const struct Trigger blackmereTriggers[]={
- {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGER_EXIT,6,CONDITION_ALWAYS,6},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(BlackmereWitness)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,EVENT(BlackmereNotice)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWitnessThought)},
@@ -367,12 +367,31 @@ static const struct Trigger ossuaryVaultTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(OssuaryRegister)},
  {TRIGGERS_END}};
 static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
+
+/* BlackmereClerkHome: independent residential scene; exit returns to its own doorstep. */
+static const struct SceneEntrance clerkhomeEntrances[]={{1,CONDITION_ALWAYS,104,0,200,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 clerkhomeExits[]={SCENE_EXITS(BlackmereClerkHome),SCENE_EXIT(1,Blackmere,4),SCENE_EXITS_END};
+static const struct ActorTemplate clerkhomeActors[]={{SPRITE_MAN_WITH_GLASSES,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(120),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
+static const struct Trigger clerkhomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereClerkHomeTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereClerkHomeMind)},{TRIGGERS_END}};
+
+/* BlackmereFamilyHome: independent residential scene; exit returns to its own doorstep. */
+static const struct SceneEntrance familyhomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 familyhomeExits[]={SCENE_EXITS(BlackmereFamilyHome),SCENE_EXIT(1,Blackmere,5),SCENE_EXITS_END};
+static const struct ActorTemplate familyhomeActors[]={{SPRITE_WOMAN_IN_GREEN_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
+static const struct Trigger familyhomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyHomeTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyHomeMind)},{TRIGGERS_END}};
+
+/* BlackmereWorkshop: independent residential scene; exit returns to its own doorstep. */
+static const struct SceneEntrance workshopEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 workshopExits[]={SCENE_EXITS(BlackmereWorkshop),SCENE_EXIT(1,Blackmere,6),SCENE_EXITS_END};
+static const struct ActorTemplate workshopActors[]={{SPRITE_STOUT_MAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(152),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
+static const struct Trigger workshopTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopMind)},{TRIGGERS_END}};
+
 static const struct Trigger noTriggers[]={{TRIGGERS_END}};
 static const u32 noExits[]={SCENE_EXITS_END};
-const struct SceneEntrance *Scene_GetEntrances(void){return GAOL_IS(OssuaryGallery)?ossuaryGalleryEntrances:GAOL_IS(OssuaryVault)?ossuaryVaultEntrances:GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
-const u32 *Scene_GetExits(void){if(GAOL_IS(OssuaryGallery))return ossuaryGalleryExits;if(GAOL_IS(OssuaryVault))return ossuaryVaultExits;if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
-const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
-const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
+const struct SceneEntrance *Scene_GetEntrances(void){return GAOL_IS(BlackmereWorkshop)?workshopEntrances:GAOL_IS(BlackmereFamilyHome)?familyhomeEntrances:GAOL_IS(BlackmereClerkHome)?clerkhomeEntrances:GAOL_IS(OssuaryGallery)?ossuaryGalleryEntrances:GAOL_IS(OssuaryVault)?ossuaryVaultEntrances:GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
+const u32 *Scene_GetExits(void){if(GAOL_IS(BlackmereWorkshop))return workshopExits;if(GAOL_IS(BlackmereFamilyHome))return familyhomeExits;if(GAOL_IS(BlackmereClerkHome))return clerkhomeExits;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryExits;if(GAOL_IS(OssuaryVault))return ossuaryVaultExits;if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
+const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(BlackmereWorkshop))return workshopActors;if(GAOL_IS(BlackmereFamilyHome))return familyhomeActors;if(GAOL_IS(BlackmereClerkHome))return clerkhomeActors;if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
+const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(BlackmereWorkshop))return workshopTriggers;if(GAOL_IS(BlackmereFamilyHome))return familyhomeTriggers;if(GAOL_IS(BlackmereClerkHome))return clerkhomeTriggers;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);

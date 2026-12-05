@@ -69478,3 +69478,27 @@ msgstr "We may see her again.\nWhat will you do then?{end_wait}"
 msgctxt "MsgWeyardKegareAfterMiaReply"
 msgid "12368"
 msgstr "Ask her what she wants.\nNot what she wants\nto take from me.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereClerkHomeTalk"
+msgid "12369"
+msgstr "The new ration lists\narrive every seventh day.\nI copy them, nothing more.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereClerkHomeMind"
+msgid "12370"
+msgstr "My daughter has to eat.\nIf I refuse to copy them,\nwhat will become of her?{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyHomeTalk"
+msgid "12371"
+msgstr "Those beds are for my\nsister and her children.\nThey came here last night.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyHomeMind"
+msgid "12372"
+msgstr "I should not complain.\nAt least I know where\nmy family is.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereWorkshopTalk"
+msgid "12373"
+msgstr "I repair carts and\nbarrels. The depot still\nowes me for last month.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereWorkshopMind"
+msgid "12374"
+msgstr "They take the best wood\nfor their barricades.\nI work with what is left.{end_wait}"

@@ -512,6 +512,12 @@ Resource_DirectoryTable:
 	resource Field_EditorOssuaryGallery, Field_EditorOssuaryGallery
 	resource Field_EditorOssuaryVault, Field_EditorOssuaryVault
 	resource Tileset_EditorOssuaryTilesC, Tileset_EditorOssuaryTilesC
+	resource Field_EditorBlackmereClerkHome, Field_EditorBlackmereClerkHome
+	resource Tileset_EditorBlackmereClerkHomePalette, Tileset_EditorBlackmereClerkHomePalette
+	resource Field_EditorBlackmereFamilyHome, Field_EditorBlackmereFamilyHome
+	resource Tileset_EditorBlackmereFamilyHomePalette, Tileset_EditorBlackmereFamilyHomePalette
+	resource Field_EditorBlackmereWorkshop, Field_EditorBlackmereWorkshop
+	resource Tileset_EditorBlackmereWorkshopPalette, Tileset_EditorBlackmereWorkshopPalette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
