@@ -25,4 +25,6 @@
 #define ENEMY_ROW_DUNE_SENTINEL 173
 #define ENEMY_ROW_LAST ENEMY_ROW_DUNE_SENTINEL
 #define FORMATION_DUNE_SENTINEL 404
+/* Optional Ossuary guardian: preserve all prior formation indices. */
+#define FORMATION_OSSUARY_GUARDIAN 405
 #endif

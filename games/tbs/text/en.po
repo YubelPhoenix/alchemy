@@ -69390,3 +69390,63 @@ msgstr "The reflected light points\nto the opposite rock.\nBegin at the blue roc
 msgctxt "MsgWeyardAltmillerRetryMatch"
 msgid "12346"
 msgstr "Match the upper light\nto the rock in its place.\nBegin at the blue rock.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryRegister"
+msgid "12347"
+msgstr "The burial register lists\nthree unclaimed bodies.\nEach entry has a number.{page_break}Beside the numbers are\nthree scratched circles.\nNo names were recorded.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryRegisterIsaac"
+msgid "12348"
+msgstr "The people in Blackmere\nwere waiting for someone.\nThey deserve an answer.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryRegisterRepeat"
+msgid "12349"
+msgstr "Three scratched circles.\nThree unclaimed bodies.\nNo names.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryGuardianNeed"
+msgid "12350"
+msgstr "A cold draft rises from\nthe eastern grave.\nRead the burial records.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryGuardianChoice"
+msgid "12351"
+msgstr "Something stirs beneath\nthe eastern stone.\nConfront it?{end_now}"
+
+msgctxt "MsgWeyardOssuaryGuardianAfter"
+msgid "12352"
+msgstr "The air is still again.\nA spirit armlet lies\nbeside the broken stone.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryGuardianFull"
+msgid "12353"
+msgstr "Our bags are full.\nThe armlet will remain\nwhere we found it.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryGuardianReward"
+msgid "12354"
+msgstr "Received a Spirit Armlet.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryGuardianQuiet"
+msgid "12355"
+msgstr "The eastern grave is\nquiet now. The burial\nregister remains here.{end_wait}"
+
+msgctxt "MsgWeyardGomaCargoMark"
+msgid "12356"
+msgstr "Bilibin's mark is burned\ninto the broken crate.\nIts contents are gone.{end_wait}"
+
+msgctxt "MsgWeyardGomaCargoIsaac"
+msgid "12357"
+msgstr "We found a broken crate\non the bridge. It bore\nyour town's mark.{end_wait}"
+
+msgctxt "MsgWeyardGomaCargoWitness"
+msgid "12358"
+msgstr "Then it was one of ours.\nWe sent for provisions\nbefore the roads closed.{page_break}I don't know if the driver\nmade it home. Thank you\nfor telling me.{end_wait}"
+
+msgctxt "MsgWeyardSarahStrapFollowup"
+msgid "12359"
+msgstr "I asked the caravan hands\nabout that torn strap.\nThey use them on barrels.{page_break}None of them recognized\nthe one you found.{end_wait}"
+
+msgctxt "MsgWeyardSarahStrapIsaac"
+msgid "12360"
+msgstr "Then it may not belong\nto the missing traveler.{end_wait}"
+
+msgctxt "MsgWeyardSarahStrapReply"
+msgid "12361"
+msgstr "Exactly. I'll keep it in\nmy notes, but a strap\nis not a person's name.{end_wait}"

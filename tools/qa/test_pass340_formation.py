@@ -19,7 +19,7 @@ class FormationBounds(unittest.TestCase):
   b=(T/'src/battle/battle/formation.c').read_text()
   name=re.search(r'#define FORMATION_COUNT \((FORMATION_\w+) \+ 1\)',b).group(1)
   self.assertEqual(int(re.search(r'#define '+name+r' (\d+)',header).group(1))+1,count)
-  self.assertEqual(count,405)
+  self.assertEqual(count,406)
   self.assertEqual(b.count('recordId >= FORMATION_COUNT'),2)
  def test_preview_not_armed_by_game(self):
   t=(SC/'lamakan_desert.c').read_text()

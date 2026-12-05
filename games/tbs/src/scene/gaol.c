@@ -17,6 +17,8 @@
 #include "songs.h"
 #include "unit/game/game.h"
 #include "item_ids.h"
+#include "heart_campaign.h"
+#include "resource_ids.h"
 #define GAOL_IS(n) (gSaveBlock.sceneId == (s32)&SceneId_##n)
 struct GaolStrip { s32 x,y,width,dx,dy; };
 #include "gaol_strips.inc"
@@ -269,7 +271,8 @@ static const struct SceneEntrance ossuaryGalleryEntrances[]={
  {1,CONDITION_ALWAYS,232,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},
  {2,CONDITION_ALWAYS,232,0,88,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance ossuaryVaultEntrances[]={
- {1,CONDITION_ALWAYS,104,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+ {1,CONDITION_ALWAYS,104,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},
+ {2,CONDITION_ALWAYS,312,0,184,FACING_WEST,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 ossuaryGalleryExits[]={SCENE_EXITS(OssuaryGallery),SCENE_EXIT(1,OssuaryVault,1),SCENE_EXIT(2,WorldMap,WORLD_MAP_FROM_OSSUARY),SCENE_EXITS_END};
 static const u32 ossuaryVaultExits[]={SCENE_EXITS(OssuaryVault),SCENE_EXIT(1,OssuaryGallery,2),SCENE_EXITS_END};
 static void OssuaryWest(void) { Read(FLAG_OSSUARY_WEST_READ,MsgWeyardOssuaryWest); }
@@ -300,9 +303,68 @@ static const struct Trigger ossuaryGalleryTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(OssuaryWest)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(OssuaryEast)},
  {TRIGGERS_END}};
+/* The old register and the disturbed eastern grave are independent of
+ * the memorial offering. Only the exact three-enemy victory on the scripted
+ * return entrance clears the guardian, never a partial retreat or stale result. */
+static void OssuaryGuardianReturn(void) {
+ if (GameFlag_Get(FLAG_OSSUARY_GUARDIAN_PENDING) &&
+     !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+     gSaveBlock.entrance == 2 && gSaveBlock.sequenceResult == 3)
+   GameFlag_Set(FLAG_OSSUARY_GUARDIAN_CLEARED);
+ GameFlag_Clear(FLAG_OSSUARY_GUARDIAN_PENDING);
+}
+static void OssuaryRegister(void) {
+ Event_Start();
+ if (!GameFlag_Get(FLAG_OSSUARY_REGISTER_READ)) {
+   FieldMessage_Show(MsgWeyardOssuaryRegister,1);
+   FieldMessage_Show(MsgWeyardOssuaryRegisterIsaac,1);
+   GameFlag_Set(FLAG_OSSUARY_REGISTER_READ);
+ } else FieldMessage_Show(MsgWeyardOssuaryRegisterRepeat,1);
+ Event_End();
+}
+static void OssuaryGuardian(void) {
+ s16 oldSpecial,oldMusic;
+ Event_Start();
+ if (GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED)) {
+   if (GameFlag_Get(FLAG_OSSUARY_GUARDIAN_REWARD))
+     FieldMessage_Show(MsgWeyardOssuaryGuardianQuiet,1);
+   else {
+     FieldMessage_Show(MsgWeyardOssuaryGuardianAfter,1);
+     if (PartyInventory_Add(ITEM_SPIRIT_ARMLET)==-1)
+       FieldMessage_Show(MsgWeyardOssuaryGuardianFull,1);
+     else {
+       GameFlag_Set(FLAG_OSSUARY_GUARDIAN_REWARD);
+       FieldMessage_Show(MsgWeyardOssuaryGuardianReward,1);
+     }
+   }
+ } else if (!GameFlag_Get(FLAG_OSSUARY_REGISTER_READ) ||
+            !GameFlag_Get(FLAG_OSSUARY_WEST_READ) || !GameFlag_Get(FLAG_OSSUARY_EAST_READ)) {
+   FieldMessage_Show(MsgWeyardOssuaryGuardianNeed,1);
+ } else if (!gFieldWork->encounter && gFieldWork->mode == ACTOR_SYSTEM_MAP && !GameFlag_Get(FLAG_LINK_BATTLE)) {
+   Event_SetMessageId(MsgWeyardOssuaryGuardianChoice);
+   Event_OpenMessage(ACTOR_PARTY_LEADER,0);
+   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+     oldSpecial=gSaveBlock.special; oldMusic=gSaveBlock.battleMusic;
+     Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_OSSUARY_GUARDIAN,0);
+     if (gFieldWork->encounter == FORMATION_OSSUARY_GUARDIAN) {
+       gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
+       gSaveBlock.sequenceResult=0;
+       GameFlag_Set(FLAG_OSSUARY_GUARDIAN_PENDING);
+       Event_SetAfterBattleDestination((s32)&SceneId_OssuaryVault,2);
+       Event_SetDefeatDestination(-1,-1);
+       Battle_SetType(BATTLE_TYPE_SCRIPTED);
+     } else {
+       gFieldWork->encounter=0; gSaveBlock.special=oldSpecial; gSaveBlock.battleMusic=oldMusic;
+     }
+   }
+ }
+ Event_End();
+}
 static const struct Trigger ossuaryVaultTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(OssuaryMemorial)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(OssuaryGuardian)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(OssuaryRegister)},
  {TRIGGERS_END}};
 static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
 static const struct Trigger noTriggers[]={{TRIGGERS_END}};
@@ -314,6 +376,7 @@ const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(OssuaryGallery))return 
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+ if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();
  if(GAOL_IS(GaolArchive)&&GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);
  if(GAOL_IS(GaolIntake)&&GameFlag_Get(FLAG_GAOL_INTAKE_OPEN))Apply(sIntakeOpen);
  if(GAOL_IS(GaolWard)){if(GameFlag_Get(FLAG_GAOL_WARD_EAST))Apply(sWardEast);if(GameFlag_Get(FLAG_GAOL_WARD_RELEASED))Apply(sWardRelease);}

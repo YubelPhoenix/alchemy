@@ -1682,6 +1682,12 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
+    // 405: Ossuary guardian, one Lich and two lesser Ghosts.
+    {
+        .memberIds = {17, 14},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

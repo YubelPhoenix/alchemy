@@ -1209,6 +1209,41 @@
    "name": "FLAG_OSSUARY_ACCOUNT_SHARED",
    "owner": "Blackmere Ossuary testimony follow-up",
    "state": "registered"
+  },
+  "0xad6": {
+   "name": "FLAG_OSSUARY_REGISTER_READ",
+   "owner": "Ossuary optional burial record and guardian",
+   "state": "registered"
+  },
+  "0xad7": {
+   "name": "FLAG_OSSUARY_GUARDIAN_PENDING",
+   "owner": "Ossuary optional burial record and guardian",
+   "state": "registered"
+  },
+  "0xad8": {
+   "name": "FLAG_OSSUARY_GUARDIAN_CLEARED",
+   "owner": "Ossuary optional burial record and guardian",
+   "state": "registered"
+  },
+  "0xad9": {
+   "name": "FLAG_OSSUARY_GUARDIAN_REWARD",
+   "owner": "Ossuary optional burial record and guardian",
+   "state": "registered"
+  },
+  "0xada": {
+   "name": "FLAG_WEYARD_GOMA_CARGO_SEEN",
+   "owner": "Campaign evidence follow-up",
+   "state": "registered"
+  },
+  "0xadb": {
+   "name": "FLAG_WEYARD_GOMA_CARGO_REPORTED",
+   "owner": "Campaign evidence follow-up",
+   "state": "registered"
+  },
+  "0xadc": {
+   "name": "FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP",
+   "owner": "Campaign evidence follow-up",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -1463,6 +1463,15 @@ static void Bilibin_TalkAfterAshTestimony(void) {
 // later Ash Jenna witness route.
 static void Bilibin_GomaBridgeThanks(void) {
   Event_Start();
+  /* Separate evidence report: never consume or depend on the reward. */
+  if (GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_SEEN) &&
+      !GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_REPORTED)) {
+    Event_SetMessageId(MsgWeyardGomaCargoIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
+    Event_SetMessageId(MsgWeyardGomaCargoWitness);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOME,0);
+    GameFlag_Set(FLAG_WEYARD_GOMA_CARGO_REPORTED);
+  }
   if (GameFlag_Get(FLAG_WEYARD_GOMA_BRIDGE_REWARDED)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED) ?
         MsgWeyardBilibinRoadWarningTalk :
