@@ -1,0 +1,10 @@
+goma-victory exit 0
+altin-flood-victory exit 0
+altin-flood-defeat exit 0
+altin-remnants-victory exit 0
+tret-strong-victory exit 0
+tret-control-victory exit 1
+fuchin-ape-victory exit 0
+lamakan-guard-victory exit 1
+survey-alcove-victory exit 0
+ossuary-guardian-victory exit 0
