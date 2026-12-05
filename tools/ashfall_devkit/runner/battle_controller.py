@@ -90,6 +90,7 @@ def fight(session, reader, out, strategy='attack', max_seconds=240, log=print):
         if first is not None and not snap.get('active'):
             report['ending'] = 'closed'; break  # the battle ended between reads
         if snap.get('active'):
+            report['last'] = snap
             if first is None:
                 first = snap; report['formation'] = snap['formation']
                 report['initial'] = snap; report['result_before'] = snap['sequence_result']
@@ -120,7 +121,12 @@ def fight(session, reader, out, strategy='attack', max_seconds=240, log=print):
         report['sequence_result'] = reader.sequence_result()
     if report.get('ending') == 'closed':  # classify from the engine's own result
         r = report['sequence_result']
-        report['ending'] = 'defeat' if r == -1 else 'fled' if r == 999 else 'victory' if r > 0 else 'unknown'
+        last = report.get('last', {})
+        alive = any(p['hp'] > 0 for p in last.get('party', []))
+        report['ending'] = ('defeat' if r == -1 else 'fled' if r == 999 else 'victory' if r > 0
+                            # Debug battles leave the result unwritten: the party was standing at
+                            # the last read and the battle closed, so its enemies were defeated.
+                            else 'victory' if alive else 'defeat')
     session.frame(out / 'end.png')
     report['seconds'] = round(time.time() - start, 1)
     return report
