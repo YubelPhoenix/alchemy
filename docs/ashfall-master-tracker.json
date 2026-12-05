@@ -1,5 +1,5 @@
 {
-  "checkpoint": 404,
+  "checkpoint": 405,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -1151,6 +1151,14 @@
         "survey"
       ],
       "substantive": true
+    },
+    {
+      "pass": 405,
+      "entries": [
+        "integration",
+        "tracker"
+      ],
+      "substantive": false
     }
   ]
 }
