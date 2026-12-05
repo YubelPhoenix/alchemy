@@ -268,6 +268,10 @@ class Run:
                 for item, want in v.items():
                     actual = s.item_count(int(str(item), 0))
                     if actual != want: bad.append(f'item {item} quantity {actual} != {want}')
+            elif k == 'coins_delta':
+                base = getattr(s, 'coin_base', None)
+                if base is None: raise Fail('coins_delta: no remember_coins baseline')
+                if st['coins'] - base != v: bad.append(f'coins changed by {st["coins"] - base}, wanted {v}')
             elif k == 'item_delta':
                 for item, want in v.items():
                     key = hex(int(str(item), 0)); base = getattr(s, 'item_base', {}).get(key)
@@ -308,9 +312,11 @@ class Run:
         return s.snap()
     def step(s, i, st):
         rec = dict(i=i, step={k: v for k, v in st.items()})
-        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'fight', 'native_save', 'reload', 'press', 'shot', 'checkpoint', 'battle_checkpoint', 'remember_items', 'note', 'wait') if k in st), None)
+        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'fight', 'native_save', 'reload', 'press', 'shot', 'checkpoint', 'battle_checkpoint', 'remember_items', 'remember_coins', 'note', 'wait') if k in st), None)
         if kind == 'remember_items':   # read-only baseline for item_delta: the fixture's own stock need not be known
             s.item_base = {hex(int(str(n), 0)): s.item_count(int(str(n), 0)) for n in st['remember_items']}; rec['items'] = dict(s.item_base)
+        elif kind == 'remember_coins':   # baseline for coins_delta: a battle's own coin reward is not the quest's to predict
+            s.coin_base = s.snap()['coins']; rec['coins'] = s.coin_base
         elif kind == 'press':
             for _ in range(st.get('times', 1)): s.s.press(st['press'], st.get('wait', 0.5), hold=st.get('hold', 0.12))
         elif kind == 'wait': s.sleep(st['wait'])

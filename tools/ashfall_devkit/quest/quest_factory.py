@@ -208,7 +208,8 @@ def scenarios(cfg, repo):
         return s
     tracked = sorted(it for it in items if it in [o.get('give_item') or o.get('take_item') for o in qg.Gen(cfg, Path('.'), 'x').all_ops()] or it in t.get('items_not_held', []))
     for name, p in paths.items():
-        segs = []; cur = None; scene_now = None; carried = {}
+        segs = []; cur = None; scene_now = None; coin_base = [None]   # model coins at the last remember_coins (after a battle's own reward)
+        def coins(st): return dict(coins=st.coins) if coin_base[0] is None else dict(coins_delta=st.coins - coin_base[0])
         def new_seg(n_name, st):
             pos = t['npcs'][n_name]; held = {k: v for k, v in st.items.items() if v}
             if cur is not None and held: die(f'{name}: going to {n_name} in another scene would need {held} carried across a diagnostic start; put the NPCs in one scene or split the quest test')
@@ -227,7 +228,9 @@ def scenarios(cfg, repo):
             if v['kind'] == 'fight':
                 b = cfg['battles'][v['battle']]
                 cur['steps'] += [dict(fight=dict(ending='victory')),
-                                 dict(expect=dict(scene=b['return_scene'], sequence_result=b['enemies'], flags=flags_of(v['after'])), label=f'battle {v["battle"]} won and recorded')]
+                                 dict(expect=dict(scene=b['return_scene'], sequence_result=b['enemies'], flags=flags_of(v['after'])), label=f'battle {v["battle"]} won and recorded'),
+                                 dict(remember_coins=True)]
+                coin_base[0] = v['after'].coins
                 if b['return_scene'] != scene_now: scene_now = b['return_scene']
                 continue
             pos = t['npcs'][v['npc']]
@@ -244,12 +247,12 @@ def scenarios(cfg, repo):
                 if v['info']['battle']: free['or_battle'] = True
                 cur['steps'].append(free)
             if v['kind'] == 'talk' and v['info']['battle']: continue   # the fight step checks the state after the battle
-            exp = dict(dialogue='closed', flags=flags_of(v['after']), coins=v['after'].coins)
+            exp = dict(dialogue='closed', flags=flags_of(v['after']), **coins(v['after']))
             if tracked: exp['item_delta'] = {items[i]: v['after'].items.get(i, 0) for i in tracked}
             cur['steps'].append(dict(expect=exp, label=label + ' done'))
         if name == 'golden' and cur is not None:
             fin = p['final']; on = [vals[k] for k in fin.flags if k in vals]
-            cur['steps'] += [dict(native_save=dict(flags=on)), dict(reload=dict(flags=flags_of(fin), coins=fin.coins))]
+            cur['steps'] += [dict(native_save=dict(flags=on)), dict(reload=dict(flags=flags_of(fin), **coins(fin)))]
             # After the reload: every NPC once more must change nothing (no duplicate rewards, no reset).
             for n in cfg['npcs']:
                 pos = t['npcs'][n['name']]
@@ -258,7 +261,7 @@ def scenarios(cfg, repo):
                 if s2.key() != fin.key() or info['battle']: continue
                 cur['steps'] += [dict(walk_to=list(pos['stand']), tol=6, budget=60, expect_scene=pos['scene']), dict(press=pos.get('face', 'UP'), hold=0.08, wait=0.4),
                                  dict(press='A', wait=1.0), dict(free=True, max=40),
-                                 dict(expect=dict(dialogue='closed', flags=flags_of(fin), coins=fin.coins), label=f'{n["name"]} after reload: nothing changes')]
+                                 dict(expect=dict(dialogue='closed', flags=flags_of(fin), **coins(fin)), label=f'{n["name"]} after reload: nothing changes')]
         for i, sc in enumerate(segs): out[f'quest-{cfg["id"].replace("_", "-")}-{name}{"" if len(segs) == 1 else f"-{i + 1}"}.json'] = sc
     return out
 
