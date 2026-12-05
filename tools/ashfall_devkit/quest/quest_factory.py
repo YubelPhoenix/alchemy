@@ -18,7 +18,7 @@ evidence that the generated quest plays as configured, never natural campaign ac
 The `test` block of the config (all positions in pixels):
   "test": {"start": {"scene": "SceneId_X", "entrance": 1, "flags": [...], "coins": 100},
            "npcs": {"<npc name>": {"scene": "SceneId_X", "stand": [x, z], "face": "UP"}},
-           "mind_read_shortcut": "0x28d", "items_not_held": ["ITEM_X"], "base_save": "goma-bridge-early.sav"}
+           "mind_read_shortcut": "0x88d", "items_not_held": ["ITEM_X"], "base_save": "goma-bridge-early.sav"}
 `stand` is where the leader stands to talk (the runner walks there with walk_to inside one scene; a different scene
 starts a new diagnostic segment carrying the flags, and a segment that would need carried items is refused, not faked)."""
 import copy, json, re, sys

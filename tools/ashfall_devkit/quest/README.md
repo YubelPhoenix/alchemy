@@ -66,7 +66,7 @@ quest plays as configured, never natural campaign acceptance.
 ```jsonc
 "test": {"start": {"scene": "SceneId_…", "entrance": 1, "flags": ["0x…"], "coins": 100},
          "npcs": {"<name>": {"scene": "SceneId_…", "stand": [x, z], "face": "DOWN"}},
-         "mind_read_shortcut": "0x28d",          // bits 13..0 of the L shortcut: caster << 8 | ABILITY_MIND_READ
+         "mind_read_shortcut": "0x88d",          // the L shortcut: party member << 10 | ABILITY_MIND_READ (shortcuts.c)
          "items_not_held": ["ITEM_…"],           // asserted at the start: item deltas assume the party holds none
          "base_save": "goma-bridge-early.sav"}    // ci-fixtures/field save whose party can win the battles
 ```

@@ -103,6 +103,6 @@ def test_scenarios_after_apply(tmp_path):
     sc = f.scenarios(copy.deepcopy(DEMO), w)
     gold = sc['quest-watch-patrol-golden.json']; kinds = [next(iter(s)) for s in gold['steps']]
     assert 'fight' in kinds and 'native_save' in kinds and 'reload' in kinds and kinds.count('walk_to') >= 4
-    assert gold['start']['mode'] == 'diagnostic' and gold['start']['shortcut_l'] == '0x28d'
+    assert gold['start']['mode'] == 'diagnostic' and gold['start']['shortcut_l'] == '0x88d'
     dec = sc['quest-watch-patrol-decline.json']; assert any(s.get('pre') == 'RIGHT' for s in dec['steps'])
     assert sc['quest-watch-patrol-full_bag.json']['start']['fill_inventory'] == 'party'

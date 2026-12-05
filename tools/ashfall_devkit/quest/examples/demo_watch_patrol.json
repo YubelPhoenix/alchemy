@@ -54,7 +54,7 @@
       "gate_relief": {"scene": "SceneId_Alderwatch", "stand": [280, 544], "face": "DOWN"},
       "gate_watch": {"scene": "SceneId_Alderwatch", "stand": [360, 544], "face": "DOWN"}
     },
-    "mind_read_shortcut": "0x28d",
+    "mind_read_shortcut": "0x88d",
     "items_not_held": ["ITEM_SMOKE_BOMB"],
     "base_save": "goma-bridge-early.sav"
   }
