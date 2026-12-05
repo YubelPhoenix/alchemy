@@ -152,10 +152,11 @@ def sheets(project, props, maps, out):
     files = {}
     for row in sorted({p['row'] for p in props}):
         ps = [p for p in props if p['row'] == row]; d = maps[row]['d']
-        before, _, _ = project.render_detailed(row, scene_data=d)
+        blend = (lambda dd: {} if dd.get('blendExpected') and dd.get('blendInventory') is not None else None)
+        before, _, _ = project.render_detailed(row, scene_data=d, blend_report=blend(d))
         tiles = []
         for p in ps[:60]:
-            after, _, _ = project.render_detailed(row, scene_data=with_fix(d, [p]))   # this proposal alone
+            fixed = with_fix(d, [p]); after, _, _ = project.render_detailed(row, scene_data=fixed, blend_report=blend(fixed))   # this proposal alone
             x, y = p['cell'][0] * 16, p['cell'][1] * 16
             box = (max(0, x - 40), max(0, y - 40), min(before.width, x + 56), min(before.height, y + 56))
             pair = Image.new('RGB', ((box[2] - box[0]) * 4 + 8, (box[3] - box[1]) * 2), (30, 30, 30))

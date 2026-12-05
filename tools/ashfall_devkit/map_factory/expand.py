@@ -255,12 +255,12 @@ def undo(jpath):
 
 def preview(s, cells, text, remap, path):
     from PIL import Image, ImageDraw
-    P = mapfab.project(); before, _, _ = P.render_detailed(s.row, scene_data=s.d)
+    P = mapfab.project(); before, _, _ = P.render_detailed(s.row, scene_data=s.d, blend_report=mapfab.blend_report(s.d))
     new_txt, mt, sh = build(s, cells, text, remap)
     import viewer
     _, resolved, _ = viewer.grid(new_txt)
     d2 = dict(s.d, cells=resolved, mt=[list(r) for r in mt], shapes=[list(r) for r in sh])
-    after, _, _ = P.render_detailed(s.row, scene_data=d2)
+    after, _, _ = P.render_detailed(s.row, scene_data=d2, blend_report=mapfab.blend_report(d2))
     xs = [x for x, y, li, c, src in cells if li == 0]; ys = [y for x, y, li, c, src in cells if li == 0]
     out = Image.new('RGB', (before.width * 2 + 8, before.height), (24, 24, 24))
     for k, im in enumerate((before, after)):

@@ -656,9 +656,15 @@ def scene_data(b, layers=None):
     return d
 
 
+def blend_report(d):
+    """{} (composite with the map's blend script, as the game shows it) when the map has one, else None."""
+    return {} if d.get('blendExpected') and d.get('blendInventory') is not None else None
+
+
 def render(b, layers=None, path=None, sections=False, scale=1):
     from PIL import ImageDraw
-    im, _, _ = project().render_detailed(b.primary.row, scene_data=scene_data(b, layers))
+    d = scene_data(b, layers)
+    im, _, _ = project().render_detailed(b.primary.row, scene_data=d, blend_report=blend_report(d))
     im = im.convert('RGB')
     if sections:
         dr = ImageDraw.Draw(im)
