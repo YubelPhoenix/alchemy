@@ -68,7 +68,7 @@ jobs:
           # A copy of this checkout (with its bootstrap tools) with every game
           # change but the hooks reversed back to origin/main.
           rsync -a --exclude /out ./ "$RUNNER_TEMP/base/"
-          git diff HEAD origin/main -- games/ $(for f in $hooks; do echo ":!$f"; done) | (cd "$RUNNER_TEMP/base" && git apply)
+          git diff --binary HEAD origin/main -- games/ $(for f in $hooks; do echo ":!$f"; done) | (cd "$RUNNER_TEMP/base" && git apply)
           echo "baseline $(git rev-parse origin/main) plus the diagnostic hooks" >> evidence/source.txt
       - name: Build the headless emulator host (libmgba 0.10.5)
         run: make -C tools/ashfall_devkit/runner/headless
