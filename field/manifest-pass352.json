@@ -1,0 +1,1825 @@
+{
+  "commit": "63951d2f79f600ca7b4475f2e6c87487f80314c5",
+  "tree": "d317e6a0f3eed1b3349492018459c007d089cc2e",
+  "rom_sha256": "ace23a70dc4cecc6b4c45c4d741964fa4e8f3581cae6d8b9b819d43a6996c090",
+  "elf_sha256": "e37744080b13ceb2c0a785e886e296ff0b4992c1fce5a3a4ddf2104c66bbcf15",
+  "classification": "isolated diagnostic starting saves; not natural campaign progression",
+  "fixtures": [
+    {
+      "file": "tret-root-defense.sav",
+      "bytes": 65536,
+      "sha256": "602fd65948132200e3a9d34e727a103bfdf081bdee609f47423032171ee08104",
+      "slot": 1,
+      "runner_file": 0,
+      "scene": "SceneId_KolimaForestTree",
+      "scene_id": 44,
+      "entrance": 0,
+      "xz": [
+        328,
+        228
+      ],
+      "party": [
+        {
+          "unit": 0,
+          "name": "Isaac",
+          "level": 7,
+          "hp": 112,
+          "hp_max": 117,
+          "pp": 9,
+          "pp_max": 29
+        },
+        {
+          "unit": 1,
+          "name": "Garet",
+          "level": 7,
+          "hp": 92,
+          "hp_max": 100,
+          "pp": 13,
+          "pp_max": 28
+        },
+        {
+          "unit": 2,
+          "name": "Ivan",
+          "level": 5,
+          "hp": 48,
+          "hp_max": 48,
+          "pp": 64,
+          "pp_max": 64
+        }
+      ],
+      "source_diagnostic": "goma-bridge-early.sav",
+      "source_sha256": "320d69f99b138754ad303682cb7de8808fd0c70e46bfc50a2418f7ec78928f82",
+      "old_stamp": "0x7ade",
+      "target_stamp": "0x7ade",
+      "requested_set": [
+        {
+          "id": "0x844",
+          "name": "FLAG_TRET_DEFEATED"
+        },
+        {
+          "id": "0xabc",
+          "name": "FLAG_WEYARD_TRET_ROOTS_PENDING"
+        },
+        {
+          "id": "0xabd",
+          "name": "FLAG_WEYARD_TRET_LAUREL_HEARD"
+        },
+        {
+          "id": "0xabe",
+          "name": "FLAG_WEYARD_TRET_ROOTS_HEARD"
+        }
+      ],
+      "requested_clear": [
+        {
+          "id": "0x845",
+          "name": "FLAG_KOLIMA_CURSE_LIFTED"
+        },
+        {
+          "id": "0xabf",
+          "name": "FLAG_WEYARD_TRET_ROOTS_FIGHT"
+        },
+        {
+          "id": "0xaab",
+          "name": "FLAG_WEYARD_GOMA_BRIDGE_PENDING"
+        },
+        {
+          "id": "0xaac",
+          "name": "FLAG_WEYARD_GOMA_BRIDGE_FIGHT"
+        },
+        {
+          "id": "0x881",
+          "name": "FLAG_SATUROS_BEATEN_AT_MERCURY"
+        },
+        {
+          "id": "0x873",
+          "name": "FLAG_MIA_JOINED_PARTY"
+        },
+        {
+          "id": "0x909",
+          "name": "FLAG_HYDROS_STATUES_DEFEATED"
+        },
+        {
+          "id": "0x907",
+          "name": "FLAG_ALTIN_MINE_THIRD_DRAIN"
+        }
+      ],
+      "changed_flags": [
+        {
+          "id": "0x844",
+          "name": "FLAG_TRET_DEFEATED",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "id": "0xaab",
+          "name": "FLAG_WEYARD_GOMA_BRIDGE_PENDING",
+          "before": 1,
+          "after": 0
+        },
+        {
+          "id": "0xabc",
+          "name": "FLAG_WEYARD_TRET_ROOTS_PENDING",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "id": "0xabd",
+          "name": "FLAG_WEYARD_TRET_LAUREL_HEARD",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "id": "0xabe",
+          "name": "FLAG_WEYARD_TRET_ROOTS_HEARD",
+          "before": 0,
+          "after": 1
+        }
+      ],
+      "all_set_flags": [
+        {
+          "id": "0x0",
+          "name": null
+        },
+        {
+          "id": "0x1",
+          "name": null
+        },
+        {
+          "id": "0x2",
+          "name": null
+        },
+        {
+          "id": "0x30",
+          "name": null
+        },
+        {
+          "id": "0x100",
+          "name": "FLAG_SYSTEM_FIRST"
+        },
+        {
+          "id": "0x104",
+          "name": "FLAG_FIELD_HANDLING_REQUESTS"
+        },
+        {
+          "id": "0x106",
+          "name": "FLAG_MENU_OPEN"
+        },
+        {
+          "id": "0x123",
+          "name": "FLAG_IN_TOWN"
+        },
+        {
+          "id": "0x143",
+          "name": "FLAG_ITEM_USED_UP"
+        },
+        {
+          "id": "0x144",
+          "name": "FLAG_RETREAT_BLOCKED"
+        },
+        {
+          "id": "0x165",
+          "name": null
+        },
+        {
+          "id": "0x169",
+          "name": null
+        },
+        {
+          "id": "0x180",
+          "name": null
+        },
+        {
+          "id": "0x182",
+          "name": null
+        },
+        {
+          "id": "0x183",
+          "name": null
+        },
+        {
+          "id": "0x184",
+          "name": null
+        },
+        {
+          "id": "0x185",
+          "name": null
+        },
+        {
+          "id": "0x401",
+          "name": null
+        },
+        {
+          "id": "0x402",
+          "name": null
+        },
+        {
+          "id": "0x609",
+          "name": null
+        },
+        {
+          "id": "0x60c",
+          "name": null
+        },
+        {
+          "id": "0x60d",
+          "name": null
+        },
+        {
+          "id": "0x60f",
+          "name": null
+        },
+        {
+          "id": "0x613",
+          "name": null
+        },
+        {
+          "id": "0x61d",
+          "name": null
+        },
+        {
+          "id": "0x61e",
+          "name": null
+        },
+        {
+          "id": "0x620",
+          "name": null
+        },
+        {
+          "id": "0x671",
+          "name": null
+        },
+        {
+          "id": "0x672",
+          "name": null
+        },
+        {
+          "id": "0x675",
+          "name": null
+        },
+        {
+          "id": "0x67e",
+          "name": null
+        },
+        {
+          "id": "0x68f",
+          "name": null
+        },
+        {
+          "id": "0x800",
+          "name": "FLAG_KRADEN_WONDERED_ABOUT_STRANGERS"
+        },
+        {
+          "id": "0x801",
+          "name": "FLAG_SANCTUM_VISIT_PLANNED"
+        },
+        {
+          "id": "0x802",
+          "name": "FLAG_SOL_SANCTUM_ENTERED"
+        },
+        {
+          "id": "0x804",
+          "name": "FLAG_SEARCHING_FOR_HIDDEN_PASSAGE"
+        },
+        {
+          "id": "0x806",
+          "name": "FLAG_VALE_ASKED_IF_GOING_TO_KRADEN"
+        },
+        {
+          "id": "0x807",
+          "name": "FLAG_VALE_GARET_TOLD_OFF_FOR_FLOWERS"
+        },
+        {
+          "id": "0x808",
+          "name": "FLAG_MET_SATUROS_AND_MENARDI"
+        },
+        {
+          "id": "0x809",
+          "name": "FLAG_SOL_SANCTUM_FOUND"
+        },
+        {
+          "id": "0x80a",
+          "name": "FLAG_SOL_SANCTUM_LUNA_SOL_ROOMS_SEEN"
+        },
+        {
+          "id": "0x80b",
+          "name": "FLAG_SOL_SANCTUM_NORTHWEST_SEAL_OPEN"
+        },
+        {
+          "id": "0x80c",
+          "name": "FLAG_SOL_SANCTUM_NORTHEAST_SEAL_OPEN"
+        },
+        {
+          "id": "0x80d",
+          "name": "FLAG_SOL_SANCTUM_SOUTHWEST_SEAL_OPEN"
+        },
+        {
+          "id": "0x80e",
+          "name": "FLAG_SOL_SANCTUM_SOUTHEAST_SEAL_OPEN"
+        },
+        {
+          "id": "0x810",
+          "name": "FLAG_SOL_SANCTUM_LUNA_PICTURE_CHANGED"
+        },
+        {
+          "id": "0x811",
+          "name": "FLAG_SOL_SANCTUM_FLOOR_SYMBOL_SEEN"
+        },
+        {
+          "id": "0x813",
+          "name": "FLAG_SOL_SANCTUM_KRADEN_SAID_FOUND_SOMETHING"
+        },
+        {
+          "id": "0x814",
+          "name": "FLAG_SOL_SANCTUM_ERUPTED"
+        },
+        {
+          "id": "0x815",
+          "name": null
+        },
+        {
+          "id": "0x816",
+          "name": "FLAG_SOL_SANCTUM_LEFT_BEAM_SHINING"
+        },
+        {
+          "id": "0x817",
+          "name": "FLAG_SOL_SANCTUM_RIGHT_BEAM_SHINING"
+        },
+        {
+          "id": "0x818",
+          "name": "FLAG_SOL_SANCTUM_CENTER_STATUE_MOVED"
+        },
+        {
+          "id": "0x819",
+          "name": "FLAG_SOL_SANCTUM_STAR_ROOM_PASSAGE_OPEN"
+        },
+        {
+          "id": "0x81a",
+          "name": "FLAG_SOL_SANCTUM_FIRST_SMALL_JEWEL_SET"
+        },
+        {
+          "id": "0x821",
+          "name": "FLAG_SOL_SANCTUM_SECOND_SMALL_JEWEL_SET"
+        },
+        {
+          "id": "0x823",
+          "name": "FLAG_VALE_WARNED_AGAINST_MT_ALEPH"
+        },
+        {
+          "id": "0x825",
+          "name": "FLAG_SOL_SANCTUM_MORE_STATUES_SEEN"
+        },
+        {
+          "id": "0x826",
+          "name": "FLAG_SOL_SANCTUM_NORTHWEST_LIGHT_SHOWN"
+        },
+        {
+          "id": "0x827",
+          "name": "FLAG_SOL_SANCTUM_NORTHEAST_LIGHT_SHOWN"
+        },
+        {
+          "id": "0x828",
+          "name": "FLAG_SOL_SANCTUM_SOUTHWEST_LIGHT_SHOWN"
+        },
+        {
+          "id": "0x829",
+          "name": "FLAG_SOL_SANCTUM_SOUTHEAST_LIGHT_SHOWN"
+        },
+        {
+          "id": "0x837",
+          "name": "FLAG_VALE_STORM_GARET_JOINED"
+        },
+        {
+          "id": "0x838",
+          "name": "FLAG_VALE_BOULDER_FELL"
+        },
+        {
+          "id": "0x839",
+          "name": "FLAG_VALE_ROCKSLIDE_SURVIVOR_ESCAPED"
+        },
+        {
+          "id": "0x83a",
+          "name": "FLAG_VALE_STORM_SAW_FELIX_HANGING_ON"
+        },
+        {
+          "id": "0x83b",
+          "name": "FLAG_SOL_SANCTUM_STAR_ROOM_EXPLAINED"
+        },
+        {
+          "id": "0x83c",
+          "name": "FLAG_SOL_SANCTUM_VENUS_STAR_BAGGED"
+        },
+        {
+          "id": "0x83d",
+          "name": "FLAG_SOL_SANCTUM_MERCURY_STAR_BAGGED"
+        },
+        {
+          "id": "0x83e",
+          "name": "FLAG_SOL_SANCTUM_STARS_GIVEN_TO_ALEX"
+        },
+        {
+          "id": "0x83f",
+          "name": "FLAG_SOL_SANCTUM_STAR_ROOM_COLLAPSED"
+        },
+        {
+          "id": "0x840",
+          "name": "FLAG_VALE_STORM_SENT_TO_AID_ELDERS"
+        },
+        {
+          "id": "0x841",
+          "name": "FLAG_VALE_STORM_BOULDER_SWEPT_THEM_AWAY"
+        },
+        {
+          "id": "0x842",
+          "name": "FLAG_VALE_STORM_GARET_LEFT"
+        },
+        {
+          "id": "0x844",
+          "name": "FLAG_TRET_DEFEATED"
+        },
+        {
+          "id": "0x850",
+          "name": "FLAG_VAULT_MET_IVAN"
+        },
+        {
+          "id": "0x852",
+          "name": "FLAG_VAULT_SUSPECTS_APPROACHED"
+        },
+        {
+          "id": "0x853",
+          "name": "FLAG_VAULT_SUSPECTS_MIND_READ"
+        },
+        {
+          "id": "0x854",
+          "name": "FLAG_VAULT_THIEVES_ATTACKED"
+        },
+        {
+          "id": "0x855",
+          "name": "FLAG_VAULT_THIEVES_JAILED"
+        },
+        {
+          "id": "0x856",
+          "name": "FLAG_VAULT_IVAN_JOINED_ROD_SEARCH"
+        },
+        {
+          "id": "0x857",
+          "name": "FLAG_VAULT_WATER_OF_LIFE_RECEIVED"
+        },
+        {
+          "id": "0x859",
+          "name": "FLAG_VAULT_CRATE_MOVED"
+        },
+        {
+          "id": "0x85a",
+          "name": "FLAG_LUNPA_GUARDS_SUSPECT_KALAY"
+        },
+        {
+          "id": "0x85c",
+          "name": null
+        },
+        {
+          "id": "0x865",
+          "name": "FLAG_GOMA_CAVE_IVAN_JOINED"
+        },
+        {
+          "id": "0x879",
+          "name": "FLAG_VALE_RETURNED_FROM_MT_ALEPH"
+        },
+        {
+          "id": "0x87b",
+          "name": "FLAG_VALE_STORM_SENT_TO_PLAZA"
+        },
+        {
+          "id": "0x87c",
+          "name": "FLAG_VALE_STORM_THIRD_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x87d",
+          "name": "FLAG_VALE_STORM_FIRST_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x87e",
+          "name": "FLAG_VALE_STORM_SECOND_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x87f",
+          "name": "FLAG_VALE_STORM_FOURTH_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x884",
+          "name": null
+        },
+        {
+          "id": "0x885",
+          "name": null
+        },
+        {
+          "id": "0x886",
+          "name": null
+        },
+        {
+          "id": "0x888",
+          "name": "FLAG_DARK_MENARDI_DUEL_DONE"
+        },
+        {
+          "id": "0x896",
+          "name": "FLAG_SOL_SANCTUM_ISAAC_SEARCHING_FOR_KRADEN"
+        },
+        {
+          "id": "0x8ec",
+          "name": "FLAG_DARK_SARAH_VAULT_FOUGHT"
+        },
+        {
+          "id": "0x900",
+          "name": "FLAG_VALE_STORM_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x901",
+          "name": "FLAG_VALE_THREE_YEARS_LATER"
+        },
+        {
+          "id": "0x9f0",
+          "name": "FLAG_SANCTUM_QUEST_ACCEPTED"
+        },
+        {
+          "id": "0xabc",
+          "name": "FLAG_WEYARD_TRET_ROOTS_PENDING"
+        },
+        {
+          "id": "0xabd",
+          "name": "FLAG_WEYARD_TRET_LAUREL_HEARD"
+        },
+        {
+          "id": "0xabe",
+          "name": "FLAG_WEYARD_TRET_ROOTS_HEARD"
+        },
+        {
+          "id": "0xf01",
+          "name": "FLAG_SOL_SANCTUM_FIRST_SMALL_JEWEL_FOUND"
+        },
+        {
+          "id": "0xf02",
+          "name": "FLAG_SOL_SANCTUM_SECOND_SMALL_JEWEL_FOUND"
+        }
+      ],
+      "sequenceResult_before": 3,
+      "sequenceResult_fixture": 0,
+      "formation": 402,
+      "expected_victory": {
+        "sequenceResult": 3,
+        "entrance": 3,
+        "flags": {
+          "0xabc": 0,
+          "0xabf": 0,
+          "0xabd": 1,
+          "0xabe": 1,
+          "0x845": 0
+        }
+      },
+      "note": "Talk to Tret at approximately (327,194), facing north; accept Yes. Both Mind Read clues are pre-armed for isolated battle testing. Early three-member party; not balance certification.",
+      "native_boot_verification": {
+        "passed": true,
+        "report": "native-boot/tret-settled/report.json",
+        "screenshot": "native-boot/tret-settled/field-start.png",
+        "boot_state": {
+          "flags": {},
+          "scene": 44,
+          "frame": 409,
+          "x": 328.0,
+          "y": 0.0,
+          "z": 228.0,
+          "facing": 16384,
+          "coins": 488,
+          "hpMax": 117,
+          "ppMax": 29,
+          "hp": 112,
+          "pp": 9,
+          "talk_actor": null,
+          "voice_sound": null
+        },
+        "scope": "settled field boot and prerequisite flags only; no battle entry or outcome tested"
+      }
+    },
+    {
+      "file": "altin-remnants.sav",
+      "bytes": 65536,
+      "sha256": "55e6eb9ea29025b2c619c605f45746f698e23731ca4973813d1febe12144052c",
+      "slot": 1,
+      "runner_file": 0,
+      "scene": "SceneId_AltinPeakHydrosStatue",
+      "scene_id": 86,
+      "entrance": 0,
+      "xz": [
+        328,
+        118
+      ],
+      "party": [
+        {
+          "unit": 0,
+          "name": "Isaac",
+          "level": 21,
+          "hp": 119,
+          "hp_max": 322,
+          "pp": 25,
+          "pp_max": 68
+        },
+        {
+          "unit": 1,
+          "name": "Garet",
+          "level": 21,
+          "hp": 210,
+          "hp_max": 281,
+          "pp": 30,
+          "pp_max": 69
+        },
+        {
+          "unit": 2,
+          "name": "Ivan",
+          "level": 21,
+          "hp": 149,
+          "hp_max": 203,
+          "pp": 161,
+          "pp_max": 208
+        },
+        {
+          "unit": 3,
+          "name": "Mia",
+          "level": 26,
+          "hp": 270,
+          "hp_max": 320,
+          "pp": 196,
+          "pp_max": 196
+        }
+      ],
+      "source_diagnostic": "altin-flood-four-party.sav",
+      "source_sha256": "6383616c5df6d45b4eef47e5c7de2b738777822ec5469e18786db612dafb7e52",
+      "old_stamp": "0x7ade",
+      "target_stamp": "0x7ade",
+      "requested_set": [
+        {
+          "id": "0x844",
+          "name": "FLAG_TRET_DEFEATED"
+        },
+        {
+          "id": "0x845",
+          "name": "FLAG_KOLIMA_CURSE_LIFTED"
+        },
+        {
+          "id": "0x881",
+          "name": "FLAG_SATUROS_BEATEN_AT_MERCURY"
+        },
+        {
+          "id": "0x873",
+          "name": "FLAG_MIA_JOINED_PARTY"
+        },
+        {
+          "id": "0x8fd",
+          "name": "FLAG_ALTIN_MINE_FIRST_DRAIN"
+        },
+        {
+          "id": "0x8fe",
+          "name": "FLAG_ALTIN_MINE_SECOND_DRAIN"
+        },
+        {
+          "id": "0x907",
+          "name": "FLAG_ALTIN_MINE_THIRD_DRAIN"
+        },
+        {
+          "id": "0x909",
+          "name": "FLAG_HYDROS_STATUES_DEFEATED"
+        },
+        {
+          "id": "0xa9b",
+          "name": "FLAG_WEYARD_ALTIN_REMNANTS_PENDING"
+        }
+      ],
+      "requested_clear": [
+        {
+          "id": "0xa9c",
+          "name": "FLAG_WEYARD_ALTIN_REMNANTS_FIGHT"
+        },
+        {
+          "id": "0xa9d",
+          "name": "FLAG_WEYARD_ALTIN_REMNANTS_CLEARED"
+        },
+        {
+          "id": "0xf08",
+          "name": "FLAG_ALTIN_PEAK_LIFTING_GEM"
+        },
+        {
+          "id": "0xabc",
+          "name": "FLAG_WEYARD_TRET_ROOTS_PENDING"
+        },
+        {
+          "id": "0xabf",
+          "name": "FLAG_WEYARD_TRET_ROOTS_FIGHT"
+        }
+      ],
+      "changed_flags": [
+        {
+          "id": "0x907",
+          "name": "FLAG_ALTIN_MINE_THIRD_DRAIN",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "id": "0xa9b",
+          "name": "FLAG_WEYARD_ALTIN_REMNANTS_PENDING",
+          "before": 0,
+          "after": 1
+        },
+        {
+          "id": "0xf08",
+          "name": "FLAG_ALTIN_PEAK_LIFTING_GEM",
+          "before": 1,
+          "after": 0
+        }
+      ],
+      "all_set_flags": [
+        {
+          "id": "0x0",
+          "name": null
+        },
+        {
+          "id": "0x1",
+          "name": null
+        },
+        {
+          "id": "0x2",
+          "name": null
+        },
+        {
+          "id": "0x3",
+          "name": null
+        },
+        {
+          "id": "0x30",
+          "name": null
+        },
+        {
+          "id": "0x31",
+          "name": null
+        },
+        {
+          "id": "0x32",
+          "name": null
+        },
+        {
+          "id": "0x44",
+          "name": null
+        },
+        {
+          "id": "0x45",
+          "name": null
+        },
+        {
+          "id": "0x46",
+          "name": null
+        },
+        {
+          "id": "0x47",
+          "name": null
+        },
+        {
+          "id": "0x58",
+          "name": null
+        },
+        {
+          "id": "0x59",
+          "name": null
+        },
+        {
+          "id": "0x5a",
+          "name": null
+        },
+        {
+          "id": "0x6c",
+          "name": null
+        },
+        {
+          "id": "0x6d",
+          "name": null
+        },
+        {
+          "id": "0x6e",
+          "name": null
+        },
+        {
+          "id": "0x6f",
+          "name": null
+        },
+        {
+          "id": "0x100",
+          "name": "FLAG_SYSTEM_FIRST"
+        },
+        {
+          "id": "0x104",
+          "name": "FLAG_FIELD_HANDLING_REQUESTS"
+        },
+        {
+          "id": "0x106",
+          "name": "FLAG_MENU_OPEN"
+        },
+        {
+          "id": "0x111",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_LIT"
+        },
+        {
+          "id": "0x144",
+          "name": "FLAG_RETREAT_BLOCKED"
+        },
+        {
+          "id": "0x165",
+          "name": null
+        },
+        {
+          "id": "0x169",
+          "name": null
+        },
+        {
+          "id": "0x180",
+          "name": null
+        },
+        {
+          "id": "0x182",
+          "name": null
+        },
+        {
+          "id": "0x183",
+          "name": null
+        },
+        {
+          "id": "0x184",
+          "name": null
+        },
+        {
+          "id": "0x185",
+          "name": null
+        },
+        {
+          "id": "0x186",
+          "name": null
+        },
+        {
+          "id": "0x187",
+          "name": null
+        },
+        {
+          "id": "0x188",
+          "name": null
+        },
+        {
+          "id": "0x18a",
+          "name": null
+        },
+        {
+          "id": "0x18b",
+          "name": null
+        },
+        {
+          "id": "0x18c",
+          "name": null
+        },
+        {
+          "id": "0x18d",
+          "name": null
+        },
+        {
+          "id": "0x18e",
+          "name": null
+        },
+        {
+          "id": "0x18f",
+          "name": null
+        },
+        {
+          "id": "0x190",
+          "name": null
+        },
+        {
+          "id": "0x191",
+          "name": null
+        },
+        {
+          "id": "0x192",
+          "name": null
+        },
+        {
+          "id": "0x193",
+          "name": null
+        },
+        {
+          "id": "0x194",
+          "name": null
+        },
+        {
+          "id": "0x195",
+          "name": null
+        },
+        {
+          "id": "0x196",
+          "name": null
+        },
+        {
+          "id": "0x197",
+          "name": null
+        },
+        {
+          "id": "0x198",
+          "name": null
+        },
+        {
+          "id": "0x199",
+          "name": null
+        },
+        {
+          "id": "0x19a",
+          "name": null
+        },
+        {
+          "id": "0x19b",
+          "name": null
+        },
+        {
+          "id": "0x19c",
+          "name": null
+        },
+        {
+          "id": "0x235",
+          "name": "FLAG_SCENE_TEMP_35"
+        },
+        {
+          "id": "0x404",
+          "name": null
+        },
+        {
+          "id": "0x405",
+          "name": null
+        },
+        {
+          "id": "0x407",
+          "name": null
+        },
+        {
+          "id": "0x408",
+          "name": null
+        },
+        {
+          "id": "0x40a",
+          "name": null
+        },
+        {
+          "id": "0x40b",
+          "name": null
+        },
+        {
+          "id": "0x40d",
+          "name": null
+        },
+        {
+          "id": "0x40e",
+          "name": null
+        },
+        {
+          "id": "0x410",
+          "name": null
+        },
+        {
+          "id": "0x411",
+          "name": null
+        },
+        {
+          "id": "0x414",
+          "name": null
+        },
+        {
+          "id": "0x609",
+          "name": null
+        },
+        {
+          "id": "0x60c",
+          "name": null
+        },
+        {
+          "id": "0x60d",
+          "name": null
+        },
+        {
+          "id": "0x60f",
+          "name": null
+        },
+        {
+          "id": "0x611",
+          "name": null
+        },
+        {
+          "id": "0x612",
+          "name": null
+        },
+        {
+          "id": "0x613",
+          "name": null
+        },
+        {
+          "id": "0x614",
+          "name": null
+        },
+        {
+          "id": "0x615",
+          "name": null
+        },
+        {
+          "id": "0x617",
+          "name": null
+        },
+        {
+          "id": "0x61b",
+          "name": null
+        },
+        {
+          "id": "0x61d",
+          "name": null
+        },
+        {
+          "id": "0x61e",
+          "name": null
+        },
+        {
+          "id": "0x620",
+          "name": null
+        },
+        {
+          "id": "0x621",
+          "name": null
+        },
+        {
+          "id": "0x623",
+          "name": null
+        },
+        {
+          "id": "0x624",
+          "name": null
+        },
+        {
+          "id": "0x626",
+          "name": null
+        },
+        {
+          "id": "0x629",
+          "name": null
+        },
+        {
+          "id": "0x62c",
+          "name": null
+        },
+        {
+          "id": "0x62d",
+          "name": null
+        },
+        {
+          "id": "0x62f",
+          "name": null
+        },
+        {
+          "id": "0x632",
+          "name": null
+        },
+        {
+          "id": "0x633",
+          "name": null
+        },
+        {
+          "id": "0x635",
+          "name": null
+        },
+        {
+          "id": "0x638",
+          "name": null
+        },
+        {
+          "id": "0x63b",
+          "name": null
+        },
+        {
+          "id": "0x63e",
+          "name": null
+        },
+        {
+          "id": "0x63f",
+          "name": null
+        },
+        {
+          "id": "0x641",
+          "name": null
+        },
+        {
+          "id": "0x644",
+          "name": null
+        },
+        {
+          "id": "0x647",
+          "name": null
+        },
+        {
+          "id": "0x64a",
+          "name": null
+        },
+        {
+          "id": "0x64d",
+          "name": null
+        },
+        {
+          "id": "0x64e",
+          "name": null
+        },
+        {
+          "id": "0x650",
+          "name": null
+        },
+        {
+          "id": "0x656",
+          "name": null
+        },
+        {
+          "id": "0x659",
+          "name": null
+        },
+        {
+          "id": "0x671",
+          "name": null
+        },
+        {
+          "id": "0x672",
+          "name": null
+        },
+        {
+          "id": "0x673",
+          "name": null
+        },
+        {
+          "id": "0x674",
+          "name": null
+        },
+        {
+          "id": "0x675",
+          "name": null
+        },
+        {
+          "id": "0x676",
+          "name": null
+        },
+        {
+          "id": "0x677",
+          "name": null
+        },
+        {
+          "id": "0x678",
+          "name": null
+        },
+        {
+          "id": "0x67b",
+          "name": null
+        },
+        {
+          "id": "0x67e",
+          "name": null
+        },
+        {
+          "id": "0x67f",
+          "name": null
+        },
+        {
+          "id": "0x682",
+          "name": null
+        },
+        {
+          "id": "0x683",
+          "name": null
+        },
+        {
+          "id": "0x68c",
+          "name": null
+        },
+        {
+          "id": "0x68f",
+          "name": null
+        },
+        {
+          "id": "0x693",
+          "name": null
+        },
+        {
+          "id": "0x69e",
+          "name": null
+        },
+        {
+          "id": "0x6a1",
+          "name": null
+        },
+        {
+          "id": "0x6a2",
+          "name": null
+        },
+        {
+          "id": "0x6a5",
+          "name": null
+        },
+        {
+          "id": "0x6a6",
+          "name": null
+        },
+        {
+          "id": "0x6a8",
+          "name": null
+        },
+        {
+          "id": "0x6a9",
+          "name": null
+        },
+        {
+          "id": "0x800",
+          "name": "FLAG_KRADEN_WONDERED_ABOUT_STRANGERS"
+        },
+        {
+          "id": "0x801",
+          "name": "FLAG_SANCTUM_VISIT_PLANNED"
+        },
+        {
+          "id": "0x802",
+          "name": "FLAG_SOL_SANCTUM_ENTERED"
+        },
+        {
+          "id": "0x804",
+          "name": "FLAG_SEARCHING_FOR_HIDDEN_PASSAGE"
+        },
+        {
+          "id": "0x808",
+          "name": "FLAG_MET_SATUROS_AND_MENARDI"
+        },
+        {
+          "id": "0x809",
+          "name": "FLAG_SOL_SANCTUM_FOUND"
+        },
+        {
+          "id": "0x80a",
+          "name": "FLAG_SOL_SANCTUM_LUNA_SOL_ROOMS_SEEN"
+        },
+        {
+          "id": "0x80b",
+          "name": "FLAG_SOL_SANCTUM_NORTHWEST_SEAL_OPEN"
+        },
+        {
+          "id": "0x80c",
+          "name": "FLAG_SOL_SANCTUM_NORTHEAST_SEAL_OPEN"
+        },
+        {
+          "id": "0x80d",
+          "name": "FLAG_SOL_SANCTUM_SOUTHWEST_SEAL_OPEN"
+        },
+        {
+          "id": "0x80e",
+          "name": "FLAG_SOL_SANCTUM_SOUTHEAST_SEAL_OPEN"
+        },
+        {
+          "id": "0x810",
+          "name": "FLAG_SOL_SANCTUM_LUNA_PICTURE_CHANGED"
+        },
+        {
+          "id": "0x811",
+          "name": "FLAG_SOL_SANCTUM_FLOOR_SYMBOL_SEEN"
+        },
+        {
+          "id": "0x813",
+          "name": "FLAG_SOL_SANCTUM_KRADEN_SAID_FOUND_SOMETHING"
+        },
+        {
+          "id": "0x814",
+          "name": "FLAG_SOL_SANCTUM_ERUPTED"
+        },
+        {
+          "id": "0x815",
+          "name": null
+        },
+        {
+          "id": "0x816",
+          "name": "FLAG_SOL_SANCTUM_LEFT_BEAM_SHINING"
+        },
+        {
+          "id": "0x817",
+          "name": "FLAG_SOL_SANCTUM_RIGHT_BEAM_SHINING"
+        },
+        {
+          "id": "0x818",
+          "name": "FLAG_SOL_SANCTUM_CENTER_STATUE_MOVED"
+        },
+        {
+          "id": "0x819",
+          "name": "FLAG_SOL_SANCTUM_STAR_ROOM_PASSAGE_OPEN"
+        },
+        {
+          "id": "0x81a",
+          "name": "FLAG_SOL_SANCTUM_FIRST_SMALL_JEWEL_SET"
+        },
+        {
+          "id": "0x821",
+          "name": "FLAG_SOL_SANCTUM_SECOND_SMALL_JEWEL_SET"
+        },
+        {
+          "id": "0x823",
+          "name": "FLAG_VALE_WARNED_AGAINST_MT_ALEPH"
+        },
+        {
+          "id": "0x825",
+          "name": "FLAG_SOL_SANCTUM_MORE_STATUES_SEEN"
+        },
+        {
+          "id": "0x826",
+          "name": "FLAG_SOL_SANCTUM_NORTHWEST_LIGHT_SHOWN"
+        },
+        {
+          "id": "0x827",
+          "name": "FLAG_SOL_SANCTUM_NORTHEAST_LIGHT_SHOWN"
+        },
+        {
+          "id": "0x828",
+          "name": "FLAG_SOL_SANCTUM_SOUTHWEST_LIGHT_SHOWN"
+        },
+        {
+          "id": "0x829",
+          "name": "FLAG_SOL_SANCTUM_SOUTHEAST_LIGHT_SHOWN"
+        },
+        {
+          "id": "0x82a",
+          "name": "FLAG_IMIL_HEARD_MIA_WENT_TO_COUPLE"
+        },
+        {
+          "id": "0x82b",
+          "name": "FLAG_IMIL_MET_MIA"
+        },
+        {
+          "id": "0x82c",
+          "name": "FLAG_IMIL_MIA_SENT_FOR"
+        },
+        {
+          "id": "0x82e",
+          "name": "FLAG_IMIL_MIA_SAID_FAREWELL"
+        },
+        {
+          "id": "0x82f",
+          "name": "FLAG_VALE_ROCKSLIDE_SURVIVOR_GAVE_UP"
+        },
+        {
+          "id": "0x836",
+          "name": "FLAG_VALE_STORM_HEARD_GARET"
+        },
+        {
+          "id": "0x837",
+          "name": "FLAG_VALE_STORM_GARET_JOINED"
+        },
+        {
+          "id": "0x838",
+          "name": "FLAG_VALE_BOULDER_FELL"
+        },
+        {
+          "id": "0x83a",
+          "name": "FLAG_VALE_STORM_SAW_FELIX_HANGING_ON"
+        },
+        {
+          "id": "0x83b",
+          "name": "FLAG_SOL_SANCTUM_STAR_ROOM_EXPLAINED"
+        },
+        {
+          "id": "0x83c",
+          "name": "FLAG_SOL_SANCTUM_VENUS_STAR_BAGGED"
+        },
+        {
+          "id": "0x83d",
+          "name": "FLAG_SOL_SANCTUM_MERCURY_STAR_BAGGED"
+        },
+        {
+          "id": "0x83e",
+          "name": "FLAG_SOL_SANCTUM_STARS_GIVEN_TO_ALEX"
+        },
+        {
+          "id": "0x83f",
+          "name": "FLAG_SOL_SANCTUM_STAR_ROOM_COLLAPSED"
+        },
+        {
+          "id": "0x840",
+          "name": "FLAG_VALE_STORM_SENT_TO_AID_ELDERS"
+        },
+        {
+          "id": "0x841",
+          "name": "FLAG_VALE_STORM_BOULDER_SWEPT_THEM_AWAY"
+        },
+        {
+          "id": "0x842",
+          "name": "FLAG_VALE_STORM_GARET_LEFT"
+        },
+        {
+          "id": "0x843",
+          "name": "FLAG_KOLIMA_CURSE_WITNESSED"
+        },
+        {
+          "id": "0x844",
+          "name": "FLAG_TRET_DEFEATED"
+        },
+        {
+          "id": "0x845",
+          "name": "FLAG_KOLIMA_CURSE_LIFTED"
+        },
+        {
+          "id": "0x847",
+          "name": "FLAG_KOLIMA_BRIDGE_LOWERED"
+        },
+        {
+          "id": "0x848",
+          "name": "FLAG_BILIBIN_JILL_RESCUED"
+        },
+        {
+          "id": "0x84c",
+          "name": "FLAG_MET_LAUREL"
+        },
+        {
+          "id": "0x850",
+          "name": "FLAG_VAULT_MET_IVAN"
+        },
+        {
+          "id": "0x852",
+          "name": "FLAG_VAULT_SUSPECTS_APPROACHED"
+        },
+        {
+          "id": "0x853",
+          "name": "FLAG_VAULT_SUSPECTS_MIND_READ"
+        },
+        {
+          "id": "0x854",
+          "name": "FLAG_VAULT_THIEVES_ATTACKED"
+        },
+        {
+          "id": "0x855",
+          "name": "FLAG_VAULT_THIEVES_JAILED"
+        },
+        {
+          "id": "0x856",
+          "name": "FLAG_VAULT_IVAN_JOINED_ROD_SEARCH"
+        },
+        {
+          "id": "0x857",
+          "name": "FLAG_VAULT_WATER_OF_LIFE_RECEIVED"
+        },
+        {
+          "id": "0x859",
+          "name": "FLAG_VAULT_CRATE_MOVED"
+        },
+        {
+          "id": "0x85a",
+          "name": "FLAG_LUNPA_GUARDS_SUSPECT_KALAY"
+        },
+        {
+          "id": "0x85c",
+          "name": null
+        },
+        {
+          "id": "0x860",
+          "name": "FLAG_GOMA_CAVE_ENTRANCE_STUMP_MOVED"
+        },
+        {
+          "id": "0x862",
+          "name": "FLAG_GOMA_CAVE_ENTRANCE_WEST_PILLAR_TWO_STEPS"
+        },
+        {
+          "id": "0x863",
+          "name": "FLAG_GOMA_CAVE_ENTRANCE_EAST_PILLAR_IN_PLACE"
+        },
+        {
+          "id": "0x864",
+          "name": "FLAG_GOMA_CAVE_STREAM_STUMP_MOVED"
+        },
+        {
+          "id": "0x865",
+          "name": "FLAG_GOMA_CAVE_IVAN_JOINED"
+        },
+        {
+          "id": "0x866",
+          "name": "FLAG_GOMA_CAVE_ENTRANCE_IVY_BLOWN_AWAY"
+        },
+        {
+          "id": "0x869",
+          "name": "FLAG_GOMA_CAVE_WITNESS_LEFT"
+        },
+        {
+          "id": "0x870",
+          "name": "FLAG_MIA_SENSED_SOMEONE_INSIDE"
+        },
+        {
+          "id": "0x871",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_OPENED_BY_MIA"
+        },
+        {
+          "id": "0x872",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_ENTERED_BY_MIA"
+        },
+        {
+          "id": "0x873",
+          "name": "FLAG_MIA_JOINED_PARTY"
+        },
+        {
+          "id": "0x874",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_GATE_HELD_OPEN"
+        },
+        {
+          "id": "0x875",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_HEART_HONORED"
+        },
+        {
+          "id": "0x876",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_CHANNELS_OPEN"
+        },
+        {
+          "id": "0x877",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_STATUE_FELL"
+        },
+        {
+          "id": "0x878",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_UPPER_GATE_HELD_OPEN"
+        },
+        {
+          "id": "0x879",
+          "name": "FLAG_VALE_RETURNED_FROM_MT_ALEPH"
+        },
+        {
+          "id": "0x87b",
+          "name": "FLAG_VALE_STORM_SENT_TO_PLAZA"
+        },
+        {
+          "id": "0x87c",
+          "name": "FLAG_VALE_STORM_THIRD_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x87d",
+          "name": "FLAG_VALE_STORM_FIRST_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x87e",
+          "name": "FLAG_VALE_STORM_SECOND_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x87f",
+          "name": "FLAG_VALE_STORM_FOURTH_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x880",
+          "name": "FLAG_MERCURY_LIGHTHOUSE_AERIE_ALEX_APPEARED"
+        },
+        {
+          "id": "0x881",
+          "name": "FLAG_SATUROS_BEATEN_AT_MERCURY"
+        },
+        {
+          "id": "0x884",
+          "name": null
+        },
+        {
+          "id": "0x885",
+          "name": null
+        },
+        {
+          "id": "0x886",
+          "name": null
+        },
+        {
+          "id": "0x888",
+          "name": "FLAG_DARK_MENARDI_DUEL_DONE"
+        },
+        {
+          "id": "0x88a",
+          "name": "FLAG_DARK_MIA_THIEVES_DONE"
+        },
+        {
+          "id": "0x890",
+          "name": "FLAG_FUCHIN_TEMPLE_VISITOR_HEARD_BRIDGE_OPEN"
+        },
+        {
+          "id": "0x891",
+          "name": "FLAG_NYUNPA_TEST_ACCEPTED"
+        },
+        {
+          "id": "0x892",
+          "name": "FLAG_FUCHIN_FALLS_GROTTO_OPENED"
+        },
+        {
+          "id": "0x893",
+          "name": "FLAG_NYUNPA_TAUGHT_FORCE"
+        },
+        {
+          "id": "0x894",
+          "name": "FLAG_FUCHIN_FALLS_MONK_ASKED_ABOUT_TEST"
+        },
+        {
+          "id": "0x895",
+          "name": "FLAG_XIAN_HEARD_HSU_TRAPPED"
+        },
+        {
+          "id": "0x896",
+          "name": "FLAG_SOL_SANCTUM_ISAAC_SEARCHING_FOR_KRADEN"
+        },
+        {
+          "id": "0x89a",
+          "name": "FLAG_FEIZHI_WENT_TO_HSU"
+        },
+        {
+          "id": "0x89b",
+          "name": "FLAG_FEH_SAW_KI"
+        },
+        {
+          "id": "0x89c",
+          "name": "FLAG_MOGALL_FOREST_FIRST_APE_SEEN"
+        },
+        {
+          "id": "0x89d",
+          "name": "FLAG_MOGALL_FOREST_LED_TO_KILLER_APE"
+        },
+        {
+          "id": "0x89e",
+          "name": "FLAG_MOGALL_FOREST_KILLER_APE_BEATEN"
+        },
+        {
+          "id": "0x89f",
+          "name": "FLAG_SUHALLA_GATE_ATTACK_SEEN"
+        },
+        {
+          "id": "0x8b0",
+          "name": "FLAG_FEIZHI_SAW_ROCKSLIDE"
+        },
+        {
+          "id": "0x8b1",
+          "name": "FLAG_HAMA_REACHED_HSU"
+        },
+        {
+          "id": "0x8b2",
+          "name": "FLAG_HSU_RESCUED"
+        },
+        {
+          "id": "0x8b9",
+          "name": "FLAG_DARK_ASH_JENNA_LAMAKAN_MET"
+        },
+        {
+          "id": "0x8cc",
+          "name": null
+        },
+        {
+          "id": "0x8cd",
+          "name": null
+        },
+        {
+          "id": "0x8d4",
+          "name": null
+        },
+        {
+          "id": "0x8e2",
+          "name": "FLAG_DARK_ASH_GATE_FOUGHT"
+        },
+        {
+          "id": "0x8ec",
+          "name": "FLAG_DARK_SARAH_VAULT_FOUGHT"
+        },
+        {
+          "id": "0x8fd",
+          "name": "FLAG_ALTIN_MINE_FIRST_DRAIN"
+        },
+        {
+          "id": "0x8fe",
+          "name": "FLAG_ALTIN_MINE_SECOND_DRAIN"
+        },
+        {
+          "id": "0x8ff",
+          "name": "FLAG_ALTIN_WATER_BEAST_LEFT"
+        },
+        {
+          "id": "0x900",
+          "name": "FLAG_VALE_STORM_MONSTER_FOUGHT"
+        },
+        {
+          "id": "0x901",
+          "name": "FLAG_VALE_THREE_YEARS_LATER"
+        },
+        {
+          "id": "0x904",
+          "name": "FLAG_ALTIN_PEAK_FIRST_BEAST_ROUTE_SEEN"
+        },
+        {
+          "id": "0x905",
+          "name": "FLAG_ALTIN_PEAK_SECOND_BEAST_ROUTE_SEEN"
+        },
+        {
+          "id": "0x906",
+          "name": "FLAG_ALTIN_PILLAR_MOVED"
+        },
+        {
+          "id": "0x907",
+          "name": "FLAG_ALTIN_MINE_THIRD_DRAIN"
+        },
+        {
+          "id": "0x908",
+          "name": "FLAG_ALTIN_PEAK_BOULDER_FALLEN"
+        },
+        {
+          "id": "0x909",
+          "name": "FLAG_HYDROS_STATUES_DEFEATED"
+        },
+        {
+          "id": "0x90a",
+          "name": "FLAG_LAMAKAN_MANTICORE_BEATEN"
+        },
+        {
+          "id": "0x96f",
+          "name": "FLAG_BABI_SPOKE_AFTER_COLOSSO"
+        },
+        {
+          "id": "0x9f0",
+          "name": "FLAG_SANCTUM_QUEST_ACCEPTED"
+        },
+        {
+          "id": "0xa9b",
+          "name": "FLAG_WEYARD_ALTIN_REMNANTS_PENDING"
+        },
+        {
+          "id": "0xf01",
+          "name": "FLAG_SOL_SANCTUM_FIRST_SMALL_JEWEL_FOUND"
+        },
+        {
+          "id": "0xf02",
+          "name": "FLAG_SOL_SANCTUM_SECOND_SMALL_JEWEL_FOUND"
+        },
+        {
+          "id": "0xf07",
+          "name": "FLAG_ALTIN_PEAK_PSY_CRYSTAL"
+        },
+        {
+          "id": "0xf14",
+          "name": "FLAG_FUCHIN_FALLS_ORB_OF_FORCE_FOUND"
+        },
+        {
+          "id": "0xf26",
+          "name": null
+        },
+        {
+          "id": "0xf5c",
+          "name": null
+        },
+        {
+          "id": "0xf7c",
+          "name": "FLAG_LAMAKAN_DESERT_LUCKY_PEPPER"
+        },
+        {
+          "id": "0xf7d",
+          "name": "FLAG_LAMAKAN_DESERT_777_COINS"
+        },
+        {
+          "id": "0xf7e",
+          "name": "FLAG_LAMAKAN_DESERT_POTION"
+        },
+        {
+          "id": "0xf7f",
+          "name": "FLAG_LAMAKAN_DESERT_MINT"
+        }
+      ],
+      "sequenceResult_before": 1,
+      "sequenceResult_fixture": 0,
+      "formation": 398,
+      "expected_victory": {
+        "sequenceResult": 2,
+        "entrance": 97,
+        "flags": {
+          "0xa9b": 0,
+          "0xa9c": 0,
+          "0xa9d": 1,
+          "0xf08": 0
+        }
+      },
+      "note": "Examine Lifting Gem chest behind former Hydros statue; approach north from (328,118). Four-member inherited higher-level party. Hydros defeat and drains pre-armed, gem unclaimed.",
+      "native_boot_verification": {
+        "passed": true,
+        "report": "native-boot/altin-settled/report.json",
+        "screenshot": "native-boot/altin-settled/field-start.png",
+        "boot_state": {
+          "flags": {},
+          "scene": 86,
+          "frame": 433,
+          "x": 328.0,
+          "y": 16.0,
+          "z": 118.0,
+          "facing": 16384,
+          "coins": 16886,
+          "hpMax": 322,
+          "ppMax": 68,
+          "hp": 119,
+          "pp": 25,
+          "talk_actor": null,
+          "voice_sound": null
+        },
+        "scope": "settled field boot and prerequisite flags only; no battle entry or outcome tested"
+      }
+    }
+  ]
+}
