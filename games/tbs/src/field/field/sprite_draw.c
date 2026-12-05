@@ -194,9 +194,10 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
           facing = 0x80;
         if (i == 0) {
           u32 nativeFacing = gAnimationFacing_FrontBack[dir >> 13];
-          if (AshfallAjaFrameValid(layer->animationId, frame) &&
-              (nativeFacing & 1)) {
-            frame = AshfallAjaRearFrame(layer->animationId, frame, nativeFacing);
+          if (AshfallAjaUseRear(layer->animationId, frame, nativeFacing,
+                                 animation->lastNo)) {
+            frame = AshfallAjaRearFrame(layer->animationId, frame, nativeFacing,
+                                        animation->lastNo);
             facing = (nativeFacing ^ 0x80) & 0x80;
           } else {
             facing = AshfallRearFacing(layer->animationId, frame, nativeFacing,

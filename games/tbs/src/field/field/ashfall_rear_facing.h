@@ -26,25 +26,24 @@ static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
   }
 }
 
-/* Aja's locked bank contains a single actual rear image (frame 5).
- * Keep the animation script's base frame intact; substitute only the
- * displayed frame while the actor faces away from the camera. Blank and
- * unknown frames must remain blank/unchanged. Other poses have no distinct
- * approved rear artwork: using the rear slash is a temporary visual fallback. */
-/* Aja is row 493; the HD multi-part build draws rows 494-497 (ashfall_aja_hd.h). */
+/* Aja's single rear-facing image is a standing pose, not an action.
+ * Restrict substitution to POSE_STANDING (1), including its idle frames.
+ * Casting, leaping, damage and held poses keep their authored script frames
+ * and the normal camera mirroring. Blank and unknown frames stay untouched. */
 static s32 AshfallIsAjaSprite(u32 id) {
   id &= 0xfff;
   return id >= 493 && id <= 497;
 }
-/* The approved native bank has 34 paired frames; retain the old range
- * only for the disabled HD diagnostic bank. Never substitute a blank. */
 static s32 AshfallAjaFrameValid(u32 id, s32 frame) {
   u32 number = id & 0xfff;
   return AshfallIsAjaSprite(id) && frame >= 0 &&
          frame < (number == 493 ? 34 : 14);
 }
-static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing) {
-  if (AshfallAjaFrameValid(id, frame) && (nativeFacing & 1))
+static s32 AshfallAjaUseRear(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
+  return pose == 1 && (nativeFacing & 1) && AshfallAjaFrameValid(id, frame);
+}
+static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
+  if (AshfallAjaUseRear(id, frame, nativeFacing, pose))
     return 5;
   return frame;
 }

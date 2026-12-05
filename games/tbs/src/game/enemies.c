@@ -3283,10 +3283,14 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 1,
         .elementPreset = 0,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        // Aja's early duel: Wind Arc plus stock zero-PP weapon techniques.
-        // 0xe4 = Vorpal Slash; 0xe8 = Cyclone Slash; 0xea = Rapid Smash.
-        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
-        .abilities = {ABILITY_AJA_WIND_ARC, 0xe4, ABILITY_ATTACK, 0xea, ABILITY_AJA_WIND_ARC, 0xe8, ABILITY_ATTACK, 0xe4},
+        // Eight distinct stock zero-PP actions. Brute Force, Onslaught and
+        // Swift Strike use their own grounded approach animations; Aja alone
+        // skips their generic enemy-cast prelude. Guard is selected before
+        // the turn, so use weighted selection rather than a stuck sequence.
+        // Terra Strike, Cyclone Slash, Barrage, Brute Force, Onslaught,
+        // Swift Strike, Stand Ready (plus Attack).
+        .actionStrategy = ACTION_STRATEGY_EVEN,
+        .abilities = {ABILITY_ATTACK, 0xd2, 0xe8, 0xe1, 0x1c8, 0x1d4, 0x1d7, 0x1fb},
     },
     // Row 169: Heart at Suhalla, trial campaign balance; row 101 is protected.
     {

@@ -64870,11 +64870,11 @@ msgstr "There was a path\nbeyond the gate to\nmy sister's house.{page_break}I wa
 
 msgctxt "MsgAlderwatchAjaApproved001"
 msgid "11316"
-msgstr "These people speak\nendlessly of returning\nhome.{page_break}They cannot seem to\naccept that their lives\nthere may be over.{end_wait}"
+msgstr "These people\nspeak endlessly of\nreturning home.{page_break}They cannot seem to\naccept that their lives\nthere may be over.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved002"
 msgid "11317"
-msgstr "Can you blame them?\nThey've lost\neverything.{end_wait}"
+msgstr "Can you blame them?\nThey've lost everything.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved003"
 msgid "11318"
@@ -64934,7 +64934,7 @@ msgstr "What are you planning\nto do here?{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved008"
 msgid "11332"
-msgstr "For now, I intend to learn\nas much as I can about\nthis world.{page_break}I have already discovered\nthat some of its\ninhabitants{page_break}possess rather unusual\nabilities.{end_wait}"
+msgstr "For now, I intend to learn\nas much as I can about\nthis world.{page_break}I have discovered that some\nof its inhabitants possess\nrather unusual abilities.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved009"
 msgid "11333"
@@ -64942,7 +64942,7 @@ msgstr "You mean Psynergy?{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved010"
 msgid "11334"
-msgstr "Is that what you call\nit?{end_wait}"
+msgstr "Is that what you call it?{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved011"
 msgid "11335"
@@ -65019,7 +65019,7 @@ msgstr "That depends entirely\nupon whether they become\nan obstacle to me.{end_
 
 msgctxt "MsgAlderwatchAjaAfter006"
 msgid "11353"
-msgstr "I won't let that\nhappen.{end_wait}"
+msgstr "I won't let that happen.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter007"
 msgid "11354"
