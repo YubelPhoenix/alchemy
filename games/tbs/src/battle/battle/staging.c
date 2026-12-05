@@ -930,13 +930,23 @@ s32 BattleStaging_RunPsynergyCast(struct BattleTurn *plan, s32 mode) {
   BattleHighlight_SetModes(0, HIGHLIGHT_OFF);
   PartyStatus_DrawFar(gBattleWork->partyStatus & ~PARTY_STATUS_SHOW_PP);
   object = BattleObject_Get(work.effect.user)->actor;
-  Actor_SelectAnimationFar(object, POSE_CAST);
-  Actor_SetAnimationSpeedFar(object, 16);
-  Sound_PlaySongFar(SE_CAST);
-  if (mode & CAST_ENEMY)
-    ElementGlow_Play(work.effect.user, plan->element, GLOW_STREAKS, 0);
-  else if (!isDjinni)
-    ElementGlow_Play(work.effect.user, plan->element, GLOW_STAR_FIELD, 0);
+  /* Aja's three stock rush/burst techniques have their own approach and
+   * strike choreography. Do not play a spellcast before that motion. */
+  if ((mode & CAST_ENEMY) &&
+      Unit_GetFar(plan->unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA &&
+      (plan->abilityId == 0x1c8 || plan->abilityId == 0x1d4 ||
+       plan->abilityId == 0x1d7)) {
+    Actor_SelectAnimationFar(object, POSE_STANDING);
+    Actor_SetAnimationSpeedFar(object, 16);
+  } else {
+    Actor_SelectAnimationFar(object, POSE_CAST);
+    Actor_SetAnimationSpeedFar(object, 16);
+    Sound_PlaySongFar(SE_CAST);
+    if (mode & CAST_ENEMY)
+      ElementGlow_Play(work.effect.user, plan->element, GLOW_STREAKS, 0);
+    else if (!isDjinni)
+      ElementGlow_Play(work.effect.user, plan->element, GLOW_STAR_FIELD, 0);
+  }
   if (plan->targetIds[0] <= ALLY_MAX)
     work.effect.side = ANIM_SIDE_PARTY;
   else

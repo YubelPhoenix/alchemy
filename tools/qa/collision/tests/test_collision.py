@@ -115,6 +115,17 @@ class Textbox(unittest.TestCase):
         self.assertEqual(new['findings'], [])
         self.assertLessEqual(max(new['page_metrics'][0]['extra_gap_256']), 512)
         self.assertEqual(len(new['pages'][0]), 2)
+    def test_alderwatch_catalogue_presentation(self):
+        W, _ = textbox.font(ROOT)
+        entries = [(ctx, mid, raw) for ctx, mid, raw in textbox.entries((ROOT / 'games/tbs/text/en.po').read_text(encoding='utf-8'))
+                   if ctx.startswith(('MsgAlderwatch', 'MsgWeyardAlderwatch'))]
+        self.assertGreaterEqual(len(entries), 98)
+        findings = [(ctx, f) for ctx, mid, raw in entries for f in
+                    textbox.analyse(ctx, mid, raw, W, 27, 3, 27 * W[ord('0')])['findings']]
+        self.assertEqual(findings, [])
+        message = next(raw for ctx, mid, raw in entries if ctx == 'MsgAlderwatchAjaApproved002')
+        self.assertEqual(message, r"Can you blame them?\nThey've lost everything.{end_wait}")
+
     def test_native_spacing_model_excludes_dynamic_controls(self):
         W, _ = textbox.font(ROOT)
         r = textbox.analyse('X', 1, r'{actor_name:0} is here.{end_wait}', W, 27, 3, 189)

@@ -3,6 +3,7 @@
 // Part of battle_anim.c.
 
 #include "../battle_anim_internal.h"
+#include "enemy_ids.h"
 
 /// Sparks swirl around a point that travels from the user to the goal and
 /// gather into a Djinni, which sways for 16 frames and bursts into motes.
@@ -1027,6 +1028,11 @@ void BattleAnim_SetApproachMotion(s32 id, s32 targetId, s32 frames) {
   s32 stepZ = dz >> 8;
   s32 speed;
 
+  /* Reuse Aja's camera-relative foreground placement for stock rushes. */
+  if (Unit_GetFar(id)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
+    BattleMotion_ApproachTargetFar(id, targetId, frames, 0);
+    return;
+  }
   speed = Iwram_Sqrt(stepX * stepX + stepZ * stepZ);
   speed = (speed << 8) / frames;
   actor->acceleration = speed;
