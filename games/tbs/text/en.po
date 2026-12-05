@@ -69207,7 +69207,7 @@ msgstr "I have seen enough of\nthis place. Do not concern\nyourself with my affa
 
 msgctxt "MsgWeyardAltinFloodGuard"
 msgid "12300"
-msgstr "A Calamar is hiding\nbehind the water beast.\nFreeze the puddle first{page_break}or face both together.\nFight them now?{end_wait}"
+msgstr "A Calamar is hiding\nbehind the water beast.{page_break}Freeze the puddle first,\nor fight both now?{end_wait}"
 
 msgctxt "MsgWeyardSurveyBootsFull"
 msgid "12301"
