@@ -2,21 +2,21 @@
   "id": "survey",
   "name": "Kalay Survey Cavern",
   "group": "Dungeons",
-  "tracker_known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.",
-  "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.",
+  "tracker_known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.",
+  "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards.",
   "purpose": "Abandoned survey operation and ancient guardian site.",
   "player_objective": "Explore the rooms, operate the winch, confront the guardian, report findings and return tools.",
-  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
-  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
-  "exits": "OPEN: not yet recorded; fill from the location source and design review",
-  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
-  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
-  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
-  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
-  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "why_the_party_visits": "Optional Kalay survey route; the abandoned crew and stone guardian provide a concrete investigation. The downstream record connects to Heart only if the relevant tunnel search was witnessed.",
+  "entrances": "Kalay Tunnel Entrance exit 3 to Survey Cavern Entrance 1; reciprocal entrance 3 on return. Internal route: Entrance, Flooded, Excavation, Ancient, Sanctuary.",
+  "exits": "South returns through each previous room to Kalay Tunnel Entrance; north progresses to next room. Sanctuary return is to Ancient. Ancient entrance 3 is the optional alcove battle return; Sanctuary entrance 3 is the guardian victory return.",
+  "required_progression": "Release then operate excavation winch; examine downstream notice; explore Ancient and Sanctuary. Optional alcove and main guardian independently gated; report guardian defeat to Kalay watch to return the worker.",
+  "quest_and_puzzle_dependencies": "Winch release and open flags; warning, guardian defeat and report are independently tracked. Crew tools may be recovered before reporting; handover requires worker return. Alcove battle requires exact three defeats at its return.",
+  "npc_interactions": "Excavation supply crate, cart, notice and worker; worker appears after report and has state-dependent Mind Read; Ancient warning sign; Sanctuary stone statue. Kalay soldier receives guardian report.",
+  "encounters": "Sanctuary Golem and optional Ancient alcove formation 401; optional battle does not gate Sanctuary. No balance change in Pass380.",
+  "rewards": "Excavation cache Psy Crystal, main Sanctuary Water of Life, Ancient alcove Silt Boots then Psy Crystal; each distinct flag. Worker handover 40 coins. Pass380 native one-free-slot diagnostic obtained boots, then left crystal unclaimed on repeat.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
-  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
-  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "narrative_connections": "Abandoned crew, Kalay watch and downstream tunnel report; conditional connection to Heart preserves knowledge boundaries.",
+  "persistence": "OPEN: Pass376 early tools/reward isolated diagnostics; Pass380 one-slot alcove reward passed, but complete dungeon route and natural save/reload remain pending.",
   "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
   "native_tests": [
     {
@@ -30,6 +30,12 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass380 alcove post-victory one-free-slot, reward and repeat",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-alcove-one-slot/report.json, exact candidate hash; actual inventory counts; not battle-to-reward or natural"
     }
   ],
   "visual_findings": [

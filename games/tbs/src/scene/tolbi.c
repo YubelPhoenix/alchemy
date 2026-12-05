@@ -622,11 +622,24 @@ static void Tolbi_SarahRouteRelay(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
 }
 
+/* Lamakan's second trail can be recovered after Sarah leaves Kalay.
+ * Deliver the same evidence in Tolbi, before her list or sparring choices;
+ * the Lalivero follow-up still reflects an investigation conducted earlier. */
+static void Tolbi_SarahUpperTrace(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) ||
+      !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) return;
+  SARAH_ISAAC_SAYS(MsgWeyardSarahUpperTrace);
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahUpperTraceReply);
+  GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
+}
+
 /// Sarah in Tolbi, her third fight (stage 2, level 21): a battle Isaac can
 /// pick or leave. A defeat comes back here and she waits.
 static void Tolbi_TalkToSarah(void) {
   Event_Start();
   Tolbi_SarahRouteRelay();
+  Tolbi_SarahUpperTrace();
   if (Tolbi_SarahListFollowup()) {
     Event_End();
     return;

@@ -33,14 +33,14 @@ static void SurveyAncient_AlcoveReturn(void) {
 static void SurveyAncient_Alcove(void) {
   s16 oldSpecial, oldMusic;
   if (GameFlag_Get(FLAG_SURVEY_ALCOVE_CLEARED)) {
-    if (!GameFlag_Get(FLAG_SURVEY_ALCOVE_REWARD)) {
-      if (PartyInventory_Add(ITEM_PSY_CRYSTAL) == -1) FieldMessage_Show(MsgWeyardSurveyAlcoveFull,1);
-      else { GameFlag_Set(FLAG_SURVEY_ALCOVE_REWARD); FieldMessage_Show(MsgWeyardSurveyAlcoveReward,1); }
-    } else if (!GameFlag_Get(FLAG_SURVEY_ALCOVE_BOOTS)) {
-      /* Separate reward and flag: older clears remain eligible, and a full
-       * inventory cannot consume either reward. Preserve the Psy Crystal. */
+    /* Offer the lasting equipment before the consumable, but preserve both
+     * independent flags and all legacy claims. A full bag loses neither. */
+    if (!GameFlag_Get(FLAG_SURVEY_ALCOVE_BOOTS)) {
       if (PartyInventory_Add(ITEM_SILT_BOOTS) == -1) FieldMessage_Show(MsgWeyardSurveyBootsFull,1);
       else { GameFlag_Set(FLAG_SURVEY_ALCOVE_BOOTS); FieldMessage_Show(MsgWeyardSurveyBootsReward,1); }
+    } else if (!GameFlag_Get(FLAG_SURVEY_ALCOVE_REWARD)) {
+      if (PartyInventory_Add(ITEM_PSY_CRYSTAL) == -1) FieldMessage_Show(MsgWeyardSurveyAlcoveFull,1);
+      else { GameFlag_Set(FLAG_SURVEY_ALCOVE_REWARD); FieldMessage_Show(MsgWeyardSurveyAlcoveReward,1); }
     } else FieldMessage_Show(MsgWeyardSurveyAlcoveQuiet,1);
     return;
   }

@@ -1,5 +1,5 @@
 {
-  "checkpoint": 379,
+  "checkpoint": 380,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -216,10 +216,10 @@
       "id": "survey",
       "group": "Dungeons",
       "name": "Kalay Survey Cavern",
-      "last_known_pass": 376,
+      "last_known_pass": 380,
       "evidence_level": "diagnostic",
-      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.",
-      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.",
+      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.",
+      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -282,8 +282,8 @@
       "name": "Ossuary",
       "last_known_pass": 367,
       "evidence_level": "diagnostic",
-      "known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.",
-      "next": "Continuous battle-to-reward, architecture, puzzles, graphics audit and persistence",
+      "known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.",
+      "next": "Continuous battle-to-reward, architecture, puzzles, graphics audit and persistence; use a deliberate battle strategy or longer controlled run; inspect surviving Lich HP, then actual reward and save/reload.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -470,10 +470,10 @@
       "id": "sarah",
       "group": "Characters",
       "name": "Sarah",
-      "last_known_pass": 368,
-      "evidence_level": "host",
-      "known": "Mogall report in Kalay/Tolbi/Lalivero; separate dock investigation retained",
-      "next": "Native independent leads, Sheba concern, sparring and consequences",
+      "last_known_pass": 380,
+      "evidence_level": "diagnostic",
+      "known": "Mogall report in Kalay/Tolbi/Lalivero; separate dock investigation retained; Pass380: existing Lamakan upper-trace exchange now available at Tolbi before list followup or spar, using shared flag across Kalay/Tolbi. Eight host flag combinations tested; diagnostic native Tolbi encounter set shared flag with spar unset. No new dialogue or later Lalivero playthrough claim.",
+      "next": "Native independent leads, Sheba concern, sparring and consequences; verify full Tolbi-to-Lalivero strap followup, including delayed clues and optional spar.",
       "status": "open"
     },
     {
@@ -620,9 +620,9 @@
       "id": "tolbi",
       "group": "Mandatory campaign",
       "name": "Tolbi and Colosso",
-      "last_known_pass": 368,
+      "last_known_pass": 380,
       "evidence_level": "diagnostic",
-      "known": "Two witness rumor resolution tested after Colosso",
+      "known": "Two witness rumor resolution tested after Colosso; Pass380: northern Lamakan evidence report available at existing Sarah meeting before any list followup early-return; diagnostic native report verified.",
       "next": "Pre-Colosso, reverse order, Ash Jenna false lead, Sarah separation, persistence",
       "status": "open"
     },
@@ -700,10 +700,10 @@
       "id": "gear",
       "group": "Combat and progression",
       "name": "Equipment and rewards",
-      "last_known_pass": 374,
+      "last_known_pass": 380,
       "evidence_level": "diagnostic",
-      "known": "Spirit Armlet isolated reward; other equipment candidates; Pass373: Gaol vest reward access no longer depends on consumable reward; one-slot host coverage; no stat changes; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: native reload confirmed one Warded Vest and one Vial and both reward flags persisted from Pass373 cartridge save. No equipment stat changes.",
-      "next": "Audit placement, stat curves and access; verify Gaol one-slot/full-bag natively; new meaningful rewards.",
+      "known": "Spirit Armlet isolated reward; other equipment candidates; Pass373: Gaol vest reward access no longer depends on consumable reward; one-slot host coverage; no stat changes; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: native reload confirmed one Warded Vest and one Vial and both reward flags persisted from Pass373 cartridge save. No equipment stat changes.; Pass380: Survey Silt Boots offered before Psy Crystal; no stat changes, one-slot native test verified priority, separate rewards/legacy claims preserved.",
+      "next": "Audit placement, stat curves and access; verify Gaol one-slot/full-bag natively; new meaningful rewards.; survey full battle-to-reward and persistence.",
       "status": "open"
     },
     {
@@ -762,7 +762,7 @@
       "name": "Native QA / tools",
       "last_known_pass": 376,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.",
       "next": "Final integration; natural campaigns; remaining Altmiller, Parish, Suhalla, Gaol, Waystation and Ossuary routes; Survey full route.",
       "status": "open"
     },
@@ -923,6 +923,16 @@
       "entries": [
         "lamakan",
         "altmiller"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 380,
+      "entries": [
+        "survey",
+        "gear",
+        "sarah",
+        "tolbi"
       ],
       "substantive": true
     }

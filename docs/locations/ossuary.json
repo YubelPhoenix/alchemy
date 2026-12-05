@@ -2,21 +2,21 @@
   "id": "ossuary",
   "name": "Ossuary",
   "group": "Dungeons",
-  "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested",
-  "tracker_next": "Continuous battle-to-reward, architecture, puzzles, graphics audit and persistence",
+  "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.",
+  "tracker_next": "Continuous battle-to-reward, architecture, puzzles, graphics audit and persistence; use a deliberate battle strategy or longer controlled run; inspect surviving Lich HP, then actual reward and save/reload.",
   "purpose": "Burial chambers linked to the forgotten gaol.",
   "player_objective": "Investigate inscriptions/register, defeat guardian and recover the Spirit Armlet.",
-  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
-  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
-  "exits": "OPEN: not yet recorded; fill from the location source and design review",
-  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
-  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
-  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
-  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
-  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "why_the_party_visits": "The Forgotten Gaol archive identifies an unnamed burial site, supporting Blackmere’s civic account investigation.",
+  "entrances": "World map cave becomes available after FLAG_GAOL_ARCHIVE_READ. Gallery entry 1; Gallery exit 1 to Vault entry 1. Vault battle returns to entry 2.",
+  "exits": "Vault exit 1 to Gallery entry 2; Gallery exit 2 to WorldMap WORLD_MAP_FROM_OSSUARY.",
+  "required_progression": "Read west and east stones in gallery; examine vault register; optional guardian challenge requires both inscriptions plus register. Memorial offering separately requires both inscriptions and player consent.",
+  "quest_and_puzzle_dependencies": "Archive read enables site. West/east flags and register flag independently recorded. Guardian clear only exact three defeated with pending flag and entrance 2; rewards independently retryable. Blackmere witness account can incorporate both inscriptions.",
+  "npc_interactions": "No resident actors in these two rooms; environmental inscriptions, register, memorial and disturbed stone. Blackmere witness provides later account exchange.",
+  "encounters": "Formation 405 Ossuary Guardian; three enemies. Decline permitted, exact count victory required; no battle-stat edits.",
+  "rewards": "Optional Water of Life from memorial with consent; Spirit Armlet after guardian victory, separate persistent flag and retry on full inventory.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
-  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
-  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "narrative_connections": "Unrecorded names and checkpoint restrictions in Blackmere/Gaol investigation; do not identify families or invent identities.",
+  "persistence": "OPEN: isolated reward evidence and earlier Claude victory; complete archive-to-visit-to-battle-to-report, save/reload pending.",
   "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
   "native_tests": [
     {
@@ -30,6 +30,18 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass380 field guardian-to-armlet attempt, original fixture",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "field-ossuary-battle-to-armlet/report.json; wrong menu, never entered battle"
+    },
+    {
+      "test": "Pass380 field guardian-to-armlet retry, corrected approach",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "field-ossuary-approach-retry/report.json; formation 405, HP 56/56/900, battle timed out after 80 s, no return/reward verification"
     }
   ],
   "visual_findings": [
