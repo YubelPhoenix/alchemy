@@ -4,7 +4,7 @@ from test_pass295_continuity import ROOT,SC,section,run_c
 from test_pass358_mournhollow import reachable,adjacent,viewer
 class Pass362(unittest.TestCase):
  def test_quest_transactions(self):
-  code=section('gaol.c','static void ParishKeeper(void) {','static const struct SceneEntrance parishEntrances')+section('altin.c','static void Altin_RemnantsSupplies(void) {','static void Altin_TalkToRecoveredMiner(void) {')
+  code=section('gaol.c','static void ParishKeeper(void) {','static void parishMenderHomeTalk(void) {')+section('altin.c','static void Altin_RemnantsSupplies(void) {','static void Altin_TalkToRecoveredMiner(void) {')
   ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+)',code)))
   run_c('''#include <assert.h>
 #include <string.h>

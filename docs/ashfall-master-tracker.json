@@ -1,5 +1,5 @@
 {
-  "checkpoint": 373,
+  "checkpoint": 374,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -152,10 +152,10 @@
       "id": "parish",
       "group": "Settlements",
       "name": "Forsaken Parish",
-      "last_known_pass": 366,
+      "last_known_pass": 374,
       "evidence_level": "diagnostic",
-      "known": "Hall, two homes, orchard, memorial; three roundtrips and hearing tested",
-      "next": "Remaining two doors, inhabitants, full quest, Mind Read, public access, collision",
+      "known": "Hall, two homes, orchard, memorial; three roundtrips and hearing tested; Pass374: both remaining southern residences connected, scenes 253/254, map rows 238/239; furnished native room layouts, hearing-dependent ordinary dialogue and Mind Read scripts; both diagnostic roundtrips and NPC approaches/talk passed (mender pre-hearing, pantry post-hearing).",
+      "next": "Full natural hearing progression, both dialogue branches and Mind Read natively, complete exterior/interior collision and architecture review; public access remains disabled.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -248,10 +248,10 @@
       "id": "gaol",
       "group": "Dungeons",
       "name": "Forgotten Gaol",
-      "last_known_pass": 373,
+      "last_known_pass": 374,
       "evidence_level": "diagnostic",
-      "known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370; Pass373: Warded Vest is independently retryable and prioritized with one free slot after register + physical evidence; host tested and compiled; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload",
-      "next": "Native full-bag/one-slot, full intake-to-register-to-report route, decline, Mind Read and save persistence; architecture and environmental review",
+      "known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370; Pass373: Warded Vest is independently retryable and prioritized with one free slot after register + physical evidence; host tested and compiled; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: real cartridge save produced by Pass373 reward test reloaded natively on new candidate; both reward flags and one Vest/one Vial persisted.",
+      "next": "Native full-bag/one-slot, full intake-to-register-to-report route, decline, Mind Read, continuous natural quest persistence; architecture and environmental review.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -630,10 +630,10 @@
       "id": "altmiller",
       "group": "Mandatory campaign",
       "name": "Altmiller Cave",
-      "last_known_pass": 367,
+      "last_known_pass": 374,
       "evidence_level": "diagnostic",
-      "known": "Open/closed wall and old-save restore tested",
-      "next": "Natural rock puzzle, new gameplay, Babi rescue and save/reload",
+      "known": "Open/closed wall and old-save restore tested; Pass374: activation clue after blue rock, wrong activation feedback, solved state cannot be rotated again. Existing match-reflection-match and wall persistence preserved. Native diagnostic blue interaction reached phase 1; red approach succeeded but dialogue handling timed out, so full puzzle remains unverified.",
+      "next": "Finish native rock puzzle, wrong sequence and solved reinteraction, Babi rescue and save/reload; substantial mandatory gameplay still needed.",
       "status": "open"
     },
     {
@@ -700,10 +700,10 @@
       "id": "gear",
       "group": "Combat and progression",
       "name": "Equipment and rewards",
-      "last_known_pass": 373,
+      "last_known_pass": 374,
       "evidence_level": "diagnostic",
-      "known": "Spirit Armlet isolated reward; other equipment candidates; Pass373: Gaol vest reward access no longer depends on consumable reward; one-slot host coverage; no stat changes; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload",
-      "next": "Audit placement, stat curves and actual access; verify Gaol one-slot and other rewards natively; new meaningful rewards",
+      "known": "Spirit Armlet isolated reward; other equipment candidates; Pass373: Gaol vest reward access no longer depends on consumable reward; one-slot host coverage; no stat changes; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: native reload confirmed one Warded Vest and one Vial and both reward flags persisted from Pass373 cartridge save. No equipment stat changes.",
+      "next": "Audit placement, stat curves and access; verify Gaol one-slot/full-bag natively; new meaningful rewards.",
       "status": "open"
     },
     {
@@ -720,10 +720,10 @@
       "id": "architecture",
       "group": "Presentation",
       "name": "Architecture and collision",
-      "last_known_pass": 371,
-      "evidence_level": "source",
-      "known": "Aqueduct visual corrections, native asset animation and explicit shape row; all original locations subject to 5-category quality gate",
-      "next": "Review each location against complete architecture, asset animation, collision, decorative completeness and user approval",
+      "last_known_pass": 374,
+      "evidence_level": "diagnostic",
+      "known": "Aqueduct visual corrections, native asset animation and explicit shape row; all original locations subject to 5-category quality gate; Pass374: Parish remaining two houses use distinct furnished native room crops with original light/blend and animation data; both native entrance/exit roundtrips passed.",
+      "next": "Review every location against all five quality gates, full collision, visual acceptance and access; no location accepted.",
       "status": "open"
     },
     {
@@ -750,20 +750,20 @@
       "id": "dialogue",
       "group": "Presentation",
       "name": "Dialogue presentation",
-      "last_known_pass": 373,
-      "evidence_level": "build",
-      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits",
-      "next": "Native font, pagination, speaker portraits and voices across campaign including new Lalivero exchange",
+      "last_known_pass": 374,
+      "evidence_level": "diagnostic",
+      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.",
+      "next": "Native font, pagination, portraits and voices across campaign; verify both hearing states and Mind Read; Altmiller dialogue and full sequence.",
       "status": "open"
     },
     {
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 373,
+      "last_known_pass": 374,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.",
-      "next": "Full natural playthrough, save compatibility and collision; native new Suhalla/Gaol code and Waystation allocation choices",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.",
+      "next": "Full natural playthrough, save compatibility and collision; native new Suhalla code, Gaol one-slot and complete archive route; Waystation allocation choices; finish Altmiller and Parish.",
       "status": "open"
     },
     {

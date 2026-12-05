@@ -754,6 +754,12 @@ static void AltmillerCave_TurnRock(s32 rock) {
 
   Event_Start();
   Field_EndBusyAndReveal();
+  // The wall is already open; do not spin or reset the completed mechanism.
+  if (ROCK_PUZZLE->state == PUZZLE_SOLVED) {
+    Message_ShowCentered(MsgWeyardAltmillerAlreadyOpen, 1);
+    Event_End();
+    return;
+  }
   Event_SetMessageId(MsgAltmillerRotatedRock);
   Event_ShowMessage(ACTOR_FIRST_ROCK, 0);
   Event_End();
@@ -777,6 +783,9 @@ static void AltmillerCave_TurnRock(s32 rock) {
     if (rock == ACTOR_BLUE_ROCK) {
       state = PUZZLE_LEFT_ROCK_TURNED;
       Event_PlaySong(SE_CHIME);
+      Event_Start();
+      Message_ShowCentered(MsgWeyardAltmillerFirstRock, 1);
+      Event_End();
     } else {
       Event_PlaySong(SE_MENU_ERROR);
     }
@@ -810,6 +819,9 @@ static void AltmillerCave_TurnRock(s32 rock) {
     } else {
       Event_PlaySong(SE_MENU_ERROR);
       state = PUZZLE_START;
+      Event_Start();
+      Message_ShowCentered(MsgWeyardAltmillerActivationRetry, 1);
+      Event_End();
     }
   } else if (state == PUZZLE_LIGHTS_SHOWN) {
     if (rock != AltmillerCave_ResponseRock(gSceneLocalState[0], chosenLight)) {

@@ -602,6 +602,8 @@ extern char SceneId_Veilrest;
 extern char SceneId_VeilrestInfirmary;
 extern char SceneId_ParishReaderHome;
 extern char SceneId_ParishShelter;
+extern char SceneId_ParishPantry;
+extern char SceneId_ParishMenderHome;
 extern char SceneId_AqueductGallery;
 extern char SceneId_AqueductRegulator;
 extern char SceneId_OssuaryVault;

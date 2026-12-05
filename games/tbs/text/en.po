@@ -69900,3 +69900,39 @@ msgstr "Bandages cannot undo\nwhat happened to them.\nYou know that, Isaac.{end_
 msgctxt "MsgWeyardAshClothResolve"
 msgid "12473"
 msgstr "No. But the men who\nwere hurt are alive.\nThey still need us.{end_wait}"
+
+msgctxt "MsgWeyardParishMenderHomeBefore"
+msgid "12474"
+msgstr "I mend coats for those\nturned away at the hall.\nCold does not heed seals.{end_wait}"
+
+msgctxt "MsgWeyardParishMenderHomeAfter"
+msgid "12475"
+msgstr "The hall has opened again.\nI can send the children\nthere to keep warm.{end_wait}"
+
+msgctxt "MsgWeyardParishMenderHomeMind"
+msgid "12476"
+msgstr "My fingers ache at night.\nBut the coats must be\nready before the frost.{end_wait}"
+
+msgctxt "MsgWeyardParishPantryBefore"
+msgid "12477"
+msgstr "The officers count sacks.\nI count mouths. We never\nseem to agree.{end_wait}"
+
+msgctxt "MsgWeyardParishPantryAfter"
+msgid "12478"
+msgstr "The keeper said to bring\nfood for anyone in need.\nI can stop hiding it now.{end_wait}"
+
+msgctxt "MsgWeyardParishPantryMind"
+msgid "12479"
+msgstr "I set aside a little grain\nfor those without a seal.{end_wait}"
+
+msgctxt "MsgWeyardAltmillerAlreadyOpen"
+msgid "12480"
+msgstr "The wall has opened.\nThe rocks are still.{end_wait}"
+
+msgctxt "MsgWeyardAltmillerFirstRock"
+msgid "12481"
+msgstr "A light stirs to the right.\nTurn the red rock next.{end_wait}"
+
+msgctxt "MsgWeyardAltmillerActivationRetry"
+msgid "12482"
+msgstr "The light has faded.\nStart with the blue rock.{end_wait}"
