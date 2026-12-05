@@ -155,7 +155,11 @@ class Run:
             # it until Scene_TalkToActor returns. FieldWork static asserts pin 0x178.
             talk = int.from_bytes(g.read(fw + 0x178, 2), 'little') if 0x02000000 <= fw < 0x02040000 else 0
             flags = s.read_flags_halted(flag_ids) if flag_ids else {}
-            return dict(flags=flags, scene=int.from_bytes(g.read(sb + 448, 2), 'little'), frame=int.from_bytes(g.read(s.sym['gFrameCount'], 4), 'little') if 'gFrameCount' in s.sym else None, x=x / 65536, y=y / 65536, z=z / 65536, facing=facing, coins=int.from_bytes(g.read(sb + 16, 4), 'little'), hpMax=hpm, ppMax=ppm, hp=hp, pp=pp, talk_actor=talk & 0xfff if talk & 0x1000 else None, voice_sound=active_field_voice(g, s.sym, fw) if s.voice_layout_en and talk & 0x1000 else None, _flag=lambda n: s.flag(n))
+            # SaveBlock.sceneId/entrance at 0x1c0/0x1c2, sequenceResult
+            # at 0x236 (between pendingDjinni and encounterSteps).
+            scene, entrance = struct.unpack('<Hh', g.read(sb + 0x1c0, 4))
+            sequence_result = struct.unpack('<h', g.read(sb + 0x236, 2))[0]
+            return dict(flags=flags, scene=scene, entrance=entrance, sequence_result=sequence_result, frame=int.from_bytes(g.read(s.sym['gFrameCount'], 4), 'little') if 'gFrameCount' in s.sym else None, x=x / 65536, y=y / 65536, z=z / 65536, facing=facing, coins=int.from_bytes(g.read(sb + 16, 4), 'little'), hpMax=hpm, ppMax=ppm, hp=hp, pp=pp, talk_actor=talk & 0xfff if talk & 0x1000 else None, voice_sound=active_field_voice(g, s.sym, fw) if s.voice_layout_en and talk & 0x1000 else None, _flag=lambda n: s.flag(n))
         finally: g.resume()
     def altmiller_rock_state(s):
         """Three read-only puzzle bytes, valid only in Draught scene."""
@@ -233,6 +237,8 @@ class Run:
         for k, v in c.items():
             if k == 'scene':
                 if st['scene'] != s.scene_id(v): bad.append(f'scene {st["scene"]} != {v}({s.scene_id(v)})')
+            elif k in ('entrance', 'sequence_result'):
+                if st.get(k) != v: bad.append(f'{k}={st.get(k)} != {v}')
             elif k in ('coins', 'x', 'z'):
                 a = st[k]
                 lo, hi = (v['min'], v['max']) if isinstance(v, dict) else (v, v)

@@ -240,3 +240,13 @@ class ActorPositionCondition(unittest.TestCase):
         with self.assertRaisesRegex(Fail,'absent or invalid'):r.actor_xz(10)
         self.assertFalse(r.g.halted)
         with self.assertRaises(Fail):r.actor_xz(66)
+
+class BattleReturnCondition(unittest.TestCase):
+    def test_exact_return(self):
+        run = object.__new__(Run)
+        state = {'scene': 86, 'entrance': 97, 'sequence_result': 2}
+        want = {'scene': 86, 'entrance': 97, 'sequence_result': 2}
+        self.assertEqual(run.check(want, state), [])
+        for field, value in [('scene', 510), ('entrance', 99), ('sequence_result', -1), ('sequence_result', 1)]:
+            self.assertTrue(run.check(want, dict(state, **{field:value})))
+        self.assertTrue(run.check(want, {'scene': 86}))

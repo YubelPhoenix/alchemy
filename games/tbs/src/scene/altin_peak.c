@@ -173,9 +173,18 @@ static void AltinPeak_ChallengeRemnants(void) {
   s16 oldSpecial, oldMusic;
   if (!AltinPeak_RemnantsActive() || gFieldWork->encounter ||
       gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  /* This custom chest interaction supplies its own result. Suppress the
+   * generic empty-chest line without setting the Lifting Gem flag. */
+  GameFlag_Clear(FLAG_NOTHING_HAPPENS);
   Event_Start();
   Event_SetMessageId(MsgWeyardAltinRemnantsChallenge);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAltinRemnantsChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_End();
+    return;
+  }
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ALTIN_REMNANTS, 0);

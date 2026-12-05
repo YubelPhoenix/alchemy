@@ -66106,7 +66106,7 @@ msgstr "If you come across a\nVial, we could use one.\nFor the next accident.{en
 
 msgctxt "MsgWeyardAltinMedicineAsk"
 msgid "11606"
-msgstr "Would you spare a Vial\nfor our medicine chest?{end_wait}"
+msgstr "Would you spare a Vial\nfor our medicine chest?{end_now}"
 
 
 msgctxt "MsgWeyardAltinMedicineThanks"
@@ -69181,7 +69181,7 @@ msgstr "It showed roads I knew.\nNone of them led here.\nThat is all you need.{e
 
 msgctxt "MsgWeyardAltinFloodGuard"
 msgid "12300"
-msgstr "A Calamar is hiding\nbehind the water beast.{page_break}Freeze the puddle first,\nor fight both now?{end_wait}"
+msgstr "A Calamar is hiding\nbehind the water beast.{page_break}Frost on the puddle may\ncut it off. Fight both\ncreatures now?{end_now}"
 
 msgctxt "MsgWeyardSurveyBootsFull"
 msgid "12301"
@@ -70140,3 +70140,7 @@ msgstr "Check the large home\nsoutheast of the memorial.{end_wait}"
 msgctxt "MsgWeyardMournhollowMissingProvisioner"
 msgid "12539"
 msgstr "Check the provisioner\nin the northeast.{end_wait}"
+
+msgctxt "MsgWeyardAltinRemnantsChoice"
+msgid "12540"
+msgstr "Challenge the guardians\nnow?{end_now}"
