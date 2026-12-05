@@ -52,7 +52,7 @@
     "start": {"scene": "SceneId_Alderwatch", "entrance": 1, "flags": ["0x96f", "0x89f", "0x8e2", "0xa11"], "coins": 100},
     "npcs": {
       "gate_relief": {"scene": "SceneId_Alderwatch", "stand": [280, 544], "face": "DOWN"},
-      "gate_watch": {"scene": "SceneId_Alderwatch", "stand": [360, 544], "face": "DOWN"}
+      "gate_watch": {"scene": "SceneId_Alderwatch", "stand": [360, 550], "face": "DOWN"}
     },
     "mind_read_shortcut": "0x88d",
     "items_not_held": ["ITEM_SMOKE_BOMB"],
