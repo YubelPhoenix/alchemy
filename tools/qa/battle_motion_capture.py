@@ -378,19 +378,28 @@ def main():
             shots = out / f'inputs-round{rnd + 1:02d}'; shots.mkdir(exist_ok=True)
             defend_all(s, log, shots if HEADLESS else None)
             st.arm()
-            trace, imgs, quiet, still, prev = [], [], 0, 0, None
+            trace, imgs, quiet, still, prev, held = [], [], 0, 0, None, 0
             for n in range(a.max_round_frames):
                 st.step(); state = rd.state()
                 if state is None: continue
                 img = s.frame(); trace.append(state); imgs.append(img)
-                if n > 30 and menu_up(img): break
+                if n > 30 and menu_up(img) and not held: break
                 quiet = 0 if busy(state) else quiet + 1
                 # Nothing at all changes (a message waits for A while the enemy holds a pose): same picture of
                 # the enemy and party for 240 frames.
                 sig = json.dumps([state['enemy'], [(p.get('x'), p.get('z'), p.get('pose'), p.get('frame')) for p in state['party']]], sort_keys=True)
                 still = still + 1 if sig == prev else 0; prev = sig
-                if quiet > 300 or (HEADLESS and still > 240):   # a message waiting for A
-                    st.disarm(); s.press('A', 0.5); st.arm(); quiet = still = 0
+                if HEADLESS and held:                           # keep recording while A is down
+                    held -= 1
+                    if held == 0: s._cmd('keys 0')
+                elif quiet > 300 or (HEADLESS and still > 240):  # a message waiting for A
+                    if HEADLESS:
+                        # Hold A for 8 frames through the stepper, so every frame after it (the enemy's walk
+                        # back to its spot happens here) is traced; s.press would run them unrecorded.
+                        s._cmd('keys 1'); held = 8
+                    else:
+                        st.disarm(); s.press('A', 0.5); st.arm()
+                    quiet = still = 0
                     log.append(f'round {rnd + 1}: A for a waiting message at frame {n}')
             st.disarm()
             for k, (lo, hi) in enumerate(segments(trace)):

@@ -85,6 +85,8 @@ jobs:
           make bootstrap CARGO=false
           make -j2 tbs-en CARGO=false
           test -s out/tbs-en/tbs-en.gba
+      - name: Main-image bank headroom (battle bank rom_main_07 is nearly full)
+        run: python3 tools/ci/bank_headroom.py games/tbs/main.ld out/tbs-en/tbs-en.elf | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Independently decode linked dialogue
         run: |
           cc -std=c11 -O2 $(pkg-config --cflags libutf8proc) \
