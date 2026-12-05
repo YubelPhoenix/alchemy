@@ -46,7 +46,7 @@ return 0;}
 ''')
  def test_commander_request_and_public_report(self):
   req=section('venus_lighthouse.c','  // Confirm the battle request before displaying','  // Her bind:')
-  report=section('venus_lighthouse.c','  // Only a public warning can be raised here','  Event_SetMessageId(MsgDarkMystery12);')
+  report=section('venus_lighthouse.c','  // Only a public warning can be raised here','  // Give the player agency over sharing')
   approach=section('venus_lighthouse.c','static void VenusLighthouse_TalkToMysteryLeader(void) {','/// Back from the "???" battle')
   self.assertLess(approach.index('gFieldWork->encounter != FORMATION_MYSTERY_CAMPAIGN'),approach.index('Party_RemoveMember(GARET);'))
   self.assertLess(approach.index('gFieldWork->encounter != FORMATION_MYSTERY_CAMPAIGN'),approach.index('GameFlag_Set(FLAG_DARK_MYSTERY_PENDING);'))

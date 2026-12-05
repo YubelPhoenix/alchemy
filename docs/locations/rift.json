@@ -2,8 +2,8 @@
   "id": "rift",
   "name": "Umbral Rift",
   "group": "Dungeons",
-  "tracker_known": "Established multiple rooms and protected Heart/??? scenes",
-  "tracker_next": "Full native route, anchor and optional ritual, no premature resolution",
+  "tracker_known": "Established multiple rooms and protected Heart/??? scenes; Pass384: new callback only for actual affirmative Venus disclosure. No other changes to rooms, anchor or optional ritual. Host branch verified.",
+  "tracker_next": "Full native route, anchor and optional ritual, no premature resolution; Verify native callback and full Rift route, anchor and optional ritual, no premature resolution.",
   "purpose": "Established optional ritual/anchor and protected Heart/??? narrative.",
   "player_objective": "Explore existing rooms and investigate anchors/ritual; complete route pending.",
   "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
@@ -30,6 +30,12 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass384 voluntary disclosure callback at Rift",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "Host branch test only; native pending."
     }
   ],
   "visual_findings": [

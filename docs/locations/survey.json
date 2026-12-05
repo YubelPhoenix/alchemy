@@ -2,8 +2,8 @@
   "id": "survey",
   "name": "Kalay Survey Cavern",
   "group": "Dungeons",
-  "tracker_known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.",
-  "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.",
+  "tracker_known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.; Pass384: 20-step winch crossing/return diagnostic passed on exact Pass383 ROM after correcting input; no geometry changed. New intake and downstream record comparison independent of previous quests; two separate 13-step diagnostic interactions passed on Pass384 candidate, each starting with other record read.",
+  "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.; Complete continuous release/open, record discovery, guard/report/reward and natural five-room run, alternate branches and save/reload.",
   "purpose": "Abandoned survey operation and ancient guardian site.",
   "player_objective": "Explore the rooms, operate the winch, confront the guardian, report findings and return tools.",
   "why_the_party_visits": "Optional Kalay survey route; the abandoned crew and stone guardian provide a concrete investigation. The downstream record connects to Heart only if the relevant tunnel search was witnessed.",
@@ -15,7 +15,7 @@
   "encounters": "Sanctuary Golem and optional Ancient alcove formation 401; optional battle does not gate Sanctuary. No balance change in Pass380.",
   "rewards": "Excavation cache Psy Crystal, main Sanctuary Water of Life, Ancient alcove Silt Boots then Psy Crystal; each distinct flag. Worker handover 40 coins. Pass380 native one-free-slot diagnostic obtained boots, then left crystal unclaimed on repeat.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
-  "narrative_connections": "Abandoned crew, Kalay watch and downstream tunnel report; conditional connection to Heart preserves knowledge boundaries.",
+  "narrative_connections": "Abandoned crew, Kalay watch and downstream tunnel report; conditional connection to Heart preserves knowledge boundaries. Pass384: two physical survey records can be compared after witnessing fragment transfer; voluntary evidence sharing with ??? does not reveal Heart’s return or fragment origin.",
   "persistence": "OPEN: Pass376 early tools/reward isolated diagnostics; Pass380 one-slot alcove reward passed, but complete dungeon route and natural save/reload remain pending.",
   "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
   "native_tests": [
@@ -42,6 +42,30 @@
       "kind": "diagnostic",
       "status": "failed",
       "evidence": "survey-winch-cross-and-return{,-final,-retry}/report.json; final retry failed walk_to tolerance at (344.0,315.8), before winch interaction; not evidence of broken mechanism."
+    },
+    {
+      "test": "Pass384 winch crossing and return (Pass383 ROM)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-winch-cross-and-return/report.json; diagnostic fixture, not natural completion."
+    },
+    {
+      "test": "Pass384 intake last comparison (Pass384 ROM)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-comparison-intake/report.json; diagnostic fixture, not natural completion."
+    },
+    {
+      "test": "Pass384 downstream last comparison (Pass384 ROM)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-comparison-drain/report.json; diagnostic fixture, not natural completion."
+    },
+    {
+      "test": "Pass384 continuous record acquisition, disclosure and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
     }
   ],
   "visual_findings": [

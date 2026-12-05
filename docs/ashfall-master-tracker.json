@@ -1,5 +1,5 @@
 {
-  "checkpoint": 383,
+  "checkpoint": 384,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -186,7 +186,7 @@
       "name": "Veilrest",
       "last_known_pass": 382,
       "evidence_level": "diagnostic",
-      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed; Pass382: eastern communal kitchen and guesthouse connected (maps 242/243, scenes 257/258, door triggers 5/6); all five exterior building entrances have destinations. Independent water request, borrowed bucket, central well, delivery and repeatable six-coin rest service, two residents with Mind Read. New flags 0xafa–0xafd. Corrected source-render metatile indices after visual inspection. Both door roundtrips passed on preceding art-corrected ROM; final 25-step diagnostic well-to-kitchen delivery and repeat passed with accepted/borrowed prerequisites. Full initial request/borrow/rest/save chain not run.",
+      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed; Pass382: eastern communal kitchen and guesthouse connected (maps 242/243, scenes 257/258, door triggers 5/6); all five exterior building entrances have destinations. Independent water request, borrowed bucket, central well, delivery and repeatable six-coin rest service, two residents with Mind Read. New flags 0xafa\u20130xafd. Corrected source-render metatile indices after visual inspection. Both door roundtrips passed on preceding art-corrected ROM; final 25-step diagnostic well-to-kitchen delivery and repeat passed with accepted/borrowed prerequisites. Full initial request/borrow/rest/save chain not run.",
       "next": "Full infirmary donation-to-reward, full bag, family conversation/Mind Read, kitchen refusal/accept, bucket borrow, well and delivery continuous chain, six-coin rest payment/healing and save/reload; complete architecture/collision, all native NPCs, natural arrival/return before concealed public access approval.",
       "status": "open",
       "quality_gate": {
@@ -216,10 +216,10 @@
       "id": "survey",
       "group": "Dungeons",
       "name": "Kalay Survey Cavern",
-      "last_known_pass": 380,
+      "last_known_pass": 384,
       "evidence_level": "diagnostic",
-      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.",
-      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.",
+      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.; Pass384: 20-step winch crossing/return diagnostic passed on exact Pass383 ROM after correcting input; no geometry changed. New intake and downstream record comparison independent of previous quests; two separate 13-step diagnostic interactions passed on Pass384 candidate, each starting with other record read.",
+      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.; Complete continuous release/open, record discovery, guard/report/reward and natural five-room run, alternate branches and save/reload.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -314,7 +314,7 @@
       "name": "Sunken Aqueduct",
       "last_known_pass": 377,
       "evidence_level": "diagnostic",
-      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.; Pass372 player-first proposal recorded in docs/ashfall-pass-372-aqueduct-design-review.md; no maps or code modified, no user acceptance; After Pass376 user explicitly rejected the exposed pipe, requested additional northern water sources, and relayed Claude’s assessment that the design was rushed and needs redoing. Revised design direction recorded; no implementation or approval. Pass377 implemented the authorized two-room redesign: removed pipes, four gallery and two regulator northern cascades, open stone bypasses and lower collector, entrance instruction, visible outlet state and six packed states. User considered it an improvement but asked for less chaos; follow-up reduced 121 graphic cells to quieter stone floors and limited grates, no collision changes. Earlier redesign native 74-step diagnostic route passed including reward, no duplicate and gallery scene return. Refined candidate built; six static terrain states reach expected controls, north doorway inaccessible until east drain. No acceptance or public access. Refined first rerun stopped at doorway before crossing (tol 5); corrected centre approach verified 77 completed steps including both room transitions, seven flags, one Vial, no duplicate; save menu assertion failed after real cartridge write, separate existing-save reload passed all flags and exact item count. Claude mechanism checker exact blob verified, 6 states/0 errors/33 explained warnings (three early locked entrance warnings and 30 picture-only gated channel changes). Reformatted entrance arrays to enable checker parsing. Four gallery native waterfall crops animate on pre-refinement ROM. Claude exact dialogue guard verified 6321 rows and two exact overrides on local source; no integration history imported.",
+      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.; Pass372 player-first proposal recorded in docs/ashfall-pass-372-aqueduct-design-review.md; no maps or code modified, no user acceptance; After Pass376 user explicitly rejected the exposed pipe, requested additional northern water sources, and relayed Claude\u2019s assessment that the design was rushed and needs redoing. Revised design direction recorded; no implementation or approval. Pass377 implemented the authorized two-room redesign: removed pipes, four gallery and two regulator northern cascades, open stone bypasses and lower collector, entrance instruction, visible outlet state and six packed states. User considered it an improvement but asked for less chaos; follow-up reduced 121 graphic cells to quieter stone floors and limited grates, no collision changes. Earlier redesign native 74-step diagnostic route passed including reward, no duplicate and gallery scene return. Refined candidate built; six static terrain states reach expected controls, north doorway inaccessible until east drain. No acceptance or public access. Refined first rerun stopped at doorway before crossing (tol 5); corrected centre approach verified 77 completed steps including both room transitions, seven flags, one Vial, no duplicate; save menu assertion failed after real cartridge write, separate existing-save reload passed all flags and exact item count. Claude mechanism checker exact blob verified, 6 states/0 errors/33 explained warnings (three early locked entrance warnings and 30 picture-only gated channel changes). Reformatted entrance arrays to enable checker parsing. Four gallery native waterfall crops animate on pre-refinement ROM. Claude exact dialogue guard verified 6321 rows and two exact overrides on local source; no integration history imported.",
       "next": "Review calmer visuals; choose meaningful final discovery/reward and encounter if appropriate; native capture regulator waterfalls and final gallery animations; natural campaign arrival/exit, full collision, full inventory and safe retreat; fix save menu assertion; integrate genuine Claude branch and reconcile manifest; keep public access disabled.",
       "status": "open",
       "quality_gate": {
@@ -346,7 +346,7 @@
       "name": "Buried Observatory",
       "last_known_pass": null,
       "evidence_level": "unverified",
-      "known": "Previously established design; current readiness not independently confirmed",
+      "known": "Previously established design; current readiness not independently confirmed; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.",
       "next": "Recover and inspect actual assets, implement/verify native progression",
       "status": "open",
       "quality_gate": {
@@ -378,7 +378,7 @@
       "name": "Hollow Roots",
       "last_known_pass": null,
       "evidence_level": "unverified",
-      "known": "Previously established assignment",
+      "known": "Previously established assignment; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.",
       "next": "Recover and inspect actual assets, native progression",
       "status": "open",
       "quality_gate": {
@@ -410,7 +410,7 @@
       "name": "Forbidden Sanctum",
       "last_known_pass": null,
       "evidence_level": "unverified",
-      "known": "Previously established assignment",
+      "known": "Previously established assignment; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.",
       "next": "Recover and inspect actual assets, native progression",
       "status": "open",
       "quality_gate": {
@@ -480,20 +480,20 @@
       "id": "heart",
       "group": "Characters",
       "name": "??? Heart",
-      "last_known_pass": null,
-      "evidence_level": "source",
-      "known": "Protected dialogue baseline; Matthew motive; commander relationship",
-      "next": "New compatible scenes, campaign variant progression, music and choreography verification",
+      "last_known_pass": 384,
+      "evidence_level": "host",
+      "known": "Protected dialogue baseline; Matthew motive; commander relationship; Pass384: field evidence callback in Suhalla requires witnessed private return and actual comparison; no disclosure of private visit to commander, no motive or protected dialogue changes. Exact-source host branch tests passed.",
+      "next": "New compatible scenes, campaign variant progression, music and choreography verification; Verify native callbacks, campaign fight and aftermath, further consequential scenes, music and choreography.",
       "status": "open"
     },
     {
       "id": "mystery",
       "group": "Characters",
       "name": "???",
-      "last_known_pass": null,
-      "evidence_level": "source",
-      "known": "Female concealed identity; future knowledge and control of Heart",
-      "next": "Preserve reveal, authority and Rift research; new compatible scenes and music QA",
+      "last_known_pass": 384,
+      "evidence_level": "host",
+      "known": "Female concealed identity; future knowledge and control of Heart; Pass384: player can disclose or withhold neutral comparative survey findings at Venus; only affirmative choice sets shared flag and enables later Rift callback. Host tests passed; protected exchange and combat unchanged.",
+      "next": "Preserve reveal, authority and Rift research; new compatible scenes and music QA; Verify native choice both outcomes, battle and later Rift consequence; continue research storyline without revealing identity.",
       "status": "open"
     },
     {
@@ -692,7 +692,7 @@
       "name": "Bosses and formations",
       "last_known_pass": 359,
       "evidence_level": "diagnostic",
-      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions",
+      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions; Pass384 read-only compiled combat export and separate exact-source commander survival/action-count regression; no balance changes or native fights; last substantive pass unchanged.",
       "next": "Reconcile main, rerun failures and assess normal-level strategies",
       "status": "open"
     },
@@ -752,7 +752,7 @@
       "name": "Dialogue presentation",
       "last_known_pass": 378,
       "evidence_level": "build",
-      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.; Pass375: 11 additive messages 12483–12493; 1295 covered messages/1586 pages, max width 27, zero violations; native conversation not tested.; Pass378: Full catalogue presentation inventory (12,494 entries; 7,619 measured plain messages). Corrected 14 width-limit messages by line reflow only, preserving exact words, pages, controls and 280 protected messages. 0 remaining measured plain policy-limit findings; 353 advisory messages remain; 1,521 special-control entries and native presentation need contextual review. Catalogue guard 6,321 rows and five exact overrides passed; compiled.",
+      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474\u201312482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.; Pass375: 11 additive messages 12483\u201312493; 1295 covered messages/1586 pages, max width 27, zero violations; native conversation not tested.; Pass378: Full catalogue presentation inventory (12,494 entries; 7,619 measured plain messages). Corrected 14 width-limit messages by line reflow only, preserving exact words, pages, controls and 280 protected messages. 0 remaining measured plain policy-limit findings; 353 advisory messages remain; 1,521 special-control entries and native presentation need contextual review. Catalogue guard 6,321 rows and five exact overrides passed; compiled.",
       "next": "Native font, pagination, portraits and voices across campaign; Parish hearing states and Mind Read; Veilrest conversations and reward; Kegare conditional aftermath; Altmiller full sequence.; review 353 advisory messages and special-control/voice/native presentation; no mass edits to approved wording.",
       "status": "open"
     },
@@ -760,10 +760,10 @@
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 383,
+      "last_known_pass": 384,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.; Pass381: added read-only actor-position assertion based on FieldWork.actors with pointer/ID validation. Venus two-way switching and Mercury partial boot verified in native diagnostic scenes.; Pass382: genuine Pass381 source and portable build restored; baseline ROM/ELF reproduced byte-for-byte; 437 host tests passed, eight skipped, four subtests. Native choice terminator regression exposed and corrected; final Goma retreat and Veilrest focused delivery passed, two earlier-candidate door roundtrips passed; failure preserved. All 244 linked map rows passed, 1464 refs, 509 unique assets. New rooms have unresolved collision heuristic candidates. Five scenario definitions added, full water/lodging not run.; Pass383: compiled candidate, 429 selected host tests passed, eight skipped, four subtests; 7710 story contracts, 280 protected messages. Corrected Mogall actor/search conflict, final 15-step splint diagnostic passed; previous Mogall and all Survey approach failures retained. No full-route acceptance.",
-      "next": "Complete remaining natural routes, battle-to-reward cases and genuine integration; retain prior failures. Full water/lodging, native choice acceptance, quest persistence, map traversal and dialogue/Mind Read remain. Retest Survey winch approach, verify Mogall full route and alternatives.",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.; Pass381: added read-only actor-position assertion based on FieldWork.actors with pointer/ID validation. Venus two-way switching and Mercury partial boot verified in native diagnostic scenes.; Pass382: genuine Pass381 source and portable build restored; baseline ROM/ELF reproduced byte-for-byte; 437 host tests passed, eight skipped, four subtests. Native choice terminator regression exposed and corrected; final Goma retreat and Veilrest focused delivery passed, two earlier-candidate door roundtrips passed; failure preserved. All 244 linked map rows passed, 1464 refs, 509 unique assets. New rooms have unresolved collision heuristic candidates. Five scenario definitions added, full water/lodging not run.; Pass383: compiled candidate, 429 selected host tests passed, eight skipped, four subtests; 7710 story contracts, 280 protected messages. Corrected Mogall actor/search conflict, final 15-step splint diagnostic passed; previous Mogall and all Survey approach failures retained. No full-route acceptance.; Pass384: three passing diagnostics across two exact candidates; winch prior ROM, two comparison interactions current ROM. New source builds; host test extraction fixes verified.",
+      "next": "Complete remaining natural routes, battle-to-reward cases and genuine integration; retain prior failures. Full water/lodging, native choice acceptance, quest persistence, map traversal and dialogue/Mind Read remain. Retest Survey winch approach, verify Mogall full route and alternatives.; Continuous natural progression and native choice, realistic battle tests, persistence, full integration and hardware checks remain.",
       "status": "open"
     },
     {
@@ -800,10 +800,10 @@
       "id": "rift",
       "group": "Dungeons",
       "name": "Umbral Rift",
-      "last_known_pass": null,
-      "evidence_level": "source",
-      "known": "Established multiple rooms and protected Heart/??? scenes",
-      "next": "Full native route, anchor and optional ritual, no premature resolution",
+      "last_known_pass": 384,
+      "evidence_level": "host",
+      "known": "Established multiple rooms and protected Heart/??? scenes; Pass384: new callback only for actual affirmative Venus disclosure. No other changes to rooms, anchor or optional ritual. Host branch verified.",
+      "next": "Full native route, anchor and optional ritual, no premature resolution; Verify native callback and full Rift route, anchor and optional ritual, no premature resolution.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -958,6 +958,17 @@
       "pass": 383,
       "entries": [
         "mogall",
+        "native"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 384,
+      "entries": [
+        "survey",
+        "heart",
+        "mystery",
+        "rift",
         "native"
       ],
       "substantive": true

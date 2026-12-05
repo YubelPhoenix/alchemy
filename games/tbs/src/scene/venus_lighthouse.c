@@ -2826,6 +2826,21 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
     Event_SetMessageId(MsgWeyardMysteryGateWarningReply);
     VenusLighthouse_MysterySays();
   }
+  // Give the player agency over sharing independent field evidence. The
+  // record says nothing about Heart's visit, and refusal never stalls the duel.
+  if (GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+    if (!GameFlag_Get(FLAG_WEYARD_SURVEY_EVIDENCE_SHARED)) {
+      Event_SetMessageId(MsgWeyardSurveyMysteryChoice);
+      Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        Event_SetMessageId(MsgWeyardSurveyMysteryEvidence);
+        VenusLighthouse_IsaacAnswers();
+        Event_SetMessageId(MsgWeyardSurveyMysteryReply);
+        VenusLighthouse_MysterySays();
+        GameFlag_Set(FLAG_WEYARD_SURVEY_EVIDENCE_SHARED);
+      }
+    }
+  }
   Event_SetMessageId(MsgDarkMystery12);
   VenusLighthouse_MysterySays();
   VenusLighthouse_IsaacAnswers();

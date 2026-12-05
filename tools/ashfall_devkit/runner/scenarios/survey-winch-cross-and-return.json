@@ -34,17 +34,9 @@
       }
     },
     {
-      "walk_to": [
-        344,
-        312
-      ],
-      "tol": 3,
-      "budget": 20
-    },
-    {
       "press": "UP",
-      "hold": 0.05,
-      "wait": 0.3
+      "hold": 0.18,
+      "wait": 0.4
     },
     {
       "expect": {

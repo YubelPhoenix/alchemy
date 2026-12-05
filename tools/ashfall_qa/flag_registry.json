@@ -1289,6 +1289,21 @@
    "name": "FLAG_WEYARD_MOGALL_RESCUE_DONE",
    "owner": "Mogall stranded traveler rescue",
    "state": "registered"
+  },
+  "0xb01": {
+   "name": "FLAG_WEYARD_SURVEY_INTAKE_READ",
+   "owner": "Survey channel comparison and evidence sharing",
+   "state": "registered"
+  },
+  "0xb02": {
+   "name": "FLAG_WEYARD_SURVEY_CHANNEL_COMPARED",
+   "owner": "Survey channel comparison and evidence sharing",
+   "state": "registered"
+  },
+  "0xb03": {
+   "name": "FLAG_WEYARD_SURVEY_EVIDENCE_SHARED",
+   "owner": "Survey channel comparison and evidence sharing",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

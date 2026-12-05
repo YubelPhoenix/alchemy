@@ -23,12 +23,29 @@ static const struct SurveyWinchConfig sSurveyWinch={
 };
 static void SurveyExcavation_Release(void){SurveyWinch_Release(&sSurveyWinch);}
 static void SurveyExcavation_Operate(void){SurveyWinch_Operate(&sSurveyWinch);}
+/* The dated survey sheets can be compared in either order. The fragment
+ * itself is in the commander's possession, never in the party's inventory. */
+static void SurveyExcavation_CompareRecords(void) {
+ if (GameFlag_Get(FLAG_WEYARD_SURVEY_INTAKE_READ) &&
+     GameFlag_Get(FLAG_WEYARD_SURVEY_RECORD_READ) &&
+     GameFlag_Get(FLAG_WEYARD_FRAGMENT_WITNESSED) &&
+     !GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+   FieldMessage_Show(MsgWeyardSurveyChannelComparison,1);
+   GameFlag_Set(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED);
+ }
+}
 static void SurveyExcavation_Supplies(void){
  if (!SurveyWinch_ConfigValid(&sSurveyWinch)) return;
  Event_Start();
  FieldMessage_Show(sSurveyWinch.instructionsMsg,1);
  if (!GameFlag_Get(FLAG_SURVEY_WINCH_CACHE_TAKEN))
    FieldMessage_Show(MsgWeyardSurveyCacheNote,1);
+ if (GameFlag_Get(FLAG_WEYARD_FRAGMENT_WITNESSED) &&
+     !GameFlag_Get(FLAG_WEYARD_SURVEY_INTAKE_READ)) {
+   FieldMessage_Show(MsgWeyardSurveyIntakeRecord,1);
+   GameFlag_Set(FLAG_WEYARD_SURVEY_INTAKE_READ);
+ }
+ SurveyExcavation_CompareRecords();
  Event_End();
 }
 /* The notice is a neutral survey record, not proof of Heart's visit.
@@ -43,6 +60,7 @@ static void SurveyExcavation_Notice(void){
  FieldMessage_Show(MsgSurveyDownstreamRecord,1);
  GameFlag_Set(FLAG_WEYARD_SURVEY_RECORD_READ);
  if(SurveyExcavation_ConnectsSearch()) FieldMessage_Show(MsgSurveyDownstreamInference,1);
+ SurveyExcavation_CompareRecords();
  Event_End();
 }
 /* The worker only returns after the guard's report, but the abandoned

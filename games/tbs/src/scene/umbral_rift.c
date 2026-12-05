@@ -652,6 +652,10 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgWeyardRiftHeartEarly, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre019, ACTOR_PARTY_LEADER);
+  if (GameFlag_Get(FLAG_WEYARD_SURVEY_EVIDENCE_SHARED)) {
+    UmbralRift_Say(MsgWeyardSurveyRiftIsaac, ACTOR_PARTY_LEADER);
+    UmbralRift_Say(MsgWeyardSurveyRiftReply, ACTOR_RIFT_MYSTERY);
+  }
   UmbralRift_Say(MsgDarkRiftPre020, ACTOR_RIFT_MYSTERY);
   if (GameFlag_Get(FLAG_DARK_RIFT_PAIR_FOUNTAIN) != 0 ||
       GameFlag_Get(FLAG_DARK_RIFT_PAIR_MAZE) != 0 ||

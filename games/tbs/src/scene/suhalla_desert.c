@@ -936,6 +936,15 @@ static void SuhallaDesert_TalkToHeart(void) {
     Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
     SuhallaDesert_HeartSays();
   }
+  // Isaac can offer the physical survey findings without betraying Heart's
+  // private return to Kalay. Neither changes her motive or the duel.
+  if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+      GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+    Event_SetMessageId(MsgWeyardSurveyHeartEvidence);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardSurveyHeartReply);
+    SuhallaDesert_HeartSays();
+  }
   Event_SetMessageId(MsgDarkHeartIsaacReady);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
   // Do not replace an unrelated queued battle or commit a rejected request.

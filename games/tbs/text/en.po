@@ -70072,3 +70072,39 @@ msgstr "We helped a man in\nMogall after the fight.\nHe was heading for Xian.{en
 msgctxt "MsgWeyardMogallRescueSarahReply"
 msgid "12522"
 msgstr "Then I have someone\nto look for in Xian.\nHe may know those names.{end_wait}"
+
+msgctxt "MsgWeyardSurveyIntakeRecord"
+msgid "12523"
+msgstr "Survey sheet: The intake\nwas cleared after the\nflood. Check lower drain.{end_wait}"
+
+msgctxt "MsgWeyardSurveyChannelComparison"
+msgid "12524"
+msgstr "Isaac: The water had\na way in, but the drain\nwas blocked.{page_break}We can rule out a route.\nThe fragment's origin\nis still unknown.{end_wait}"
+
+msgctxt "MsgWeyardSurveyHeartEvidence"
+msgid "12525"
+msgstr "I compared the survey\nrecords. The lower drain\nwas blocked.{end_wait}"
+
+msgctxt "MsgWeyardSurveyHeartReply"
+msgid "12526"
+msgstr "Then all that searching\nwas for nothing.{page_break}What am I supposed\nto bring her instead?{end_wait}"
+
+msgctxt "MsgWeyardSurveyMysteryChoice"
+msgid "12527"
+msgstr "Share the survey findings?{end_now}"
+
+msgctxt "MsgWeyardSurveyMysteryEvidence"
+msgid "12528"
+msgstr "The old survey confirms\nthat the lower drain\ncollapsed after the flood.{end_wait}"
+
+msgctxt "MsgWeyardSurveyMysteryReply"
+msgid "12529"
+msgstr "So the channel is a\ndead end. That saves me\nthe trouble of searching.{page_break}It tells us nothing of\nthe fragment itself.{end_wait}"
+
+msgctxt "MsgWeyardSurveyRiftIsaac"
+msgid "12530"
+msgstr "Did the records from\nKalay help you find\nthis place?{end_wait}"
+
+msgctxt "MsgWeyardSurveyRiftReply"
+msgid "12531"
+msgstr "No. They ruled out one\npossibility. This place\nis another matter.{end_wait}"

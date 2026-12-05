@@ -1,0 +1,110 @@
+{
+  "name": "survey-comparison-intake",
+  "note": "Diagnostic fixture with other survey record already read. No natural progression claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      472,
+      376
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa4f",
+      "0xa50",
+      "0xa2d",
+      "0xa27",
+      "0xa2e",
+      "0xa58"
+    ],
+    "clear": [
+      "0xb01",
+      "0xb02",
+      "0xb03"
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardSurveyIntakeRecord",
+    "MsgWeyardSurveyChannelComparison"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa58": 1,
+          "0xb01": 0,
+          "0xb02": 0,
+          "0xb03": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.24,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 32768,
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.4
+    },
+    {
+      "shot": "record"
+    },
+    {
+      "free": true,
+      "wait": 0.8,
+      "max": 22
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb01": 1,
+          "0xa58": 1,
+          "0xb02": 1,
+          "0xb03": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "compared"
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "wait": 0.8,
+      "max": 22
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb01": 1,
+          "0xa58": 1,
+          "0xb02": 1,
+          "0xb03": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "repeat"
+    }
+  ]
+}
