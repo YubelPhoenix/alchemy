@@ -1,0 +1,76 @@
+{
+  "id": "aqueduct",
+  "name": "Sunken Aqueduct",
+  "group": "Dungeons",
+  "tracker_known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.; Pass372 player-first proposal recorded in docs/ashfall-pass-372-aqueduct-design-review.md; no maps or code modified, no user acceptance; After Pass376 user explicitly rejected the exposed pipe, requested additional northern water sources, and relayed Claude’s assessment that the design was rushed and needs redoing. Revised design direction recorded; no implementation or approval. Pass377 implemented the authorized two-room redesign: removed pipes, four gallery and two regulator northern cascades, open stone bypasses and lower collector, entrance instruction, visible outlet state and six packed states. User considered it an improvement but asked for less chaos; follow-up reduced 121 graphic cells to quieter stone floors and limited grates, no collision changes. Earlier redesign native 74-step diagnostic route passed including reward, no duplicate and gallery scene return. Refined candidate built; six static terrain states reach expected controls, north doorway inaccessible until east drain. No acceptance or public access. Refined first rerun stopped at doorway before crossing (tol 5); corrected centre approach verified 77 completed steps including both room transitions, seven flags, one Vial, no duplicate; save menu assertion failed after real cartridge write, separate existing-save reload passed all flags and exact item count. Claude mechanism checker exact blob verified, 6 states/0 errors/33 explained warnings (three early locked entrance warnings and 30 picture-only gated channel changes). Reformatted entrance arrays to enable checker parsing. Four gallery native waterfall crops animate on pre-refinement ROM. Claude exact dialogue guard verified 6321 rows and two exact overrides on local source; no integration history imported.",
+  "tracker_next": "Review calmer visuals; choose meaningful final discovery/reward and encounter if appropriate; native capture regulator waterfalls and final gallery animations; natural campaign arrival/exit, full collision, full inventory and safe retreat; fix save menu assertion; integrate genuine Claude branch and reconcile manifest; keep public access disabled.",
+  "purpose": "Restore the blocked outflow of an abandoned waterworks.",
+  "player_objective": "Read the maintenance instruction, isolate west inlet, release outlet, isolate east inlet, inspect the exposed passage, inspect gauge, drain regulator cistern, recover supplies, return.",
+  "why_the_party_visits": "OPEN: campaign access, discovery and narrative motivation not approved.",
+  "entrances": "Gallery diagnostic entrance 1 at (248,424); reciprocal regulator passage entrance 2 at (248,24); regulator entrance 1 at (152,296). No public overworld entrance.",
+  "exits": "Gallery exit 2 after inspection to regulator 1; regulator exit 1 to gallery 2. OPEN: public entry/exit.",
+  "required_progression": "West → outlet → east → inspect → gauge → drain → reward.",
+  "quest_and_puzzle_dependencies": "Seven existing flags 0xaf2–0xaf8; native strip changes restored on scene entry.",
+  "npc_interactions": "No NPCs registered in these two rooms; maintenance inscription and controls supply guidance.",
+  "encounters": "OPEN: no approved encounter or guardian; encounters disabled.",
+  "rewards": "OPEN: one existing Vial, inventory-safe and duplicate-protected, is diagnostic reward only; meaningful final equipment or discovery not approved.",
+  "environmental_animations": "Set43 native water and waterfall tiles; four gallery and two regulator mouths. Source animation tests all pass; actual gallery mouth pixel changes independently verified in earlier redesign; regulator native mouth captures pending.",
+  "narrative_connections": "OPEN: final lore, link to campaign and location discovery not selected.",
+  "persistence": "Seven flags retained and restored on scene entry. Actual native cartridge save has all flags, fresh existing-save reload passed scene and Vial count. Save-menu assertion failed; not a natural campaign run.",
+  "architecture_review": "OPEN: pipe-free redesign improved; user requested less chaos; reduced full-floor grating and repeated inlays, calmer stone paving, no geometry changes. Final review pending.",
+  "native_tests": [
+    {
+      "test": "Continuous diagnostic gallery/regulator reward/return on pre-refinement candidate",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "p377-evidence/aqueduct-redesign-gallery/report.json; 74 steps; ROM d7ad2ac..."
+    },
+    {
+      "test": "All six state routes using existing terrain model",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "refined/static-native-terrain.json; not Claude mechanism checker"
+    },
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Refined continuous diagnostic puzzle, reward, repeat, return and save-menu",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "77 steps passed; save message still open assertion; refined/continuous/report.json; cartridge file contained seven flags"
+    },
+    {
+      "test": "Actual cartridge fresh emulator reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "refined/reload/report.json; scene 251, all 7 flags, one Vial"
+    },
+    {
+      "test": "Claude mechanism-state checker, exact blob cd086baa",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "refined/claude-mechanism/mechanism-states.json; 0 errors, 33 reviewed warnings; no natural acceptance"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "Original pipe and inadequate northern sources rejected by user; pipe removed and multiple cascades added",
+      "status": "open",
+      "evidence": "gallery-refined-state0.png and regulator-refined-state0.png; user final review required"
+    },
+    {
+      "finding": "User requested less chaotic composition",
+      "status": "open",
+      "evidence": "121 graphic-only changes; compare before-polish and refined states"
+    },
+    {
+      "finding": "Claude original dark east bridge cells and north-boundary corridor findings",
+      "status": "open",
+      "evidence": "New state strips checked by exact Claude checker: 0 structural errors; prior dark tile coords no longer reported. North passage is drawn within defined map rectangle, native transition passed; visual doorway framing still requires review."
+    }
+  ]
+}

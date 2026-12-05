@@ -1,0 +1,61 @@
+{
+  "name": "Pass 377 west northern cascades native frames",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AqueductGallery",
+    "entrance": 1,
+    "xz": [
+      56,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xaf2",
+      "0xaf3",
+      "0xaf4",
+      "0xaf5",
+      "0xaf6",
+      "0xaf7",
+      "0xaf8"
+    ],
+    "clear_inventory": true
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AqueductGallery",
+        "flags": {
+          "0xaf2": 0
+        }
+      }
+    },
+    {
+      "shot": "north-phase-0"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "north-phase-1"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "north-phase-2"
+    },
+    {
+      "wait": 0.27
+    },
+    {
+      "shot": "north-phase-3"
+    },
+    {
+      "wait": 0.27
+    }
+  ]
+}

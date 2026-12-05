@@ -69827,7 +69827,7 @@ msgstr "They can burn the lists.\nThey cannot erase every\ncopy we keep.{end_wai
 
 msgctxt "MsgWeyardAqueductWest"
 msgid "12455"
-msgstr "The west basin drains.\nA control is exposed.{end_wait}"
+msgstr "West inlet closed.\nThe bypass takes the flow.\nAn outlet is exposed.{end_wait}"
 
 msgctxt "MsgWeyardAqueductRepeat"
 msgid "12456"
@@ -69835,15 +69835,15 @@ msgstr "The control is already\nin its open position.{end_wait}"
 
 msgctxt "MsgWeyardAqueductNeedWest"
 msgid "12457"
-msgstr "Open the west sluice.\nRelease its outlet first.{end_wait}"
+msgstr "Restore the outflow.\nClose the west inlet,\nthen open its outlet.{end_wait}"
 
 msgctxt "MsgWeyardAqueductOutlet"
 msgid "12458"
-msgstr "The outlet releases.\nThe east sluice is ready.{end_wait}"
+msgstr "Water flows downstream.\nThe east inlet can close.{end_wait}"
 
 msgctxt "MsgWeyardAqueductEast"
 msgid "12459"
-msgstr "The east basin drains.\nA passage opens.{end_wait}"
+msgstr "East inlet closed.\nThe basin drains.\nA passage opens.{end_wait}"
 
 msgctxt "MsgWeyardAqueductInspect"
 msgid "12460"

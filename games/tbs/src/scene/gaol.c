@@ -630,6 +630,9 @@ static const u32 noExits[]={SCENE_EXITS_END};
 /* Sunken Aqueduct: isolated diagnostic rooms; no public entrance until acceptance.
  * Drain-only transitions replay the visual and collision strips on scene entry. */
 #include "aqueduct_strips.inc"
+static void AqueductNotice(void) {
+ Event_Start(); FieldMessage_Show(MsgWeyardAqueductNeedWest,1); Event_End();
+}
 static void AqueductWest(void) {
  Event_Start();
  if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) {
@@ -642,7 +645,7 @@ static void AqueductOutlet(void) {
  Event_Start();
  if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
  else if (GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductRepeat,1);
- else { GameFlag_Set(FLAG_AQUEDUCT_OUTLET); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardAqueductOutlet,1); }
+ else { Apply(sAqueductOutlet); GameFlag_Set(FLAG_AQUEDUCT_OUTLET); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardAqueductOutlet,1); }
  Event_End();
 }
 static void AqueductEast(void) {
@@ -675,8 +678,15 @@ static void AqueductReward(void) {
  else { GameFlag_Set(FLAG_AQUEDUCT_REWARD); FieldMessage_Show(MsgWeyardAqueductReward,1); }
  Event_End();
 }
-static const struct SceneEntrance aqueductGalleryEntrances[]={{1,CONDITION_ALWAYS,248,0,424,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,248,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const struct SceneEntrance aqueductRegulatorEntrances[]={{1,CONDITION_ALWAYS,152,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance aqueductGalleryEntrances[] = {
+ {1,CONDITION_ALWAYS,248,0,424,FACING_NORTH,0,-1,-1,-1,-1,0},
+ {2,CONDITION_ALWAYS,248,0,24,FACING_SOUTH,0,-1,-1,-1,-1,0},
+ {SCENE_TABLE_END}
+};
+static const struct SceneEntrance aqueductRegulatorEntrances[] = {
+ {1,CONDITION_ALWAYS,152,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},
+ {SCENE_TABLE_END}
+};
 static const u32 aqueductGalleryExits[]={SCENE_EXITS(AqueductGallery),SCENE_EXIT(2,AqueductRegulator,1),SCENE_EXITS_END};
 static const u32 aqueductRegulatorExits[]={SCENE_EXITS(AqueductRegulator),SCENE_EXIT(1,AqueductGallery,2),SCENE_EXITS_END};
 static const struct Trigger aqueductGalleryTriggers[]={
@@ -684,7 +694,8 @@ static const struct Trigger aqueductGalleryTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(AqueductWest)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(AqueductOutlet)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(AqueductEast)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(AqueductInspect)}, {TRIGGERS_END}};
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(AqueductInspect)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(AqueductNotice)}, {TRIGGERS_END}};
 static const struct Trigger aqueductRegulatorTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(AqueductGauge)},
@@ -696,7 +707,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(ParishPantr
 const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(ParishPantry))return parishPantryTriggers;if(GAOL_IS(ParishMenderHome))return parishMenderHomeTriggers;if(GAOL_IS(AqueductGallery))return aqueductGalleryTriggers;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorTriggers;if(GAOL_IS(ParishShelter))return parishShelterTriggers;if(GAOL_IS(ParishReaderHome))return parishReaderHomeTriggers;if(GAOL_IS(ForsakenParish))return parishTriggers;if(GAOL_IS(ForsakenParishHall))return parishHallTriggers;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeTriggers;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerTriggers;if(GAOL_IS(Veilrest))return veilrestTriggers;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryTriggers;if(GAOL_IS(Mournhollow))return MournhollowTriggers;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsTriggers;if(GAOL_IS(MournhollowCottage))return MournhollowCottageTriggers;if(GAOL_IS(MournhollowHome))return MournhollowHomeTriggers;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerTriggers;if(GAOL_IS(BlackmereWorkshop))return workshopTriggers;if(GAOL_IS(BlackmereFamilyHome))return familyhomeTriggers;if(GAOL_IS(BlackmereClerkHome))return clerkhomeTriggers;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
- if(GAOL_IS(AqueductGallery)){if(GameFlag_Get(FLAG_AQUEDUCT_WEST))Apply(sAqueductWest);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET)&&GameFlag_Get(FLAG_AQUEDUCT_EAST))Apply(sAqueductEast);}
+ if(GAOL_IS(AqueductGallery)){if(GameFlag_Get(FLAG_AQUEDUCT_WEST))Apply(sAqueductWest);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET))Apply(sAqueductOutlet);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET)&&GameFlag_Get(FLAG_AQUEDUCT_EAST))Apply(sAqueductEast);}
  if(GAOL_IS(AqueductRegulator)&&GameFlag_Get(FLAG_AQUEDUCT_DRAINED))Apply(sAqueductRegulator);
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
  if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();

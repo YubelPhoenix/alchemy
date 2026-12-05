@@ -1,5 +1,5 @@
 {
-  "checkpoint": 376,
+  "checkpoint": 377,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -312,31 +312,31 @@
       "id": "aqueduct",
       "group": "Dungeons",
       "name": "Sunken Aqueduct",
-      "last_known_pass": 371,
-      "evidence_level": "build",
-      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.; Pass372 player-first proposal recorded in docs/ashfall-pass-372-aqueduct-design-review.md; no maps or code modified, no user acceptance",
-      "next": "DESIGN HOLD: review proposed hydraulic flow (isolated basin feeds, overflow and outfall, pressure relief), objective, architecture, sequence, encounter and reward before implementation. Preserve all prior unresolved native collision/route, waterfall independent animation, natural reward and persistence requirements. Public access disabled.",
+      "last_known_pass": 377,
+      "evidence_level": "diagnostic",
+      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.; Pass372 player-first proposal recorded in docs/ashfall-pass-372-aqueduct-design-review.md; no maps or code modified, no user acceptance; After Pass376 user explicitly rejected the exposed pipe, requested additional northern water sources, and relayed Claude’s assessment that the design was rushed and needs redoing. Revised design direction recorded; no implementation or approval. Pass377 implemented the authorized two-room redesign: removed pipes, four gallery and two regulator northern cascades, open stone bypasses and lower collector, entrance instruction, visible outlet state and six packed states. User considered it an improvement but asked for less chaos; follow-up reduced 121 graphic cells to quieter stone floors and limited grates, no collision changes. Earlier redesign native 74-step diagnostic route passed including reward, no duplicate and gallery scene return. Refined candidate built; six static terrain states reach expected controls, north doorway inaccessible until east drain. No acceptance or public access. Refined first rerun stopped at doorway before crossing (tol 5); corrected centre approach verified 77 completed steps including both room transitions, seven flags, one Vial, no duplicate; save menu assertion failed after real cartridge write, separate existing-save reload passed all flags and exact item count. Claude mechanism checker exact blob verified, 6 states/0 errors/33 explained warnings (three early locked entrance warnings and 30 picture-only gated channel changes). Reformatted entrance arrays to enable checker parsing. Four gallery native waterfall crops animate on pre-refinement ROM. Claude exact dialogue guard verified 6321 rows and two exact overrides on local source; no integration history imported.",
+      "next": "Review calmer visuals; choose meaningful final discovery/reward and encounter if appropriate; native capture regulator waterfalls and final gallery animations; natural campaign arrival/exit, full collision, full inventory and safe retreat; fix save menu assertion; integrate genuine Claude branch and reconcile manifest; keep public access disabled.",
       "status": "open",
       "quality_gate": {
         "architecture": {
           "status": "review_required",
-          "evidence": "User rejected unfinished layout; hydraulic coherence and waterfall connection unresolved."
+          "evidence": "Two-room redesign replaces exposed pipes with permanent northern feeds, visible basins and downstream collector. User requested calmer visuals; 121 graphics-only edits applied; final user review pending."
         },
         "visual_presentation": {
           "status": "review_required",
-          "evidence": "Native basin water animation confirmed in five states; waterfall not separately verified; user has not approved layout."
+          "evidence": "Four gallery cascade mouths independently animate in native pre-refinement screenshots; six source waterfall crops animate in all states. Regulator native waterfall capture and final user review pending."
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Prototype continuous diagnostic passed; revised split diagnostic tests only; player objective and reward design unresolved."
+          "evidence": "Existing seven-flag puzzle and reward retained; 74-step earlier redesign diagnostic passed. Final payoff and natural access unresolved."
         },
         "narrative": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Entrance maintenance instruction implemented. Reason to visit in campaign, encounter and meaningful final reward remain open."
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Corrected continuous diagnostic route passed through return and seven flags and one Vial, then failed save message assertion; actual cartridge save power-cycle reload passed separately. Claude static checker 6 states, zero errors and reviewed 33 warnings. Natural progression and broader native acceptance pending."
         }
       }
     },
@@ -899,6 +899,15 @@
       "known": "Existing recovery and build process",
       "next": "Official integration, reproducible release artifact and compatible saves; Lost Age portability",
       "status": "open"
+    }
+  ],
+  "passes": [
+    {
+      "pass": 377,
+      "entries": [
+        "aqueduct"
+      ],
+      "substantive": true
     }
   ]
 }
