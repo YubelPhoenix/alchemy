@@ -396,11 +396,14 @@ def main():
                     if HEADLESS:
                         # Hold A for 8 frames through the stepper, so every frame after it (the enemy's walk
                         # back to its spot happens here) is traced; s.press would run them unrecorded.
-                        s._cmd('keys 1'); held = 8
+                        # 8 frames was not enough: the waiting damage message only took A held through a
+                        # longer window (the press that worked was the one left down past the loop's end).
+                        s._cmd('keys 1'); held = 40
                     else:
                         st.disarm(); s.press('A', 0.5); st.arm()
                     quiet = still = 0
                     log.append(f'round {rnd + 1}: A for a waiting message at frame {n}')
+            if HEADLESS and held: s._cmd('keys 0')
             st.disarm()
             for k, (lo, hi) in enumerate(segments(trace)):
                 name = f'round{rnd + 1:02d}-action{k + 1}'
