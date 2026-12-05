@@ -264,7 +264,9 @@ def measure(trace):
         if hit:
             out.update(contact=hit[0], contact_after_arrive=hit[0] - arrive,
                        frame_at_contact=e[hit[0]]['frame'], pose_at_contact=e[hit[0]]['pose'])
-        ret = e[far:back] if back is not None else e[far:]
+        # The walk back: from the first frame she leaves the stop (the strike itself is held at the stop).
+        home = next((i for i in range(far, len(e)) if dist[i] < dist[far] - 0.5), far)
+        ret = e[home:back] if back is not None else e[home:]
         out['return_poses'] = sorted({(v['pose'], v['frame']) for v in ret if v['pose'] is not None})
     else:
         hit = next((i for i, t in enumerate(trace) for p in t['party'] if p.get('pose') == 5), None)
