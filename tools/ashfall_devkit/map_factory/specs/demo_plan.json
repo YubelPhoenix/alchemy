@@ -24,7 +24,7 @@
  "quest": {
   "id": "fab_demo_gift",
   "scene_file": "games/tbs/src/scene/northroad.c",
-  "include_after": "northroad_services.inc",
+  "include_after": "text/msg_ids.h",
   "flags": ["given"],
   "messages": {
    "offer": "Would you take a herb for the road? It is only a test.",

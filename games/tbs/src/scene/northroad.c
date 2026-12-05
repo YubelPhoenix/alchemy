@@ -14,10 +14,10 @@
 #include "game.h"
 #include "item_ids.h"
 #include "text/msg_ids.h"
+#include "quest_fab_demo_gift.inc"
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"
-#include "quest_fab_demo_gift.inc"
 #define Scene_GetTriggers Northroad_GetGeneratedTriggers
 #define Scene_GetActorTemplates Northroad_GetGeneratedActorTemplates
 #include "northroad_dispatch.inc"

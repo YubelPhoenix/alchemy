@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           submodules: false
-      - run: git submodule update --init --recursive -- alchemy-gcc
+      - run: git submodule update --init --recursive -- alchemy-gcc && mkdir -p evidence
       - name: Dependencies
         run: |
           sudo apt-get update
@@ -41,8 +41,8 @@ jobs:
       - name: Build the ROM
         run: |
           make bootstrap CARGO=false
-          make -j2 tbs-en CARGO=false
-          mkdir -p evidence && sha256sum out/tbs-en/tbs-en.gba out/tbs-en/tbs-en.elf | tee evidence/rom.sha256
+          make -j2 tbs-en CARGO=false 2>&1 | tee evidence/build.log; test ${PIPESTATUS[0]} -eq 0
+          sha256sum out/tbs-en/tbs-en.gba out/tbs-en/tbs-en.elf | tee evidence/rom.sha256
           echo "commit $GITHUB_SHA tree $(git rev-parse HEAD^{tree})" > evidence/source.txt
           arm-none-eabi-size -A out/tbs-en/tbs-en.elf | grep -E 'rom_tail|overlay' > evidence/sections.txt || true
       - name: Map Factory tests and previews

@@ -127,6 +127,15 @@ def stage_quest(stage, plan):
         quest_gen.die(f'trigger table {tbl} not found')
     g.find_table = find_table
     g.generate()
+    # A trigger row names the quest's handler, so the quest's .inc must be included before the file holding
+    # that table (C has no forward reference to a static function). Catch it here, not in the compiler.
+    scene = stage.read(cfg['scene_file']); qinc = f'#include "quest_{cfg["id"]}.inc"'
+    for n in cfg['npcs']:
+        rel, _ = find_table(n['table']); name = Path(rel).name
+        if rel != cfg['scene_file']:
+            inc = f'#include "{name}"'
+            mapfab.need(inc in scene and scene.index(qinc) < scene.index(inc),
+                        f'quest include must come before {name} (it holds {n["table"]}): set include_after to an include above it')
 
 
 def build_stage(plan_path):
