@@ -1,5 +1,5 @@
 {
-  "checkpoint": 371,
+  "checkpoint": 372,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -88,10 +88,10 @@
       "id": "waystation",
       "group": "Settlements",
       "name": "Northern Waystation",
-      "last_known_pass": 369,
+      "last_known_pass": 372,
       "evidence_level": "diagnostic",
-      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker",
-      "next": "Continuous native delivery, reward, repeat, save/reload; route around caretaker at x140,z208 (test alternate x120 lane); architectural and collision sweep; verify after either allocation choice",
+      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run)",
+      "next": "Run the corrected continuous route from acceptance without injected delivery flags, through reward/repeat/save/reload; architecture/collision sweep; both allocation choices",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -104,7 +104,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Acceptance and delivery passed on continuous diagnostic run; isolated reward/repeat passed. Full uninterrupted route still required."
         },
         "narrative": {
           "status": "review_required",
@@ -112,7 +112,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Pass372 first run reached delivery; separate reverse-route diagnostic start with accepted/delivered flags verified return, Nut, repeat, save/reload; not natural campaign acceptance."
         }
       }
     },
@@ -314,8 +314,8 @@
       "name": "Sunken Aqueduct",
       "last_known_pass": 371,
       "evidence_level": "build",
-      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.",
-      "next": "DESIGN HOLD: establish purpose, visible player objective, room progression, hydraulic source/waterfall/receiving basin/outlet, readable puzzle feedback, meaningful encounters/reward and narrative. Show coherent layout for review before further art or mechanics. Waterfall animation separately unverified. Corrected continuous route stopped at (295.3,90.7) on way to (264,88); separate detour/regulator passed. Natural route, full collision, save/reload and public access remain pending.",
+      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.; Pass372 player-first proposal recorded in docs/ashfall-pass-372-aqueduct-design-review.md; no maps or code modified, no user acceptance",
+      "next": "DESIGN HOLD: review proposed hydraulic flow (isolated basin feeds, overflow and outfall, pressure relief), objective, architecture, sequence, encounter and reward before implementation. Preserve all prior unresolved native collision/route, waterfall independent animation, natural reward and persistence requirements. Public access disabled.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -592,7 +592,7 @@
       "name": "Altin",
       "last_known_pass": 362,
       "evidence_level": "diagnostic",
-      "known": "Remnants victory; flood guard correct return 96; miner reward implemented",
+      "known": "Remnants victory; flood guard correct return 96; miner reward implemented; Pass372 detached Claude harness corrected expected victory return from 99 to 96 (source checked, Python compile only; no new native battle)",
       "next": "Normal-level combat, reward, flood path and persistence",
       "status": "open"
     },
@@ -610,10 +610,10 @@
       "id": "kalay",
       "group": "Mandatory campaign",
       "name": "Kalay and cargo",
-      "last_known_pass": 366,
-      "evidence_level": "host",
-      "known": "Cargo records and Sarah relay",
-      "next": "Mandatory cargo sequence, party reactions and Aja continuity",
+      "last_known_pass": 372,
+      "evidence_level": "build",
+      "known": "Cargo records and Sarah relay; Pass372 early worker/Mind Read/sister discovery accepted before ticket purchase, purchase retains clues, report cannot be accepted with missing inventory ticket; host and compiled.",
+      "next": "Native worker-first/witness-first, Mind Read, purchase and actual boarding, ticket reissue and save/reload; continue party reactions, Aja continuity and substantive mandatory progression",
       "status": "open"
     },
     {
@@ -760,9 +760,9 @@
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 370,
+      "last_known_pass": 372,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven",
       "next": "Full natural playthrough, save compatibility and collision; complete Waystation continuous route",
       "status": "open"
     },
@@ -772,7 +772,7 @@
       "name": "Genuine Git integration",
       "last_known_pass": null,
       "evidence_level": "unverified",
-      "known": "Local history diverges; last reported main 5508cb3c",
+      "known": "Local history diverges; last reported main 5508cb3c; remote main reverified 5508cb3c1c23a34a50cf2d2029034721611e309d; object absent locally, direct Git DNS unavailable; no fabricated merge or remote writes",
       "next": "Reconcile real Git histories on private branch, preserve both developers, 406 formations and 812-byte margin",
       "status": "open"
     },
@@ -780,9 +780,9 @@
       "id": "continuity",
       "group": "Engineering and QA",
       "name": "Narrative continuity audit",
-      "last_known_pass": 371,
+      "last_known_pass": 372,
       "evidence_level": "source",
-      "known": "Sol Sanctum Star negotiation promise reviewed and corrected; previous findings retained",
+      "known": "Sol Sanctum Star negotiation promise reviewed and corrected; previous findings retained; Kalay cargo witness/catalog consistency reviewed against real triggers; missing-ticket acknowledgement order corrected",
       "next": "Review Vale/Mia/Mercury and remaining campaign by actual event and text",
       "status": "open"
     },

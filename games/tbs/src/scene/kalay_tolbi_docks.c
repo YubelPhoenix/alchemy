@@ -474,10 +474,14 @@ static void KalayTolbiDocks_RemindBoardShip(void) {
 
 // A boarding check on foot before surrendering the ticket. Existing saves
 // that have already boarded retain their original route.
-static s32 KalayTolbiDocks_ManifestRequired(void) {
+static s32 KalayTolbiDocks_ManifestInvestigationOpen(void) {
   return GameFlag_Get(FLAG_KALAY_COLOSSO_TOUR_LEFT) &&
-      GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_BOUGHT) &&
       !GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_HANDED_OVER);
+}
+
+static s32 KalayTolbiDocks_ManifestRequired(void) {
+  return KalayTolbiDocks_ManifestInvestigationOpen() &&
+      GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_BOUGHT);
 }
 
 static s32 KalayTolbiDocks_ManifestReady(void) {
@@ -496,7 +500,7 @@ static s32 KalayTolbiDocks_ManifestReady(void) {
 }
 
 static void KalayTolbiDocks_ManifestWorker(void) {
-  if (!KalayTolbiDocks_ManifestRequired() ||
+  if (!KalayTolbiDocks_ManifestInvestigationOpen() ||
       GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER)) return;
   Event_SetMessageId(MsgWeyardDockManifestWorker);
   Event_ShowMessageAndWait(ACTOR_DOCK_WORKER, 0);
@@ -510,7 +514,7 @@ static void KalayTolbiDocks_ManifestWorker(void) {
  * the missing man's sister. Her request is still obtained through dialogue. */
 static void KalayTolbiDocks_ManifestWorkerMind(void) {
   Event_Start();
-  if (KalayTolbiDocks_ManifestRequired()) {
+  if (KalayTolbiDocks_ManifestInvestigationOpen()) {
     Event_SetMessageId(MsgWeyardDockManifestWorkerMind);
     Event_ShowMessageAndWait(ACTOR_DOCK_WORKER, 0);
     if (!GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER))
@@ -526,7 +530,7 @@ static void KalayTolbiDocks_ManifestWorkerMind(void) {
  * testimony is still required. Called after the seller's event ends. */
 static void KalayTolbiDocks_ManifestLedger(void) {
   Event_Start();
-  if (KalayTolbiDocks_ManifestRequired()) {
+  if (KalayTolbiDocks_ManifestInvestigationOpen()) {
     Event_SetMessageId(MsgWeyardDockCargoLedger);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     GameFlag_Set(FLAG_WEYARD_DOCK_MANIFEST_WORKER);
@@ -540,7 +544,7 @@ static void KalayTolbiDocks_ManifestWitness(void) {
   Event_Start();
   Event_SetMessageId(MsgKalayTolbiDocksWeCantTakeSilkRoadSo);
   Event_ShowMessageAndWait(ACTOR_WOMAN_IN_A_PICKLE, 0);
-  if (KalayTolbiDocks_ManifestRequired() &&
+  if (KalayTolbiDocks_ManifestInvestigationOpen() &&
       !GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WITNESS)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER) ?
         MsgWeyardDockManifestAsk : MsgWeyardDockManifestWitnessFirst);
@@ -597,14 +601,6 @@ static void KalayTolbiDocks_TalkToTicketTaker(void) {
       Event_End();
       return;
     }
-    if (KalayTolbiDocks_ManifestRequired()) {
-      Event_SetMessageId(MsgWeyardDockManifestReport);
-      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-      Event_SetMessageId(MsgWeyardDockManifestAccepted);
-      Event_ShowMessageAndWait(ACTOR_CHECKING_TICKETS, 0);
-    }
-    Event_SetMessageId(MsgKalayTicketsPlease);
-    Event_ShowMessage(ACTOR_CHECKING_TICKETS, 0);
     // Hand over the actual inventory ticket before walking past the gate.
     if (GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_BOUGHT) != 0) {
       ticketHolder = PartyInventory_FindMember(ITEM_BOAT_TICKET);
@@ -615,6 +611,14 @@ static void KalayTolbiDocks_TalkToTicketTaker(void) {
         Event_End();
         return;
       }
+      if (KalayTolbiDocks_ManifestRequired()) {
+        Event_SetMessageId(MsgWeyardDockManifestReport);
+        Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+        Event_SetMessageId(MsgWeyardDockManifestAccepted);
+        Event_ShowMessageAndWait(ACTOR_CHECKING_TICKETS, 0);
+      }
+      Event_SetMessageId(MsgKalayTicketsPlease);
+      Event_ShowMessage(ACTOR_CHECKING_TICKETS, 0);
       Actor_SetAnimationAndWait(ACTOR_CHECKING_TICKETS, ANIM_NOD);
       Actor_WalkToAndWait(ACTOR_CHECKING_TICKETS, 88, 1288);
       Actor_FaceDirection(ACTOR_CHECKING_TICKETS, FACING_SOUTH, 0);
@@ -628,6 +632,8 @@ static void KalayTolbiDocks_TalkToTicketTaker(void) {
       Actor_WalkToAndWait(ACTOR_CHECKING_TICKETS, 88, 1304);
       Actor_FaceDirection(ACTOR_CHECKING_TICKETS, FACING_EAST, 0);
     } else {
+      Event_SetMessageId(MsgKalayTicketsPlease);
+      Event_ShowMessage(ACTOR_CHECKING_TICKETS, 0);
       Event_ShowMessage(ACTOR_CHECKING_TICKETS, 0);
     }
   }

@@ -1,5 +1,5 @@
 {
-  "name": "Northroad continuous firewood delivery and reward",
+  "name": "Northroad continuous firewood delivery via west lane",
   "start": {
     "mode": "diagnostic",
     "scene": "SceneId_NorthroadHome",
@@ -136,6 +136,30 @@
     },
     {
       "walk_to": [
+        120,
+        216
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        136,
+        184
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
         136,
         144
       ],
@@ -208,9 +232,9 @@
     {
       "walk_to": [
         152,
-        248
+        264
       ],
-      "tol": 5,
+      "tol": 3,
       "budget": 60,
       "expect_scene": "SceneId_NorthroadWaystation"
     },
@@ -221,6 +245,22 @@
       "expect": {
         "scene": "SceneId_NorthroadWaystation"
       }
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 60
     },
     {
       "walk_to": [

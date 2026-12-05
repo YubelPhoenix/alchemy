@@ -8,7 +8,7 @@ class Pass320(unittest.TestCase):
 enum{FLAG_WEYARD_DOCK_MANIFEST_WORKER,ACTOR_PARTY_LEADER,MsgWeyardDockCargoLedger,MsgWeyardDockCargoRoutine};
 static int active,f,msg,starts,ends;
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
-static int KalayTolbiDocks_ManifestRequired(void){return active;}
+static int KalayTolbiDocks_ManifestInvestigationOpen(void){return active;}
 static void Event_SetMessageId(int m){msg=m;}
 static void Event_ShowMessageAndWait(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v);}
 static void GameFlag_Set(int x){assert(x==FLAG_WEYARD_DOCK_MANIFEST_WORKER);f=1;}
