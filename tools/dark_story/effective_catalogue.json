@@ -1,6 +1,20 @@
 {
   "mode": "materialized",
   "historical_null_id": 11347,
-  "overrides": {},
+  "overrides": {
+    "04288": {
+      "context": "message",
+      "tsv": "You said you'd free\\n{actor_name:6} once we hand over\\nthe Elemental Stars.{page_break}You promised.{end_wait}",
+      "effective": "You said our friends\\nwould be safe if we\\nhanded over the Stars.{page_break}You promised.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "09992": {
+      "context": "message",
+      "tsv": "But I saw them pass\\nthrough it. I know\\nwhat I witnessed.{end_wait}",
+      "effective": "I saw them beyond it.\\nThere was a flash by\\nthe wall, I swear it.{end_wait}"
+    }
+  },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
 }
