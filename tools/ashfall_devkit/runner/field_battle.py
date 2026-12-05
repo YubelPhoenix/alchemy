@@ -86,9 +86,17 @@ def run(case, a):
         time.sleep(3)
         g = s.gdb(); g.resume(); f = Field(g, sym); reader = BattleReader(g, sym)
         time.sleep(2)
-        for k in BOOT: s.press(k, 0.4, 0.18)
-        time.sleep(3)
         want_scene = sym[spec['scene']]
+        # Press through the title and file screen only until the save's scene
+        # is running; a stray A in the field would talk, examine or open the
+        # menu. Then B closes anything that did open.
+        for k in BOOT:
+            g.halt(); sc = f.scene(); g.resume()
+            if sc == want_scene: break
+            s.press(k, 0.4, 0.18)
+        time.sleep(3)
+        for _ in range(4): s.press('B', 0.5, 0.12)
+        time.sleep(1)
         g.halt(); rep['field_start'] = dict(scene=f.scene(), entrance=f.entrance(), stale_result=f.sequence_result()); g.resume()
         s.frame(out / 'field-start.png')
         if rep['field_start']['scene'] != want_scene:
