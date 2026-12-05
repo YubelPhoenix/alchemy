@@ -26,10 +26,11 @@ static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
   }
 }
 
-/* Aja's single rear-facing image is a standing pose, not an action.
- * Restrict substitution to POSE_STANDING (1), including its idle frames.
- * Casting, leaping, damage and held poses keep their authored script frames
- * and the normal camera mirroring. Blank and unknown frames stay untouched. */
+/* Aja's single rear-facing image, frame 5, is drawn as the back of frame 4,
+ * the start of her turning slash in POSE_LEAP (2). Show it only there. Her
+ * idle has no rear art: seen from behind she keeps her front idle with the
+ * normal camera mirroring, as enemies without rear frames do, so she never
+ * stands in an attack pose. Blank and unknown frames stay untouched. */
 static s32 AshfallIsAjaSprite(u32 id) {
   id &= 0xfff;
   return id >= 493 && id <= 497;
@@ -40,7 +41,8 @@ static s32 AshfallAjaFrameValid(u32 id, s32 frame) {
          frame < (number == 493 ? 34 : 14);
 }
 static s32 AshfallAjaUseRear(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
-  return pose == 1 && (nativeFacing & 1) && AshfallAjaFrameValid(id, frame);
+  return pose == 2 && frame == 4 && (nativeFacing & 1) &&
+         AshfallAjaFrameValid(id, frame);
 }
 static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
   if (AshfallAjaUseRear(id, frame, nativeFacing, pose))
