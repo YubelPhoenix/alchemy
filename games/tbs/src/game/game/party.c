@@ -156,6 +156,11 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   count = 0;
   for (i = 0; i < 4; i++) {
     if (enemy->items[i] != 0) {
+      // Only the Vault Bandit's confiscated bomb is absent. His herb and
+      // the accomplices' supplies remain; never change other encounters.
+      if (enemyId == ENEMY_BANDIT && enemy->items[i] == ITEM_SMOKE_BOMB &&
+          GameFlag_Get(FLAG_WEYARD_VAULT_SMOKE_SECURED))
+        continue;
       for (q = 0; q < enemy->counts[i]; q++) {
         if (count < INVENTORY_SLOTS)
           unit->inventory[count++] = enemy->items[i];

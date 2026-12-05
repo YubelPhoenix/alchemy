@@ -236,6 +236,12 @@ select_again:
         abilityId = item->abilityId;
         request->command = COMMAND_ITEM;
         flags = itemAction->flags;
+        // Vault's bandit and thieves carry ordinary player-usable items.
+        // Their formula has use-location bits too; read the actual formula
+        // without changing the historical item policy for other enemies.
+        if ((unit->id == ENEMY_BANDIT || unit->id == ENEMY_THIEF) &&
+            (flags & ABILITY_USABLE_IN_BATTLE))
+          flags &= ABILITY_FORMULA_MASK;
         request->parameter = 0;
         switch (flags) {
         case ABILITY_FORMULA_HEAL_HP:

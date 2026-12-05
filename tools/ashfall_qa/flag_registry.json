@@ -1349,6 +1349,11 @@
    "name": "FLAG_WEYARD_ASH_ROAD_REWARD",
    "owner": "Bilibin road confrontation and evidence",
    "state": "registered"
+  },
+  "0xb0d": {
+   "name": "FLAG_WEYARD_VAULT_SMOKE_SECURED",
+   "owner": "Vault crate investigation and thieves encounter",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

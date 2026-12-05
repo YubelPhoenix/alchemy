@@ -70200,3 +70200,16 @@ msgstr "No room? Come back.\nI will keep both here.{end_wait}"
 msgctxt "MsgWeyardBilibinRoadGearGiven"
 msgid "12554"
 msgstr "Keep your companions\nclose on the road.\nWe will watch this one.{end_wait}"
+
+
+msgctxt "MsgWeyardVaultSmokeFound"
+msgid "12555"
+msgstr "A pouch lay behind the\ncrate. A smoke bomb\nis still intact.{end_wait}"
+
+msgctxt "MsgWeyardVaultSmokeChoice"
+msgid "12556"
+msgstr "Take the Smoke Bomb?{end_now}"
+
+msgctxt "MsgWeyardVaultSmokeFull"
+msgid "12557"
+msgstr "No room in the bag.\nWe can come back for it.{end_wait}"

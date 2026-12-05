@@ -407,6 +407,32 @@ static void LogRoomsA_JumpAcrossRoofGap(void) {
   }
 }
 
+// Moving the crate exposes the thieves' own escape supplies. Taking the
+// bomb costs inventory space, removes that same item from the Bandit at
+// battle setup, and is optional. Leave the discovery open on a decline or
+// full bag; examining the shifted crate lets the player try again.
+static void LogRoomsA_SecureThievesSupplies(void) {
+  if (!GameFlag_Get(FLAG_VAULT_CRATE_MOVED) ||
+      GameFlag_Get(FLAG_VAULT_THIEVES_JAILED) ||
+      GameFlag_Get(FLAG_WEYARD_VAULT_SMOKE_SECURED))
+    return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardVaultSmokeFound);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardVaultSmokeChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    if (PartyInventory_Add(ITEM_SMOKE_BOMB) == -1) {
+      Event_SetMessageId(MsgWeyardVaultSmokeFull);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    } else {
+      GameFlag_Set(FLAG_WEYARD_VAULT_SMOKE_SECURED);
+      ItemDisplay_ShowItem(ITEM_SMOKE_BOMB, 3);
+    }
+  }
+  Event_End();
+}
+
 /// Once Move pushes the crate aside, the way up to the inn's loft opens.
 /// This is in Vault's room with the crate: when Move has pushed the crate to
 /// column 42, the passage behind it opens.
@@ -423,6 +449,8 @@ static void LogRoomsA_CheckCrateMoved(void) {
     GameFlag_Set(FLAG_VAULT_CRATE_MOVED);
   }
   Event_End();
+  if (GameFlag_Get(FLAG_VAULT_CRATE_MOVED))
+    LogRoomsA_SecureThievesSupplies();
 }
 
 /// In Vault's weapon and armor shop, across the counter the weapon shop opens;
@@ -4030,6 +4058,7 @@ struct Trigger gLogRoomsA_Triggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_INNKEEPER, CONDITION_ALWAYS, MSGNO(MsgVaultThatVolcanoCostUsALot) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 0x400 | ACTOR_SUSPECTED_LEADER, CONDITION_ALWAYS, EVENT(LogRoomsA_SuspectedLeaderDodges) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 0x400 | ACTOR_SUSPECTED_THIEF, CONDITION_ALWAYS, EVENT(LogRoomsA_SuspectedThiefDodges) },
+    { TRIGGER_TALK, ACTOR_CRATE, IF_FLAG_SET(FLAG_VAULT_CRATE_MOVED), EVENT(LogRoomsA_SecureThievesSupplies) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_CRATE, FLAG_VAULT_CRATE_MOVED, EVENT(LogRoomsA_CheckCrateMoved) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_LOG_ROOMS_A_INN_BARREL, CONDITION_ALWAYS, EVENT(LogRoomsA_SearchEmptyBarrel) },
     { EXAMINE_TRIGGER(EXAMINE_JAR), MB_LOG_ROOMS_A_JAR, FLAG_LOG_ROOMS_A_JAR_COINS, FIND_COINS(7) },

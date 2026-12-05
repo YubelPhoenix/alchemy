@@ -1,5 +1,5 @@
 {
-  "checkpoint": 389,
+  "checkpoint": 390,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -520,10 +520,10 @@
       "id": "vault",
       "group": "Mandatory campaign",
       "name": "Vault",
-      "last_known_pass": null,
-      "evidence_level": "source",
-      "known": "Sarah introduction; early campaign",
-      "next": "Review Ivan and rumors; verify native progression",
+      "last_known_pass": 390,
+      "evidence_level": "diagnostic",
+      "known": "Sarah introduction; early campaign; Pass390: optional supply confiscation after Move or re-examining shifted crate, one Smoke Bomb and persistent 0xb0d; leader loses his bomb at battle construction when secured. Rebalanced mandatory three-thief battle with distinct leader/accomplice roles. Native shifted-crate reward and exact inventory passed on final ROM; actual Move and live combat not verified.",
+      "next": "Review Ivan and rumors; verify native progression; Natural Move-to-choice-to-battle route, decline/full/repeat/save/reload, prepared versus unprepared combat and defeat retry; remote flag collision check.",
       "status": "open"
     },
     {
@@ -690,10 +690,10 @@
       "id": "formations",
       "group": "Combat and progression",
       "name": "Bosses and formations",
-      "last_known_pass": 359,
+      "last_known_pass": 390,
       "evidence_level": "diagnostic",
-      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions; Pass384 read-only compiled combat export and separate exact-source commander survival/action-count regression; no balance changes or native fights; last substantive pass unchanged.",
-      "next": "Reconcile main, rerun failures and assess normal-level strategies",
+      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions; Pass384 read-only compiled combat export and separate exact-source commander survival/action-count regression; no balance changes or native fights; last substantive pass unchanged. Pass390: Vault formation 29 preserved at three enemies; leader/accomplice stats, targeting, recovery and Sleep weakness retuned; scoped item-formula decoding fix. Compiled combat export and exact-source tests passed, live encounter unverified.",
+      "next": "Reconcile main, rerun failures and assess normal-level strategies; Validate Vault at normal levels and inspect actual enemy item actions and inventory in both preparation branches.",
       "status": "open"
     },
     {
@@ -1014,6 +1014,14 @@
         "bilibin"
       ],
       "substantive": false
+    },
+    {
+      "pass": 390,
+      "entries": [
+        "vault",
+        "formations"
+      ],
+      "substantive": true
     }
   ]
 }
