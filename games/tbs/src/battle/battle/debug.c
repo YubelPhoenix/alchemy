@@ -246,8 +246,11 @@ void DebugBattle_ViewMessages(void) {
 /// FLAG_DJINN_LESSON, and resets the task table, heap and VRAM cache
 /// before each battle.
 #ifdef ASHFALL_DIAG_BATTLE
-/// The Wraith (formation 390, 9,000 HP): sturdy enough to last two rounds.
+/// The formation the diagnostic ROM fights; the build may choose another
+/// (-DASHFALL_DIAG_ENCOUNTER=n). The Wraith (390, 9,000 HP) lasts two rounds.
+#ifndef ASHFALL_DIAG_ENCOUNTER
 #define ASHFALL_DIAG_ENCOUNTER 390
+#endif
 
 /// Diagnostic ROM only: fights ASHFALL_DIAG_ENCOUNTER again and again with
 /// debug preset 0 (Isaac, Garet, Ivan and Mia at level 35), a Venus and a

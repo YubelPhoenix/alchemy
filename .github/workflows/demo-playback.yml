@@ -52,11 +52,26 @@ jobs:
           cp release.sha256 diag.sha256 evidence/
           echo "commit $GITHUB_SHA tree $(git rev-parse HEAD^{tree})" > evidence/source.txt
           tail -20 evidence/session/mgba.log || true
+      - name: Battle controller on campaign formations
+        run: |
+          set +e
+          cd "$RUNNER_TEMP/diag"
+          for case in "400 3 goma-bridge-guard" "403 2 altin-flood-guard"; do
+            set -- $case
+            touch games/tbs/src/battle/battle/debug.c
+            make -j2 tbs-en CARGO=false CFLAGS_tbs="-O2 -mthumb -mthumb-interwork -nostdinc -fcall-used-r4 -DASHFALL_DIAG_BATTLE=1 -DASHFALL_DIAG_ENCOUNTER=$1" >/dev/null
+            cp out/tbs-en/tbs-en.gba "$RUNNER_TEMP/f$1.gba"; cp out/tbs-en/tbs-en.elf "$RUNNER_TEMP/f$1.elf"
+            python3 "$GITHUB_WORKSPACE/tools/ashfall_devkit/runner/battle_controller.py" --rom "$RUNNER_TEMP/f$1.gba" --elf "$RUNNER_TEMP/f$1.elf" \
+              --appdir "$GITHUB_WORKSPACE/squashfs-root" --out "$GITHUB_WORKSPACE/evidence/controller-$3" --expect-defeated $2
+            echo "$3 exit $?" >> "$GITHUB_WORKSPACE/evidence/controller-summary.txt"
+            sha256sum "$RUNNER_TEMP/f$1.gba" >> "$GITHUB_WORKSPACE/evidence/controller-summary.txt"
+          done
+          cat "$GITHUB_WORKSPACE/evidence/controller-summary.txt"
       - name: Commit evidence to its own branch
         if: always()
         run: |
           mkdir -p evidence; echo "job status: ${{ job.status }}" > evidence/status.txt
-          rm -rf evidence/session/home evidence/session/qa.gba evidence/session/qa.sav evidence/*/session/home evidence/*/session/qa.gba
+          rm -rf evidence/session/home evidence/session/qa.gba evidence/session/qa.sav evidence/*/session/home evidence/*/session/qa.gba evidence/*/session/qa.sav
           branch="evidence/${GITHUB_REF_NAME}"
           git config user.name "ashfall-ci"; git config user.email "ci@users.noreply.github.com"
           git checkout --orphan "$branch"
