@@ -1,0 +1,1 @@
+quest watch_patrol: OK; 6 files, 7 flags, 13 messages; paths {'golden': 7, 'decline': 2, 'full_bag': 5}

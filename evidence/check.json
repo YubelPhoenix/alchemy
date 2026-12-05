@@ -1,0 +1,43 @@
+{
+ "quest": "watch_patrol",
+ "files": [
+  "games/tbs/include/flags.h",
+  "games/tbs/src/scene/alderwatch.c",
+  "games/tbs/src/scene/alderwatch_scene_tables.inc",
+  "games/tbs/src/scene/import/alderwatch.s",
+  "games/tbs/src/scene/quest_watch_patrol.inc",
+  "games/tbs/text/en.po"
+ ],
+ "flags": {
+  "bombs_given": "0xd00",
+  "thanked": "0xd01",
+  "traded": "0xd02",
+  "stage_accepted": "0xd03",
+  "stage_done": "0xd04",
+  "patrol_pending": "0xd05",
+  "patrol_won": "0xd06"
+ },
+ "messages": {
+  "offer": 12564,
+  "accepted": 12565,
+  "declined": 12566,
+  "ready": 12567,
+  "later": 12568,
+  "reward": 12569,
+  "bag_full": 12570,
+  "after": 12571,
+  "relief_thought": 12572,
+  "watch_thanks": 12573,
+  "trade": 12574,
+  "trade_done": 12575,
+  "trade_no": 12576
+ },
+ "errors": [],
+ "warnings": [],
+ "ok": true,
+ "paths": {
+  "golden": 7,
+  "decline": 2,
+  "full_bag": 5
+ }
+}

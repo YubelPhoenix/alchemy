@@ -1,0 +1,3 @@
+quest-watch-patrol-decline exit 0
+quest-watch-patrol-full_bag exit 0
+quest-watch-patrol-golden exit 0

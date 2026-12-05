@@ -1,0 +1,443 @@
+{
+  "scenario": "Quest watch_patrol: decline path, segment 1",
+  "rom_sha256": "016eac876a4aba6d3e6a4e36a9eb9f2e25d559ef3571f024647edcbffa0cac05",
+  "elf_sha256": "e227621a71b8dd81ef086d3fd3f80da6ddcf6a079b180326410f7b8ab1779533",
+  "scenario_sha256": "907d8fc9cb7c17350b7df0679d50aafdc50500984f395dc3d41af070ecadcae7",
+  "runner_sha256": "a87736cb6758e48404562ce60ac8765ffcee8572d1c63f90a1731ecaf315d8ac",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 1,
+    "xz": [
+      280,
+      544
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa11"
+    ],
+    "clear": [
+      "0xd00",
+      "0xd01",
+      "0xd02",
+      "0xd03",
+      "0xd04",
+      "0xd05",
+      "0xd06"
+    ],
+    "coins": 100,
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_Alderwatch",
+          "flags": {
+            "0xd00": 0,
+            "0xd01": 0,
+            "0xd02": 0,
+            "0xd03": 0,
+            "0xd04": 0,
+            "0xd05": 0,
+            "0xd06": 0
+          },
+          "coins": 100,
+          "dialogue": "closed"
+        },
+        "label": "start state"
+      },
+      "state": {
+        "flags": {
+          "0xd00": 0,
+          "0xd01": 0,
+          "0xd02": 0,
+          "0xd03": 0,
+          "0xd04": 0,
+          "0xd05": 0,
+          "0xd06": 0
+        },
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 604,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 544.0,
+        "facing": 16384,
+        "coins": 100,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "remember_items": [
+          "0xe2"
+        ]
+      },
+      "items": {
+        "0xe2": 0
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "item_count": {
+            "0xe2": 0
+          }
+        },
+        "label": "assumption: the party holds no ITEM_SMOKE_BOMB"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 604,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 544.0,
+        "facing": 16384,
+        "coins": 100,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "A",
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "gate_relief talk: script opened"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 700,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 547.4794158935547,
+        "facing": 16384,
+        "coins": 100,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 12,
+        "voice_sound": 272
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 40,
+        "pre": "RIGHT"
+      },
+      "presses": 6
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "flags": {
+            "0xd00": 0,
+            "0xd01": 0,
+            "0xd02": 0,
+            "0xd03": 0,
+            "0xd04": 0,
+            "0xd05": 0,
+            "0xd06": 0
+          },
+          "coins": 100,
+          "item_delta": {
+            "0xe2": 0
+          }
+        },
+        "label": "gate_relief talk: script done"
+      },
+      "state": {
+        "flags": {
+          "0xd00": 0,
+          "0xd01": 0,
+          "0xd02": 0,
+          "0xd03": 0,
+          "0xd04": 0,
+          "0xd05": 0,
+          "0xd06": 0
+        },
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 1138,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 547.4794158935547,
+        "facing": 16384,
+        "coins": 100,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "walk_to": [
+          280,
+          544
+        ],
+        "tol": 10,
+        "budget": 60,
+        "expect_scene": "SceneId_Alderwatch",
+        "map": "alderwatch/exterior"
+      },
+      "route": {
+        "cells": 1,
+        "waypoints": [
+          [
+            280,
+            544
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 1138,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 547.4794158935547,
+        "facing": 16384,
+        "coins": 100,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          211,
+          280,
+          547
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 9,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 10,
+      "step": {
+        "press": "A",
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "gate_relief talk: script opened"
+      },
+      "state": {
+        "flags": {},
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 1234,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 550.9588317871094,
+        "facing": 16384,
+        "coins": 100,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 12,
+        "voice_sound": 272
+      },
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "free": true,
+        "max": 40
+      },
+      "presses": 6
+    },
+    {
+      "i": 13,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "flags": {
+            "0xd00": 0,
+            "0xd01": 0,
+            "0xd02": 0,
+            "0xd03": 1,
+            "0xd04": 0,
+            "0xd05": 0,
+            "0xd06": 0
+          },
+          "coins": 100,
+          "item_delta": {
+            "0xe2": 0
+          }
+        },
+        "label": "gate_relief talk: script done"
+      },
+      "state": {
+        "flags": {
+          "0xd00": 0,
+          "0xd01": 0,
+          "0xd02": 0,
+          "0xd03": 1,
+          "0xd04": 0,
+          "0xd05": 0,
+          "0xd06": 0
+        },
+        "scene": 211,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 1552,
+        "x": 280.0,
+        "y": 0.0,
+        "z": 550.9588317871094,
+        "facing": 16384,
+        "coins": 100,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 211,
+    "entrance": 1,
+    "sequence_result": 3,
+    "frame": 557,
+    "x": 280.0,
+    "y": 0.0,
+    "z": 544.0,
+    "facing": 16384,
+    "coins": 100,
+    "hpMax": 117,
+    "ppMax": 29,
+    "hp": 112,
+    "pp": 9,
+    "talk_actor": null,
+    "voice_sound": null
+  },
+  "last_completed": {
+    "index": 13,
+    "state": {
+      "flags": {},
+      "scene": 211,
+      "entrance": 1,
+      "sequence_result": 3,
+      "frame": 1552,
+      "x": 280.0,
+      "y": 0.0,
+      "z": 550.9588317871094,
+      "facing": 16384,
+      "coins": 100,
+      "hpMax": 117,
+      "ppMax": 29,
+      "hp": 112,
+      "pp": 9,
+      "talk_actor": null,
+      "voice_sound": null
+    }
+  }
+}
