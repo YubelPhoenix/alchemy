@@ -613,6 +613,14 @@ static void Kalay_TalkToSarah(void) {
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
   }
+  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
+    Event_SetMessageId(MsgWeyardSarahMournhollowIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardSarahMournhollowReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
+  }
   // This action is independent of battle victory; preserve it after defeat.
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) && Actor_GetById(ACTOR_ITEM_MERCHANT)) {

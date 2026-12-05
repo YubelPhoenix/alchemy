@@ -369,10 +369,27 @@ static const struct Trigger ossuaryVaultTriggers[]={
 static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
 
 /* BlackmereClerkHome: independent residential scene; exit returns to its own doorstep. */
+static void ClerkHomeTalk(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED)) {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkRepeat);
+ } else if (GameFlag_Get(FLAG_MOURNHOLLOW_RECONSTRUCTED)) {
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardMournhollowClerkIsaac);
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkOffer);
+   Event_SetMessageId(MsgWeyardMournhollowClerkChoice);
+   Event_OpenMessage(ACTOR_FIRST_PLACED,0);
+   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkCompare);
+     BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardMournhollowClerkReply);
+     GameFlag_Set(FLAG_MOURNHOLLOW_CLERK_COMPARED);
+   } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkDecline);
+ } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereClerkHomeTalk);
+ Event_End();
+}
 static const struct SceneEntrance clerkhomeEntrances[]={{1,CONDITION_ALWAYS,104,0,200,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 clerkhomeExits[]={SCENE_EXITS(BlackmereClerkHome),SCENE_EXIT(1,Blackmere,4),SCENE_EXITS_END};
 static const struct ActorTemplate clerkhomeActors[]={{SPRITE_MAN_WITH_GLASSES,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(120),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
-static const struct Trigger clerkhomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereClerkHomeTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereClerkHomeMind)},{TRIGGERS_END}};
+static const struct Trigger clerkhomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(ClerkHomeTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereClerkHomeMind)},{TRIGGERS_END}};
 
 /* BlackmereFamilyHome: independent residential scene; exit returns to its own doorstep. */
 static const struct SceneEntrance familyhomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
@@ -381,27 +398,64 @@ static const struct ActorTemplate familyhomeActors[]={{SPRITE_WOMAN_IN_GREEN_DRE
 static const struct Trigger familyhomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyHomeTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyHomeMind)},{TRIGGERS_END}};
 
 /* BlackmereWorkshop: independent residential scene; exit returns to its own doorstep. */
+/* A spare smoke bomb comes from the workshop, not the abandoned homes.
+ * Do not consume the evidence or mark a full-bag attempt as rewarded. */
+static void WorkshopTalk(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED)) {
+   if (GameFlag_Get(FLAG_MOURNHOLLOW_WORKSHOP_REWARD)) {
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopRepeat);
+   } else {
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopOffer);
+     if (PartyInventory_Add(ITEM_SMOKE_BOMB)==-1) {
+       BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopFull);
+     } else {
+       GameFlag_Set(FLAG_MOURNHOLLOW_WORKSHOP_REWARD);
+       FieldMessage_Show(MsgWeyardMournhollowWorkshopReward,1);
+     }
+   }
+ } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereWorkshopTalk);
+ Event_End();
+}
 static const struct SceneEntrance workshopEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 workshopExits[]={SCENE_EXITS(BlackmereWorkshop),SCENE_EXIT(1,Blackmere,6),SCENE_EXITS_END};
 static const struct ActorTemplate workshopActors[]={{SPRITE_STOUT_MAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(152),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
-static const struct Trigger workshopTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopMind)},{TRIGGERS_END}};
+static const struct Trigger workshopTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WorkshopTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopMind)},{TRIGGERS_END}};
 
 
 /* Mournhollow: abandoned settlement, no living resident actors. */
-static void MournhollowMemorial(void){Event_Start();FieldMessage_Show(MsgWeyardMournhollowMemorial,1);Event_End();}
-static void ReadMournhollowRecords(void){Event_Start();FieldMessage_Show(MsgWeyardMournhollowRecords,1);Event_End();}
+/* Reconstruction is optional, records observations rather than assuming deaths,
+ * and can be completed in any clue order. The memorial is never a loot chest. */
+static void MournhollowMemorial(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_MOURNHOLLOW_RECONSTRUCTED)) {
+   FieldMessage_Show(MsgWeyardMournhollowMemorialRepeat,1);
+ } else {
+   FieldMessage_Show(MsgWeyardMournhollowMemorial,1);
+   if (GameFlag_Get(FLAG_MOURNHOLLOW_RECORDS_READ) &&
+       GameFlag_Get(FLAG_MOURNHOLLOW_COTTAGE_READ) &&
+       GameFlag_Get(FLAG_MOURNHOLLOW_HOME_READ) &&
+       GameFlag_Get(FLAG_MOURNHOLLOW_PROVISIONER_READ)) {
+     BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardMournhollowReconstructIsaac);
+     FieldMessage_Show(MsgWeyardMournhollowReconstruct,1);
+     GameFlag_Set(FLAG_MOURNHOLLOW_RECONSTRUCTED);
+   } else FieldMessage_Show(MsgWeyardMournhollowNeedClues,1);
+ }
+ Event_End();
+}
+static void ReadMournhollowRecords(void) { Read(FLAG_MOURNHOLLOW_RECORDS_READ,MsgWeyardMournhollowRecords); }
 static const struct SceneEntrance MournhollowRecordsEntrances[]={{1,CONDITION_ALWAYS,88,0,184,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowRecordsExits[]={SCENE_EXITS(MournhollowRecords),SCENE_EXIT(1,Mournhollow,2),SCENE_EXITS_END};
 static const struct Trigger MournhollowRecordsTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowRecords)},{TRIGGERS_END}};
-static void ReadMournhollowCottage(void){Event_Start();FieldMessage_Show(MsgWeyardMournhollowCottage,1);Event_End();}
+static void ReadMournhollowCottage(void) { Read(FLAG_MOURNHOLLOW_COTTAGE_READ,MsgWeyardMournhollowCottage); }
 static const struct SceneEntrance MournhollowCottageEntrances[]={{1,CONDITION_ALWAYS,104,0,200,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowCottageExits[]={SCENE_EXITS(MournhollowCottage),SCENE_EXIT(1,Mournhollow,3),SCENE_EXITS_END};
 static const struct Trigger MournhollowCottageTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowCottage)},{TRIGGERS_END}};
-static void ReadMournhollowHome(void){Event_Start();FieldMessage_Show(MsgWeyardMournhollowHome,1);Event_End();}
+static void ReadMournhollowHome(void) { Read(FLAG_MOURNHOLLOW_HOME_READ,MsgWeyardMournhollowHome); }
 static const struct SceneEntrance MournhollowHomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowHomeExits[]={SCENE_EXITS(MournhollowHome),SCENE_EXIT(1,Mournhollow,4),SCENE_EXITS_END};
 static const struct Trigger MournhollowHomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowHome)},{TRIGGERS_END}};
-static void ReadMournhollowProvisioner(void){Event_Start();FieldMessage_Show(MsgWeyardMournhollowProvisioner,1);Event_End();}
+static void ReadMournhollowProvisioner(void) { Read(FLAG_MOURNHOLLOW_PROVISIONER_READ,MsgWeyardMournhollowProvisioner); }
 static const struct SceneEntrance MournhollowProvisionerEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowProvisionerExits[]={SCENE_EXITS(MournhollowProvisioner),SCENE_EXIT(1,Mournhollow,5),SCENE_EXITS_END};
 static const struct Trigger MournhollowProvisionerTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowProvisioner)},{TRIGGERS_END}};

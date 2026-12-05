@@ -69542,3 +69542,71 @@ msgstr "He missed two paydays.\nThen they blamed him for\nhis debts.{end_wait}"
 msgctxt "MsgWeyardAjaAccountIsaacBurden"
 msgid "12384"
 msgstr "Keep a copy of the order.\nThe next man they dismiss\nmay need your help.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowMemorialRepeat"
+msgid "12385"
+msgstr "We have pieced together\nthe village records.\nTheir fate remains unknown.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowReconstructIsaac"
+msgid "12386"
+msgstr "The carts stopped coming.\nThen the families left.\nNo one wrote where.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowReconstruct"
+msgid "12387"
+msgstr "The departure dates and\nthe diverted goods match.{page_break}A ration clerk in\nBlackmere may know\nwhere the carts went.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowNeedClues"
+msgid "12388"
+msgstr "Four homes remain.\nTheir belongings may tell\nus what happened here.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowClerkRepeat"
+msgid "12389"
+msgstr "I kept the dates you gave\nme. I will not put any\nfamily names on the list.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowClerkIsaac"
+msgid "12390"
+msgstr "We found departure dates\nin Mournhollow. Its carts\nwere diverted before that.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowClerkOffer"
+msgid "12391"
+msgstr "Let me check the old\nration sheets. I only\nneed the dates.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowClerkChoice"
+msgid "12392"
+msgstr "Compare the dates without\nsharing household names?{end_now}"
+
+msgctxt "MsgWeyardMournhollowClerkCompare"
+msgid "12393"
+msgstr "These deliveries were\nentered here as received.\nBut the carts never came.{page_break}Someone signed for them\nanyway. I cannot tell\nyou where the people went.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowClerkReply"
+msgid "12394"
+msgstr "Keep the missing goods\nseparate from the names.\nWe still need both leads.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowClerkDecline"
+msgid "12395"
+msgstr "I understand. Come back\nif you change your mind.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowWorkshopRepeat"
+msgid "12396"
+msgstr "Keep that smoke bomb\nhandy. Some roads are\nbetter left unfought.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowWorkshopOffer"
+msgid "12397"
+msgstr "The clerk told me about\nthe missing cargo. I have\na spare smoke bomb for you.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowWorkshopFull"
+msgid "12398"
+msgstr "Your packs are full.\nI will keep it here\nfor your next visit.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowWorkshopReward"
+msgid "12399"
+msgstr "Isaac received a\nSmoke Bomb!{end_wait}"
+
+msgctxt "MsgWeyardSarahMournhollowIsaac"
+msgid "12400"
+msgstr "Mournhollow was emptied.\nThe food records show\nmissing deliveries.{end_wait}"
+
+msgctxt "MsgWeyardSarahMournhollowReply"
+msgid "12401"
+msgstr "I will ask the drivers.\nWe have no proof yet\nthat the people were taken.{page_break}I will keep the village\nseparate from my other\nmissing-person reports.{end_wait}"
