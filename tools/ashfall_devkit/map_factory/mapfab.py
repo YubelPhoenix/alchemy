@@ -1,0 +1,1027 @@
+#!/usr/bin/env python3
+"""Ashfall Map Factory: specification-driven native map generation.
+
+    mapfab.py sources   [--group]                         maps and their tileset groups (JSON)
+    mapfab.py suggest   SOURCE                             candidate prefab rectangles from a native map
+    mapfab.py view      SOURCE [--rect x,y,w,h] --png P     render a source region with a labelled cell grid
+    mapfab.py prefabs   LIBRARY [--tag T] [--sheet PNG]    list a library's prefabs/terrains, contact sheet
+    mapfab.py build     SPEC [--out DIR] [--only SECTION] [--preview PNG] [--overlay PNG]
+    mapfab.py check     SPEC [--out DIR] [--json FILE]     rebuild in memory and compare: damage, reachability, composition, budget
+    mapfab.py repair    SPEC [--out DIR] [--apply]          restore damaged prefab cells (provenance-proven only)
+    mapfab.py integrate SPEC --plan|--apply|--rollback JOURNAL   (see integrate.py)
+
+Every command prints one JSON object on stdout (machine-readable for GPT); --human adds a summary on stderr.
+
+Model. A generated map borrows one native tileset: the palette and tile sheets of a PRIMARY source map row,
+its per-layer priorities and character bases, and its animation/blend scripts. Prefabs are rectangles of
+native maps that share that tileset (same palette, sheets, priorities and character bases); they are
+referenced, never copied into the library, so the library cannot drift from the art it names. Metatiles
+and shapes a prefab needs are merged into the generated map's own tables (primary table first, unchanged,
+then appended rows; append-only across rebuilds, so selective regeneration never renumbers cells).
+
+Determinism. Every op draws from random.Random(f"{seed}:{section}:{op index}"); a section's ops are
+clipped to its rectangle and read occupancy only inside it, so changing one section never changes
+another. --only SECTION rewrites only that section's rectangle in an existing output.
+
+Evidence level of every check here is STATIC. Gameplay acceptance needs the emulator runner.
+"""
+import argparse, copy, hashlib, json, os, random, re, subprocess, sys, tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get('ASHFALL_ROOT') or HERE.parents[2]).resolve()
+sys.path.insert(0, str(ROOT / 'tools/qa/map_graphics'))
+sys.path.insert(0, str(ROOT / 'tools/qa/collision'))
+import viewer, terrain  # noqa: E402
+
+MAPDIR = 'games/tbs/src/map'
+MB_WALL = 255
+GRID = 128
+
+
+class FabError(Exception):
+    pass
+
+
+def need(ok, msg):
+    if not ok:
+        raise FabError(msg)
+
+
+# --------------------------------------------------------------------------- sources
+
+_PROJECT = None
+
+
+def project():
+    global _PROJECT
+    if _PROJECT is None:
+        _PROJECT = viewer.Project(str(ROOT))
+    return _PROJECT
+
+
+def map_dir_of(label):
+    rel, _ = project().headers[label]
+    return str(Path(rel).parent.relative_to(MAPDIR))
+
+
+class Source:
+    """One native map row seen through its three layer windows, in cells."""
+    _cache = {}
+
+    @classmethod
+    def get(cls, ref):
+        if ref not in cls._cache:
+            cls._cache[ref] = cls(ref)
+        return cls._cache[ref]
+
+    def __init__(self, ref):
+        P = project(); self.ref = ref
+        name, _, row = ref.partition('@')
+        rows = [i for i, r in enumerate(P.rows) if i != 1 and r[0] in P.headers and map_dir_of(r[0]) == name]
+        need(rows, f'source {name!r}: no gMaps row uses games/tbs/src/map/{name}/map.s')
+        if row:
+            need(int(row) in rows, f'source {ref!r}: row {row} does not use that map'); self.row = int(row)
+        else:
+            self.row = rows[0]
+        self.dir = name; self.d = d = P.load(self.row); hd = d['header']
+        need(hd[0] == 0 and hd[1] == 0, f'{ref}: map bounds must start at 0,0')
+        need(all(l[0] % 2 == 0 and l[1] % 2 == 0 for l in d['layers']), f'{ref}: odd layer offsets unsupported')
+        need(all(l[2:6] == [16, 16, 0, 0] for l in d['layers']), f'{ref}: parallax/drifting layers unsupported')
+        self.W, self.H = (hd[2] + 1) // 2, (hd[3] + 1) // 2
+        self.offs = [(l[0] // 2, l[1] // 2) for l in d['layers']]
+        self.labels = P.rows[self.row]
+        # Prefabs mix only within one tileset: palette, sheets A-C (+ animation sheet D), priorities, char bases.
+        self.key = tuple(self.labels[1:6]) + tuple(hd[4:10])
+        self._transparent = {}
+
+    def cell(self, li, x, y):
+        ox, oy = self.offs[li]
+        return self.d['cells'][((oy + y) % GRID) * GRID + (ox + x) % GRID]
+
+    def grounded(self, li, x, y, base):
+        """Cell at screen (x, y) with the collision of the ground it shows, rebased from `base` to 0:
+        (metatile word, behavior, shape row as a tuple)."""
+        p = self.cell(li, x, y)[0]
+        _, b, z = self.cell(li, x, y + base // 2)
+        row = list(self.d['shapes'][z])
+        if base:
+            k = row[0] & 15
+            for i in (1, 2, 3):
+                v = row[i] if k == 11 or row[i] < 128 else row[i] - 256
+                row[i] = (v - base) & 255 if k != 11 else max(0, v - base)
+        return (p, b, tuple(row))
+
+    def auto_base(self, rect):
+        """The ground height an object in `rect` stands on: the even height h for which the rows h/2 below
+        the picture are most often flat ground at exactly h (self-consistent displacement)."""
+        x, y, w, h = rect; best = (0, -1)
+        heights = sorted({r[1] for r in self.d['shapes'] if (r[0] & 15) in (0, 14, 15) and r[1] < 128 and r[1] % 2 == 0})
+        for hb in heights:
+            n = 0
+            for yy in range(y, y + h):
+                for xx in range(x, x + w):
+                    _, b, z = self.cell(0, xx, yy + hb // 2); r = self.d['shapes'][z]
+                    n += (r[0] & 15) in (0, 14, 15) and r[1] == hb and b != MB_WALL
+            if n > best[1]:
+                best = (hb, n)
+        return best[0]
+
+    def transparent(self, li, idx):
+        """True when metatile idx draws nothing on layer li (every pixel index 0)."""
+        k = (li, idx)
+        if k not in self._transparent:
+            base = self.d['header'][7 + li]; ok = True
+            for e in self.d['mt'][idx]:
+                a = base * 512 + (e & 1023)
+                if not 1 <= a // 512 <= 3:
+                    ok = False; break
+                if any(viewer.tile_pixels(self.d['art'], a, e)):
+                    ok = False; break
+            self._transparent[k] = ok
+        return self._transparent[k]
+
+    def asset(self, kind):
+        """Source TSV of the primary's ANIMATION/BLEND script, or None."""
+        _, s = project().headers[self.labels[0]]
+        m = re.search(r'^\.L' + re.escape(self.labels[0]) + '_' + kind + r':\s*\n\s*\.incbin\s+"([^"]+)"', s, re.M)
+        return viewer.Project.source(m[1], kind) if m else None
+
+
+# --------------------------------------------------------------------------- library
+
+def library_path(name):
+    p = Path(name)
+    return p if p.suffix == '.tsv' and p.exists() else HERE / 'prefabs' / f'{name}.tsv'
+
+
+class Library:
+    """prefabs/<name>.tsv: kind  name  source  x  y  w  h  tags  mask  base  note.
+    The rectangle is in SCREEN cells (what the render shows). Golden Sun's grid is pseudo-3D: a cell's
+    picture is drawn where it appears, but its behavior and shape describe the ground, which on raised
+    terrain lies height/16 cells further south. `base` is the ground height (in the shape table's 8-pixel
+    units, even, or `auto`) the object stands on: its collision is read from the rows `base/2` below the
+    picture and its heights are rebased to 0, the generated map's ground.
+    kind terrain: the layer-0 cells of the rectangle are a weighted palette of ground variants.
+    kind prefab:  all three layers of the rectangle; mask names a terrain whose pictures are left out
+                  of layer 0 when placing (so a house sits on whatever ground is there), or `ground`,
+                  which leaves out every flat walkable layer-0 cell (trees: keep trunk and canopy only);
+                  transparent overhead cells are always left out."""
+
+    def __init__(self, name):
+        self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
+        self.terrains, self.prefabs = {}, {}
+        for n, line in enumerate(self.path.read_text().splitlines(), 1):
+            if not line.strip() or line.startswith('#'):
+                continue
+            f = line.split('\t'); f += [''] * (11 - len(f))
+            kind, name_, src, x, y, w, h, tags, mask, base, note = f[:11]
+            need(kind in ('terrain', 'prefab'), f'{self.path.name}:{n}: kind must be terrain or prefab')
+            need(re.fullmatch(r'[a-z][a-z0-9_]*', name_), f'{self.path.name}:{n}: bad name {name_!r}')
+            rect = tuple(int(v) for v in (x, y, w, h))
+            if kind == 'terrain' and name_ in self.terrains:     # a terrain may sample several rectangles
+                self.terrains[name_]['extra'].append(dict(source=src, rect=rect, base=base or '0', line=n)); continue
+            need(name_ not in self.terrains and name_ not in self.prefabs, f'{self.path.name}:{n}: duplicate {name_}')
+            need(base in ('', 'auto') or re.fullmatch(r'\d+', base) and int(base) % 2 == 0,
+                 f'{self.path.name}:{n}: base must be empty, auto or an even height')
+            entry = dict(kind=kind, name=name_, source=src, rect=rect, tags=[t for t in tags.split(',') if t],
+                         mask=mask or None, base=base or '0', note=note, line=n, extra=[])
+            (self.terrains if kind == 'terrain' else self.prefabs)[name_] = entry
+        keys = {}
+        for e in list(self.terrains.values()) + [x for t in self.terrains.values() for x in t['extra']] + list(self.prefabs.values()):
+            s = Source.get(e['source']); x, y, w, h = e['rect']
+            need(w > 0 and h > 0 and x >= 0 and y >= 0 and x + w <= s.W and y + h <= s.H,
+                 f'{self.path.name}:{e["line"]}: rect outside {e["source"]} ({s.W}x{s.H})')
+            keys.setdefault(s.key, []).append(e.get('name', f'line {e["line"]}'))
+        need(len(keys) <= 1, f'library {name} mixes tilesets: {list(keys.values())}')
+        for p in self.prefabs.values():
+            need(p['mask'] in (None, 'ground') or p['mask'] in self.terrains, f'{p["name"]}: mask must be a terrain or "ground"')
+
+    def base_of(self, e):
+        s = Source.get(e['source'])
+        return s.auto_base(e['rect']) if e['base'] == 'auto' else int(e['base'])
+
+    def terrain_cells(self, name):
+        """[(cell, count)] of a terrain's ground variants; cells are (p, b, shape row) rebased to height 0."""
+        t = self.terrains.get(name); need(t, f'unknown terrain {name!r}')
+        counts = {}
+        for part in [t] + t['extra']:
+            s = Source.get(part['source']); x, y, w, h = part['rect']; base = self.base_of(part)
+            for yy in range(y, y + h):
+                for xx in range(x, x + w):
+                    # a terrain is plain flat ground at 0, or a wall when tagged so (the void around rooms)
+                    c = (s.cell(0, xx, yy)[0], MB_WALL if 'wall' in t['tags'] else 0, (0, 0, 0, 0))
+                    counts[(part['source'], c)] = counts.get((part['source'], c), 0) + 1
+        # all parts share one tileset (checked above), so the first source stands for the pictures
+        src = Source.get(t['source'])
+        merged = {}
+        for (sref, c), n in counts.items():
+            ss = Source.get(sref); key = (tuple(ss.d['mt'][c[0] & 4095]), c[1], c[2])
+            if key not in merged:
+                merged[key] = [ss, c, 0]
+            merged[key][2] += n
+        if all(v[0] is src for v in merged.values()):
+            return src, sorted(((v[1], v[2]) for v in merged.values()), key=lambda kv: (-kv[1], kv[0]))
+        need(False, f'terrain {name}: sampling several source maps is not supported yet')
+
+    def pictures(self, name):
+        """Metatile pictures (rows) of a terrain, for masking by what a cell shows, not its number."""
+        s, cells = self.terrain_cells(name)
+        return {tuple(s.d['mt'][c[0] & 4095]) for c, _ in cells}
+
+    def prefab_cells(self, name):
+        """[(dx, dy, layer, cell)] of a prefab, rebased, mask and transparency applied, plus its source."""
+        p = self.prefabs.get(name); need(p, f'unknown prefab {name!r}')
+        s = Source.get(p['source']); x, y, w, h = p['rect']; base = self.base_of(p)
+        masked = self.pictures(p['mask']) if p['mask'] and p['mask'] != 'ground' else set()
+        excluded = set()
+        for t in p['tags']:
+            if t.startswith('exclude='):
+                ex, ey, ew, eh = (int(v) for v in t[8:].split(':'))
+                excluded |= {(ex + i, ey + j) for i in range(ew) for j in range(eh)}
+        out = []
+        for dy in range(h):
+            for dx in range(w):
+                if (dx, dy) in excluded:
+                    continue
+                for li in range(3):
+                    c = s.grounded(li, x + dx, y + dy, base)
+                    if li == 0 and tuple(s.d['mt'][c[0] & 4095]) in masked:
+                        continue
+                    if li == 0 and p['mask'] == 'ground' and c[1] == 0 and (c[2][0] & 15) in (0, 14, 15) and (
+                            c[2][1] == 0 or all(s.transparent(k, s.cell(k, x + dx, y + dy)[0] & 4095) for k in (1, 2))):
+                        continue                              # flat walkable ground with nothing above: target's ground shows
+                    if li > 0 and s.transparent(li, c[0] & 4095) and c[1] == 0:
+                        continue
+                    out.append((dx, dy, li, c))
+        return s, out
+
+    def with_tag(self, tags):
+        tags = set(tags)
+        return sorted(n for n, p in self.prefabs.items() if tags & set(p['tags']))
+
+    def clean_tags(self, name):
+        return [t for t in self.prefabs[name]['tags'] if '=' not in t]
+
+
+# --------------------------------------------------------------------------- generated map model
+
+class Tables:
+    """The generated map's metatile and shape tables: only the pictures and shapes it uses (or the primary's
+    whole table first with "full_table"), deduplicated by content, appended in build order and never
+    reordered once on disk, so a selective rebuild keeps every other cell's numbers."""
+
+    def __init__(self, primary, existing=None, full=False):
+        if existing:
+            self.mt, self.shapes = [tuple(r) for r in existing[0]], [tuple(r) for r in existing[1]]
+        elif full:
+            self.mt, self.shapes = [tuple(r) for r in primary.d['mt']], [tuple(r) for r in primary.d['shapes']]
+        else:
+            self.mt, self.shapes = [], []
+        self.mt_index = {}
+        for i, r in enumerate(self.mt):
+            self.mt_index.setdefault(r, i)
+        self.shape_index = {}
+        for i, r in enumerate(self.shapes):
+            self.shape_index.setdefault(r, i)
+        self.primary = primary
+
+    def adopt(self, src, cell):
+        """Map a source cell into this map's tables. cell = (word, behavior, shape index or shape row)."""
+        p, b, z = cell
+        row = tuple(src.d['mt'][p & 4095]); i = self.mt_index.get(row)
+        if i is None:
+            i = len(self.mt); need(i < 4095, 'metatile table full (4095)'); self.mt.append(row); self.mt_index[row] = i
+        sh = tuple(src.d['shapes'][z]) if isinstance(z, int) else tuple(z); j = self.shape_index.get(sh)
+        if j is None:
+            j = len(self.shapes); need(j < 256, 'shape table full (256)'); self.shapes.append(sh); self.shape_index[sh] = j
+        return ((p & 0xf000) | i, b, j)
+
+
+class Model:
+    def __init__(self, W, H, tables, fill):
+        need(2 <= W <= 64 and 2 <= H <= 64, 'size: each side 2..64 cells (three layer windows share the 128x128 grid)')
+        self.W, self.H, self.tables = W, H, tables
+        self.layers = [[fill[li]] * (W * H) for li in range(3)]
+        self.owner = [None] * (W * H)          # layer-0 provenance: (section, op, prefab or terrain)
+        self.solid = [False] * (W * H)         # occupied by a placed prefab
+        self.reserved = [False] * (W * H)      # paths, clear zones, exits
+        self.placements = []
+
+    def inside(self, x, y):
+        return 0 <= x < self.W and 0 <= y < self.H
+
+    def put(self, li, x, y, cell, owner=None):
+        if self.inside(x, y):
+            self.layers[li][y * self.W + x] = cell
+            if owner is not None:
+                self.owner[y * self.W + x] = owner
+
+
+def resolve_fill(primary):
+    """Cell every layer starts from: primary's grid fill on layer 0, a transparent metatile above."""
+    m = re.match(r'grid:\S+\tat:\S+\tfill:(\S+)', (ROOT / project().headers[primary.labels[0]][0]).with_name('map.txt').read_text())
+    f = viewer.hexcell(m[1], True) if m else (0, 0, 0)
+    clear = next((i for i in range(len(primary.d['mt'])) if primary.transparent(1, i) and primary.transparent(2, i)), 0)
+    return [f, (clear, 0, 0), (clear, 0, 0)]  # shape 0 of the primary: its flat ground
+
+
+class Builder:
+    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event')
+
+    def __init__(self, spec, existing_tables=None):
+        self.spec = spec; validate(spec)
+        self.lib = Library(spec['library'])
+        self.primary = Source.get(spec.get('tileset') or next(iter(self.lib.terrains.values()))['source'])
+        lk = next(iter(Source.get(e['source']).key for e in list(self.lib.terrains.values()) + list(self.lib.prefabs.values())))
+        need(lk == self.primary.key, f'tileset {self.primary.ref} does not match library {self.lib.name}')
+        self.tables = Tables(self.primary, existing_tables, spec.get('full_table', False))
+        W, H = spec['size']; fill = resolve_fill(self.primary)
+        fill = [self.tables.adopt(self.primary, f) for f in fill]
+        self.m = Model(W, H, self.tables, fill); self.fill = fill
+        self.seed = spec.get('seed', 0); self.warnings = []
+
+    def rng(self, section, i):
+        return random.Random(f'{self.seed}:{section.get("seed", "")}:{section["name"]}:{i}')
+
+    def build(self):
+        for sec in self.spec['sections']:
+            rect = tuple(sec.get('rect') or (0, 0, self.m.W, self.m.H))
+            need(rect[0] >= 0 and rect[1] >= 0 and rect[0] + rect[2] <= self.m.W and rect[1] + rect[3] <= self.m.H,
+                 f'section {sec["name"]}: rect outside the map')
+            for i, op in enumerate(sec.get('ops', [])):
+                getattr(self, 'op_' + op['op'])(sec, rect, i, op, self.rng(sec, i))
+        return self.m
+
+    # -- helpers
+    @staticmethod
+    def clip(rect, x, y):
+        return rect[0] <= x < rect[0] + rect[2] and rect[1] <= y < rect[1] + rect[3]
+
+    def terrain_pick(self, name, rng):
+        s, variants = self.lib.terrain_cells(name)
+        total = sum(n for _, n in variants); r = rng.randrange(total)
+        for c, n in variants:
+            r -= n
+            if r < 0:
+                return s, c
+        return s, variants[0][0]
+
+    def stamp(self, sec, rect, i, name, x0, y0, door=None, solid=True, triggers=None):
+        """Place a prefab. Its source scene's trigger ids mean nothing here: `door` gives the doorway (the
+        southernmost trigger of the prefab) this scene's exit id, `triggers` maps other old ids to new ones,
+        and every other trigger cell becomes plain ground. Shared search spots (jar, barrel...) stay."""
+        s, cells = self.lib.prefab_cells(name); w, h = self.lib.prefabs[name]['rect'][2:]
+        own = (sec['name'], i, name); remap = {int(k): v for k, v in (triggers or {}).items()}
+        trig = [(dy, c[1]) for dx, dy, li, c in cells if li == 0 and 1 <= c[1] <= 239]
+        if door is not None:
+            need(trig, f'{name}: door given but the prefab has no trigger cell')
+            remap.setdefault(max(trig)[1], door)
+        for dx, dy, li, c in cells:
+            x, y = x0 + dx, y0 + dy
+            if not self.clip(rect, x, y):
+                continue
+            if 1 <= c[1] <= 239:
+                c = (c[0], remap.get(c[1], 0), c[2])
+            self.m.put(li, x, y, self.tables.adopt(s, c), own)
+            if solid and li == 0:
+                self.m.solid[y * self.m.W + x] = True
+        self.m.placements.append(dict(section=sec['name'], op=i, prefab=name, x=x0, y=y0, w=w, h=h, door=door))
+
+    # -- ops
+    def op_fill(self, sec, rect, i, op, rng):
+        r = tuple(op.get('rect') or rect)
+        for y in range(r[1], r[1] + r[3]):
+            for x in range(r[0], r[0] + r[2]):
+                if self.clip(rect, x, y):
+                    s, c = self.terrain_pick(op['terrain'], rng)
+                    self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
+
+    def op_place(self, sec, rect, i, op, rng):
+        need(op['prefab'] in self.lib.prefabs, f'{sec["name"]} op {i}: unknown prefab {op["prefab"]}')
+        x, y = op['at']; self.stamp(sec, rect, i, op['prefab'], x, y, op.get('door'), triggers=op.get('triggers'))
+
+    def op_tile(self, sec, rect, i, op, rng):
+        r = tuple(op.get('rect') or rect); name = op['prefab']; w, h = self.lib.prefabs[name]['rect'][2:]
+        for y in range(r[1], r[1] + r[3], h):
+            for x in range(r[0], r[0] + r[2], w):
+                self.stamp(sec, (max(rect[0], r[0]), max(rect[1], r[1]), min(r[2], rect[2]), min(r[3], rect[3])), i, name, x, y)
+
+    def op_frame(self, sec, rect, i, op, rng):
+        """Tile a prefab around the rect's edge, leaving `gaps` ([x,y,w,h]) open."""
+        name = op['prefab']; w, h = self.lib.prefabs[name]['rect'][2:]; t = op.get('thickness', max(w, h))
+        gaps = [tuple(g) for g in op.get('gaps', [])]
+        x0, y0, W, H = rect
+        bands = [(x0, y0, W, t), (x0, y0 + H - t, W, t), (x0, y0 + t, t, H - 2 * t), (x0 + W - t, y0 + t, t, H - 2 * t)]
+        for b in bands:
+            for y in range(b[1], b[1] + b[3], h):
+                for x in range(b[0], b[0] + b[2], w):
+                    sub = (b[0], b[1], b[2], b[3])
+                    self.stamp(sec, sub, i, name, x, y)
+        for g in gaps:                                     # reopen: restore the section's ground, drop overhead
+            for y in range(g[1], g[1] + g[3]):
+                for x in range(g[0], g[0] + g[2]):
+                    if self.clip(rect, x, y):
+                        if op.get('gap_terrain'):
+                            s, c = self.terrain_pick(op['gap_terrain'], rng); self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, 'gap'))
+                        for li in (1, 2):
+                            self.m.put(li, x, y, self.fill[li])
+                        self.m.solid[y * self.m.W + x] = False; self.m.reserved[y * self.m.W + x] = True
+
+    def op_path(self, sec, rect, i, op, rng):
+        """An L-segmented path through points, `width` cells wide; `wobble` 0..1 roughens the edges."""
+        pts = [tuple(p) for p in op['points']]; w = op.get('width', 2); wob = op.get('wobble', 0.0)
+        cells = set()
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            horiz_first = rng.random() < 0.5 if op.get('bend') == 'random' else op.get('bend', 'h') == 'h'
+            corner = (bx, ay) if horiz_first else (ax, by)
+            for (px, py), (qx, qy) in (((ax, ay), corner), (corner, (bx, by))):
+                for t in range(max(abs(qx - px), abs(qy - py)) + 1):
+                    x = px + (t if qx > px else -t if qx < px else 0); y = py + (t if qy > py else -t if qy < py else 0)
+                    lo = -(w // 2) - (1 if wob and rng.random() < wob / 2 else 0)
+                    hi = (w - 1) // 2 + (1 if wob and rng.random() < wob / 2 else 0)
+                    for k in range(lo, hi + 1):
+                        cells.add((x + k, y) if px == qx else (x, y + k))
+        for x, y in sorted(cells):
+            if self.clip(rect, x, y) and self.m.inside(x, y) and not self.m.solid[y * self.m.W + x]:
+                s, c = self.terrain_pick(op['terrain'], rng)
+                self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
+                self.m.reserved[y * self.m.W + x] = True
+
+    def op_clear(self, sec, rect, i, op, rng):
+        x0, y0, w, h = op['rect']
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                if self.clip(rect, x, y) and self.m.inside(x, y):
+                    self.m.reserved[y * self.m.W + x] = True
+
+    def op_exit(self, sec, rect, i, op, rng):
+        need(1 <= op['id'] <= 239, 'exit id must be 1..239 (a scene trigger id)')
+        x0, y0, w, h = op['rect']
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                if self.clip(rect, x, y):
+                    p, b, z = self.m.layers[0][y * self.m.W + x]; self.m.put(0, x, y, (p, op['id'], z))
+                    self.m.reserved[y * self.m.W + x] = True
+
+    def op_event(self, sec, rect, i, op, rng):
+        need(1 <= op['behavior'] <= 247, 'event behavior must be a trigger id 1..239 or a shared search spot 242..247')
+        x, y = op['at']; p, b, z = self.m.layers[0][y * self.m.W + x]; self.m.put(0, x, y, (p, op['behavior'], z))
+
+    def op_scatter(self, sec, rect, i, op, rng):
+        """Place `count` prefabs chosen from `prefabs`/`tags` with natural clustering.
+        cluster 0 spreads them evenly at random; towards 1 they gather round a few centres (groves, rock
+        falls); `spacing` keeps a gap of cells between footprints; reserved cells (paths, exits, clear zones)
+        and placed prefabs are never covered."""
+        names = op.get('prefabs') or self.lib.with_tag(op.get('tags', [])); need(names, f'{sec["name"]} op {i}: nothing to scatter')
+        r = tuple(op.get('rect') or rect); sp = op.get('spacing', 1); cl = op.get('cluster', 0.5); count = op['count']
+        centres = [(rng.uniform(r[0], r[0] + r[2]), rng.uniform(r[1], r[1] + r[3])) for _ in range(max(1, round(count * cl / 3)))]
+        placed = 0
+        for _ in range(count * 60):
+            if placed >= count:
+                break
+            name = rng.choice(names); w, h = self.lib.prefabs[name]['rect'][2:]
+            if rng.random() < cl:
+                cx, cy = rng.choice(centres); x = int(rng.gauss(cx, 1.5 + 2 * (1 - cl)) - w / 2); y = int(rng.gauss(cy, 1.5 + 2 * (1 - cl)) - h / 2)
+            else:
+                x = rng.randrange(r[0], max(r[0] + 1, r[0] + r[2] - w + 1)); y = rng.randrange(r[1], max(r[1] + 1, r[1] + r[3] - h + 1))
+            if not (r[0] <= x and r[1] <= y and x + w <= r[0] + r[2] and y + h <= r[1] + r[3]):
+                continue
+            if not (self.clip(rect, x, y) and self.clip(rect, x + w - 1, y + h - 1)):
+                continue
+            ok = True
+            for yy in range(y - sp, y + h + sp):
+                for xx in range(x - sp, x + w + sp):
+                    if self.m.inside(xx, yy) and self.clip(rect, xx, yy):
+                        k = yy * self.m.W + xx
+                        inner = x <= xx < x + w and y <= yy < y + h
+                        if self.m.solid[k] or (inner and self.m.reserved[k]):
+                            ok = False; break
+                if not ok:
+                    break
+            if ok:
+                self.stamp(sec, rect, i, name, x, y); placed += 1
+        if placed < count:
+            self.warnings.append(f'{sec["name"]} op {i}: placed {placed} of {count} (no room)')
+
+
+# --------------------------------------------------------------------------- spec
+
+SPEC_KEYS = {'id', 'label', 'library', 'tileset', 'size', 'seed', 'sections', 'entrances', 'npcs', 'targets',
+             'intended_unreachable', 'note', 'scene', 'full_table'}
+
+
+def validate(spec):
+    need(isinstance(spec, dict), 'spec must be a JSON object')
+    unknown = set(spec) - SPEC_KEYS; need(not unknown, f'unknown spec keys {sorted(unknown)}')
+    for k in ('id', 'label', 'library', 'size', 'sections'):
+        need(k in spec, f'spec missing "{k}"')
+    need(re.fullmatch(r'[a-z][a-z0-9_]{2,40}', spec['id']), 'id: lowercase letters, digits, underscore')
+    need(re.fullmatch(r'[A-Z][A-Za-z0-9]{2,40}', spec['label']), 'label: PascalCase, used as Field_Fab<label>')
+    need(isinstance(spec['size'], list) and len(spec['size']) == 2, 'size: [width, height] in cells')
+    names = [s.get('name') for s in spec['sections']]
+    need(len(set(names)) == len(names) and all(names), 'sections need unique names')
+    rects = []
+    for s in spec['sections']:
+        for op in s.get('ops', []):
+            need(op.get('op') in Builder.OPS, f'section {s["name"]}: unknown op {op.get("op")!r} (one of {Builder.OPS})')
+        if s.get('rect'):
+            rects.append((s['name'], s['rect']))
+    for a, (an, ar) in enumerate(rects):           # sections with rects own disjoint areas (independent rebuilds)
+        for bn, br in rects[a + 1:]:
+            need(ar[0] + ar[2] <= br[0] or br[0] + br[2] <= ar[0] or ar[1] + ar[3] <= br[1] or br[1] + br[3] <= ar[1],
+                 f'sections {an} and {bn} overlap')
+    for e in spec.get('entrances', []):
+        need({'id', 'x', 'y'} <= set(e), 'entrance needs id, x, y (cells)')
+
+
+def load_spec(path):
+    return json.loads(Path(path).read_text())
+
+
+# --------------------------------------------------------------------------- output
+
+def dirname(spec):
+    return 'fab_' + spec['id']
+
+
+def hexcell(c):
+    return f'{c[0]:x}:{c[1]:x}:{c[2]:x}'
+
+
+def grid_text(m, fill):
+    rows = []
+    for y in range(2 * m.H):
+        row = []
+        for x in range(2 * m.W):
+            if y < m.H and x < m.W:
+                c = m.layers[0][y * m.W + x]
+            elif y < m.H:
+                c = m.layers[1][y * m.W + x - m.W]
+            elif x < m.W:
+                c = m.layers[2][(y - m.H) * m.W + x]
+            else:
+                c = fill
+            row.append(hexcell(c))
+        rows.append(' '.join(row))
+    return f'grid:128x128\tat:0,0\tfill:{hexcell(fill)}\n' + '\n'.join(rows) + '\n'
+
+
+def parse_grid(text, W, H):
+    _, cells, _ = viewer.grid(text)
+    layers = [[None] * (W * H) for _ in range(3)]
+    for y in range(H):
+        for x in range(W):
+            layers[0][y * W + x] = cells[y * GRID + x]
+            layers[1][y * W + x] = cells[y * GRID + x + W]
+            layers[2][y * W + x] = cells[(y + H) * GRID + x]
+    return layers
+
+
+def table_text(header, rows, hexa):
+    f = (lambda v: f'0x{v:x}') if hexa else str
+    return header + '\n' + '\n'.join('\t'.join(f(v) for v in r) for r in rows) + '\n'
+
+
+def read_tables(out):
+    mt = viewer.table((out / 'metatiles.tsv').read_text(), ['u16'] * 4)
+    sh = viewer.table((out / 'shapes.tsv').read_text(), ['u8'] * 4)
+    return mt, sh
+
+
+def map_asm(spec, primary, extra):
+    L = 'Field_Fab' + spec['label']; d = f'{MAPDIR}/{dirname(spec)}'; hd = primary.d['header']; W, H = spec['size']
+    lay = [l[2:8] for l in primary.d['layers']]
+    def layer(x, y, l): return f'\tmap_layer {x}, {y}, ' + ', '.join(str(v) for v in l)
+    parts = [('METATILES', 'metatiles.delta1.lz'), ('SHAPES', 'shapes.table.lz'), ('GRID', 'map.grid.lz')]
+    opt = [('ANIMATION', 'tileset_anims.script.lz'), ('BLEND', 'blend.script.lz')]
+    lines = ['\t.include "games/tbs/src/map/map.inc"', '\t.section .rodata', '\t.balign 4',
+             f'@ Generated by tools/ashfall_devkit/map_factory from {spec["id"]}.json; tileset of {primary.dir}.',
+             f'\t.global {L}', f'{L}:',
+             f'\tmap_header 0, 0, {2 * W}, {2 * H}, ' + ', '.join(str(v) for v in hd[4:12]),
+             layer(0, 0, lay[0]), layer(2 * W, 0, lay[1]), layer(0, 2 * H, lay[2])]
+    for k, _ in parts:
+        lines.append(f'\tmap_offset {L}, .L{L}_{k}')
+    for k, _ in opt:
+        lines.append(f'\tmap_offset {L}, .L{L}_{k}' if k in extra else f'\tmap_offset {L}')
+    lines.append(f'\tmap_offset {L}, .L{L}_MARKERS')
+    for k, f in parts + [o for o in opt if o[0] in extra]:
+        lines += [f'.L{L}_{k}:', f'\t.incbin "{d}/{f}"', '\t.balign 4, 0']
+    lines += [f'.L{L}_MARKERS:', '\ttreasure_spots_end', '\t.balign 4, 0']
+    return '\n'.join(lines) + '\n'
+
+
+def write_output(spec, b, out, only=None):
+    """Write the map folder. With only=SECTION, keep every cell outside that section's rect as it is on disk."""
+    m = b.m; fill = (resolve_fill(b.primary)[0])
+    fill = b.tables.adopt(b.primary, fill)
+    if only:
+        sec = next((s for s in spec['sections'] if s['name'] == only), None); need(sec, f'--only: no section {only!r}')
+        need((out / 'map.txt').is_file(), '--only needs an existing build in --out')
+        old = parse_grid((out / 'map.txt').read_text(), m.W, m.H); r = sec.get('rect') or (0, 0, m.W, m.H)
+        for li in range(3):
+            for y in range(m.H):
+                for x in range(m.W):
+                    if not Builder.clip(r, x, y):
+                        m.layers[li][y * m.W + x] = old[li][y * m.W + x]
+    out.mkdir(parents=True, exist_ok=True)
+    extra = {}
+    for kind, name in (('ANIMATION', 'tileset_anims.tsv'), ('BLEND', 'blend.tsv')):
+        src = b.primary.asset(kind)
+        if src and (ROOT / src).is_file():
+            extra[kind] = name; (out / name).write_text((ROOT / src).read_text())
+    hdr_mt = (ROOT / project().headers[b.primary.labels[0]][0]).with_name('metatiles.tsv').read_text().splitlines()[0]
+    hdr_sh = (ROOT / project().headers[b.primary.labels[0]][0]).with_name('shapes.tsv').read_text().splitlines()[0]
+    (out / 'metatiles.tsv').write_text(table_text(hdr_mt, b.tables.mt, True))
+    (out / 'shapes.tsv').write_text(table_text(hdr_sh, b.tables.shapes, False))
+    (out / 'map.txt').write_text(grid_text(m, fill))
+    (out / 'map.s').write_text(map_asm(spec, b.primary, extra))
+    return extra
+
+
+def scene_data(b, layers=None):
+    """A viewer.Project.load-shaped dict for the generated map, so the native renderer and terrain model apply."""
+    m = b.m; layers = layers or m.layers; d = dict(b.primary.d); W, H = m.W, m.H
+    fill = b.tables.adopt(b.primary, resolve_fill(b.primary)[0])
+    cells = [fill] * (GRID * GRID)
+    for y in range(H):
+        for x in range(W):
+            cells[y * GRID + x] = layers[0][y * W + x]
+            cells[y * GRID + x + W] = layers[1][y * W + x]
+            cells[(y + H) * GRID + x] = layers[2][y * W + x]
+    hd = list(b.primary.d['header']); hd[2], hd[3] = 2 * W, 2 * H
+    lays = [[0, 0] + b.primary.d['layers'][0][2:], [2 * W, 0] + b.primary.d['layers'][1][2:], [0, 2 * H] + b.primary.d['layers'][2][2:]]
+    d.update(header=hd, layers=lays, cells=cells, original=cells, mt=[list(r) for r in b.tables.mt],
+             shapes=[list(r) for r in b.tables.shapes], placeholders=0, markers=[], label='Field_Fab' + b.spec['label'], scenes=[])
+    return d
+
+
+def render(b, layers=None, path=None, sections=False, scale=1):
+    from PIL import ImageDraw
+    im, _, _ = project().render_detailed(b.primary.row, scene_data=scene_data(b, layers))
+    im = im.convert('RGB')
+    if sections:
+        dr = ImageDraw.Draw(im)
+        for s in b.spec['sections']:
+            if s.get('rect'):
+                x, y, w, h = s['rect']; dr.rectangle([x * 16, y * 16, (x + w) * 16 - 1, (y + h) * 16 - 1], outline=(255, 255, 255)); dr.text((x * 16 + 3, y * 16 + 2), s['name'], fill=(255, 255, 255))
+    if scale != 1:
+        im = im.resize((im.width * scale, im.height * scale))
+    if path:
+        im.save(path)
+    return im
+
+
+# --------------------------------------------------------------------------- collision model adapter
+
+class FabMap:
+    """Duck-types tools/qa/collision core.Map over a generated map, for sim.reach and core.overlay."""
+
+    def __init__(self, b, layers=None):
+        import core  # noqa: F401
+        self.viewer, self.terrain, self.P = viewer, terrain, project()
+        self.d = scene_data(b, layers); self.cells = self.d['cells']; self.b = b; self.layers_ = layers
+        self.label = self.d['label']; self.row = b.primary.row
+        self.x0, self.z0, self.x1, self.z1 = terrain.bounds(self.d)
+        self.gx0, self.gz0, self.gx1, self.gz1 = 0, 0, b.m.W, b.m.H
+        self.lookup = self.P.terrain_tables(); self._art = None
+
+    def cell(self, gx, gz):
+        import core
+        return core.Map.cell(self, gx, gz)
+
+    def actor_cell(self, x, z, layer=0):
+        i = terrain.cell_index(self.d, layer, x, z)
+        return None if i is None else (i % GRID, i // GRID)
+
+    def in_bounds(self, gx, gz):
+        return 0 <= gx < self.b.m.W and 0 <= gz < self.b.m.H
+
+    def kind(self, c):
+        import core
+        return core.Map.kind(self, c)
+
+    def artwork(self):
+        if self._art is None:
+            self._art = render(self.b, self.layers_)
+        return self._art
+
+
+# --------------------------------------------------------------------------- checks
+
+def reachability(b, layers=None):
+    import sim
+    fm = FabMap(b, layers); spec = b.spec
+    starts = [(e['x'], e['y']) for e in spec.get('entrances', [])]
+    if not starts:
+        return dict(status='unverified', reason='spec has no entrances')
+    seen, _ = sim.reach(fm, starts)
+    targets = []
+    W = b.m.W; L0 = layers[0] if layers else b.m.layers[0]
+    for y in range(b.m.H):                                   # every trigger cell: exits, doors, examine spots
+        for x in range(W):
+            beh = L0[y * W + x][1]
+            if 1 <= beh <= 239 or 242 <= beh <= 247:
+                adj = [(x + dx, y + dy) for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))]
+                targets.append(dict(kind='trigger', behavior=beh, cell=[x, y], reachable=any(a in seen for a in adj)))
+    for n in spec.get('npcs', []) + spec.get('targets', []):
+        adj = [(n['x'] + dx, n['y'] + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        targets.append(dict(kind=n.get('kind', 'npc'), cell=[n['x'], n['y']], reachable=any(a in seen for a in adj)))
+    intended = {tuple(c) for c in spec.get('intended_unreachable', [])}
+    bad = [t for t in targets if not t['reachable'] and tuple(t['cell']) not in intended]
+    # Exits grouped by behavior: one reachable cell of an exit region is enough.
+    by = {}
+    for t in targets:
+        if t['kind'] == 'trigger':
+            by.setdefault(t['behavior'], []).append(t['reachable'])
+    exits_bad = sorted(k for k, v in by.items() if not any(v))
+    others_bad = [t for t in bad if t['kind'] != 'trigger']
+    return dict(status='failed' if exits_bad or others_bad else 'passed', evidence='STATIC', reachable_cells=len(seen),
+                unreachable_triggers=exits_bad, unreachable_targets=others_bad, targets=len(targets))
+
+
+def composition(b, layers=None):
+    """Numbers a reviewer can compare between maps; none of them is a verdict."""
+    m = b.m; L0 = layers[0] if layers else m.layers[0]; W, H = m.W, m.H
+    same = sum(L0[y * W + x][0] == L0[y * W + (W - 1 - x)][0] for y in range(H) for x in range(W // 2))
+    sym = same / max(1, H * (W // 2))
+    pl = [p for p in m.placements if not p.get('frame')]
+    deco = [p for p in pl if 'scatter' in str(p)]
+    cx = [(p['x'] + p['w'] / 2, p['y'] + p['h'] / 2) for p in m.placements]
+    nn = []
+    for i, a in enumerate(cx):
+        d = [((a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2) ** .5 for j, c in enumerate(cx) if j != i]
+        if d:
+            nn.append(min(d))
+    free = [not m.solid[k] for k in range(W * H)]
+    best = 0                                                  # largest open square (negative space)
+    dp = [[0] * (W + 1) for _ in range(H + 1)]
+    for y in range(1, H + 1):
+        for x in range(1, W + 1):
+            if free[(y - 1) * W + x - 1]:
+                dp[y][x] = 1 + min(dp[y - 1][x], dp[y][x - 1], dp[y - 1][x - 1]); best = max(best, dp[y][x])
+    rep = {}
+    for p in m.placements:
+        rep[p['prefab']] = rep.get(p['prefab'], 0) + 1
+    adj_same = sum(1 for a in m.placements for c in m.placements if a is not c and a['prefab'] == c['prefab']
+                   and abs(a['x'] - c['x']) <= a['w'] and abs(a['y'] - c['y']) <= a['h'] and a['op'] != c['op']) // 2
+    return dict(mirror_symmetry=round(sym, 3), occupied_share=round(sum(m.solid) / (W * H), 3),
+                largest_open_square=best, placements=len(m.placements), prefab_use=rep,
+                mean_nearest_neighbour=round(sum(nn) / len(nn), 2) if nn else None,
+                same_prefab_touching_across_ops=adj_same,
+                notes=['mirror_symmetry above ~0.6 reads as artificial', 'largest_open_square under 3 reads as cluttered',
+                       'composition numbers inform review; they do not approve a map'])
+
+
+def trigger_cells(b):
+    """{behavior: [[x, y], ...]} of every trigger and search-spot cell on the ground layer."""
+    out = {}
+    for k, c in enumerate(b.m.layers[0]):
+        if 1 <= c[1] <= 247:
+            out.setdefault(str(c[1]), []).append([k % b.m.W, k // b.m.W])
+    return out
+
+
+def ags_graphics():
+    exe = ROOT / 'tools/out/ags-graphics'
+    return exe if exe.is_file() else None
+
+
+def budget(out, extra):
+    """Encode every table with the build's own encoder and report its ROM bytes."""
+    exe = ags_graphics()
+    if not exe:
+        return dict(status='unverified', reason='tools/out/ags-graphics not built (make tools)')
+    sizes = {}
+    with tempfile.TemporaryDirectory() as t:
+        for src, dst in [('map.txt', 'map.grid.lz'), ('metatiles.tsv', 'metatiles.delta1.lz'), ('shapes.tsv', 'shapes.table.lz')] + \
+                [(n, n.replace('.tsv', '.script.lz')) for n in extra.values()]:
+            r = subprocess.run([str(exe), str(out / src), f'{t}/{dst}'], capture_output=True, text=True)
+            if r.returncode:
+                return dict(status='failed', file=src, error=r.stderr.strip()[-400:])
+            sizes[dst] = os.path.getsize(f'{t}/{dst}')
+    return dict(status='passed', evidence='encoded with tools/out/ags-graphics', bytes=sizes, total=sum(sizes.values()),
+                new_resources=1, note='borrows the primary palette and tile sheets: no new graphics resources')
+
+
+def diff_layers(a, b, W, H):
+    out = []
+    for li in range(3):
+        for k in range(W * H):
+            if a[li][k] != b[li][k]:
+                out.append((li, k % W, k // W, a[li][k], b[li][k]))
+    return out
+
+
+def check(spec, out):
+    b = None
+    disk_tables = read_tables(out) if (out / 'metatiles.tsv').is_file() else None
+    b = Builder(spec, disk_tables)
+    b.build(); W, H = b.m.W, b.m.H
+    res = dict(spec=spec['id'], out=str(out), evidence='STATIC')
+    if not (out / 'map.txt').is_file():
+        res['status'] = 'failed'; res['error'] = 'no build at --out (run build first)'; return res, b
+    disk = parse_grid((out / 'map.txt').read_text(), W, H)
+    problems = []
+    nmt, nsh = len(disk_tables[0]), len(disk_tables[1])
+    for li in range(3):
+        for k, c in enumerate(disk[li]):
+            if (c[0] & 4095) >= nmt or c[2] >= nsh:
+                problems.append(dict(kind='invalid-cell-reference', layer=li, cell=[k % W, k // W]))
+    damage, edits = [], []
+    for li, x, y, want, got in diff_layers(b.m.layers, disk, W, H):
+        own = b.m.owner[y * W + x]
+        rec = dict(layer=li, cell=[x, y], expected=hexcell(want), found=hexcell(got), owner=list(own) if own else None)
+        # A cell a prefab placed, changed on disk, is damage only when its picture changed and the found
+        # metatile is not the prefab's own: provenance proves what belongs there.
+        prefab_owned = own is not None and own[2] in b.lib.prefabs
+        (damage if prefab_owned else edits).append(rec)
+    reach = reachability(b, disk)
+    res.update(status='failed' if problems or damage or reach['status'] == 'failed' else 'passed',
+               structural=problems, prefab_damage=damage, manual_edits=edits, reachability=reach,
+               composition=composition(b, disk), budget=budget(out, {k: v for k, v in (('ANIMATION', 'tileset_anims.tsv'), ('BLEND', 'blend.tsv')) if (out / v).is_file()}),
+               warnings=b.warnings)
+    res['summary'] = (f"{res['status']}: {len(damage)} damaged prefab cells, {len(edits)} manual edits (reviewable), "
+                      f"reachability {reach['status']}")
+    return res, b
+
+
+def repair(spec, out, apply):
+    """Restore prefab-owned cells that differ from what the spec places. Never touches manual edits
+    outside prefab footprints, never changes art the spec does not prove. Writes a journal for undo."""
+    res, b = check(spec, out)
+    W, H = b.m.W, b.m.H
+    disk = parse_grid((out / 'map.txt').read_text(), W, H)
+    fixes = res.get('prefab_damage', [])
+    fixed = copy.deepcopy(disk)
+    for f in fixes:
+        x, y = f['cell']; fixed[f['layer']][y * W + x] = b.m.layers[f['layer']][y * W + x]
+    report = dict(spec=spec['id'], proposals=fixes, applied=False, confidence='high (cell provenance from the spec)',
+                  untouched_manual_edits=len(res.get('manual_edits', [])))
+    if apply and fixes:
+        jdir = ROOT / 'out/mapfab_journal' / spec['id']; jdir.mkdir(parents=True, exist_ok=True)
+        stamp = hashlib.sha1((out / 'map.txt').read_bytes()).hexdigest()[:12]
+        (jdir / f'map.txt.{stamp}.before').write_bytes((out / 'map.txt').read_bytes())
+        fill = b.tables.adopt(b.primary, resolve_fill(b.primary)[0])
+        b2 = copy.copy(b); b2.m = copy.copy(b.m); b2.m.layers = fixed
+        (out / 'map.txt').write_text(grid_text(b2.m, fill))
+        report.update(applied=True, undo=str(jdir / f'map.txt.{stamp}.before'))
+    return report
+
+
+# --------------------------------------------------------------------------- suggest / prefabs / sources
+
+def suggest(source, min_cells=4):
+    """Candidate prefab rectangles on a native map. A cell is structure when either upper layer differs
+    from that layer's dominant metatile (roofs, canopies, raised terrain) or its behavior is a wall, a
+    trigger or a search spot; connected structure becomes one candidate. A hint, never a decision."""
+    from collections import Counter
+    s = Source.get(source)
+    bg = [Counter(s.cell(li, x, y)[0] & 4095 for y in range(s.H) for x in range(s.W)).most_common(1)[0][0] for li in range(3)]
+    def structural(x, y):
+        b = s.cell(0, x, y)[1]
+        return any((s.cell(li, x, y)[0] & 4095) != bg[li] for li in (1, 2)) or b == MB_WALL or 1 <= b <= 239 or 242 <= b <= 247
+    seen = set(); out = []
+    for y in range(s.H):
+        for x in range(s.W):
+            if (x, y) in seen or not structural(x, y):
+                continue
+            q = [(x, y)]; seen.add((x, y)); comp = []
+            while q:
+                cx, cy = q.pop(); comp.append((cx, cy))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    n = (cx + dx, cy + dy)
+                    if 0 <= n[0] < s.W and 0 <= n[1] < s.H and n not in seen and structural(*n):
+                        seen.add(n); q.append(n)
+            if len(comp) < min_cells:
+                continue
+            xs = [c[0] for c in comp]; ys = [c[1] for c in comp]
+            r = [min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1]
+            trig = sorted({s.cell(0, cx, cy)[1] for cx, cy in comp if 1 <= s.cell(0, cx, cy)[1] <= 239})
+            walls = sum(s.cell(0, cx, cy)[1] == MB_WALL for cx, cy in comp)
+            out.append(dict(rect=r, cells=len(comp), fill=round(len(comp) / (r[2] * r[3]), 2), trigger_ids=trig,
+                            wall_share=round(walls / len(comp), 2)))
+    return dict(source=source, size=[s.W, s.H], dominant_upper_metatiles=bg[1:], candidates=sorted(out, key=lambda c: -c['cells']))
+
+
+def view(source, rect, path, scale=2):
+    """Render part of a native map with a labelled cell grid (for choosing prefab rectangles)."""
+    from PIL import ImageDraw
+    s = Source.get(source); x, y, w, h = rect or (0, 0, s.W, s.H)
+    im, _ = project().render(s.row); im = im.convert('RGB').crop((x * 16, y * 16, (x + w) * 16, (y + h) * 16))
+    im = im.resize((im.width * scale, im.height * scale)); dr = ImageDraw.Draw(im); c = 16 * scale
+    for i in range(w + 1):
+        dr.line([(i * c, 0), (i * c, im.height)], fill=(255, 255, 255) if (x + i) % 5 == 0 else (90, 90, 90))
+    for j in range(h + 1):
+        dr.line([(0, j * c), (im.width, j * c)], fill=(255, 255, 255) if (y + j) % 5 == 0 else (90, 90, 90))
+    for i in range(0, w, 5 - x % 5 if x % 5 else 5):
+        pass
+    for i in range(w):
+        if (x + i) % 5 == 0:
+            dr.text((i * c + 2, 1), str(x + i), fill=(255, 255, 0))
+    for j in range(h):
+        if (y + j) % 5 == 0:
+            dr.text((2, j * c + 2), str(y + j), fill=(0, 255, 255))
+    im.save(path)
+    return dict(source=source, rect=[x, y, w, h], png=path)
+
+
+def prefab_sheet(lib, path, names=None):
+    """Each prefab as it will be stamped: placed on the library's first terrain, mask and rebasing applied,
+    with its collision drawn beside it."""
+    from PIL import Image, ImageDraw
+    import core
+    names = names or sorted(lib.prefabs); ground = next(iter(lib.terrains))
+    tiles = []
+    for n in names:
+        w, h = lib.prefabs[n]['rect'][2:]
+        spec = dict(id='sheet_preview', label='SheetPreview', library=lib.name, size=[w + 2, h + 2], seed=0,
+                    sections=[dict(name='s', ops=[dict(op='fill', terrain=ground), dict(op='place', prefab=n, at=[1, 1])])])
+        b = Builder(spec); b.build()
+        art = render(b); col = core.overlay(FabMap(b), scale=1, grid=False).convert('RGB')
+        both = Image.new('RGB', (art.width * 2 + 4, art.height), (24, 24, 28)); both.paste(art, (0, 0)); both.paste(col, (art.width + 4, 0))
+        tiles.append((f'{n} base {lib.base_of(lib.prefabs[n])}', both))
+    cols = 3; cw = max(t.width for _, t in tiles) + 10; ch = max(t.height for _, t in tiles) + 20
+    sheet = Image.new('RGB', (cols * cw, ((len(tiles) + cols - 1) // cols) * ch), (24, 24, 28)); dr = ImageDraw.Draw(sheet)
+    for i, (n, t) in enumerate(tiles):
+        x, y = (i % cols) * cw + 4, (i // cols) * ch + 16
+        sheet.paste(t, (x, y)); dr.text((x, y - 13), n, fill=(230, 230, 230))
+    sheet.save(path)
+
+
+def sources(group):
+    P = project(); out = []; groups = {}
+    for i, r in enumerate(P.rows):
+        if i == 1 or r[0] not in P.headers:
+            continue
+        try:
+            s = Source.get(map_dir_of(r[0]) + f'@{i}')
+        except FabError as e:
+            out.append(dict(row=i, map=map_dir_of(r[0]), error=str(e))); continue
+        key = hashlib.sha1(repr(s.key).encode()).hexdigest()[:8]
+        out.append(dict(row=i, map=s.dir, scenes=P.scenes.get(i, []), size=[s.W, s.H], tileset=key))
+        groups.setdefault(key, []).append(s.dir)
+    return dict(groups={k: sorted(set(v)) for k, v in groups.items() if len(set(v)) > 1}) if group else dict(maps=out)
+
+
+# --------------------------------------------------------------------------- cli
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    p = sub.add_parser('sources'); p.add_argument('--group', action='store_true')
+    p = sub.add_parser('suggest'); p.add_argument('source'); p.add_argument('--min-cells', type=int, default=4)
+    p = sub.add_parser('view'); p.add_argument('source'); p.add_argument('--rect'); p.add_argument('--png', required=True); p.add_argument('--scale', type=int, default=2)
+    p = sub.add_parser('prefabs'); p.add_argument('library'); p.add_argument('--tag'); p.add_argument('--sheet')
+    for name in ('build', 'check', 'repair'):
+        p = sub.add_parser(name); p.add_argument('spec'); p.add_argument('--out')
+        if name == 'build':
+            p.add_argument('--only'); p.add_argument('--preview'); p.add_argument('--overlay'); p.add_argument('--scale', type=int, default=1)
+        if name == 'check':
+            p.add_argument('--json')
+        if name == 'repair':
+            p.add_argument('--apply', action='store_true')
+    a = ap.parse_args(argv)
+    try:
+        if a.cmd == 'sources':
+            r = sources(a.group)
+        elif a.cmd == 'suggest':
+            r = suggest(a.source, a.min_cells)
+        elif a.cmd == 'view':
+            r = view(a.source, [int(v) for v in a.rect.split(',')] if a.rect else None, a.png, a.scale)
+        elif a.cmd == 'prefabs':
+            lib = Library(a.library)
+            names = lib.with_tag([a.tag]) if a.tag else sorted(lib.prefabs)
+            r = dict(library=lib.name, terrains={n: dict(source=t['source'], rect=t['rect']) for n, t in lib.terrains.items()},
+                     prefabs={n: dict(source=lib.prefabs[n]['source'], rect=lib.prefabs[n]['rect'], tags=lib.prefabs[n]['tags'], mask=lib.prefabs[n]['mask']) for n in names})
+            if a.sheet:
+                prefab_sheet(lib, a.sheet, names); r['sheet'] = a.sheet
+        else:
+            spec = load_spec(a.spec); out = Path(a.out) if a.out else ROOT / 'out/mapfab' / dirname(spec)
+            if a.cmd == 'build':
+                existing = read_tables(out) if (a.only and (out / 'metatiles.tsv').is_file()) else None
+                b = Builder(spec, existing); b.build(); extra = write_output(spec, b, out, a.only)
+                r = dict(spec=spec['id'], out=str(out), size=spec['size'], metatiles=len(b.tables.mt), shapes=len(b.tables.shapes),
+                         placements=len(b.m.placements), only=a.only, files=sorted(os.listdir(out)), warnings=b.warnings,
+                         triggers=trigger_cells(b))
+                if a.preview or a.overlay:
+                    layers = parse_grid((out / 'map.txt').read_text(), b.m.W, b.m.H)
+                    if a.preview:
+                        render(b, layers, a.preview, sections=False, scale=a.scale); r['preview'] = a.preview
+                    if a.overlay:
+                        import core
+                        core.overlay(FabMap(b, layers), scale=a.scale or 2).save(a.overlay); r['overlay'] = a.overlay
+            elif a.cmd == 'check':
+                r, _ = check(spec, out)
+                if a.json:
+                    Path(a.json).write_text(json.dumps(r, indent=1))
+            else:
+                r = repair(spec, out, a.apply)
+    except FabError as e:
+        print(json.dumps(dict(error=str(e)))); return 2
+    print(json.dumps(r, indent=1, default=list))
+    return 1 if isinstance(r, dict) and r.get('status') == 'failed' else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

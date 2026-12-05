@@ -1,0 +1,15 @@
+{
+ "id": "demo_cottage",
+ "label": "DemoCottage",
+ "note": "Disposable Map Factory demonstration: inside the demo cottage. Not campaign content.",
+ "library": "vale_interior",
+ "size": [18, 16],
+ "seed": 11,
+ "sections": [
+  {"name": "base", "ops": [{"op": "fill", "terrain": "void"}]},
+  {"name": "room", "rect": [1, 1, 16, 14], "ops": [
+    {"op": "place", "prefab": "room_hearth", "at": [1, 1], "door": 1}]}
+ ],
+ "entrances": [{"id": 1, "x": 5, "y": 12}],
+ "npcs": [{"x": 9, "y": 8}]
+}
