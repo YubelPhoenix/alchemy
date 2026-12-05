@@ -1,0 +1,77 @@
+name: Ashfall — Scenario batches (headless mGBA)
+
+# Plays every runner scenario listed in tools/ashfall_devkit/runner/batches/*.txt, headless and in parallel, on the
+# branch's own ROM. Evidence class: diagnostic starts (patched saves) with ordinary key input, unless a scenario says
+# otherwise. Push a branch matching dev/*-scenarios, or run it by hand.
+on:
+  push:
+    branches: ['dev/*-scenarios']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  play:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          submodules: false
+      - run: git submodule update --init --recursive -- alchemy-gcc && mkdir -p evidence
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil cmake zlib1g-dev
+      - name: Fetch GNU sources with mirror fallback
+        run: |
+          fetch() {  # path sha256 gnu-path
+            mkdir -p "$(dirname "$1")"
+            for m in https://ftp.gnu.org/gnu https://ftpmirror.gnu.org/gnu https://mirrors.kernel.org/gnu https://mirror.csclub.uwaterloo.ca/gnu; do
+              curl -fsSL --connect-timeout 20 --max-time 300 --retry 2 -o "$1.part" "$m/$3" &&
+                echo "$2  $1.part" | sha256sum -c - && mv "$1.part" "$1" && return 0
+            done
+            return 1
+          }
+          fetch alchemy-gcc/arm/sources/gcc-2.95.2.tar.gz "$(sed -n 's/^SHA256 := //p' alchemy-gcc/arm/Makefile)" gcc/gcc-2.95.2.tar.gz
+          fetch tools/out/toolchain/binutils-2.10.tar.gz "$(sed -n 's/^GAS_SHA256 := //p' Makefile)" binutils/binutils-2.10.tar.gz
+      - name: Build the ROM
+        run: |
+          make bootstrap CARGO=false
+          make -j2 tbs-en CARGO=false > evidence/build.log 2>&1 || { tail -50 evidence/build.log; exit 1; }
+          sha256sum out/tbs-en/tbs-en.gba out/tbs-en/tbs-en.elf | tee evidence/rom.sha256
+          echo "commit $GITHUB_SHA tree $(git rev-parse HEAD^{tree})" > evidence/source.txt
+      - name: Fetch fixture saves
+        run: |
+          git fetch -q --depth 1 origin ci-fixtures
+          mkdir -p "$RUNNER_TEMP/fx" && git archive FETCH_HEAD field field359 | tar -x -C "$RUNNER_TEMP/fx"
+          (cd "$RUNNER_TEMP/fx/field" && sha256sum -c SHA256SUMS) && (cd "$RUNNER_TEMP/fx/field359" && sha256sum -c SHA256SUMS)
+          cp "$RUNNER_TEMP"/fx/field359/*.sav "$RUNNER_TEMP/fx/field/"
+      - name: Build the headless emulator host (libmgba 0.10.5)
+        run: make -C tools/ashfall_devkit/runner/headless
+      - name: Play the batches, four at a time
+        run: |
+          set +e
+          grep -hv '^\s*#' tools/ashfall_devkit/runner/batches/*.txt | awk 'NF' > "$RUNNER_TEMP/list"
+          play() {  # scenario save
+            n=$(basename "$1" .json)
+            timeout 20m python3 tools/ashfall_devkit/runner/ashfall_runner.py "tools/ashfall_devkit/runner/scenarios/$1" --backend headless \
+              --rom out/tbs-en/tbs-en.gba --elf out/tbs-en/tbs-en.elf --base-save "$RUNNER_TEMP/fx/field/$2" \
+              --out "evidence/$n" > "evidence/$n.out" 2>&1
+            echo "$n exit $?" >> evidence/summary.txt
+          }
+          export -f play; export RUNNER_TEMP
+          xargs -P 4 -L 1 bash -c 'play "$0" "$1"' < "$RUNNER_TEMP/list"
+          sort -o evidence/summary.txt evidence/summary.txt; cat evidence/summary.txt
+          find evidence -name '*.sav' -delete; find evidence -name 'frame.ppm' -delete
+          find evidence -path '*/session*/*' ! -name mgba.log -type f -delete
+          ! grep -v ' exit 0$' evidence/summary.txt
+      - name: Commit evidence
+        if: always()
+        run: |
+          branch="evidence/${GITHUB_REF_NAME}"
+          git config user.name "ashfall-ci"; git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan "$branch"; git rm -rq --cached . && git add -f evidence
+          git commit -qm "Scenario batch evidence for $GITHUB_SHA"; git push -f origin "$branch"

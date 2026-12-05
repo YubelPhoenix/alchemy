@@ -1,5 +1,5 @@
 {
-  "checkpoint": 402,
+  "checkpoint": 403,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -108,9 +108,9 @@
       "id": "waystation",
       "group": "Settlements",
       "name": "Northern Waystation",
-      "last_known_pass": 373,
+      "last_known_pass": 398,
       "evidence_level": "diagnostic",
-      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting; Pass396 exact Pass394 ROM: exterior-to-refuge rest and return passed (80→72 coins, HP 17→45, PP 4→16); both crate inspections and both supply decisions passed through ordinary controller input, repeat decision preserved; reserve save menu assertion failed after actual cartridge write, separate byte-exact Continue passed all four flags; 58-step continuous firewood delivery, exact one Nut, duplicate prevention, native save and reload passed. All four source map renders inspected and 22 terrain-model targets reachable; native sweep and natural arrival remain open.",
+      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting; Pass396 exact Pass394 ROM: exterior-to-refuge rest and return passed (80→72 coins, HP 17→45, PP 4→16); both crate inspections and both supply decisions passed through ordinary controller input, repeat decision preserved; reserve save menu assertion failed after actual cartridge write, separate byte-exact Continue passed all four flags; 58-step continuous firewood delivery, exact one Nut, duplicate prevention, native save and reload passed. All four source map renders inspected and 22 terrain-model targets reachable; native sweep and natural arrival remain open. Pass398 headless batch (evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593)), diagnostic starts with ordinary input: all 9 Northroad scenarios passed, including road-pack allocation with native save and power-cycle reload, every exterior door in and out, exterior exit to the world map and re-entry over the Northroad icon, five exterior NPCs talked to and Mind Read, firewood reward refused with every party bag full and left unclaimed (WOOD_REWARDED clear, no Nut), and the reward given when there is room; plus the existing wood, allocation and inspection routes. Natural arrival and the full natural playthrough remain open.",
       "next": "Natural world-map entry and full location visit; native collision/visual sweep, storehouse/world exits, dialogue/Mind Read branch readback, wood full-bag/decline and road-packs persistence. Do not equate exact diagnostic tests with natural acceptance.; Pass397 road-pack save attempt interrupted before decision.",
       "status": "open",
       "quality_gate": {
@@ -460,9 +460,9 @@
       "id": "aja",
       "group": "Characters",
       "name": "Aja",
-      "last_known_pass": 365,
+      "last_known_pass": 398,
       "evidence_level": "build",
-      "known": "Alderwatch departure shortened; recurring political/economic arc; Claude motion on remote main",
+      "known": "Alderwatch departure shortened; recurring political/economic arc; Claude motion on remote main Pass398 battle-motion capture (evidence/dev/pass-398-integration, source 0aeee47c): 38 of 38 checks pass on the diagnostic ROM: Attack approach 17 frames and 0.75 of the way, matching Heart's reference exactly; all seven moving techniques stop short of the target, return to her spot in idle, keep party sprites, show the rear frame only as the back of the strike; Stand Ready stays in place. The earlier frozen-strike result was the capture's input (never answering the damage message), not her motion; her battle code is unchanged. Victory/defeat/retry routing, save/reload, voice and four-member checks remain open.",
       "next": "Verify departure timing; reconcile motion/eyes and verify 8 techniques; continue political arc",
       "status": "open"
     },
@@ -1103,6 +1103,17 @@
       "substantive": false
     },
     {
+      "pass": 398,
+      "entries": [
+        "integration",
+        "aja",
+        "waystation",
+        "native",
+        "tracker"
+      ],
+      "substantive": true
+    },
+    {
       "pass": 401,
       "entries": [
         "survey",
@@ -1121,6 +1132,15 @@
         "survey"
       ],
       "substantive": true
+    },
+    {
+      "pass": 403,
+      "entries": [
+        "integration",
+        "tracker",
+        "native"
+      ],
+      "substantive": false
     }
   ]
 }

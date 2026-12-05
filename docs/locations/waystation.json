@@ -16,7 +16,7 @@
  "rewards": "Firewood delivery gives one Nut; full inventory preserves claim, WOOD_REWARDED prevents repetition. Refuge inn restores party through native Inn_CheckIn; supply allocation changes local reactions rather than awarding items. Source northroad_winter.inc and northroad_services.inc.",
  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
  "narrative_connections": "The supply decision affects travelers, watcher, and sheltered guest; independent wood delivery helps the refuge without requiring either allocation choice. Source northroad_winter.inc and northroad_services.inc.",
- "persistence": "OPEN: Pass396 native firewood reward and flags survived save and reload in one 58-step route; reserve decision survived actual cartridge write and separate byte-exact Continue (original save-menu assertion failed); road-packs branch save/reload and full-bag recovery still need native checks. Pass397 road-packs persistence attempt interrupted at step 16, after both crates were inspected but before choice; no new allocation or save evidence.",
+ "persistence": "OPEN (natural): Pass398 headless batch, diagnostic starts: road-pack allocation survived native save and power-cycle reload; the firewood reward with every party bag full gave no Nut and left WOOD_REWARDED clear, and with room it was given once and survived save/reload. Earlier: Pass396 firewood reward and flags survived save and reload in one 58-step route; reserve decision survived an actual cartridge write and separate byte-exact Continue. Natural-play persistence remains open.",
  "architecture_review": "Pass396 reviewed source renders of the four existing maps: three recognizable complete building fronts, enclosed winter refuge, furnished storehouse, home and inn; no missing tile references in these renders. All 22 modeled targets (entrances, NPCs and effects) and seven event IDs across the four maps reachable; zero reachability findings. Dynamic actor collision, native doorway/world-map sweep and native visual acceptance remain outstanding (tracked below).",
  "native_tests": [
   {
@@ -60,6 +60,48 @@
    "kind": "static",
    "status": "passed",
    "evidence": "Pass396 evidence/reach/*-report.json; map-review.png"
+  },
+  {
+   "test": "Pass398 road-pack allocation, repeat, native save and power-cycle reload",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-packs-save-reload report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+  },
+  {
+   "test": "Pass398 every exterior door both ways and world-map exit and re-entry over the Northroad icon",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-exits-roundtrip report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+  },
+  {
+   "test": "Pass398 five exterior NPCs: talk (actor ids 8-12) and Mind Read",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-npc-mind-read report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+  },
+  {
+   "test": "Pass398 firewood reward with every party bag full stays claimable",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-wood-full-bag report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+  },
+  {
+   "test": "Pass398 firewood reward given with room, repeat, native save and reload",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-wood-return report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+  },
+  {
+   "test": "Pass398 reserve and road-pack inspections and decisions",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-winter-no-inspection, northroad-winter-yes-inspection report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+  },
+  {
+   "test": "Pass398 continuous firewood route and acceptance before allocation",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-wood-continuous, northroad-wood-before-allocation report.json (headless libmgba 0.10.5, scenario-batches.yml)"
   }
  ],
  "visual_findings": [

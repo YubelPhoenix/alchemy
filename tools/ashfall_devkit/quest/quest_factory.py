@@ -20,7 +20,8 @@ The `test` block of the config (all positions in pixels):
   "test": {"start": {"scene": "SceneId_X", "entrance": 1, "flags": [...], "coins": 100},
            "npcs": {"<npc name>": {"scene": "SceneId_X", "stand": [x, z], "face": "UP"}},
            "mind_read_shortcut": "0x88d", "items_not_held": ["ITEM_X"], "base_save": "goma-bridge-early.sav"}
-`stand` is where the leader stands to talk (`tol`, default 10 px, how close the walker must get) (the runner walks there with walk_to inside one scene; a different scene
+`stand` is where the leader stands to talk (`tol`, default 10 px, how close the walker must get; `map`, the map
+label such as "alderwatch/exterior", routes the walk around walls with the collision model) (the runner walks there with walk_to inside one scene; a different scene
 starts a new diagnostic segment carrying the flags, and a segment that would need carried items is refused, not faked)."""
 import copy, json, re, sys
 from pathlib import Path
@@ -236,7 +237,7 @@ def scenarios(cfg, repo):
                 continue
             pos = t['npcs'][v['npc']]
             if cur is None or pos['scene'] != scene_now: cur, scene_now = new_seg(v['npc'], v['before'])
-            else: cur['steps'].append(dict(walk_to=list(pos['stand']), tol=pos.get('tol', 10), budget=60, expect_scene=pos['scene']))
+            else: cur['steps'].append(dict(walk_to=list(pos['stand']), tol=pos.get('tol', 10), budget=60, expect_scene=pos['scene'], **({'map': pos['map']} if pos.get('map') else {})))
             cur['steps'].append(dict(press=pos.get('face', 'UP'), hold=0.08, wait=0.4))
             label = f'{v["npc"]} {v["kind"].replace("_", " ")}: {v["info"]["part"]}'
             if v['kind'] == 'mind_read':
@@ -260,7 +261,7 @@ def scenarios(cfg, repo):
                 if pos['scene'] != scene_now: continue
                 s2, info = visit(n, fin, lambda k: True)
                 if s2.key() != fin.key() or info['battle']: continue
-                cur['steps'] += [dict(walk_to=list(pos['stand']), tol=pos.get('tol', 10), budget=60, expect_scene=pos['scene']), dict(press=pos.get('face', 'UP'), hold=0.08, wait=0.4),
+                cur['steps'] += [dict(walk_to=list(pos['stand']), tol=pos.get('tol', 10), budget=60, expect_scene=pos['scene'], **({'map': pos['map']} if pos.get('map') else {})), dict(press=pos.get('face', 'UP'), hold=0.08, wait=0.4),
                                  dict(press='A', wait=1.0), dict(free=True, max=40),
                                  dict(expect=dict(dialogue='closed', flags=flags_of(fin), **coins(fin)), label=f'{n["name"]} after reload: nothing changes')]
         for i, sc in enumerate(segs): out[f'quest-{cfg["id"].replace("_", "-")}-{name}{"" if len(segs) == 1 else f"-{i + 1}"}.json'] = sc

@@ -341,7 +341,18 @@ class Run:
                 s.rep['steps'].append(rec); raise Fail('battle checkpoint outside initialized battle')
         elif kind == 'note': pass
         elif kind == 'walk_to':
-            r = s.walk(*st['walk_to'], tol=st.get('tol', 10), budget=st.get('budget', 60)); rec['end'] = r; rec['trace'] = s.trace[::max(1, len(s.trace) // 40)]
+            if st.get('map'):   # collision-aware: route over the map's cells, then walk corner to corner
+                import pathing
+                here = s.snap(); trace = []
+                try: pts, n = pathing.route(st['map'], (here['x'], here['z']), st['walk_to'], st.get('layer', 0), st.get('avoid', ()))
+                except ValueError as e: rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail(f'walk_to: {e}')
+                rec['route'] = dict(cells=n, waypoints=[list(p) for p in pts])
+                for wx, wz in pts[:-1]:
+                    s.walk(wx, wz, tol=6, budget=st.get('budget', 60)); trace += s.trace
+                r = s.walk(*st['walk_to'], tol=st.get('tol', 10), budget=st.get('budget', 60)); s.trace = trace + s.trace
+            else:
+                r = s.walk(*st['walk_to'], tol=st.get('tol', 10), budget=st.get('budget', 60))
+            rec['end'] = r; rec['trace'] = s.trace[::max(1, len(s.trace) // 40)]
             target_scene = s.scene_id(st['expect_scene']) if 'expect_scene' in st else s.start_scene
             target_x, target_z = st['walk_to']; tol = st.get('tol', 10)
             problem = None
