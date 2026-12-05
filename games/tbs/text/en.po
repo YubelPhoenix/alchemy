@@ -19874,9 +19874,9 @@ msgstr "Yes. I need all four.{end_wait}"
 msgctxt "message"
 msgid "04288"
 msgstr ""
-"You said you'd free\n"
-"{actor_name:6} once we hand over\n"
-"the Elemental Stars.{page_break}You promised.{end_wait}"
+"You said our friends\n"
+"would be safe if we\n"
+"handed over the Stars.{page_break}You promised.{end_wait}"
 
 msgctxt "message"
 msgid "04289"
@@ -69824,3 +69824,59 @@ msgstr "I understand. Keep it\nsafe. The gaol is still\nopen to you.{end_wait}"
 msgctxt "MsgWeyardGaolReportMind"
 msgid "12454"
 msgstr "They can burn the lists.\nThey cannot erase every\ncopy we keep.{end_wait}"
+
+msgctxt "MsgWeyardAqueductWest"
+msgid "12455"
+msgstr "The west basin drains.\nA control is exposed.{end_wait}"
+
+msgctxt "MsgWeyardAqueductRepeat"
+msgid "12456"
+msgstr "The control is already\nin its open position.{end_wait}"
+
+msgctxt "MsgWeyardAqueductNeedWest"
+msgid "12457"
+msgstr "Open the west sluice.\nRelease its outlet first.{end_wait}"
+
+msgctxt "MsgWeyardAqueductOutlet"
+msgid "12458"
+msgstr "The outlet releases.\nThe east sluice is ready.{end_wait}"
+
+msgctxt "MsgWeyardAqueductEast"
+msgid "12459"
+msgstr "The east basin drains.\nA passage opens.{end_wait}"
+
+msgctxt "MsgWeyardAqueductInspect"
+msgid "12460"
+msgstr "The service passage\nis clear. The regulator\nroom lies beyond.{end_wait}"
+
+msgctxt "MsgWeyardAqueductGauge"
+msgid "12461"
+msgstr "The pressure is high.\nOpen the regulator before\nchecking the outlet.{end_wait}"
+
+msgctxt "MsgWeyardAqueductNeedGauge"
+msgid "12462"
+msgstr "Check the pressure gauge\nbefore opening this.{end_wait}"
+
+msgctxt "MsgWeyardAqueductDrain"
+msgid "12463"
+msgstr "The cistern empties.\nThe outlet is exposed.{end_wait}"
+
+msgctxt "MsgWeyardAqueductNeedDrain"
+msgid "12464"
+msgstr "Water still fills the\ncistern. Drain it first.{end_wait}"
+
+msgctxt "MsgWeyardAqueductEmpty"
+msgid "12465"
+msgstr "Nothing else remains\nin the supply housing.{end_wait}"
+
+msgctxt "MsgWeyardAqueductFull"
+msgid "12466"
+msgstr "There is no room to\ncarry the supply.{end_wait}"
+
+msgctxt "MsgWeyardAqueductReward"
+msgid "12467"
+msgstr "Found a Vial.{end_wait}"
+
+msgctxt "MsgWeyardAqueductName"
+msgid "12468"
+msgstr "Sunken Aqueduct"
