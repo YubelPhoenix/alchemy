@@ -3,7 +3,7 @@
   "name": "Alderwatch",
   "group": "Settlements",
   "tracker_known": "Eight maps; quests/services; shortened Aja exit compiled",
-  "tracker_next": "Natural quest order, collision, departure timing, retry and save/reload",
+  "tracker_next": "Complete natural quest orders and both reward persistence checks, review eleven isolated terrain areas and 145 heuristic collision candidates, seven reciprocal doors, native weather/animation and Aja retry/victory/departure.",
   "purpose": "Refuge from Zealandia, services and Aja encounter.",
   "player_objective": "Help villagers with blanket and road quests; encounter Aja.",
   "why_the_party_visits": "Optional refuge displaced from Zealandia; party investigates the settlement, can use services/help residents, and encounters Aja. Existing canon and active alderwatch services/events; no invented mandatory quest.",
@@ -16,8 +16,8 @@
   "rewards": "Blanket quest 30 coins; roads quest 40 coins; flags prevent duplicate wallet credit. Native inn and shop services present. Source alderwatch_services.inc.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
   "narrative_connections": "Aja introduction, optional record keeper report after witnessed Lalivero execution, gate watch and relief response; scout/patrol hero references. Existing Zealandia origin remains protected. Source alderwatch_services.inc and alderwatch_scene_tables.inc.",
-  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
-  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: Pass397 exact-ROM native blanket return pays 30 coins (100→130) and repeat talk does not pay twice; native roads return pays 40 coins (100→140), and a second run confirmed closure of the reward dialogue. Both starts are diagnostic accepted/delivered or all-accounts-collected states. Road repeat/save/reload run interrupted before second talk assertion; blanket and road cartridge persistence, complete natural quest orders and Aja persistence still open.",
+  "architecture_review": "Pass397 source renders for all eight registered map rows 196–203 inspected. All render without missing tile references; the existing seven furnished interiors and seven exterior building fronts remain intact. The hanging lamp in the item shop is not missing its partner. Static terrain model reached all 42 required targets across eight maps. Exterior has ten isolated open components and inn has one; these require location-specific review and native collision confirmation. Native weather, door roundtrips and environmental animation still open. Evidence: Pass397 alderwatch/review.png, gate.json, exterior-reach.json, inn-reach.json.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -30,13 +30,31 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass397 blanket reward and duplicate prevention on exact candidate",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass397 alderwatch-blanket-repeat/report.json; flags 0xa14=1; coins 130 after repeat; dialogue closed."
+    },
+    {
+      "test": "Pass397 roads reward on exact candidate",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass397 alderwatch-road-reward/report.json; flag 0xa19=1, coins 140."
+    },
+    {
+      "test": "Pass397 eight-map source render and required-target reachability",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "Pass397 alderwatch/gate.json; 42/42 required targets, no hard reachability findings, all eight rendered without missing references. Overall gate still unverified."
     }
   ],
   "visual_findings": [
     {
-      "finding": "location-specific visual review not yet done",
+      "finding": "Pass397 eight source renders inspected; native visual and animation sweep, exterior weather presentation and actual door transitions remain unverified.",
       "status": "open",
-      "evidence": ""
+      "evidence": "Pass397 alderwatch/review.png and map-196..203.png; source rendering only."
     },
     {
       "finding": "Hanging lamp at item shop: two adjacency candidates, source crop shows complete suspended lamp; no automatic edit.",
@@ -46,7 +64,7 @@
     {
       "finding": "Collision review: 77 probable and 68 heuristic candidates on 8 map rows. Inspect exact art and native movement before editing.",
       "status": "open",
-      "evidence": "collision-original.json"
+      "evidence": "collision-original.json; Pass397 gate.json: 42/42 targets reachable, 11 isolated open components (10 exterior, 1 inn) require review; all native collision gates remain unverified."
     }
   ],
   "map_inventory": [

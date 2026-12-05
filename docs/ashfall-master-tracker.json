@@ -1,5 +1,5 @@
 {
-  "checkpoint": 396,
+  "checkpoint": 397,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -26,8 +26,8 @@
       "name": "Alderwatch",
       "last_known_pass": 365,
       "evidence_level": "diagnostic",
-      "known": "Eight maps; quests/services; shortened Aja exit compiled",
-      "next": "Natural quest order, collision, departure timing, retry and save/reload",
+      "known": "Eight maps; quests/services; shortened Aja exit compiled; Pass397 exact-ROM blanket +30 and no duplicate, road +40, all 42 static terrain targets reachable across eight maps; no natural acceptance.",
+      "next": "Natural quest orders, reward persistence, seven reciprocal doors, eleven isolated terrain regions and collision candidates, Aja departure timing, retry and save/reload.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -91,7 +91,7 @@
       "last_known_pass": 373,
       "evidence_level": "diagnostic",
       "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting; Pass396 exact Pass394 ROM: exterior-to-refuge rest and return passed (80→72 coins, HP 17→45, PP 4→16); both crate inspections and both supply decisions passed through ordinary controller input, repeat decision preserved; reserve save menu assertion failed after actual cartridge write, separate byte-exact Continue passed all four flags; 58-step continuous firewood delivery, exact one Nut, duplicate prevention, native save and reload passed. All four source map renders inspected and 22 terrain-model targets reachable; native sweep and natural arrival remain open.",
-      "next": "Natural world-map entry and full location visit; native collision/visual sweep, storehouse/world exits, dialogue/Mind Read branch readback, wood full-bag/decline and road-packs persistence. Do not equate exact diagnostic tests with natural acceptance.",
+      "next": "Natural world-map entry and full location visit; native collision/visual sweep, storehouse/world exits, dialogue/Mind Read branch readback, wood full-bag/decline and road-packs persistence. Do not equate exact diagnostic tests with natural acceptance.; Pass397 road-pack save attempt interrupted before decision.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -1068,6 +1068,16 @@
       "pass": 396,
       "entries": [
         "waystation",
+        "native"
+      ],
+      "substantive": false
+    },
+    {
+      "pass": 397,
+      "entries": [
+        "alderwatch",
+        "waystation",
+        "architecture",
         "native"
       ],
       "substantive": false
