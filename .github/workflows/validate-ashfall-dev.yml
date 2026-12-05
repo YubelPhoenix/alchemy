@@ -17,7 +17,7 @@ jobs:
     # This is not the official patch publication workflow. Never run on main.
     if: startsWith(github.ref, 'refs/heads/dev/pass-')
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Check out the pinned development source
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
@@ -29,7 +29,7 @@ jobs:
       - name: Install native build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential git curl patch binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch rsync binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil
       - name: Validate existing materialized content without generators
         run: |
           test -f tools/dark_story/effective_catalogue.json
@@ -73,7 +73,28 @@ jobs:
         run: |
           python3 tools/ags-overlays/check_capacity.py out/tbs-en/overlays/resource_[0-9a-f][0-9a-f][0-9a-f].elf
           python3 tools/ags-overlays/check_growth.py tools/ags-overlays/tbs-en-baseline.json out/tbs-en/overlays/resource_[0-9a-f][0-9a-f][0-9a-f].elf
+      - name: Release ROM carries no diagnostic code
+        run: |
+          if arm-none-eabi-nm out/tbs-en/tbs-en.elf | grep -E 'DebugBattle_RunAshfallDiagnostic|AshfallDiag'; then
+            echo "::error::diagnostic code linked into the release ROM"; exit 1; fi
+      - name: Cartridge-save compatibility against main
+        run: |
+          set -o pipefail
+          git fetch -q --depth=1 origin main
+          rsync -a --exclude /out ./ "$RUNNER_TEMP/main/"
+          cd "$RUNNER_TEMP/main" && git checkout -q -f FETCH_HEAD && make -j2 tbs-en CARGO=false >/dev/null
+          cd "$GITHUB_WORKSPACE"
+          python3 tools/qa/save_compat_check.py "$RUNNER_TEMP/main/out/tbs-en/tbs-en.elf" out/tbs-en/tbs-en.elf \
+            --old-flags "$RUNNER_TEMP/main/games/tbs/include/flags.h" --new-flags games/tbs/include/flags.h \
+            --json "$RUNNER_TEMP/save-compat.json" | tee "$RUNNER_TEMP/save-compat.txt"
       - name: Record validation scope
         run: |
           sha256sum out/tbs-en/tbs-en.gba
           echo 'Native compilation and static/host checks only. No ROM or patch published. Natural gameplay and audio approval remain separate.'
+          {
+            echo '## Validation (static and host checks; not gameplay verification)'
+            echo "- source: \`$GITHUB_SHA\`"
+            echo "- release ROM sha256: \`$(sha256sum out/tbs-en/tbs-en.gba | cut -d' ' -f1)\`"
+            echo '- save compatibility against main:'; echo '```'; tail -20 "$RUNNER_TEMP/save-compat.txt"; echo '```'
+            echo 'Gameplay is verified only by the native capture workflows and their verdicts.'
+          } >> "$GITHUB_STEP_SUMMARY"
