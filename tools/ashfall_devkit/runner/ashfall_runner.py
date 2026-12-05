@@ -367,7 +367,10 @@ class Run:
             if 'actor_xz' in st['expect']: rec['actor_xz'] = {a: s.actor_xz(int(a)) for a in st['expect']['actor_xz']}
             if bad: rec['file'] = s.shot(f'FAIL-{i}'); rec['bad'] = bad; s.rep['steps'].append(rec); raise Fail(f'{st.get("label", "expect")}: {"; ".join(bad)}')
         elif kind == 'free':        # advance dialogue with A ONLY while the message window is open (never blind-press after control returns)
+            if st.get('or_battle'): from battle_controller import BattleReader; reader = BattleReader(s.g, s.sym)
             for n in range(st.get('max', 20)):
+                # "or_battle": the talk ends in a battle; stop pressing once it is running (the fight step takes over).
+                if st.get('or_battle') and reader.snapshot().get('active'): rec['battle_started'] = True; break
                 if not s.dialogue_open(): s.sleep(0.4)
                 if not s.dialogue_open(): break
                 # "pre": a key pressed first each time (RIGHT moves a Yes/No cursor to No and does nothing to plain text).

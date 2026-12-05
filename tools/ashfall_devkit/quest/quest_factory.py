@@ -241,6 +241,7 @@ def scenarios(cfg, repo):
                 cur['steps'] += [dict(press='A', wait=1.0), dict(expect=dict(dialogue='open'), label=label + ' opened')]
                 free = dict(free=True, max=40)
                 if 'no' in v['info']['answers']: free['pre'] = 'RIGHT'
+                if v['info']['battle']: free['or_battle'] = True
                 cur['steps'].append(free)
             if v['kind'] == 'talk' and v['info']['battle']: continue   # the fight step checks the state after the battle
             exp = dict(dialogue='closed', flags=flags_of(v['after']), coins=v['after'].coins)
