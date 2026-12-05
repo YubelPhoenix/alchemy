@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import save_patch as sp  # noqa: E402
 from qt_driver import Session  # noqa: E402
-from battle_controller import BattleReader, symbols, menu_up, SEQUENCE_RESULT  # noqa: E402
+from battle_controller import BattleReader, symbols, menu_up, choose, SEQUENCE_RESULT  # noqa: E402
 
 BATTLE_SCENE = 0x1fe
 BOOT = ['START', 'START'] + ['A'] * 32
@@ -35,7 +35,16 @@ CASES = {
     'goma-flee': dict(
         fixture='goma-bridge-early.sav', scene='SceneId_GomaCaveBridge',
         entry=[('DOWN', 0.4, 1.1), ('A', 0.35, 1.5), ('A', 0.35, 1.5), ('A', 0.35, 1.5)],
-        strategy='flee', expect=dict(sequence_result=999, flags={0xaab: 1, 0xaad: 0, 0xaac: 0})),
+        # A scripted battle refuses Run ("This is no time to be running away!"):
+        # the battle must go on, then end as a normal victory.
+        strategy='flee', expect=dict(sequence_result=3, scene='SceneId_GomaCaveBridge', entrance=97,
+                                     flee_refused=True, flags={0xaab: 0, 0xaad: 1, 0xaac: 0})),
+    'goma-psynergy-djinn-item': dict(
+        fixture='goma-bridge-early.sav', scene='SceneId_GomaCaveBridge',
+        entry=[('DOWN', 0.4, 1.1), ('A', 0.35, 1.5), ('A', 0.35, 1.5), ('A', 0.35, 1.5)],
+        strategy='plan', plan=['psy:0', 'djinn:0', 'item:0'],
+        expect=dict(sequence_result=3, scene='SceneId_GomaCaveBridge', entrance=97,
+                    flags={0xaab: 0, 0xaad: 1, 0xaac: 0})),
     'altin-flood-victory': dict(
         fixture='altin-flood-four-party.sav', scene='SceneId_AltinPeakThirdWaterBeast',
         entry=[('DOWN', 0.15, 0.4), ('A', 0.25, 1.4), ('A', 0.25, 1.2), ('A', 0.25, 1.2)],
@@ -128,23 +137,29 @@ def run(case, a):
         rep['battle'] = dict(formation=first.get('formation'), enemies=[e['hp'] for e in first.get('enemies', [])],
                              party=[p['hp'] for p in first.get('party', [])])
         # Fight or flee until the scene is no longer the battle.
-        t0 = time.time(); fled_tries = 0
+        t0 = time.time(); fled_tries = 0; at_fight_menu = True; member = 0; chosen = []
         while time.time() - t0 < a.max_seconds:
             g.halt(); sc = f.scene(); g.resume()
             if sc != BATTLE_SCENE: break
             if menu_up(s):
-                if spec['strategy'] == 'flee':
-                    # B backs out of a member's commands to the Fight/Run menu
-                    # and does nothing there; Run is the next icon after Fight.
-                    s.press('B', 0.4); s.press('B', 0.4)
-                    s.press('RIGHT', 0.4); s.press('A', 2.0); fled_tries += 1
+                if spec['strategy'] == 'flee' and fled_tries < 2 and at_fight_menu:
+                    # Run is the icon after Fight on the round's first menu.
+                    s.press('RIGHT', 0.4); s.press('A', 3.0); fled_tries += 1
+                    s.frame(out / f'flee-{fled_tries}.png')
+                    for _ in range(3): s.press('A', 0.8)   # clear the refusal
+                elif at_fight_menu:
+                    s.press('A', 1.0); at_fight_menu = False; member = 0   # Fight
+                elif spec['strategy'] == 'plan':
+                    plan = spec['plan']; chosen.append(choose(s, plan[member % len(plan)])); member += 1
                 else:
                     s.press('A', 0.45)
             else:
+                at_fight_menu = True; member = 0          # the round plays; next menu is Fight
                 s.press('A', 0.9)
         else:
             rep['error'] = 'battle did not end'; s.frame(out / 'stuck.png'); return rep
         rep['flee_attempts'] = fled_tries if spec['strategy'] == 'flee' else None
+        if spec['strategy'] == 'plan': rep['commands_chosen'] = chosen
         # Back on the field: let return events run with no input, then read.
         time.sleep(6); s.frame(out / 'after.png')
         g.halt()
@@ -160,6 +175,7 @@ def run(case, a):
                   flags=all(aft['flags'][hex(n)] == v for n, v in e['flags'].items()))
     if 'scene' in e: checks['scene'] = aft['scene'] == sym[e['scene']]
     if 'entrance' in e: checks['entrance'] = aft['entrance'] == e['entrance']
+    if e.get('flee_refused'): checks['flee_refused'] = rep.get('flee_attempts', 0) >= 1
     rep['checks'] = checks; rep['passed'] = all(checks.values())
     return rep
 

@@ -164,3 +164,35 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
+
+# ---- command plans --------------------------------------------------------
+# A plan gives each party member, in turn order, one entry: "attack",
+# "psy:N", "djinn:N", "summon:N", "item:N" or "defend" (N = row in its list).
+# The command row is Attack, Psynergy, Djinn, Summon, Item, Defend.
+COMMANDS = dict(attack=0, psy=1, djinn=2, summon=3, item=4, defend=5)
+
+
+def portrait(session):
+    """A few pixels of the acting member's portrait (bottom left)."""
+    f = session.frame()
+    return tuple(f.getpixel((x, 140))[:3] for x in (4, 10, 16, 22))
+
+
+def choose(session, entry, tries=5):
+    """Enter one member's command from its command row. Returns what was done:
+    the entry, or 'attack (fallback)' when the choice could not be made."""
+    name, _, row = entry.partition(':')
+    if name not in COMMANDS: raise ValueError(f'unknown plan entry {entry!r}')
+    start = portrait(session)
+    for _ in range(COMMANDS[name]): session.press('RIGHT', 0.35)
+    session.press('A', 0.9)                      # open the list, or act
+    if name not in ('attack', 'defend'):
+        for _ in range(int(row or 0)): session.press('DOWN', 0.35)
+        session.press('A', 0.9)                  # pick the row
+    for _ in range(tries):                       # confirm targets until the next member
+        if portrait(session) != start or not menu_up(session): return entry
+        session.press('A', 0.8)
+    for _ in range(3): session.press('B', 0.4)   # could not act (PP, empty list): fall back
+    session.press('A', 0.8); session.press('A', 0.8)
+    return 'attack (fallback)'

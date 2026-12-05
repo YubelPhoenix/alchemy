@@ -72,7 +72,7 @@ jobs:
           set +e
           git fetch -q --depth 1 origin ci-fixtures && git archive FETCH_HEAD field | tar -x -C "$RUNNER_TEMP"
           (cd "$RUNNER_TEMP/field" && sha256sum -c SHA256SUMS)
-          for case in goma-victory goma-flee altin-flood-victory altin-flood-defeat tret-roots-victory altin-remnants-victory; do
+          for case in goma-victory goma-flee goma-psynergy-djinn-item altin-flood-victory altin-flood-defeat tret-roots-victory altin-remnants-victory; do
             python3 tools/ashfall_devkit/runner/field_battle.py $case --rom out/tbs-en/tbs-en.gba --elf out/tbs-en/tbs-en.elf \
               --appdir squashfs-root --fixture-dir "$RUNNER_TEMP/field" --out "evidence/field-$case"
             echo "$case exit $?" >> evidence/field-summary.txt
