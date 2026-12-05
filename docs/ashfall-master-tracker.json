@@ -1,5 +1,5 @@
 {
-  "checkpoint": 394,
+  "checkpoint": 395,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -1053,6 +1053,16 @@
         "gear"
       ],
       "substantive": true
+    },
+    {
+      "pass": 395,
+      "entries": [
+        "alderwatch",
+        "waystation",
+        "tracker",
+        "native"
+      ],
+      "substantive": false
     }
   ]
 }
