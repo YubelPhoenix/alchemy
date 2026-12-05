@@ -14,6 +14,10 @@ class BattleReadback(unittest.TestCase):
   d=read_battle_snapshot(self.g,self.s);self.assertEqual(d['formation'],390);self.assertEqual(len(d['party']),4);self.assertEqual(d['enemies'][0]['hp'],7200);self.assertEqual(d['enemies'][0]['level'],46);self.assertFalse(self.g.halted)
  def test_no_stale_outside_battle(self):
   self.g.put(self.s['gSaveBlock']+448,struct.pack('<H',44));self.assertFalse(read_battle_snapshot(self.g,self.s)['active']);self.assertFalse(self.g.halted)
+ def test_removed_slots_preserve_surviving_units(self):
+  self.g.put(self.work+0x66,struct.pack('<7h',128,254,130,255,0,0,0));d=read_battle_snapshot(self.g,self.s);self.assertEqual([u['unit'] for u in d['enemies']],[128,130]);self.assertFalse(self.g.halted)
+ def test_no_live_enemies(self):
+  self.g.put(self.work+0x66,struct.pack('<7h',254,254,255,0,0,0,0));self.assertEqual(read_battle_snapshot(self.g,self.s)['enemies'],[])
  def test_malformed_list(self):
   self.g.put(self.work+0x66,struct.pack('<7h',128,128,255,0,0,0,0));self.assertRaises(ValueError,read_battle_snapshot,self.g,self.s);self.assertFalse(self.g.halted)
 if __name__=='__main__':unittest.main()

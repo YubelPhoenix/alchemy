@@ -115,7 +115,8 @@ enum LamakanDesertMetatileBehavior {
   MB_LAMAKAN_DESERT_SAND = 21, ///< sand, where each moving frame adds heat
   MB_LAMAKAN_DESERT_PIT = 22,  ///< by an Ant Lion's pit, under Reveal too
   MB_LAMAKAN_DESERT_SLOPE = 30, ///< sand that carries the leader south
-  MB_LAMAKAN_SURVEY_MARK = 55 // cave-only examine tile
+  MB_LAMAKAN_SURVEY_MARK = 55, // cave-only examine tile
+  MB_LAMAKAN_UPPER_TRACE = 56 // optional second examine tile
 };
 
 enum {
@@ -315,9 +316,17 @@ const struct ActorTemplate *LamakanDesert_GetActorTemplates(void) {
 
 // Cave-only, persistent evidence after a genuine local Reveal. The original
 // floor at (8,16) has behavior zero and shape zero; do not alter its shape.
+/* Optional second clue after the mandatory cave-mouth survey. The preview
+ * flag is reserved for testing a stricter exit gate, never set by gameplay. */
+static s32 LamakanDesert_UpperTracePending(void) {
+  return GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
+         GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+         !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
+}
+
 static void LamakanDesert_UpdateSurveyMarker(void) {
   struct Actor *marker;
-  s32 visible;
+  s32 visible, upper;
   if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertCave) return;
   marker = Actor_GetById(ACTOR_LAMAKAN_SURVEY_MARK);
   visible = GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
@@ -325,11 +334,17 @@ static void LamakanDesert_UpdateSurveyMarker(void) {
             !GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED);
   MapGrid_SetMetatileBehaviorAt(0, PIXELS(136), PIXELS(264),
                                 visible ? MB_LAMAKAN_SURVEY_MARK : 0);
+  upper = LamakanDesert_UpperTracePending() &&
+          GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND);
+  /* The second site is a separate shape-zero, behavior-zero floor cell. */
+  MapGrid_SetMetatileBehaviorAt(0, PIXELS(136), PIXELS(216),
+                               upper ? MB_LAMAKAN_UPPER_TRACE : 0);
   if (!marker) return;
   marker->collisionFlags = ACTOR_NOT_TARGETED;
   Actor_SetSpriteFlags(marker, 0);
-  if (visible) {
-    Actor_SetPosition(ACTOR_LAMAKAN_SURVEY_MARK, PIXELS(136), PIXELS(264));
+  if (visible || upper) {
+    Actor_SetPosition(ACTOR_LAMAKAN_SURVEY_MARK, PIXELS(136),
+                      PIXELS(upper ? 216 : 264));
     marker->y.fixed = PIXELS(2);
     Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_SURVEY_MARK, SPRITE_COLOR_NORMAL);
   } else {
@@ -354,6 +369,7 @@ static void LamakanDesert_RecordSurvey(void) {
     oldMusic = gSaveBlock.battleMusic;
     Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_LAMAKAN_TRAIL_GUARD, 0);
     if (gFieldWork->encounter == FORMATION_LAMAKAN_TRAIL_GUARD) {
+      gSaveBlock.sequenceResult = 0;
       GameFlag_Set(FLAG_WEYARD_LAMAKAN_TRAIL_FIGHT);
       Event_SetAfterBattleDestination((s32)&SceneId_LamakanDesertCave,
                                       LAMAKAN_CAVE_AFTER_TRAIL_GUARD);
@@ -404,6 +420,88 @@ static void LamakanDesert_LeaveForTheWorldMap(void) {
   Event_PlaySong(SE_MAP_EXIT);
   Import_EventSetExitRequest(LAMAKAN_DESERT_CAVE_TO_WORLD_MAP);
   Event_End();
+}
+
+/* A second preview flag keeps the guardian entirely outside normal play. */
+static void LamakanDesert_RecordUpperTrace(void);
+static void LamakanDesert_ExamineUpperTrace(void) {
+  s16 oldSpecial, oldMusic;
+  if (!GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW) ||
+      GameFlag_Get(FLAG_LAMAKAN_SENTINEL_CLEARED)) {
+    LamakanDesert_RecordUpperTrace();
+    return;
+  }
+  if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertCave ||
+      !LamakanDesert_UpperTracePending() ||
+      !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) ||
+      gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardLamakanSentinelChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER,0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0) == 0) {
+    oldSpecial = gSaveBlock.special;
+    oldMusic = gSaveBlock.battleMusic;
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_DUNE_SENTINEL,0);
+    if (gFieldWork->encounter == FORMATION_DUNE_SENTINEL) {
+      GameFlag_Set(FLAG_LAMAKAN_SENTINEL_PENDING);
+      Event_SetAfterBattleDestination((s32)&SceneId_LamakanDesertCave,
+                                      LAMAKAN_CAVE_AFTER_TRAIL_GUARD);
+      Event_SetDefeatDestination(-1,-1);
+      Battle_SetType(BATTLE_TYPE_SCRIPTED);
+    } else {
+      gFieldWork->encounter=0;
+      gSaveBlock.special=oldSpecial;
+      gSaveBlock.battleMusic=oldMusic;
+    }
+  }
+  Event_End();
+}
+static void LamakanDesert_RecordUpperTrace(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertCave ||
+      !LamakanDesert_UpperTracePending() ||
+      !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND)) return;
+  Event_Start();
+  FieldMessage_Show(MsgWeyardLamakanUpperTraceRead, 1);
+  GameFlag_Set(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
+  LamakanDesert_UpdateSurveyMarker();
+  Event_End();
+}
+
+/* A revealed floor clue can be examined or approached directly. Keep the
+ * optional experimental Sentinel an explicit examine/choice encounter. */
+static void LamakanDesert_StepOnUpperTrace(void) {
+  if (GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW)) return;
+  LamakanDesert_RecordUpperTrace();
+}
+
+static void LamakanDesert_LeaveAfterSurvey(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave &&
+      GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) &&
+      LamakanDesert_UpperTracePending()) {
+    Event_Start();
+    FieldMessage_Show(GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) ?
+                      MsgWeyardLamakanUpperTraceInspect :
+                      MsgWeyardLamakanUpperTraceHint, 1);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 136, 296);
+    Event_End();
+    return;
+  }
+  LamakanDesert_LeaveForTheWorldMap();
+}
+
+static void LamakanDesert_RevealUpperTrace(void) {
+  struct Actor *leader;
+  if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertCave ||
+      !LamakanDesert_UpperTracePending() ||
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND)) return;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader && leader->x.part.pixel >= 120 && leader->x.part.pixel <= 152 &&
+      leader->z.part.pixel >= 192 && leader->z.part.pixel <= 224) {
+    GameFlag_Set(FLAG_LAMAKAN_UPPER_TRACE_FOUND);
+    LamakanDesert_UpdateSurveyMarker();
+  }
 }
 
 static void LamakanDesert_SayMia(void) {
@@ -672,6 +770,7 @@ static s32 Reveal_ShowSecrets(void) {
     }
   }
   GameFlag_Clear(FLAG_DESERT_EVENT_RUNNING);
+  LamakanDesert_RevealUpperTrace();
   GameFlag_Set(FLAG_SECRETS_REVEALED);
   // Restore each hidden patch from the spare cells saved on entry.
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertEast) {
@@ -1292,6 +1391,14 @@ s32 LamakanDesert_Initialize(void) {
   gSaveBlock.hazardDamage = HAZARD_DAMAGE_PERCENT | 25;
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave) {
     LamakanDesert_TrailBattleReturn();
+    if (GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PENDING) &&
+        GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW) &&
+        GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) &&
+        !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+        gSaveBlock.entrance == LAMAKAN_CAVE_AFTER_TRAIL_GUARD &&
+        gSaveBlock.sequenceResult == 1)
+      GameFlag_Set(FLAG_LAMAKAN_SENTINEL_CLEARED);
+    GameFlag_Clear(FLAG_LAMAKAN_SENTINEL_PENDING);
     LamakanDesert_UpdateSurveyMarker();
   } else {
     WorldState_Apply();
@@ -1689,16 +1796,18 @@ struct Trigger gLamakanDesertTriggers[] = {
     { TRIGGER_EXIT, 6, CONDITION_ALWAYS, 2 },
     { TRIGGER_EXIT, 7, CONDITION_ALWAYS, 3 },
     { TRIGGER_EXIT, 8, CONDITION_ALWAYS, 4 },
-    { TRIGGER_STEP, 9, CONDITION_ALWAYS, EVENT(LamakanDesert_LeaveForTheWorldMap) },
+    { TRIGGER_STEP, 9, CONDITION_ALWAYS, EVENT(LamakanDesert_LeaveAfterSurvey) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_OASIS, FLAG_DESERT_EVENT_RUNNING, EVENT(LamakanDesert_BatheInOasis) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_SAND, CONDITION_ALWAYS, EVENT(LamakanDesert_ApproachManticore) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_PIT, FLAG_DESERT_EVENT_RUNNING, EVENT(LamakanDesert_FallIntoPit) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_SLOPE, CONDITION_ALWAYS, EVENT(LamakanDesert_SlideDownDune) },
     { TRIGGER_STEP, 40, CONDITION_ALWAYS, EVENT(LamakanDesert_MeetManticore) },
+    { TRIGGER_STEP, MB_LAMAKAN_UPPER_TRACE, IF_FLAG_SET(FLAG_LAMAKAN_UPPER_TRACE_FOUND), EVENT(LamakanDesert_StepOnUpperTrace) },
     { TRIGGER_TALK, ACTOR_MANTICORE, FLAG_LAMAKAN_MANTICORE_BEATEN, EVENT(LamakanDesert_FightManticore) },
     { TRIGGER_TALK, ACTOR_SMOG, CONDITION_ALWAYS, EVENT(LamakanDesert_TalkToSmog) },
     { TRIGGER_TALK, ACTOR_LAMAKAN_ASH_JENNA, IF_FLAG_SET(FLAG_DARK_ASH_JENNA_LAMAKAN_HERE), EVENT(LamakanDesert_MeetAshJenna) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_LAMAKAN_SURVEY_MARK, IF_FLAG_SET(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING), EVENT(LamakanDesert_RecordSurvey) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_LAMAKAN_UPPER_TRACE, CONDITION_ALWAYS, EVENT(LamakanDesert_ExamineUpperTrace) },
     { EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_LAMAKAN_DESERT_VULCAN_AXE, FIND_ITEM(ITEM_VULCAN_AXE) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 101, FLAG_LAMAKAN_DESERT_FIRST_PSYNERGY_STONE, FIND_PSYNERGY_STONE },
     { EXAMINE_TRIGGER(EXAMINE_CHEST), 102, FLAG_LAMAKAN_DESERT_LUCKY_PEPPER, FIND_ITEM(ITEM_LUCKY_PEPPER) },

@@ -589,8 +589,11 @@ static s32 Tolbi_SarahListFollowup(void) {
       SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahMissingDecision);
     }
     if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {
-      SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
-      SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRecordSarahReply);
+      if (!GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
+        SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
+        SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRecordSarahReply);
+        GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
+      }
     }
     GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);
     return 1;

@@ -1382,18 +1382,49 @@ static inline void VenusLighthouse_DrawSecondPath(void) {
 }
 
 /// Searching the statue in VenusLighthouseGroundFloor: "The statue speaks to
-/// Isaac's soul..." The room flashes, the path it opens changes (the first time
-/// by the frame counter's parity, then to the other path) and its cells are
-/// redrawn, and the camera shows it.
+/// Isaac's soul..." The player chooses which path to open. Both routes use
+/// the original cell panels and can be selected again at any time.
+static void VenusLighthouse_SelectPath(s32 first) {
+  if (first) {
+    GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH);
+    GameFlag_Clear(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
+    VenusLighthouse_DrawFirstPath();
+  } else {
+    GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
+    GameFlag_Clear(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH);
+    VenusLighthouse_DrawSecondPath();
+  }
+}
+
 static void VenusLighthouse_SearchStatue(void) {
   struct FieldWork *work;
+  s32 first;
 
   work = gFieldWork;
   work->revealFrames = 0;
   work->busy = 1;
   Event_Start();
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
-  FieldMessage_Show(MsgVenusStatueSpeaksIsaacSoulYe, 1);
+  /* Reopening the statue is a reversible route decision, not a forced
+   * rerun of the lengthy light/camera sequence. Normalize inconsistent old
+   * flags through the original initial selection prompt. */
+  if (!!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) !=
+      !!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH)) {
+    first = GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) != 0;
+    Event_SetMessageId(first ? MsgWeyardVenusSwitchSecond : MsgWeyardVenusSwitchFirst);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 1);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 1) != 0) {
+      Event_End();
+      work->busy = 0;
+      return;
+    }
+    first = !first;
+  } else {
+    FieldMessage_Show(MsgVenusStatueSpeaksIsaacSoulYe, 1);
+    Event_SetMessageId(MsgWeyardVenusPathChoice);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 1);
+    first = Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 1) == 0;
+  }
   PaletteFade_ApplySource(PALETTE_TINT_NONE, PALETTES_ALL);
   PaletteFade_ApplyTarget(PALETTE_TINT_PALE, PALETTES_ALL);
   PaletteFade_StartInterpolation(120);
@@ -1403,25 +1434,7 @@ static void VenusLighthouse_SearchStatue(void) {
   PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
   PaletteFade_StartInterpolation(60);
   Event_WaitFrames(70);
-  // The first consultation selects a route; later consultations alternate it.
-  if (Event_GetFlag(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) == 0) {
-    if (Event_GetFlag(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH) == 0) {
-      if ((gFrameCount & 1) != 0) {
-        GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH);
-      } else {
-        GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
-      }
-    }
-  }
-  if (Event_GetFlag(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) == 0) {
-    GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH);
-    GameFlag_Clear(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
-    VenusLighthouse_DrawFirstPath();
-  } else {
-    GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
-    GameFlag_Clear(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH);
-    VenusLighthouse_DrawSecondPath();
-  }
+  VenusLighthouse_SelectPath(first);
   PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_ALL);
   PaletteFade_StartInterpolation(20);
   Event_WaitFrames(40);

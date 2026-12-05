@@ -33,8 +33,8 @@ int main(void){for(int bits=0;bits<16;bits++)for(int entry=0;entry<2;entry++)for
  assert(!f[0]);assert(f[1]==(!!(bits&2)&&!win));assert(f[2]==(!!(bits&4)||win));
  }
  for(int pending=0;pending<2;pending++)for(ok=0;ok<2;ok++)for(int busy=0;busy<2;busy++){
- f[0]=f[2]=f[3]=f[4]=0;f[1]=pending;field.mode=ACTOR_SYSTEM_MAP;field.encounter=busy;gSaveBlock.special=7;gSaveBlock.battleMusic=8;request=starts=ends=after=defeat=type=0;
- GomaCaveBridge_Guard();int run=pending&&!busy;assert(request==run&&starts==ends&&starts==run);assert(f[0]==(run&&ok));assert(after==f[0]&&defeat==f[0]&&type==f[0]);if(run&&!ok)assert(!field.encounter&&gSaveBlock.special==7&&gSaveBlock.battleMusic==8);
+ f[0]=f[2]=f[3]=f[4]=0;f[1]=pending;field.mode=ACTOR_SYSTEM_MAP;field.encounter=busy;gSaveBlock.special=7;gSaveBlock.battleMusic=8;gSaveBlock.sequenceResult=3;request=starts=ends=after=defeat=type=0;
+ GomaCaveBridge_Guard();int run=pending&&!busy;assert(request==run&&starts==ends&&starts==run);assert(f[0]==(run&&ok));assert(gSaveBlock.sequenceResult==((run&&ok)?0:3));assert(after==f[0]&&defeat==f[0]&&type==f[0]);if(run&&!ok)assert(!field.encounter&&gSaveBlock.special==7&&gSaveBlock.battleMusic==8);
  }return 0;}
 ''')
  def test_gate_scope(self):

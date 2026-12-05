@@ -18,6 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import qt_driver as q
 import save_patch as sp
+from checkpoint import capture_files, validate_files
 from battle_readback import read_battle_snapshot
 
 HP_OFF = 0x2c0 + 0x34      # gSaveBlock: leader unit stats hpMax,ppMax,hp,pp (s16 x4) -- same layout the diagnostic refuge script used
@@ -84,7 +85,37 @@ class Run:
     # ---- start -------------------------------------------------------------------------------------------------
     def make_save(s):
         st = s.sc['start']
-        if st.get('mode', 'diagnostic') == 'natural': s.save = None; s.rep['start'] = dict(mode='natural'); s.rep['evidence']['start'] = 'natural new game (title screen)'; return
+        if st.get('mode') == 'checkpoint':
+            if set(st) != {'mode', 'manifest'}: raise Fail('checkpoint start only accepts mode and manifest')
+            if (s.out / 'session0').exists(): raise Fail('checkpoint start requires fresh output directory')
+            s.checkpoint = validate_files(Path(st['manifest']), s.rep['rom_sha256'], s.rep['elf_sha256'])
+            s.save = s.checkpoint['save_path']
+            s.rep['start'] = dict(st)
+            s.rep['evidence']['start'] = 'mGBA savestate resume; prior segment provenance recorded, not independently natural'
+            s.rep['checkpoint_parent'] = s.checkpoint['manifest']
+            return
+        if st.get('mode', 'diagnostic') in ('natural', 'existing-save'):
+            # Explicit, unpatched start modes: blank cartridge or byte-exact copy.
+            allowed = {'mode', 'scene', 'boot_inputs', 'boot_wait', 'boot_hold'}
+            if set(st) - allowed: raise Fail(f'unpatched start cannot patch {sorted(set(st)-allowed)}')
+            if (s.out / 'session0').exists(): raise Fail('unpatched start requires a fresh output directory')
+            if 'scene' not in st or not isinstance(st.get('boot_inputs'), list) or not st['boot_inputs']:
+                raise Fail('natural start needs an expected scene and explicit boot_inputs')
+            if len(st['boot_inputs']) > 120 or any(k not in q.KEYS for k in st['boot_inputs']):
+                raise Fail('natural boot_inputs must contain 1–120 ordinary controller keys')
+            s.rep['start'] = dict(st)
+            if st['mode'] == 'natural':
+                s.save = None
+                s.rep['evidence']['start'] = 'natural new game from blank cartridge (no supplied save or patched state)'
+            else:
+                data = s.base.read_bytes()
+                s.save = s.out / 'unmodified-copy.sav'
+                if s.save.resolve() == s.base.resolve(): raise Fail('save copy cannot overwrite its source')
+                s.save.write_bytes(data)
+                s.rep['source_save_sha256'] = hashlib.sha256(data).hexdigest()
+                s.rep['evidence']['start'] = 'existing save, byte-exact copy, no restamping or state patches; provenance not established as natural'
+            return
+        if st.get('mode', 'diagnostic') != 'diagnostic': raise Fail('unknown start mode')
         sav = sp.Sav(s.base.read_bytes()); b = sav.buffer(0)
         for k, v in [('sceneId', s.scene_id(st['scene'])), ('entrance', st.get('entrance', 1)), ('x', st['xz'][0] << 16), ('y', 0), ('z', st['xz'][1] << 16), ('layer', st.get('layer', 0))]: sp.sb_put(b, k, v)
         for n in st.get('flags', []): sp.flag_put(b, int(str(n), 0), 1)
@@ -110,18 +141,21 @@ class Run:
         sav.store(0, b); s.save = s.out / 'diagnostic.sav'; s.save.write_bytes(sav.d)
         s.rep['start'] = dict(mode='diagnostic', **{k: v for k, v in st.items() if k != 'mode'}); s.rep['evidence']['start'] = 'DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression'
     # ---- state -------------------------------------------------------------------------------------------------
-    def state(s):
+    def state(s, flag_ids=()):
         g = s.g; g.halt()
         try:
             sb = s.sym['gSaveBlock']; fw = int.from_bytes(g.read(s.sym['gFieldWork'], 4), 'little'); p = int.from_bytes(g.read(fw + 20, 4), 'little') if 0x02000000 <= fw < 0x02040000 else 0
-            x, y, z = struct.unpack('<iii', g.read(p + 8, 12)) if 0x02000000 <= p < 0x02040000 else (0, 0, 0)
-            # Actor.facing is native u16 at 0x06 (actor.h static assertion).
-            facing = int.from_bytes(g.read(p + 6, 2), 'little') if 0x02000000 <= p < 0x02040000 else None
+            # One read covers facing and all three coordinates (actor.h).
+            if 0x02000000 <= p and p + 20 <= 0x02040000:
+                facing, x, y, z = struct.unpack('<Hiii', g.read(p + 6, 14))
+            else:
+                facing, x, y, z = None, 0, 0, 0
             hpm, ppm, hp, pp = struct.unpack('<4h', g.read(sb + HP_OFF, 8))
             # The scene loop sets work->talk = actor_id | 0x1000 and retains
             # it until Scene_TalkToActor returns. FieldWork static asserts pin 0x178.
             talk = int.from_bytes(g.read(fw + 0x178, 2), 'little') if 0x02000000 <= fw < 0x02040000 else 0
-            return dict(scene=int.from_bytes(g.read(sb + 448, 2), 'little'), x=x / 65536, z=z / 65536, facing=facing, coins=int.from_bytes(g.read(sb + 16, 4), 'little'), hpMax=hpm, ppMax=ppm, hp=hp, pp=pp, talk_actor=talk & 0xfff if talk & 0x1000 else None, voice_sound=active_field_voice(g, s.sym, fw) if s.voice_layout_en and talk & 0x1000 else None, _flag=lambda n: s.flag(n))
+            flags = s.read_flags_halted(flag_ids) if flag_ids else {}
+            return dict(flags=flags, scene=int.from_bytes(g.read(sb + 448, 2), 'little'), frame=int.from_bytes(g.read(s.sym['gFrameCount'], 4), 'little') if 'gFrameCount' in s.sym else None, x=x / 65536, y=y / 65536, z=z / 65536, facing=facing, coins=int.from_bytes(g.read(sb + 16, 4), 'little'), hpMax=hpm, ppMax=ppm, hp=hp, pp=pp, talk_actor=talk & 0xfff if talk & 0x1000 else None, voice_sound=active_field_voice(g, s.sym, fw) if s.voice_layout_en and talk & 0x1000 else None, _flag=lambda n: s.flag(n))
         finally: g.resume()
     def altmiller_rock_state(s):
         """Three read-only puzzle bytes, valid only in Draught scene."""
@@ -135,9 +169,23 @@ class Run:
                 raise Fail(f'invalid native rock state: {(rounds, phase, chosen)}')
             return dict(rounds=rounds, phase=phase, chosen=chosen)
         finally: s.g.resume()
+    def read_flags_halted(s, ids):
+        """Coalesce adjacent flag bytes; caller keeps the CPU halted."""
+        ids = sorted(set(ids))
+        if any(not 0 <= n <= 0xfff for n in ids):
+            raise Fail('persistent flag outside 0..4095')
+        offsets = sorted({n >> 3 for n in ids})
+        cache = {}
+        while offsets:
+            first = last = offsets.pop(0)
+            while offsets and offsets[0] == last + 1:
+                last = offsets.pop(0)
+            data = s.g.read(s.sym['gGameFlagBytes'] + first, last - first + 1)
+            cache.update((first + i, value) for i, value in enumerate(data))
+        return {hex(n): (cache[n >> 3] >> (n & 7)) & 1 for n in ids}
     def flag(s, n):
         s.g.halt()
-        try: return (s.g.read(s.sym['gGameFlagBytes'] + ((n & 0xfff) >> 3), 1)[0] >> (n & 7)) & 1
+        try: return s.read_flags_halted([n])[hex(n)]
         finally: s.g.resume()
     def item_count(s, item_id):
         # SaveBlock.units +0x2c0, Unit size 0x14c and inventory +0xd8,
@@ -163,9 +211,13 @@ class Run:
             if not 0x02000000 <= w < 0x02040000: return False
             fl, du = struct.unpack('<Hh', g.read(w + 22, 2) + g.read(w + 26, 2)); s.dlg_raw.update(flags=fl, duration=du); return not (fl == 0 and du == 0)
         finally: g.resume()
-    def snap(s): st = s.state(); return {k: v for k, v in st.items() if not k.startswith('_')}
+    def snap(s, flag_ids=()):
+        st = s.state(flag_ids); return {k: v for k, v in st.items() if not k.startswith('_')}
+    def observe(s, conditions):
+        ids = [int(str(n), 0) for n in conditions.get('flags', {})]
+        return s.snap(ids) if ids else s.snap()
     def check(s, c, st=None):
-        st = st or s.state(); bad = []
+        st = st if st is not None else s.observe(c); bad = []
         for k, v in c.items():
             if k == 'scene':
                 if st['scene'] != s.scene_id(v): bad.append(f'scene {st["scene"]} != {v}({s.scene_id(v)})')
@@ -183,7 +235,10 @@ class Run:
                     if actual[field] != want: bad.append(f'rock {field}={actual[field]} != {want}')
             elif k == 'flags':
                 for n, want in v.items():
-                    if s.flag(int(str(n), 0)) != int(want): bad.append(f'flag {n} != {want}')
+                    key = hex(int(str(n), 0))
+                    actual = st.get('flags', {}).get(key)
+                    if actual is None: actual = s.flag(int(str(n), 0))
+                    if actual != int(want): bad.append(f'flag {n} != {want}')
             elif k == 'item_count':
                 for item, want in v.items():
                     actual = s.item_count(int(str(item), 0))
@@ -222,11 +277,24 @@ class Run:
         return s.snap()
     def step(s, i, st):
         rec = dict(i=i, step={k: v for k, v in st.items()})
-        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'battle_checkpoint', 'note', 'wait') if k in st), None)
+        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'checkpoint', 'battle_checkpoint', 'note', 'wait') if k in st), None)
         if kind == 'press':
             for _ in range(st.get('times', 1)): s.s.press(st['press'], st.get('wait', 0.5), hold=st.get('hold', 0.12))
         elif kind == 'wait': time.sleep(st['wait'])
         elif kind == 'shot': rec['file'] = s.shot(st['shot'])
+        elif kind == 'checkpoint':
+            name = st['checkpoint']
+            conditions = st.get('conditions', {})
+            if 'scene' not in conditions: raise Fail('checkpoint requires an explicit scene assertion')
+            observed = s.observe(conditions); bad = s.check(conditions, observed)
+            if bad: raise Fail(f'checkpoint prerequisites: {bad}')
+            # Do not accept an old slot file if the hotkey failed.
+            slot = s.s.work / 'qa.ss1'; slot.unlink(missing_ok=True)
+            s.s.save_state(1)
+            after = s.observe(conditions); bad = s.check(conditions, after)
+            if bad: raise Fail(f'checkpoint postconditions: {bad}')
+            rec['manifest'] = str(capture_files(s.out, name, slot, s.s.work / 'qa.sav', s.rep, conditions, after))
+            rec['file'] = s.shot(name + '-checkpoint')
         elif kind == 'battle_checkpoint':
             rec['battle'] = read_battle_snapshot(s.g, s.sym)
             rec['file'] = s.shot(st['battle_checkpoint'])
@@ -235,17 +303,33 @@ class Run:
         elif kind == 'note': pass
         elif kind == 'walk_to':
             r = s.walk(*st['walk_to'], tol=st.get('tol', 10), budget=st.get('budget', 60)); rec['end'] = r; rec['trace'] = s.trace[::max(1, len(s.trace) // 40)]
-            if 'expect_scene' in st and r['scene'] != s.scene_id(st['expect_scene']): s.rep['steps'].append(rec); s.rep['trace'] = s.trace
-            if 'expect_scene' in st and r['scene'] != s.scene_id(st['expect_scene']): raise Fail(f'walk_to ended in scene {r["scene"]}, wanted {st["expect_scene"]}')
+            target_scene = s.scene_id(st['expect_scene']) if 'expect_scene' in st else s.start_scene
+            target_x, target_z = st['walk_to']; tol = st.get('tol', 10)
+            problem = None
+            if r['scene'] != target_scene:
+                problem = f'walk_to ended in scene {r["scene"]}, wanted {target_scene}'
+            elif target_scene == s.start_scene and (abs(r['x'] - target_x) > tol or abs(r['z'] - target_z) > tol):
+                problem = f'walk_to did not reach ({target_x},{target_z}) within {tol}: ({r["x"]:.1f},{r["z"]:.1f})'
+            if problem:
+                rec['file'] = s.shot(f'FAIL-{i}'); rec['ok'] = False
+                s.rep['steps'].append(rec); s.rep['trace'] = s.trace
+                raise Fail(problem)
+            rec['ok'] = True
         elif kind == 'until':
             for n in range(st.get('max', 12)):
-                if not s.check(st['until']): break
+                observed = s.observe(st['until'])
+                bad = s.check(st['until'], observed)
+                # Record bounded-loop progress, not just the previous step. An
+                # externally interrupted loop must retain its last real observation.
+                s.rep['loop_progress'] = dict(index=i, presses=n, state=observed, unmet=bad)
+                s.write_report()
+                if not bad: break
                 if st.get('shots'): s.shot(f'until-{i}-{n}')
                 s.s.press(st.get('press', 'A'), st.get('wait', 0.7), hold=st.get('hold', 0.12)); rec['presses'] = n + 1
             else:
                 if s.check(st['until']): rec['file'] = s.shot(f'FAIL-{i}'); rec['state'] = s.snap(); s.rep['steps'].append(rec); raise Fail(f'until {st["until"]} not reached in {st.get("max", 12)} presses: {s.check(st["until"])}')
         elif kind == 'expect':
-            rec['state'] = s.snap(); bad = s.check(st['expect'], rec['state']); rec['ok'] = not bad
+            rec['state'] = s.observe(st['expect']); bad = s.check(st['expect'], rec['state']); rec['ok'] = not bad
             if 'altmiller_rock_state' in st['expect']: rec['rock_state'] = s.altmiller_rock_state()
             if bad: rec['file'] = s.shot(f'FAIL-{i}'); rec['bad'] = bad; s.rep['steps'].append(rec); raise Fail(f'{st.get("label", "expect")}: {"; ".join(bad)}')
         elif kind == 'free':        # advance dialogue with A ONLY while the message window is open (never blind-press after control returns)
@@ -284,7 +368,31 @@ class Run:
         return None
     def boot(s):
         st = s.sc['start']
-        if st.get('mode', 'diagnostic') == 'natural': raise Fail('natural-start scenarios are not implemented in the runner yet (use natural_boot.py)')
+        if st.get('mode') == 'checkpoint':
+            # Restore only the exact ROM/ELF-bound state validated in make_save.
+            (s.s.work / 'qa.ss1').write_bytes(s.checkpoint['state_path'].read_bytes())
+            s.s.load_state(1)
+            conditions = s.checkpoint['manifest']['conditions']
+            r = s.observe(conditions); bad = s.check(conditions, r)
+            if bad: raise Fail(f'checkpoint restore mismatch: {bad}')
+            s.rep['boot_state'] = r
+            s.shot('checkpoint-restored'); s.write_report()
+            return
+        if st.get('mode', 'diagnostic') in ('natural', 'existing-save'):
+            s.rep['boot_inputs'] = []
+            s.shot('boot-title')
+            for k in st['boot_inputs']:
+                s.s.press(k, st.get('boot_wait', 0.65), hold=st.get('boot_hold', 0.18))
+                s.rep['boot_inputs'].append(k)
+                r = s.snap()
+                s.rep['boot_state'] = r
+                s.write_report()
+                if r['scene'] == s.scene_id(st['scene']) and r['x'] > 0:
+                    return
+                if st['mode'] == 'existing-save' and r['scene'] not in (0, 1) and r['x'] > 0:
+                    s.shot('unexpected-continue-location')
+                    raise Fail(f'existing save continued in scene {r["scene"]}, expected {st["scene"]}')
+            raise Fail(f'{st["mode"]} boot did not reach {st["scene"]}: {r}')
         want = s.scene_id(st['scene']); s.rep['boot_inputs'] = []
         for k in ('START', 'START') + ('A',) * 30:
             s.s.press(k, 0.4); r = s.snap(); s.rep['boot_inputs'].append(k)
@@ -300,19 +408,42 @@ class Run:
             if r['scene'] not in (0, 1) and r['x'] > 0: break
         else: raise Fail('Continue did not reach a field scene')
         time.sleep(0.8)
+    def write_report(s):
+        """Keep the last completed step even if the outer process is killed."""
+        dest = s.out / 'report.json'
+        tmp = s.out / 'report.json.tmp'
+        tmp.write_text(json.dumps(s.rep, indent=2, default=str))
+        tmp.replace(dest)
+
     def go(s):
         miss = [n for n in s.sc.get('requires_symbols', []) if n not in s.sym]
         if miss: s.rep['error'] = f'ROM/ELF lacks required symbols {miss}: wrong build for this scenario'; (s.out / 'report.json').write_text(json.dumps(s.rep, indent=2)); return False
-        s.make_save(); s.s = None
+        s.s = None
+        s.rep['status'] = 'running'
+        s.rep['current_step'] = {'phase': 'prepare'}
+        s.write_report()
         try:
+            s.make_save()
+            s.rep['current_step'] = {'phase': 'boot'}; s.write_report()
             s.start_session(s.save); s.boot(); s.shot('start')
-            for i, st in enumerate(s.sc['steps']): s.step(i, st)
+            last_state = s.rep.get('boot_state')
+            for i, st in enumerate(s.sc['steps']):
+                s.rep['current_step'] = dict(index=i, step=st, last_state=last_state)
+                s.write_report()
+                s.step(i, st)
+                last_state = s.snap()
+                s.rep['last_completed'] = dict(index=i, state=last_state)
+                s.rep.pop('loop_progress', None)
+                s.write_report()
             s.rep['ok'] = True
-        except Fail as e: s.rep['error'] = str(e)
-        except Exception as e: s.rep['error'] = f'{type(e).__name__}: {e}'
+            s.rep['status'] = 'passed'
+            s.rep['current_step'] = None
+        except Fail as e: s.rep['error'] = str(e); s.rep['status'] = 'failed'
+        except Exception as e: s.rep['error'] = f'{type(e).__name__}: {e}'; s.rep['status'] = 'failed'
         finally:
+            # Persist the result before cleanup, which can itself stall.
+            s.write_report()
             if s.s: s.s.stop()
-            (s.out / 'report.json').write_text(json.dumps(s.rep, indent=2, default=str))
         return s.rep['ok']
 
 def main():

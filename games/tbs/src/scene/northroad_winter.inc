@@ -83,9 +83,7 @@ static const struct Trigger sNorthroadWinterExteriorTriggers[] = {
  * player can decline, help later, or return when there is room for the gift. */
 static void Northroad_TalkWoodkeeper(void) {
     Event_Start();
-    if (!GameFlag_Get(FLAG_WEYARD_NORTHROAD_DECIDED)) {
-        Northroad_Say(ACTOR_FIRST_PLACED, MsgNorthroadWoodkeeperTalk);
-    } else if (GameFlag_Get(FLAG_WEYARD_NORTHROAD_WOOD_REWARDED)) {
+    if (GameFlag_Get(FLAG_WEYARD_NORTHROAD_WOOD_REWARDED)) {
         Northroad_Say(ACTOR_FIRST_PLACED, MsgWeyardNorthroadWoodThanks);
     } else if (GameFlag_Get(FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED)) {
         if (PartyInventory_Add(ITEM_NUT) == -1) Northroad_Say(ACTOR_FIRST_PLACED, MsgWeyardNorthroadWoodFull);

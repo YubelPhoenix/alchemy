@@ -209,6 +209,12 @@ static void Lalivero_WitnessAjaExecution(void) {
     Event_SetMessageId(MsgWeyardExecutionIsaacUnknown);
   }
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
+    Event_SetMessageId(MsgWeyardExecutionKalayIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardExecutionKalayAja);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  }
   Event_SetMessageId(MsgWeyardExecutionAja02);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
@@ -346,6 +352,12 @@ static void Lalivero_TalkToAshJenna(void) {
     Event_SetMessageId(MsgWeyardAshLeadConsequenceIsaac);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
     Event_SetMessageId(MsgWeyardAshLeadConsequenceJenna);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardAshWarningLaliveroIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshWarningLaliveroReply);
     Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
   }
   // Giving aid is independent of challenging Ash Jenna at the gate.
@@ -1140,6 +1152,25 @@ static void Lalivero_TalkToSarah(void) {
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroHome);
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
   Lalivero_SarahReunionReport();
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP)) {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapFollowup);
+    SARAH_ISAAC_SAYS(MsgWeyardSarahStrapIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardMogallRecordSarahReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
+  }
+  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahMournhollowIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahMournhollowReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
+  }
   if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatNotice);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatReply);
@@ -1288,6 +1319,16 @@ static void Lalivero_KegareAftermath(void) {
   Event_WaitFrames(16);
   Event_SetMessageId(MsgDarkKegareMiaReflects);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
+    Event_SetMessageId(MsgWeyardKegareAfterIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterMia);
+    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterIsaacReply);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterMiaReply);
+    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  }
   Event_End();
 }
 

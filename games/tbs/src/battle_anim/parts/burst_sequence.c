@@ -198,8 +198,14 @@ void BattleAnim_RunBurstSequence(struct BattleAnimArgs *args, s32 mode) {
       mote->velocityX = -mote->velocityX;
     mote->variant = -1; // frames left (negative: not out yet)
   }
-  BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0], 4,
-                                 0);
+  if (Unit_GetFar(work->args->user)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
+    // Swift Strike's first flash is at frame two. Let Aja's grounded sword
+    // approach reach contact first, rather than crossing the field in four.
+    BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0], 15, 0);
+    WaitFrames(13);
+  } else {
+    BattleMotion_ApproachTargetFar(work->args->user, work->args->targets[0], 4, 0);
+  }
 
   // Each frame draws the strikes in progress, then the motes. Strike i
   // starts on frame i * interval: its arc or wave plays for 6 frames, it

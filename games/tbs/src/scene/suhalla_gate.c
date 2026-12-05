@@ -563,7 +563,17 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK) ?
         MsgWeyardGateSearchCheck : MsgWeyardGateSearchUrgent);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    if (GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_SOURCE) &&
+        GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_WITNESS)) {
+      Event_SetMessageId(MsgWeyardGateRumorChecked);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
     Event_SetMessageId(MsgWeyardGateSearchReply);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH) ?
+        MsgWeyardGondowanBriefNorth : MsgWeyardGondowanBriefSouth);
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
   Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
@@ -603,6 +613,29 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
 /// Afterwards, wounded, he vows to settle the score.
 // The destroyed stores are a separate problem from the warning and Herb gift.
 // A refusal never consumes the offer. A bundle is tracked outside inventory.
+/* The dispatch decision changes available aid, never the main exit. */
+static void SuhallaGate_DispatchRelief(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) return;
+  if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH)) {
+    if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_NORTH_PARCEL)) return;
+    if (PartyInventory_Add(ITEM_HERB) == -1) {
+      Event_SetMessageId(MsgWeyardGondowanParcelFull);
+    } else {
+      GameFlag_Set(FLAG_WEYARD_GONDOWAN_NORTH_PARCEL);
+      Event_SetMessageId(MsgWeyardGondowanParcelHerb);
+    }
+  } else {
+    if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST) ||
+        GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED) ||
+        GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) return;
+    GameFlag_Set(FLAG_WEYARD_GATE_COURIER_DRESSINGS);
+    GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_REQUEST);
+    GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED);
+    Event_SetMessageId(MsgWeyardGondowanCourierCloth);
+  }
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+}
+
 static void SuhallaGate_RequestDressings(void) {
   if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
     Event_SetMessageId(MsgWeyardGateDressingsWestThanks);
@@ -629,9 +662,11 @@ static void SuhallaGate_DeliverDressings(void) {
   if (!GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST) ||
       !GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED) ||
       GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) return;
-  Event_SetMessageId(MsgWeyardGateDressingsHandOver);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+      MsgWeyardGondowanCourierHandOver : MsgWeyardGateDressingsHandOver);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-  Event_SetMessageId(MsgWeyardGateDressingsEastThanks);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+      MsgWeyardGondowanCourierThanks : MsgWeyardGateDressingsEastThanks);
   Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
   GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED);
 }
@@ -666,6 +701,7 @@ static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
     }
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
+  SuhallaGate_DispatchRelief();
   SuhallaGate_RequestDressings();
   Event_End();
 }

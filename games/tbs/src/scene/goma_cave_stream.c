@@ -145,6 +145,7 @@ static void GomaCaveBridge_Guard(void) {
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD, 0);
   if (gFieldWork->encounter == FORMATION_GOMA_BRIDGE_GUARD) {
+    gSaveBlock.sequenceResult=0;
     GameFlag_Set(FLAG_WEYARD_GOMA_BRIDGE_FIGHT);
     Event_SetAfterBattleDestination((s32)&SceneId_GomaCaveBridge,
                                     GOMA_BRIDGE_AFTER_GUARD);
@@ -172,6 +173,9 @@ static void GomaCaveBridge_CrateMoved(void) {
   Event_Start();
   Event_SetMessageId(MsgWeyardGomaDebrisClear);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
+  Event_SetMessageId(MsgWeyardGomaCargoMark);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
+  GameFlag_Set(FLAG_WEYARD_GOMA_CARGO_SEEN);
   Event_End();
 }
 static void GomaCaveBridge_DebrisHint(void) {

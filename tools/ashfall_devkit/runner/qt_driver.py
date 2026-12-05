@@ -76,6 +76,9 @@ class Gdb:
             try: self.s = _connect(port, timeout, netns_pid); break
             except OSError: time.sleep(0.5)
         else: raise ConnectionError(f'no GDB stub on port {port}')
+        # RSP sends tiny ACK and command packets; disable Nagle to avoid
+        # delayed-ACK latency during many short read-only assertions.
+        self.s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         self.s.settimeout(timeout)
         self._rx = b''
         self._running = False
@@ -195,7 +198,6 @@ class Session:
             cfg = self.work / 'home' / '.config' / 'mgba'; cfg.mkdir(parents=True, exist_ok=True)
             (cfg / 'qt.ini').write_text(f'[gdb]\nport={self.gdb_port}\nbindAddress=127.0.0.1\n')
         rom = self.work / 'qa.gba'; rom.write_bytes(self.rom.read_bytes())
-        if self.save: (self.work / 'qa.sav').write_bytes(self.save.read_bytes())          # a COPY: the supplied save is never modified
         if self.save: (self.work / 'qa.sav').write_bytes(self.save.read_bytes())          # a COPY: the supplied save is never modified
         env = dict(os.environ, DISPLAY=self.display, XAUTHORITY=str(xa), HOME=str(self.work / 'home'), SDL_AUDIODRIVER='dummy', QT_OPENGL='software',
                    LD_LIBRARY_PATH=str(self.appdir / 'usr/lib'), QT_QPA_PLATFORM='xcb')

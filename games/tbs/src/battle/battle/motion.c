@@ -224,15 +224,18 @@ void BattleMotion_ApproachTarget(s32 unitId, s32 targetId, s32 travelDivisor,
   s32 cellX = stepX >> 8;
   s32 cellZ = stepZ >> 8;
   s32 speed;
-  s32 distanceShift = 8;
-
   s32 atropos = Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS;
+  // Aja uses the same three-quarter approach as Heart. A camera-relative
+  // offset could put the destination beyond the target and lengthen the dash.
+  // Keep the native snap-to-target and return choreography unchanged.
+  if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA)
+    initialVelocityY = 0;
   // Her normal 19-frame leap ends with a six-frame grounded strike.
   // Travel during the airborne 13-frame portion, not during the strike.
   if (atropos && travelDivisor == 19)
     travelDivisor = 13;
   speed = Iwram_Sqrt(cellX * cellX + cellZ * cellZ);
-  speed = (speed << distanceShift) / travelDivisor;
+  speed = (speed << 8) / travelDivisor;
   actor->acceleration = speed;
   actor->speedLimit = speed;
   actor->snapToTarget = 1;

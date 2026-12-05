@@ -522,6 +522,8 @@ static void MercuryLighthouse_ExitWhenChannelsOpen(void) {
   if (GameFlag_Get(FLAG_PIPE_1_JOINED) != 0 &&
       GameFlag_Get(FLAG_PIPE_2_JOINED) != 0 &&
       GameFlag_Get(FLAG_PIPE_3_JOINED) != 0) {
+    /* Rechecking a solved channel must not replay the water transport. */
+    if (GameFlag_Get(FLAG_MERCURY_LIGHTHOUSE_CHANNELS_OPEN)) return;
     GameFlag_Set(FLAG_MERCURY_LIGHTHOUSE_CHANNELS_OPEN);
     Event_WaitFrames(30);
     MapGrid_SetShake(PIXELS(1), PIXELS(1), Q16_ONE);
@@ -2367,6 +2369,11 @@ s32 MercuryLighthouse_Initialize(void) {
         Actor_SetPosition(ACTOR_FIRST_PIPE, PIXELS(672), PIXELS(128));
         Actor_SetPosition(ACTOR_SECOND_PIPE, PIXELS(704), PIXELS(192));
         Actor_SetPosition(ACTOR_THIRD_PIPE, PIXELS(648), PIXELS(240));
+        /* Area-temporary flags can be lost when revisiting a solved room.
+         * Restore the flags together with the connected pipe positions. */
+        GameFlag_Set(FLAG_PIPE_1_JOINED);
+        GameFlag_Set(FLAG_PIPE_2_JOINED);
+        GameFlag_Set(FLAG_PIPE_3_JOINED);
       } else if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
         GameFlag_Clear(FLAG_PIPE_1_JOINED);
         GameFlag_Clear(FLAG_PIPE_2_JOINED);

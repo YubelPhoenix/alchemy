@@ -50,7 +50,8 @@
 /// the top, and responding to that light (match, reflect, match) spins it on. A
 /// wrong rock puts the lights away. The third match bursts the wall
 /// (AltmillerCave_ReleaseWallBurst). Coming up to the rocks from the pillar
-/// cave (ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE) starts the puzzle over.
+/// cave (ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE) resets an unfinished
+/// puzzle. A completed wall opening persists across entrances and saves.
 
 #include "save_block.h"
 #include "version.h"
@@ -827,6 +828,10 @@ static void AltmillerCave_TurnRock(s32 rock) {
         }
         Actor_SetPosition(ACTOR_FIRST_LIGHT + i, 0, 0);
       }
+      Event_Start();
+      Message_ShowCentered(gSceneLocalState[0] == 1 ?
+          MsgWeyardAltmillerRetryReflect : MsgWeyardAltmillerRetryMatch, 1);
+      Event_End();
     } else {
       Event_PlaySong(SE_CHIME);
       correctRock = 1;
@@ -890,6 +895,7 @@ static void AltmillerCave_TurnRock(s32 rock) {
         Actor_SetPosition(ACTOR_FIRST_LIGHT + i, 0, 0);
       }
       AltmillerCave_ReleaseWallBurst();
+      GameFlag_Set(FLAG_WEYARD_ALTMILLER_WALL_OPEN);
       Event_PlaySong(MUS_PUZZLE_SOLVED);
     }
     Task_Remove(AltmillerCave_SpinLights);
@@ -2155,7 +2161,7 @@ s32 AltmillerCave_Initialize(void) {
         (s32)AltmillerCave_MatchLeaderPriority;
 #endif
     // Coming up to the rocks (ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE)
-    // starts the puzzle over, with the red light first.
+    // resets an unfinished puzzle, with the red light first.
     if (gSaveBlock.entrance == ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE) {
       Dma_Fill32(0, gAltmillerCave_LightWheel, 12);
       if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
@@ -2165,6 +2171,16 @@ s32 AltmillerCave_Initialize(void) {
         puzzleState[1] = PUZZLE_START;
         puzzleState[2] = ACTOR_RED_LIGHT - ACTOR_FIRST_LIGHT;
       }
+    }
+    // A completed route remains open on ordinary arrivals, native reloads,
+    // and older saves that already took the draught or rescued Babi.
+    if (GameFlag_Get(FLAG_WEYARD_ALTMILLER_WALL_OPEN) ||
+        GameFlag_Get(FLAG_ALTMILLER_CAVE_MYSTIC_DRAUGHT) ||
+        GameFlag_Get(FLAG_BABI_SAVED)) {
+      GameFlag_Set(FLAG_WEYARD_ALTMILLER_WALL_OPEN);
+      gSceneLocalState[0] = 3;
+      gSceneLocalState[1] = PUZZLE_SOLVED;
+      gSceneLocalState[2] = ACTOR_RED_LIGHT - ACTOR_FIRST_LIGHT;
     }
     state = (s8 *)&gSceneLocalState[1];
     if (state[0] == PUZZLE_SOLVED) {

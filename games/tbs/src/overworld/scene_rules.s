@@ -40,6 +40,19 @@
 	.balign 4
 	.global gScene_MusicRules
 gScene_MusicRules:
+	scene_music Mournhollow, -1, -1, 22
+	scene_music MournhollowRecords, -1, -1, 22
+	scene_music MournhollowCottage, -1, -1, 22
+	scene_music MournhollowHome, -1, -1, 22
+	scene_music MournhollowProvisioner, -1, -1, 22
+	scene_music ForsakenParish, -1, -1, 22
+	scene_music ForsakenParishHall, -1, -1, 22
+	scene_music ParishReaderHome, -1, -1, 22
+	scene_music ParishShelter, -1, -1, 22
+	scene_music Veilrest, -1, -1, 1
+	scene_music VeilrestInfirmary, -1, -1, 1
+	scene_music AqueductGallery, -1, -1, 18
+	scene_music AqueductRegulator, -1, -1, 18
 	area_music 1, -1, -1, 74
 	area_music 2, 90, -1, 19
 	area_music 2, 91, -1, 19
@@ -176,6 +189,40 @@ gScene_MusicRules:
 
 	.global gArea_NameRules
 gArea_NameRules:
+	.ifdef TBS_EDITION_EN
+	scene_name Mournhollow, -1, 9921
+	scene_name MournhollowRecords, -1, 9921
+	scene_name MournhollowCottage, -1, 9921
+	scene_name MournhollowHome, -1, 9921
+	scene_name MournhollowProvisioner, -1, 9921
+	scene_name ForsakenParish, -1, 9952
+	scene_name ForsakenParishHall, -1, 9952
+	scene_name ParishReaderHome, -1, 9952
+	scene_name ParishShelter, -1, 9952
+	scene_name Veilrest, -1, 9953
+	scene_name VeilrestInfirmary, -1, 9953
+	scene_name AqueductGallery, -1, 12468
+	scene_name AqueductRegulator, -1, 12468
+	@ Original location names precede inherited vanilla area matches.
+	@ MsgForgottenGaolAreaLabel (12335) minus MsgDebugEntryName (2459).
+	scene_name GaolIntake, -1, 9876
+	scene_name GaolWard, -1, 9876
+	scene_name GaolArchive, -1, 9876
+	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
+	scene_name OssuaryGallery, -1, 9877
+	scene_name OssuaryVault, -1, 9877
+	@ MsgSurveyCavernAreaLabel (12337) minus MsgDebugEntryName (2459).
+	scene_name SurveyCavernEntrance, -1, 9878
+	scene_name SurveyCavernFlooded, -1, 9878
+	scene_name SurveyCavernExcavation, -1, 9878
+	scene_name SurveyCavernAncient, -1, 9878
+	scene_name SurveyCavernSanctuary, -1, 9878
+	@ MsgNorthroadAreaLabel (12338) minus MsgDebugEntryName (2459).
+	scene_name NorthroadWaystation, -1, 9879
+	scene_name NorthroadRefuge, -1, 9879
+	scene_name NorthroadStorehouse, -1, 9879
+	scene_name NorthroadHome, -1, 9879
+	.endif
 	area_name 0, -1, 0
 	area_name 1, -1, 1
 	area_name 2, -1, 2

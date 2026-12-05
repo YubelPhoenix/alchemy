@@ -1,0 +1,904 @@
+{
+  "checkpoint": 371,
+  "policy": {
+    "allocation": {
+      "mandatory_campaign": 30,
+      "original_world_expansion": 25,
+      "existing_content_completion": 15,
+      "original_character_development": 10,
+      "combat_equipment_progression": 10,
+      "engineering_qa": 10
+    },
+    "stale_after_passes": 6,
+    "note": "Historical last-known passes are provisional, not completion claims. Null means history needs inspection. Evidence is feature-specific, not area-wide. Never reset last_known_pass for administrative edits. All rows remain open until natural acceptance is documented.",
+    "location_quality_gate": [
+      "architecture",
+      "visual_presentation",
+      "gameplay",
+      "narrative",
+      "native_verification"
+    ]
+  },
+  "entries": [
+    {
+      "id": "alderwatch",
+      "group": "Settlements",
+      "name": "Alderwatch",
+      "last_known_pass": 365,
+      "evidence_level": "diagnostic",
+      "known": "Eight maps; quests/services; shortened Aja exit compiled",
+      "next": "Natural quest order, collision, departure timing, retry and save/reload",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "blackmere",
+      "group": "Settlements",
+      "name": "Blackmere",
+      "last_known_pass": 370,
+      "evidence_level": "diagnostic",
+      "known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370",
+      "next": "Services, inhabitants, investigation persistence and full collision; verify decline, Mind Read, full archive-to-report route and persistence",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "waystation",
+      "group": "Settlements",
+      "name": "Northern Waystation",
+      "last_known_pass": 369,
+      "evidence_level": "diagnostic",
+      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker",
+      "next": "Continuous native delivery, reward, repeat, save/reload; route around caretaker at x140,z208 (test alternate x120 lane); architectural and collision sweep; verify after either allocation choice",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "mournhollow",
+      "group": "Settlements",
+      "name": "Mournhollow",
+      "last_known_pass": 360,
+      "evidence_level": "diagnostic",
+      "known": "Five maps; four-clue investigation; first clue native",
+      "next": "All clues, memorial, clerk, workshop reward, Sarah relay and persistence; decay/music/polish",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "parish",
+      "group": "Settlements",
+      "name": "Forsaken Parish",
+      "last_known_pass": 366,
+      "evidence_level": "diagnostic",
+      "known": "Hall, two homes, orchard, memorial; three roundtrips and hearing tested",
+      "next": "Remaining two doors, inhabitants, full quest, Mind Read, public access, collision",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "veilrest",
+      "group": "Settlements",
+      "name": "Veilrest",
+      "last_known_pass": 362,
+      "evidence_level": "diagnostic",
+      "known": "Exterior/infirmary roundtrip and Herb donation",
+      "next": "Remaining residences, provisioner, public concealed access, refugee quest and collision",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "survey",
+      "group": "Dungeons",
+      "name": "Kalay Survey Cavern",
+      "last_known_pass": 359,
+      "evidence_level": "diagnostic",
+      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory",
+      "next": "Verify final integrated ROM, winch, full natural route and save/reload",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "gaol",
+      "group": "Dungeons",
+      "name": "Forgotten Gaol",
+      "last_known_pass": 370,
+      "evidence_level": "diagnostic",
+      "known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370",
+      "next": "Complete full investigation, reward and persistence; verify decline, Mind Read, full archive-to-report route and persistence",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "ossuary",
+      "group": "Dungeons",
+      "name": "Ossuary",
+      "last_known_pass": 367,
+      "evidence_level": "diagnostic",
+      "known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested",
+      "next": "Continuous battle-to-reward, architecture, puzzles, graphics audit and persistence",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "aqueduct",
+      "group": "Dungeons",
+      "name": "Sunken Aqueduct",
+      "last_known_pass": 371,
+      "evidence_level": "build",
+      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.",
+      "next": "DESIGN HOLD: establish purpose, visible player objective, room progression, hydraulic source/waterfall/receiving basin/outlet, readable puzzle feedback, meaningful encounters/reward and narrative. Show coherent layout for review before further art or mechanics. Waterfall animation separately unverified. Corrected continuous route stopped at (295.3,90.7) on way to (264,88); separate detour/regulator passed. Natural route, full collision, save/reload and public access remain pending.",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "User rejected unfinished layout; hydraulic coherence and waterfall connection unresolved."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Native basin water animation confirmed in five states; waterfall not separately verified; user has not approved layout."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Prototype continuous diagnostic passed; revised split diagnostic tests only; player objective and reward design unresolved."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "observatory",
+      "group": "Dungeons",
+      "name": "Buried Observatory",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Previously established design; current readiness not independently confirmed",
+      "next": "Recover and inspect actual assets, implement/verify native progression",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "hollow-roots",
+      "group": "Dungeons",
+      "name": "Hollow Roots",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Previously established assignment",
+      "next": "Recover and inspect actual assets, native progression",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "forbidden-sanctum",
+      "group": "Dungeons",
+      "name": "Forbidden Sanctum",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Previously established assignment",
+      "next": "Recover and inspect actual assets, native progression",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "aja",
+      "group": "Characters",
+      "name": "Aja",
+      "last_known_pass": 365,
+      "evidence_level": "build",
+      "known": "Alderwatch departure shortened; recurring political/economic arc; Claude motion on remote main",
+      "next": "Verify departure timing; reconcile motion/eyes and verify 8 techniques; continue political arc",
+      "status": "open"
+    },
+    {
+      "id": "ash-jenna",
+      "group": "Characters",
+      "name": "Ash Jenna",
+      "last_known_pass": 361,
+      "evidence_level": "diagnostic",
+      "known": "Medicine destruction; Gondowan relief affects Suhalla",
+      "next": "Consequential new scenes, callbacks, natural choices; preserve Vale superboss",
+      "status": "open"
+    },
+    {
+      "id": "kegare",
+      "group": "Characters",
+      "name": "Kegare",
+      "last_known_pass": 369,
+      "evidence_level": "source",
+      "known": "Lalivero encounter confirmed in active source; Pass 356 aftermath",
+      "next": "Review Mia arc and exact portrait/voice; new scenes; native continuity",
+      "status": "open"
+    },
+    {
+      "id": "sarah",
+      "group": "Characters",
+      "name": "Sarah",
+      "last_known_pass": 368,
+      "evidence_level": "host",
+      "known": "Mogall report in Kalay/Tolbi/Lalivero; separate dock investigation retained",
+      "next": "Native independent leads, Sheba concern, sparring and consequences",
+      "status": "open"
+    },
+    {
+      "id": "heart",
+      "group": "Characters",
+      "name": "??? Heart",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Protected dialogue baseline; Matthew motive; commander relationship",
+      "next": "New compatible scenes, campaign variant progression, music and choreography verification",
+      "status": "open"
+    },
+    {
+      "id": "mystery",
+      "group": "Characters",
+      "name": "???",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Female concealed identity; future knowledge and control of Heart",
+      "next": "Preserve reveal, authority and Rift research; new compatible scenes and music QA",
+      "status": "open"
+    },
+    {
+      "id": "vale",
+      "group": "Mandatory campaign",
+      "name": "Vale and disaster",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Earlier narrative revisions",
+      "next": "Review prologue, family bonds, storm and revised arcs; native check",
+      "status": "open"
+    },
+    {
+      "id": "sol",
+      "group": "Mandatory campaign",
+      "name": "Sol Sanctum",
+      "last_known_pass": 371,
+      "evidence_level": "source",
+      "known": "Elemental Star negotiations checked against actual event and promise; corrected Garet line to friends safety, Felix remains grounded; no Alex/watchers restored.",
+      "next": "Natural scene test, rest of early campaign and Mia/Mercury continuity audit",
+      "status": "open"
+    },
+    {
+      "id": "vault",
+      "group": "Mandatory campaign",
+      "name": "Vault",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Sarah introduction; early campaign",
+      "next": "Review Ivan and rumors; verify native progression",
+      "status": "open"
+    },
+    {
+      "id": "goma",
+      "group": "Mandatory campaign",
+      "name": "Goma Cave",
+      "last_known_pass": 359,
+      "evidence_level": "diagnostic",
+      "known": "Bridge fight verified by Claude",
+      "next": "Move sequence, refusal and natural progression on merged candidate",
+      "status": "open"
+    },
+    {
+      "id": "bilibin",
+      "group": "Mandatory campaign",
+      "name": "Bilibin",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Aja/Lady McCoy and Ash Jenna material; ambush assignment",
+      "next": "Inspect actual ambush and introduce consequential gameplay",
+      "status": "open"
+    },
+    {
+      "id": "tret",
+      "group": "Mandatory campaign",
+      "name": "Kolima/Tret",
+      "last_known_pass": 359,
+      "evidence_level": "diagnostic",
+      "known": "Exact three defeats with strong party; ordinary attack control lost",
+      "next": "Normal-level strategy/balance and root route; keep curse separate",
+      "status": "open"
+    },
+    {
+      "id": "mercury",
+      "group": "Mandatory campaign",
+      "name": "Imil/Mercury Lighthouse",
+      "last_known_pass": 350,
+      "evidence_level": "diagnostic",
+      "known": "Water state revisit tested; Mia/Menardi story",
+      "next": "Review solo prologue and native water channels, later continuity",
+      "status": "open"
+    },
+    {
+      "id": "mogall",
+      "group": "Mandatory campaign",
+      "name": "Mogall Forest",
+      "last_known_pass": 366,
+      "evidence_level": "host",
+      "known": "Sarah trail evidence relay; Kegare material",
+      "next": "New mandatory progression mechanics, natural route and encounter",
+      "status": "open"
+    },
+    {
+      "id": "fuchin",
+      "group": "Mandatory campaign",
+      "name": "Fuchin Temple",
+      "last_known_pass": 359,
+      "evidence_level": "diagnostic",
+      "known": "One-enemy Ape return corrected and Claude passed",
+      "next": "Natural encounter on integrated candidate",
+      "status": "open"
+    },
+    {
+      "id": "altin",
+      "group": "Mandatory campaign",
+      "name": "Altin",
+      "last_known_pass": 362,
+      "evidence_level": "diagnostic",
+      "known": "Remnants victory; flood guard correct return 96; miner reward implemented",
+      "next": "Normal-level combat, reward, flood path and persistence",
+      "status": "open"
+    },
+    {
+      "id": "lamakan",
+      "group": "Mandatory campaign",
+      "name": "Lamakan Desert",
+      "last_known_pass": 359,
+      "evidence_level": "source",
+      "known": "Reveal evidence and guard; runner missed interaction",
+      "next": "Use live facing/coordinates to start guard; natural investigation",
+      "status": "open"
+    },
+    {
+      "id": "kalay",
+      "group": "Mandatory campaign",
+      "name": "Kalay and cargo",
+      "last_known_pass": 366,
+      "evidence_level": "host",
+      "known": "Cargo records and Sarah relay",
+      "next": "Mandatory cargo sequence, party reactions and Aja continuity",
+      "status": "open"
+    },
+    {
+      "id": "tolbi",
+      "group": "Mandatory campaign",
+      "name": "Tolbi and Colosso",
+      "last_known_pass": 368,
+      "evidence_level": "diagnostic",
+      "known": "Two witness rumor resolution tested after Colosso",
+      "next": "Pre-Colosso, reverse order, Ash Jenna false lead, Sarah separation, persistence",
+      "status": "open"
+    },
+    {
+      "id": "altmiller",
+      "group": "Mandatory campaign",
+      "name": "Altmiller Cave",
+      "last_known_pass": 367,
+      "evidence_level": "diagnostic",
+      "known": "Open/closed wall and old-save restore tested",
+      "next": "Natural rock puzzle, new gameplay, Babi rescue and save/reload",
+      "status": "open"
+    },
+    {
+      "id": "babi",
+      "group": "Mandatory campaign",
+      "name": "Babi Lighthouse",
+      "last_known_pass": 370,
+      "evidence_level": "build",
+      "known": "Truth Door work; message 09992 foreshadows flash clue in first witness scene, compiled",
+      "next": "Native first-opening dialogue, witness clue, switch and return; continue meaningful mandatory gameplay",
+      "status": "open"
+    },
+    {
+      "id": "gondowan",
+      "group": "Mandatory campaign",
+      "name": "Gondowan/Suhalla",
+      "last_known_pass": 362,
+      "evidence_level": "diagnostic",
+      "known": "Both dispatch routes tested; relief preparation",
+      "next": "Actual delivery, gate callback, Ash Jenna medicine scene and persistence",
+      "status": "open"
+    },
+    {
+      "id": "lalivero",
+      "group": "Mandatory campaign",
+      "name": "Lalivero",
+      "last_known_pass": 366,
+      "evidence_level": "host",
+      "known": "Kegare fight, Sarah leads and late character callbacks",
+      "next": "Native speaker/flag order, substantive scenes, consequence and reveal checks",
+      "status": "open"
+    },
+    {
+      "id": "venus",
+      "group": "Mandatory campaign",
+      "name": "Venus Lighthouse",
+      "last_known_pass": 356,
+      "evidence_level": "diagnostic",
+      "known": "Both reversible path choices independently passed",
+      "next": "Full switching, natural route, ending and late encounters",
+      "status": "open"
+    },
+    {
+      "id": "ending",
+      "group": "Mandatory campaign",
+      "name": "Ending / Lost Age bridge",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Sequel arcs must remain open",
+      "next": "Review final dialogue and sequel continuity; no premature resolution",
+      "status": "open"
+    },
+    {
+      "id": "formations",
+      "group": "Combat and progression",
+      "name": "Bosses and formations",
+      "last_known_pass": 359,
+      "evidence_level": "diagnostic",
+      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions",
+      "next": "Reconcile main, rerun failures and assess normal-level strategies",
+      "status": "open"
+    },
+    {
+      "id": "gear",
+      "group": "Combat and progression",
+      "name": "Equipment and rewards",
+      "last_known_pass": 367,
+      "evidence_level": "diagnostic",
+      "known": "Spirit Armlet isolated reward; other equipment candidates",
+      "next": "Audit placement, stat curves and actual access; new meaningful rewards",
+      "status": "open"
+    },
+    {
+      "id": "abilities",
+      "group": "Combat and progression",
+      "name": "Physical techniques / Psynergy / summons",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Claude frameworks exist; acceptance varies",
+      "next": "Inspect verified tools; isolated implementation and native effects tests",
+      "status": "open"
+    },
+    {
+      "id": "architecture",
+      "group": "Presentation",
+      "name": "Architecture and collision",
+      "last_known_pass": 371,
+      "evidence_level": "source",
+      "known": "Aqueduct visual corrections, native asset animation and explicit shape row; all original locations subject to 5-category quality gate",
+      "next": "Review each location against complete architecture, asset animation, collision, decorative completeness and user approval",
+      "status": "open"
+    },
+    {
+      "id": "music",
+      "group": "Presentation",
+      "name": "Music and audio",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Aja Majesty of Ruin V21; Heart and ??? approved themes; Sovereign retired",
+      "next": "Native sequence, start, volume and loop audit; settlement tracks",
+      "status": "open"
+    },
+    {
+      "id": "sprites",
+      "group": "Presentation",
+      "name": "Sprites and voices",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Aja 64px native; Kegare exact Mia portrait; Claude eyes/motion on main",
+      "next": "Four-member Mia integrity, female voices, animations, portrait review",
+      "status": "open"
+    },
+    {
+      "id": "dialogue",
+      "group": "Presentation",
+      "name": "Dialogue presentation",
+      "last_known_pass": 370,
+      "evidence_level": "build",
+      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations",
+      "next": "Native font, pagination, speaker portraits and voices across campaign",
+      "status": "open"
+    },
+    {
+      "id": "native",
+      "group": "Engineering and QA",
+      "name": "Native QA / tools",
+      "last_known_pass": 370,
+      "evidence_level": "diagnostic",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests",
+      "next": "Full natural playthrough, save compatibility and collision; complete Waystation continuous route",
+      "status": "open"
+    },
+    {
+      "id": "integration",
+      "group": "Engineering and QA",
+      "name": "Genuine Git integration",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Local history diverges; last reported main 5508cb3c",
+      "next": "Reconcile real Git histories on private branch, preserve both developers, 406 formations and 812-byte margin",
+      "status": "open"
+    },
+    {
+      "id": "continuity",
+      "group": "Engineering and QA",
+      "name": "Narrative continuity audit",
+      "last_known_pass": 371,
+      "evidence_level": "source",
+      "known": "Sol Sanctum Star negotiation promise reviewed and corrected; previous findings retained",
+      "next": "Review Vale/Mia/Mercury and remaining campaign by actual event and text",
+      "status": "open"
+    },
+    {
+      "id": "tracker",
+      "group": "Engineering and QA",
+      "name": "Master tracker",
+      "last_known_pass": 371,
+      "evidence_level": "host",
+      "known": "Versioned master tracker and location-specific five-category completion gate",
+      "next": "Retrospective review of all locations; retain unresolved visual findings, no acceptance without evidence",
+      "status": "open"
+    },
+    {
+      "id": "rift",
+      "group": "Dungeons",
+      "name": "Umbral Rift",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Established multiple rooms and protected Heart/??? scenes",
+      "next": "Full native route, anchor and optional ritual, no premature resolution",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "wraith",
+      "group": "Characters",
+      "name": "Vengeful Wraith",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "known": "Existing alternate Karis encounter; final revelation protected",
+      "next": "Review Ivan continuity, encounter and protected final words; preserve separation from six lead arcs",
+      "status": "open"
+    },
+    {
+      "id": "side-areas",
+      "group": "Dungeons",
+      "name": "Existing Golden Sun optional areas",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Existing optional areas retained",
+      "next": "Inventory Vault Cave, Lunpa, Crossbone Isle and other optional routes; audit changed flags and rewards",
+      "status": "open",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Full location-specific retrospective review not completed; see known and next."
+        }
+      }
+    },
+    {
+      "id": "map-editor",
+      "group": "Engineering and QA",
+      "name": "Map editor and export acceptance",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Prior static preflight and editor assets",
+      "next": "Recover exact version, disposable map export/build/play, preserve editor work",
+      "status": "open"
+    },
+    {
+      "id": "legacy-audit",
+      "group": "Engineering and QA",
+      "name": "Historical technical worklist",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Earlier master task list recovered; completion of each item not rechecked",
+      "next": "Reconcile all older items against source: flag registry, null tables, unresolved message mapping, Djinn discrepancy, budget and graphics audit",
+      "status": "open"
+    },
+    {
+      "id": "release",
+      "group": "Engineering and QA",
+      "name": "Release and sequel portability",
+      "last_known_pass": null,
+      "evidence_level": "unverified",
+      "known": "Existing recovery and build process",
+      "next": "Official integration, reproducible release artifact and compatible saves; Lost Age portability",
+      "status": "open"
+    }
+  ]
+}

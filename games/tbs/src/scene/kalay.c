@@ -602,6 +602,33 @@ static void Kalay_TalkToSarah(void) {
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
   }
+  /* The second discovery is independent: an earlier conversation must not
+   * suppress a clue found on a later trip. Legacy saves may hear it once. */
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) {
+    Event_SetMessageId(MsgWeyardSarahUpperTrace);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardSarahUpperTraceReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
+    Event_SetMessageId(MsgWeyardMogallRecordSarahIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardMogallRecordSarahReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
+  }
+  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
+    Event_SetMessageId(MsgWeyardSarahMournhollowIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardSarahMournhollowReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
+  }
   // This action is independent of battle victory; preserve it after defeat.
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
       !GameFlag_Get(FLAG_COLOSSO_OVER) && Actor_GetById(ACTOR_ITEM_MERCHANT)) {
@@ -979,7 +1006,9 @@ static void Kalay_ReportSurveyGuardian(void) {
       ACTOR_SOLDIER_PROTECTING_THE_PEACE);
   if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) {
     if (GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
-      Kalay_PairSay(MsgSurveyGuardianRepeat, ACTOR_SOLDIER_PROTECTING_THE_PEACE);
+      Kalay_PairSay(GameFlag_Get(FLAG_SURVEY_CREW_TOOLS_RETURNED) ?
+          MsgWeyardSurveyCrewClosed : MsgSurveyGuardianRepeat,
+          ACTOR_SOLDIER_PROTECTING_THE_PEACE);
     } else {
       Kalay_PairSay(MsgSurveyGuardianIsaac, ACTOR_PARTY_LEADER);
       Kalay_PairSay(MsgSurveyGuardianSoldier, ACTOR_SOLDIER_PROTECTING_THE_PEACE);
@@ -1102,6 +1131,10 @@ static void Kalay_AjaAccount(void) {
       Event_SetMessageId(MsgWeyardAjaAccountLetterLink);
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
+    Event_SetMessageId(MsgWeyardAjaAccountWorkerBurden);
+    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    Event_SetMessageId(MsgWeyardAjaAccountIsaacBurden);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardAjaAccountWorkerReturn);
     GameFlag_Set(FLAG_WEYARD_AJA_ACCOUNT_RETURNED);
   } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED)) {
@@ -3681,6 +3714,7 @@ struct Trigger gKalay_TownTriggers[] = {
     { TRIGGER_STEP, 10, CONDITION_ALWAYS, EVENT(Kalay_WatchTourGroupDeparture) },
     { TRIGGER_TALK, ACTOR_WELCOMING_SOLDIER, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN), EVENT(Kalay_ReceiveAjaLetterWarning) },
     { TRIGGER_TALK, ACTOR_WELCOMING_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgKalayWelcomeInPeace) },
+    { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_GOLEM_BEATEN), EVENT(Kalay_ReportSurveyGuardian) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_ANCIENT_WARNING_READ), EVENT(Kalay_ReportSurveyGuardian) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrol) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersProtectPeace) },

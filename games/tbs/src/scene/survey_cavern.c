@@ -52,6 +52,8 @@ static void SurveyAncient_Alcove(void) {
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SURVEY_ALCOVE,0);
   if (gFieldWork->encounter == FORMATION_SURVEY_ALCOVE) {
     gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
+    /* Do not leave an unrelated previous victory count armed. */
+    gSaveBlock.sequenceResult=0;
     GameFlag_Set(FLAG_SURVEY_ALCOVE_PENDING);
     Event_SetAfterBattleDestination((s32)&SceneId_SurveyCavernAncient,3);
     Event_SetDefeatDestination(-1,-1);
@@ -60,12 +62,16 @@ static void SurveyAncient_Alcove(void) {
 }
 static void SurveyAncient_ReadWarning(void) {
   Event_Start();
-  FieldMessage_Show(MsgSurveyAncientWarning, 1);
-  // The written warning remains unchanged. Isaac reflects on the current state.
-  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) {
+  if (!GameFlag_Get(FLAG_SURVEY_ANCIENT_WARNING_READ)) {
+    FieldMessage_Show(MsgSurveyAncientWarning, 1);
+  }
+  // Reading the warning before fighting must not suppress the aftermath.
+  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN) &&
+      !GameFlag_Get(FLAG_SURVEY_GUARDIAN_REFLECTION_SEEN)) {
     Event_SetMessageId(GameFlag_Get(FLAG_SURVEY_GOLEM_CHEST) ?
         MsgWeyardSurveyAfterReward : MsgWeyardSurveyAfterVictory);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    GameFlag_Set(FLAG_SURVEY_GUARDIAN_REFLECTION_SEEN);
   }
   GameFlag_Set(FLAG_SURVEY_ANCIENT_WARNING_READ);
   /* Optional alcove remains accessible after the sanctuary is cleared.

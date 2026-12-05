@@ -46,7 +46,7 @@ for(int scene=0;scene<2;scene++)for(int p=0;p<2;p++)for(int old=0;old<2;old++)fo
 }return 0;}
 ''')
  def test_exit_and_legacy_route(self):
-  body=section('lamakan_desert.c','static void LamakanDesert_LeaveForTheWorldMap(void) {','static void LamakanDesert_SayMia')
+  body=section('lamakan_desert.c','static void LamakanDesert_LeaveForTheWorldMap(void) {','static void LamakanDesert_RecordUpperTrace')
   run_c('''#include <assert.h>
 #define PIXELS(x) ((x)*65536)
 enum{FLAG_WEYARD_LAMAKAN_SURVEY_PENDING,FLAG_WEYARD_LAMAKAN_SURVEY_FOUND,FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED,FLAG_HSU_RESCUED,FLAG_HSU_RESCUED_WITHOUT_PARTY};

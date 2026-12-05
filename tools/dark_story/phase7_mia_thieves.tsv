@@ -5,21 +5,21 @@ N15	MsgDarkMiaThievesQuiet	It's quieter than usual.\nI hope the patients\nare ge
 N16	MsgDarkMiaThievesAir	Megan and Justin can\nmanage for a while.\nI won't be long.{end_wait}
 N17	MsgDarkMiaThievesThiefA	That's her. Blue hair,\nhealer's robes.{page_break}Don't let her get back\nto Imil. Move in!{end_wait}
 N18	MsgDarkMiaThievesSoftHello	You're blocking the road.\nWhat do you want?{end_wait}
-N19	MsgDarkMiaThievesThiefB	Come with us quietly.\nWe don't want to make\nthis difficult.{end_wait}
-N20	MsgDarkMiaThievesSerious	Put your weapons away.\nI'm not going anywhere\nwith you.{end_wait}
-N21	MsgDarkMiaThievesChiefArrives	Three of you, beaten\nby one healer?\nPathetic.{end_wait}
+N19	MsgDarkMiaThievesThiefB	Come with us quietly.\nNo one in Imil needs\nto know about this.{end_wait}
+N20	MsgDarkMiaThievesSerious	The village needs me.\nPut your weapons away.\nI'm not going with you.{end_wait}
+N21	MsgDarkMiaThievesChiefArrives	Three of you couldn't\nhandle a lone healer?\nGet out of my way.{end_wait}
 N22	MsgDarkMiaThievesChiefWarning	Don't let her escape.\nI'll deal with her.{end_wait}
-N23	MsgDarkMiaThievesWalkAway	Your men are beaten.\nYou can still walk away.{end_wait}
+N23	MsgDarkMiaThievesWalkAway	Your men can still walk.\nTake them and leave.{end_wait}
 N24	MsgDarkMiaThievesChiefRefuses	I'm not leaving without\nyou. We have a job to do.{end_wait}
 N25	MsgDarkMiaThievesWhoSent	Who sent you?{end_wait}
-N26	MsgDarkMiaThievesChiefLies	Nobody. We heard you\nhad medicines we could\nsell. That's all.{end_wait}
+N26	MsgDarkMiaThievesChiefLies	We heard the healer\ncarried medicines.\nWe thought we'd sell them.{end_wait}
 N27	MsgDarkMiaThievesNotBuying	You never asked for\nmedicine. You came\nstraight for me.{page_break}Who told you where to\nwait?{end_wait}
-N28	MsgDarkMiaThievesChiefSlips	We were told where to\nwait. That's all.{end_wait}
-N29	MsgDarkMiaThievesGold	The girl who hired us\nsaid you'd be alone.\nThat's all I know.{end_wait}
+N28	MsgDarkMiaThievesChiefSlips	Someone told us which\nroad you'd take.{end_wait}
+N29	MsgDarkMiaThievesGold	A girl paid us to wait\nhere until you came out\nalone. That's all.{end_wait}
 N30	MsgDarkMiaThievesWhatLook	What did she look like?{end_wait}
 N31	MsgDarkMiaThievesRedHair	Red hair. Burnt clothes.\nOne of her eyes glowed.{end_wait}
-N32	MsgDarkMiaThievesColdEyes	She looked at us like\nwe'd already failed.{end_wait}
-N33	MsgDarkMiaThievesNotFromImil	I don't recognize her.\nBut I won't let anyone\nthreaten Imil's people.{end_wait}
-N34	MsgDarkMiaThievesLeave	Leave Imil. If you come\nback to hurt anyone,\nI'll stop you again.{end_wait}
+N32	MsgDarkMiaThievesColdEyes	She said you'd try to\nhelp anyone who got hurt.\nEven us.{end_wait}
+N33	MsgDarkMiaThievesNotFromImil	She knew my habits.\nI need to find out why.{end_wait}
+N34	MsgDarkMiaThievesLeave	Go. Get your wounds seen\nto, but don't threaten\nanyone in Imil again.{end_wait}
 N35	MsgDarkMiaThievesChiefAgrees	All right! We're going!{end_wait}
-N36	MsgDarkMiaThievesNotAWord	A red-haired girl...\nI need to warn Megan\nand Justin.{end_wait}
+N36	MsgDarkMiaThievesNotAWord	She may still be near.\nI need to warn Megan\nand Justin.{end_wait}

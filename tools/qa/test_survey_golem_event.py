@@ -36,11 +36,11 @@ int main(void){
  gSaveBlock.sceneId=225;gSaveBlock.entrance=1;gSaveBlock.special=12;gSaveBlock.battleMusic=15;work.mode=ACTOR_SYSTEM_MAP;
  answer=1;SurveyGolem_Start(&cfg);assert(requests==0&&!flags[cfg.pendingFlag]&&last==MsgWeyardSurveyGolemDecline);
  answer=0;request_ok=0;SurveyGolem_Start(&cfg);assert(requests==1&&!flags[cfg.pendingFlag]&&work.encounter==0&&last==MsgWeyardSurveyGolemDormant&&gSaveBlock.special==12&&gSaveBlock.battleMusic==15);
- request_ok=1;SurveyGolem_Start(&cfg);assert(requests==2&&flags[cfg.pendingFlag]&&work.encounter==396&&after_scene==225&&after_ent==3&&def_scene==-1&&def_ent==-1);
+ gSaveBlock.sequenceResult=1;request_ok=1;SurveyGolem_Start(&cfg);assert(gSaveBlock.sequenceResult==0);assert(requests==2&&flags[cfg.pendingFlag]&&work.encounter==396&&after_scene==225&&after_ent==3&&def_scene==-1&&def_ent==-1);
  SurveyGolem_Start(&cfg);assert(requests==2&&starts==ends);
  work.encounter=0;gSaveBlock.sequenceResult=1;assert(!SurveyGolem_RewardAvailable(&cfg));assert(!SurveyGolem_Initialize(&cfg)&&!flags[cfg.pendingFlag]);
  SurveyGolem_Start(&cfg);assert(requests==3&&flags[cfg.pendingFlag]);work.encounter=0;
- gSaveBlock.entrance=3;flags[FLAG_KEEP_PARTY_POSITION]=1;assert(!SurveyGolem_RewardAvailable(&cfg));flags[FLAG_KEEP_PARTY_POSITION]=0;
+ gSaveBlock.entrance=3;assert(!SurveyGolem_IsVictoryReturn(&cfg));gSaveBlock.sequenceResult=1;flags[FLAG_KEEP_PARTY_POSITION]=1;assert(!SurveyGolem_RewardAvailable(&cfg));flags[FLAG_KEEP_PARTY_POSITION]=0;
  assert(SurveyGolem_IsVictoryReturn(&cfg)&&SurveyGolem_RewardAvailable(&cfg));assert(SurveyGolem_Initialize(&cfg));assert(flags[cfg.beatenFlag]&&!flags[cfg.pendingFlag]);
  gSaveBlock.entrance=1;assert(SurveyGolem_RewardAvailable(&cfg));SurveyGolem_Start(&cfg);assert(requests==3&&starts==ends);
  gSaveBlock.sceneId=1;assert(!SurveyGolem_RewardAvailable(&cfg));return 0;

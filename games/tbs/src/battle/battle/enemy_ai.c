@@ -4,9 +4,30 @@
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
-#ifdef ASHFALL_DIAG_BATTLE
 #include "heart_campaign.h"
-#endif
+
+/* Exact-count field encounters must not lose or gain enemies through
+ * flight or reinforcement.
+ * Scope this to the specific scripted battles; vanilla random encounters
+ * and Djinni keep their original ability lists and escape behavior. */
+static s32 BattleAI_RequiresAllDefeated(s32 formation) {
+  if (gSaveBlock.battleType != BATTLE_TYPE_SCRIPTED) return 0;
+  switch (formation) {
+  case FORMATION_ASH_BARRICADE_AMBUSH:
+  case FORMATION_ALTIN_REMNANTS:
+  case FORMATION_LAMAKAN_TRAIL_GUARD:
+  case FORMATION_GOMA_BRIDGE_GUARD:
+  case FORMATION_SURVEY_ALCOVE:
+  case FORMATION_TRET_ROOT_DEFENSE:
+  case FORMATION_ALTIN_FLOOD_GUARD:
+  case FORMATION_OSSUARY_GUARDIAN:
+    return 1;
+  case 138: /* Fuchin Ape incident reuses a native formation. */
+    return GameFlag_GetFar(FLAG_WEYARD_FUCHIN_APE_PENDING);
+  default:
+    return 0;
+  }
+}
 
 /// An enemy's memory of its action choice, kept in Unit.aiActionIndex (0 in
 /// every row of enemies.c, so it starts cleared). Only
@@ -248,6 +269,15 @@ select_again:
     // A guard or a flight becomes its own command, aimed at the user itself.
     ability = Ability_Get(abilityId);
     effect = ability->effect;
+    if ((effect == ABILITY_EFFECT_FLEE ||
+         effect == ABILITY_EFFECT_CALL_ALLY ||
+         effect == ABILITY_EFFECT_CALL_HELP) && request->command != COMMAND_ITEM &&
+        BattleAI_RequiresAllDefeated(
+            ((struct BattleWork *)HEAP_SLOT_BLOCK(HEAP_SLOT_BATTLE))->formation)) {
+      abilityId = ABILITY_ATTACK;
+      ability = Ability_Get(abilityId);
+      effect = ability->effect;
+    }
     switch (effect) {
     case ABILITY_EFFECT_DEFEND:
       request->command = COMMAND_DEFEND;

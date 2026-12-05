@@ -386,6 +386,18 @@ static void GondowanCave_DispatchSealMind(void) {
       MsgGondowanCaveEveryoneComesDownThisWayWhen);
   Event_End();
 }
+/* Dispatch completion is independent of the reward. A full bag never
+ * prevents the southbound exit; the captain can issue the boots later. */
+static void GondowanCave_DispatchReward(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT) ||
+      GameFlag_Get(FLAG_WEYARD_GONDOWAN_BOOTS)) return;
+  if (PartyInventory_Add(ITEM_COURIER_BOOTS) == -1) {
+    GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardCourierBootsFull);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_GONDOWAN_BOOTS);
+    GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER, MsgWeyardCourierBootsGiven);
+  }
+}
 static void GondowanCave_DispatchCaptain(void) {
   Event_Start();
   if (GondowanCave_DispatchPending()) {
@@ -405,11 +417,13 @@ static void GondowanCave_DispatchCaptain(void) {
       }
       GameFlag_Set(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT);
       GameFlag_Clear(FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING);
+      GondowanCave_DispatchReward();
     }
   } else if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
     GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER,
         GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH) ?
           MsgWeyardGondowanNorth : MsgWeyardGondowanSouth);
+    GondowanCave_DispatchReward();
   } else GondowanCave_DispatchSay(ACTOR_FIRST_SOLDIER,
       MsgGondowanCaveWhyWouldIodemChooseToWait);
   Event_End();

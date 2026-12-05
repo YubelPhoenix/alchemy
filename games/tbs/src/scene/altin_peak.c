@@ -155,7 +155,7 @@ static void AltinPeak_RollCart(s32 id, s32 heading);
 static void AltinPeak_StartPaletteAnimation(void);
 
 /// Each room's water beast fight returns the party to this entrance.
-enum { ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97 };
+enum { ENTRANCE_AFTER_FLOOD_GUARD = 96, ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97 };
 static struct Trigger sAltinPeak_RemnantsTriggers[];
 static s32 AltinPeak_RemnantsActive(void) {
   return GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_PENDING) &&
@@ -560,7 +560,7 @@ static void AltinPeak_FightThirdWaterBeast(void) {
   }
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Event_SetAfterBattleDestination((s32)&SceneId_AltinPeakThirdWaterBeast,
-                                  ENTRANCE_AFTER_BATTLE);
+                                  frozen ? ENTRANCE_AFTER_BATTLE : ENTRANCE_AFTER_FLOOD_GUARD);
   if (frozen)
     Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MOGALL_ALTIN_LAMAKAN, 2);
   else
@@ -1742,16 +1742,25 @@ static void AltinPeak_RestoreSouthEntranceRoom(void) {
 /// AltinPeakThirdWaterBeast: after its beast's battle the third drain runs;
 /// while the water is up the beast spits it; the frozen puddle and the switch
 /// are restored.
+/* The return entrance identifies the selected formation even after the
+ * scene-local Frost flag has expired. Fleeing (999) and partial wins must not
+ * drain the room; the beast remains available for another attempt. */
+static s32 AltinPeak_ThirdBeastVictory(void) {
+  if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) return 0;
+  if (gSaveBlock.entrance == ENTRANCE_AFTER_BATTLE)
+    return gSaveBlock.sequenceResult == 1;
+  if (gSaveBlock.entrance == ENTRANCE_AFTER_FLOOD_GUARD)
+    return gSaveBlock.sequenceResult == 2;
+  return 0;
+}
 static void AltinPeak_RestoreThirdWaterBeastRoom(void) {
 
   if (GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) != 0) {
     ((struct MapGridScrollWork *)gMapGridWork[0])->flags &= ~0x200;
     Actor_SetPosition(ACTOR_THIRD_WATER_BEAST, 0, 0);
   } else {
-    if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION) == 0) {
-      if (gSaveBlock.entrance == ENTRANCE_AFTER_BATTLE) {
-        AltinPeak_DrainAfterThirdBeast();
-      }
+    if (AltinPeak_ThirdBeastVictory()) {
+      AltinPeak_DrainAfterThirdBeast();
     }
     AltinPeak_StartPaletteAnimation();
     if (GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) == 0) {
@@ -2915,6 +2924,7 @@ struct SceneEntrance gAltinPeak_ThirdWaterBeastEntrances[] = {
     {0, CONDITION_ALWAYS, 160, 0, 160, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {ALTIN_PEAK_THIRD_WATER_BEAST_FROM_ALTIN_PEAK_POOL, CONDITION_ALWAYS, 585, 0, 501, FACING_NORTH, 0, 0, 0, 798, 530, 0},
     {98, CONDITION_ALWAYS, 585, 0, 501, FACING_NORTH, 0, 0, 0, 798, 530, 0},
+    {ENTRANCE_AFTER_FLOOD_GUARD, CONDITION_ALWAYS, 747, 0, 258, FACING_SOUTH, 0, 0, 0, 798, 530, 0},
     {ENTRANCE_AFTER_BATTLE, CONDITION_ALWAYS, 747, 0, 258, FACING_SOUTH, 0, 0, 0, 798, 530, 0},
     {SCENE_TABLE_END},
 };

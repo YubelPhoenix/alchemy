@@ -1,0 +1,34 @@
+"""Pass 366 native map geometry and independent Mogall report contracts (host)."""
+import unittest
+from test_pass295_continuity import ROOT,SC,section,run_c
+from test_pass358_mournhollow import reachable,adjacent,viewer
+
+class Pass366(unittest.TestCase):
+ def test_homes(self):
+  p=viewer.Project(ROOT); ext=p.load(230); outside=reachable(ext,(17,29)); code=(SC/'gaol.c').read_text(); scenes=(ROOT/'games/tbs/src/field/scenes.s').read_text()
+  for i,name,door,(x,y),npc in [(234,'ParishReaderHome',3,(7,10),(8,8)),(235,'ParishShelter',4,(27,11),(7,6))]:
+   self.assertEqual(ext['cells'][y*128+x][1],door)
+   self.assertIn((x,y+1),outside); self.assertTrue(adjacent((x,y),outside))
+   d=p.load(i); inside=reachable(d,(9,12)); self.assertTrue(adjacent(npc,inside)); self.assertEqual(d['cells'][npc[1]*128+npc[0]][1],0)
+   self.assertTrue(any(c[1]==1 and adjacent((k%128,k//128),inside) for k,c in enumerate(d['cells'])))
+   self.assertIn(f'SCENE_EXIT({door},{name},1)',code); self.assertIn(f'SCENE_EXITS({name}),SCENE_EXIT(1,ForsakenParish,{door})',code)
+   self.assertIn(f'scene {name}, 0x468, 0x4a, 2, 0x{i:x}',scenes)
+   self.assertIn(f'MsgWeyard{name}Mind',code); self.assertFalse(p.render(i)[1]);self.assertFalse(d['issues'])
+ def test_independent_sarah_report(self):
+  a=section('kalay.c','  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&','  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&')
+  b=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&','  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&')
+  c=section('tolbi.c','    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {','    GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);')
+  run_c('''#include <assert.h>
+  enum{FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_SARAH_MOGALL_SHARED,ACTOR_PARTY_LEADER,ACTOR_LALIVERO_SARAH,ACTOR_TOLBI_SARAH,MsgWeyardMogallRecordSarahIsaac,MsgWeyardMogallRecordSarahReply};
+  static int f[2],messages,msg;
+  static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){assert(x==FLAG_WEYARD_SARAH_MOGALL_SHARED);f[x]=1;}
+  static void Event_SetMessageId(int m){msg=m;}
+  static void Event_ShowMessageThenWait(int a,int v,int w){assert(a==ACTOR_PARTY_LEADER&&!v&&w==2&&msg==MsgWeyardMogallRecordSarahIsaac);messages++;}
+  static void Kalay_SarahSays(void){assert(msg==MsgWeyardMogallRecordSarahReply);messages++;}
+  #define SARAH_ISAAC_SAYS(m) do{assert(m==MsgWeyardMogallRecordSarahIsaac);messages++;}while(0)
+  #define SARAH_SAYS(a,m) do{assert((a==ACTOR_LALIVERO_SARAH||a==ACTOR_TOLBI_SARAH)&&m==MsgWeyardMogallRecordSarahReply);messages++;}while(0)
+  static void kalay(void){'''+a+'}\nstatic void lalivero(void){'+b+'}\nstatic void tolbi(void){'+c+'''}
+  int main(void){void(*routes[])(void)={kalay,lalivero,tolbi};for(int first=0;first<3;first++)for(int read=0;read<2;read++)for(int shared=0;shared<2;shared++){
+  f[0]=read;f[1]=shared;messages=0;routes[first]();routes[(first+1)%3]();routes[(first+2)%3]();assert(messages==2*(read&&!shared));assert(f[1]==(shared||read));assert(f[0]==read);}return 0;}
+  ''')
+if __name__=='__main__':unittest.main()

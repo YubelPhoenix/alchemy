@@ -50,3 +50,43 @@ START -> Pause menu -> "Save your quest" -> file 1 -> confirm prompt (default No
 
 ## Controlled battle checkpoint (Pass 323)
 `{"battle_checkpoint":"round-1"}` records live formation, party and enemy HP/PP, levels, attack/defense/agility, playback phase and a screenshot from the current native battle. It uses read-only GDB and bounds-checked native offsets. Use explicit command selection and check the boss's actual HP between rounds instead of blind repeated confirmations. Host tests establish decoding and rejection of malformed/stale data, not live validity or victory. Do not equate phase alone to a specific menu state; inspect the screenshot before selecting commands.
+
+### Interrupted-run evidence (Pass 334)
+`report.json` is atomically updated before and after each scenario step. A
+`status: running` report with `current_step` identifies an interrupted run,
+not a successful test. `last_completed.state` contains the last observed
+scene, native frame counter (if exported), coordinates and party leader
+statistics. The current step is not proven until its assertions finish.
+The report is also written before emulator teardown. GDB TCP_NODELAY reduces
+small-packet transport latency; it does not change game memory or inputs.
+
+### Unpatched startup and bounded-loop evidence (Pass 335)
+`start.mode: natural` requires a fresh output directory, explicit `boot_inputs`
+(1–120 ordinary controller keys), and the expected first field `scene`. No
+cartridge save is supplied and no diagnostic flags or inventory fields are
+accepted. `scenarios/natural-opening.json` reaches Isaac's opening bedroom.
+`natural-storm-exit.json` is an extended, not yet accepted route. Existing-save
+mode uses the same explicit boot sequence but copies the supplied cartridge
+byte for byte without changing its build stamp; this is legacy compatibility
+verification, not proof of natural provenance. A wrong destination scene is a
+failure rather than a silently accepted sanctum redirect. Every bounded
+`until` loop journals its most recent observed frame/scene and unmet conditions
+before issuing the next key. Partial records are never successful acceptance.
+
+### Coherent flag and navigation assertions (Pass 336)
+`expect` and `until` capture requested persistent flags with scene, position
+and frame while the CPU is halted; adjacent flag bytes share one read.
+The report preserves the actual observed values, not just expected values.
+Other conditions (inventory, active puzzle and dialogue) still use their own
+read-only probes. `walk_to` now fails if its budget expires outside the
+requested tolerance, or if it changes scene without an explicit matching
+`expect_scene`. If that scene differs from the start, reaching the specified
+scene is the objective. Existing scenarios relying on permissive walking
+may need retesting; do not silently loosen their assertions.
+
+### Hash-bound emulator checkpoints (Pass 337)
+Use `{"checkpoint":"opening","conditions":{"scene":"SceneId_CottageRoomsB","flags":{"0x834":1}}}` to save the native mGBA state into `opening.checkpoint/` with a cartridge copy and a manifest. The scene and requested conditions must hold before and after the emulator's Shift+F1 save-state operation. A stale slot file is removed first. The manifest identifies the exact ROM/ELF, state and cartridge hashes, source scenario and evidence classification, and prior checkpoint manifest when applicable. It is not a cryptographic attestation of natural gameplay provenance.
+
+Resume in a **fresh output directory** with `"start":{"mode":"checkpoint","manifest":"/path/to/opening.checkpoint/manifest.json"}`. The runner validates the hashes, copies the cartridge into a new emulator session, restores slot 1 using F1, and verifies the recorded conditions. A checkpoint may only be resumed on its exact ROM and ELF. Move all three checkpoint files together and adjust the manifest path in the next scenario after relocating a package. Do not reuse a checkpoint from a changed ROM. Savestate restore is explicitly classified separately from uninterrupted natural play and from native in-game saves; provenance is recorded, not independently guaranteed. No arbitrary memory writes are used.
+
+Pass 337 demonstrated the complete bedroom-to-storm exterior opening as successive mGBA sessions originating from a fresh cartridge. The full campaign route and official main acceptance remain outstanding.
