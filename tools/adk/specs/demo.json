@@ -1,0 +1,54 @@
+{
+  "_comment": "Demonstration content: no campaign event teaches or unlocks these. Diagnostic ROM only.",
+  "diagnostic_psynergy": "cinder_spiral",
+  "abilities": [
+    {
+      "key": "cinder_spiral",
+      "name": "Cinder Spiral",
+      "description": "Spiral embers around foes. (Demo)",
+      "element": "MARS",
+      "target": "foes",
+      "range": 2,
+      "pp": 12,
+      "power": 70,
+      "icon": 31,
+      "class_teachable": true,
+      "animation": "cinder_spiral"
+    }
+  ],
+  "summons": [
+    {
+      "key": "twin_pyre",
+      "name": "Twin Pyre",
+      "description": "Earth and flame converge. (Demo)",
+      "element": "MARS",
+      "djinn": {"venus": 1, "mars": 1},
+      "power": 50,
+      "icon": 149,
+      "animation": "twin_pyre"
+    }
+  ],
+  "animations": {
+    "cinder_spiral": {
+      "low": [6, 0, 0], "high": [31, 14, 2],
+      "frames": 72, "fade": 12, "hits": [52], "sounds": [0, 0], "seed": 739090999,
+      "emitters": [
+        {"path": "spiral", "anchor": "each_target", "spawn_start": 0, "spawn_end": 48,
+         "per_frame": 1, "life": 40, "size_young": 4, "size_old": 8, "offset_y": 20,
+         "radius": 18, "speed": 6, "spin": 2, "peak": 63}
+      ]
+    },
+    "twin_pyre": {
+      "low": [4, 2, 0], "high": [30, 18, 4],
+      "frames": 120, "fade": 16, "hits": [96, 104], "sounds": [0, 40], "seed": 2135587861,
+      "emitters": [
+        {"path": "converge", "anchor": "left", "spawn_start": 0, "spawn_end": 80,
+         "per_frame": 1, "life": 44, "size_young": 6, "size_old": 10, "offset_x": 44, "offset_y": 46,
+         "speed": 8, "lean_start": 40, "lean_end": 90, "peak": 63},
+        {"path": "converge", "anchor": "right", "spawn_start": 0, "spawn_end": 80,
+         "per_frame": 1, "life": 44, "size_young": 6, "size_old": 10, "offset_x": 44, "offset_y": 46,
+         "speed": 8, "lean_start": 40, "lean_end": 90, "peak": 63}
+      ]
+    }
+  }
+}

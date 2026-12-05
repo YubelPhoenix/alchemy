@@ -161,8 +161,8 @@ const u8 gAbilityStaging[] = {
     0, // Retreat
     0, // Avoid
     0, // Outer Space (Heart, Ashfall)
-    0, // Cinder Spiral (Ashfall demonstration)
-    STAGING_SUMMON, // Twin Pyre (Ashfall demonstration summon)
+    0, // ADK:cinder_spiral
+    STAGING_SUMMON, // ADK:twin_pyre
     0, // ?
     0, // ?
     0, // ?
@@ -683,8 +683,8 @@ const u32 gAbilityAnimations[] = {
     0, // Retreat
     0, // Avoid
     BATTLE_ANIM_OUTER_SPACE | ANIM_VIEW_REVERSED, // Outer Space (Heart, Ashfall)
-    BATTLE_ANIM_DEMO_CINDER_SPIRAL, // Cinder Spiral (Ashfall demonstration)
-    SUMMON_ANIM_DEMO_TWIN_PYRE | ANIM_SUMMON, // Twin Pyre (Ashfall demonstration summon)
+    0x800, // ADK:cinder_spiral
+    0x801 | ANIM_SUMMON, // ADK:twin_pyre
     0, // ?
     0, // ?
     0, // ?

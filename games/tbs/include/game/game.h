@@ -82,8 +82,7 @@ extern s16 gCharacter_SpriteTable[];
 /// ISAAC_CHILD, GARET_CHILD, FELIX_CHILD and JENNA_CHILD in place of their own.
 extern s16 gCharacter_ChildSpriteTable[];
 /// The summon ids in menu order (Summon_ListLearned).
-/// Summons defined (vanilla 16); the availability mask holds up to 32.
-#define SUMMON_DEFINED_COUNT 17
+#include "adk_generated.h" // SUMMON_DEFINED_COUNT, ADK_SUMMON_ORDER_TAIL
 extern const u8 gSummon_OrderList[SUMMON_DEFINED_COUNT];
 /// Ends a list of summon ids (Summon_ListLearned).
 #define SUMMON_END 32

@@ -50,7 +50,10 @@ void BattleAnim_RunSummon(struct BattleAnimArgs *args) {
   AllocHeapSlot(HEAP_SLOT_BATTLE_ANIM, sizeof(struct BattleAnimWork));
   AllocHeapSlot(HEAP_SLOT_BATTLE_CANVAS, CANVAS_BYTES);
 
-  if (args->kind == SUMMON_ANIM_NONE) {
+  // Ashfall: generated canvas effects (canvas_fx.c) take their own kinds.
+  if (args->kind >= CANVAS_FX_KIND_FIRST) {
+    CanvasFx_Run(args);
+  } else if (args->kind == SUMMON_ANIM_NONE) {
     BattleAnim_RunMeteor(args);
   } else {
     switch (args->kind) {
@@ -90,9 +93,6 @@ void BattleAnim_RunSummon(struct BattleAnimArgs *args) {
     case SUMMON_ANIM_THOR:
       BattleAnim_RunThor(args);
       break;
-    case SUMMON_ANIM_DEMO_TWIN_PYRE:
-      BattleAnim_RunDemoTwinPyre(args);
-      break;
     }
   }
 
@@ -128,6 +128,9 @@ void BattleAnim_RunFromTable(struct BattleAnimArgs *args) {
   kind = args->kind;
   if (kind == BATTLE_ANIM_NONE)
     args->variant = ANIM_VARIANT_BASIC;
+  // Ashfall: generated canvas effects (canvas_fx.c) take their own kinds.
+  else if (kind >= CANVAS_FX_KIND_FIRST)
+    CanvasFx_Run(args);
   else
     gBattleAnim_Handlers[kind - 1](args);
 

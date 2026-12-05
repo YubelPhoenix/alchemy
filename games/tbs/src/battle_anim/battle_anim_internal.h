@@ -59,6 +59,7 @@
 #include "call.h"
 #include "macros.h"
 #include "sprite_ids.h"
+#include "canvas_fx.h"
 
 // Display, palette and scanline effects.
 //

@@ -26,9 +26,7 @@ enum SummonAnimId {
   SUMMON_ANIM_JUDGMENT, ///< BattleAnim_RunJudgment (judgment.c)
   SUMMON_ANIM_BOREAS,   ///< BattleAnim_RunBoreas (boreas.c)
   SUMMON_ANIM_METEOR,   ///< BattleAnim_RunMeteor (particle_streams.c)
-  SUMMON_ANIM_THOR,     ///< BattleAnim_RunThor (thor.c)
-  /// Ashfall's demonstration summon (ashfall_demo_effects.c).
-  SUMMON_ANIM_DEMO_TWIN_PYRE ///< BattleAnim_RunDemoTwinPyre
+  SUMMON_ANIM_THOR      ///< BattleAnim_RunThor (thor.c)
 };
 
 /// An animation handler: plays one animation over the battle, frame by frame,
@@ -227,9 +225,7 @@ enum BattleAnimId {
   BATTLE_ANIM_AJA_TORNADO_SLASHER = 421,
   BATTLE_ANIM_AJA_WIND_ARC = 422,
   BATTLE_ANIM_AJA_FLARE_COMBO = 423,
-  /// Ashfall demonstration content (ashfall_demo_effects.c); diagnostic only.
-  BATTLE_ANIM_DEMO_CINDER_SPIRAL = 424,
-  BATTLE_ANIM_COUNT = 425 ///< one more than the last kind
+  BATTLE_ANIM_COUNT = 424 ///< one more than the last kind
 };
 
 /// An animation's variant: the strength of the ability that plays it, from bits
@@ -389,8 +385,6 @@ void BattleAnim_RunDew(struct BattleAnimArgs *args);
 void BattleAnim_RunDjinnBeams(struct BattleAnimArgs *args, s32 element);
 void BattleAnim_RunFallingWind(struct BattleAnimArgs *args);
 void BattleAnim_RunFallingWindRevive(struct BattleAnimArgs *args);
-void BattleAnim_RunDemoCinderSpiral(struct BattleAnimArgs *args);
-void BattleAnim_RunDemoTwinPyre(struct BattleAnimArgs *args);
 
 // lobbed_shells.c
 void BattleAnim_RunMadSpatter(struct BattleAnimArgs *args);

@@ -1412,7 +1412,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 6,
         .power = 240,
     },
-    // Cinder Spiral (Ashfall demonstration): embers spiral up each foe.
+    // ADK:cinder_spiral Cinder Spiral (generated; edit tools/adk spec)
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
@@ -1422,7 +1422,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .ppCost = 12,
         .power = 70,
     },
-    // Twin Pyre (Ashfall demonstration summon): one Venus and one Mars Djinni.
+    // ADK:twin_pyre Twin Pyre (generated; edit tools/adk spec)
     {
         .targetMode = ABILITY_TARGET_FOES,
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_SUMMON,

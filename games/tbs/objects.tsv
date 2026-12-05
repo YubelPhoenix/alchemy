@@ -438,7 +438,7 @@ main	rom_tail_02	games/tbs/src/battle_anim/aja_effects
 main	rom_tail_02	games/tbs/src/battle_anim/aja_scoped_sword	.text
 main	rom_tail_02	games/tbs/src/battle_anim/judgment_dark
 main	rom_tail_02	games/tbs/src/battle_anim/falling_wind
-main	rom_tail_02	games/tbs/src/battle_anim/ashfall_demo_effects
+main	rom_tail_02	games/tbs/src/battle_anim/canvas_fx
 main	rom_tail_02	games/tbs/src/battle/mystery_backdrop
 main	rom_tail_02	games/tbs/src/battle/party_join
 main	rom_tail_02	games/tbs/src/battle/regenerate
