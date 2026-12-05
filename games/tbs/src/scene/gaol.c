@@ -159,6 +159,29 @@ static const struct ActorTemplate depotActors[]={
  {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(152),FACING_SOUTH,TALK_FACING_KEEP,0},{SCENE_TABLE_END}};
 /* The clerk can guide the party to the nearby detention facility only
  * after their independent records agree. The intake exit returns here. */
+/* A completed archive investigation has a civic consequence. Share only
+ * the location and discrepancy, never the detainees' names. Declining
+ * leaves the report available and does not prevent returning to the gaol. */
+static void DepotGaolEscort(void);
+static void DepotArchiveReport(void) {
+ if (!GameFlag_Get(FLAG_BLACKMERE_DEPOT_COMPARED)) { DepotClerk(); return; }
+ if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) || GameFlag_Get(FLAG_GAOL_REPORT_SHARED)) {
+   DepotGaolEscort(); return;
+ }
+ Event_Start();
+ BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardGaolReportIsaac);
+ Event_SetMessageId(MsgWeyardGaolReportChoice);
+ Event_OpenMessage(ACTOR_FIRST_PLACED,0);
+ if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardGaolReportAccept);
+   GameFlag_Set(FLAG_GAOL_REPORT_SHARED);
+   Event_End();
+ } else {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardGaolReportDecline);
+   Event_End();
+   DepotGaolEscort();
+ }
+}
 static void DepotGaolEscort(void) {
  if (!GameFlag_Get(FLAG_BLACKMERE_DEPOT_COMPARED)) return;
  Event_Start();
@@ -173,8 +196,10 @@ static void DepotGaolEscort(void) {
 static const struct Trigger depotTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(DepotLedger)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),EVENT(DepotArchiveReport)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_BLACKMERE_DEPOT_COMPARED),EVENT(DepotGaolEscort)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(DepotClerk)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardGaolReportMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereDepotMind)},
  {TRIGGERS_END}};
 /* Resident supplies: optional, no testimony or proof is purchased. */

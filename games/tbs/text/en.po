@@ -56622,9 +56622,9 @@ msgstr ""
 msgctxt "message"
 msgid "09992"
 msgstr ""
-"But I saw them pass\n"
-"through it. I know\n"
-"what I witnessed.{end_wait}"
+"I saw them beyond it.\n"
+"There was a flash by\n"
+"the wall, I swear it.{end_wait}"
 
 msgctxt "message"
 msgid "09993"
@@ -69803,3 +69803,24 @@ msgstr "That's where the story\nstarted. We still have\nno sighting of Jenna.{en
 msgctxt "MsgWeyardGateRumorChecked"
 msgid "12449"
 msgstr "The last rumor was wrong.\nTell me only what you\nsaw yourself.{end_wait}"
+
+
+msgctxt "MsgWeyardGaolReportIsaac"
+msgid "12450"
+msgstr "The gaol register marks\na burial site. The names\nmatch your ledger.{end_wait}"
+
+msgctxt "MsgWeyardGaolReportChoice"
+msgid "12451"
+msgstr "Can I copy the location\nand the missing release\ndates, without names?{end_wait}"
+
+msgctxt "MsgWeyardGaolReportAccept"
+msgid "12452"
+msgstr "I will keep the copy\nseparate from the lists.\nNo names, as promised.{page_break}If someone asks where\nthey went, I can at least\nshow them where to look.{end_wait}"
+
+msgctxt "MsgWeyardGaolReportDecline"
+msgid "12453"
+msgstr "I understand. Keep it\nsafe. The gaol is still\nopen to you.{end_wait}"
+
+msgctxt "MsgWeyardGaolReportMind"
+msgid "12454"
+msgstr "They can burn the lists.\nThey cannot erase every\ncopy we keep.{end_wait}"

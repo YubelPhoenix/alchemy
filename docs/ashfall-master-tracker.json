@@ -1,5 +1,5 @@
 {
-  "checkpoint": 369,
+  "checkpoint": 370,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -27,10 +27,10 @@
       "id": "blackmere",
       "group": "Settlements",
       "name": "Blackmere",
-      "last_known_pass": 360,
+      "last_known_pass": 370,
       "evidence_level": "diagnostic",
-      "known": "Six maps; residence doorway tests; Mournhollow clerk relay",
-      "next": "Services, inhabitants, investigation persistence and full collision",
+      "known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370",
+      "next": "Services, inhabitants, investigation persistence and full collision; verify decline, Mind Read, full archive-to-report route and persistence",
       "status": "open"
     },
     {
@@ -39,8 +39,8 @@
       "name": "Northern Waystation",
       "last_known_pass": 369,
       "evidence_level": "diagnostic",
-      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture",
-      "next": "Continuous native delivery, reward, repeat, save/reload, architectural and collision sweep; verify after either allocation choice",
+      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker",
+      "next": "Continuous native delivery, reward, repeat, save/reload; route around caretaker at x140,z208 (test alternate x120 lane); architectural and collision sweep; verify after either allocation choice",
       "status": "open"
     },
     {
@@ -87,10 +87,10 @@
       "id": "gaol",
       "group": "Dungeons",
       "name": "Forgotten Gaol",
-      "last_known_pass": 348,
+      "last_known_pass": 370,
       "evidence_level": "diagnostic",
-      "known": "Blackmere escort and return; archive/gates under development",
-      "next": "Complete full investigation, reward and persistence",
+      "known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370",
+      "next": "Complete full investigation, reward and persistence; verify decline, Mind Read, full archive-to-report route and persistence",
       "status": "open"
     },
     {
@@ -347,10 +347,10 @@
       "id": "babi",
       "group": "Mandatory campaign",
       "name": "Babi Lighthouse",
-      "last_known_pass": 330,
-      "evidence_level": "source",
-      "known": "Truth Door work",
-      "next": "Verify sequence and progression; meaningful mandatory change",
+      "last_known_pass": 370,
+      "evidence_level": "build",
+      "known": "Truth Door work; message 09992 foreshadows flash clue in first witness scene, compiled",
+      "next": "Native first-opening dialogue, witness clue, switch and return; continue meaningful mandatory gameplay",
       "status": "open"
     },
     {
@@ -457,9 +457,9 @@
       "id": "dialogue",
       "group": "Presentation",
       "name": "Dialogue presentation",
-      "last_known_pass": 368,
+      "last_known_pass": 370,
       "evidence_level": "build",
-      "known": "Layout checks passed on prior candidate",
+      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations",
       "next": "Native font, pagination, speaker portraits and voices across campaign",
       "status": "open"
     },
@@ -467,10 +467,10 @@
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 369,
-      "evidence_level": "host",
-      "known": "mGBA and runner recovered; host suite passed before tracker additions",
-      "next": "Full natural playthrough, save compatibility and collision; fix runner edge cases",
+      "last_known_pass": 370,
+      "evidence_level": "diagnostic",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests",
+      "next": "Full natural playthrough, save compatibility and collision; complete Waystation continuous route",
       "status": "open"
     },
     {
@@ -487,9 +487,9 @@
       "id": "continuity",
       "group": "Engineering and QA",
       "name": "Narrative continuity audit",
-      "last_known_pass": 369,
+      "last_known_pass": 370,
       "evidence_level": "source",
-      "known": "Current canon correction and permanent campaign audit roster",
+      "known": "Current canon and scene audit roster; Truth Door witness clue aligned; Gaol evidence debrief checked against clerk and archive",
       "next": "Systematic scene-by-scene review of actual scripts, speakers, flags, branches and changes",
       "status": "open"
     },

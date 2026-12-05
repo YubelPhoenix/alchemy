@@ -1244,6 +1244,11 @@
    "name": "FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP",
    "owner": "Campaign evidence follow-up",
    "state": "registered"
+  },
+  "0xaf1": {
+   "name": "FLAG_GAOL_REPORT_SHARED",
+   "owner": "Ashfall",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
