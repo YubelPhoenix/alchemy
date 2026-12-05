@@ -10,22 +10,27 @@ class OssuaryMemorial(unittest.TestCase):
   symbols=sorted(set(re.findall(r'(?:FLAG_OSSUARY_\w+|MsgWeyardOssuary\w+)',code)))
   run_c('''#include <assert.h>
 #include <string.h>
-enum{ITEM_WATER_OF_LIFE};
+enum{ITEM_WATER_OF_LIFE,ACTOR_PARTY_LEADER};
 '''+ 'enum{'+','.join(symbols)+'};\n'+'''
-static int f[32],starts,ends,full,adds,attempts,msg;
+static int f[32],starts,ends,full,adds,attempts,msg,choice,asked;
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
 static void FieldMessage_Show(int m,int a){assert(a==1);msg=m;}
+static void Event_SetMessageId(int m){assert(m==MsgWeyardOssuaryChoice);}
+static void Event_OpenMessage(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v);}
+static int Event_AskYesNoWithActorAnimation(int a,int v){assert(a==ACTOR_PARTY_LEADER&&!v);asked++;return choice;}
 static void Read(int flag,int m){Event_Start();FieldMessage_Show(m,1);GameFlag_Set(flag);Event_End();}
 static int PartyInventory_Add(int i){assert(i==ITEM_WATER_OF_LIFE);attempts++;if(full)return -1;adds++;return 0;}
 '''+code+'''
 int main(void){for(int west=0;west<2;west++)for(int east=0;east<2;east++)for(int order=0;order<2;order++){
- memset(f,0,sizeof(f));adds=attempts=0;full=1;
+ memset(f,0,sizeof(f));adds=attempts=asked=0;full=1;choice=1;
  if(order){if(east)OssuaryEast();if(west)OssuaryWest();}else{if(west)OssuaryWest();if(east)OssuaryEast();}
- OssuaryMemorial();assert(!adds&&!f[FLAG_OSSUARY_OFFERING_TAKEN]);assert(attempts==west*east);
+ OssuaryMemorial();assert(!adds&&!f[FLAG_OSSUARY_OFFERING_TAKEN]&&!attempts);
+ assert(msg==(west&&east?MsgWeyardOssuaryLeave:MsgWeyardOssuaryNeed));
+ choice=0;OssuaryMemorial();assert(!adds&&!f[FLAG_OSSUARY_OFFERING_TAKEN]);assert(attempts==west*east);
  assert(msg==(west&&east?MsgWeyardOssuaryFull:MsgWeyardOssuaryNeed));full=0;
  OssuaryMemorial();OssuaryMemorial();assert(adds==west*east&&f[FLAG_OSSUARY_OFFERING_TAKEN]==west*east);
- assert(attempts==2*west*east);assert(msg==(west&&east?MsgWeyardOssuaryRepeat:MsgWeyardOssuaryNeed));assert(starts==ends);
+ assert(attempts==2*west*east);assert(asked==3*west*east);assert(msg==(west&&east?MsgWeyardOssuaryRepeat:MsgWeyardOssuaryNeed));assert(starts==ends);
  }return 0;}
 ''')
  def test_native_interaction_locations(self):

@@ -275,7 +275,11 @@ static void OssuaryMemorial(void) {
    FieldMessage_Show(MsgWeyardOssuaryNeed,1);
  } else {
    FieldMessage_Show(MsgWeyardOssuaryMemory,1);
-   if (PartyInventory_Add(ITEM_WATER_OF_LIFE)==-1) FieldMessage_Show(MsgWeyardOssuaryFull,1);
+   Event_SetMessageId(MsgWeyardOssuaryChoice);
+   Event_OpenMessage(ACTOR_PARTY_LEADER,0);
+   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)!=0) {
+     FieldMessage_Show(MsgWeyardOssuaryLeave,1);
+   } else if (PartyInventory_Add(ITEM_WATER_OF_LIFE)==-1) FieldMessage_Show(MsgWeyardOssuaryFull,1);
    else {
      GameFlag_Set(FLAG_OSSUARY_OFFERING_TAKEN);
      FieldMessage_Show(MsgWeyardOssuaryReward,1);

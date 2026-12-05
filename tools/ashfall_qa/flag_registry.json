@@ -1194,6 +1194,11 @@
    "name": "FLAG_OSSUARY_OFFERING_TAKEN",
    "owner": "Ossuary isolated preview: memorial reward collected",
    "state": "registered"
+  },
+  "0xad3": {
+   "name": "FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED",
+   "owner": "Sarah: independent upper Lamakan trace report received",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -37,5 +37,9 @@ int main(void){for(flag=0;flag<2;flag++)for(choice=0;choice<2;choice++){start=en
   p=viewer.Project(ROOT)
   for idx,x,y in [(214,13,21),(217,11,11),(216,14,22)]:
    d=p.load(idx); self.assertEqual(d['cells'][128*y+x][1:],(0,0))
-  s=(SC/'kalay.c').read_text();self.assertIn('GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) ?\n                       MsgWeyardSarahUpperTrace : MsgWeyardSarahTracksIsaac',s)
+  s=(SC/'kalay.c').read_text()
+  self.assertIn('GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&',s)
+  self.assertIn('!GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)',s)
+  self.assertIn('GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)',s)
+
 if __name__=='__main__':unittest.main()

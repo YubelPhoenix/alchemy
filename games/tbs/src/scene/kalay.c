@@ -596,12 +596,22 @@ static void Kalay_TalkToSarah(void) {
   Kalay_SarahSays();
   if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
-    Event_SetMessageId(GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) ?
-                       MsgWeyardSarahUpperTrace : MsgWeyardSarahTracksIsaac);
+    Event_SetMessageId(MsgWeyardSarahTracksIsaac);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
     Event_SetMessageId(MsgWeyardSarahTracksAnswer);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
+  }
+  /* The second discovery is independent: an earlier conversation must not
+   * suppress a clue found on a later trip. Legacy saves may hear it once. */
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) {
+    Event_SetMessageId(MsgWeyardSarahUpperTrace);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardSarahUpperTraceReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
   }
   // This action is independent of battle victory; preserve it after defeat.
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&

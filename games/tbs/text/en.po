@@ -65557,7 +65557,7 @@ msgstr "Altin. We came through\nLamakan Desert to\nreach Kalay.{end_wait}"
 
 msgctxt "MsgWeyardPairKalayMystery"
 msgid "11487"
-msgstr "None of those names\nare on your map.\nPut it away, Heart.{end_wait}"
+msgstr "Those roads are not on\nyour map, Heart.\nPut it away for now.{end_wait}"
 
 msgctxt "MsgWeyardPairKalayKeep"
 msgid "11488"
@@ -65565,7 +65565,7 @@ msgstr "May I keep it, my lady?\nI know those roads.\nI may yet find a way.{end_
 
 msgctxt "MsgWeyardPairKalayDecision"
 msgid "11489"
-msgstr "Then keep it. Find out\nwhere the roads diverge.\nI expect an answer.{end_wait}"
+msgstr "Keep it, then. Compare\nthe roads with his account.\nI expect an answer.{end_wait}"
 
 msgctxt "MsgWeyardPairKalayRepeat"
 msgid "11490"
@@ -65889,7 +65889,7 @@ msgstr "...It disappeared.\nI can't feel it now.{end_wait}"
 
 msgctxt "MsgWeyardDisturbanceMystery"
 msgid "11556"
-msgstr "You forced it.\nWe needed time to\nsee where it led.{end_wait}"
+msgstr "You forced the trace.\nNow we cannot follow it.\nDo not act without orders.{end_wait}"
 
 
 msgctxt "MsgWeyardDisturbanceGuardAfter"
@@ -69193,15 +69193,15 @@ msgstr "This pipe has no water.\nStart with the pipe\nfarthest upstream.{end_wai
 
 msgctxt "MsgWeyardMercuryChannelFinal"
 msgid "12297"
-msgstr "Water has not reached\nthis channel. Connect\nboth upstream pipes.{end_wait}"
+msgstr "No water reaches this\nchannel. Join the other\ntwo pipes first.{end_wait}"
 
 msgctxt "MsgWeyardHeartMapQuestion"
 msgid "12298"
-msgstr "A traveler spoke of a\nwoman with a strange map.\nWas that you?{end_wait}"
+msgstr "You and your commander\nwere seen with a map.\nWhat were you looking for?{end_wait}"
 
 msgctxt "MsgWeyardHeartMapDeflection"
 msgid "12299"
-msgstr "I have seen enough of\nthis place. Do not concern\nyourself with my affairs.{end_wait}"
+msgstr "It showed roads I knew.\nNone of them led here.\nThat is all you need.{end_wait}"
 
 msgctxt "MsgWeyardAltinFloodGuard"
 msgid "12300"
@@ -69309,7 +69309,7 @@ msgstr "The stone is moving.\nWe can step back.\nConfront the guardian?{end_wait
 
 msgctxt "MsgWeyardOssuaryWest"
 msgid "12326"
-msgstr "The western stone reads:\nWe buried our kin here\nwhen the road was closed.{page_break}Their names were cut\ninto the stone so they\nwould not be forgotten.{end_wait}"
+msgstr "The western stone reads:\nWe buried our kin here\nwhen the road was closed.{page_break}We carved their names\nourselves. The officials\nwould not record them.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryEast"
 msgid "12327"
@@ -69341,7 +69341,7 @@ msgstr "The removed names may\nbe in the gaol records.\nShall I take you there?{
 
 msgctxt "MsgWeyardSarahUpperTrace"
 msgid "12334"
-msgstr "We found tracks leading\ntoward Kalay, and a torn\nstrap in the cave.{end_wait}"
+msgstr "The second trail ends\nat a torn strap.\nIt was inside the cave.{end_wait}"
 
 msgctxt "MsgForgottenGaolAreaLabel"
 msgid "12335"
@@ -69358,3 +69358,15 @@ msgstr "Kalay Survey Cavern"
 msgctxt "MsgNorthroadAreaLabel"
 msgid "12338"
 msgstr "Northern Waystation"
+
+msgctxt "MsgWeyardSarahUpperTraceReply"
+msgid "12339"
+msgstr "A strap? I will ask\nwho carried a load across\nthe desert.{page_break}We must find out who\nit belonged to before\nwe name anyone.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryChoice"
+msgid "12340"
+msgstr "A Water of Life.\nTake the offering?{end_now}"
+
+msgctxt "MsgWeyardOssuaryLeave"
+msgid "12341"
+msgstr "We left it undisturbed.\nSomeone may return here.{end_wait}"
