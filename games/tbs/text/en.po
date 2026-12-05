@@ -67699,11 +67699,11 @@ msgstr "The watch told us what\nyou did. I never thought\nI'd come back here.{pa
 
 msgctxt "MsgSurveyCrewCrateFind"
 msgid "11940"
-msgstr "A roll of worn survey tools\nlies under the lid. Isaac\ntakes it for the worker.{end_wait}"
+msgstr "A roll of worn survey tools\nlies under the lid. Isaac\nkeeps it for its owner.{end_wait}"
 
 msgctxt "MsgSurveyCrewCrateTaken"
 msgid "11941"
-msgstr "Isaac has the tool roll.\nThe worker is waiting.{end_wait}"
+msgstr "Isaac has the tool roll.\nIt must reach its owner.{end_wait}"
 
 msgctxt "MsgSurveyCrewCrateEmpty"
 msgid "11942"

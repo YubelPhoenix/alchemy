@@ -703,6 +703,18 @@ static void KalayTolbiDocks_TalkToTicketSeller(void) {
       Event_ShowMessage(ACTOR_SELLING_TICKETS, 0);
     }
   } else {
+    /* The office record is public evidence, not a benefit of buying a
+     * ticket. A player without 600 coins may still investigate first. */
+    if (KalayTolbiDocks_ManifestInvestigationOpen() &&
+        !GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER)) {
+      Event_SetMessageId(MsgWeyardDockOfficeChoice);
+      Event_OpenMessage(ACTOR_SELLING_TICKETS, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        Event_End();
+        KalayTolbiDocks_ManifestLedger();
+        return;
+      }
+    }
     Event_SetMessageId(MsgKalayLookingForTickets);
     Event_OpenMessage(ACTOR_SELLING_TICKETS, 0);
     if (Event_AskYesNoWithActorAnimation(0, 0) == 1) {

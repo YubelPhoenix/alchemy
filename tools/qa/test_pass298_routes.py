@@ -7,7 +7,7 @@ from test_pass295_continuity import section, run_c, SC
 class Pass298(unittest.TestCase):
  def test_ticket_recovery_and_purchase(self):
   guard=section('kalay_tolbi_docks.c','      ticketHolder = PartyInventory_FindMember(ITEM_BOAT_TICKET);','      Actor_SetAnimationAndWait')
-  reissue=section('kalay_tolbi_docks.c','    // Recover a paid-for but missing ticket','  } else {\n    Event_SetMessageId(MsgKalayLookingForTickets);')
+  reissue=section('kalay_tolbi_docks.c','    // Recover a paid-for but missing ticket','  } else {\n    /* The office record is public evidence')
   purchase=section('kalay_tolbi_docks.c','        if (PartyInventory_GiveItem(ITEM_BOAT_TICKET, 0) != -1) {','      }\n    }\n  }\n  Event_End();')
   run_c('''#include <assert.h>
 typedef int s32;

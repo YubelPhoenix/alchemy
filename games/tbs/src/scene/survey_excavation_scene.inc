@@ -45,11 +45,10 @@ static void SurveyExcavation_Notice(void){
  if(SurveyExcavation_ConnectsSearch()) FieldMessage_Show(MsgSurveyDownstreamInference,1);
  Event_End();
 }
-/* The guard's report has a visible consequence when the player revisits.
- * The original winch supplies remain readable; the adjacent crate holds
- * a separate tool roll, tracked as quest state rather than a bag item. */
+/* The worker only returns after the guard's report, but the abandoned
+ * tools already exist. Recover them during the first exploration or later;
+ * neither route pays the reward until the owner receives them. */
 static void SurveyExcavation_SearchTools(void) {
- if (!GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) return;
  Event_Start();
  if (GameFlag_Get(FLAG_SURVEY_CREW_TOOLS_RETURNED)) {
    FieldMessage_Show(MsgSurveyCrewCrateEmpty, 1);
@@ -100,7 +99,7 @@ static const struct Trigger sSurveyExcavationTriggers[]={
  {TRIGGER_TALK,SURVEY_ACTOR_SUPPLY,CONDITION_ALWAYS,EVENT(SurveyExcavation_Supplies)},
  {EXAMINE_TRIGGER(EXAMINE_CHEST),SURVEY_EXCAVATION_CACHE,FLAG_SURVEY_WINCH_CACHE_TAKEN,FIND_ITEM(ITEM_PSY_CRYSTAL)},
  {TRIGGER_TALK,SURVEY_ACTOR_NOTICE,IF_FLAG_SET(SURVEY_WINCH_OPEN_FLAG),EVENT(SurveyExcavation_Notice)},
- {TRIGGER_TALK,SURVEY_ACTOR_CRATES,IF_FLAG_SET(FLAG_SURVEY_GUARDIAN_REPORTED),EVENT(SurveyExcavation_SearchTools)},
+ {TRIGGER_TALK,SURVEY_ACTOR_CRATES,CONDITION_ALWAYS,EVENT(SurveyExcavation_SearchTools)},
  {TRIGGER_TALK,SURVEY_ACTOR_RETURNED_WORKER,IF_FLAG_SET(FLAG_SURVEY_GUARDIAN_REPORTED),EVENT(SurveyExcavation_TalkWorker)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),SURVEY_ACTOR_RETURNED_WORKER,IF_FLAG_SET(FLAG_SURVEY_CREW_TOOLS_RETURNED),MSGNO(MsgSurveyCrewMindAfter)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),SURVEY_ACTOR_RETURNED_WORKER,IF_FLAG_SET(FLAG_SURVEY_GUARDIAN_REPORTED),MSGNO(MsgSurveyCrewMindBefore)},

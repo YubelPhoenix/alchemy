@@ -1,5 +1,5 @@
 {
-  "checkpoint": 375,
+  "checkpoint": 376,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -184,10 +184,10 @@
       "id": "veilrest",
       "group": "Settlements",
       "name": "Veilrest",
-      "last_known_pass": 375,
+      "last_known_pass": 376,
       "evidence_level": "diagnostic",
-      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.",
-      "next": "Resolve provisioner walking obstruction; native family and provisioner conversations, full donation-to-reward, full bag, repeat, save/reload and Mind Read; eastern residences, concealed public access, refugee quest, collision and whole-location polish.",
+      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed",
+      "next": "Full infirmary donation-to-reward, full bag, family conversation/Mind Read, eastern residences, concealed public access, refugee quest, complete architecture/collision and natural verification.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -199,16 +199,16 @@
           "evidence": "Source renders and native room screenshots available; full visual review remains."
         },
         "gameplay": {
-          "status": "failed",
-          "evidence": "Provisioner reward scenario stopped before NPC interaction on walking obstruction; reward logic host-tested only."
+          "status": "review_required",
+          "evidence": "Pass376: earlier blocked route bypassed with legitimate central aisle; one Nut, repeat and save/reload native diagnostic passed. Full location and other branches remain."
         },
         "narrative": {
           "status": "review_required",
           "evidence": "Family and provisioner dialogue responds to existing donation; native conversation and broader narrative integration pending."
         },
         "native_verification": {
-          "status": "failed",
-          "evidence": "Both reciprocal door tests passed; NPC approach failed in diagnostic reward run."
+          "status": "review_required",
+          "evidence": "Pass376: earlier blocked route bypassed with legitimate central aisle; one Nut, repeat and save/reload native diagnostic passed. Full location and other branches remain."
         }
       }
     },
@@ -216,10 +216,10 @@
       "id": "survey",
       "group": "Dungeons",
       "name": "Kalay Survey Cavern",
-      "last_known_pass": 359,
+      "last_known_pass": 376,
       "evidence_level": "diagnostic",
-      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory",
-      "next": "Verify final integrated ROM, winch, full natural route and save/reload",
+      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.",
+      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -610,10 +610,10 @@
       "id": "kalay",
       "group": "Mandatory campaign",
       "name": "Kalay and cargo",
-      "last_known_pass": 372,
-      "evidence_level": "build",
-      "known": "Cargo records and Sarah relay; Pass372 early worker/Mind Read/sister discovery accepted before ticket purchase, purchase retains clues, report cannot be accepted with missing inventory ticket; host and compiled.",
-      "next": "Native worker-first/witness-first, Mind Read, purchase and actual boarding, ticket reissue and save/reload; continue party reactions, Aja continuity and substantive mandatory progression",
+      "last_known_pass": 376,
+      "evidence_level": "diagnostic",
+      "known": "Cargo records and Sarah relay; Pass372 early worker/Mind Read/sister discovery accepted before ticket purchase, purchase retains clues, report cannot be accepted with missing inventory ticket; host and compiled.; Pass376: Unpaid ticket office offers existing cargo ledger choice before purchase. Diagnostic office fixture with 100 coins passed; evidence flag set, no ticket bought or handed over, coins unchanged. Host test covers eligible/ineligible and decline branches.",
+      "next": "Native decline to ticket purchase, both witness orders, boarding and actual ticket reissue, save/reload; continue mandatory gameplay.",
       "status": "open"
     },
     {
@@ -760,10 +760,10 @@
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 375,
+      "last_known_pass": 376,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.",
-      "next": "Resolve provisioner obstruction and test native reward; full natural playthrough, save compatibility and collision; native new Suhalla code, Gaol one-slot and complete archive route; Waystation allocation choices; finish Altmiller and Parish.",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.",
+      "next": "Final integration; natural campaigns; remaining Altmiller, Parish, Suhalla, Gaol, Waystation and Ossuary routes; Survey full route.",
       "status": "open"
     },
     {
