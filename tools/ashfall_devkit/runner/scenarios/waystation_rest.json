@@ -1,135 +1,191 @@
 {
- "name": "waystation_rest",
- "start": {
-  "mode": "diagnostic",
-  "scene": "SceneId_NorthroadWaystation",
-  "entrance": 1,
-  "xz": [
-   216,
-   392
-  ],
-  "flags": [
-   "0x96f",
-   "0x89f",
-   "0x8e2"
-  ],
-  "coins": 80,
-  "injure": {
-   "hp": 17,
-   "pp": 4
-  }
- },
- "steps": [
-  {
-   "expect": {
+  "name": "waystation_rest",
+  "start": {
+    "mode": "diagnostic",
     "scene": "SceneId_NorthroadWaystation",
-    "coins": 80
-   },
-   "label": "exterior start"
-  },
-  {
-   "note": "walk to the refuge door (exit 2) with ordinary keys"
-  },
-  {
-   "walk_to": [
-    136,
-    140
-   ],
-   "tol": 6,
-   "budget": 80,
-   "expect_scene": "SceneId_NorthroadRefuge"
-  },
-  {
-   "wait": 2.0
-  },
-  {
-   "expect": {
-    "scene": "SceneId_NorthroadRefuge",
+    "entrance": 1,
+    "xz": [
+      216,
+      392
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
     "coins": 80,
-    "hp": 17,
-    "pp": 4
-   },
-   "label": "inside refuge, still injured, 80 coins"
+    "injure": {
+      "hp": 17,
+      "pp": 4
+    }
   },
-  {
-   "shot": "refuge-arrived"
-  },
-  {
-   "walk_to": [
-    120,
-    112
-   ],
-   "tol": 6,
-   "budget": 40
-  },
-  {
-   "press": "UP",
-   "hold": 0.1,
-   "wait": 0.4
-  },
-  {
-   "shot": "facing-keeper"
-  },
-  {
-   "press": "A",
-   "wait": 0.8
-  },
-  {
-   "shot": "dialogue-0"
-  },
-  {
-   "until": {
-    "coins": 72
-   },
-   "press": "A",
-   "max": 8,
-   "wait": 0.8,
-   "hold": 0.12
-  },
-  {
-   "expect": {
-    "coins": 72,
-    "hp": "max",
-    "pp": "max"
-   },
-   "label": "paid 8, HP and PP restored"
-  },
-  {
-   "note": "do not press during the sleep fade (a second talk would start)"
-  },
-  {
-   "wait": 12
-  },
-  {
-   "shot": "after-wake"
-  },
-  {
-   "press": "A",
-   "wait": 0.8
-  },
-  {
-   "walk_to": [
-    152,
-    240
-   ],
-   "tol": 6,
-   "budget": 40,
-   "expect_scene": "SceneId_NorthroadWaystation"
-  },
-  {
-   "wait": 2.0
-  },
-  {
-   "expect": {
-    "scene": "SceneId_NorthroadWaystation",
-    "coins": 72,
-    "hp": "max",
-    "pp": "max"
-   },
-   "label": "back outside, rested and 8 coins poorer"
-  },
-  {
-   "shot": "outside-again"
-  }
- ]
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadWaystation",
+        "coins": 80
+      },
+      "label": "exterior start"
+    },
+    {
+      "note": "walk to the refuge door (exit 2) with ordinary keys"
+    },
+    {
+      "walk_to": [
+        232,
+        360
+      ],
+      "tol": 5,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        232,
+        216
+      ],
+      "tol": 5,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        136,
+        216
+      ],
+      "tol": 5,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "tol": 5,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        136,
+        184
+      ],
+      "tol": 5,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        136,
+        144
+      ],
+      "tol": 5,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadRefuge"
+    },
+    {
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadRefuge",
+        "coins": 80,
+        "hp": 17,
+        "pp": 4
+      },
+      "label": "inside refuge, still injured, 80 coins"
+    },
+    {
+      "shot": "refuge-arrived"
+    },
+    {
+      "walk_to": [
+        120,
+        112
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "shot": "facing-keeper"
+    },
+    {
+      "press": "A",
+      "wait": 0.8
+    },
+    {
+      "shot": "dialogue-0"
+    },
+    {
+      "until": {
+        "coins": 72
+      },
+      "press": "A",
+      "max": 8,
+      "wait": 0.8,
+      "hold": 0.12
+    },
+    {
+      "expect": {
+        "coins": 72,
+        "hp": "max",
+        "pp": "max"
+      },
+      "label": "paid 8, HP and PP restored"
+    },
+    {
+      "note": "do not press during the sleep fade (a second talk would start)"
+    },
+    {
+      "wait": 12
+    },
+    {
+      "shot": "after-wake"
+    },
+    {
+      "press": "A",
+      "wait": 0.8
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 5,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        152,
+        264
+      ],
+      "tol": 3,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadWaystation"
+    },
+    {
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadWaystation",
+        "coins": 72,
+        "hp": "max",
+        "pp": "max"
+      },
+      "label": "back outside, rested and 8 coins poorer"
+    },
+    {
+      "shot": "outside-again"
+    }
+  ]
 }

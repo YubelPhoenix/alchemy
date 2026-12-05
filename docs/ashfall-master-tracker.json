@@ -1,5 +1,5 @@
 {
-  "checkpoint": 395,
+  "checkpoint": 396,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -90,21 +90,21 @@
       "name": "Northern Waystation",
       "last_known_pass": 373,
       "evidence_level": "diagnostic",
-      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting",
-      "next": "Natural campaign access and architecture/collision sweep; both allocation choices; services, Mind Read and other persistence",
+      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting; Pass396 exact Pass394 ROM: exterior-to-refuge rest and return passed (80→72 coins, HP 17→45, PP 4→16); both crate inspections and both supply decisions passed through ordinary controller input, repeat decision preserved; reserve save menu assertion failed after actual cartridge write, separate byte-exact Continue passed all four flags; 58-step continuous firewood delivery, exact one Nut, duplicate prevention, native save and reload passed. All four source map renders inspected and 22 terrain-model targets reachable; native sweep and natural arrival remain open.",
+      "next": "Natural world-map entry and full location visit; native collision/visual sweep, storehouse/world exits, dialogue/Mind Read branch readback, wood full-bag/decline and road-packs persistence. Do not equate exact diagnostic tests with natural acceptance.",
       "status": "open",
       "quality_gate": {
         "architecture": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Pass396 reviewed four map renders and terrain routes (22 targets, all event IDs reachable); native dynamic collision and visual sweep outstanding."
         },
         "visual_presentation": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Pass396 four source renders inspected, no unresolved tile references; native animation/visibility and candidate collision review remain open."
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Pass373 uninterrupted diagnostic firewood route and native save/reload passed; broader settlement and natural acceptance remain open."
+          "evidence": "Pass396 exact candidate: inn, both supply choices, complete firewood route and repeat reward verified; decline, full-bag and broader natural progression remain."
         },
         "narrative": {
           "status": "review_required",
@@ -112,7 +112,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Pass373 uninterrupted diagnostic firewood route and native save/reload passed; broader settlement and natural acceptance remain open."
+          "evidence": "Pass396 diagnostic wood native save/reload and reserve separately restarted cartridge passed. Initial diagnostic starts, not continuous campaign; road-packs persistence, full native sweep and natural route outstanding."
         }
       }
     },
@@ -1060,6 +1060,14 @@
         "alderwatch",
         "waystation",
         "tracker",
+        "native"
+      ],
+      "substantive": false
+    },
+    {
+      "pass": 396,
+      "entries": [
+        "waystation",
         "native"
       ],
       "substantive": false

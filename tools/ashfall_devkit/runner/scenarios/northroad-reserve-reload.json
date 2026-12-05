@@ -1,0 +1,51 @@
+{
+  "name": "Northroad native reserve allocation cartridge reload",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_NorthroadStorehouse",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadStorehouse",
+        "flags": {
+          "0xa80": 1,
+          "0xa81": 1,
+          "0xa82": 1,
+          "0xa83": 0
+        }
+      }
+    },
+    {
+      "shot": "reloaded-reserve"
+    }
+  ]
+}

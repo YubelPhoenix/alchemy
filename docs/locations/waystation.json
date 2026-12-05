@@ -2,8 +2,8 @@
   "id": "waystation",
   "name": "Northern Waystation",
   "group": "Settlements",
-  "tracker_known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting",
-  "tracker_next": "Natural campaign access and architecture/collision sweep; both allocation choices; services, Mind Read and other persistence",
+  "tracker_known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting; Pass396 exact Pass394 ROM: exterior-to-refuge rest and return passed (80→72 coins, HP 17→45, PP 4→16); both crate inspections and both supply decisions passed through ordinary controller input, repeat decision preserved; reserve save menu assertion failed after actual cartridge write, separate byte-exact Continue passed all four flags; 58-step continuous firewood delivery, exact one Nut, duplicate prevention, native save and reload passed. All four source map renders inspected and 22 terrain-model targets reachable; native sweep and natural arrival remain open.",
+  "tracker_next": "Natural world-map entry and full location visit; native collision/visual sweep, storehouse/world exits, dialogue/Mind Read branch readback, wood full-bag/decline and road-packs persistence. Do not equate exact diagnostic tests with natural acceptance.",
   "purpose": "Winter refuge and allocation point.",
   "player_objective": "Rest, choose winter supplies, and deliver firewood to the refuge.",
   "why_the_party_visits": "Optional winter refuge on the northern road; the party can recover at the inn, inspect competing winter supply needs, and help deliver firewood. No required main-story gate in the inspected scene tables.",
@@ -16,8 +16,8 @@
   "rewards": "Firewood delivery gives one Nut; full inventory preserves claim, WOOD_REWARDED prevents repetition. Refuge inn restores party through native Inn_CheckIn; supply allocation changes local reactions rather than awarding items. Source northroad_winter.inc and northroad_services.inc.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
   "narrative_connections": "The supply decision affects travelers, watcher, and sheltered guest; independent wood delivery helps the refuge without requiring either allocation choice. Source northroad_winter.inc and northroad_services.inc.",
-  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
-  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: Pass396 native firewood reward and flags survived save and reload in one 58-step route; reserve decision survived actual cartridge write and separate byte-exact Continue (original save-menu assertion failed); road-packs branch save/reload and full-bag recovery still need native checks.",
+  "architecture_review": "Pass396 reviewed source renders of the four existing maps: three recognizable complete building fronts, enclosed winter refuge, furnished storehouse, home and inn; no missing tile references in these renders. All 22 modeled targets (entrances, NPCs and effects) and seven event IDs across the four maps reachable; zero reachability findings. Dynamic actor collision, native doorway/world-map sweep and native visual acceptance remain outstanding (tracked below).",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -30,18 +30,48 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass396 exact-candidate exterior/refuge rest and return",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass396 evidence/waystation-rest/report.json"
+    },
+    {
+      "test": "Pass396 two crate inspections, road-pack decision, repeat dialogue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass396 evidence/waystation-packs-retry/report.json"
+    },
+    {
+      "test": "Pass396 reserve decision and repeat dialogue followed by real save and separate byte-exact Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass396 evidence/waystation-reserve/report.json (original save-menu assertion failed after cartridge write); waystation-reserve-reload/report.json (passed four flag assertions)"
+    },
+    {
+      "test": "Pass396 58-step firewood delivery, Nut, repeat, native save/reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass396 evidence/waystation-wood/report.json"
+    },
+    {
+      "test": "Pass396 four-map terrain reachability and source render review",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "Pass396 evidence/reach/*-report.json; map-review.png"
     }
   ],
   "visual_findings": [
     {
-      "finding": "location-specific visual review not yet done",
+      "finding": "Four source renders reviewed in Pass396; native full-map visual/animation sweep remains open.",
       "status": "open",
-      "evidence": ""
+      "evidence": "Pass396 evidence/map-review.png and map-210..213.png; no missing static tile references."
     },
     {
       "finding": "Collision review: 72 probable and 33 heuristic candidates on 4 map rows. Inspect exact art and native movement before editing.",
       "status": "open",
-      "evidence": "collision-original.json"
+      "evidence": "collision-original.json; Pass396 evidence/reach/*-report.json: 22/22 targets and all 7 event IDs reachable, no static reach findings; not a clearance of native dynamic collision candidates."
     }
   ],
   "map_inventory": [
