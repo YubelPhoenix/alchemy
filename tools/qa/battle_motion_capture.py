@@ -384,7 +384,7 @@ def main():
                 if state is None: continue
                 img = s.frame(); trace.append(state); imgs.append(img)
                 # Probe (pass 398): the stretch after the strike, every 60 frames, and the frame the menu returns.
-                if HEADLESS and n % 60 == 0 and n >= 240:
+                if HEADLESS and ((n % 60 == 0 and n >= 240) or (rnd == 0 and n % 20 == 0)):
                     probe = out / f'probe-round{rnd + 1:02d}'; probe.mkdir(exist_ok=True); img.save(probe / f'f{n:05d}.png')
                 if n > 30 and menu_up(img) and not held:
                     if HEADLESS: img.save(out / f'probe-round{rnd + 1:02d}-menu-f{n:05d}.png')
