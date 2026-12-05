@@ -68345,7 +68345,7 @@ msgstr "I saw the bargain. She\noffered grain in return\nfor the records.{end_wa
 
 msgctxt "MsgWeyardCampaignAjaIvan"
 msgid "12099"
-msgstr "She can tell which roads\nare guarded. What could\nshe want with that?{end_wait}"
+msgstr "She knows which roads\nare guarded and when.\nShe could move an army.{end_wait}"
 
 msgctxt "MsgWeyardCampaignAjaBabi"
 msgid "12100"
@@ -68353,7 +68353,7 @@ msgstr "The records are already\nin her hands. Change\nthe patrol routes, Iodem.
 
 msgctxt "MsgWeyardCampaignAjaOrders"
 msgid "12101"
-msgstr "I'll send new orders.\nEach post must confirm\nthat it received them.{end_wait}"
+msgstr "I will send new orders.\nEach post must confirm\nreceipt before moving.{end_wait}"
 
 msgctxt "MsgWeyardCampaignAjaGateAsk"
 msgid "12102"
@@ -68525,7 +68525,7 @@ msgstr "Then he stays on my list.\nNot aboard does not\nmean lost for good.{end_
 
 msgctxt "MsgWeyardKolimaCureGaret"
 msgid "12141"
-msgstr "They're alive. But what\nwill happen when the\naxes return?{end_wait}"
+msgstr "They are alive. Good.\nNow we need to make sure\nthey stay that way.{end_wait}"
 
 msgctxt "MsgWeyardKolimaCureIvan"
 msgid "12142"
@@ -68802,11 +68802,7 @@ msgstr ""
 
 msgctxt "MsgWeyardSarahTracksAnswer"
 msgid "12200"
-msgstr ""
-"Then I'll question those\n"
-"who arrived on foot.{page_break}It may be nothing, but\n"
-"I want to know who\n"
-"came through that desert.{end_wait}"
+msgstr "Then I will ask those\nwho arrived on foot.{page_break}If someone came through\nthat desert, there may\nbe a witness here.{end_wait}"
 
 msgctxt "MsgBlackmereAreaLabel"
 msgid "12201"
@@ -68985,7 +68981,7 @@ msgstr "The vault latch releases.{end_wait}"
 
 msgctxt "MsgWeyardGaolArchiveRegister"
 msgid "12244"
-msgstr "The names match, but no\nrelease was recorded.\nWhere were they taken?{end_wait}"
+msgstr "The names match, but no\nrelease was recorded.{page_break}A burial site is marked\nsoutheast of Blackmere.\nWe should look there.{end_wait}"
 
 msgctxt "MsgWeyardGaolArchiveFull"
 msgid "12245"
@@ -69065,11 +69061,11 @@ msgstr "We recovered a Psy Crystal\nfrom the rubble.{end_wait}"
 
 msgctxt "MsgWeyardKegareMinerMia"
 msgid "12264"
-msgstr "The miner knew what\nyou had done. He spoke\nwithout me asking.{end_wait}"
+msgstr "He spoke for himself.\nI did not ask him to\ndefend me.{end_wait}"
 
 msgctxt "MsgWeyardKegareMinerAnswer"
 msgid "12265"
-msgstr "He believed you.\nHow many more will you\nneed to convince?{end_wait}"
+msgstr "One man believed you.\nWhat will you do when\nthe next one does not?{end_wait}"
 
 msgctxt "MsgWeyardGomaDebrisExit"
 msgid "12266"
@@ -69077,11 +69073,11 @@ msgstr "We should clear the crate\nby the bridge before\nanyone else comes throu
 
 msgctxt "MsgWeyardAshLetterRecall"
 msgid "12267"
-msgstr "I read your letter.\nYou tried to send my\nfriends away from me.{end_wait}"
+msgstr "I read your letter.\nYou wanted me to leave\nthe others behind.{end_wait}"
 
 msgctxt "MsgWeyardAshLetterReply"
 msgid "12268"
-msgstr "And you would have come\nfor her. That was all\nI needed to know.{end_wait}"
+msgstr "You would have come\nfor her, even alone.\nThat was what I wanted.{end_wait}"
 
 msgctxt "MsgWeyardDockOfficeChoice"
 msgid "12269"
@@ -69193,11 +69189,11 @@ msgstr "The light is reflected.\nCount from the opposite\nend of the row.{end_wa
 
 msgctxt "MsgWeyardMercuryChannelFirst"
 msgid "12296"
-msgstr "The upper channel is dry.\nConnect its pipe first.{end_wait}"
+msgstr "This pipe has no water.\nStart with the pipe\nfarthest upstream.{end_wait}"
 
 msgctxt "MsgWeyardMercuryChannelFinal"
 msgid "12297"
-msgstr "Water has not reached\nthe lower channel.\nConnect both upper pipes.{end_wait}"
+msgstr "Water has not reached\nthis channel. Connect\nboth upstream pipes.{end_wait}"
 
 msgctxt "MsgWeyardHeartMapQuestion"
 msgid "12298"
@@ -69317,7 +69313,7 @@ msgstr "The western stone reads:\nWe buried our kin here\nwhen the road was clos
 
 msgctxt "MsgWeyardOssuaryEast"
 msgid "12327"
-msgstr "The eastern stone reads:\nThe last three graves\nwere left without names.{page_break}Their memorial lies in\nthe chamber beyond.\nLet no one erase it.{end_wait}"
+msgstr "The eastern stone reads:\nThe last three graves\nwere left without names.{page_break}Their kin could not get\nthrough the checkpoint.\nTheir memorial is ahead.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryNeed"
 msgid "12328"
@@ -69325,7 +69321,7 @@ msgstr "Three stones, no names.\nThe inscriptions in the\ngallery may explain wh
 
 msgctxt "MsgWeyardOssuaryMemory"
 msgid "12329"
-msgstr "These are the unnamed\ngraves from the gallery.\nSomeone left an offering.{end_wait}"
+msgstr "Three graves, just as\nthe inscription said.\nSomeone left an offering.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryFull"
 msgid "12330"

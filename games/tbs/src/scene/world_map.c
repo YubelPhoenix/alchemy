@@ -317,7 +317,8 @@ enum WorldMapActorId {
   ACTOR_RIFT_MONOLITH,
   ACTOR_TO_ALDERWATCH,
   ACTOR_TO_NORTHROAD,
-  ACTOR_TO_BLACKMERE
+  ACTOR_TO_BLACKMERE,
+  ACTOR_TO_OSSUARY
 };
 
 /// Where the Umbral Rift's monolith stands: open meadow east of Vale.
@@ -906,6 +907,18 @@ static void WorldMap_EnterBlackmere(void) {
       icon->z.fixed != PIXELS(1854)) return;
   Sound_PlaySong(SE_MAP_EXIT);
   Import_EventSetExitRequest(WORLD_MAP_TO_BLACKMERE);
+}
+
+/* The old burial site is known only after reading the detention register. */
+static void WorldMap_EnterOssuary(void) {
+  struct Actor *icon;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
+      !GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) return;
+  icon = Actor_Lookup(ACTOR_TO_OSSUARY);
+  if (icon == NULL || icon->x.fixed != PIXELS(5578) ||
+      icon->z.fixed != PIXELS(1902)) return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_OSSUARY);
 }
 
 static void WorldMap_EnterVault(void) {
@@ -3722,6 +3735,7 @@ struct SceneEntrance gWorldSceneEntrances[] = {
     {WORLD_MAP_FROM_ALDERWATCH, CONDITION_ALWAYS, 5960, 0, 1720, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_NORTHROAD, CONDITION_ALWAYS, 5848, 0, 304, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_BLACKMERE, CONDITION_ALWAYS, 5530, 0, 1902, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_OSSUARY, CONDITION_ALWAYS, 5578, 0, 1940, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3862,6 +3876,7 @@ u32 gWorldMapExits[] = {
     SCENE_EXIT(WORLD_MAP_TO_ALDERWATCH, Alderwatch, 1),
     SCENE_EXIT(WORLD_MAP_TO_NORTHROAD, NorthroadWaystation, 1),
     SCENE_EXIT(WORLD_MAP_TO_BLACKMERE, Blackmere, 1),
+    SCENE_EXIT(WORLD_MAP_TO_OSSUARY, OssuaryGallery, 1),
     SCENE_EXITS_END,
 };
 
@@ -3992,6 +4007,8 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(5848), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_BLACKMERE, IF_FLAG_SET(FLAG_BLACKMERE_PREVIEW), (s32)gWorldMapAlignToMapScript,
         PIXELS(5530), 0, PIXELS(1854), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ), (s32)gWorldMapAlignToMapScript,
+        PIXELS(5578), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
     { ACTOR_GARET, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
@@ -4189,6 +4206,7 @@ struct Trigger gWorldTriggers[] = {
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_ALDERWATCH), CONDITION_ALWAYS, EVENT(WorldMap_EnterAlderwatch) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_NORTHROAD), CONDITION_ALWAYS, EVENT(WorldMap_EnterNorthroad) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_BLACKMERE), CONDITION_ALWAYS, EVENT(WorldMap_EnterBlackmere) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_OSSUARY), CONDITION_ALWAYS, EVENT(WorldMap_EnterOssuary) },
     { TRIGGERS_END },
 };
 

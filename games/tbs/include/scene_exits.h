@@ -139,6 +139,7 @@ enum {
   WORLD_MAP_FROM_ALDERWATCH = 100,
   WORLD_MAP_FROM_NORTHROAD = 101,
   WORLD_MAP_FROM_BLACKMERE = 102,
+  WORLD_MAP_FROM_OSSUARY = 103,
 };
 /// SceneId_WorldMap's exits.
 enum {
@@ -228,6 +229,7 @@ enum {
   WORLD_MAP_TO_ALDERWATCH = 116,
   WORLD_MAP_TO_NORTHROAD = 117,
   WORLD_MAP_TO_BLACKMERE = 118,
+  WORLD_MAP_TO_OSSUARY = 119,
 };
 
 /// SceneId_ValeStormyNight's entrances.

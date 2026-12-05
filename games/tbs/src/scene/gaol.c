@@ -257,14 +257,13 @@ static const struct Trigger archiveTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(ArchiveLever)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),53,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_OPEN),EVENT(ArchiveRegister)},
  {TRIGGERS_END}};
-/* Ossuary preview pair, isolated from the gaol and the campaign. Gallery's
- * south entrance has no overworld link yet; vault return is always open. */
+/* Ossuary: the archive identifies the burial site; return routes stay open. */
 static const struct SceneEntrance ossuaryGalleryEntrances[]={
  {1,CONDITION_ALWAYS,232,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},
  {2,CONDITION_ALWAYS,232,0,88,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance ossuaryVaultEntrances[]={
  {1,CONDITION_ALWAYS,104,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const u32 ossuaryGalleryExits[]={SCENE_EXITS(OssuaryGallery),SCENE_EXIT(1,OssuaryVault,1),SCENE_EXITS_END};
+static const u32 ossuaryGalleryExits[]={SCENE_EXITS(OssuaryGallery),SCENE_EXIT(1,OssuaryVault,1),SCENE_EXIT(2,WorldMap,WORLD_MAP_FROM_OSSUARY),SCENE_EXITS_END};
 static const u32 ossuaryVaultExits[]={SCENE_EXITS(OssuaryVault),SCENE_EXIT(1,OssuaryGallery,2),SCENE_EXITS_END};
 static void OssuaryWest(void) { Read(FLAG_OSSUARY_WEST_READ,MsgWeyardOssuaryWest); }
 static void OssuaryEast(void) { Read(FLAG_OSSUARY_EAST_READ,MsgWeyardOssuaryEast); }
@@ -286,6 +285,7 @@ static void OssuaryMemorial(void) {
 }
 static const struct Trigger ossuaryGalleryTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
+ {TRIGGER_EXIT,2,CONDITION_ALWAYS,2},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(OssuaryWest)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(OssuaryEast)},
  {TRIGGERS_END}};
