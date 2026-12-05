@@ -69346,3 +69346,19 @@ msgstr "The removed names may\nbe in the gaol records.\nShall I take you there?{
 msgctxt "MsgWeyardSarahUpperTrace"
 msgid "12334"
 msgstr "We found tracks leading\ntoward Kalay, and a torn\nstrap in the cave.{end_wait}"
+
+msgctxt "MsgForgottenGaolAreaLabel"
+msgid "12335"
+msgstr "Forgotten Gaol"
+
+msgctxt "MsgOssuaryAreaLabel"
+msgid "12336"
+msgstr "Ossuary"
+
+msgctxt "MsgSurveyCavernAreaLabel"
+msgid "12337"
+msgstr "Kalay Survey Cavern"
+
+msgctxt "MsgNorthroadAreaLabel"
+msgid "12338"
+msgstr "Northern Waystation"

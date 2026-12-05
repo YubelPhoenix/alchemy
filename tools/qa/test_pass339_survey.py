@@ -39,7 +39,8 @@ for(int p=0;p<2;p++)for(int pending=0;pending<2;pending++)for(int recorded=0;rec
  LamakanDesert_LeaveAfterSurvey();assert(walk==blocking&&exitreq==!blocking&&s==e);
  actor.z.part.pixel=216;LamakanDesert_RevealUpperTrace();assert(f[FLAG_LAMAKAN_UPPER_TRACE_FOUND]==active&&updates==active);
  LamakanDesert_RevealUpperTrace();assert(updates==active);
- LamakanDesert_RecordUpperTrace();assert(f[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]==active&&updates==2*active);
+ f[FLAG_LAMAKAN_SENTINEL_PREVIEW]=1;LamakanDesert_StepOnUpperTrace();assert(!f[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]);
+ f[FLAG_LAMAKAN_SENTINEL_PREVIEW]=0;LamakanDesert_StepOnUpperTrace();assert(f[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]==active&&updates==2*active);
  LamakanDesert_RecordUpperTrace();assert(updates==2*active);
  exitreq=walk=0;LamakanDesert_LeaveAfterSurvey();assert(exitreq==1&&!walk&&s==e);
 }return 0;}

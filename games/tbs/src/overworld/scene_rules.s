@@ -176,6 +176,27 @@ gScene_MusicRules:
 
 	.global gArea_NameRules
 gArea_NameRules:
+	.ifdef TBS_EDITION_EN
+	@ Original location names precede inherited vanilla area matches.
+	@ MsgForgottenGaolAreaLabel (12335) minus MsgDebugEntryName (2459).
+	scene_name GaolIntake, -1, 9876
+	scene_name GaolWard, -1, 9876
+	scene_name GaolArchive, -1, 9876
+	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
+	scene_name OssuaryGallery, -1, 9877
+	scene_name OssuaryVault, -1, 9877
+	@ MsgSurveyCavernAreaLabel (12337) minus MsgDebugEntryName (2459).
+	scene_name SurveyCavernEntrance, -1, 9878
+	scene_name SurveyCavernFlooded, -1, 9878
+	scene_name SurveyCavernExcavation, -1, 9878
+	scene_name SurveyCavernAncient, -1, 9878
+	scene_name SurveyCavernSanctuary, -1, 9878
+	@ MsgNorthroadAreaLabel (12338) minus MsgDebugEntryName (2459).
+	scene_name NorthroadWaystation, -1, 9879
+	scene_name NorthroadRefuge, -1, 9879
+	scene_name NorthroadStorehouse, -1, 9879
+	scene_name NorthroadHome, -1, 9879
+	.endif
 	area_name 0, -1, 0
 	area_name 1, -1, 1
 	area_name 2, -1, 2

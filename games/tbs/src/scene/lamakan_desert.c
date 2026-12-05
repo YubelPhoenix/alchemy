@@ -467,6 +467,13 @@ static void LamakanDesert_RecordUpperTrace(void) {
   Event_End();
 }
 
+/* A revealed floor clue can be examined or approached directly. Keep the
+ * optional experimental Sentinel an explicit examine/choice encounter. */
+static void LamakanDesert_StepOnUpperTrace(void) {
+  if (GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW)) return;
+  LamakanDesert_RecordUpperTrace();
+}
+
 static void LamakanDesert_LeaveAfterSurvey(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave &&
       GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) &&
@@ -1794,6 +1801,7 @@ struct Trigger gLamakanDesertTriggers[] = {
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_PIT, FLAG_DESERT_EVENT_RUNNING, EVENT(LamakanDesert_FallIntoPit) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_SLOPE, CONDITION_ALWAYS, EVENT(LamakanDesert_SlideDownDune) },
     { TRIGGER_STEP, 40, CONDITION_ALWAYS, EVENT(LamakanDesert_MeetManticore) },
+    { TRIGGER_STEP, MB_LAMAKAN_UPPER_TRACE, IF_FLAG_SET(FLAG_LAMAKAN_UPPER_TRACE_FOUND), EVENT(LamakanDesert_StepOnUpperTrace) },
     { TRIGGER_TALK, ACTOR_MANTICORE, FLAG_LAMAKAN_MANTICORE_BEATEN, EVENT(LamakanDesert_FightManticore) },
     { TRIGGER_TALK, ACTOR_SMOG, CONDITION_ALWAYS, EVENT(LamakanDesert_TalkToSmog) },
     { TRIGGER_TALK, ACTOR_LAMAKAN_ASH_JENNA, IF_FLAG_SET(FLAG_DARK_ASH_JENNA_LAMAKAN_HERE), EVENT(LamakanDesert_MeetAshJenna) },
