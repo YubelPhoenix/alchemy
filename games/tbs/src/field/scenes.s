@@ -263,6 +263,11 @@ gScenes:
 	scene BlackmereClerkHome, 0x468, 0x49, 2, 0xde
 	scene BlackmereFamilyHome, 0x468, 0x49, 2, 0xdf
 	scene BlackmereWorkshop, 0x468, 0x49, 2, 0xe0
+	scene Mournhollow, 0x468, 0x49, 2, 0xe1
+	scene MournhollowRecords, 0x468, 0x49, 2, 0xe2
+	scene MournhollowCottage, 0x468, 0x49, 2, 0xe3
+	scene MournhollowHome, 0x468, 0x49, 2, 0xe4
+	scene MournhollowProvisioner, 0x468, 0x49, 2, 0xe5
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

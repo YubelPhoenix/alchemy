@@ -69502,3 +69502,43 @@ msgstr "I repair carts and\nbarrels. The depot still\nowes me for last month.{en
 msgctxt "MsgWeyardBlackmereWorkshopMind"
 msgid "12374"
 msgstr "They take the best wood\nfor their barricades.\nI work with what is left.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowRecords"
+msgid "12375"
+msgstr "A list of households.\nBeside each name is a\ndate of departure.{page_break}The final page is blank.\nNo destination is given.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowCottage"
+msgid "12376"
+msgstr "A child left a drawing\nof four people by a door.{page_break}Someone crossed out the\ndoor, not the people.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowHome"
+msgid "12377"
+msgstr "The bedding is folded.\nTwo cups sit untouched.\nThey meant to return.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowProvisioner"
+msgid "12378"
+msgstr "The last delivery reads:\nFlour, lamp oil, salt.{page_break}Below it: carts diverted.\nNo signature follows.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowMemorial"
+msgid "12379"
+msgstr "The names are worn away.\nSomeone left a fresh stone\nbeside the old memorial.{end_wait}"
+
+msgctxt "MsgMournhollowAreaLabel"
+msgid "12380"
+msgstr "Mournhollow"
+
+msgctxt "MsgWeyardAshAmbushIsaacAfter"
+msgid "12381"
+msgstr "They were ready to hurt us.\nBut I saw you leave them\nto fight on their own.{end_wait}"
+
+msgctxt "MsgWeyardAshAmbushJennaAfter"
+msgid "12382"
+msgstr "They chose their price.\nOne day you will have to\nchoose yours.{end_wait}"
+
+msgctxt "MsgWeyardAjaAccountWorkerBurden"
+msgid "12383"
+msgstr "He missed two paydays.\nThen they blamed him for\nhis debts.{end_wait}"
+
+msgctxt "MsgWeyardAjaAccountIsaacBurden"
+msgid "12384"
+msgstr "Keep a copy of the order.\nThe next man they dismiss\nmay need your help.{end_wait}"

@@ -1115,6 +1115,10 @@ static void Kalay_AjaAccount(void) {
       Event_SetMessageId(MsgWeyardAjaAccountLetterLink);
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
+    Event_SetMessageId(MsgWeyardAjaAccountWorkerBurden);
+    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    Event_SetMessageId(MsgWeyardAjaAccountIsaacBurden);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardAjaAccountWorkerReturn);
     GameFlag_Set(FLAG_WEYARD_AJA_ACCOUNT_RETURNED);
   } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED)) {

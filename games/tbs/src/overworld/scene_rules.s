@@ -40,6 +40,11 @@
 	.balign 4
 	.global gScene_MusicRules
 gScene_MusicRules:
+	scene_music Mournhollow, -1, -1, 22
+	scene_music MournhollowRecords, -1, -1, 22
+	scene_music MournhollowCottage, -1, -1, 22
+	scene_music MournhollowHome, -1, -1, 22
+	scene_music MournhollowProvisioner, -1, -1, 22
 	area_music 1, -1, -1, 74
 	area_music 2, 90, -1, 19
 	area_music 2, 91, -1, 19
@@ -177,6 +182,11 @@ gScene_MusicRules:
 	.global gArea_NameRules
 gArea_NameRules:
 	.ifdef TBS_EDITION_EN
+	scene_name Mournhollow, -1, 9921
+	scene_name MournhollowRecords, -1, 9921
+	scene_name MournhollowCottage, -1, 9921
+	scene_name MournhollowHome, -1, 9921
+	scene_name MournhollowProvisioner, -1, 9921
 	@ Original location names precede inherited vanilla area matches.
 	@ MsgForgottenGaolAreaLabel (12335) minus MsgDebugEntryName (2459).
 	scene_name GaolIntake, -1, 9876

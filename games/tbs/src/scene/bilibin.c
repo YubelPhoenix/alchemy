@@ -351,7 +351,11 @@ static s32 Bilibin_AshAmbushActive(void) {
 }
 
 static void Bilibin_AshAmbush(void) {
+  s16 oldSpecial, oldMusic;
   if (!Bilibin_AshAmbushActive() ||
+      GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_PENDING) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE) ||
       !Actor_GetById(ACTOR_BARRICADE_ASH_JENNA) ||
       !Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF) ||
       !Actor_GetById(ACTOR_BARRICADE_ASH_HIRELING)) return;
@@ -374,14 +378,22 @@ static void Bilibin_AshAmbush(void) {
   }
   // Require the requested formation and both defeats before committing.
   // A loss uses the ordinary Sanctum restart; reentry clears pending.
-  Event_SetAfterBattleDestination((s32)&SceneId_BilibinBarricade,
-                                  BILIBIN_BARRICADE_AFTER_ASH_AMBUSH);
-  Event_SetDefeatDestination(-1, -1);
-  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ASH_BARRICADE_AMBUSH, 0);
-  if (gFieldWork->encounter == FORMATION_ASH_BARRICADE_AMBUSH)
+  if (gFieldWork->encounter == FORMATION_ASH_BARRICADE_AMBUSH) {
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_WEYARD_ASH_AMBUSH_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_BilibinBarricade,
+                                    BILIBIN_BARRICADE_AFTER_ASH_AMBUSH);
+    Event_SetDefeatDestination(-1, -1);
+    gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
   Event_End();
 }
 
@@ -417,6 +429,10 @@ static void Bilibin_AshAmbushAftermath(void) {
   if (Actor_GetById(ACTOR_BARRICADE_ASH_JENNA)) {
     Actor_FaceActor(ACTOR_BARRICADE_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardAshAmbushJennaLost);
+    Event_ShowMessageThenWait(ACTOR_BARRICADE_ASH_JENNA, 0, 20);
+    Event_SetMessageId(MsgWeyardAshAmbushIsaacAfter);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshAmbushJennaAfter);
     Event_ShowMessageThenWait(ACTOR_BARRICADE_ASH_JENNA, 0, 20);
     AshWarp_Out(ACTOR_BARRICADE_ASH_JENNA);
     Actor_SetPosition(ACTOR_BARRICADE_ASH_JENNA, PIXELS(-64), PIXELS(-64));
