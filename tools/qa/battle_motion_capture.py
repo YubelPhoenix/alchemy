@@ -31,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ashfall_devkit/runner'))
 from qt_driver import Session, Gdb  # noqa: E402
 
+DEFEND_LABEL = [None]           # the command name box showing Defend (learned on the first row)
 HEADLESS = False                # --backend headless: libmgba 0.10.5, one `run 1` per game frame
 
 # struct offsets (games/tbs/include; see the module docstring)
@@ -167,25 +168,25 @@ def portrait(img):
 def defend_all(s, log, shots=None):
     """At the round's first menu: Fight, then Defend for each member."""
     if HEADLESS:
-        # Game time is exact, so the menu needs no pixel feedback: a fixed sequence, and a picture of the
-        # command row after each member as evidence (re-pressing A on an unchanged portrait, which the slow
-        # Qt window needed, selects Attack for the next member at full speed).
+        # Defend is always the last icon, but the row's length varies (Summon only while a Djinni is on
+        # standby, Djinn only when enough are set) and the row remembers its last choice, so no fixed count of
+        # presses is right. On the battle's first row the cursor is on Attack: one LEFT wraps to Defend, and the
+        # name box's picture there becomes the Defend template; later rows press LEFT until the name box shows it.
         s.press('A', 1.0)
         for member in range(4):
-            moves, tries = 0, []
-            for _ in range(COMMAND_DEFEND):
-                before = label(s.frame())
-                for n, (hold, wait) in enumerate(((0.12, 0.3), (0.25, 0.5), (0.5, 0.8), (0.12, 1.5), (0.8, 1.0))):
-                    s.press('RIGHT', wait, hold=hold)
-                    if label(s.frame()) != before:
-                        moves += 1; tries.append(n + 1); break
-                else:
-                    tries.append(None)
+            presses = 0
+            if DEFEND_LABEL[0] is None:
+                s.press('LEFT', 0.4); presses = 1
+                DEFEND_LABEL[0] = label(s.frame())
+            else:
+                while label(s.frame()) != DEFEND_LABEL[0]:
+                    if presses >= 7:
+                        if shots is not None: s.frame(shots / f'member{member}-lost.png')
+                        raise SystemExit(f'member {member}: the name box never showed Defend; see {shots}')
+                    s.press('LEFT', 0.4); presses += 1
             if shots is not None: s.frame(shots / f'member{member}-defend.png')
-            log.append(f'member {member}: command label moved {moves} of {COMMAND_DEFEND} times (tries {tries})')
-            if moves != COMMAND_DEFEND:
-                raise SystemExit(f'member {member}: the command cursor did not reach Defend (tries {tries}); see {shots}')
             s.press('A', 1.0)
+            log.append(f'member {member}: Defend after {presses} LEFT')
         return
     s.press('A', 0.9)
     for member in range(4):
