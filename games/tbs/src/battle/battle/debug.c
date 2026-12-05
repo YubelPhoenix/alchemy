@@ -245,11 +245,42 @@ void DebugBattle_ViewMessages(void) {
 /// FLAG_DEBUG_BATTLE and, as chosen, FLAG_AUTO_BATTLE, FLAG_LINK_BATTLE and
 /// FLAG_DJINN_LESSON, and resets the task table, heap and VRAM cache
 /// before each battle.
+#ifdef ASHFALL_DIAG_BATTLE
+/// The formation the diagnostic ROM fights; the build chooses it with
+/// -DASHFALL_DIAG_ENCOUNTER=n (392 Aja, 393 the campaign Heart).
+#ifndef ASHFALL_DIAG_ENCOUNTER
+#define ASHFALL_DIAG_ENCOUNTER 392
+#endif
+
+/// Diagnostic ROM only: fights ASHFALL_DIAG_ENCOUNTER again and again with
+/// debug preset 0 (Isaac, Garet, Ivan and Mia at level 35), commands chosen
+/// by hand. No key timing at power-on.
+static void DebugBattle_RunAshfallDiagnostic(void) {
+  for (;;) {
+    SaveBlock_InitializeDefaultsFar();
+    Window_LoadGraphics();
+    DebugText_Clear();
+    Task_ResetAll();
+    InitHeap();
+    VramCache_Reset();
+    GameFlag_ClearFar(FLAG_CHILDHOOD);
+    DebugParty_LoadPreset(0);
+    gSaveBlock.special = (s32)&ResourceId_SuhallaGateBackdrop;
+    GameFlag_SetFar(FLAG_DEBUG_BATTLE);
+    Battle_Run(ASHFALL_DIAG_ENCOUNTER);
+  }
+}
+#endif
+
 void DebugBattle_RunMenu(void) {
   s32 startModeSet = 0;
   s32 encounter;
   s32 preset;
   s32 loadedPreset;
+
+#ifdef ASHFALL_DIAG_BATTLE
+  DebugBattle_RunAshfallDiagnostic();
+#endif
 
   SaveBlock_InitializeDefaultsFar();
 restart:

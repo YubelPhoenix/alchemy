@@ -4,6 +4,9 @@
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
+#ifdef ASHFALL_DIAG_BATTLE
+#include "heart_campaign.h"
+#endif
 
 /// An enemy's memory of its action choice, kept in Unit.aiActionIndex (0 in
 /// every row of enemies.c, so it starts cleared). Only
@@ -163,6 +166,18 @@ select_again:
   if (retry != 0 && punish == 0)
     selection = BossAI_ChooseSlot(unit, selection, failedChoices == 0);
 
+#ifdef ASHFALL_DIAG_BATTLE
+  // Diagnostic ROM only: Aja walks her eight places in order, one a turn, so
+  // a capture sees every technique; the campaign Heart uses her plain attack
+  // (place 3), the motion reference.
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
+    selection = selectionMemory->selection & 7;
+    if (retry != 0)
+      selectionMemory->selection = selection + 1;
+  } else if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN) {
+    selection = 3;
+  }
+#endif
   // A place marked for an item: use the first item held, if any. Once an
   // item is refused, later picks take the place's ability instead.
   useItem = (*itemActionMask >> selection) & 1;
