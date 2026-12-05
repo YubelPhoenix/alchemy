@@ -69880,3 +69880,31 @@ msgstr "Found a Vial.{end_wait}"
 msgctxt "MsgWeyardAqueductName"
 msgid "12468"
 msgstr "Sunken Aqueduct"
+
+msgctxt "MsgFabDemoYardKeeper"
+msgid "12469"
+msgstr "A test clearing. The\ncottage door leads inside\nand back out again.{end_wait}"
+
+msgctxt "MsgFabDemoCottageKeeper"
+msgid "12470"
+msgstr "Nothing here is canon.\nThis room exists to\ntest the Map Factory.{end_wait}"
+
+msgctxt "MsgFabDemoGiftOffer"
+msgid "12471"
+msgstr "Would you take a\nherb for the road?\nIt is only a test.{end_now}"
+
+msgctxt "MsgFabDemoGiftAccepted"
+msgid "12472"
+msgstr "There. It will still be\nyours after you save.{end_wait}"
+
+msgctxt "MsgFabDemoGiftDeclined"
+msgid "12473"
+msgstr "Very well.{end_wait}"
+
+msgctxt "MsgFabDemoGiftBagFull"
+msgid "12474"
+msgstr "Your bag is full.{end_wait}"
+
+msgctxt "MsgFabDemoGiftAfter"
+msgid "12475"
+msgstr "You already have\nthe test herb.{end_wait}"

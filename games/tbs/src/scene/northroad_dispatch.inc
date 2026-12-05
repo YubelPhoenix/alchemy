@@ -20,6 +20,8 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
     if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeEntrances;
     if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadStorehouseEntrances;
     if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadFabDemoYard)) return sNorthroadFabDemoYardEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadFabDemoCottage)) return sNorthroadFabDemoCottageEntrances;
     return sNorthroadFallbackEntrance;
 }
 const u32 *Scene_GetExits(void) {
@@ -27,6 +29,8 @@ const u32 *Scene_GetExits(void) {
     if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeExits;
     if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadStorehouseExits;
     if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeExits;
+    if (NORTHROAD_SCENE_IS(NorthroadFabDemoYard)) return sNorthroadFabDemoYardExits;
+    if (NORTHROAD_SCENE_IS(NorthroadFabDemoCottage)) return sNorthroadFabDemoCottageExits;
     return sNorthroadFallbackExits;
 }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
@@ -34,6 +38,8 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
     if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeActors;
     if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadStorehouseActors;
     if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeActors;
+    if (NORTHROAD_SCENE_IS(NorthroadFabDemoYard)) return sNorthroadFabDemoYardActors;
+    if (NORTHROAD_SCENE_IS(NorthroadFabDemoCottage)) return sNorthroadFabDemoCottageActors;
     return sNorthroadNoActors;
 }
 const struct Trigger *Scene_GetTriggers(void) {
@@ -41,6 +47,8 @@ const struct Trigger *Scene_GetTriggers(void) {
     if (NORTHROAD_SCENE_IS(NorthroadRefuge)) return sNorthroadRefugeTriggers;
     if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) return sNorthroadStorehouseTriggers;
     if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadFabDemoYard)) return sNorthroadFabDemoYardTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadFabDemoCottage)) return sNorthroadFabDemoCottageTriggers;
     return sNorthroadNoTriggers;
 }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

@@ -108,3 +108,44 @@ static struct Trigger sNorthroadHomeTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgNorthroadWoodkeeperMind) },
     { TRIGGERS_END },
 };
+
+/* NorthroadFabDemoYard (scene_gen fab_demo: Map Factory map row 238) */
+static struct SceneEntrance sNorthroadFabDemoYardEntrances[] = {
+{ 1, CONDITION_ALWAYS, 168, 0, 152, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadFabDemoYardExits[] = {
+SCENE_EXITS(NorthroadFabDemoYard),
+SCENE_EXIT(1, NorthroadFabDemoCottage, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadFabDemoYardActors[] = {
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), PIXELS(0), PIXELS(200), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadFabDemoYardTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgFabDemoYardKeeper) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadFabDemoCottage (scene_gen fab_demo: Map Factory map row 239) */
+static struct SceneEntrance sNorthroadFabDemoCottageEntrances[] = {
+{ 1, CONDITION_ALWAYS, 88, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadFabDemoCottageExits[] = {
+SCENE_EXITS(NorthroadFabDemoCottage),
+SCENE_EXIT(1, NorthroadFabDemoYard, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadFabDemoCottageActors[] = {
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(136), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadFabDemoCottageTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestFabDemoGift_TalkCottageKeeper) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgFabDemoCottageKeeper) },
+    { TRIGGERS_END },
+};

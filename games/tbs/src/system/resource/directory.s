@@ -548,6 +548,8 @@ Resource_DirectoryTable:
 	resource Tileset_AqueductGalleryPalette, Tileset_AqueductGalleryPalette
 	resource Field_AqueductRegulator, Field_AqueductRegulator
 	resource Tileset_AqueductRegulatorPalette, Tileset_AqueductRegulatorPalette
+	resource Field_FabDemoYard, Field_FabDemoYard
+	resource Field_FabDemoCottage, Field_FabDemoCottage
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

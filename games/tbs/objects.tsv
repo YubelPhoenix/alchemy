@@ -694,6 +694,8 @@ main	rom_tail_02	games/tbs/src/map/map_editor_blackmerehome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_blackmere_workshop/map
 main	rom_tail_02	games/tbs/src/map/map_editor_blackmere_familyhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_blackmere_clerkhome/map
+main	rom_tail_02	games/tbs/src/map/fab_demo_yard/map
+main	rom_tail_02	games/tbs/src/map/fab_demo_cottage/map
 main	rom_tail_03	games/tbs/src/graphics/sprite/sprites	.rodata.c
 main	rom_tail_03	games/tbs/src/field/atropos_aura_data	.rodata
 36f	text	games/tbs/src/menu/entry/title
