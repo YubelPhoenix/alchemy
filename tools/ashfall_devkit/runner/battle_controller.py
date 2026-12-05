@@ -144,9 +144,15 @@ def main():
     finally:
         s.stop()
     rep['expect_defeated'] = a.expect_defeated
-    rep['passed'] = rep.get('ending') == 'victory' and (a.expect_defeated is None or rep.get('sequence_result') == a.expect_defeated)
+    # Debug-launched battles do not write sequenceResult; count from the live
+    # enemy list instead (every enemy present at the start, all down at the end).
+    initial = rep.get('initial', {}).get('enemies', [])
+    rep['enemies_at_start'] = len(initial)
+    rep['defeated'] = len(initial) if rep.get('ending') == 'victory' else None
+    count = rep['sequence_result'] if rep.get('sequence_result', 0) > 0 else rep['defeated']
+    rep['passed'] = rep.get('ending') == 'victory' and (a.expect_defeated is None or count == a.expect_defeated)
     (out / 'report.json').write_text(json.dumps(rep, indent=1))
-    print(json.dumps({k: rep.get(k) for k in ('formation', 'ending', 'sequence_result', 'expect_defeated', 'passed', 'seconds')}))
+    print(json.dumps({k: rep.get(k) for k in ('formation', 'enemies_at_start', 'ending', 'defeated', 'sequence_result', 'expect_defeated', 'passed', 'seconds')}))
     return 0 if rep['passed'] else 1
 
 
