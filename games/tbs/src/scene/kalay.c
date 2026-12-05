@@ -1005,22 +1005,27 @@ static void Kalay_DeliverSurveyReport(void) {
 
 /* A separate report about the guardian, independent of the lower drain.
  * Retain the soldier's established conversation before the new follow-up. */
+/* Both members of the Kalay watch can relay the news. Keep the town
+ * conversation and the tunnel inquiry independent of the shared report. */
+static void Kalay_RelaySurveyGuardian(s32 guard) {
+  if (!GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) return;
+  if (GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
+    Kalay_PairSay(GameFlag_Get(FLAG_SURVEY_CREW_TOOLS_RETURNED) ?
+        MsgWeyardSurveyCrewClosed : MsgSurveyGuardianRepeat, guard);
+  } else {
+    Kalay_PairSay(GameFlag_Get(FLAG_SURVEY_ANCIENT_WARNING_READ) ?
+        MsgSurveyGuardianIsaac : MsgSurveyGuardianDirectReport, ACTOR_PARTY_LEADER);
+    Kalay_PairSay(MsgSurveyGuardianSoldier, guard);
+    GameFlag_Set(FLAG_SURVEY_GUARDIAN_REPORTED);
+  }
+}
+
 static void Kalay_ReportSurveyGuardian(void) {
   Event_Start();
   Kalay_PairSay(GameFlag_Get(FLAG_WEYARD_SURVEY_REPORT_DELIVERED) ?
       MsgWeyardKalaySurveyPatrol : MsgKalaySoldiersProtectPeace,
       ACTOR_SOLDIER_PROTECTING_THE_PEACE);
-  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) {
-    if (GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
-      Kalay_PairSay(GameFlag_Get(FLAG_SURVEY_CREW_TOOLS_RETURNED) ?
-          MsgWeyardSurveyCrewClosed : MsgSurveyGuardianRepeat,
-          ACTOR_SOLDIER_PROTECTING_THE_PEACE);
-    } else {
-      Kalay_PairSay(MsgSurveyGuardianIsaac, ACTOR_PARTY_LEADER);
-      Kalay_PairSay(MsgSurveyGuardianSoldier, ACTOR_SOLDIER_PROTECTING_THE_PEACE);
-      GameFlag_Set(FLAG_SURVEY_GUARDIAN_REPORTED);
-    }
-  }
+  Kalay_RelaySurveyGuardian(ACTOR_SOLDIER_PROTECTING_THE_PEACE);
   Event_End();
 }
 
@@ -1203,6 +1208,15 @@ static void Kalay_AskAboutCaveAccess(void) {
 
   leader = Actor_GetById(ACTOR_PARTY_LEADER);
   relativeFacing = (leader->facing + 0xfffff000) << 16;
+  /* Returning explorers can report directly to the watch at the tunnel.
+   * Do not intercept ordinary cave access or the separate written report. */
+  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN) &&
+      !GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
+    Event_Start();
+    Kalay_RelaySurveyGuardian(ACTOR_TUNNEL_GUARD);
+    Event_End();
+    return;
+  }
   if (relativeFacing > 0x60000000) {
     Event_Start();
     Actor_LinkPair(ACTOR_PARTY_LEADER, ACTOR_TUNNEL_GUARD, 0);
