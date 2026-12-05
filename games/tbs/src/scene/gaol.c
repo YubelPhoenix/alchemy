@@ -252,14 +252,40 @@ static const struct SceneEntrance ossuaryVaultEntrances[]={
  {1,CONDITION_ALWAYS,104,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 ossuaryGalleryExits[]={SCENE_EXITS(OssuaryGallery),SCENE_EXIT(1,OssuaryVault,1),SCENE_EXITS_END};
 static const u32 ossuaryVaultExits[]={SCENE_EXITS(OssuaryVault),SCENE_EXIT(1,OssuaryGallery,2),SCENE_EXITS_END};
-static const struct Trigger ossuaryPreviewTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGERS_END}};
+static void OssuaryWest(void) { Read(FLAG_OSSUARY_WEST_READ,MsgWeyardOssuaryWest); }
+static void OssuaryEast(void) { Read(FLAG_OSSUARY_EAST_READ,MsgWeyardOssuaryEast); }
+static void OssuaryMemorial(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_OSSUARY_OFFERING_TAKEN)) {
+   FieldMessage_Show(MsgWeyardOssuaryRepeat,1);
+ } else if (!GameFlag_Get(FLAG_OSSUARY_WEST_READ) || !GameFlag_Get(FLAG_OSSUARY_EAST_READ)) {
+   FieldMessage_Show(MsgWeyardOssuaryNeed,1);
+ } else {
+   FieldMessage_Show(MsgWeyardOssuaryMemory,1);
+   if (PartyInventory_Add(ITEM_WATER_OF_LIFE)==-1) FieldMessage_Show(MsgWeyardOssuaryFull,1);
+   else {
+     GameFlag_Set(FLAG_OSSUARY_OFFERING_TAKEN);
+     FieldMessage_Show(MsgWeyardOssuaryReward,1);
+   }
+ }
+ Event_End();
+}
+static const struct Trigger ossuaryGalleryTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(OssuaryWest)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(OssuaryEast)},
+ {TRIGGERS_END}};
+static const struct Trigger ossuaryVaultTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(OssuaryMemorial)},
+ {TRIGGERS_END}};
 static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
 static const struct Trigger noTriggers[]={{TRIGGERS_END}};
 static const u32 noExits[]={SCENE_EXITS_END};
 const struct SceneEntrance *Scene_GetEntrances(void){return GAOL_IS(OssuaryGallery)?ossuaryGalleryEntrances:GAOL_IS(OssuaryVault)?ossuaryVaultEntrances:GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
 const u32 *Scene_GetExits(void){if(GAOL_IS(OssuaryGallery))return ossuaryGalleryExits;if(GAOL_IS(OssuaryVault))return ossuaryVaultExits;if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
 const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
-const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(OssuaryGallery)||GAOL_IS(OssuaryVault))return ossuaryPreviewTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
+const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);

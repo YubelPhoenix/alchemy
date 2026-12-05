@@ -1179,6 +1179,21 @@
    "name": "FLAG_LAMAKAN_SENTINEL_CLEARED",
    "owner": "Lamakan guardian victory",
    "state": "registered"
+  },
+  "0xad0": {
+   "name": "FLAG_OSSUARY_WEST_READ",
+   "owner": "Ossuary isolated preview: western burial inscription read",
+   "state": "registered"
+  },
+  "0xad1": {
+   "name": "FLAG_OSSUARY_EAST_READ",
+   "owner": "Ossuary isolated preview: eastern burial inscription read",
+   "state": "registered"
+  },
+  "0xad2": {
+   "name": "FLAG_OSSUARY_OFFERING_TAKEN",
+   "owner": "Ossuary isolated preview: memorial reward collected",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
