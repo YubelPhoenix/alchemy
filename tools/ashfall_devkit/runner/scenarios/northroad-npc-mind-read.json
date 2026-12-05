@@ -1,0 +1,327 @@
+{
+ "name": "Northroad Waystation: every exterior NPC talks and answers Mind Read",
+ "note": "Pass 398. DIAGNOSTIC start (patched save: scene/position/flags), ordinary key input afterwards, collision-aware walks; not natural campaign acceptance.",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadWaystation",
+  "entrance": 1,
+  "xz": [
+   216,
+   392
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2"
+  ],
+  "shortcut_l": "0x88d"
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadWaystation",
+    "dialogue": "closed"
+   }
+  },
+  {
+   "walk_to": [
+    152,
+    224
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60
+  },
+  {
+   "press": "UP",
+   "hold": 0.08,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.2
+  },
+  {
+   "expect": {
+    "dialogue": "open",
+    "talk_actor": 8
+   },
+   "label": "caretaker talks"
+  },
+  {
+   "shot": "caretaker-talk"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "press": "L",
+   "hold": 0.3,
+   "wait": 3.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "caretaker: Mind Read shows a thought"
+  },
+  {
+   "shot": "caretaker-mind"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "walk_to": [
+    376,
+    272
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60
+  },
+  {
+   "press": "UP",
+   "hold": 0.08,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.2
+  },
+  {
+   "expect": {
+    "dialogue": "open",
+    "talk_actor": 9
+   },
+   "label": "supply keeper talks"
+  },
+  {
+   "shot": "supply-keeper-talk"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "press": "L",
+   "hold": 0.3,
+   "wait": 3.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "supply keeper: Mind Read shows a thought"
+  },
+  {
+   "shot": "supply-keeper-mind"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "walk_to": [
+    360,
+    352
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60
+  },
+  {
+   "press": "UP",
+   "hold": 0.08,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.2
+  },
+  {
+   "expect": {
+    "dialogue": "open",
+    "talk_actor": 10
+   },
+   "label": "traveler talks"
+  },
+  {
+   "shot": "traveler-talk"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "press": "L",
+   "hold": 0.3,
+   "wait": 3.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "traveler: Mind Read shows a thought"
+  },
+  {
+   "shot": "traveler-mind"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "walk_to": [
+    248,
+    384
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60
+  },
+  {
+   "press": "UP",
+   "hold": 0.08,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.2
+  },
+  {
+   "expect": {
+    "dialogue": "open",
+    "talk_actor": 11
+   },
+   "label": "watcher talks"
+  },
+  {
+   "shot": "watcher-talk"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "press": "L",
+   "hold": 0.3,
+   "wait": 3.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "watcher: Mind Read shows a thought"
+  },
+  {
+   "shot": "watcher-mind"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "walk_to": [
+    184,
+    320
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60
+  },
+  {
+   "press": "UP",
+   "hold": 0.08,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.2
+  },
+  {
+   "expect": {
+    "dialogue": "open",
+    "talk_actor": 12
+   },
+   "label": "resident talks"
+  },
+  {
+   "shot": "resident-talk"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "press": "L",
+   "hold": 0.3,
+   "wait": 3.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "resident: Mind Read shows a thought"
+  },
+  {
+   "shot": "resident-mind"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  }
+ ]
+}

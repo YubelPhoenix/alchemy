@@ -14,8 +14,16 @@ def _modules():
     return core, sim
 
 def load(label):
+    """A map by its row label or by its folder under games/tbs/src/map (labels need not match folders)."""
     core, _ = _modules()
-    if label not in _MAPS: _MAPS[label] = core.Map(str(ROOT), label)
+    if label not in _MAPS:
+        try: _MAPS[label] = core.Map(str(ROOT), label)
+        except SystemExit:
+            sys.path.insert(0, str(ROOT / 'tools/qa/map_graphics')); import viewer
+            P = viewer.Project(str(ROOT)); folder = label.rstrip('/')
+            hits = [r[0] for r in P.rows if r[0] in P.headers and Path(P.headers[r[0]][0]).parent.name == Path(folder).name]
+            if not hits: raise ValueError(f'no map row for {label!r} (neither a label nor a map folder)')
+            _MAPS[label] = core.Map(str(ROOT), hits[0])
     return _MAPS[label]
 
 def cell_pixel(m, cell, layer=0):

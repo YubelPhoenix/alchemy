@@ -1,0 +1,242 @@
+{
+ "name": "Northroad Waystation: every door both ways and the world map out and back",
+ "note": "Pass 398. DIAGNOSTIC start (patched save: scene/position/flags), ordinary key input afterwards, collision-aware walks; not natural campaign acceptance.",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadWaystation",
+  "entrance": 1,
+  "xz": [
+   216,
+   392
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2"
+  ]
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadWaystation",
+    "near": [
+     216,
+     392,
+     8
+    ],
+    "dialogue": "closed"
+   },
+   "label": "exterior arrival point (entrance 1)"
+  },
+  {
+   "walk_to": [
+    136,
+    184
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60,
+   "expect_scene": "SceneId_NorthroadWaystation"
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadRefuge",
+    "near": [
+     152,
+     216,
+     10
+    ]
+   },
+   "label": "door 2 leads in at the interior entrance"
+  },
+  {
+   "shot": "door2-inside"
+  },
+  {
+   "walk_to": [
+    152,
+    248
+   ],
+   "map": "map_editor_northroadrefuge",
+   "tol": 5,
+   "budget": 30,
+   "expect_scene": "SceneId_NorthroadWaystation"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadWaystation",
+    "near": [
+     136,
+     184,
+     12
+    ]
+   },
+   "label": "interior exit returns to exterior entrance 2"
+  },
+  {
+   "shot": "door2-back"
+  },
+  {
+   "walk_to": [
+    376,
+    200
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60,
+   "expect_scene": "SceneId_NorthroadWaystation"
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadStorehouse",
+    "near": [
+     136,
+     184,
+     10
+    ]
+   },
+   "label": "door 3 leads in at the interior entrance"
+  },
+  {
+   "shot": "door3-inside"
+  },
+  {
+   "walk_to": [
+    136,
+    216
+   ],
+   "map": "map_editor_northroadstorehouse",
+   "tol": 5,
+   "budget": 30,
+   "expect_scene": "SceneId_NorthroadWaystation"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadWaystation",
+    "near": [
+     376,
+     200,
+     12
+    ]
+   },
+   "label": "interior exit returns to exterior entrance 3"
+  },
+  {
+   "shot": "door3-back"
+  },
+  {
+   "walk_to": [
+    120,
+    360
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60,
+   "expect_scene": "SceneId_NorthroadWaystation"
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadHome",
+    "near": [
+     136,
+     184,
+     10
+    ]
+   },
+   "label": "door 4 leads in at the interior entrance"
+  },
+  {
+   "shot": "door4-inside"
+  },
+  {
+   "walk_to": [
+    136,
+    216
+   ],
+   "map": "map_editor_northroadhome",
+   "tol": 5,
+   "budget": 30,
+   "expect_scene": "SceneId_NorthroadWaystation"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadWaystation",
+    "near": [
+     120,
+     360,
+     12
+    ]
+   },
+   "label": "interior exit returns to exterior entrance 4"
+  },
+  {
+   "shot": "door4-back"
+  },
+  {
+   "walk_to": [
+    216,
+    392
+   ],
+   "map": "map_editor_northroadwaystation",
+   "tol": 5,
+   "budget": 60
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 3.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_WorldMap"
+   },
+   "label": "exterior exit 1 leads to the world map"
+  },
+  {
+   "shot": "world-map-outside-northroad"
+  },
+  {
+   "press": "UP",
+   "hold": 0.4,
+   "wait": 3.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadWaystation",
+    "near": [
+     216,
+     392,
+     12
+    ]
+   },
+   "label": "stepping onto the Northroad icon re-enters at entrance 1"
+  },
+  {
+   "shot": "world-map-reentry"
+  }
+ ]
+}
