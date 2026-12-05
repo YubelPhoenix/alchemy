@@ -56,6 +56,20 @@ jobs:
       - name: Collision toolkit regression tests (static; includes the deliberate Alderwatch ALD-001 reproduction)
         run: |
           python3 tools/qa/collision/tests/test_collision.py
+      - name: Fetch GNU sources with mirror fallback
+        # ftp.gnu.org alone has stalled whole runs. Fill in the two archives the
+        # bootstrap downloads, checked against the SHA-256 the build pins.
+        run: |
+          fetch() {  # path sha256 gnu-path
+            mkdir -p "$(dirname "$1")"
+            for m in https://ftp.gnu.org/gnu https://ftpmirror.gnu.org/gnu https://mirrors.kernel.org/gnu https://mirror.csclub.uwaterloo.ca/gnu; do
+              curl -fsSL --connect-timeout 20 --max-time 300 --retry 2 -o "$1.part" "$m/$3" &&
+                echo "$2  $1.part" | sha256sum -c - && mv "$1.part" "$1" && return 0
+            done
+            return 1
+          }
+          fetch alchemy-gcc/arm/sources/gcc-2.95.2.tar.gz "$(sed -n 's/^SHA256 := //p' alchemy-gcc/arm/Makefile)" gcc/gcc-2.95.2.tar.gz
+          fetch tools/out/toolchain/binutils-2.10.tar.gz "$(sed -n 's/^GAS_SHA256 := //p' Makefile)" binutils/binutils-2.10.tar.gz
       - name: Compile existing source and approved graphics
         run: |
           make bootstrap CARGO=false
