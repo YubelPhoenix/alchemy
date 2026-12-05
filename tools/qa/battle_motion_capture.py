@@ -157,8 +157,16 @@ def menu_up(img):
 
 
 def label(img):
-    """The command name box beside the icons ("Attack", ...): changes when the cursor moves."""
-    return img.crop((176, 136, 240, 156)).tobytes()
+    """The text inside the command name box ("Attack", ...). Inside the box only: the selected icon to its
+    left pulses, so a crop that touches it differs from frame to frame."""
+    return img.convert('RGB').crop((184, 141, 236, 153)).tobytes()
+
+
+def same_label(a, b):
+    """Equal but for a few pixels (at most 2% of the text box differ)."""
+    if a is None or b is None or len(a) != len(b): return False
+    diff = sum(1 for i in range(0, len(a), 3) if a[i:i + 3] != b[i:i + 3])
+    return diff <= len(a) // 3 // 50
 
 
 def portrait(img):
@@ -179,7 +187,7 @@ def defend_all(s, log, shots=None):
                 s.press('LEFT', 0.4); presses = 1
                 DEFEND_LABEL[0] = label(s.frame())
             else:
-                while label(s.frame()) != DEFEND_LABEL[0]:
+                while not same_label(label(s.frame()), DEFEND_LABEL[0]):
                     if presses >= 7:
                         if shots is not None: s.frame(shots / f'member{member}-lost.png')
                         raise SystemExit(f'member {member}: the name box never showed Defend; see {shots}')
