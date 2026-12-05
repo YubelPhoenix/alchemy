@@ -28,8 +28,27 @@ int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(answer=0;answer<2;ans
 ''')
  def test_guard_after_crew_and_without_warning(self):
   t=(SC/'kalay.c').read_text();self.assertIn('IF_FLAG_SET(FLAG_SURVEY_GOLEM_BEATEN), EVENT(Kalay_ReportSurveyGuardian)',t)
-  code=section('kalay.c','static void Kalay_ReportSurveyGuardian(void) {','static void Kalay_SurveyGuardFollowup(void) {')
+  code=section('kalay.c','static void Kalay_RelaySurveyGuardian(s32 guard) {','static void Kalay_SurveyGuardFollowup(void) {')
   self.assertIn('FLAG_SURVEY_CREW_TOOLS_RETURNED',code);self.assertIn('MsgWeyardSurveyCrewClosed',code)
+ def test_survey_guard_shared_report(self):
+  code=section('kalay.c','static void Kalay_RelaySurveyGuardian(s32 guard) {','static void Kalay_ReportSurveyGuardian(void) {')
+  run_c('''#include <assert.h>
+typedef int s32;
+enum{FLAG_SURVEY_GOLEM_BEATEN,FLAG_SURVEY_GUARDIAN_REPORTED,FLAG_SURVEY_CREW_TOOLS_RETURNED,FLAG_SURVEY_ANCIENT_WARNING_READ,MsgWeyardSurveyCrewClosed,MsgSurveyGuardianRepeat,MsgSurveyGuardianIsaac,MsgSurveyGuardianDirectReport,MsgSurveyGuardianSoldier,ACTOR_PARTY_LEADER};
+static int f[4], count, messages[4], actors[4];
+static int GameFlag_Get(int flag){return f[flag];}
+static void GameFlag_Set(int flag){f[flag]=1;}
+static void Kalay_PairSay(int msg,int actor){messages[count]=msg;actors[count++]=actor;}
+'''+code+'''
+int main(void){for(int won=0;won<2;won++)for(int warning=0;warning<2;warning++){
+ f[0]=won;f[1]=0;f[2]=0;f[3]=warning;count=0;Kalay_RelaySurveyGuardian(20);
+ assert(f[1]==won&&count==2*won);
+ if(won){assert(messages[0]==(warning?MsgSurveyGuardianIsaac:MsgSurveyGuardianDirectReport)&&actors[0]==ACTOR_PARTY_LEADER&&messages[1]==MsgSurveyGuardianSoldier&&actors[1]==20);
+ count=0;Kalay_RelaySurveyGuardian(21);assert(count==1&&messages[0]==MsgSurveyGuardianRepeat&&actors[0]==21);
+ f[2]=1;count=0;Kalay_RelaySurveyGuardian(20);assert(count==1&&messages[0]==MsgWeyardSurveyCrewClosed);}
+}return 0;}
+''')
+  t=(SC/'kalay.c').read_text();self.assertIn('Kalay_RelaySurveyGuardian(ACTOR_TUNNEL_GUARD);',t);self.assertIn('Kalay_RelaySurveyGuardian(ACTOR_SOLDIER_PROTECTING_THE_PEACE);',t)
  def test_kegare_coda_witness_only(self):
   code=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {\n    Event_SetMessageId(MsgWeyardKegareAfterIsaac);','  Event_End();')
   run_c('''#include <assert.h>
