@@ -1,0 +1,39 @@
+{
+ "version": 1,
+ "created": "2026-12-05T10:49:34-0700",
+ "branch": "dev/pass-373-aja-motion",
+ "base": "244534d91387867b872a4608905f13e1e4a047cb",
+ "upstream": null,
+ "unpushed_commits": [
+  "(no upstream)"
+ ],
+ "remote_tips": {
+  "origin": "5508cb3c1c23a34a50cf2d2029034721611e309d",
+  "origin/ci-fixtures": "9d77717c15ff4bb9a69350b8a8fd6533c7ec388c",
+  "origin/dev/aja-motion-repair": "79986762e41e2ce445f60ac992b07036cbc90832",
+  "origin/dev/pass-328-tools": "489b02085d793ee0d02fb2be0b2a4aeb18d4bd6a",
+  "origin/dev/pass-371-integration": "7a9e6ef38f349961ecba28a965228b3d8b20661a",
+  "origin/evidence/dev/aja-motion-repair": "23a15b95802650280c457aeab57921e742e7d6c7",
+  "origin/evidence/dev/pass-371-integration": "90fd0e6d671b6ffbd73c745c0ee28d97c18bc4dc",
+  "origin/main": "5508cb3c1c23a34a50cf2d2029034721611e309d"
+ },
+ "evidence_branches": {
+  "origin/evidence/dev/aja-motion-repair": "23a15b95802650280c457aeab57921e742e7d6c7",
+  "origin/evidence/dev/pass-371-integration": "90fd0e6d671b6ffbd73c745c0ee28d97c18bc4dc"
+ },
+ "changed": [],
+ "deleted": [],
+ "skipped": [],
+ "tools": {
+  "tools/out/ags-graphics": "245727f2dadba8f44880ec54d7fd1dec9a17c0c4f444eaa3352950c002e88301",
+  "tools/ashfall_devkit/runner/headless/out/mgba_host": "9409c98ca5fcbbbf5ee12f0682966b3080cc988d36cf3b8dee709c127ba12671"
+ },
+ "builds": {},
+ "submodules": [
+  "-6cc8aaf040708a3c4cbb262f9fda9521107a15fc alchemy-devtools",
+  "-9bc4e65a2540ef4717ca4c11fb34279023673ab9 alchemy-gcc"
+ ],
+ "python": "3.13.18",
+ "note": "Next: Aja capture must keep stepping through the waiting damage message until she is back on her anchor; then align her approach with Heart's in games/tbs/src/battle/battle/motion.c.",
+ "restore": "python3 tools/qa/workspace_checkpoint.py restore checkpoint/dev/pass-373-aja-motion --fetch"
+}
