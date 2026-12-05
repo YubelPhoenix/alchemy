@@ -69017,15 +69017,15 @@ msgstr "The board lists cargo\nand supplies for the ship.{end_wait}"
 
 msgctxt "MsgWeyardNorthroadWoodRequest"
 msgid "12253"
-msgstr "I split a load of wood.\nMy knees will not take\nanother trip to the inn.{end_wait}"
+msgstr "I split a load of wood.\nMy knees will not take\nanother trip to the refuge.{end_wait}"
 
 msgctxt "MsgWeyardNorthroadWoodChoice"
 msgid "12254"
-msgstr "Will you carry it over?{end_wait}"
+msgstr "Will you carry it over?{end_now}"
 
 msgctxt "MsgWeyardNorthroadWoodReminder"
 msgid "12255"
-msgstr "Take the wood to the\nhearthkeeper at the inn.{end_wait}"
+msgstr "Take the wood to the\nhearthkeeper at the refuge.{end_wait}"
 
 msgctxt "MsgWeyardNorthroadWoodDelivery"
 msgid "12256"
@@ -69037,7 +69037,7 @@ msgstr "The fire is still going.\nThank you for the help.{end_wait}"
 
 msgctxt "MsgWeyardNorthroadWoodFull"
 msgid "12258"
-msgstr "Take this Nut, but your\nbags look full.\nCome back when you can.{end_wait}"
+msgstr "I have a Nut for you,\nbut your bags are full.\nCome back when you can.{end_wait}"
 
 msgctxt "MsgWeyardNorthroadWoodReward"
 msgid "12259"

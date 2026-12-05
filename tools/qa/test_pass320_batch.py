@@ -17,7 +17,7 @@ int main(void){KalayTolbiDocks_ManifestLedger();assert(!f&&msg==MsgWeyardDockCar
 ''')
  def test_wood_delivery(self):
   code=section('northroad_winter.inc','static void Northroad_TalkWoodkeeper(void)','static const struct Trigger sNorthroadHomeDeliveryTriggers[]')
-  syms=sorted(set(re.findall(r'(?:FLAG_WEYARD_NORTHROAD_\w+|Msg\w+)',code)))
+  syms=sorted(set(re.findall(r'(?:FLAG_WEYARD_NORTHROAD_\w+|Msg\w+)',code)) | {'FLAG_WEYARD_NORTHROAD_DECIDED','FLAG_WEYARD_NORTHROAD_ROAD_PACKS'})
   run_c('''#include <assert.h>
 enum{ACTOR_FIRST_PLACED=8,ACTOR_PARTY_LEADER=0,ITEM_NUT=1};
 '''+ 'enum{'+','.join(syms)+'};\n'+'''
@@ -29,7 +29,18 @@ static int PartyInventory_Add(int i){assert(i==1);if(full)return -1;adds++;retur
 static void Event_SetMessageId(int m){msg=m;}static void Event_OpenMessage(int a,int v){assert(a==8&&!v);}
 static int Event_AskYesNoWithActorAnimation(int a,int v){assert(!a&&!v);return choice;}
 '''+code+'''
-int main(void){Northroad_TalkWoodkeeper();assert(msg==MsgNorthroadWoodkeeperTalk);Northroad_TalkHearthDelivery();assert(!f[FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED]);f[FLAG_WEYARD_NORTHROAD_DECIDED]=1;choice=1;Northroad_TalkWoodkeeper();assert(!f[FLAG_WEYARD_NORTHROAD_WOOD_ACCEPTED]);choice=0;Northroad_TalkWoodkeeper();assert(f[FLAG_WEYARD_NORTHROAD_WOOD_ACCEPTED]);Northroad_TalkHearthDelivery();assert(f[FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED]);full=1;Northroad_TalkWoodkeeper();assert(!adds&&!f[FLAG_WEYARD_NORTHROAD_WOOD_REWARDED]);full=0;Northroad_TalkWoodkeeper();assert(adds==1&&f[FLAG_WEYARD_NORTHROAD_WOOD_REWARDED]);Northroad_TalkWoodkeeper();assert(adds==1&&starts==ends);return 0;}
+int main(void){for(int decided=0;decided<2;decided++)for(int packs=0;packs<=decided;packs++){
+ for(int i=0;i<32;i++){f[i]=0;}full=adds=starts=ends=0;
+ f[FLAG_WEYARD_NORTHROAD_DECIDED]=decided;f[FLAG_WEYARD_NORTHROAD_ROAD_PACKS]=packs;
+ Northroad_TalkHearthDelivery();assert(!f[FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED]);
+ choice=1;Northroad_TalkWoodkeeper();assert(!f[FLAG_WEYARD_NORTHROAD_WOOD_ACCEPTED]);
+ choice=0;Northroad_TalkWoodkeeper();assert(f[FLAG_WEYARD_NORTHROAD_WOOD_ACCEPTED]);
+ Northroad_TalkHearthDelivery();assert(f[FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED]);
+ Northroad_TalkHearthDelivery();full=1;Northroad_TalkWoodkeeper();assert(!adds&&!f[FLAG_WEYARD_NORTHROAD_WOOD_REWARDED]);
+ full=0;Northroad_TalkWoodkeeper();assert(adds==1&&f[FLAG_WEYARD_NORTHROAD_WOOD_REWARDED]);
+ Northroad_TalkWoodkeeper();assert(adds==1&&starts==ends);
+ assert(f[FLAG_WEYARD_NORTHROAD_DECIDED]==decided&&f[FLAG_WEYARD_NORTHROAD_ROAD_PACKS]==packs);
+ }return 0;}
 ''')
  def test_alcove(self):
   code=section('survey_cavern.c','static void SurveyAncient_AlcoveReturn(void)','static void SurveyAncient_ReadWarning(void)')
