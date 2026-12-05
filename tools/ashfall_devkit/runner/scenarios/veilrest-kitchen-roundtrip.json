@@ -1,0 +1,74 @@
+{
+  "name": "veilrest-kitchen-roundtrip",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 5,
+    "xz": [
+      392,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xafa",
+      "0xafb",
+      "0xafc",
+      "0xafd"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "near": [
+          392,
+          184,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "exterior"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestKitchen",
+        "near": [
+          72,
+          232,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "near": [
+          392,
+          184,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

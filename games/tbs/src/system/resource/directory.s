@@ -556,6 +556,10 @@ Resource_DirectoryTable:
 	resource Tileset_VeilrestFamilyHomePalette, Tileset_VeilrestFamilyHomePalette
 	resource Field_VeilrestProvisioner, Field_VeilrestProvisioner
 	resource Tileset_VeilrestProvisionerPalette, Tileset_VeilrestProvisionerPalette
+	resource Field_VeilrestKitchen, Field_VeilrestKitchen
+	resource Tileset_VeilrestKitchenPalette, Tileset_VeilrestKitchenPalette
+	resource Field_VeilrestLodging, Field_VeilrestLodging
+	resource Tileset_VeilrestLodgingPalette, Tileset_VeilrestLodgingPalette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

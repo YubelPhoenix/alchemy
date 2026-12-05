@@ -69956,3 +69956,75 @@ msgstr "You helped the people\nin Altin. Did she see\nwhat that meant to you?{en
 msgctxt "MsgWeyardKegareRestoredAfterMia"
 msgid "12493"
 msgstr "I hope so.\nThey needed medicine,\nnot proof of who I am.{end_wait}"
+
+msgctxt "MsgWeyardGomaBridgeChoice"
+msgid "12494"
+msgstr "Fight the monsters now?{end_now}"
+
+msgctxt "MsgWeyardGomaBridgeRetreat"
+msgid "12495"
+msgstr "We should prepare first.\nThe path behind us is open.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestKitchenNeed"
+msgid "12496"
+msgstr "The travelers are thirsty.\nOur last clean bucket is\nin the southern guesthouse.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestWaterChoice"
+msgid "12497"
+msgstr "Fetch water for the\nkitchen?{end_now}"
+
+msgctxt "MsgWeyardVeilrestWaterDecline"
+msgid "12498"
+msgstr "I understand.\nThe road is long enough.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestBucketHint"
+msgid "12499"
+msgstr "Ask the southern host\nfor a clean bucket.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestWellHint"
+msgid "12500"
+msgstr "Draw water from the well\nin the middle of town.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestKitchenAfter"
+msgid "12501"
+msgstr "There is enough water\nfor the evening meal now.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestWaterThanks"
+msgid "12502"
+msgstr "Thank you. The host can\nprepare the guest beds now.\nYou are welcome to stay.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestLodgingReady"
+msgid "12503"
+msgstr "A bed and a clean blanket.\nSix coins for the party,\nif you would like to rest.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestLodgingNeed"
+msgid "12504"
+msgstr "I cannot open the beds\nuntil we have water.\nAsk the cook next door.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestBorrowBucket"
+msgid "12505"
+msgstr "Take this clean bucket.\nThe well is in the square.\nBring it to the cook.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestBringWater"
+msgid "12506"
+msgstr "Bring the full bucket\nto the kitchen.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestWellAfter"
+msgid "12507"
+msgstr "The well is full of\nclear water.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestWaterDrawn"
+msgid "12508"
+msgstr "Isaac drew a full bucket\nof clean water.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestWellEmpty"
+msgid "12509"
+msgstr "Clear water lies below.\nA clean bucket is needed.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestKitchenMind"
+msgid "12510"
+msgstr "I count bowls, not names.\nNo one leaves hungry.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestLodgingMind"
+msgid "12511"
+msgstr "I once slept in the rain.\nI will not turn them away.{end_wait}"

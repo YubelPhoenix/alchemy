@@ -1254,6 +1254,26 @@
    "name": "FLAG_VEILREST_ROAD_SUPPLIES",
    "owner": "Veilrest provisioner",
    "state": "registered"
+  },
+  "0xafa": {
+   "name": "FLAG_VEILREST_WATER_REQUEST",
+   "owner": "Veilrest communal water and refuge",
+   "state": "registered"
+  },
+  "0xafb": {
+   "name": "FLAG_VEILREST_BUCKET_BORROWED",
+   "owner": "Veilrest communal water and refuge",
+   "state": "registered"
+  },
+  "0xafc": {
+   "name": "FLAG_VEILREST_WATER_DRAWN",
+   "owner": "Veilrest communal water and refuge",
+   "state": "registered"
+  },
+  "0xafd": {
+   "name": "FLAG_VEILREST_WATER_DELIVERED",
+   "owner": "Veilrest communal water and refuge",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

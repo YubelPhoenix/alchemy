@@ -339,7 +339,7 @@ $(addprefix $(BUILD)/obj/,$(ARM_C:.c=.o)): $(BUILD)/obj/%.o: %.c
 # Appended editor-map objects need their generated assets even when an existing
 # build's dependency scan has not yet picked up the new object list.
 ifeq ($(GAME),tbs)
-ASHFALL_PASS361_MAPS := $(addprefix games/tbs/src/map/map_editor_,parishexterior parishhall veilrestexterior veilrestinfirmary parishreaderhome parishshelter parishmenderhome parishpantry veilrestfamilyhome veilrestprovisioner aqueductgallery aqueductregulator)
+ASHFALL_PASS361_MAPS := $(addprefix games/tbs/src/map/map_editor_,parishexterior parishhall veilrestexterior veilrestinfirmary parishreaderhome parishshelter parishmenderhome parishpantry veilrestfamilyhome veilrestprovisioner veilrestkitchen veilrestlodging aqueductgallery aqueductregulator)
 $(foreach d,$(ASHFALL_PASS361_MAPS),$(eval $(BUILD)/obj/$(d)/map.o: $(addprefix $(d)/,metatiles.delta1.lz shapes.table.lz map.grid.lz tileset_anims.script.lz blend.script.lz palette.gbapal.lz)))
 endif
 

@@ -141,6 +141,16 @@ static void GomaCaveBridge_Guard(void) {
   Event_Start();
   Event_SetMessageId(MsgWeyardGomaBridgeGuard);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardGomaBridgeChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardGomaBridgeRetreat);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 552, 312);
+    Event_End();
+    return;
+  }
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD, 0);

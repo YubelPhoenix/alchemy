@@ -1,0 +1,74 @@
+{
+  "name": "veilrest-lodging-roundtrip",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 6,
+    "xz": [
+      408,
+      360
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xafa",
+      "0xafb",
+      "0xafc",
+      "0xafd"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "near": [
+          408,
+          360,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "exterior"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestLodging",
+        "near": [
+          136,
+          248,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "near": [
+          408,
+          360,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

@@ -38,6 +38,8 @@ s32 Inn_RoomPrice(s32 innId) {
   /* Provisional flat contribution for the northern common refuge. */
   if (innId == INN_NORTHROAD_REFUGE)
     return 8;
+  if (innId == INN_VEILREST_REFUGE)
+    return 6;
   pricePerGuest = sInnPricesPerGuest[innId];
 
   for (memberIndex = 0; memberIndex < shop->partyMemberCount; memberIndex++) {
@@ -72,7 +74,7 @@ s32 Inn_CheckIn(s32 innId, s32 actorId) {
   state->resourceId =
       ((struct Sprite *)innkeeper->sprite)->entries[0]->animationId;
   innkeeperWindow = Portrait_OpenWindowFar(state->resourceId, 0, 0, 0);
-  if ((innId == 12 || innId == INN_NORTHROAD_REFUGE) && innkeeperWindow == 0)
+  if ((innId == 12 || innId == INN_NORTHROAD_REFUGE || innId == INN_VEILREST_REFUGE) && innkeeperWindow == 0)
     innkeeperWindow = Window_CreateFar(-5, 0, 5, 5, WINDOW_FLAG_INSTANT);
 
   roomPrice = Inn_RoomPrice(innId);
@@ -102,7 +104,7 @@ s32 Inn_CheckIn(s32 innId, s32 actorId) {
     state->resourceId =
         ((struct Sprite *)innkeeper->sprite)->entries[0]->animationId;
     innkeeperWindow = Portrait_OpenWindowFar(state->resourceId, 0, 0, 0);
-    if ((innId == 12 || innId == INN_NORTHROAD_REFUGE) && innkeeperWindow == 0)
+    if ((innId == 12 || innId == INN_NORTHROAD_REFUGE || innId == INN_VEILREST_REFUGE) && innkeeperWindow == 0)
       innkeeperWindow = Window_CreateFar(-5, 0, 5, 5, WINDOW_FLAG_INSTANT);
     Shop_ShowKeeperMessage(messageBase +
                            (INN_MESSAGE_REST_COMPLETE - INN_MESSAGE_WELCOME));

@@ -54,6 +54,8 @@ gScene_MusicRules:
 	scene_music Veilrest, -1, -1, 1
 	scene_music VeilrestFamilyHome, -1, -1, 1
 	scene_music VeilrestProvisioner, -1, -1, 1
+	scene_music VeilrestKitchen, -1, -1, 1
+	scene_music VeilrestLodging, -1, -1, 1
 	scene_music VeilrestInfirmary, -1, -1, 1
 	scene_music AqueductGallery, -1, -1, 18
 	scene_music AqueductRegulator, -1, -1, 18
@@ -208,6 +210,8 @@ gArea_NameRules:
 	scene_name Veilrest, -1, 9953
 	scene_name VeilrestFamilyHome, -1, 9953
 	scene_name VeilrestProvisioner, -1, 9953
+	scene_name VeilrestKitchen, -1, 9953
+	scene_name VeilrestLodging, -1, 9953
 	scene_name VeilrestInfirmary, -1, 9953
 	scene_name AqueductGallery, -1, 12468
 	scene_name AqueductRegulator, -1, 12468

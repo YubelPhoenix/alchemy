@@ -2,22 +2,22 @@
   "id": "veilrest",
   "name": "Veilrest",
   "group": "Settlements",
-  "tracker_known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed",
-  "tracker_next": "Full infirmary donation-to-reward, full bag, family conversation/Mind Read, eastern residences, concealed public access, refugee quest, complete architecture/collision and natural verification.",
+  "tracker_known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed; Pass382: eastern communal kitchen and guesthouse connected (maps 242/243, scenes 257/258, door triggers 5/6); all five exterior building entrances have destinations. Independent water request, borrowed bucket, central well, delivery and repeatable six-coin rest service, two residents with Mind Read. New flags 0xafa–0xafd. Corrected source-render metatile indices after visual inspection. Both door roundtrips passed on preceding art-corrected ROM; final 25-step diagnostic well-to-kitchen delivery and repeat passed with accepted/borrowed prerequisites. Full initial request/borrow/rest/save chain not run.",
+  "tracker_next": "Full infirmary donation-to-reward, full bag, family conversation/Mind Read, kitchen refusal/accept, bucket borrow, well and delivery continuous chain, six-coin rest payment/healing and save/reload; complete architecture/collision, all native NPCs, natural arrival/return before concealed public access approval.",
   "purpose": "Concealed sanctuary for displaced people.",
-  "player_objective": "Help the infirmary and return to the provisioner; wider refugee quest still open.",
-  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
-  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
-  "exits": "OPEN: not yet recorded; fill from the location source and design review",
-  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
-  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
-  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
-  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
-  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "player_objective": "Help the infirmary/provisioner independently; supply clean water to communal kitchen and unlock affordable guesthouse rest.",
+  "why_the_party_visits": "Aid displaced residents through practical mutual aid; natural access and campaign motivation remain unverified.",
+  "entrances": "Five exterior building doors linked, east kitchen trigger 5 and lodging trigger 6; public overworld access remains disabled.",
+  "exits": "Reciprocal interior-to-exterior paths; both eastern door roundtrips passed on preceding candidate. Full return route pending.",
+  "required_progression": "Accept kitchen request; borrow bucket from guesthouse; draw from central well; deliver to cook; optional repeatable six-coin rest.",
+  "quest_and_puzzle_dependencies": "Four independent flags 0xafa–0xafd; Herb donation and provisioner Nut remain separate.",
+  "npc_interactions": "Cook and guesthouse keeper ordinary dialogue and Mind Read implemented; full native conversation branches remain.",
+  "encounters": "No new battle introduced in these rooms.",
+  "rewards": "Repeatable six-coin party rest unlocked by delivery; no item or coin reward from water handover. Existing provisioner Nut preserved.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
-  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
-  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
-  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "narrative_connections": "Refugee mutual aid and shared resources; no new principal-character canon.",
+  "persistence": "Flags registered; full water/inn native save and reload pending. Earlier provisioner save/reload retained.",
+  "architecture_review": "Two eastern furnished interiors added; all five doors connected. Whole exterior and interior visual/terrain review remains.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -30,6 +30,24 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "East kitchen and lodging reciprocal door roundtrips",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "veilrest-kitchen-roundtrip/report.json; veilrest-lodging-roundtrip/report.json; earlier ROM 12f397d9…"
+    },
+    {
+      "test": "Well draw, repeat, walking to kitchen, delivery and repeat from borrowed bucket",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "veilrest-water-delivery-focused/report.json; final ROM 71a91415…; accepted/borrowed flags patched at boot"
+    },
+    {
+      "test": "Full quest including refusal/acceptance, borrowing, rest payment/healing, save and reload",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "veilrest-water-and-lodging.json prepared, not executed"
     }
   ],
   "visual_findings": [
@@ -42,6 +60,16 @@
       "finding": "Collision review: 100 probable and 89 heuristic candidates on 4 map rows. Inspect exact art and native movement before editing.",
       "status": "open",
       "evidence": "collision-original.json"
+    },
+    {
+      "finding": "Initial donor metatile placeholders resolved explicitly to correct indices before final candidate.",
+      "status": "resolved",
+      "evidence": "map242-corrected.png; map243-corrected.png"
+    },
+    {
+      "finding": "New room collision heuristics: kitchen 11 (2 probable), lodging 6 (3 probable). Individual native review pending.",
+      "status": "open",
+      "evidence": "collision-Field_VeilrestKitchen.json; collision-Field_VeilrestLodging.json"
     }
   ],
   "map_inventory": [
@@ -80,11 +108,29 @@
       ],
       "graphics_candidates": 0,
       "source": "games/tbs/src/map/map_editor_veilrestprovisioner/map.s"
+    },
+    {
+      "row": 242,
+      "label": "Field_VeilrestKitchen",
+      "scenes": [
+        "VeilrestKitchen"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_veilrestkitchen/map.s"
+    },
+    {
+      "row": 243,
+      "label": "Field_VeilrestLodging",
+      "scenes": [
+        "VeilrestLodging"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_veilrestlodging/map.s"
     }
   ],
-  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.; Pass382 adds two linked maps and scoped quality review; not acceptance.",
   "collision_audit": {
-    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "scope": "Static terrain/art heuristics; no native collision acceptance (historical Pass378 four-row snapshot, not current full-location coverage).",
     "maps_checked": 4,
     "probable_candidates": 100,
     "heuristic_candidates": 89,
@@ -110,6 +156,21 @@
         "label": "Field_VeilrestProvisioner",
         "probable": 8
       }
+    ]
+  },
+  "pass382_collision_review": {
+    "scope": "Static candidates only",
+    "kitchen": {
+      "total": 11,
+      "probable": 2
+    },
+    "lodging": {
+      "total": 6,
+      "probable": 3
+    },
+    "reports": [
+      "collision-Field_VeilrestKitchen.json",
+      "collision-Field_VeilrestLodging.json"
     ]
   }
 }

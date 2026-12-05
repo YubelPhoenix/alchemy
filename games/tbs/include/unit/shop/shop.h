@@ -91,6 +91,7 @@ void Sanctum_RunMemberIconBurst(s32 member);
 
 /* Custom native rest service, distinct from Alderwatch's existing ID 12. */
 #define INN_NORTHROAD_REFUGE 13
+#define INN_VEILREST_REFUGE 14
 s32 Inn_RoomPrice(s32 innId);
 s32 Inn_CheckIn(s32 innId, s32 actorId);
 void Inn_PlaySleep(s32 roomPrice);

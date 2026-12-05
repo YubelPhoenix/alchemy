@@ -1,5 +1,5 @@
 {
-  "checkpoint": 381,
+  "checkpoint": 382,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -184,31 +184,31 @@
       "id": "veilrest",
       "group": "Settlements",
       "name": "Veilrest",
-      "last_known_pass": 376,
+      "last_known_pass": 382,
       "evidence_level": "diagnostic",
-      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed",
-      "next": "Full infirmary donation-to-reward, full bag, family conversation/Mind Read, eastern residences, concealed public access, refugee quest, complete architecture/collision and natural verification.",
+      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed; Pass382: eastern communal kitchen and guesthouse connected (maps 242/243, scenes 257/258, door triggers 5/6); all five exterior building entrances have destinations. Independent water request, borrowed bucket, central well, delivery and repeatable six-coin rest service, two residents with Mind Read. New flags 0xafa–0xafd. Corrected source-render metatile indices after visual inspection. Both door roundtrips passed on preceding art-corrected ROM; final 25-step diagnostic well-to-kitchen delivery and repeat passed with accepted/borrowed prerequisites. Full initial request/borrow/rest/save chain not run.",
+      "next": "Full infirmary donation-to-reward, full bag, family conversation/Mind Read, kitchen refusal/accept, bucket borrow, well and delivery continuous chain, six-coin rest payment/healing and save/reload; complete architecture/collision, all native NPCs, natural arrival/return before concealed public access approval.",
       "status": "open",
       "quality_gate": {
         "architecture": {
           "status": "review_required",
-          "evidence": "Two west interiors connected; eastern buildings and complete architecture review remain."
+          "evidence": "Two west interiors connected; eastern buildings and complete architecture review remain.; Pass382: Both eastern interiors added; all five doors connected; full architectural and terrain review remains."
         },
         "visual_presentation": {
           "status": "review_required",
-          "evidence": "Source renders and native room screenshots available; full visual review remains."
+          "evidence": "Source renders and native room screenshots available; full visual review remains.; Pass382: Corrected explicit donor metatile indices; source previews and pre-choice-fix native interior roundtrips; full animation and visual review remains."
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Pass376: earlier blocked route bypassed with legitimate central aisle; one Nut, repeat and save/reload native diagnostic passed. Full location and other branches remain."
+          "evidence": "Pass376: earlier blocked route bypassed with legitimate central aisle; one Nut, repeat and save/reload native diagnostic passed. Full location and other branches remain.; Pass382: Independent four-flag water quest and six-coin lodging implemented and host tested. Final focused native draw/deliver/repeat passed; initial choices and lodging/save pending."
         },
         "narrative": {
           "status": "review_required",
-          "evidence": "Family and provisioner dialogue responds to existing donation; native conversation and broader narrative integration pending."
+          "evidence": "Family and provisioner dialogue responds to existing donation; native conversation and broader narrative integration pending.; Pass382: Communal water supply and guest lodging extend refugee mutual aid; existing Herb donation independent. Native NPC conversations/Mind Read and campaign integration pending."
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Pass376: earlier blocked route bypassed with legitimate central aisle; one Nut, repeat and save/reload native diagnostic passed. Full location and other branches remain."
+          "evidence": "Pass376: earlier blocked route bypassed with legitimate central aisle; one Nut, repeat and save/reload native diagnostic passed. Full location and other branches remain.; Pass382: Two earlier-candidate diagnostic door roundtrips, final 25-step diagnostic from borrowed bucket to delivery/repeat passed. Full quest, rest, persistence and natural route pending."
         }
       }
     },
@@ -530,10 +530,10 @@
       "id": "goma",
       "group": "Mandatory campaign",
       "name": "Goma Cave",
-      "last_known_pass": 359,
+      "last_known_pass": 382,
       "evidence_level": "diagnostic",
-      "known": "Bridge fight verified by Claude",
-      "next": "Move sequence, refusal and natural progression on merged candidate",
+      "known": "Bridge fight verified by Claude; Pass382: mandatory bridge battle now has explicit prepare/retreat choice; No uses existing safe walkback to (552,312), keeps pending and clears no completion flags. Initial diagnostic dialogue timeout corrected by using end_now before native choice. Final 12-step diagnostic retreat passed; encounter and formation unchanged.",
+      "next": "Move sequence, accept/battle/retry and natural progression on merged candidate; verify retreat/re-entry in continuous play.",
       "status": "open"
     },
     {
@@ -760,10 +760,10 @@
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 381,
+      "last_known_pass": 382,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.; Pass381: added read-only actor-position assertion based on FieldWork.actors with pointer/ID validation. Venus two-way switching and Mercury partial boot verified in native diagnostic scenes.",
-      "next": "Complete remaining natural routes, battle-to-reward cases and genuine integration; retain prior failures.",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.; Pass381: added read-only actor-position assertion based on FieldWork.actors with pointer/ID validation. Venus two-way switching and Mercury partial boot verified in native diagnostic scenes.; Pass382: genuine Pass381 source and portable build restored; baseline ROM/ELF reproduced byte-for-byte; 437 host tests passed, eight skipped, four subtests. Native choice terminator regression exposed and corrected; final Goma retreat and Veilrest focused delivery passed, two earlier-candidate door roundtrips passed; failure preserved. All 244 linked map rows passed, 1464 refs, 509 unique assets. New rooms have unresolved collision heuristic candidates. Five scenario definitions added, full water/lodging not run.",
+      "next": "Complete remaining natural routes, battle-to-reward cases and genuine integration; retain prior failures. Full water/lodging, native choice acceptance, quest persistence, map traversal and dialogue/Mind Read remain.",
       "status": "open"
     },
     {
@@ -941,6 +941,15 @@
       "entries": [
         "mercury",
         "venus",
+        "native"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 382,
+      "entries": [
+        "goma",
+        "veilrest",
         "native"
       ],
       "substantive": true
