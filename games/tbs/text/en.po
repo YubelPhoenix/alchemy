@@ -70242,3 +70242,23 @@ msgstr "I will keep them here\nuntil you have room.{end_wait}"
 msgctxt "MsgSurveyGuardianDirectReport"
 msgid "12564"
 msgstr "Isaac: The stone guardian\nin the ruins is defeated.\nThe crew can return.{end_wait}"
+
+
+msgctxt "MsgWeyardFragmentVenusCopyIsaac"
+msgid "12565"
+msgstr "I asked for a copy of\nthe sketch at Kalay.\nDid you find another mark?{end_wait}"
+
+
+msgctxt "MsgWeyardFragmentVenusCopyReply"
+msgid "12566"
+msgstr "You can search the\nrecords. I have the\nfragment itself.{end_wait}"
+
+
+msgctxt "MsgWeyardFragmentVenusPrivateIsaac"
+msgid "12567"
+msgstr "We left the sketch with\nthe tunnel guard. What\ndid you find?{end_wait}"
+
+
+msgctxt "MsgWeyardFragmentVenusPrivateReply"
+msgid "12568"
+msgstr "Nothing I care to share.\nYou need not involve\nthat guard again.{end_wait}"

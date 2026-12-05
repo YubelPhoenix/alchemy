@@ -960,11 +960,11 @@ static void Kalay_TalkToTunnelHeart(void) {
 }
 
 // A written report is local quest state, not an inventory item or a passage unlock.
-// Keep Heart's visit out of the report; the record alone establishes the collapse.
+// Keep Heart's private visit out of the report; it is not a prerequisite.
+// The two women have already been encountered during the tunnel survey.
 static s32 Kalay_SurveyReportAvailable(void) {
   return GameFlag_Get(FLAG_WEYARD_SURVEY_RECORD_READ) &&
       GameFlag_Get(FLAG_SURVEY_WINCH_OPEN) &&
-      GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
       GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY) &&
       GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY);
 }

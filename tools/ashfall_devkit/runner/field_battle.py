@@ -48,8 +48,10 @@ CASES = {
     'altin-flood-victory': dict(
         fixture='altin-flood-four-party.sav', scene='SceneId_AltinPeakThirdWaterBeast',
         entry=[('DOWN', 0.15, 0.4), ('A', 0.25, 1.4), ('A', 0.25, 1.2), ('A', 0.25, 1.2)],
+        # The unfrozen two-enemy formation returns through entrance 96, not
+        # the frozen single-beast route (99). Both still require exact counts.
         strategy='fight', expect=dict(sequence_result=2, scene='SceneId_AltinPeakThirdWaterBeast',
-                                      entrance=99, flags={0x907: 1})),
+                                      entrance=96, flags={0x907: 1})),
     'altin-flood-defeat': dict(
         fixture='altin-flood-low-level.sav', scene='SceneId_AltinPeakThirdWaterBeast',
         entry=[('DOWN', 0.15, 0.4), ('A', 0.25, 1.4), ('A', 0.25, 1.2), ('A', 0.25, 1.2)],

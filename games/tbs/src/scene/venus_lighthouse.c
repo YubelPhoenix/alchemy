@@ -2826,6 +2826,20 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
     Event_SetMessageId(MsgWeyardMysteryGateWarningReply);
     VenusLighthouse_MysterySays();
   }
+  // Both of us witnessed the fragment inquiry. Respect the player's choice
+  // about the sketch; do not assume the palace copy has actually been read.
+  if (GameFlag_Get(FLAG_WEYARD_FRAGMENT_INQUIRY_DONE)) {
+    if (GameFlag_Get(FLAG_WEYARD_FRAGMENT_PUBLIC_COPY)) {
+      Event_SetMessageId(MsgWeyardFragmentVenusCopyIsaac);
+      VenusLighthouse_IsaacAnswers();
+      Event_SetMessageId(MsgWeyardFragmentVenusCopyReply);
+    } else {
+      Event_SetMessageId(MsgWeyardFragmentVenusPrivateIsaac);
+      VenusLighthouse_IsaacAnswers();
+      Event_SetMessageId(MsgWeyardFragmentVenusPrivateReply);
+    }
+    VenusLighthouse_MysterySays();
+  }
   // Give the player agency over sharing independent field evidence. The
   // record says nothing about Heart's visit, and refusal never stalls the duel.
   if (GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
