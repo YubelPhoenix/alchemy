@@ -6,7 +6,8 @@
 #include "sarah_stage.h"
 #include "heart_campaign.h"
 
-/* Exact-count field encounters must not lose enemies through flight.
+/* Exact-count field encounters must not lose or gain enemies through
+ * flight or reinforcement.
  * Scope this to the specific scripted battles; vanilla random encounters
  * and Djinni keep their original ability lists and escape behavior. */
 static s32 BattleAI_RequiresAllDefeated(s32 formation) {
@@ -256,7 +257,9 @@ select_again:
     // A guard or a flight becomes its own command, aimed at the user itself.
     ability = Ability_Get(abilityId);
     effect = ability->effect;
-    if (effect == ABILITY_EFFECT_FLEE && request->command != COMMAND_ITEM &&
+    if ((effect == ABILITY_EFFECT_FLEE ||
+         effect == ABILITY_EFFECT_CALL_ALLY ||
+         effect == ABILITY_EFFECT_CALL_HELP) && request->command != COMMAND_ITEM &&
         BattleAI_RequiresAllDefeated(
             ((struct BattleWork *)HEAP_SLOT_BLOCK(HEAP_SLOT_BATTLE))->formation)) {
       abilityId = ABILITY_ATTACK;

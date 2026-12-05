@@ -19,12 +19,18 @@ int main(void){for(int mode=0;mode<6;mode++)for(int p=0;p<2;p++)for(int f=0;f<40
 gSaveBlock.battleType=mode;pending=p;
 assert(!!BattleAI_RequiresAllDefeated(f)==(mode==3&&((f>=397&&f<=403)||f==405||(f==138&&p))));}return 0;}
 ''')
-  self.assertIn('effect == ABILITY_EFFECT_FLEE && request->command != COMMAND_ITEM',source)
+  for effect in ('FLEE','CALL_ALLY','CALL_HELP'):
+   self.assertIn('effect == ABILITY_EFFECT_'+effect,source)
+  self.assertIn('request->command != COMMAND_ITEM &&\n        BattleAI_RequiresAllDefeated(',source)
   self.assertIn('abilityId = ABILITY_ATTACK;\n      ability = Ability_Get(abilityId);',source)
  def test_ape_and_tret_rows(self):
   s=(ROOT/'games/tbs/src/battle/formations.c').read_text().split('gFormations[] = {')[1].split('};')[0]
   rows=re.findall(r'\{(?:[^{}]|\{[^{}]*\})*\}',s)
   self.assertEqual(len(rows),406)
+  for i,count in {138:1,397:2,398:2,399:2,400:3,401:3,402:3,403:2,405:3}.items():
+   for field in ('minimumCounts','maximumCounts'):
+    values=re.search(r'\.'+field+r' = \{([^}]+)\}',rows[i]).group(1)
+    self.assertEqual(sum(map(int,values.split(','))),count,(i,field))
   self.assertIn('.memberIds = {69}',rows[138]);self.assertIn('.minimumCounts = {1}',rows[138]);self.assertIn('.maximumCounts = {1}',rows[138])
   self.assertIn('.memberIds = {45, 51}',rows[402]);self.assertIn('.minimumCounts = {2, 1}',rows[402]);self.assertIn('.maximumCounts = {2, 1}',rows[402])
   src=(ROOT/'games/tbs/src/scene/fuchin_temple.c').read_text().split('static void FuchinTemple_ApeAftermath(void) {')[1].split('Event_Start();')[0]
