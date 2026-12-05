@@ -1,0 +1,291 @@
+{
+  "scenario": "Northroad firewood reward with every bag full: the Nut stays claimable",
+  "rom_sha256": "6c74537ed59f8090f12675ed6d9ddf26b3d0eb06818b2ad3d53b08558d97de86",
+  "elf_sha256": "ff764a240409bda4fe2b7f1f25dc329e86a11bdecbaff54ef17a1d58b3022b85",
+  "scenario_sha256": "d2cd33cb791f1da7c7c9d8f0b52d4f6038ea40f653e1b2fe3ef8f25cf683158b",
+  "runner_sha256": "756c062069d47feabb3ec76322db98715a368b83e11ae0d296589f34b47d96f9",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadHome",
+    "entrance": 1,
+    "xz": [
+      152,
+      168
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab6",
+      "0xab7"
+    ],
+    "clear": [
+      "0xa82",
+      "0xa83",
+      "0xab8"
+    ],
+    "coins": 0,
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xab6": 1,
+            "0xab7": 1,
+            "0xab8": 0
+          },
+          "item_count": {
+            "0xb5": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xab6": 1,
+          "0xab7": 1,
+          "0xab8": 0
+        },
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 604,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 168.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        },
+        "label": "woodkeeper talks"
+      },
+      "state": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 742,
+        "x": 152.24993896484375,
+        "y": 0.0,
+        "z": 168.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 8,
+        "voice_sound": 280
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "free": true,
+        "max": 18,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 5,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xab8": 0
+          },
+          "item_count": {
+            "0xb5": 0
+          },
+          "dialogue": "closed"
+        },
+        "label": "no room: no Nut, reward not marked given"
+      },
+      "state": {
+        "flags": {
+          "0xab8": 0
+        },
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 821,
+        "x": 152.24993896484375,
+        "y": 0.0,
+        "z": 168.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "shot": "full-bag"
+      },
+      "file": "full-bag.png"
+    },
+    {
+      "i": 7,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 8,
+      "step": {
+        "free": true,
+        "max": 18,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xab8": 0
+          },
+          "item_count": {
+            "0xb5": 0
+          },
+          "dialogue": "closed"
+        },
+        "label": "asking again with a full bag still gives nothing and marks nothing"
+      },
+      "state": {
+        "flags": {
+          "0xab8": 0
+        },
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 1001,
+        "x": 152.24993896484375,
+        "y": 0.0,
+        "z": 168.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 228,
+    "entrance": 1,
+    "sequence_result": 3,
+    "frame": 557,
+    "x": 152.0,
+    "y": 0.0,
+    "z": 168.0,
+    "facing": 16384,
+    "coins": 0,
+    "hpMax": 117,
+    "ppMax": 29,
+    "hp": 112,
+    "pp": 9,
+    "talk_actor": null,
+    "voice_sound": null
+  },
+  "last_completed": {
+    "index": 9,
+    "state": {
+      "flags": {},
+      "scene": 228,
+      "entrance": 1,
+      "sequence_result": 3,
+      "frame": 1001,
+      "x": 152.24993896484375,
+      "y": 0.0,
+      "z": 168.0,
+      "facing": 0,
+      "coins": 0,
+      "hpMax": 117,
+      "ppMax": 29,
+      "hp": 112,
+      "pp": 9,
+      "talk_actor": null,
+      "voice_sound": null
+    }
+  }
+}

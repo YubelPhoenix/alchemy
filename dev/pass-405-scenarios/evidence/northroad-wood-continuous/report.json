@@ -1,0 +1,1885 @@
+{
+  "scenario": "Northroad continuous firewood delivery via west lane",
+  "rom_sha256": "6c74537ed59f8090f12675ed6d9ddf26b3d0eb06818b2ad3d53b08558d97de86",
+  "elf_sha256": "ff764a240409bda4fe2b7f1f25dc329e86a11bdecbaff54ef17a1d58b3022b85",
+  "scenario_sha256": "a1b733de759ed75b59a864040451d50547c26dc7285afcfee318d0bbc9283c9a",
+  "runner_sha256": "756c062069d47feabb3ec76322db98715a368b83e11ae0d296589f34b47d96f9",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadHome",
+    "entrance": 1,
+    "xz": [
+      152,
+      168
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa82",
+      "0xa83",
+      "0xab6",
+      "0xab7",
+      "0xab8"
+    ],
+    "coins": 0
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHome",
+          "flags": {
+            "0xa82": 0,
+            "0xa83": 0,
+            "0xab6": 0,
+            "0xab7": 0,
+            "0xab8": 0
+          },
+          "item_count": {
+            "0xb5": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa82": 0,
+          "0xa83": 0,
+          "0xab6": 0,
+          "0xab7": 0,
+          "0xab8": 0
+        },
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 604,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 168.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 2,
+      "step": {
+        "expect": {
+          "facing": 0
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 641,
+        "x": 152.24993896484375,
+        "y": 0.0,
+        "z": 168.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.8
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 760,
+        "x": 152.24993896484375,
+        "y": 0.0,
+        "z": 168.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 8,
+        "voice_sound": 280
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "request"
+      },
+      "file": "request.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 14,
+        "wait": 0.9
+      },
+      "presses": 3
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "dialogue": "closed",
+          "flags": {
+            "0xa82": 0,
+            "0xa83": 0,
+            "0xab6": 1,
+            "0xab7": 0,
+            "0xab8": 0
+          }
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa82": 0,
+          "0xa83": 0,
+          "0xab6": 1,
+          "0xab7": 0,
+          "0xab8": 0
+        },
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 967,
+        "x": 152.24993896484375,
+        "y": 0.0,
+        "z": 168.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "accepted"
+      },
+      "file": "accepted.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          136,
+          184
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 1047,
+        "x": 139.27272033691406,
+        "y": 0.0,
+        "z": 180.9770965576172,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          228,
+          152,
+          168
+        ],
+        [
+          228,
+          142,
+          168
+        ],
+        [
+          228,
+          142,
+          179
+        ],
+        [
+          228,
+          139,
+          179
+        ],
+        [
+          228,
+          139,
+          181
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "walk_to": [
+          136,
+          240
+        ],
+        "tol": 5,
+        "budget": 60,
+        "expect_scene": "SceneId_NorthroadWaystation"
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 1093,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          228,
+          139,
+          181
+        ],
+        [
+          225,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 12,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 1168,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          232,
+          360
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 1329,
+        "x": 227.20147705078125,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          120,
+          360
+        ],
+        [
+          225,
+          155,
+          360
+        ],
+        [
+          225,
+          189,
+          360
+        ],
+        [
+          225,
+          220,
+          360
+        ],
+        [
+          225,
+          227,
+          360
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "walk_to": [
+          232,
+          216
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 1536,
+        "x": 227.20147705078125,
+        "y": 0.0,
+        "z": 220.22866821289062,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          227,
+          360
+        ],
+        [
+          225,
+          227,
+          325
+        ],
+        [
+          225,
+          227,
+          291
+        ],
+        [
+          225,
+          227,
+          256
+        ],
+        [
+          225,
+          227,
+          228
+        ],
+        [
+          225,
+          227,
+          220
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 15,
+      "step": {
+        "walk_to": [
+          136,
+          216
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 1678,
+        "x": 139.45245361328125,
+        "y": 0.0,
+        "z": 218.3150634765625,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          227,
+          220
+        ],
+        [
+          225,
+          193,
+          218
+        ],
+        [
+          225,
+          158,
+          218
+        ],
+        [
+          225,
+          143,
+          218
+        ],
+        [
+          225,
+          139,
+          218
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "walk_to": [
+          120,
+          216
+        ],
+        "tol": 4,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 1721,
+        "x": 123.46603393554688,
+        "y": 0.0,
+        "z": 218.3150634765625,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          139,
+          218
+        ],
+        [
+          225,
+          126,
+          218
+        ],
+        [
+          225,
+          123,
+          218
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "walk_to": [
+          120,
+          184
+        ],
+        "tol": 4,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 1793,
+        "x": 123.46603393554688,
+        "y": 0.0,
+        "z": 186.7975616455078,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          123,
+          218
+        ],
+        [
+          225,
+          123,
+          194
+        ],
+        [
+          225,
+          123,
+          188
+        ],
+        [
+          225,
+          123,
+          187
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "walk_to": [
+          136,
+          184
+        ],
+        "tol": 4,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 1830,
+        "x": 133.43397521972656,
+        "y": 0.0,
+        "z": 186.7975616455078,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          123,
+          187
+        ],
+        [
+          225,
+          131,
+          187
+        ],
+        [
+          225,
+          133,
+          187
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 19,
+      "step": {
+        "walk_to": [
+          136,
+          144
+        ],
+        "tol": 5,
+        "budget": 60,
+        "expect_scene": "SceneId_NorthroadRefuge"
+      },
+      "end": {
+        "flags": {},
+        "scene": 226,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 1860,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          133,
+          187
+        ],
+        [
+          226,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 20,
+      "step": {
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 21,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadRefuge"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 226,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 1945,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 22,
+      "step": {
+        "walk_to": [
+          120,
+          112
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 226,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 2154,
+        "x": 123.97673034667969,
+        "y": 0.0,
+        "z": 115.81851196289062,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          226,
+          152,
+          216
+        ],
+        [
+          226,
+          152,
+          181
+        ],
+        [
+          226,
+          152,
+          147
+        ],
+        [
+          226,
+          152,
+          122
+        ],
+        [
+          226,
+          129,
+          122
+        ],
+        [
+          226,
+          129,
+          116
+        ],
+        [
+          226,
+          124,
+          116
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 23,
+      "step": {
+        "press": "UP",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 24,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 25,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 226,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 2292,
+        "x": 123.97673034667969,
+        "y": 0.0,
+        "z": 110.33294677734375,
+        "facing": 47296,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 8,
+        "voice_sound": 276
+      },
+      "ok": true
+    },
+    {
+      "i": 26,
+      "step": {
+        "free": true,
+        "max": 18,
+        "wait": 0.8
+      },
+      "presses": 6
+    },
+    {
+      "i": 27,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadRefuge",
+          "flags": {
+            "0xab6": 1,
+            "0xab7": 1,
+            "0xab8": 0,
+            "0xa82": 0,
+            "0xa83": 0
+          },
+          "coins": 0,
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa82": 0,
+          "0xa83": 0,
+          "0xab6": 1,
+          "0xab7": 1,
+          "0xab8": 0
+        },
+        "scene": 226,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 2646,
+        "x": 123.97673034667969,
+        "y": 0.0,
+        "z": 110.33294677734375,
+        "facing": 47296,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "shot": "delivered"
+      },
+      "file": "delivered.png"
+    },
+    {
+      "i": 29,
+      "step": {
+        "walk_to": [
+          152,
+          216
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 226,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 2852,
+        "x": 147.98744201660156,
+        "y": 0.0,
+        "z": 211.51611328125,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          226,
+          124,
+          110
+        ],
+        [
+          226,
+          124,
+          145
+        ],
+        [
+          226,
+          124,
+          179
+        ],
+        [
+          226,
+          124,
+          205
+        ],
+        [
+          226,
+          144,
+          205
+        ],
+        [
+          226,
+          144,
+          212
+        ],
+        [
+          226,
+          148,
+          212
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 30,
+      "step": {
+        "walk_to": [
+          152,
+          264
+        ],
+        "tol": 3,
+        "budget": 60,
+        "expect_scene": "SceneId_NorthroadWaystation"
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 2907,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          226,
+          148,
+          212
+        ],
+        [
+          226,
+          150,
+          247
+        ],
+        [
+          225,
+          136,
+          184
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 31,
+      "step": {
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 32,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 2997,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 33,
+      "step": {
+        "walk_to": [
+          120,
+          184
+        ],
+        "tol": 4,
+        "budget": 35
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 3037,
+        "x": 123.02278137207031,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          136,
+          184
+        ],
+        [
+          225,
+          125,
+          184
+        ],
+        [
+          225,
+          123,
+          184
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 34,
+      "step": {
+        "walk_to": [
+          120,
+          216
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 3092,
+        "x": 123.02278137207031,
+        "y": 0.0,
+        "z": 212.02291870117188,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          123,
+          184
+        ],
+        [
+          225,
+          123,
+          207
+        ],
+        [
+          225,
+          123,
+          212
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 35,
+      "step": {
+        "walk_to": [
+          136,
+          216
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 3114,
+        "x": 131.5174560546875,
+        "y": 0.0,
+        "z": 212.02291870117188,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          123,
+          212
+        ],
+        [
+          225,
+          132,
+          212
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 36,
+      "step": {
+        "walk_to": [
+          232,
+          216
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 3265,
+        "x": 228.68841552734375,
+        "y": 0.0,
+        "z": 212.02291870117188,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          132,
+          212
+        ],
+        [
+          225,
+          166,
+          212
+        ],
+        [
+          225,
+          201,
+          212
+        ],
+        [
+          225,
+          223,
+          212
+        ],
+        [
+          225,
+          229,
+          212
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 37,
+      "step": {
+        "walk_to": [
+          232,
+          360
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 3476,
+        "x": 228.68841552734375,
+        "y": 0.0,
+        "z": 355.8045196533203,
+        "facing": 16384,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          229,
+          212
+        ],
+        [
+          225,
+          229,
+          247
+        ],
+        [
+          225,
+          229,
+          281
+        ],
+        [
+          225,
+          229,
+          316
+        ],
+        [
+          225,
+          229,
+          347
+        ],
+        [
+          225,
+          229,
+          356
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 38,
+      "step": {
+        "walk_to": [
+          120,
+          360
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 3635,
+        "x": 123.88725280761719,
+        "y": 0.0,
+        "z": 357.7179718017578,
+        "facing": 32768,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          229,
+          356
+        ],
+        [
+          225,
+          194,
+          356
+        ],
+        [
+          225,
+          160,
+          358
+        ],
+        [
+          225,
+          131,
+          358
+        ],
+        [
+          225,
+          124,
+          358
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 39,
+      "step": {
+        "walk_to": [
+          120,
+          320
+        ],
+        "tol": 5,
+        "budget": 60,
+        "expect_scene": "SceneId_NorthroadHome"
+      },
+      "end": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3660,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          124,
+          358
+        ],
+        [
+          228,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 40,
+      "step": {
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 41,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHome"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3747,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 42,
+      "step": {
+        "walk_to": [
+          152,
+          184
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3787,
+        "x": 148.9770965576172,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 0,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          228,
+          136,
+          184
+        ],
+        [
+          228,
+          147,
+          184
+        ],
+        [
+          228,
+          149,
+          184
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 43,
+      "step": {
+        "walk_to": [
+          152,
+          168
+        ],
+        "tol": 5,
+        "budget": 60
+      },
+      "end": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3827,
+        "x": 148.9770965576172,
+        "y": 0.0,
+        "z": 171.0227813720703,
+        "facing": 49152,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          228,
+          149,
+          184
+        ],
+        [
+          228,
+          149,
+          173
+        ],
+        [
+          228,
+          149,
+          171
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 44,
+      "step": {
+        "press": "RIGHT",
+        "hold": 0.12,
+        "wait": 0.5
+      }
+    },
+    {
+      "i": 45,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 46,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3965,
+        "x": 152.45651245117188,
+        "y": 0.0,
+        "z": 171.0227813720703,
+        "facing": 63552,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 8,
+        "voice_sound": 280
+      },
+      "ok": true
+    },
+    {
+      "i": 47,
+      "step": {
+        "free": true,
+        "max": 18,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 48,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xab6": 1,
+            "0xab7": 1,
+            "0xab8": 1,
+            "0xa82": 0,
+            "0xa83": 0
+          },
+          "item_count": {
+            "0xb5": 1
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xa82": 0,
+          "0xa83": 0,
+          "0xab6": 1,
+          "0xab7": 1,
+          "0xab8": 1
+        },
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4044,
+        "x": 152.45651245117188,
+        "y": 0.0,
+        "z": 171.0227813720703,
+        "facing": 63552,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 49,
+      "step": {
+        "shot": "rewarded"
+      },
+      "file": "rewarded.png"
+    },
+    {
+      "i": 50,
+      "step": {
+        "press": "A",
+        "hold": 0.18,
+        "wait": 1.5
+      }
+    },
+    {
+      "i": 51,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4145,
+        "x": 152.45651245117188,
+        "y": 0.0,
+        "z": 171.0227813720703,
+        "facing": 63552,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 8,
+        "voice_sound": 280
+      },
+      "ok": true
+    },
+    {
+      "i": 52,
+      "step": {
+        "free": true,
+        "max": 18,
+        "wait": 0.8
+      },
+      "presses": 1
+    },
+    {
+      "i": 53,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xab8": 1
+          },
+          "item_count": {
+            "0xb5": 1
+          },
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {
+          "0xab8": 1
+        },
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4224,
+        "x": 152.45651245117188,
+        "y": 0.0,
+        "z": 171.0227813720703,
+        "facing": 63552,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 54,
+      "step": {
+        "shot": "repeat"
+      },
+      "file": "repeat.png"
+    },
+    {
+      "i": 55,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xab6",
+            "0xab7",
+            "0xab8",
+            "0xa82",
+            "0xa83"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-55.png",
+      "file_saved": "save-done-55.png",
+      "saved_file": {
+        "scene": 228,
+        "flags": {
+          "0xab6": 1,
+          "0xab7": 1,
+          "0xab8": 1,
+          "0xa82": 0,
+          "0xa83": 0
+        },
+        "coins": 0
+      }
+    },
+    {
+      "i": 56,
+      "step": {
+        "reload": {
+          "scene": "SceneId_NorthroadHome",
+          "flags": {
+            "0xab6": 1,
+            "0xab7": 1,
+            "0xab8": 1,
+            "0xa82": 0,
+            "0xa83": 0
+          },
+          "item_count": {
+            "0xb5": 1
+          }
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 602,
+        "x": 152.45651245117188,
+        "y": 0.0,
+        "z": 171.0227813720703,
+        "facing": 63552,
+        "coins": 0,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      }
+    },
+    {
+      "i": 57,
+      "step": {
+        "shot": "reloaded"
+      },
+      "file": "reloaded.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 228,
+    "entrance": 1,
+    "sequence_result": 3,
+    "frame": 557,
+    "x": 152.0,
+    "y": 0.0,
+    "z": 168.0,
+    "facing": 16384,
+    "coins": 0,
+    "hpMax": 117,
+    "ppMax": 29,
+    "hp": 112,
+    "pp": 9,
+    "talk_actor": null,
+    "voice_sound": null
+  },
+  "last_completed": {
+    "index": 57,
+    "state": {
+      "flags": {},
+      "scene": 228,
+      "entrance": 1,
+      "sequence_result": 3,
+      "frame": 602,
+      "x": 152.45651245117188,
+      "y": 0.0,
+      "z": 171.0227813720703,
+      "facing": 63552,
+      "coins": 0,
+      "hpMax": 117,
+      "ppMax": 29,
+      "hp": 112,
+      "pp": 9,
+      "talk_actor": null,
+      "voice_sound": null
+    }
+  }
+}

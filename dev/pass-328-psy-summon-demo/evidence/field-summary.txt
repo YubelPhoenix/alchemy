@@ -1,0 +1,7 @@
+goma-victory exit 0
+goma-flee exit 1
+goma-psynergy-djinn-item exit 0
+altin-flood-victory exit 0
+altin-flood-defeat exit 0
+tret-roots-victory exit 1
+altin-remnants-victory exit 0

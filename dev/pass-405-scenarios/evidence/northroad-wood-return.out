@@ -1,0 +1,1 @@
+{"scenario": "Northroad post-delivery return, reward and reload (isolated diagnostic)", "ok": true, "error": null} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

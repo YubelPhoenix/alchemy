@@ -1,0 +1,58 @@
+{
+ "case": "altin-remnants-victory",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "altin-remnants.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": 2,
+  "scene": "SceneId_AltinPeakHydrosStatue",
+  "entrance": 97,
+  "flags": {
+   "2715": 0,
+   "2716": 0,
+   "2717": 1,
+   "3848": 0
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 86,
+  "entrance": 0,
+  "stale_result": 0
+ },
+ "battle": {
+  "formation": 398,
+  "enemies": [
+   104,
+   540
+  ],
+  "party": [
+   119,
+   210,
+   149,
+   270
+  ]
+ },
+ "flee_attempts": null,
+ "after": {
+  "scene": 86,
+  "entrance": 97,
+  "sequence_result": 2,
+  "flags": {
+   "0xa9b": 0,
+   "0xa9c": 0,
+   "0xa9d": 1,
+   "0xf08": 0
+  }
+ },
+ "checks": {
+  "sequence_result": true,
+  "flags": true,
+  "scene": true,
+  "entrance": true
+ },
+ "passed": true
+}

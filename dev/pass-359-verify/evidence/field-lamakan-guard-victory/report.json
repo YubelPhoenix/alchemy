@@ -1,0 +1,27 @@
+{
+ "case": "lamakan-guard-victory",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "lamakan-trail-guard.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": 2,
+  "scene": "SceneId_LamakanDesertCave",
+  "entrance": 97,
+  "flags": {
+   "2727": 0,
+   "2728": 0,
+   "2714": 0
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 92,
+  "entrance": 4,
+  "stale_result": 0
+ },
+ "error": "battle did not start",
+ "passed": false
+}

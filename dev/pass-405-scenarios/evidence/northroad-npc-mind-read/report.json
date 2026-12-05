@@ -1,0 +1,2174 @@
+{
+  "scenario": "Northroad Waystation: every exterior NPC talks and answers Mind Read",
+  "rom_sha256": "6c74537ed59f8090f12675ed6d9ddf26b3d0eb06818b2ad3d53b08558d97de86",
+  "elf_sha256": "ff764a240409bda4fe2b7f1f25dc329e86a11bdecbaff54ef17a1d58b3022b85",
+  "scenario_sha256": "906324025bba865fa063ccdb1e1844b4fda2168fc5dfb4d918f0ceba8b13b689",
+  "runner_sha256": "756c062069d47feabb3ec76322db98715a368b83e11ae0d296589f34b47d96f9",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadWaystation",
+    "entrance": 1,
+    "xz": [
+      216,
+      392
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 606,
+        "x": 216.0,
+        "y": 0.0,
+        "z": 392.0,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          152,
+          224
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 15,
+        "waypoints": [
+          [
+            200,
+            392
+          ],
+          [
+            200,
+            360
+          ],
+          [
+            184,
+            360
+          ],
+          [
+            184,
+            312
+          ],
+          [
+            152,
+            312
+          ],
+          [
+            152,
+            224
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3231,
+        "x": 154.2131805419922,
+        "y": 0.0,
+        "z": 228.23301696777344,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          216,
+          392
+        ],
+        [
+          225,
+          205,
+          392
+        ],
+        [
+          225,
+          205,
+          364
+        ],
+        [
+          225,
+          191,
+          362
+        ],
+        [
+          225,
+          187,
+          362
+        ],
+        [
+          225,
+          187,
+          317
+        ],
+        [
+          225,
+          180,
+          316
+        ],
+        [
+          225,
+          180,
+          316
+        ],
+        [
+          225,
+          193,
+          316
+        ],
+        [
+          225,
+          180,
+          316
+        ],
+        [
+          225,
+          180,
+          316
+        ],
+        [
+          225,
+          180,
+          315
+        ],
+        [
+          225,
+          180,
+          315
+        ],
+        [
+          225,
+          193,
+          315
+        ],
+        [
+          225,
+          180,
+          315
+        ],
+        [
+          225,
+          180,
+          315
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          305
+        ],
+        [
+          225,
+          194,
+          305
+        ],
+        [
+          225,
+          207,
+          305
+        ],
+        [
+          225,
+          183,
+          270
+        ],
+        [
+          225,
+          162,
+          247
+        ],
+        [
+          225,
+          154,
+          228
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "press": "A",
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 4,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 8
+        },
+        "label": "caretaker talks"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3339,
+        "x": 154.2131805419922,
+        "y": 0.0,
+        "z": 224.7535858154297,
+        "facing": 48256,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 8,
+        "voice_sound": 276
+      },
+      "ok": true
+    },
+    {
+      "i": 5,
+      "step": {
+        "shot": "caretaker-talk"
+      },
+      "file": "caretaker-talk.png"
+    },
+    {
+      "i": 6,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3412,
+        "x": 154.2131805419922,
+        "y": 0.0,
+        "z": 224.7535858154297,
+        "facing": 48256,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "press": "L",
+        "hold": 0.3,
+        "wait": 3.0
+      }
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "caretaker: Mind Read shows a thought"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3552,
+        "x": 154.2131805419922,
+        "y": 0.0,
+        "z": 224.7535858154297,
+        "facing": 48256,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "shot": "caretaker-mind"
+      },
+      "file": "caretaker-mind.png"
+    },
+    {
+      "i": 11,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 12,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3622,
+        "x": 154.2131805419922,
+        "y": 0.0,
+        "z": 224.7535858154297,
+        "facing": 48256,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          376,
+          272
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 20,
+        "waypoints": [
+          [
+            152,
+            248
+          ],
+          [
+            248,
+            248
+          ],
+          [
+            248,
+            280
+          ],
+          [
+            264,
+            280
+          ],
+          [
+            264,
+            296
+          ],
+          [
+            360,
+            296
+          ],
+          [
+            360,
+            280
+          ],
+          [
+            376,
+            272
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4176,
+        "x": 372.2596130371094,
+        "y": 0.0,
+        "z": 275.83982849121094,
+        "facing": 0,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          154,
+          225
+        ],
+        [
+          225,
+          154,
+          240
+        ],
+        [
+          225,
+          154,
+          245
+        ],
+        [
+          225,
+          154,
+          245
+        ],
+        [
+          225,
+          189,
+          246
+        ],
+        [
+          225,
+          223,
+          246
+        ],
+        [
+          225,
+          241,
+          246
+        ],
+        [
+          225,
+          245,
+          246
+        ],
+        [
+          225,
+          245,
+          246
+        ],
+        [
+          225,
+          245,
+          271
+        ],
+        [
+          225,
+          245,
+          276
+        ],
+        [
+          225,
+          245,
+          276
+        ],
+        [
+          225,
+          257,
+          278
+        ],
+        [
+          225,
+          261,
+          278
+        ],
+        [
+          225,
+          261,
+          278
+        ],
+        [
+          225,
+          261,
+          290
+        ],
+        [
+          225,
+          261,
+          290
+        ],
+        [
+          225,
+          294,
+          294
+        ],
+        [
+          225,
+          329,
+          294
+        ],
+        [
+          225,
+          351,
+          294
+        ],
+        [
+          225,
+          356,
+          294
+        ],
+        [
+          225,
+          356,
+          294
+        ],
+        [
+          225,
+          356,
+          285
+        ],
+        [
+          225,
+          356,
+          285
+        ],
+        [
+          225,
+          369,
+          282
+        ],
+        [
+          225,
+          369,
+          276
+        ],
+        [
+          225,
+          372,
+          276
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 15,
+      "step": {
+        "press": "A",
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 16,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 9
+        },
+        "label": "supply keeper talks"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4284,
+        "x": 372.2596130371094,
+        "y": 0.0,
+        "z": 272.3603973388672,
+        "facing": 50752,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 9,
+        "voice_sound": 284
+      },
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "shot": "supply-keeper-talk"
+      },
+      "file": "supply-keeper-talk.png"
+    },
+    {
+      "i": 18,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 19,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4357,
+        "x": 372.2596130371094,
+        "y": 0.0,
+        "z": 272.3603973388672,
+        "facing": 50752,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 20,
+      "step": {
+        "press": "L",
+        "hold": 0.3,
+        "wait": 3.0
+      }
+    },
+    {
+      "i": 21,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "supply keeper: Mind Read shows a thought"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4497,
+        "x": 372.2596130371094,
+        "y": 0.0,
+        "z": 272.3603973388672,
+        "facing": 50752,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 22,
+      "step": {
+        "shot": "supply-keeper-mind"
+      },
+      "file": "supply-keeper-mind.png"
+    },
+    {
+      "i": 23,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 24,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4567,
+        "x": 372.2596130371094,
+        "y": 0.0,
+        "z": 272.3603973388672,
+        "facing": 50752,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 25,
+      "step": {
+        "walk_to": [
+          360,
+          352
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 17,
+        "waypoints": [
+          [
+            360,
+            280
+          ],
+          [
+            360,
+            296
+          ],
+          [
+            280,
+            296
+          ],
+          [
+            280,
+            360
+          ],
+          [
+            360,
+            352
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5000,
+        "x": 355.4129333496094,
+        "y": 0.0,
+        "z": 355.4189758300781,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          372,
+          272
+        ],
+        [
+          225,
+          365,
+          272
+        ],
+        [
+          225,
+          365,
+          277
+        ],
+        [
+          225,
+          365,
+          277
+        ],
+        [
+          225,
+          362,
+          289
+        ],
+        [
+          225,
+          362,
+          292
+        ],
+        [
+          225,
+          362,
+          292
+        ],
+        [
+          225,
+          328,
+          292
+        ],
+        [
+          225,
+          293,
+          294
+        ],
+        [
+          225,
+          285,
+          294
+        ],
+        [
+          225,
+          285,
+          294
+        ],
+        [
+          225,
+          282,
+          328
+        ],
+        [
+          225,
+          282,
+          350
+        ],
+        [
+          225,
+          282,
+          356
+        ],
+        [
+          225,
+          282,
+          356
+        ],
+        [
+          225,
+          316,
+          358
+        ],
+        [
+          225,
+          348,
+          358
+        ],
+        [
+          225,
+          355,
+          358
+        ],
+        [
+          225,
+          355,
+          355
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 26,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 27,
+      "step": {
+        "press": "A",
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 28,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 10
+        },
+        "label": "traveler talks"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5108,
+        "x": 355.4129333496094,
+        "y": 0.0,
+        "z": 351.9395446777344,
+        "facing": 51136,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 10,
+        "voice_sound": 272
+      },
+      "ok": true
+    },
+    {
+      "i": 29,
+      "step": {
+        "shot": "traveler-talk"
+      },
+      "file": "traveler-talk.png"
+    },
+    {
+      "i": 30,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 31,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5181,
+        "x": 355.4129333496094,
+        "y": 0.0,
+        "z": 351.9395446777344,
+        "facing": 51136,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 32,
+      "step": {
+        "press": "L",
+        "hold": 0.3,
+        "wait": 3.0
+      }
+    },
+    {
+      "i": 33,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "traveler: Mind Read shows a thought"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5321,
+        "x": 355.4129333496094,
+        "y": 0.0,
+        "z": 351.9395446777344,
+        "facing": 51136,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 34,
+      "step": {
+        "shot": "traveler-mind"
+      },
+      "file": "traveler-mind.png"
+    },
+    {
+      "i": 35,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 36,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5391,
+        "x": 355.4129333496094,
+        "y": 0.0,
+        "z": 351.9395446777344,
+        "facing": 51136,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 37,
+      "step": {
+        "walk_to": [
+          272,
+          360
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 7,
+        "waypoints": [
+          [
+            360,
+            360
+          ],
+          [
+            272,
+            360
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5544,
+        "x": 274.6062927246094,
+        "y": 0.0,
+        "z": 357.95277404785156,
+        "facing": 32768,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          355,
+          352
+        ],
+        [
+          225,
+          355,
+          356
+        ],
+        [
+          225,
+          355,
+          356
+        ],
+        [
+          225,
+          321,
+          358
+        ],
+        [
+          225,
+          287,
+          358
+        ],
+        [
+          225,
+          277,
+          358
+        ],
+        [
+          225,
+          275,
+          358
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 38,
+      "step": {
+        "press": "LEFT",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 39,
+      "step": {
+        "press": "A",
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 40,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 11
+        },
+        "label": "watcher talks"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5652,
+        "x": 271.1268615722656,
+        "y": 0.0,
+        "z": 357.95277404785156,
+        "facing": 31872,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 11,
+        "voice_sound": 272
+      },
+      "ok": true
+    },
+    {
+      "i": 41,
+      "step": {
+        "shot": "watcher-talk"
+      },
+      "file": "watcher-talk.png"
+    },
+    {
+      "i": 42,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 43,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5725,
+        "x": 271.1268615722656,
+        "y": 0.0,
+        "z": 357.95277404785156,
+        "facing": 31872,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 44,
+      "step": {
+        "press": "L",
+        "hold": 0.3,
+        "wait": 3.0
+      }
+    },
+    {
+      "i": 45,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "watcher: Mind Read shows a thought"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5865,
+        "x": 271.1268615722656,
+        "y": 0.0,
+        "z": 357.95277404785156,
+        "facing": 31872,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 46,
+      "step": {
+        "shot": "watcher-mind"
+      },
+      "file": "watcher-mind.png"
+    },
+    {
+      "i": 47,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 48,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 5935,
+        "x": 271.1268615722656,
+        "y": 0.0,
+        "z": 357.95277404785156,
+        "facing": 31872,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 49,
+      "step": {
+        "walk_to": [
+          184,
+          320
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 8,
+        "waypoints": [
+          [
+            264,
+            344
+          ],
+          [
+            184,
+            344
+          ],
+          [
+            184,
+            320
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 8692,
+        "x": 188.52833557128906,
+        "y": 0.0,
+        "z": 323.4408721923828,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          271,
+          358
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          268,
+          349
+        ],
+        [
+          225,
+          268,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          271,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          349
+        ],
+        [
+          225,
+          257,
+          329
+        ],
+        [
+          225,
+          223,
+          329
+        ],
+        [
+          225,
+          195,
+          329
+        ],
+        [
+          225,
+          189,
+          329
+        ],
+        [
+          225,
+          189,
+          323
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 50,
+      "step": {
+        "press": "UP",
+        "hold": 0.08,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 51,
+      "step": {
+        "press": "A",
+        "wait": 1.2
+      }
+    },
+    {
+      "i": 52,
+      "step": {
+        "expect": {
+          "dialogue": "open",
+          "talk_actor": 12
+        },
+        "label": "resident talks"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 8800,
+        "x": 188.52833557128906,
+        "y": 0.0,
+        "z": 319.96144104003906,
+        "facing": 47232,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 12,
+        "voice_sound": 276
+      },
+      "ok": true
+    },
+    {
+      "i": 53,
+      "step": {
+        "shot": "resident-talk"
+      },
+      "file": "resident-talk.png"
+    },
+    {
+      "i": 54,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 55,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 8873,
+        "x": 188.52833557128906,
+        "y": 0.0,
+        "z": 319.96144104003906,
+        "facing": 47232,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 56,
+      "step": {
+        "press": "L",
+        "hold": 0.3,
+        "wait": 3.0
+      }
+    },
+    {
+      "i": 57,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "resident: Mind Read shows a thought"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 9013,
+        "x": 188.52833557128906,
+        "y": 0.0,
+        "z": 319.96144104003906,
+        "facing": 47232,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 58,
+      "step": {
+        "shot": "resident-mind"
+      },
+      "file": "resident-mind.png"
+    },
+    {
+      "i": 59,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 60,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        }
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 9083,
+        "x": 188.52833557128906,
+        "y": 0.0,
+        "z": 319.96144104003906,
+        "facing": 47232,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 225,
+    "entrance": 1,
+    "sequence_result": 3,
+    "frame": 558,
+    "x": 216.0,
+    "y": 0.0,
+    "z": 392.0,
+    "facing": 16384,
+    "coins": 488,
+    "hpMax": 117,
+    "ppMax": 29,
+    "hp": 112,
+    "pp": 9,
+    "talk_actor": null,
+    "voice_sound": null
+  },
+  "last_completed": {
+    "index": 60,
+    "state": {
+      "flags": {},
+      "scene": 225,
+      "entrance": 1,
+      "sequence_result": 3,
+      "frame": 9083,
+      "x": 188.52833557128906,
+      "y": 0.0,
+      "z": 319.96144104003906,
+      "facing": 47232,
+      "coins": 488,
+      "hpMax": 117,
+      "ppMax": 29,
+      "hp": 112,
+      "pp": 9,
+      "talk_actor": null,
+      "voice_sound": null
+    }
+  }
+}

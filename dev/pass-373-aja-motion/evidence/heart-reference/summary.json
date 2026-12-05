@@ -1,0 +1,156 @@
+{
+ "label": "heart-reference",
+ "evidence": "diagnostic native gameplay, frame-stepped (headless libmgba 0.10.5, game time)",
+ "actions": [
+  {
+   "name": "round02-action1",
+   "frames": 1208,
+   "first_game_frame": 4006,
+   "leave": 11,
+   "arrive": 12,
+   "approach_frames": 1,
+   "approach_px": 112.4,
+   "peak_speed": 112.42,
+   "stop": {
+    "x": 44.5,
+    "z": -36.0
+   },
+   "max_lift": -0.0,
+   "y_at_stop": -0.0,
+   "returned_at": null,
+   "return_frames": null,
+   "target_unit": 3,
+   "stop_to_target_px": 37.5,
+   "anchor_to_target_px": 149.9,
+   "overshoot": false,
+   "travelled_fraction": 0.75,
+   "contact": 13,
+   "contact_after_arrive": 1,
+   "frame_at_contact": 4,
+   "pose_at_contact": 2,
+   "return_poses": [
+    [
+     2,
+     4
+    ]
+   ],
+   "poses": [
+    [
+     0,
+     1,
+     10,
+     10
+    ],
+    [
+     12,
+     2,
+     4,
+     4
+    ]
+   ],
+   "rear_frames": [],
+   "final": {
+    "pose": 2,
+    "frame": 4,
+    "at_anchor": false
+   },
+   "party_frames_missing": {
+    "3": 1
+   }
+  }
+ ],
+ "offsets_check": {
+  "anchor": [
+   -62.0,
+   0.0
+  ],
+  "position": [
+   -62.0,
+   0.0
+  ],
+  "anims": [
+   484
+  ]
+ },
+ "entry": {
+  "frames": 240,
+  "poses": [
+   [
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    3,
+    1,
+    1,
+    0
+   ],
+   [
+    48,
+    1,
+    11,
+    10
+   ],
+   [
+    61,
+    1,
+    10,
+    10
+   ],
+   [
+    95,
+    1,
+    0,
+    0
+   ],
+   [
+    142,
+    1,
+    10,
+    10
+   ],
+   [
+    188,
+    1,
+    0,
+    0
+   ],
+   [
+    235,
+    1,
+    10,
+    10
+   ]
+  ],
+  "rear_frames": [],
+  "yaw": [
+   12288,
+   8192
+  ],
+  "party_frames_missing": {
+   "3": 1
+  }
+ },
+ "inputs": [
+  "round 1: A for a message (1)",
+  "round 1: A for a message (2)",
+  "member 0: Defend after 1 LEFT",
+  "member 1: Defend after 1 LEFT",
+  "member 2: Defend after 1 LEFT",
+  "member 3: Defend after 1 LEFT",
+  "round 1: A for a waiting message at frame 300",
+  "round 1: A for a waiting message at frame 601",
+  "round 1: A for a waiting message at frame 902",
+  "round 1: A for a waiting message at frame 1203",
+  "member 0: Defend after 1 LEFT",
+  "member 1: Defend after 1 LEFT",
+  "member 2: Defend after 1 LEFT",
+  "member 3: Defend after 1 LEFT",
+  "round 2: A for a waiting message at frame 300",
+  "round 2: A for a waiting message at frame 601",
+  "round 2: A for a waiting message at frame 902",
+  "round 2: A for a waiting message at frame 1203"
+ ]
+}

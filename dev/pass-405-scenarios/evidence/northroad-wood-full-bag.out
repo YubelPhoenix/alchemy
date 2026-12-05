@@ -1,0 +1,1 @@
+{"scenario": "Northroad firewood reward with every bag full: the Nut stays claimable", "ok": true, "error": null} | start: DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression

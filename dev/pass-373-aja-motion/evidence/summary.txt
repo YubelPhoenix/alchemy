@@ -1,0 +1,4 @@
+heart-reference capture exit 0
+aja capture exit 0
+aja-baseline-main build failed
+verdict exit 1

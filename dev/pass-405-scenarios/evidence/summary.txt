@@ -1,0 +1,9 @@
+northroad-exits-roundtrip exit 0
+northroad-npc-mind-read exit 0
+northroad-packs-save-reload exit 0
+northroad-winter-no-inspection exit 0
+northroad-winter-yes-inspection exit 0
+northroad-wood-before-allocation exit 0
+northroad-wood-continuous exit 0
+northroad-wood-full-bag exit 0
+northroad-wood-return exit 0

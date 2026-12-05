@@ -1,0 +1,1503 @@
+{
+  "scenario": "Northroad Waystation: every door both ways and the world map out and back",
+  "rom_sha256": "0e1c5c59cc95b5a824c84b4fb6d585a20dbd56fae1126068c65e9dc25de14b6e",
+  "elf_sha256": "bc1662fc3db3a0c72809f29f6fab80b5e05d982be0a3e8c65738ecf7b023ca8a",
+  "scenario_sha256": "c3739295b12ad4cdae2f81f027bd99f31b64a0e45f30fd0732ec0f163160d3fb",
+  "runner_sha256": "756c062069d47feabb3ec76322db98715a368b83e11ae0d296589f34b47d96f9",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadWaystation",
+    "entrance": 1,
+    "xz": [
+      216,
+      392
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "near": [
+            216,
+            392,
+            8
+          ],
+          "dialogue": "closed"
+        },
+        "label": "exterior arrival point (entrance 1)"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 606,
+        "x": 216.0,
+        "y": 0.0,
+        "z": 392.0,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "walk_to": [
+          136,
+          184
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "expect_scene": "SceneId_NorthroadWaystation",
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 19,
+        "waypoints": [
+          [
+            200,
+            392
+          ],
+          [
+            200,
+            360
+          ],
+          [
+            184,
+            360
+          ],
+          [
+            184,
+            312
+          ],
+          [
+            152,
+            312
+          ],
+          [
+            152,
+            216
+          ],
+          [
+            136,
+            216
+          ],
+          [
+            136,
+            184
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3341,
+        "x": 138.62237548828125,
+        "y": 0.0,
+        "z": 188.26547241210938,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          216,
+          392
+        ],
+        [
+          225,
+          205,
+          392
+        ],
+        [
+          225,
+          205,
+          364
+        ],
+        [
+          225,
+          191,
+          362
+        ],
+        [
+          225,
+          187,
+          362
+        ],
+        [
+          225,
+          187,
+          317
+        ],
+        [
+          225,
+          180,
+          316
+        ],
+        [
+          225,
+          180,
+          316
+        ],
+        [
+          225,
+          193,
+          316
+        ],
+        [
+          225,
+          180,
+          316
+        ],
+        [
+          225,
+          180,
+          316
+        ],
+        [
+          225,
+          180,
+          315
+        ],
+        [
+          225,
+          180,
+          315
+        ],
+        [
+          225,
+          193,
+          315
+        ],
+        [
+          225,
+          180,
+          315
+        ],
+        [
+          225,
+          180,
+          315
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          180,
+          314
+        ],
+        [
+          225,
+          194,
+          305
+        ],
+        [
+          225,
+          194,
+          305
+        ],
+        [
+          225,
+          207,
+          305
+        ],
+        [
+          225,
+          183,
+          270
+        ],
+        [
+          225,
+          162,
+          247
+        ],
+        [
+          225,
+          154,
+          220
+        ],
+        [
+          225,
+          142,
+          218
+        ],
+        [
+          225,
+          139,
+          218
+        ],
+        [
+          225,
+          139,
+          188
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 2,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadRefuge",
+          "near": [
+            152,
+            216,
+            10
+          ]
+        },
+        "label": "door 2 leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 226,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 3503,
+        "x": 152.0,
+        "y": 0.0,
+        "z": 216.0,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "shot": "door2-inside"
+      },
+      "file": "door2-inside.png"
+    },
+    {
+      "i": 5,
+      "step": {
+        "walk_to": [
+          152,
+          264
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_NorthroadWaystation"
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 3546,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          226,
+          152,
+          216
+        ],
+        [
+          225,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 6,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 7,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "near": [
+            136,
+            184,
+            12
+          ]
+        },
+        "label": "interior exit returns to exterior entrance 2"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 3654,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 8,
+      "step": {
+        "shot": "door2-back"
+      },
+      "file": "door2-back.png"
+    },
+    {
+      "i": 9,
+      "step": {
+        "walk_to": [
+          376,
+          200
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "expect_scene": "SceneId_NorthroadWaystation",
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 17,
+        "waypoints": [
+          [
+            264,
+            184
+          ],
+          [
+            264,
+            200
+          ],
+          [
+            376,
+            200
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 2,
+        "sequence_result": 3,
+        "frame": 4035,
+        "x": 371.0894775390625,
+        "y": 0.0,
+        "z": 197.8888702392578,
+        "facing": 0,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          136,
+          184
+        ],
+        [
+          225,
+          171,
+          184
+        ],
+        [
+          225,
+          205,
+          184
+        ],
+        [
+          225,
+          240,
+          184
+        ],
+        [
+          225,
+          256,
+          184
+        ],
+        [
+          225,
+          261,
+          184
+        ],
+        [
+          225,
+          261,
+          184
+        ],
+        [
+          225,
+          261,
+          195
+        ],
+        [
+          225,
+          261,
+          195
+        ],
+        [
+          225,
+          294,
+          198
+        ],
+        [
+          225,
+          329,
+          198
+        ],
+        [
+          225,
+          363,
+          198
+        ],
+        [
+          225,
+          371,
+          198
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 11,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadStorehouse",
+          "near": [
+            136,
+            184,
+            10
+          ]
+        },
+        "label": "door 3 leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 227,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 4196,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "shot": "door3-inside"
+      },
+      "file": "door3-inside.png"
+    },
+    {
+      "i": 13,
+      "step": {
+        "walk_to": [
+          136,
+          232
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_NorthroadWaystation"
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 3,
+        "sequence_result": 3,
+        "frame": 4239,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          227,
+          136,
+          184
+        ],
+        [
+          225,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 15,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "near": [
+            376,
+            200,
+            12
+          ]
+        },
+        "label": "interior exit returns to exterior entrance 3"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 3,
+        "sequence_result": 3,
+        "frame": 4346,
+        "x": 376.0,
+        "y": 0.0,
+        "z": 200.0,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "shot": "door3-back"
+      },
+      "file": "door3-back.png"
+    },
+    {
+      "i": 17,
+      "step": {
+        "walk_to": [
+          120,
+          360
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "expect_scene": "SceneId_NorthroadWaystation",
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 27,
+        "waypoints": [
+          [
+            264,
+            200
+          ],
+          [
+            264,
+            216
+          ],
+          [
+            248,
+            216
+          ],
+          [
+            248,
+            344
+          ],
+          [
+            232,
+            344
+          ],
+          [
+            232,
+            360
+          ],
+          [
+            120,
+            360
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 3,
+        "sequence_result": 3,
+        "frame": 6664,
+        "x": 124.97431945800781,
+        "y": 0.0,
+        "z": 357.89268493652344,
+        "facing": 32768,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          376,
+          200
+        ],
+        [
+          225,
+          307,
+          200
+        ],
+        [
+          225,
+          269,
+          200
+        ],
+        [
+          225,
+          266,
+          210
+        ],
+        [
+          225,
+          266,
+          213
+        ],
+        [
+          225,
+          254,
+          213
+        ],
+        [
+          225,
+          250,
+          282
+        ],
+        [
+          225,
+          250,
+          336
+        ],
+        [
+          225,
+          250,
+          340
+        ],
+        [
+          225,
+          238,
+          340
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          350
+        ],
+        [
+          225,
+          238,
+          336
+        ],
+        [
+          225,
+          170,
+          342
+        ],
+        [
+          225,
+          167,
+          344
+        ],
+        [
+          225,
+          167,
+          354
+        ],
+        [
+          225,
+          125,
+          358
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 18,
+      "step": {
+        "press": "UP",
+        "hold": 0.5,
+        "wait": 2.5
+      }
+    },
+    {
+      "i": 19,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadHome",
+          "near": [
+            136,
+            184,
+            10
+          ]
+        },
+        "label": "door 4 leads in at the interior entrance"
+      },
+      "state": {
+        "flags": {},
+        "scene": 228,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 6825,
+        "x": 136.0,
+        "y": 0.0,
+        "z": 184.0,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 20,
+      "step": {
+        "shot": "door4-inside"
+      },
+      "file": "door4-inside.png"
+    },
+    {
+      "i": 21,
+      "step": {
+        "walk_to": [
+          136,
+          232
+        ],
+        "tol": 5,
+        "budget": 40,
+        "expect_scene": "SceneId_NorthroadWaystation"
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 6868,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          228,
+          136,
+          184
+        ],
+        [
+          225,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 22,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 23,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "near": [
+            120,
+            360,
+            12
+          ]
+        },
+        "label": "interior exit returns to exterior entrance 4"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 6976,
+        "x": 120.0,
+        "y": 0.0,
+        "z": 360.0,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 24,
+      "step": {
+        "shot": "door4-back"
+      },
+      "file": "door4-back.png"
+    },
+    {
+      "i": 25,
+      "step": {
+        "walk_to": [
+          216,
+          392
+        ],
+        "map": "map_editor_northroadwaystation",
+        "tol": 5,
+        "budget": 60,
+        "avoid": [
+          [
+            152,
+            200
+          ],
+          [
+            376,
+            248
+          ],
+          [
+            360,
+            328
+          ],
+          [
+            248,
+            360
+          ],
+          [
+            184,
+            296
+          ]
+        ]
+      },
+      "route": {
+        "cells": 9,
+        "waypoints": [
+          [
+            216,
+            360
+          ],
+          [
+            216,
+            392
+          ]
+        ]
+      },
+      "end": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 4,
+        "sequence_result": 3,
+        "frame": 7177,
+        "x": 212.15570068359375,
+        "y": 0.0,
+        "z": 388.0229187011719,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          225,
+          120,
+          360
+        ],
+        [
+          225,
+          155,
+          360
+        ],
+        [
+          225,
+          189,
+          360
+        ],
+        [
+          225,
+          208,
+          360
+        ],
+        [
+          225,
+          212,
+          360
+        ],
+        [
+          225,
+          212,
+          360
+        ],
+        [
+          225,
+          212,
+          383
+        ],
+        [
+          225,
+          212,
+          388
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 26,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.5,
+        "wait": 3.5
+      }
+    },
+    {
+      "i": 27,
+      "step": {
+        "expect": {
+          "scene": "SceneId_WorldMap"
+        },
+        "label": "exterior exit 1 leads to the world map"
+      },
+      "state": {
+        "flags": {},
+        "scene": 2,
+        "entrance": 101,
+        "sequence_result": 3,
+        "frame": 7400,
+        "x": 5848.0,
+        "y": 0.0,
+        "z": 304.0,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "shot": "world-map-outside-northroad"
+      },
+      "file": "world-map-outside-northroad.png"
+    },
+    {
+      "i": 29,
+      "step": {
+        "press": "UP",
+        "hold": 0.4,
+        "wait": 3.5
+      }
+    },
+    {
+      "i": 30,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadWaystation",
+          "near": [
+            216,
+            392,
+            12
+          ]
+        },
+        "label": "stepping onto the Northroad icon re-enters at entrance 1"
+      },
+      "state": {
+        "flags": {},
+        "scene": 225,
+        "entrance": 1,
+        "sequence_result": 3,
+        "frame": 7617,
+        "x": 216.0,
+        "y": 0.0,
+        "z": 392.0,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 31,
+      "step": {
+        "shot": "world-map-reentry"
+      },
+      "file": "world-map-reentry.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time",
+    "reads": "read-only bus reads between frames (headless libmgba 0.10.5)",
+    "hardware": "NOT hardware"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "headless mgba_host (libmgba 0.10.5)",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 225,
+    "entrance": 1,
+    "sequence_result": 3,
+    "frame": 558,
+    "x": 216.0,
+    "y": 0.0,
+    "z": 392.0,
+    "facing": 16384,
+    "coins": 488,
+    "hpMax": 117,
+    "ppMax": 29,
+    "hp": 112,
+    "pp": 9,
+    "talk_actor": null,
+    "voice_sound": null
+  },
+  "last_completed": {
+    "index": 31,
+    "state": {
+      "flags": {},
+      "scene": 225,
+      "entrance": 1,
+      "sequence_result": 3,
+      "frame": 7617,
+      "x": 216.0,
+      "y": 0.0,
+      "z": 392.0,
+      "facing": 49152,
+      "coins": 488,
+      "hpMax": 117,
+      "ppMax": 29,
+      "hp": 112,
+      "pp": 9,
+      "talk_actor": null,
+      "voice_sound": null
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "case": "altin-flood-defeat",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "altin-flood-low-level.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": -1,
+  "flags": {
+   "2311": 0
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 81,
+  "entrance": 98,
+  "stale_result": 3
+ },
+ "battle": {
+  "formation": 403,
+  "enemies": [
+   540,
+   104
+  ],
+  "party": [
+   112,
+   92
+  ]
+ },
+ "flee_attempts": null,
+ "after": {
+  "scene": 9,
+  "entrance": 12,
+  "sequence_result": -1,
+  "flags": {
+   "0x907": 0
+  }
+ },
+ "checks": {
+  "sequence_result": true,
+  "flags": true
+ },
+ "passed": true
+}

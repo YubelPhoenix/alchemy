@@ -1,0 +1,2 @@
+headless x3 parallel: 3s, failures 0
+qt x1: 88s, exit 0
