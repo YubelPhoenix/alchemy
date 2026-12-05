@@ -41,9 +41,9 @@ jobs:
         run: |
           ASHFALL_TREE="$PWD" python3 -m pytest -q tools/ashfall_devkit/quest 2>&1 | tee evidence/quest-tests.txt; test ${PIPESTATUS[0]} -eq 0
           demo=tools/ashfall_devkit/quest/examples/demo_watch_patrol.json
-          python3 tools/ashfall_devkit/quest/quest_factory.py check $demo . --json evidence/check.json | tee evidence/check.txt
-          python3 tools/ashfall_devkit/quest/quest_factory.py plan $demo . > evidence/plan.diff
-          python3 tools/ashfall_devkit/quest/quest_factory.py apply $demo . | tee evidence/apply.txt
+          python3 tools/ashfall_devkit/quest/quest_factory.py check $demo . --owner claude --json evidence/check.json | tee evidence/check.txt
+          python3 tools/ashfall_devkit/quest/quest_factory.py plan $demo . --owner claude > evidence/plan.diff
+          python3 tools/ashfall_devkit/quest/quest_factory.py apply $demo . --owner claude | tee evidence/apply.txt
           python3 tools/ashfall_devkit/quest/quest_factory.py test $demo . --out evidence/scenarios
           cp games/tbs/src/scene/quest_watch_patrol.inc evidence/
       - name: Build the ROM with the generated quest

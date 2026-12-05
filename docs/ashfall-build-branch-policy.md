@@ -1,5 +1,8 @@
 # Ashfall: authoritative build and integration notes
 
+> Two-developer working agreements (flag ranges, append-only text and tables, incremental bundles against the
+> latest integration head, no merge into main without Pascal) are in `docs/ashfall-development-policy.md`.
+
 **Authoritative build branch:** `dark-story-rewrite`.
 
 The branch was consolidated from `mia-exit-smoothing` (its two tested Mercury

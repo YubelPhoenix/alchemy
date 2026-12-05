@@ -17,7 +17,27 @@
       "gameplay",
       "narrative",
       "native_verification"
-    ]
+    ],
+    "collaboration": {
+      "agreed": "2026-12-05 (Pascal, GPT and Claude; docs/ashfall-development-policy.md)",
+      "flag_ranges": {
+        "gpt": [
+          "0xb13",
+          "0xcff"
+        ],
+        "claude": [
+          "0xd00",
+          "0xebf"
+        ]
+      },
+      "integration_head": "Start from the latest verified shared integration head; exchange incremental bundles against it only.",
+      "append_only": [
+        "games/tbs/text/en.po",
+        "scene trigger tables",
+        "games/tbs/objects.tsv"
+      ],
+      "main": "Nothing merges into main without Pascal's authorization."
+    }
   },
   "entries": [
     {

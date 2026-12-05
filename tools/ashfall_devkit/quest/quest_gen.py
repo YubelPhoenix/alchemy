@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Ashfall quest/event generator v2 (host tool; it generates source: compile and emulator evidence come from the pipeline you run it in).
-  quest_gen.py plan  CONFIG.json REPO [--owner WHO]   print a reviewable unified diff; touches nothing
-  quest_gen.py apply CONFIG.json REPO [--owner WHO]   write the changes into REPO (use an isolated worktree/copy), all-or-nothing
+  quest_gen.py plan  CONFIG.json REPO --owner claude|gpt   print a reviewable unified diff; touches nothing
+  quest_gen.py apply CONFIG.json REPO --owner claude|gpt   write the changes into REPO (use an isolated worktree/copy), all-or-nothing
+Flags come only from the owner's range (docs/ashfall-master-tracker.json policy.collaboration.flag_ranges;
+docs/ashfall-development-policy.md).
 The Quest Factory front end (quest_factory.py) adds `check` and `test` (headless playthrough scenarios) on top of this.
 
 Generates: flags (allocated in 0xa0d-0xee1, never reusing a used value, defined in flags.h; the define is the registration), append-only
@@ -41,13 +43,28 @@ def reserved_in_flags_h(repo):
     t = (repo / 'games/tbs/include/flags.h').read_text(); out = {int(h, 16) for h in re.findall(r'\b0x([0-9a-fA-F]{3})\b', t)}
     for a, b in re.findall(r'0x([0-9a-fA-F]{3})\s*(?:-|–|to)\s*0x([0-9a-fA-F]{3})', t): out |= set(range(int(a, 16), int(b, 16) + 1))
     return out | RETIRED
-def allocate_values(repo, name, n):
+def owner_ranges(repo):
+    """The flag ranges each developer owns (docs/ashfall-master-tracker.json policy.collaboration.flag_ranges)."""
+    p = repo / 'docs/ashfall-master-tracker.json'
+    if not p.exists(): die('docs/ashfall-master-tracker.json missing: cannot read the flag ownership ranges')
+    r = json.loads(p.read_text()).get('policy', {}).get('collaboration', {}).get('flag_ranges')
+    if not r: die('the tracker policy has no collaboration.flag_ranges')
+    return {k: (int(a, 16), int(b, 16)) for k, (a, b) in r.items()}
+def allocate_values(repo, name, n, owner=None):
+    """n new flag values; with an owner, only inside that owner's range (the working agreement), never elsewhere."""
     fr = flag_module(repo); banned = reserved_in_flags_h(repo); got = []; reg = {'allocations': {}}
+    if owner is not None:
+        ranges = owner_ranges(repo)
+        if owner not in ranges: die(f'owner "{owner}" has no flag range; owners: {sorted(ranges)}')
+        lo, hi = ranges[owner]
+        # Everything outside the owner's range counts as taken, so the tree's allocator can only answer inside it.
+        for v in list(range(LO, lo)) + list(range(hi + 1, HI + 1)): reg['allocations'][hex(v)] = {'owner': 'other developer'}
     for _ in range(n):
         for _try in range(4096):
             try: v = fr.allocate(repo, name, 1, '', reg)[0]
             except Exception as e: die(f'allocator failed: {e}')
             reg['allocations'][hex(v)] = {'owner': name}
+            if owner is not None and not lo <= v <= hi: die(f'allocator answered {hex(v)} outside {owner}\'s range {hex(lo)}-{hex(hi)}')
             if v not in banned and v not in got: got.append(v); break
         else: die('could not find a flag outside reserved/retired values')
     return got
@@ -235,7 +252,7 @@ class Gen:
         c = s.cfg; return list(c.get('flags', [])) + [f'stage_{x}' for x in c.get('stages', [])] + [f'{k}_{w}' for k in c.get('battles', {}) for w in ('pending', 'won')]
     def allocate_flags(s):
         names = set(re.findall(r'#define\s+(FLAG_\w+)', s.read('games/tbs/include/flags.h'))); keys = s.flag_keys()
-        for k, v in zip(keys, allocate_values(s.repo, f'FLAG_{s.qid}', len(keys))):
+        for k, v in zip(keys, allocate_values(s.repo, f'FLAG_{s.qid}', len(keys), s.owner)):
             nm = f'FLAG_{s.qid}_{upper(k)}'
             if nm in names: die(f'flag name already exists: {nm}')
             s.flags[k] = (nm, v)
@@ -449,7 +466,7 @@ class Gen:
         for p in sorted((s.repo / 'games/tbs/src/scene').glob('*')):
             if p.suffix in ('.c', '.inc') and re.search(r'struct Trigger ' + tbl + r'\[\]', p.read_text(errors='replace')): rel = str(p.relative_to(s.repo)); return rel, s.read(rel)
         die(f'trigger table {tbl} not found')
-def build(cfg, repo, owner='QUEST_GEN'):
+def build(cfg, repo, owner):
     validate(cfg); g = Gen(cfg, repo, owner); g.generate(); return g
 def diff_of(g):
     d = ''
@@ -457,7 +474,10 @@ def diff_of(g):
         if new != g.orig.get(rel, ''): d += ''.join(difflib.unified_diff(g.orig.get(rel, '').splitlines(True), new.splitlines(True), f'a/{rel}', f'b/{rel}'))
     return d
 def run(argv):
-    mode, cfgp, repo = argv[1], Path(argv[2]), Path(argv[3]).resolve(); owner = argv[argv.index('--owner') + 1] if '--owner' in argv else 'QUEST_GEN'
+    mode, cfgp, repo = argv[1], Path(argv[2]), Path(argv[3]).resolve()
+    # The owner decides the flag range (claude 0xd00-0xebf, gpt 0xb13-0xcff); there is no default.
+    owner = argv[argv.index('--owner') + 1] if '--owner' in argv else __import__('os').environ.get('ASHFALL_OWNER')
+    if not owner: die('--owner claude|gpt is required (or ASHFALL_OWNER): flags are allocated only inside the owner\'s range')
     g = build(json.loads(cfgp.read_text()), repo, owner)
     if mode == 'plan':
         print(diff_of(g)); print(f'# plan: {sum(1 for r, n in g.files.items() if n != g.orig.get(r, ""))} files; flags {[(n, hex(v)) for n, v in g.flags.values()]}; messages {g.msgs}'); return 0

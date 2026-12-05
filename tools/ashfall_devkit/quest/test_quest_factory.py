@@ -75,17 +75,17 @@ def test_full_bag_keeps_reward_claimable():
 
 @needs_tree
 def test_demo_check_ok():
-    rep = f.check(copy.deepcopy(DEMO), TREE); assert rep['ok'], rep['errors']
+    rep = f.check(copy.deepcopy(DEMO), TREE, 'claude'); assert rep['ok'], rep['errors']
     assert rep['paths'] == {'golden': 7, 'decline': 2, 'full_bag': 5}
 @needs_tree
 def test_lint_finds_unused_message_and_dead_guard():
     c = copy.deepcopy(DEMO); c['messages']['spare'] = 'Nobody says this.'
     c['npcs'][1]['when'].append(copy.deepcopy(c['npcs'][1]['when'][0]))
-    rep = f.check(c, TREE)
+    rep = f.check(c, TREE, 'claude')
     assert not rep['ok'] and any('"spare"' in e for e in rep['errors']) and any('repeats an earlier condition' in e for e in rep['errors'])
 @needs_tree
 def test_generated_source_shape():
-    g = q.build(copy.deepcopy(DEMO), TREE); inc = g.files['games/tbs/src/scene/quest_watch_patrol.inc']
+    g = q.build(copy.deepcopy(DEMO), TREE, 'claude'); inc = g.files['games/tbs/src/scene/quest_watch_patrol.inc']
     tables = g.files['games/tbs/src/scene/alderwatch_scene_tables.inc']; scene = g.files['games/tbs/src/scene/alderwatch.c']
     assert 'QuestWatchPatrol_OnEnter();' in scene and scene.index('quest_watch_patrol.inc') < scene.index('QuestWatchPatrol_OnEnter();')
     head = tables.split('static struct Trigger sAlderwatchTriggers[] = {\n')[1].splitlines()[:3]
@@ -99,10 +99,21 @@ def test_generated_source_shape():
 def test_scenarios_after_apply(tmp_path):
     w = tmp_path / 'w'; subprocess.run(['git', 'clone', '-q', '--depth', '1', 'file://' + str(TREE), str(w)], check=True)
     for p in HERE.glob('*.py'): (w / 'tools/ashfall_devkit/quest' / p.name).write_bytes(p.read_bytes())
-    cp = tmp_path / 'c.json'; cp.write_text(json.dumps(DEMO)); q.run(['q', 'apply', str(cp), str(w)])
+    cp = tmp_path / 'c.json'; cp.write_text(json.dumps(DEMO)); q.run(['q', 'apply', str(cp), str(w), '--owner', 'claude'])
     sc = f.scenarios(copy.deepcopy(DEMO), w)
     gold = sc['quest-watch-patrol-golden.json']; kinds = [next(iter(s)) for s in gold['steps']]
     assert 'fight' in kinds and 'native_save' in kinds and 'reload' in kinds and kinds.count('walk_to') >= 4
     assert gold['start']['mode'] == 'diagnostic' and gold['start']['shortcut_l'] == '0x88d'
     dec = sc['quest-watch-patrol-decline.json']; assert any(s.get('pre') == 'RIGHT' for s in dec['steps'])
     assert sc['quest-watch-patrol-full_bag.json']['start']['fill_inventory'] == 'party'
+
+@needs_tree
+def test_owner_ranges_enforced():
+    r = q.owner_ranges(TREE); assert r == {'gpt': (0xb13, 0xcff), 'claude': (0xd00, 0xebf)}
+    c = q.allocate_values(TREE, 'FLAG_T', 3, 'claude'); g = q.allocate_values(TREE, 'FLAG_T', 3, 'gpt')
+    assert all(0xd00 <= v <= 0xebf for v in c) and all(0xb13 <= v <= 0xcff for v in g)
+    with pytest.raises(SystemExit): q.allocate_values(TREE, 'FLAG_T', 1, 'someone')
+@needs_tree
+def test_owner_required(tmp_path):
+    cp = tmp_path / 'c.json'; cp.write_text(json.dumps(DEMO)); os.environ.pop('ASHFALL_OWNER', None)
+    with pytest.raises(SystemExit): q.run(['q', 'plan', str(cp), str(TREE)])

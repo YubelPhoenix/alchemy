@@ -74,7 +74,7 @@ def test_two_npcs_same_table_both_wired(tmp_path):
     free = [a for a in range(60, 90) if not _re.search(r'TRIGGER_TALK,\s*%d\s*,' % a, txt)][0]
     c['npcs'].append({'name': 'extra', 'table': tbl, 'actor': free, 'script': [{'say': n0['script'][0].get('say', list(c['messages'])[0])}] if n0.get('script') and 'say' in n0['script'][0] else [{'say': list(c['messages'])[0]}]})
     cp = tmp_path / 'c.json'; cp.write_text(json.dumps(c))
-    q.run(['q', 'apply', str(cp), str(w)])
+    q.run(['q', 'apply', str(cp), str(w), '--owner', 'claude'])
     out = subprocess.check_output(['git', '-C', str(w), 'grep', '-h', 'Quest.*Talk', '--', 'games/tbs/src/scene'], text=True)
     assert out.count('TRIGGER_TALK') >= 2
 

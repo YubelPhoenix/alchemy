@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Ashfall Quest Factory: one quest config -> source, static checks and headless playthrough scenarios.
 
-  quest_factory.py check CONFIG.json REPO [--json OUT]     validate, generate in memory, lint the quest graph; touches nothing
-  quest_factory.py plan  CONFIG.json REPO                  the reviewable diff (quest_gen plan)
-  quest_factory.py apply CONFIG.json REPO                  write it (use an isolated worktree), all-or-nothing
+  quest_factory.py check CONFIG.json REPO --owner claude|gpt [--json OUT]   validate, generate in memory, lint; touches nothing
+  quest_factory.py plan  CONFIG.json REPO --owner claude|gpt                the reviewable diff (quest_gen plan)
+  quest_factory.py apply CONFIG.json REPO --owner claude|gpt                write it (an isolated worktree), all-or-nothing
+--owner picks the flag range from the working agreement (claude 0xd00-0xebf, gpt 0xb13-0xcff); there is no default.
   quest_factory.py test  CONFIG.json REPO --out DIR        after apply: write runner scenarios for the quest's paths
 
 `test` reads the flag values the apply step allocated (flags.h) and message names, then simulates the quest:
@@ -73,8 +74,8 @@ def lint(cfg, g):
         if key + '_won' not in read_flags: err.append(f'battle "{key}": nothing reacts to winning it')
     return err, warn
 
-def check(cfg, repo):
-    g = qg.build(cfg, repo, 'QUEST_FACTORY_CHECK'); e, w = lint(cfg, g)
+def check(cfg, repo, owner):
+    g = qg.build(cfg, repo, owner); e, w = lint(cfg, g)
     files = sorted(r for r, n in g.files.items() if n != g.orig.get(r, ''))
     rep = dict(quest=cfg['id'], files=files, flags={k: hex(v) for k, (n, v) in g.flags.items()}, messages=g.msgs,
                errors=e, warnings=w, ok=not e)
@@ -270,7 +271,9 @@ def main(argv):
     mode, cfgp, repo = argv[1], Path(argv[2]), Path(argv[3]).resolve(); cfg = json.loads(cfgp.read_text())
     if mode in ('plan', 'apply'): return qg.run([argv[0], mode, str(cfgp), str(repo)] + argv[4:])
     if mode == 'check':
-        rep = check(cfg, repo)
+        owner = argv[argv.index('--owner') + 1] if '--owner' in argv else __import__('os').environ.get('ASHFALL_OWNER')
+        if not owner: die('--owner claude|gpt is required (or ASHFALL_OWNER)')
+        rep = check(cfg, repo, owner)
         if '--json' in argv: Path(argv[argv.index('--json') + 1]).write_text(json.dumps(rep, indent=1))
         print(f'quest {rep["quest"]}: {"OK" if rep["ok"] else "FAIL"}; {len(rep["files"])} files, {len(rep["flags"])} flags, {len(rep["messages"])} messages; paths {rep.get("paths")}')
         for e in rep['errors']: print('  error:', e)
