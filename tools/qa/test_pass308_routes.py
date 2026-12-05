@@ -55,7 +55,7 @@ enum{FLAG_WEYARD_LAMAKAN_SURVEY_PENDING,FLAG_WEYARD_LAMAKAN_SURVEY_FOUND,FLAG_WE
 enum{ACTOR_SYSTEM_MAP=0,ACTOR_PARTY_LEADER=0,MsgWeyardLamakanTrailGuard=1,MsgWeyardLamakanSurveyTracks=2,ENCOUNTER_ZONE_LAMAKAN_TRAIL_GUARD=113,FORMATION_LAMAKAN_TRAIL_GUARD=399,LAMAKAN_CAVE_AFTER_TRAIL_GUARD=97,BATTLE_TYPE_SCRIPTED=1};
 static int f[6],msg,req,starts,ends,ok,after,defeat,type,marker;
 static struct FieldMock{int encounter,mode;}field;static struct FieldMock*gFieldWork=&field;
-static struct{s32 sceneId;int special,battleMusic;}gSaveBlock;
+static struct{s32 sceneId;int special,battleMusic,sequenceResult;}gSaveBlock;
 static int GameFlag_Get(int a){return f[a];}
 static void GameFlag_Set(int a){f[a]=1;}
 static void Event_Start(void){starts++;}

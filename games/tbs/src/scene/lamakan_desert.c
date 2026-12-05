@@ -369,6 +369,7 @@ static void LamakanDesert_RecordSurvey(void) {
     oldMusic = gSaveBlock.battleMusic;
     Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_LAMAKAN_TRAIL_GUARD, 0);
     if (gFieldWork->encounter == FORMATION_LAMAKAN_TRAIL_GUARD) {
+      gSaveBlock.sequenceResult = 0;
       GameFlag_Set(FLAG_WEYARD_LAMAKAN_TRAIL_FIGHT);
       Event_SetAfterBattleDestination((s32)&SceneId_LamakanDesertCave,
                                       LAMAKAN_CAVE_AFTER_TRAIL_GUARD);

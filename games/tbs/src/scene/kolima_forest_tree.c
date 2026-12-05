@@ -233,6 +233,7 @@ static void KolimaForestTree_DefendRoots(void) {
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_TRET_ROOT_DEFENSE, 0);
   if (gFieldWork->encounter == FORMATION_TRET_ROOT_DEFENSE) {
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_FIGHT);
     Event_SetAfterBattleDestination((s32)&SceneId_KolimaForestTree,
                                     TRET_ROOT_DEFENSE_RETURN);

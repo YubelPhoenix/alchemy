@@ -453,8 +453,10 @@ static void FuchinTemple_ConfrontApe(void) {
   gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MOGALL_ALTIN_LAMAKAN, 0);
-  if (gFieldWork->encounter == FUCHIN_APE_FORMATION)
+  if (gFieldWork->encounter == FUCHIN_APE_FORMATION) {
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_WEYARD_FUCHIN_APE_PENDING);
+  }
   Event_End();
 }
 
@@ -462,7 +464,7 @@ static void FuchinTemple_ApeAftermath(void) {
   s32 victory = FuchinTemple_ApeIncidentActive() &&
       GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_PENDING) &&
       gSaveBlock.entrance == FUCHIN_APE_RETURN &&
-      gSaveBlock.sequenceResult == 2 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
+      gSaveBlock.sequenceResult == 1 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
   GameFlag_Clear(FLAG_WEYARD_FUCHIN_APE_PENDING);
   if (!victory) return;
   Event_Start();
