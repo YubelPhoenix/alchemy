@@ -29,10 +29,13 @@ def main():
     def press(key, wait=0.6, note=''):
         s.press(key, wait); log.append(dict(press=key, note=note))
 
-    def film(name, seconds, fps=8):
+    def film(name, seconds, fps=8, advance_every=10):
+        # Battle messages wait for A: press it about once a second meanwhile.
         frames = []
-        for _ in range(int(seconds * fps)):
+        for k in range(int(seconds * fps)):
             frames.append(s.frame()); time.sleep(1 / fps)
+            if advance_every and k % advance_every == advance_every - 1:
+                s.press('A', 0.0, 0.06)
         frames[0].save(out / f'{name}.gif', save_all=True, append_images=frames[1:], duration=int(1000 / fps), loop=0)
         for i in range(0, len(frames), max(1, len(frames) // 6)):
             frames[i].save(out / f'{name}-{i:03d}.png')
@@ -78,7 +81,7 @@ def main():
         next_member(garet, 'ivan-commands'); ivan = portrait()
         press('A', 0.8, 'Ivan: Attack'); press('A', 0.4, 'target'); next_member(ivan, 'mia-commands'); mia = portrait()
         press('A', 0.8, 'Mia: Attack'); press('A', 0.4, 'target')
-        film('round1', 55)
+        film('round1', 70)
         shot('after')
     finally:
         s.stop()
