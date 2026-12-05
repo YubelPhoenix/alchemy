@@ -83,6 +83,23 @@ class Native(Base):
             mapfab.Library(str(p))
 
 
+class Autotile(Base):
+    def test_patch_picks_each_border_piece_from_its_neighbours(self):
+        lib = self.tmp / 'auto.tsv'
+        lib.write_text((SPECS.parent / 'prefabs' / 'vale_interior.tsv').read_text() +
+                       'autotile\tsample\tmap_005\t5\t5\t3\t3\t\t\t\t3x3 sample for the test\n')
+        s = dict(id='auto_test', label='AutoTest', library=str(lib), size=[8, 6], seed=1, sections=[dict(name='s', ops=[
+            dict(op='fill', terrain='void'), dict(op='patch', autotile='sample', rects=[[1, 1, 5, 3], [3, 4, 1, 1]])])])
+        b = mapfab.Builder(s); b.build(); L = mapfab.Library(str(lib))
+        def picture(x, y): return b.tables.mt[b.m.layers[0][y * 8 + x][0] & 4095]
+        def piece(r, c):
+            src, cells = L.autotile_piece('sample', r, c); return tuple(src.d['mt'][dict(cells)[0][0] & 4095])
+        expect = {(1, 1): (0, 0), (3, 1): (0, 1), (5, 1): (0, 2), (1, 2): (1, 0), (3, 2): (1, 1), (5, 2): (1, 2),
+                  (1, 3): (2, 0), (2, 3): (2, 1), (3, 3): (1, 1), (5, 3): (2, 2), (3, 4): (2, 0)}   # one cell wide: left edge
+        for (x, y), (r, c) in expect.items():
+            self.assertEqual(picture(x, y), piece(r, c), (x, y, r, c))
+
+
 class Checks(Base):
     def test_clean_build_passes(self):
         out = self.tmp / 'm'; self.build(spec('demo_yard'), out)

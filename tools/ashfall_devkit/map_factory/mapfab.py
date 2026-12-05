@@ -170,13 +170,13 @@ class Library:
 
     def __init__(self, name):
         self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
-        self.terrains, self.prefabs = {}, {}
+        self.terrains, self.prefabs, self.autotiles = {}, {}, {}
         for n, line in enumerate(self.path.read_text().splitlines(), 1):
             if not line.strip() or line.startswith('#'):
                 continue
             f = line.split('\t'); f += [''] * (11 - len(f))
             kind, name_, src, x, y, w, h, tags, mask, base, note = f[:11]
-            need(kind in ('terrain', 'prefab'), f'{self.path.name}:{n}: kind must be terrain or prefab')
+            need(kind in ('terrain', 'prefab', 'autotile'), f'{self.path.name}:{n}: kind must be terrain, prefab or autotile')
             need(re.fullmatch(r'[a-z][a-z0-9_]*', name_), f'{self.path.name}:{n}: bad name {name_!r}')
             rect = tuple(int(v) for v in (x, y, w, h))
             if kind == 'terrain' and name_ in self.terrains:     # a terrain may sample several rectangles
@@ -186,9 +186,11 @@ class Library:
                  f'{self.path.name}:{n}: base must be empty, auto or an even height')
             entry = dict(kind=kind, name=name_, source=src, rect=rect, tags=[t for t in tags.split(',') if t],
                          mask=mask or None, base=base or '0', note=note, line=n, extra=[])
-            (self.terrains if kind == 'terrain' else self.prefabs)[name_] = entry
+            if kind == 'autotile':
+                need(rect[2:] == (3, 3), f'{self.path.name}:{n}: an autotile samples exactly 3x3 cells (corners, edges, centre)')
+            {'terrain': self.terrains, 'prefab': self.prefabs, 'autotile': self.autotiles}[kind][name_] = entry
         keys = {}
-        for e in list(self.terrains.values()) + [x for t in self.terrains.values() for x in t['extra']] + list(self.prefabs.values()):
+        for e in list(self.terrains.values()) + [x for t in self.terrains.values() for x in t['extra']] + list(self.prefabs.values()) + list(self.autotiles.values()):
             s = Source.get(e['source']); x, y, w, h = e['rect']
             need(w > 0 and h > 0 and x >= 0 and y >= 0 and x + w <= s.W and y + h <= s.H,
                  f'{self.path.name}:{e["line"]}: rect outside {e["source"]} ({s.W}x{s.H})')
@@ -254,6 +256,17 @@ class Library:
                     if li > 0 and s.transparent(li, c[0] & 4095) and c[1] == 0:
                         continue
                     out.append((dx, dy, li, c))
+        return s, out
+
+    def autotile_piece(self, name, row, col):
+        """[(layer, cell)] of piece (row, col) of a 3x3 autotile: 0 = top/left edge, 1 = middle, 2 = bottom/right."""
+        a = self.autotiles.get(name); need(a, f'unknown autotile {name!r}')
+        s = Source.get(a['source']); x, y = a['rect'][:2]; base = self.base_of(a); out = []
+        for li in range(3):
+            c = s.grounded(li, x + col, y + row, base)
+            if li > 0 and s.transparent(li, c[0] & 4095) and c[1] == 0:
+                continue
+            out.append((li, (c[0], 0 if 1 <= c[1] <= 239 else c[1], c[2])))
         return s, out
 
     def with_tag(self, tags):
@@ -327,7 +340,7 @@ def resolve_fill(primary):
 
 
 class Builder:
-    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event')
+    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch')
 
     def __init__(self, spec, existing_tables=None):
         self.spec = spec; validate(spec)
@@ -446,6 +459,25 @@ class Builder:
             if self.clip(rect, x, y) and self.m.inside(x, y) and not self.m.solid[y * self.m.W + x]:
                 s, c = self.terrain_pick(op['terrain'], rng)
                 self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
+                self.m.reserved[y * self.m.W + x] = True
+
+    def op_patch(self, sec, rect, i, op, rng):
+        """Fill a shape (union of `rects`) with a 3x3 autotile: each cell takes the piece its four neighbours
+        call for (a cell with no neighbour above takes the top edge, none above or left the top-left corner,
+        and so on), so the shape gets the native finished border on every side. A strip one cell wide has no
+        piece of its own in a 3x3 sample and takes the left (or top) edge."""
+        cells = set()
+        for x0, y0, w, h in op['rects']:
+            cells |= {(x, y) for x in range(x0, x0 + w) for y in range(y0, y0 + h)}
+        for x, y in sorted(cells):
+            if not (self.clip(rect, x, y) and self.m.inside(x, y)):
+                continue
+            row = 0 if (x, y - 1) not in cells else 2 if (x, y + 1) not in cells else 1
+            col = 0 if (x - 1, y) not in cells else 2 if (x + 1, y) not in cells else 1
+            src, piece = self.lib.autotile_piece(op['autotile'], row, col)
+            for li, c in piece:
+                self.m.put(li, x, y, self.tables.adopt(src, c), (sec['name'], i, op['autotile']) if li == 0 else None)
+            if op.get('reserve', True):
                 self.m.reserved[y * self.m.W + x] = True
 
     def op_clear(self, sec, rect, i, op, rng):

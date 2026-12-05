@@ -43,7 +43,9 @@ python3 test_mapfab.py
 Ops: `fill` {terrain, rect?} · `place` {prefab, at, door?, triggers?} · `tile` {prefab, rect?} ·
 `frame` {prefab, thickness?, gaps?, gap_terrain?} · `path` {terrain, points, width?, wobble?, bend?} ·
 `scatter` {tags|prefabs, count, rect?, spacing?, cluster 0..1} · `clear` {rect} · `exit` {id, rect} ·
-`event` {behavior, at}.
+`event` {behavior, at} · `patch` {autotile, rects} (a shape with native borders: library kind `autotile` is a
+3x3 sample, corners and edges round a centre; pick one with `view` where a dirt plaza, pool or carpet has
+finished edges on all sides).
 
 ## Integration plan (see `specs/demo_plan.json`)
 
