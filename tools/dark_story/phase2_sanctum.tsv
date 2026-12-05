@@ -80,9 +80,9 @@
 04129	message	The statues were part\nof the trap.{end_wait}
 04130	message	And that one must have\nbeen the way to stop it.{end_wait}
 04131	message	It seems safe now.\nFor the moment.{end_wait}
-04132	message	I'll watch from the Luna\nroom, where it's safe.\nThe rest is up to you.{end_wait}
+04132	message	I'll watch from the Luna\nroom. Match the first\nseal to its far corner.{end_wait}
 04133	MsgSolSanctumYouFoundIt	There. You found it,\n{actor_name:1}.{end_wait}
-04134	message	Keep at it, until light\nfills every remaining\nchamber.{end_wait}
+04134	message	Light the opposite seal\nnext. Then complete\nthe remaining pair.{end_wait}
 04135	MsgSolSanctumThePictureOfLunaChanged	Look, {actor_name:1}!{pause_20_skippable} Luna's\npicture changed. It's Sol\nnow!{end_wait}
 04136	message	But nothing else has\nchanged. Nothing I can\nsee...{end_wait}
 04137	message	Someone went to great\ntrouble to build this.{page_break}There must be more\nwe haven't seen.{end_wait}
@@ -226,16 +226,16 @@
 04275	message	{actor_name:2} took the Elemental\nStars.{end_wait}
 04276	MsgSolSanctumRightTake	Fine. I'll take them.{end_wait}
 04277	MsgSolSanctumWontLetGo	They won't release\n{actor_name:6} unless we hand\nthem over!{end_wait}
-04278	MsgSolSanctumPermitRelieveElemental	Give them to me.{pause_20_skippable}\nPlease.{end_wait}
+04278	MsgSolSanctumPermitRelieveElemental	Give them to me.{pause_20_skippable}\nI'll take responsibility.{end_wait}
 04279	message	Felix. Take them.{end_wait}
-04280	message	Felix will take them.\nGive him the stones.{end_wait}
+04280	message	Give Felix the Stars.\nKeep your hands where\nI can see them.{end_wait}
 04281	message	After everything\nwe did to find them...{end_wait}
 04282	message	{actor_name:2} gave him the\nElemental Stars.{end_wait}
-04283	message	There's one more Star.{end_wait}
-04284	message	You'll collect that\none as well.{end_wait}
+04283	message	The Mars Star is missing.{end_wait}
+04284	message	You'll have to bring\nit to us as well.{end_wait}
 04285	message	Wait. Just a second!{end_wait}
 04286	message	You want us to get\nthe last one too?{end_wait}
-04287	message	Yes. The last Star.{end_wait}
+04287	message	Yes. I need all four.{end_wait}
 04288	message	You said you'd free\n{actor_name:6} once we hand over\nthe Elemental Stars.{page_break}You promised.{end_wait}
 04289	message	We said all four Stars.\nNothing less.{end_wait}
 04290	message	Bring us the last one.\nWill you do it?{end_now}

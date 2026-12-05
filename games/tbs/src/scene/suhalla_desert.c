@@ -872,6 +872,10 @@ static void SuhallaDesert_TalkToHeart(void) {
   if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
     Event_SetMessageId(MsgWeyardPairKalayDesertRecall);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+      Event_SetMessageId(MsgWeyardHeartSurveyPressure);
+      SuhallaDesert_HeartSays();
+    }
   } else if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
     Event_SetMessageId(MsgWeyardHeartIsaacMap);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);

@@ -786,5 +786,10 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 15,
         .enemies = {FORMATION_ALTIN_FLOOD_GUARD},
     },
+    // 118: Dune Sentinel, explicit scripted request only.
+    {
+        .level = 19,
+        .enemies = {FORMATION_DUNE_SENTINEL},
+    },
 };
 // clang-format on

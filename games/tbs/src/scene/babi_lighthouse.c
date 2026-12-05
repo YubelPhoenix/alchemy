@@ -1115,13 +1115,36 @@ static void BabiLighthouse_CloseTruthDoor(void) {
 /// Searching the door's switch: under Reveal's light it is flipped and the
 /// door opens; otherwise it reads an inscription. "The truth of this door is
 /// open to those seeing with their true heart."
+/* The witness remembers a detail the party can check with Reveal. The
+ * original door animation, return-side trigger and collision are untouched. */
+static void BabiLighthouse_RecordDoorWitness(s32 message) {
+  Event_Start();
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(ACTOR_WITNESS, 0);
+  GameFlag_Set(FLAG_WEYARD_TRUTH_DOOR_WITNESS);
+  Event_End();
+}
+
+static void BabiLighthouse_DoorWitnessTalk(void) {
+  BabiLighthouse_RecordDoorWitness(MsgWeyardTruthDoorWitness);
+}
+
+static void BabiLighthouse_DoorWitnessMind(void) {
+  BabiLighthouse_RecordDoorWitness(MsgWeyardTruthDoorWitnessMind);
+}
+
 static void BabiLighthouse_InspectTruthDoorSwitch(void) {
   struct FieldWork *work = gFieldWork;
 
   Event_Start();
   if (work->revealActive != 0) {
     if (GameFlag_Get(FLAG_BABI_LIGHTHOUSE_DOOR_OPEN) == 0) {
-
+      if (!GameFlag_Get(FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN) &&
+          !GameFlag_Get(FLAG_WEYARD_TRUTH_DOOR_WITNESS)) {
+        FieldMessage_Show(MsgWeyardTruthDoorNeedWitness, 1);
+        Event_End();
+        return;
+      }
       FieldMessage_Show(MsgFieldFlippedSwitch, 1);
       Sound_PlaySong(SE_SWITCH);
       MapGrid_CopyCellsLayered(35, 78, 1, 2, 17, 78);
@@ -1884,13 +1907,13 @@ struct Trigger gBabiLighthouse_StoneDoorTriggers[] = {
     {TRIGGER_STEP, 21, FLAG_BEYOND_DOOR, EVENT(BabiLighthouse_CloseTruthDoor)},
     {TRIGGER_STEP, 22, CONDITION_ALWAYS, EVENT(BabiLighthouse_OpenTruthDoor)},
     {TRIGGER_TALK, ACTOR_IODEM, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIAmCountingOnYouIsaac)},
-    {TRIGGER_TALK, ACTOR_WITNESS, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseWhenISawThemTheyHad)},
+    {TRIGGER_TALK, ACTOR_WITNESS, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, EVENT(BabiLighthouse_DoorWitnessTalk)},
     {TRIGGER_TALK, ACTOR_DOUBTING_THE_DOOR, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIAmSorryButNotEven)},
     {TRIGGER_TALK, ACTOR_WORRIED_FOR_SHEBA, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseThisAllStartedWhenActorWas)},
     {TRIGGER_TALK, ACTOR_FARAN, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIfYouCanOpenThisDoor)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_IODEM, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIDoNotMeanToDoubt)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WITNESS, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN,
-        MSGNO(MsgBabiLighthouseNobodyThinksTheDoorCanBe)},
+        EVENT(BabiLighthouse_DoorWitnessMind)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOUBTING_THE_DOOR, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN,
         MSGNO(MsgBabiLighthouseIDontKnowWhatTheyreWaiting)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORRIED_FOR_SHEBA, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseThisIsAllAHugeWaste)},

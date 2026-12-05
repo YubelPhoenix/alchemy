@@ -1989,8 +1989,20 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .effects = {{.kind = EQUIP_EFFECT_ADD_AGILITY, .amount = 15}},
     },
-    // ?
-    {0},
+    // Warded Vest (0xfd): light protection for Psynergy-focused builds.
+    {
+        .price = 1600,
+        .type = ITEM_TYPE_SHIRT,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 157,
+        .secondaryBonus = 4,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP, .amount = 8},
+            {.kind = EQUIP_EFFECT_ADD_JUPITER_RESIST, .amount = 10},
+        },
+    },
     // ?
     {0},
     // ?
@@ -2053,8 +2065,20 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
             {.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 10},
         },
     },
-    // ?
-    {0},
+    // Courier Boots: light patrol equipment, awarded for the dispatch inquiry.
+    {
+        .price = 1800,
+        .type = ITEM_TYPE_BOOTS,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 160,
+        .secondaryBonus = 3,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_AGILITY, .amount = 10},
+            {.kind = EQUIP_EFFECT_ADD_JUPITER_RESIST, .amount = 10},
+        },
+    },
     // Adept Ring
     {
         .price = 3100,

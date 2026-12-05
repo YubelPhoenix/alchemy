@@ -55,7 +55,9 @@ class Registered(unittest.TestCase):
     def test_same_name_reserved_not_registered(self):
         self.assertTrue(any('collides' in x for x in run(tree(), reg(allocations={'0xa20': {'name': 'FLAG_X', 'owner': 'A'}}))[0]))
     def test_exact_legacy_registered(self):
-        self.assertEqual(run(tree('#define FLAG_DARK_WATCHER_VAULT 0x885\n'), self.own('FLAG_DARK_WATCHER_VAULT', '0x885'))[0], [])
+        self.assertEqual(run(tree('#define FLAG_DARK_MENARDI_DUEL_DONE 0x888\n'), self.own('FLAG_DARK_MENARDI_DUEL_DONE', '0x888'))[0], [])
+    def test_retired_watcher_cannot_be_registered(self):
+        self.assertTrue(any('retired' in x for x in run(tree('#define FLAG_DARK_WATCHER_VAULT 0x885\n'), self.own('FLAG_DARK_WATCHER_VAULT', '0x885'))[0]))
     def test_other_legacy_not_allowed(self):
         self.assertTrue(any('outside' in x for x in run(tree('#define FLAG_X 0x885\n'), self.own('FLAG_X', '0x885'))[0]))
     def test_legacy_reservation_not_allowed(self):

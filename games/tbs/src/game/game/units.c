@@ -113,9 +113,9 @@ const u8 *Enemy_GetDefinition(s32 selector) {
   // 249 read the tables after it. BattleUnit_Set refuses them itself.
 #ifdef BUGFIX
   if (recordIndex > 164U && recordIndex != ENEMY_ROW_MENARDI_ATROPOS &&
-      recordIndex != ENEMY_ROW_AJA && recordIndex != ENEMY_ROW_HEART_CAMPAIGN && recordIndex != ENEMY_ROW_KEGARE_CAMPAIGN && recordIndex != ENEMY_ROW_MYSTERY_CAMPAIGN && recordIndex != ENEMY_ROW_SURVEY_GOLEM) {
+      recordIndex != ENEMY_ROW_AJA && recordIndex != ENEMY_ROW_HEART_CAMPAIGN && recordIndex != ENEMY_ROW_KEGARE_CAMPAIGN && recordIndex != ENEMY_ROW_MYSTERY_CAMPAIGN && recordIndex != ENEMY_ROW_SURVEY_GOLEM && recordIndex != ENEMY_ROW_DUNE_SENTINEL) {
 #else
-  if (recordIndex > ENEMY_ROW_SURVEY_GOLEM) {
+  if (recordIndex > ENEMY_ROW_LAST) {
 #endif
     recordIndex = 0;
   }

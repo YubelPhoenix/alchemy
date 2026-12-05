@@ -17,6 +17,9 @@ def _ids(raw, low, high):
     result=[]
     for value in struct.unpack('<7h',raw):
         if value==0xff: return result
+        # BATTLE_UNIT_REMOVED (battle_party.h) marks a vacated formation slot.
+        # It is neither a live unit nor the end of the list.
+        if value==0xfe: continue
         if not low<=value<=high or value in result:
             raise ValueError(f'Invalid live battle unit list: {value}')
         result.append(value)

@@ -19,7 +19,9 @@ class ManifestContinuity(unittest.TestCase):
 #include <string.h>
 typedef int s32;
 enum{ACTOR_PARTY_LEADER,ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP,ACTOR_TOLBI_SARAH,ANIM_SHAKE_HEAD};
-static int flags[4096],msg,count,logbuf[20],depth;
+static int flags[4096],msg,count,logbuf[20],depth,alcove_calls;
+/* Combat/reward behavior is covered by the dedicated alcove tests. */
+static void SurveyAncient_Alcove(void){assert(depth==1);alcove_calls++;}
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){flags[f]=1;}
 static void GameFlag_Clear(int f){flags[f]=0;}
@@ -50,11 +52,12 @@ for(int worker=0;worker<2;worker++)for(int witness=0;witness<2;witness++)for(int
  count=0;assert(!Tolbi_SarahListFollowup()&&!count);
 }
 for(int beaten=0;beaten<2;beaten++)for(int reward=0;reward<2;reward++){
- memset(flags,0,sizeof(flags));count=depth=0;
+ memset(flags,0,sizeof(flags));count=depth=alcove_calls=0;
  flags[FLAG_SURVEY_GOLEM_BEATEN]=beaten;flags[FLAG_SURVEY_GOLEM_CHEST]=reward;
- SurveyAncient_ReadWarning();assert(!depth&&count==1+beaten&&logbuf[0]==MsgSurveyAncientWarning);
+ SurveyAncient_ReadWarning();assert(alcove_calls==1&&!depth&&count==1+beaten&&logbuf[0]==MsgSurveyAncientWarning);
  if(beaten)assert(logbuf[1]==(reward?MsgWeyardSurveyAfterReward:MsgWeyardSurveyAfterVictory));
  assert(flags[FLAG_SURVEY_ANCIENT_WARNING_READ]&&flags[FLAG_SURVEY_GOLEM_BEATEN]==beaten&&flags[FLAG_SURVEY_GOLEM_CHEST]==reward&&!flags[FLAG_SURVEY_GOLEM_PENDING]);
+ count=0;SurveyAncient_ReadWarning();assert(alcove_calls==2&&!depth&&!count);
 }return 0;}'''
         with tempfile.TemporaryDirectory() as td:
             src=Path(td)/'test.c';exe=Path(td)/'test';src.write_text(pre+defs+'\nenum{'+','.join(msgs)+'};\n'+body+tests)

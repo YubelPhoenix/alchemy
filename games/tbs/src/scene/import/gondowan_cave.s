@@ -17,6 +17,7 @@
 	.set import.GameFlag_Get, 1
 	.set import.GameFlag_Set, 1
 	.set import.GameFlag_Clear, 1
+	.set import.PartyInventory_Add, 1
 	.set import.Event_WaitFrames, 1
 	.set import.Event_Start, 1
 	.set import.Event_End, 1

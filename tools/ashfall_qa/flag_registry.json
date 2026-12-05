@@ -1129,6 +1129,56 @@
    "name": "FLAG_SURVEY_ALCOVE_BOOTS",
    "owner": "Survey Cavern alcove Silt Boots one-time collection",
    "state": "registered"
+  },
+  "0xac6": {
+   "name": "FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED",
+   "owner": "Kolima floodgate Whirlwind obstruction",
+   "state": "registered"
+  },
+  "0xac7": {
+   "name": "FLAG_WEYARD_TRUTH_DOOR_WITNESS",
+   "owner": "Babi Lighthouse truth door witness clue (talk or Mind Read)",
+   "state": "registered"
+  },
+  "0xac8": {
+   "name": "FLAG_WEYARD_GONDOWAN_BOOTS",
+   "owner": "Gondowan dispatch completion equipment reward",
+   "state": "registered"
+  },
+  "0xac9": {
+   "name": "FLAG_GAOL_ARCHIVE_VEST",
+   "owner": "Forgotten Gaol optional warded vest cache, physical evidence route",
+   "state": "registered"
+  },
+  "0xaca": {
+   "name": "FLAG_LAMAKAN_SURVEY_PREVIEW",
+   "owner": "Diagnostic opt-in for two-point Lamakan survey; no normal setter",
+   "state": "registered"
+  },
+  "0xacb": {
+   "name": "FLAG_LAMAKAN_UPPER_TRACE_FOUND",
+   "owner": "Lamakan survey second local Reveal trace",
+   "state": "registered"
+  },
+  "0xacc": {
+   "name": "FLAG_LAMAKAN_UPPER_TRACE_RECORDED",
+   "owner": "Lamakan survey second physical trace recorded",
+   "state": "registered"
+  },
+  "0xacd": {
+   "name": "FLAG_LAMAKAN_SENTINEL_PREVIEW",
+   "owner": "Lamakan experimental guardian enable; no normal setter",
+   "state": "registered"
+  },
+  "0xace": {
+   "name": "FLAG_LAMAKAN_SENTINEL_PENDING",
+   "owner": "Lamakan guardian battle pending",
+   "state": "registered"
+  },
+  "0xacf": {
+   "name": "FLAG_LAMAKAN_SENTINEL_CLEARED",
+   "owner": "Lamakan guardian victory",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

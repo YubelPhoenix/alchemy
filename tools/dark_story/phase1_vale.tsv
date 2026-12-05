@@ -17,18 +17,18 @@
 03682	message	No. It's too dangerous.\nDora, please. Take care\nof {actor_name:1}.{end_wait}
 03683	message	{actor_name:1} knows the way.\nHe can reach the plaza.\nI'll be right behind him.{end_wait}
 03684	message	You know the way,\n{actor_name:1}. Don't you?{end_now}
-03685	MsgValeBigBoyWhy	I know you're scared,\n{actor_name:1}. So am I.\nCan you go on alone?{end_now}
-03686	MsgValeKnowWayGo	Go south to the plaza.\nDon't let anything\nstop you. Be careful!{end_wait}
+03685	MsgValeBigBoyWhy	I'm frightened too,\n{actor_name:1}. But I need you to\nget to the plaza alone.{end_now}
+03686	MsgValeKnowWayGo	Follow the road south.\nStay clear of the cliffs.\nGo straight to the plaza.{end_wait}
 03687	MsgValeHuh	Huh? {actor_name:1}?\nWhat are you doing here?{end_wait}
 03688	message	Did you come back for me?{end_now}
 03689	message	Sorry I shoved you. I've\njust got to get out of\nhere. Now.{end_wait}
 03690	message	Get out of the doorway!\nI can't stay here!{end_wait}
 03691	message	We need to reach the plaza.\nBefore the path is gone.{end_wait}
 03693	message	{actor_name:1}, what do you want?\nI'm trying to save my\nthings!{end_wait}
-03694	MsgValeWantDumpStuff	What, you want me to just\ndump everything I own?
+03694	MsgValeWantDumpStuff	But everything I own\nis in this chest!
 03695	message	I guess dragging a heavy\nchest around like this\nisn't very safe...{end_wait}
-03696	MsgValeKnowRightOk	...Yeah. You're right.\nIt's only stuff. Let's go.{end_wait}
-03697	MsgValeDontLeaveMeHere	You're not leaving me\nhere, are you, {actor_name:1}?\nNot like this.{end_now}
+03696	MsgValeKnowRightOk	All right. Leave it.\nI'm coming with you.{end_wait}
+03697	MsgValeDontLeaveMeHere	Wait, {actor_name:1}!\nDon't go without me.{end_now}
 03698	message	I guess dragging a heavy\nchest around like this\nisn't very safe...{end_wait}
 03699	message	...Yeah. You're right.\nIt's only stuff. Let's go.{end_wait}
 03700	MsgValeHey	Hey! {actor_name:1}!\nThank God it's you!{end_wait}
@@ -68,18 +68,18 @@
 03736	message	Find someone. Please.\nDon't come back alone.{end_wait}
 03737	message	Your brother is counting\non you, {actor_name:6}.{end_wait}
 03738	message	All right. Let's go.{end_wait}
-03739	MsgValeGoLookNorth	I'll check the north path.\nYou go to the plaza. And\ndon't follow me.{end_wait}
+03739	MsgValeGoLookNorth	I'll check the north path.\nGet to the plaza.\nDon't follow me.{end_wait}
 03740	message	Yes, ma'am. Anyone with\nPsynergy left. Anyone\nat all.{end_wait}
 03742	message	You saw it, didn't you?\nYou saw what happened.{end_now}
 03743	message	I have to find help.\n{actor_name:5} is still in\nthe river!{end_wait}
 03744	message	{actor_name:5} fell in the river.\nI need someone with\nPsynergy. Please!{end_wait}
-03745	MsgValeDontSupposeTwo	I don't suppose... could\nyou two help me? Please.\nI can't do this alone.{end_now}
+03745	MsgValeDontSupposeTwo	Could you boys help?\nMy Psynergy is almost\ngone.{end_now}
 03746	message	{actor_name:6} went to the plaza\nfor help. Go to her.{end_wait}
 03747	message	You don't have to help.\nJust get yourselves to the\nplaza and stay alive.{end_wait}
 03748	MsgValeOh	Oh, {actor_name:1}... thank\ngoodness. Thank goodness.{end_wait}
-03749	MsgValeTwoDontEnough	You two can't save {actor_name:5}\nwith what we have left.\nFind help. Hurry.{end_wait}
-03750	MsgValeHangOnFelixHelpIsOn	Hang on, {actor_name:5}! Help is\ncoming! Don't let go!{end_wait}
-03751	MsgValeDontLetGoFelix	Don't let go, {actor_name:5}!\nDon't you let go!{end_wait}
+03749	MsgValeTwoDontEnough	We need more Psynergy\nto save {actor_name:5}. Run to\nthe plaza for help.{end_wait}
+03750	MsgValeHangOnFelixHelpIsOn	{actor_name:5}, look at me!\nHelp is coming.\nKeep holding on!{end_wait}
+03751	MsgValeDontLetGoFelix	Hold on, {actor_name:5}!\nWe're still here!{end_wait}
 03752	MsgValeCanIUsePsynergy	Huh? Are you asking if I\ncan use Psynergy,\n{actor_name:1}?{end_now}
 03753	message	Ten years ago, I'd have\nhelped. Now I'm just an\nold woman. Forgive me.{end_wait}
 03754	message	I thought not. Psynergy\nbelongs to the young and\nstrong. Not to me.{end_wait}
@@ -134,9 +134,9 @@
 03810	message	You must forget what you\nheard tonight. All of it.{end_wait}
 03811	message	You heard too much.\nWe can't let you leave.{end_wait}
 03812	MsgValeDoorWontOpen	The door won't open.{page_break}The impact must have torn\nit off its hinges. We're\ntrapped.{end_wait}
-03813	MsgValeThinkForgetThings	You think I should leave\neverything and just save\nmyself?{end_wait}
-03814	MsgValeRockHitsLose	If a rock hits now, I'll\nlose my chest and my life.\nThat would be stupid.{end_wait}
-03815	MsgValeRightDitchStuff	You're right. It's only\nstuff. Let's get out of\nhere.{end_wait}
+03813	MsgValeThinkForgetThings	Leave the chest?\nWhat if it's gone when\nI come back?{end_wait}
+03814	MsgValeRockHitsLose	I can't outrun the rocks\nwith this thing.\nI know that now.{end_wait}
+03815	MsgValeRightDitchStuff	Forget the chest.\nLet's get out of here.{end_wait}
 03817	message	{actor_name:1}! Is that roof\nfixed yet? The next storm\nwon't wait for us.{end_wait}
 03818	message	Almost done? Good.\nKeep at it.{end_wait}
 03820	message	Heh... still training,\n{actor_name:2}?{end_wait}
