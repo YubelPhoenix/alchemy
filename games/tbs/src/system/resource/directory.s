@@ -540,6 +540,10 @@ Resource_DirectoryTable:
 	resource Tileset_EditorVeilrestExteriorPalette, Tileset_EditorVeilrestExteriorPalette
 	resource Field_EditorVeilrestInfirmary, Field_EditorVeilrestInfirmary
 	resource Tileset_EditorVeilrestInfirmaryPalette, Tileset_EditorVeilrestInfirmaryPalette
+	resource Field_ParishReaderHome, Field_ParishReaderHome
+	resource Tileset_ParishReaderHomePalette, Tileset_ParishReaderHomePalette
+	resource Field_ParishShelter, Field_ParishShelter
+	resource Tileset_ParishShelterPalette, Tileset_ParishShelterPalette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

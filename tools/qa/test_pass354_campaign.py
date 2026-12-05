@@ -3,7 +3,7 @@ import unittest
 from test_pass295_continuity import section,run_c,SC
 class Campaign(unittest.TestCase):
  def test_sarah_once_only_when_trace_shared(self):
-  code=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&','  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&')
+  code=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&','  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&')
   run_c('''#include <assert.h>
 enum{FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED,FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP,ACTOR_LALIVERO_SARAH,MsgWeyardSarahStrapFollowup,MsgWeyardSarahStrapIsaac,MsgWeyardSarahStrapReply};
 static int f[2],n,logbuf[3];static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}

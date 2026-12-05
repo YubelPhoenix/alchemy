@@ -600,6 +600,8 @@ extern char SceneId_ForsakenParish;
 extern char SceneId_ForsakenParishHall;
 extern char SceneId_Veilrest;
 extern char SceneId_VeilrestInfirmary;
+extern char SceneId_ParishReaderHome;
+extern char SceneId_ParishShelter;
 extern char SceneId_OssuaryVault;
 extern char SceneId_BlackmereWorkshop;
 extern char SceneId_BlackmereFamilyHome;

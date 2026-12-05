@@ -272,6 +272,8 @@ gScenes:
 	scene ForsakenParishHall, 0x468, 0x4a, 2, 0xe7
 	scene Veilrest, 0x468, 0x4b, 2, 0xe8
 	scene VeilrestInfirmary, 0x468, 0x4b, 2, 0xe9
+	scene ParishReaderHome, 0x468, 0x4a, 2, 0xea
+	scene ParishShelter, 0x468, 0x4a, 2, 0xeb
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

@@ -681,6 +681,8 @@ main	rom_tail_02	games/tbs/src/map/map_editor_parishexterior/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishhall/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestexterior/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestinfirmary/map
+main	rom_tail_02	games/tbs/src/map/map_editor_parishreaderhome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_parishshelter/map
 main	rom_tail_02	games/tbs/src/map/map_editor_blackmere/map
 main	rom_tail_02	games/tbs/src/map/map_editor_blackmeredepot/map
 main	rom_tail_02	games/tbs/src/map/map_editor_gaolarchive/map

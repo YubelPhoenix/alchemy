@@ -69766,3 +69766,20 @@ msgstr "I tend these trees for\nanyone who comes hungry.\nFruit needs no seal.{e
 msgctxt "MsgWeyardParishOrchardKeeperMind"
 msgid "12440"
 msgstr "I keep a basket aside\nfor the children.{end_wait}"
+
+msgctxt "MsgWeyardParishReaderHomeTalk"
+msgid "12441"
+msgstr "I copy the names of those\nwho need food. No one\nshould vanish from a list.{end_wait}"
+
+msgctxt "MsgWeyardParishReaderHomeMind"
+msgid "12442"
+msgstr "The keeper fears the seal.\nI fear an empty ledger.{end_wait}"
+
+msgctxt "MsgWeyardParishShelterTalk"
+msgid "12443"
+msgstr "We keep the spare bed\nready. A stranger may\nneed it tonight.{end_wait}"
+
+msgctxt "MsgWeyardParishShelterMind"
+msgid "12444"
+msgstr "My sister still has not\nreturned from the road.{end_wait}"
+

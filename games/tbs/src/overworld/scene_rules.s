@@ -47,6 +47,8 @@ gScene_MusicRules:
 	scene_music MournhollowProvisioner, -1, -1, 22
 	scene_music ForsakenParish, -1, -1, 22
 	scene_music ForsakenParishHall, -1, -1, 22
+	scene_music ParishReaderHome, -1, -1, 22
+	scene_music ParishShelter, -1, -1, 22
 	scene_music Veilrest, -1, -1, 1
 	scene_music VeilrestInfirmary, -1, -1, 1
 	area_music 1, -1, -1, 74
@@ -193,6 +195,8 @@ gArea_NameRules:
 	scene_name MournhollowProvisioner, -1, 9921
 	scene_name ForsakenParish, -1, 9952
 	scene_name ForsakenParishHall, -1, 9952
+	scene_name ParishReaderHome, -1, 9952
+	scene_name ParishShelter, -1, 9952
 	scene_name Veilrest, -1, 9953
 	scene_name VeilrestInfirmary, -1, 9953
 	@ Original location names precede inherited vanilla area matches.
