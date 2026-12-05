@@ -19,8 +19,11 @@ def colours(frame):
 def test_front_views():
     for frame in range(0, 28, 4):
         c = colours(frame)
-        assert len(c[RED]) == len(c[BLUE]) == 1, frame
-        (rx, ry), (bx, by) = c[RED][0], c[BLUE][0]
+        # each eye two pixels tall, no black left in it, a pixel of skin between
+        assert len(c[RED]) == len(c[BLUE]) == 2, frame
+        (rx, ry), (rx2, ry2) = sorted(c[RED], key=lambda p: p[1])
+        (bx, by), (bx2, by2) = sorted(c[BLUE], key=lambda p: p[1])
+        assert rx == rx2 and bx == bx2 and ry2 == ry + 1 and by2 == by + 1, frame
         assert ry == by and bx - rx == 2, frame
 
 
