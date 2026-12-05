@@ -81,10 +81,13 @@ def run(case, a):
     rep['stamp'] = restamped_copy(Path(a.fixture_dir) / spec['fixture'], rom, sym, save)
     s = Session(Path(a.appdir), rom, out / 'session', gdb=True, isolate=False, gdb_port=2345, save=save).start()
     try:
+        # With its GDB stub on, mGBA waits for a debugger before running:
+        # attach and resume first, then boot.
         time.sleep(3)
-        for k in BOOT: s.press(k, 0.4, 0.18)
+        g = s.gdb(); g.resume(); f = Field(g, sym); reader = BattleReader(g, sym)
         time.sleep(2)
-        g = s.gdb(); f = Field(g, sym); reader = BattleReader(g, sym)
+        for k in BOOT: s.press(k, 0.4, 0.18)
+        time.sleep(3)
         want_scene = sym[spec['scene']]
         g.halt(); rep['field_start'] = dict(scene=f.scene(), entrance=f.entrance(), stale_result=f.sequence_result()); g.resume()
         s.frame(out / 'field-start.png')
