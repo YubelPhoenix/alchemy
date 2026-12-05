@@ -254,7 +254,7 @@ static void ArchiveLever(void) {
  * confiscated vest. This is optional and never replaces the Vial or gates
  * the archive investigation. A full bag leaves the reward recoverable. */
 static void ArchiveVest(void) {
- if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_REWARD) ||
+ if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||
      !GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS) ||
      !GameFlag_Get(FLAG_GAOL_WARD_MARKS) ||
      GameFlag_Get(FLAG_GAOL_ARCHIVE_VEST)) return;
@@ -274,11 +274,13 @@ static void ArchiveRegister(void) {
    } else if (GameFlag_Get(FLAG_GAOL_ARCHIVE_REWARD)) {
      FieldMessage_Show(MsgWeyardGaolArchiveRepeat,1);
    }
+   // Prioritize the evidence-earned equipment over the ordinary consumable
+   // when only one inventory slot remains. Both remain independently retryable.
+   ArchiveVest();
    if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_REWARD)) {
      if (PartyInventory_Add(ITEM_VIAL)==-1) FieldMessage_Show(MsgWeyardGaolArchiveFull,1);
      else { GameFlag_Set(FLAG_GAOL_ARCHIVE_REWARD); FieldMessage_Show(MsgWeyardGaolArchiveReward,1); }
    }
-   ArchiveVest();
  }
  Event_End();
 }

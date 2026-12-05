@@ -1,5 +1,5 @@
 {
-  "checkpoint": 372,
+  "checkpoint": 373,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -88,10 +88,10 @@
       "id": "waystation",
       "group": "Settlements",
       "name": "Northern Waystation",
-      "last_known_pass": 372,
+      "last_known_pass": 373,
       "evidence_level": "diagnostic",
-      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run)",
-      "next": "Run the corrected continuous route from acceptance without injected delivery flags, through reward/repeat/save/reload; architecture/collision sweep; both allocation choices",
+      "known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting",
+      "next": "Natural campaign access and architecture/collision sweep; both allocation choices; services, Mind Read and other persistence",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -104,7 +104,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Acceptance and delivery passed on continuous diagnostic run; isolated reward/repeat passed. Full uninterrupted route still required."
+          "evidence": "Pass373 uninterrupted diagnostic firewood route and native save/reload passed; broader settlement and natural acceptance remain open."
         },
         "narrative": {
           "status": "review_required",
@@ -112,7 +112,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Pass372 first run reached delivery; separate reverse-route diagnostic start with accepted/delivered flags verified return, Nut, repeat, save/reload; not natural campaign acceptance."
+          "evidence": "Pass373 uninterrupted diagnostic firewood route and native save/reload passed; broader settlement and natural acceptance remain open."
         }
       }
     },
@@ -248,10 +248,10 @@
       "id": "gaol",
       "group": "Dungeons",
       "name": "Forgotten Gaol",
-      "last_known_pass": 370,
+      "last_known_pass": 373,
       "evidence_level": "diagnostic",
-      "known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370",
-      "next": "Complete full investigation, reward and persistence; verify decline, Mind Read, full archive-to-report route and persistence",
+      "known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370; Pass373: Warded Vest is independently retryable and prioritized with one free slot after register + physical evidence; host tested and compiled; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload",
+      "next": "Native full-bag/one-slot, full intake-to-register-to-report route, decline, Mind Read and save persistence; architecture and environmental review",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -264,7 +264,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Pass373 candidate diagnostic register interaction granted exactly one vest and vial, repeat prevented duplication; full-bag/one-slot host tests only; complete natural investigation remains open."
         },
         "narrative": {
           "status": "review_required",
@@ -272,7 +272,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Pass373 diagnostic register reward and repeat passed, save failed at open message assertion; reload not performed."
         }
       }
     },
@@ -450,10 +450,10 @@
       "id": "ash-jenna",
       "group": "Characters",
       "name": "Ash Jenna",
-      "last_known_pass": 361,
-      "evidence_level": "diagnostic",
-      "known": "Medicine destruction; Gondowan relief affects Suhalla",
-      "next": "Consequential new scenes, callbacks, natural choices; preserve Vale superboss",
+      "last_known_pass": 373,
+      "evidence_level": "build",
+      "known": "Medicine destruction; Gondowan relief affects Suhalla; Pass373: Lalivero callback now acknowledges completed dressing delivery and actual source; no new identity, recruitment, or superboss change; host/build only",
+      "next": "Native gate medicine and all relief combinations, actual Lalivero scene, portrait/voice; further consequential scenes; preserve Vale superboss",
       "status": "open"
     },
     {
@@ -650,20 +650,20 @@
       "id": "gondowan",
       "group": "Mandatory campaign",
       "name": "Gondowan/Suhalla",
-      "last_known_pass": 362,
-      "evidence_level": "diagnostic",
-      "known": "Both dispatch routes tested; relief preparation",
-      "next": "Actual delivery, gate callback, Ash Jenna medicine scene and persistence",
+      "last_known_pass": 373,
+      "evidence_level": "build",
+      "known": "Both dispatch routes tested; relief preparation; Pass373: Late southern dispatch can fulfill pending uncollected dressing request, correct courier-specific thanks; exact-source branch tests and compilation passed",
+      "next": "Native both dispatch choices, actual handover and repeat, Ash Jenna medicine scene and persistence; more mandatory gameplay",
       "status": "open"
     },
     {
       "id": "lalivero",
       "group": "Mandatory campaign",
       "name": "Lalivero",
-      "last_known_pass": 366,
-      "evidence_level": "host",
-      "known": "Kegare fight, Sarah leads and late character callbacks",
-      "next": "Native speaker/flag order, substantive scenes, consequence and reveal checks",
+      "last_known_pass": 373,
+      "evidence_level": "build",
+      "known": "Kegare fight, Sarah leads and late character callbacks; Pass373: New conditional Ash Jenna dressing consequence, actual source and delivery checked by host tests; compiled",
+      "next": "Native speaker/flag order, all relief permutations, substantive scenes, consequence and reveal checks",
       "status": "open"
     },
     {
@@ -700,10 +700,10 @@
       "id": "gear",
       "group": "Combat and progression",
       "name": "Equipment and rewards",
-      "last_known_pass": 367,
+      "last_known_pass": 373,
       "evidence_level": "diagnostic",
-      "known": "Spirit Armlet isolated reward; other equipment candidates",
-      "next": "Audit placement, stat curves and actual access; new meaningful rewards",
+      "known": "Spirit Armlet isolated reward; other equipment candidates; Pass373: Gaol vest reward access no longer depends on consumable reward; one-slot host coverage; no stat changes; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload",
+      "next": "Audit placement, stat curves and actual access; verify Gaol one-slot and other rewards natively; new meaningful rewards",
       "status": "open"
     },
     {
@@ -750,20 +750,20 @@
       "id": "dialogue",
       "group": "Presentation",
       "name": "Dialogue presentation",
-      "last_known_pass": 370,
+      "last_known_pass": 373,
       "evidence_level": "build",
-      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations",
-      "next": "Native font, pagination, speaker portraits and voices across campaign",
+      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits",
+      "next": "Native font, pagination, speaker portraits and voices across campaign including new Lalivero exchange",
       "status": "open"
     },
     {
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 372,
+      "last_known_pass": 373,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven",
-      "next": "Full natural playthrough, save compatibility and collision; complete Waystation continuous route",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.",
+      "next": "Full natural playthrough, save compatibility and collision; native new Suhalla/Gaol code and Waystation allocation choices",
       "status": "open"
     },
     {
@@ -780,9 +780,9 @@
       "id": "continuity",
       "group": "Engineering and QA",
       "name": "Narrative continuity audit",
-      "last_known_pass": 372,
+      "last_known_pass": 373,
       "evidence_level": "source",
-      "known": "Sol Sanctum Star negotiation promise reviewed and corrected; previous findings retained; Kalay cargo witness/catalog consistency reviewed against real triggers; missing-ticket acknowledgement order corrected",
+      "known": "Sol Sanctum Star negotiation promise reviewed and corrected; previous findings retained; Kalay cargo witness/catalog consistency reviewed against real triggers; missing-ticket acknowledgement order corrected; Pass373: Actual Suhalla relief and Lalivero callback inspected, corrected missing source-dependent consequence; prior findings preserved",
       "next": "Review Vale/Mia/Mercury and remaining campaign by actual event and text",
       "status": "open"
     },

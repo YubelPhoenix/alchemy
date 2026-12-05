@@ -9,7 +9,7 @@ class Pass319(unittest.TestCase):
 #include <string.h>
 enum{ITEM_VIAL=1,ITEM_WARDED_VEST=2,SE_SWITCH=1};
 '''+ 'enum{'+','.join(symbols)+'};\n'+'''
-static int f[64],starts,ends,full,adds,vests,opens,msg;
+static int f[64],starts,ends,full,adds,vests,opens,msg,slots=-1;
 static int sArchiveOpen[1];
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
@@ -17,7 +17,7 @@ static void FieldMessage_Show(int m,int a){assert(a==1);msg=m;}
 static void Read(int flag,int m){Event_Start();FieldMessage_Show(m,1);GameFlag_Set(flag);Event_End();}
 static void Event_PlaySong(int s){assert(s==SE_SWITCH);}
 static void Apply(const int *s){assert(s==sArchiveOpen);opens++;}
-static int PartyInventory_Add(int i){assert(i==ITEM_VIAL||i==ITEM_WARDED_VEST);if(full)return -1;if(i==ITEM_VIAL)adds++;else vests++;return 0;}
+static int PartyInventory_Add(int i){assert(i==ITEM_VIAL||i==ITEM_WARDED_VEST);if(full||slots==0)return -1;if(slots>0)slots--;if(i==ITEM_VIAL)adds++;else vests++;return 0;}
 '''+code+'''
 int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++){
  memset(f,0,sizeof(f));opens=adds=0;full=1;
@@ -34,6 +34,10 @@ int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++){
  memset(f,0,sizeof(f));f[FLAG_GAOL_ARCHIVE_OPEN]=f[FLAG_GAOL_INTAKE_SCRAPS]=f[FLAG_GAOL_WARD_MARKS]=f[FLAG_GAOL_ARCHIVE_REWARD]=1;
  full=1;adds=vests=0;ArchiveRegister();assert(!vests&&!f[FLAG_GAOL_ARCHIVE_VEST]&&msg==MsgWeyardGaolVestFull);
  full=0;ArchiveRegister();ArchiveRegister();assert(vests==1&&!adds&&f[FLAG_GAOL_ARCHIVE_VEST]);
+ /* Only one free slot: the evidence reward must not be displaced by the Vial. */
+ memset(f,0,sizeof(f));f[FLAG_GAOL_ARCHIVE_OPEN]=f[FLAG_GAOL_INTAKE_SCRAPS]=f[FLAG_GAOL_WARD_MARKS]=1;
+ slots=1;adds=vests=0;ArchiveRegister();assert(vests==1&&adds==0&&f[FLAG_GAOL_ARCHIVE_VEST]&&!f[FLAG_GAOL_ARCHIVE_REWARD]);
+ slots=1;ArchiveRegister();ArchiveRegister();assert(vests==1&&adds==1&&f[FLAG_GAOL_ARCHIVE_REWARD]);
  assert(starts==ends);return 0;}
 ''')
  def test_debris_requires_displacement(self):

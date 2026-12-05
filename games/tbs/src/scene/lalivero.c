@@ -369,6 +369,17 @@ static void Lalivero_TalkToAshJenna(void) {
     Event_SetMessageId(MsgWeyardAshReliefAnswer);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   }
+  // The actual handover, not the dispatch choice or possession of cloth,
+  // is the consequence Isaac can report. Preserve the two sources of aid.
+  if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+        MsgWeyardAshCourierClothIsaac : MsgWeyardAshVillageClothIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshClothReply);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
+    Event_SetMessageId(MsgWeyardAshClothResolve);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  }
   // A separate act of aid: even if Isaac never fought at the gate.
   if (GameFlag_Get(FLAG_WEYARD_GATE_PLY_AID)) {
     Event_SetMessageId(MsgWeyardAshGatePlyIsaac);

@@ -69880,3 +69880,23 @@ msgstr "Found a Vial.{end_wait}"
 msgctxt "MsgWeyardAqueductName"
 msgid "12468"
 msgstr "Sunken Aqueduct"
+
+msgctxt "MsgWeyardGondowanCourierWestThanks"
+msgid "12469"
+msgstr "He has clean dressings.\nI am glad we saved\nsomething before the fire.{end_wait}"
+
+msgctxt "MsgWeyardAshCourierClothIsaac"
+msgid "12470"
+msgstr "The guards hid some cloth\nbefore the attack. We\nbrought it to the wounded.{end_wait}"
+
+msgctxt "MsgWeyardAshVillageClothIsaac"
+msgid "12471"
+msgstr "A woman in Suhalla gave\nus cloth for the men\nat the gate. We took it.{end_wait}"
+
+msgctxt "MsgWeyardAshClothReply"
+msgid "12472"
+msgstr "Bandages cannot undo\nwhat happened to them.\nYou know that, Isaac.{end_wait}"
+
+msgctxt "MsgWeyardAshClothResolve"
+msgid "12473"
+msgstr "No. But the men who\nwere hurt are alive.\nThey still need us.{end_wait}"

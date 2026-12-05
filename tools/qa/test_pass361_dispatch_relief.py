@@ -25,7 +25,7 @@ for(int sent=0;sent<2;sent++)for(int north=0;north<2;north++)for(int mask=0;mask
  if(sent&&north)assert(msg==MsgWeyardGondowanParcelFull);
  full=0;SuhallaGate_DispatchRelief();SuhallaGate_DispatchRelief();
  assert(adds==(sent&&north));assert(f[FLAG_WEYARD_GONDOWAN_NORTH_PARCEL]==(sent&&north));
- int courier=sent&&!north&&!mask;assert(f[FLAG_WEYARD_GATE_COURIER_DRESSINGS]==courier);
+ int courier=sent&&!north&&!(mask&6);assert(f[FLAG_WEYARD_GATE_COURIER_DRESSINGS]==courier);
  assert(f[FLAG_WEYARD_GATE_DRESSINGS_REQUEST]==(courier||!!(mask&1)));assert(f[FLAG_WEYARD_GATE_DRESSINGS_COLLECTED]==(courier||!!(mask&2)));assert(f[FLAG_WEYARD_GATE_DRESSINGS_DELIVERED]==!!(mask&4));
  int delivered=courier||mask==3;shown=0;SuhallaGate_DeliverDressings();assert(shown==2*delivered);if(delivered)assert(msg==(courier?MsgWeyardGondowanCourierThanks:MsgWeyardGateDressingsEastThanks));
  SuhallaGate_DeliverDressings();assert(shown==2*delivered);

@@ -625,8 +625,9 @@ static void SuhallaGate_DispatchRelief(void) {
       Event_SetMessageId(MsgWeyardGondowanParcelHerb);
     }
   } else {
-    if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST) ||
-        GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED) ||
+    // A prior request does not mean the cloth has been obtained. A late
+    // dispatch can still fulfill it, but never replace a collected bundle.
+    if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED) ||
         GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) return;
     GameFlag_Set(FLAG_WEYARD_GATE_COURIER_DRESSINGS);
     GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_REQUEST);
@@ -638,7 +639,8 @@ static void SuhallaGate_DispatchRelief(void) {
 
 static void SuhallaGate_RequestDressings(void) {
   if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
-    Event_SetMessageId(MsgWeyardGateDressingsWestThanks);
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+        MsgWeyardGondowanCourierWestThanks : MsgWeyardGateDressingsWestThanks);
   } else if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED)) {
     Event_SetMessageId(MsgWeyardGateDressingsWestReturn);
   } else if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST)) {
