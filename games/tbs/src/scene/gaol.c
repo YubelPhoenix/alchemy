@@ -100,7 +100,12 @@ static void BlackmereWitness(void) {
      BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardOssuaryAccountReply);
      GameFlag_Set(FLAG_OSSUARY_ACCOUNT_SHARED);
    } else if (GameFlag_Get(FLAG_OSSUARY_ACCOUNT_SHARED)) {
-     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardOssuaryAccountRepeat);
+     if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED) &&
+         !GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_SHARED)) {
+       BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardOssuaryImpressionsReport);
+       BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardOssuaryImpressionsReply);
+       GameFlag_Set(FLAG_OSSUARY_IMPRESSIONS_SHARED);
+     } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardOssuaryAccountRepeat);
    } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereAccountRepeat);
  } else if (GameFlag_Get(FLAG_BLACKMERE_WITNESS) && GameFlag_Get(FLAG_BLACKMERE_NOTICE_READ)) {
    BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardBlackmereAccountCompare);
@@ -325,11 +330,42 @@ static void OssuaryMemorial(void) {
  }
  Event_End();
 }
+/* The lower tombs retain two different family marks. Reveal recovers an
+ * impression only from beside the corresponding tomb; no names or identities
+ * are invented. The record comparison is optional, independent of the fight. */
+static void OssuaryRevealImpressions(void) {
+ struct Actor *leader=Actor_GetById(ACTOR_PARTY_LEADER);
+ s32 x,z;
+ if (!leader) return;
+ x=leader->x.part.pixel; z=leader->z.part.pixel;
+ if (z<216 || z>304) return;
+ if (x>=64 && x<=144) GameFlag_Set(FLAG_OSSUARY_WEST_IMPRESSION);
+ else if (x>=304 && x<=384) GameFlag_Set(FLAG_OSSUARY_EAST_IMPRESSION);
+}
+static void OssuaryWestImpression(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_OSSUARY_WEST_IMPRESSION)) {
+   FieldMessage_Show(MsgWeyardOssuaryWestImpression,1);
+   GameFlag_Set(FLAG_OSSUARY_WEST_COPIED);
+ } else FieldMessage_Show(MsgWeyardOssuaryImpressionHint,1);
+ Event_End();
+}
+static void OssuaryEastImpression(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_OSSUARY_EAST_IMPRESSION)) {
+   FieldMessage_Show(MsgWeyardOssuaryEastImpression,1);
+   GameFlag_Set(FLAG_OSSUARY_EAST_COPIED);
+ } else FieldMessage_Show(MsgWeyardOssuaryImpressionHint,1);
+ Event_End();
+}
 static const struct Trigger ossuaryGalleryTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {TRIGGER_EXIT,2,CONDITION_ALWAYS,2},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(OssuaryWest)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(OssuaryEast)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),55,CONDITION_ALWAYS,EVENT(OssuaryWestImpression)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),56,CONDITION_ALWAYS,EVENT(OssuaryEastImpression)},
+ {PSYNERGY_ANYWHERE(ABILITY_REVEAL,PSYNERGY_PHASE_ACTS),0,CONDITION_ALWAYS,EVENT(OssuaryRevealImpressions)},
  {TRIGGERS_END}};
 /* The old register and the disturbed eastern grave are independent of
  * the memorial offering. Only the exact three-enemy victory on the scripted
@@ -388,11 +424,28 @@ static void OssuaryGuardian(void) {
  }
  Event_End();
 }
+static void OssuaryRegisterWithImpressions(void) {
+ OssuaryRegister();
+ if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED) ||
+     !GameFlag_Get(FLAG_OSSUARY_WEST_READ) || !GameFlag_Get(FLAG_OSSUARY_EAST_READ)) return;
+ if (GameFlag_Get(FLAG_OSSUARY_WEST_COPIED) &&
+     GameFlag_Get(FLAG_OSSUARY_EAST_COPIED)) {
+   Event_Start();
+   FieldMessage_Show(MsgWeyardOssuaryImpressionsCompared,1);
+   GameFlag_Set(FLAG_OSSUARY_IMPRESSIONS_COMPARED);
+   Event_End();
+ } else if (GameFlag_Get(FLAG_OSSUARY_WEST_COPIED) ||
+            GameFlag_Get(FLAG_OSSUARY_EAST_COPIED)) {
+   Event_Start();
+   FieldMessage_Show(MsgWeyardOssuaryImpressionOther,1);
+   Event_End();
+ }
+}
 static const struct Trigger ossuaryVaultTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(OssuaryMemorial)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(OssuaryGuardian)},
- {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(OssuaryRegister)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(OssuaryRegisterWithImpressions)},
  {TRIGGERS_END}};
 static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
 

@@ -6,7 +6,7 @@ import viewer
 
 class OssuaryMemorial(unittest.TestCase):
  def test_evidence_and_reward(self):
-  code=section('gaol.c','static void OssuaryWest(void)','static const struct Trigger ossuaryGalleryTriggers')
+  code=section('gaol.c','static void OssuaryWest(void)','/* The lower tombs retain two different family marks.')
   symbols=sorted(set(re.findall(r'(?:FLAG_OSSUARY_\w+|MsgWeyardOssuary\w+)',code)))
   run_c('''#include <assert.h>
 #include <string.h>

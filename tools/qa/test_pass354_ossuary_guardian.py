@@ -5,7 +5,7 @@ sys.path.insert(0,str(ROOT/'tools/qa/map_graphics'))
 import viewer
 class OssuaryGuardian(unittest.TestCase):
  def test_return_and_reward(self):
-  code=section('gaol.c','static void OssuaryGuardianReturn(void)','static const struct Trigger ossuaryVaultTriggers[]')
+  code=section('gaol.c','static void OssuaryGuardianReturn(void)','static void OssuaryRegisterWithImpressions(void)')
   symbols=sorted(set(re.findall(r'(?:FLAG_\w+|MsgWeyardOssuary\w+)',code)))
   run_c('''#include <assert.h>
 #include <stdint.h>

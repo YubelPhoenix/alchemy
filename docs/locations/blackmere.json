@@ -2,8 +2,8 @@
   "id": "blackmere",
   "name": "Blackmere",
   "group": "Settlements",
-  "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370; Pass385 corrected choice terminators for Herb donation and anonymous Gaol report; native refusal of report and separate escort passed on final candidate. Herb decline still needs native verification.",
-  "tracker_next": "Services, inhabitants, investigation persistence and full collision; verify decline, Mind Read, full archive-to-report route and persistence",
+  "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370; Pass385 corrected choice terminators for Herb donation and anonymous Gaol report; native refusal of report and separate escort passed on final candidate. Herb decline still needs native verification.; Pass387: optional Ossuary family-mark comparison report added after existing account; native diagnostic report and repeat passed.",
+  "tracker_next": "Services, inhabitants, investigation persistence and full collision; verify decline, Mind Read, full archive-to-report route and persistence.",
   "purpose": "Oppressive ration-control settlement and archive investigation hub.",
   "player_objective": "Investigate the ration system, compare evidence and report the Gaol findings.",
   "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
@@ -36,6 +36,12 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "pass385-evidence/gaol-report-decline-explicit-retry/report.json; 19 steps, exact final ROM, report flag clear and stayed in depot"
+    },
+    {
+      "test": "Pass387 optional Ossuary mark report and repeat",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-ossuary-impression-report/report.json; 14 steps, diagnostic start"
     }
   ],
   "visual_findings": [

@@ -70144,3 +70144,31 @@ msgstr "Check the provisioner\nin the northeast.{end_wait}"
 msgctxt "MsgWeyardAltinRemnantsChoice"
 msgid "12540"
 msgstr "Challenge the guardians\nnow?{end_now}"
+
+msgctxt "MsgWeyardOssuaryImpressionHint"
+msgid "12541"
+msgstr "The mark has worn away.\nReveal may make it clear.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryWestImpression"
+msgid "12542"
+msgstr "A family mark: two lines\nbeneath an arch. We copy\nit without moving stone.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryEastImpression"
+msgid "12543"
+msgstr "A family mark: a circle\nwith a line through it.\nWe copy the pattern.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryImpressionsCompared"
+msgid "12544"
+msgstr "The named entries have\nfamily marks like these.\nThe last three do not.{page_break}We can show Blackmere\nwhat the register lacks.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryImpressionOther"
+msgid "12545"
+msgstr "There is another worn\nfamily mark in the\ngallery. Search there.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryImpressionsReport"
+msgid "12546"
+msgstr "The named graves carry\nfamily marks. The last\nthree entries lack them.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryImpressionsReply"
+msgid "12547"
+msgstr "Then numbers alone will\nnot identify them. I will\nkeep the marks on record.{end_wait}"

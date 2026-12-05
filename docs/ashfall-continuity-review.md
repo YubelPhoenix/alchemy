@@ -63,3 +63,7 @@ The optional Kegare aftermath retains the existing Lalivero trust branch as prio
 - Mercury: partially joined channel pipes now restore to their corresponding connected coordinates, without altering unjoined pipes or the solved flag. Native diagnostic first-only fixture passed. Full natural puzzle, save/reload and transport remain pending.
 - Venus: repeated route choices use shortened effects and camera movement; the first selection is unchanged. Exact packed map operations converge from either prior route. Native diagnostic first-to-second-to-first test passed; full traversal and ending remain pending.
 - No dialogue, new flags, combat stats or optional location geometry changed.
+
+### Pass 387 — Ossuary family-mark investigation
+- Optional Reveal/copy of two lower-tomb marks and comparison with existing vault register; new Blackmere witness report after original account. No identities inferred, guardian/rewards unchanged, no protected dialogue changed. Natural progression and persistence outstanding.
+- Strong diagnostic party (21/21/21/26) defeated all three guardian enemies via chained native checkpoint segments, exact vault entry 2/result 3 confirmed, Spirit Armlet granted exactly once and repeat rejected. This is not a continuous natural route, campaign balance verdict, or save/reload acceptance.

@@ -1,0 +1,44 @@
+"""Exact-source Reveal proximity, copied impressions and independent record comparison."""
+import re,unittest
+from test_pass295_continuity import ROOT,SC,section,run_c
+from test_pass358_mournhollow import reachable,adjacent,viewer
+class OssuaryImpressions(unittest.TestCase):
+ def test_reveal_and_comparison(self):
+  code=section('gaol.c','static void OssuaryRevealImpressions(void)','static const struct Trigger ossuaryGalleryTriggers[]')
+  code+=section('gaol.c','static void OssuaryRegisterWithImpressions(void)','static const struct Trigger ossuaryVaultTriggers[]')
+  ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+)',code)))
+  run_c('''#include <assert.h>
+#include <string.h>
+typedef int s32;
+enum{ACTOR_PARTY_LEADER};
+'''+ 'enum{'+','.join(ids)+',N};\n'+'''
+static int f[N],last,depth,compares,register_calls,missing;
+struct Actor {struct{struct{int pixel;}part;}x,z;} actor;
+static struct Actor* Actor_GetById(int a){assert(!a);return missing?0:&actor;}
+static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
+static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(depth--==1);}
+static void FieldMessage_Show(int m,int a){assert(a==1);last=m;compares+=m==MsgWeyardOssuaryImpressionsCompared;}
+static void OssuaryRegister(void){register_calls++;}
+'''+code+'''
+int main(void){for(int order=0;order<2;order++){
+ memset(f,0,sizeof(f));compares=register_calls=0;
+ OssuaryWestImpression();assert(last==MsgWeyardOssuaryImpressionHint&&!f[FLAG_OSSUARY_WEST_COPIED]);
+ actor.x.part.pixel=104;actor.z.part.pixel=280;missing=1;OssuaryRevealImpressions();missing=0;assert(!f[FLAG_OSSUARY_WEST_IMPRESSION]);
+ actor.x.part.pixel=232;OssuaryRevealImpressions();assert(!f[FLAG_OSSUARY_WEST_IMPRESSION]&&!f[FLAG_OSSUARY_EAST_IMPRESSION]);
+ actor.x.part.pixel=104;actor.z.part.pixel=184;OssuaryRevealImpressions();assert(!f[FLAG_OSSUARY_WEST_IMPRESSION]);
+ actor.z.part.pixel=280;actor.x.part.pixel=order?344:104;OssuaryRevealImpressions();
+ if(order){OssuaryEastImpression();assert(f[FLAG_OSSUARY_EAST_COPIED]&&!f[FLAG_OSSUARY_WEST_COPIED]);}else{OssuaryWestImpression();assert(f[FLAG_OSSUARY_WEST_COPIED]&&!f[FLAG_OSSUARY_EAST_COPIED]);}
+ f[FLAG_OSSUARY_WEST_READ]=f[FLAG_OSSUARY_EAST_READ]=1;OssuaryRegisterWithImpressions();assert(last==MsgWeyardOssuaryImpressionOther&&!compares);
+ actor.x.part.pixel=order?104:344;OssuaryRevealImpressions();OssuaryRegisterWithImpressions();assert(!compares);
+ if(order)OssuaryWestImpression();else OssuaryEastImpression();
+ f[FLAG_OSSUARY_WEST_READ]=0;OssuaryRegisterWithImpressions();assert(!compares);
+ f[FLAG_OSSUARY_WEST_READ]=1;OssuaryRegisterWithImpressions();assert(compares==1&&f[FLAG_OSSUARY_IMPRESSIONS_COMPARED]);
+ OssuaryRegisterWithImpressions();assert(compares==1&&register_calls==5&&!depth);
+ }return 0;}
+''')
+ def test_marker_access_and_unchanged_art(self):
+  p=viewer.Project(ROOT);d=p.load(220);r=reachable(d,(14,21));src=(SC/'gaol.c').read_text()
+  for x,y,m in [(6,16,55),(21,16,56)]:
+   self.assertEqual(d['cells'][128*y+x][1:],(m,0));self.assertTrue(adjacent((x,y),r));self.assertNotIn((x,y),r)
+  self.assertFalse(p.render(220)[1]);self.assertIn('PSYNERGY_ANYWHERE(ABILITY_REVEAL,PSYNERGY_PHASE_ACTS)',src)
+if __name__=='__main__':unittest.main()

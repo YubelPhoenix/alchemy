@@ -32,7 +32,9 @@ class CryptArt(unittest.TestCase):
     for x in range(w):
      mi=d['cells'][128*y+w+x][0]&4095
      if mi>=len(ref['mt']):
-      self.assertEqual(d['cells'][128*y+x][1:],(255,0),(idx,x,y))
+      # Two exact solid tomb cells now carry examine markers (Pass387).
+      expected={(220,6,16):(55,0),(220,21,16):(56,0)}.get((idx,x,y),(255,0))
+      self.assertEqual(d['cells'][128*y+x][1:],expected,(idx,x,y))
       count+=1
    self.assertGreaterEqual(count,18)
    self.assertEqual(p.rows[idx][4],'Tileset_EditorOssuaryTilesC')
