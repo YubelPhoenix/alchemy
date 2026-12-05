@@ -1340,6 +1340,12 @@ static void Lalivero_KegareAftermath(void) {
     Event_SetMessageId(MsgWeyardKegareAfterMiaReply);
     Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   }
+  else if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
+    Event_SetMessageId(MsgWeyardKegareRestoredAfterIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardKegareRestoredAfterMia);
+    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  }
   Event_End();
 }
 

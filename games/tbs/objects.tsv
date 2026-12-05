@@ -1097,3 +1097,5 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 468	text	games/tbs/src/scene/import/gaol
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
+main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_veilrestprovisioner/map

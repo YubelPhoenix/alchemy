@@ -1249,6 +1249,11 @@
    "name": "FLAG_GAOL_REPORT_SHARED",
    "owner": "Ashfall",
    "state": "registered"
+  },
+  "0xaf9": {
+   "name": "FLAG_VEILREST_ROAD_SUPPLIES",
+   "owner": "Veilrest provisioner",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

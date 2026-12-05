@@ -1,0 +1,148 @@
+{
+  "name": "Veilrest provisioner: completed donation, one reward, repeat and native save (diagnostic exterior start)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 4,
+    "xz": [
+      104,
+      360
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaeb"
+    ],
+    "clear": [
+      "0xaf9"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "flags": {
+          "0xaeb": 1,
+          "0xaf9": 0
+        },
+        "item_count": {
+          "0xb5": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestProvisioner"
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        184
+      ],
+      "tol": 5,
+      "budget": 12
+    },
+    {
+      "walk_to": [
+        136,
+        184
+      ],
+      "tol": 5,
+      "budget": 12
+    },
+    {
+      "walk_to": [
+        136,
+        168
+      ],
+      "tol": 4,
+      "budget": 12
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "shot": "offer"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaf9": 1
+        },
+        "item_count": {
+          "0xb5": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 8,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaf9": 1
+        },
+        "item_count": {
+          "0xb5": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xaeb",
+          "0xaf9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_VeilrestProvisioner",
+        "flags": {
+          "0xaeb": 1,
+          "0xaf9": 1
+        },
+        "item_count": {
+          "0xb5": 1
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}

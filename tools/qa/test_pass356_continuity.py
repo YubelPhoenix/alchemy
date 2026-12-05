@@ -33,12 +33,12 @@ int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(answer=0;answer<2;ans
  def test_kegare_coda_witness_only(self):
   code=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {\n    Event_SetMessageId(MsgWeyardKegareAfterIsaac);','  Event_End();')
   run_c('''#include <assert.h>
-enum{FLAG_WEYARD_KEGARE_LALIVERO_TRUST,ACTOR_PARTY_LEADER,ACTOR_MIA,MsgWeyardKegareAfterIsaac,MsgWeyardKegareAfterMia,MsgWeyardKegareAfterIsaacReply,MsgWeyardKegareAfterMiaReply};
-static int flag,count,msg;
-static int GameFlag_Get(int f){assert(f==FLAG_WEYARD_KEGARE_LALIVERO_TRUST);return flag;}
+enum{FLAG_WEYARD_KEGARE_LALIVERO_TRUST,FLAG_WEYARD_ALTIN_MEDICINE_REPLACED,ACTOR_PARTY_LEADER,ACTOR_MIA,MsgWeyardKegareAfterIsaac,MsgWeyardKegareAfterMia,MsgWeyardKegareAfterIsaacReply,MsgWeyardKegareAfterMiaReply,MsgWeyardKegareRestoredAfterIsaac,MsgWeyardKegareRestoredAfterMia};
+static int flag,restitution,count,msg;
+static int GameFlag_Get(int f){assert(f==FLAG_WEYARD_KEGARE_LALIVERO_TRUST||f==FLAG_WEYARD_ALTIN_MEDICINE_REPLACED);return f==FLAG_WEYARD_KEGARE_LALIVERO_TRUST?flag:restitution;}
 static void Event_SetMessageId(int m){msg=m;}
-static void Event_ShowMessageThenWait(int a,int f,int w){assert(!f&&w==20);assert(a==(count%2?ACTOR_MIA:ACTOR_PARTY_LEADER));assert(msg==MsgWeyardKegareAfterIsaac+count);count++;}
+static void Event_ShowMessageThenWait(int a,int f,int w){assert(!f&&w==20);assert(a==(count%2?ACTOR_MIA:ACTOR_PARTY_LEADER));assert(msg==(flag?MsgWeyardKegareAfterIsaac:MsgWeyardKegareRestoredAfterIsaac)+count);count++;}
 static void coda(void){\n'''+code+'''}
-int main(void){coda();assert(count==0);flag=1;coda();assert(count==4);return 0;}
+int main(void){for(flag=0;flag<2;flag++)for(restitution=0;restitution<2;restitution++){count=0;coda();assert(count==(flag?4:restitution?2:0));}return 0;}
 ''')
 if __name__=='__main__':unittest.main()

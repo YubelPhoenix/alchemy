@@ -552,6 +552,10 @@ Resource_DirectoryTable:
 	resource Tileset_ParishMenderHomePalette, Tileset_ParishMenderHomePalette
 	resource Field_ParishPantry, Field_ParishPantry
 	resource Tileset_ParishPantryPalette, Tileset_ParishPantryPalette
+	resource Field_VeilrestFamilyHome, Field_VeilrestFamilyHome
+	resource Tileset_VeilrestFamilyHomePalette, Tileset_VeilrestFamilyHomePalette
+	resource Field_VeilrestProvisioner, Field_VeilrestProvisioner
+	resource Tileset_VeilrestProvisionerPalette, Tileset_VeilrestProvisionerPalette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

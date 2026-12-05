@@ -69936,3 +69936,47 @@ msgstr "A light stirs to the right.\nTurn the red rock next.{end_wait}"
 msgctxt "MsgWeyardAltmillerActivationRetry"
 msgid "12482"
 msgstr "The light has faded.\nStart with the blue rock.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestFamilyBefore"
+msgid "12483"
+msgstr "We came here last winter.\nMy daughter has a fever.\nThe healer is with her.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestFamilyAfter"
+msgid "12484"
+msgstr "She slept all night.\nI had forgotten how quiet\nthis house could be.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestFamilyMind"
+msgid "12485"
+msgstr "I keep her blanket ready.\nShe will come home soon.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestProvisionNeed"
+msgid "12486"
+msgstr "Our herbs go to the sick.\nWe have little left for\nthose on the road.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestProvisionOffer"
+msgid "12487"
+msgstr "You helped our healer.\nTake a Nut for the road.\nWe can spare one.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestProvisionFull"
+msgid "12488"
+msgstr "Your bags are full.\nI will keep it here\nuntil you return.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestProvisionReward"
+msgid "12489"
+msgstr "Isaac received a Nut!{end_wait}"
+
+msgctxt "MsgWeyardVeilrestProvisionRepeat"
+msgid "12490"
+msgstr "May the road treat you\nmore kindly than it did us.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestProvisionMind"
+msgid "12491"
+msgstr "We hide no one's name\non our supply lists.\nWe write none at all.{end_wait}"
+
+msgctxt "MsgWeyardKegareRestoredAfterIsaac"
+msgid "12492"
+msgstr "You helped the people\nin Altin. Did she see\nwhat that meant to you?{end_wait}"
+
+msgctxt "MsgWeyardKegareRestoredAfterMia"
+msgid "12493"
+msgstr "I hope so.\nThey needed medicine,\nnot proof of who I am.{end_wait}"

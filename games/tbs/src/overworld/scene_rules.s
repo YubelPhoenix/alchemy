@@ -52,6 +52,8 @@ gScene_MusicRules:
 	scene_music ParishPantry, -1, -1, 22
 	scene_music ParishMenderHome, -1, -1, 22
 	scene_music Veilrest, -1, -1, 1
+	scene_music VeilrestFamilyHome, -1, -1, 1
+	scene_music VeilrestProvisioner, -1, -1, 1
 	scene_music VeilrestInfirmary, -1, -1, 1
 	scene_music AqueductGallery, -1, -1, 18
 	scene_music AqueductRegulator, -1, -1, 18
@@ -204,6 +206,8 @@ gArea_NameRules:
 	scene_name ParishPantry, -1, 9952
 	scene_name ParishMenderHome, -1, 9952
 	scene_name Veilrest, -1, 9953
+	scene_name VeilrestFamilyHome, -1, 9953
+	scene_name VeilrestProvisioner, -1, 9953
 	scene_name VeilrestInfirmary, -1, 9953
 	scene_name AqueductGallery, -1, 12468
 	scene_name AqueductRegulator, -1, 12468

@@ -1,5 +1,5 @@
 {
-  "checkpoint": 374,
+  "checkpoint": 375,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -184,31 +184,31 @@
       "id": "veilrest",
       "group": "Settlements",
       "name": "Veilrest",
-      "last_known_pass": 362,
+      "last_known_pass": 375,
       "evidence_level": "diagnostic",
-      "known": "Exterior/infirmary roundtrip and Herb donation",
-      "next": "Remaining residences, provisioner, public concealed access, refugee quest and collision",
+      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.",
+      "next": "Resolve provisioner walking obstruction; native family and provisioner conversations, full donation-to-reward, full bag, repeat, save/reload and Mind Read; eastern residences, concealed public access, refugee quest, collision and whole-location polish.",
       "status": "open",
       "quality_gate": {
         "architecture": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Two west interiors connected; eastern buildings and complete architecture review remain."
         },
         "visual_presentation": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Source renders and native room screenshots available; full visual review remains."
         },
         "gameplay": {
-          "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "status": "failed",
+          "evidence": "Provisioner reward scenario stopped before NPC interaction on walking obstruction; reward logic host-tested only."
         },
         "narrative": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Family and provisioner dialogue responds to existing donation; native conversation and broader narrative integration pending."
         },
         "native_verification": {
-          "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "status": "failed",
+          "evidence": "Both reciprocal door tests passed; NPC approach failed in diagnostic reward run."
         }
       }
     },
@@ -460,10 +460,10 @@
       "id": "kegare",
       "group": "Characters",
       "name": "Kegare",
-      "last_known_pass": 369,
-      "evidence_level": "source",
-      "known": "Lalivero encounter confirmed in active source; Pass 356 aftermath",
-      "next": "Review Mia arc and exact portrait/voice; new scenes; native continuity",
+      "last_known_pass": 375,
+      "evidence_level": "build",
+      "known": "Lalivero encounter confirmed in active source; Pass 356 aftermath; Pass375: Two conditional post-battle messages acknowledge Altin medicine restitution if Lalivero trust encounter was not witnessed; original trust branch retained; four flag combinations host-tested.",
+      "next": "Native aftermath branches, Mia arc, exact portrait/voice, consequential new scenes; do not resolve sequel arc.",
       "status": "open"
     },
     {
@@ -750,20 +750,20 @@
       "id": "dialogue",
       "group": "Presentation",
       "name": "Dialogue presentation",
-      "last_known_pass": 374,
-      "evidence_level": "diagnostic",
-      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.",
-      "next": "Native font, pagination, portraits and voices across campaign; verify both hearing states and Mind Read; Altmiller dialogue and full sequence.",
+      "last_known_pass": 375,
+      "evidence_level": "build",
+      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.; Pass375: 11 additive messages 12483–12493; 1295 covered messages/1586 pages, max width 27, zero violations; native conversation not tested.",
+      "next": "Native font, pagination, portraits and voices across campaign; Parish hearing states and Mind Read; Veilrest conversations and reward; Kegare conditional aftermath; Altmiller full sequence.",
       "status": "open"
     },
     {
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 374,
+      "last_known_pass": 375,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.",
-      "next": "Full natural playthrough, save compatibility and collision; native new Suhalla code, Gaol one-slot and complete archive route; Waystation allocation choices; finish Altmiller and Parish.",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.",
+      "next": "Resolve provisioner obstruction and test native reward; full natural playthrough, save compatibility and collision; native new Suhalla code, Gaol one-slot and complete archive route; Waystation allocation choices; finish Altmiller and Parish.",
       "status": "open"
     },
     {
