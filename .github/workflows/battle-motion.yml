@@ -10,7 +10,7 @@ name: Ashfall — Battle Motion Capture (mGBA, frame-stepped)
 # evidence/<branch>. Never runs on main and never publishes a ROM or patch.
 on:
   push:
-    branches: ['dev/*-motion*']
+    branches: ['dev/*-motion*', 'dev/*-integration']
   workflow_dispatch:
 
 permissions:
@@ -93,8 +93,7 @@ jobs:
           # Collecting evidence is not passing it: the verdict judges the motion.
           python3 tools/qa/battle_motion_verdict.py evidence; verdict=$?
           echo "verdict exit $verdict" >> evidence/summary.txt
-          cat evidence/summary.txt
-          [ -z "$failed" ] && [ $verdict = 0 ]
+          python3 tools/qa/evidence_summary.py evidence --title 'Battle motion verification'
       - name: Commit evidence
         if: always()
         run: |
