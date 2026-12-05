@@ -61,6 +61,26 @@ static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {
   }
   return 0;
 }
+/* Aja's run-up and slash frames are drawn high in their 64x64 cells (lowest
+ * row 41, 53 and 55 against 62 for her idle), so a grounded actor looked
+ * airborne. Draw them lower, in sprite pixels, so the feet meet the floor as
+ * Heart's do in every frame. The artwork itself is unchanged. */
+static s32 AshfallAjaGroundOffsetY(u32 animationId, s32 frame) {
+  if ((animationId & 0xfff) != 493)
+    return 0;
+  switch (frame) {
+  case 2:
+  case 3:
+    return 62 - 41;
+  case 4:
+    return 62 - 53;
+  case 28:
+  case 29:
+    return 62 - 55;
+  default:
+    return 0;
+  }
+}
 /* T-007: the upright rear slash is 48 pixels high versus 60 for idle.
  * Use one uniform 5/4 multiplier, only on that pose and within the native
  * affine limit. Other poses, actors and the original shadow stay unchanged. */

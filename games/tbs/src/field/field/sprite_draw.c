@@ -567,7 +567,12 @@ void Render_PlaceProjectedSprite(struct Sprite *sprite, s32 *point, s32 *scale,
         offsetX += AshfallRearOffsetX(sprite->entries[0]->animationId,
                                     sprite->entries[0]->frame);
       offsetX = Iwram_MulQ16(offsetX, scaleX);
-      offsetY = -Iwram_MulQ16((sprite->height >> 1) - sprite->offsetY, scaleY);
+      offsetY = (sprite->height >> 1) - sprite->offsetY;
+      if (gBattleCamera != 0 && sprite->entries[0] != 0 &&
+          sprite->entries[0]->kind == 44)
+        offsetY -= AshfallAjaGroundOffsetY(sprite->entries[0]->animationId,
+                                           sprite->entries[0]->frame);
+      offsetY = -Iwram_MulQ16(offsetY, scaleY);
       if (scaleX > Q16_ONE || scaleY > Q16_ONE) {
         affine = 3;
         halfWidth <<= 1;
