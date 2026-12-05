@@ -827,6 +827,10 @@ static void AltmillerCave_TurnRock(s32 rock) {
         }
         Actor_SetPosition(ACTOR_FIRST_LIGHT + i, 0, 0);
       }
+      Event_Start();
+      Message_ShowCentered(gSceneLocalState[0] == 1 ?
+          MsgWeyardAltmillerRetryReflect : MsgWeyardAltmillerRetryMatch, 1);
+      Event_End();
     } else {
       Event_PlaySong(SE_CHIME);
       correctRock = 1;

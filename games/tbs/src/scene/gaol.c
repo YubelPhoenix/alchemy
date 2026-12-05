@@ -91,7 +91,14 @@ static void BlackmereSay(s32 actor,s32 msg) {
 static void BlackmereWitness(void) {
  Event_Start();
  if (GameFlag_Get(FLAG_BLACKMERE_ACCOUNT_RECORDED)) {
-   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereAccountRepeat);
+   if (GameFlag_Get(FLAG_OSSUARY_WEST_READ) && GameFlag_Get(FLAG_OSSUARY_EAST_READ) &&
+       !GameFlag_Get(FLAG_OSSUARY_ACCOUNT_SHARED)) {
+     BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardOssuaryAccountIsaac);
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardOssuaryAccountReply);
+     GameFlag_Set(FLAG_OSSUARY_ACCOUNT_SHARED);
+   } else if (GameFlag_Get(FLAG_OSSUARY_ACCOUNT_SHARED)) {
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardOssuaryAccountRepeat);
+   } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereAccountRepeat);
  } else if (GameFlag_Get(FLAG_BLACKMERE_WITNESS) && GameFlag_Get(FLAG_BLACKMERE_NOTICE_READ)) {
    BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardBlackmereAccountCompare);
    Event_SetMessageId(MsgWeyardBlackmereAccountChoice);

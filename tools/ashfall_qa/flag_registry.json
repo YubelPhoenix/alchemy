@@ -1199,6 +1199,16 @@
    "name": "FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED",
    "owner": "Sarah: independent upper Lamakan trace report received",
    "state": "registered"
+  },
+  "0xad4": {
+   "name": "FLAG_SURVEY_GUARDIAN_REFLECTION_SEEN",
+   "owner": "Survey Cavern independent guardian aftermath",
+   "state": "registered"
+  },
+  "0xad5": {
+   "name": "FLAG_OSSUARY_ACCOUNT_SHARED",
+   "owner": "Blackmere Ossuary testimony follow-up",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

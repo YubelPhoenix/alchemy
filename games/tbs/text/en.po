@@ -68345,7 +68345,7 @@ msgstr "I saw the bargain. She\noffered grain in return\nfor the records.{end_wa
 
 msgctxt "MsgWeyardCampaignAjaIvan"
 msgid "12099"
-msgstr "She knows which roads\nare guarded and when.\nShe could move an army.{end_wait}"
+msgstr "She knows their patrols.\nIf she moves her troops,\nwe may never see them.{end_wait}"
 
 msgctxt "MsgWeyardCampaignAjaBabi"
 msgid "12100"
@@ -69045,7 +69045,7 @@ msgstr "Take this Nut for the road.\nKeep yourself warm.{end_wait}"
 
 msgctxt "MsgWeyardSurveyAlcoveChoice"
 msgid "12260"
-msgstr "Something scrapes against\nthe stone behind the sign.\nInvestigate the alcove?{end_wait}"
+msgstr "Something scrapes against\nthe stone behind the sign.\nInvestigate the alcove?{end_now}"
 
 msgctxt "MsgWeyardSurveyAlcoveQuiet"
 msgid "12261"
@@ -69061,11 +69061,11 @@ msgstr "We recovered a Psy Crystal\nfrom the rubble.{end_wait}"
 
 msgctxt "MsgWeyardKegareMinerMia"
 msgid "12264"
-msgstr "He spoke for himself.\nI did not ask him to\ndefend me.{end_wait}"
+msgstr "He saw what happened.\nI need not tell him\nwhat to remember.{end_wait}"
 
 msgctxt "MsgWeyardKegareMinerAnswer"
 msgid "12265"
-msgstr "One man believed you.\nWhat will you do when\nthe next one does not?{end_wait}"
+msgstr "He remembers you now.\nWill he still trust you\nwhen he sees me again?{end_wait}"
 
 msgctxt "MsgWeyardGomaDebrisExit"
 msgid "12266"
@@ -69073,11 +69073,11 @@ msgstr "We should clear the crate\nby the bridge before\nanyone else comes throu
 
 msgctxt "MsgWeyardAshLetterRecall"
 msgid "12267"
-msgstr "I read your letter.\nYou wanted me to leave\nthe others behind.{end_wait}"
+msgstr "I read your letter.\nYou wanted me to come\nwithout the others.{end_wait}"
 
 msgctxt "MsgWeyardAshLetterReply"
 msgid "12268"
-msgstr "You would have come\nfor her, even alone.\nThat was what I wanted.{end_wait}"
+msgstr "You would have come\nfor her, even alone.\nI wanted you powerless.{end_wait}"
 
 msgctxt "MsgWeyardDockOfficeChoice"
 msgid "12269"
@@ -69333,7 +69333,7 @@ msgstr "We took the Water of\nLife from the offering.{end_wait}"
 
 msgctxt "MsgWeyardOssuaryRepeat"
 msgid "12332"
-msgstr "No names remain here.\nBut someone remembered\nthere were three of them.{end_wait}"
+msgstr "Three graves, no names.\nSomeone still remembers\nthe people buried here.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereGaolChoice"
 msgid "12333"
@@ -69370,3 +69370,23 @@ msgstr "A Water of Life.\nTake the offering?{end_now}"
 msgctxt "MsgWeyardOssuaryLeave"
 msgid "12341"
 msgstr "We left it undisturbed.\nSomeone may return here.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryAccountIsaac"
+msgid "12342"
+msgstr "We found the burial site.\nThree graves were left\nwithout names.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryAccountReply"
+msgid "12343"
+msgstr "Then I will leave room\nfor three more names.\nNo guesses, not this time.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryAccountRepeat"
+msgid "12344"
+msgstr "The names must come\nfrom those who knew them.\nWe can wait.{end_wait}"
+
+msgctxt "MsgWeyardAltmillerRetryReflect"
+msgid "12345"
+msgstr "The reflected light points\nto the opposite rock.\nBegin at the blue rock.{end_wait}"
+
+msgctxt "MsgWeyardAltmillerRetryMatch"
+msgid "12346"
+msgstr "Match the upper light\nto the rock in its place.\nBegin at the blue rock.{end_wait}"

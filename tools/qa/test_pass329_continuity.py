@@ -33,8 +33,8 @@ int main(void){for(int t=0;t<2;t++)for(int c=0;c<2;c++)for(int r=0;r<2;r++){
     def test_repeat_warning(self):
         s=section('survey_cavern.c','static void SurveyAncient_ReadWarning(void) {','static const struct ActorTemplate sSurveyAncientActors')
         run_c('''#include <assert.h>
-enum{FLAG_SURVEY_ANCIENT_WARNING_READ,FLAG_SURVEY_GOLEM_BEATEN,FLAG_SURVEY_GOLEM_CHEST,MsgSurveyAncientWarning,MsgWeyardSurveyAfterReward,MsgWeyardSurveyAfterVictory,ACTOR_PARTY_LEADER};
-static int flags[3],starts,ends,warning,reflection,alcove,msg;
+enum{FLAG_SURVEY_ANCIENT_WARNING_READ,FLAG_SURVEY_GOLEM_BEATEN,FLAG_SURVEY_GOLEM_CHEST,FLAG_SURVEY_GUARDIAN_REFLECTION_SEEN,MsgSurveyAncientWarning,MsgWeyardSurveyAfterReward,MsgWeyardSurveyAfterVictory,ACTOR_PARTY_LEADER};
+static int flags[4],starts,ends,warning,reflection,alcove,msg;
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){flags[f]=1;}
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
@@ -43,9 +43,9 @@ static void Event_SetMessageId(int m){msg=m;}
 static void Event_ShowMessageAndWait(int a,int b){assert(a==ACTOR_PARTY_LEADER&&!b);reflection++;}
 static void SurveyAncient_Alcove(void){assert(flags[0]);alcove++;}
 '''+s+'''int main(void){for(int g=0;g<2;g++)for(int chest=0;chest<2;chest++)for(int seen=0;seen<2;seen++){
- flags[0]=seen;flags[1]=g;flags[2]=chest;starts=ends=warning=reflection=alcove=0;
+ flags[0]=seen;flags[1]=g;flags[2]=chest;flags[3]=0;starts=ends=warning=reflection=alcove=0;
  SurveyAncient_ReadWarning();SurveyAncient_ReadWarning();
- assert(starts==2&&ends==2&&alcove==2&&warning==!seen&&reflection==(!seen&&g));
+ assert(starts==2&&ends==2&&alcove==2&&warning==!seen&&reflection==g);
  if(reflection)assert(msg==(chest?MsgWeyardSurveyAfterReward:MsgWeyardSurveyAfterVictory));
 }return 0;}''')
     def test_heart_context(self):
