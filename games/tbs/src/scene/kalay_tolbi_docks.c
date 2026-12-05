@@ -761,6 +761,31 @@ static void KalayTolbiDocks_CrossingRecordReaction(void) {
   Event_ShowMessageAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
 }
 
+// The palace search decision opens a two-source inquiry, not a progression
+// gate. Both witnesses remain available after Colosso; neither changes Sarah's list.
+static void KalayTolbiDocks_CheckJennaRumor(s32 actor) {
+  s32 flag, message;
+  if (!GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED)) return;
+  if (actor == ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP) {
+    flag = FLAG_WEYARD_DOCK_RUMOR_SOURCE;
+    message = MsgWeyardDockRumorSource;
+  } else {
+    flag = FLAG_WEYARD_DOCK_RUMOR_WITNESS;
+    message = MsgWeyardDockRumorWitness;
+  }
+  if (GameFlag_Get(flag)) return;
+  Event_SetMessageId(MsgWeyardDockRumorAsk);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(actor, 0);
+  GameFlag_Set(flag);
+  if (GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_SOURCE) &&
+      GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_WITNESS)) {
+    Event_SetMessageId(MsgWeyardDockRumorClosed);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
+}
+
 /// Tolbi Docks: a man on the docks has heard the party was attacked by a
 /// monster on the crossing, and asks whether that is true; told it was nothing,
 /// he will not believe they fought the monsters alone, for Kaja killed the
@@ -770,6 +795,7 @@ static void KalayTolbiDocks_AskAboutRoughCrossing(void) {
   Event_SetMessageId(MsgKalayHearScaryTrip);
   Event_AskYesNoAndShowResponse(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
   KalayTolbiDocks_CrossingRecordReaction();
+  KalayTolbiDocks_CheckJennaRumor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP);
   Event_End();
 }
 
@@ -1613,6 +1639,17 @@ static void KalayTolbiDocks_SarahListWitness(void) {
     Event_SetMessageId(MsgWeyardSarahCopiesDocks);
     Event_ShowMessageAndWait(ACTOR_MAN_DONE_SAILING, 0);
   }
+  KalayTolbiDocks_CheckJennaRumor(ACTOR_MAN_DONE_SAILING);
+  Event_End();
+}
+
+static void KalayTolbiDocks_RumorSailor(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_COLOSSO_OVER) ?
+      MsgKalayTolbiDocksHangingAroundHereLikeThisAnd :
+      MsgKalayTolbiDocksSighIThinkWereDoneSailing);
+  Event_ShowMessageAndWait(ACTOR_MAN_DONE_SAILING, 0);
+  KalayTolbiDocks_CheckJennaRumor(ACTOR_MAN_DONE_SAILING);
   Event_End();
 }
 
@@ -1647,6 +1684,7 @@ struct Trigger gKalayTolbiDocks_TolbiTriggers[] = {
     { TRIGGER_STEP, 20, FLAG_TOLBI_DOCKS_ARRIVALS_GREETED, EVENT(KalayTolbiDocks_GreetArrivals) },
     { TRIGGER_TALK, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_AskAboutRoughCrossing) },
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_REQUEST), EVENT(KalayTolbiDocks_SarahListWitness) },
+    { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED), EVENT(KalayTolbiDocks_RumorSailor) },
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksSighIThinkWereDoneSailing) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_ASKING_IF_SEASICK, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_AskAboutSeasickTourists) },
     { TRIGGER_TALK, ACTOR_WAITING_DAUGHTER, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_TalkToWaitingDaughter) },
@@ -1705,6 +1743,7 @@ static void KalayTolbiDocks_TalkAboutCrossingAfterColosso(void) {
   Event_SetMessageId(MsgKalayTolbiDocksThereAreManyHereWhoWant);
   Event_ShowMessageAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
   KalayTolbiDocks_CrossingRecordReaction();
+  KalayTolbiDocks_CheckJennaRumor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP);
   Event_End();
 }
 
@@ -1716,8 +1755,10 @@ struct Trigger gKalayTolbiDocks_TolbiTriggersStranded[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 10, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_OpenDoorAndLeave) },
     { TRIGGER_STEP, 50, FLAG_TOLBI_DOCKS_TOUR_GROUP_BLAMED, EVENT(KalayTolbiDocks_PassengersConfrontTourGuide) },
     { TRIGGER_TALK, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, IF_FLAG_SET(FLAG_WEYARD_CROSSING_RECORDED), EVENT(KalayTolbiDocks_TalkAboutCrossingAfterColosso) },
+    { TRIGGER_TALK, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, IF_FLAG_SET(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED), EVENT(KalayTolbiDocks_TalkAboutCrossingAfterColosso) },
     { TRIGGER_TALK, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksThereAreManyHereWhoWant) },
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_REQUEST), EVENT(KalayTolbiDocks_SarahListWitness) },
+    { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED), EVENT(KalayTolbiDocks_RumorSailor) },
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksHangingAroundHereLikeThisAnd) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, IF_FLAG_SET(FLAG_WEYARD_CROSSING_RECORDED), MSGNO(MsgWeyardCrossingDocksThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, CONDITION_ALWAYS, MSGNO(MsgKalayTolbiDocksIfBothTheCaptainAndKaja) },

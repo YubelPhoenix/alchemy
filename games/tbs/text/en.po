@@ -69783,3 +69783,23 @@ msgctxt "MsgWeyardParishShelterMind"
 msgid "12444"
 msgstr "My sister still has not\nreturned from the road.{end_wait}"
 
+
+msgctxt "MsgWeyardDockRumorAsk"
+msgid "12445"
+msgstr "About that girl we heard\nof on the quay...{end_wait}"
+
+msgctxt "MsgWeyardDockRumorSource"
+msgid "12446"
+msgstr "I heard it from the man\nwith the green bandana.\nAsk him what he saw.{end_wait}"
+
+msgctxt "MsgWeyardDockRumorWitness"
+msgid "12447"
+msgstr "Red hair? No, a red scarf.\nIt was a dock worker.\nI never saw her face.{end_wait}"
+
+msgctxt "MsgWeyardDockRumorClosed"
+msgid "12448"
+msgstr "That's where the story\nstarted. We still have\nno sighting of Jenna.{end_wait}"
+
+msgctxt "MsgWeyardGateRumorChecked"
+msgid "12449"
+msgstr "The last rumor was wrong.\nTell me only what you\nsaw yourself.{end_wait}"

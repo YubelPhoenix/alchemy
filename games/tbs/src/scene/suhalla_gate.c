@@ -563,6 +563,11 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK) ?
         MsgWeyardGateSearchCheck : MsgWeyardGateSearchUrgent);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    if (GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_SOURCE) &&
+        GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_WITNESS)) {
+      Event_SetMessageId(MsgWeyardGateRumorChecked);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
     Event_SetMessageId(MsgWeyardGateSearchReply);
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
