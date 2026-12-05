@@ -659,12 +659,25 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
             maxHpPercent = 12;
             break;
             // BUG: another id with summon-kind data leaves this uninitialized.
-            // It has no known summon bonus, so use its base power alone.
-#ifdef UBFIX
-          default:
+            // Ashfall: an original summon takes the same rule from its own
+            // Djinn cost (3% per Djinni, as every case above); anything else
+            // with summon-kind data takes none.
+          default: {
+            s32 summonId, n;
+
             maxHpPercent = 0;
+            for (summonId = 0; summonId < SUMMON_DEFINED_COUNT; summonId++) {
+              const struct SummonDefinition *summon =
+                  SummonDefinition_Get(summonId);
+
+              if (summon != 0 && summon->abilityId == abilityId) {
+                for (n = 0; n < ELEMENT_COUNT; n++)
+                  maxHpPercent += 3 * summon->djinnRequired[n];
+                break;
+              }
+            }
             break;
-#endif
+          }
           }
           // Sarah is only human: no elemental essence for the Djinn to burn,
           // so a summon takes half its usual share of her HP.

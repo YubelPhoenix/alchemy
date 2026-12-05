@@ -51,6 +51,9 @@ static void Demo_LoadRamp(s32 lr, s32 lg, s32 lb, s32 hr, s32 hg, s32 hb) {
                            hg + (31 - hg) * (level - 44) / 19,
                            hb + (31 - hb) * (level - 44) / 19);
   }
+  // Level 0 is clear, and palette entry 0 is also the screen's backdrop
+  // colour: it stays black.
+  palette[0] = 0;
 }
 
 /// A cheap sine in 1/256 units for a 64-step turn (0..63).
@@ -206,9 +209,10 @@ void BattleAnim_RunDemoTwinPyre(struct BattleAnimArgs *args) {
         continue;
       }
       side = mote->z;
-      baseX = side ? 112 : 8;
+      // Each column starts 44 texels to one side of the enemies.
+      baseX = side ? centreX + 44 : centreX - 44;
       x = baseX + (centreX - baseX) * lean * t / (64 * 44) + mote->velocityX;
-      y = 150 - t * 3 + (centreY - 40) * lean / 64 * t / 44;
+      y = centreY + 46 - t * 2;
       draw(canvas, glow[t > 22], x - (t > 22 ? 5 : 3), y - (t > 22 ? 5 : 3),
            t > 22 ? 10 : 6, t > 22 ? 10 : 6);
     }
