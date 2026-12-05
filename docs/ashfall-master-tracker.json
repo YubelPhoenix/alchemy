@@ -1,5 +1,5 @@
 {
-  "checkpoint": 397,
+  "checkpoint": 401,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -238,13 +238,13 @@
       "name": "Kalay Survey Cavern",
       "last_known_pass": 394,
       "evidence_level": "diagnostic",
-      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.; Pass384: 20-step winch crossing/return diagnostic passed on exact Pass383 ROM after correcting input; no geometry changed. New intake and downstream record comparison independent of previous quests; two separate 13-step diagnostic interactions passed on Pass384 candidate, each starting with other record read.; Pass394: sanctuary guardian isolated row 172 revised HP/PP/attack/defense/agility and ordered tactical sequence; native diagnostic approach, actual formation 396, four-member readback, Guard and Earthquake observed. Silt Boots Venus resistance raised 10 to 20 for pre-guardian preparation. Full victory, native equip effect, natural route and persistence unverified.",
-      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.; Complete continuous release/open, record discovery, guard/report/reward and natural five-room run, alternate branches and save/reload. Verify revised guardian using realistic party, all attack phases, actual victory and reward return; verify Silt Boots equipped resistance and route from alcove. No acceptance gate closed.",
+      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.; Pass384: 20-step winch crossing/return diagnostic passed on exact Pass383 ROM after correcting input; no geometry changed. New intake and downstream record comparison independent of previous quests; two separate 13-step diagnostic interactions passed on Pass384 candidate, each starting with other record read.; Pass394: sanctuary guardian isolated row 172 revised HP/PP/attack/defense/agility and ordered tactical sequence; native diagnostic approach, actual formation 396, four-member readback, Guard and Earthquake observed. Silt Boots Venus resistance raised 10 to 20 for pre-guardian preparation. Full victory, native equip effect, natural route and persistence unverified.; Pass399–401 (retail ROM/ELF identical to shared 11fe2f6d): 51-step release/winch/cache/save/reload/cross-back and 27-step actual alcove battle with both rewards and persistence passed; 19-step tools return paid 40 coins. Pass400 actual guardian victory/reward/reload passed. Pass401 96-step actual five-room entrance-to-guardian/reward/save/reload route and 49-step reverse route to Kalay Tunnel entrance 3 from that same cartridge save passed. Full-party bag prevented both alcove reward flags; guardian full-bag dialogue did not close in runner, unresolved. Six source maps rendered; static reachability of portals matches locked winch design. Diagnostic start, not natural campaign acceptance.",
+      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.; Complete continuous release/open, record discovery, guard/report/reward and natural five-room run, alternate branches and save/reload. Verify revised guardian using realistic party, all attack phases, actual victory and reward return; verify Silt Boots equipped resistance and route from alcove. No acceptance gate closed. Pass401 narrows remaining route work: natural Kalay arrival, early tools/record/guardian/report/worker in one continuous run, full-bag native retry (guardian prompt unresolved), representative party balance/equipment effects, detailed collision and visual sweep.",
       "status": "open",
       "quality_gate": {
         "architecture": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Pass401 six source maps inspected and static portal reachability confirmed except intentionally locked north Excavation exit. Full collision and native review still pending."
         },
         "visual_presentation": {
           "status": "review_required",
@@ -252,7 +252,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next. Pass394 native formation 396 and opening Guard/Earthquake observed; complete victory and equipment effect not accepted."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Pass394 native formation 396 and opening Guard/Earthquake observed; complete victory and equipment effect not accepted. Pass399–401 (retail ROM/ELF identical to shared 11fe2f6d): 51-step release/winch/cache/save/reload/cross-back and 27-step actual alcove battle with both rewards and persistence passed; 19-step tools return paid 40 coins. Pass400 actual guardian victory/reward/reload passed. Pass401 96-step actual five-room entrance-to-guardian/reward/save/reload route and 49-step reverse route to Kalay Tunnel entrance 3 from that same cartridge save passed. Full-party bag prevented both alcove reward flags; guardian full-bag dialogue did not close in runner, unresolved. Six source maps rendered; static reachability of portals matches locked winch design. Diagnostic start, not natural campaign acceptance."
         },
         "narrative": {
           "status": "review_required",
@@ -260,7 +260,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next. Pass394 same-ROM segmented diagnostics from copied Altin party; no natural completion."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Pass394 same-ROM segmented diagnostics from copied Altin party; no natural completion. Pass401 96+49 ordinary-input diagnostic-start route including a real cartridge save and return; natural acceptance remains open."
         }
       }
     },
@@ -334,7 +334,7 @@
       "name": "Sunken Aqueduct",
       "last_known_pass": 377,
       "evidence_level": "diagnostic",
-      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.; Pass372 player-first proposal recorded in docs/ashfall-pass-372-aqueduct-design-review.md; no maps or code modified, no user acceptance; After Pass376 user explicitly rejected the exposed pipe, requested additional northern water sources, and relayed Claude’s assessment that the design was rushed and needs redoing. Revised design direction recorded; no implementation or approval. Pass377 implemented the authorized two-room redesign: removed pipes, four gallery and two regulator northern cascades, open stone bypasses and lower collector, entrance instruction, visible outlet state and six packed states. User considered it an improvement but asked for less chaos; follow-up reduced 121 graphic cells to quieter stone floors and limited grates, no collision changes. Earlier redesign native 74-step diagnostic route passed including reward, no duplicate and gallery scene return. Refined candidate built; six static terrain states reach expected controls, north doorway inaccessible until east drain. No acceptance or public access. Refined first rerun stopped at doorway before crossing (tol 5); corrected centre approach verified 77 completed steps including both room transitions, seven flags, one Vial, no duplicate; save menu assertion failed after real cartridge write, separate existing-save reload passed all flags and exact item count. Claude mechanism checker exact blob verified, 6 states/0 errors/33 explained warnings (three early locked entrance warnings and 30 picture-only gated channel changes). Reformatted entrance arrays to enable checker parsing. Four gallery native waterfall crops animate on pre-refinement ROM. Claude exact dialogue guard verified 6321 rows and two exact overrides on local source; no integration history imported.",
+      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.; Pass372 player-first proposal recorded in docs/ashfall-pass-372-aqueduct-design-review.md; no maps or code modified, no user acceptance; After Pass376 user explicitly rejected the exposed pipe, requested additional northern water sources, and relayed Claude’s assessment that the design was rushed and needs redoing. Revised design direction recorded; no implementation or approval. Pass377 implemented the authorized two-room redesign: removed pipes, four gallery and two regulator northern cascades, open stone bypasses and lower collector, entrance instruction, visible outlet state and six packed states. User considered it an improvement but asked for less chaos; follow-up reduced 121 graphic cells to quieter stone floors and limited grates, no collision changes. Earlier redesign native 74-step diagnostic route passed including reward, no duplicate and gallery scene return. Refined candidate built; six static terrain states reach expected controls, north doorway inaccessible until east drain. No acceptance or public access. Refined first rerun stopped at doorway before crossing (tol 5); corrected centre approach verified 77 completed steps including both room transitions, seven flags, one Vial, no duplicate; save menu assertion failed after real cartridge write, separate existing-save reload passed all flags and exact item count. Claude mechanism checker exact blob verified, 6 states/0 errors/33 explained warnings (three early locked entrance warnings and 30 picture-only gated channel changes). Reformatted entrance arrays to enable checker parsing. Four gallery native waterfall crops animate on pre-refinement ROM. Claude exact dialogue guard verified 6321 rows and two exact overrides on local source; no integration history imported.; Pass399 exact retail ROM/ELF (rebuilt byte-identically at 11fe2f6d): refined 80-step puzzle, reward, repeat, return and actual save/reload passed; independent cartridge reload confirmed all seven flags. Earlier save-menu failure retained as history. Natural access, visual acceptance and narrative purpose still open.",
       "next": "Review calmer visuals; choose meaningful final discovery/reward and encounter if appropriate; native capture regulator waterfalls and final gallery animations; natural campaign arrival/exit, full collision, full inventory and safe retreat; fix save menu assertion; integrate genuine Claude branch and reconcile manifest; keep public access disabled.",
       "status": "open",
       "quality_gate": {
@@ -356,7 +356,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Corrected continuous diagnostic route passed through return and seven flags and one Vial, then failed save message assertion; actual cartridge save power-cycle reload passed separately. Claude static checker 6 states, zero errors and reviewed 33 warnings. Natural progression and broader native acceptance pending."
+          "evidence": "Corrected continuous diagnostic route passed through return and seven flags and one Vial, then failed save message assertion; actual cartridge save power-cycle reload passed separately. Claude static checker 6 states, zero errors and reviewed 33 warnings. Natural progression and broader native acceptance pending. Pass399 exact retail ROM/ELF (rebuilt byte-identically at 11fe2f6d): refined 80-step puzzle, reward, repeat, return and actual save/reload passed; independent cartridge reload confirmed all seven flags. Earlier save-menu failure retained as history. Natural access, visual acceptance and narrative purpose still open."
         }
       }
     },
@@ -542,7 +542,7 @@
       "name": "Vault",
       "last_known_pass": 390,
       "evidence_level": "diagnostic",
-      "known": "Sarah introduction; early campaign; Pass390: optional supply confiscation after Move or re-examining shifted crate, one Smoke Bomb and persistent 0xb0d; leader loses his bomb at battle construction when secured. Rebalanced mandatory three-thief battle with distinct leader/accomplice roles. Native shifted-crate reward and exact inventory passed on final ROM; actual Move and live combat not verified.",
+      "known": "Sarah introduction; early campaign; Pass390: optional supply confiscation after Move or re-examining shifted crate, one Smoke Bomb and persistent 0xb0d; leader loses his bomb at battle construction when secured. Rebalanced mandatory three-thief battle with distinct leader/accomplice roles. Native shifted-crate reward and exact inventory passed on final ROM; actual Move and live combat not verified.; Pass400 exact retail ROM/ELF, later rebuilt identically at 11fe2f6d: 11-step Smoke Bomb acquisition/persistence passed, exact one bomb and flag 0xb0d set; retry attempt failed. Actual Move and complete thieves fight still open.",
       "next": "Review Ivan and rumors; verify native progression; Natural Move-to-choice-to-battle route, decline/full/repeat/save/reload, prepared versus unprepared combat and defeat retry; remote flag collision check.",
       "status": "open"
     },
@@ -552,7 +552,7 @@
       "name": "Goma Cave",
       "last_known_pass": 382,
       "evidence_level": "diagnostic",
-      "known": "Bridge fight verified by Claude; Pass382: mandatory bridge battle now has explicit prepare/retreat choice; No uses existing safe walkback to (552,312), keeps pending and clears no completion flags. Initial diagnostic dialogue timeout corrected by using end_now before native choice. Final 12-step diagnostic retreat passed; encounter and formation unchanged.",
+      "known": "Bridge fight verified by Claude; Pass382: mandatory bridge battle now has explicit prepare/retreat choice; No uses existing safe walkback to (552,312), keeps pending and clears no completion flags. Initial diagnostic dialogue timeout corrected by using end_now before native choice. Final 12-step diagnostic retreat passed; encounter and formation unchanged.; Pass399 historical diagnostic fixture: actual bridge battle defeated exactly three, entrance 97, pending cleared, flag 0xaad set. Retail ROM/ELF rebuilt identically at 11fe2f6d. Natural start and retreat/re-entry still open.",
       "next": "Move sequence, accept/battle/retry and natural progression on merged candidate; verify retreat/re-entry in continuous play.",
       "status": "open"
     },
@@ -562,7 +562,7 @@
       "name": "Bilibin",
       "last_known_pass": 388,
       "evidence_level": "diagnostic",
-      "known": "Aja/Lady McCoy and Ash Jenna material; ambush assignment; Pass388 native west road step begins existing Ash Jenna confrontation; victory source opens physical cache search, existing testimony and letter report converge on one-time shield/gloves choice; guard diagnostic verified report and shield inventory, repeat/persistence and complete route pending.; Pass389 partial follow-up: witness testimony hands directly to existing letter/gear report if letter held; native diagnostic reached all three report/reward flags but final inventory/control/persistence checks interrupted; baseline shield exact inventory confirmed again before repeat timeout. Not a complete milestone.",
+      "known": "Aja/Lady McCoy and Ash Jenna material; ambush assignment; Pass388 native west road step begins existing Ash Jenna confrontation; victory source opens physical cache search, existing testimony and letter report converge on one-time shield/gloves choice; guard diagnostic verified report and shield inventory, repeat/persistence and complete route pending.; Pass389 partial follow-up: witness testimony hands directly to existing letter/gear report if letter held; native diagnostic reached all three report/reward flags but final inventory/control/persistence checks interrupted; baseline shield exact inventory confirmed again before repeat timeout. Not a complete milestone.; Pass400 exact retail ROM/ELF, later rebuilt identically at 11fe2f6d: 12-step witness-to-reward, 23-step shield repeat/save/reload, 11-step gloves choice/save/reload passed. Separate diagnostic starts; full battle-to-cache-to-testimony route remains open.",
       "next": "Complete actual normal-level battle, victory hint, Move/cache discovery, testimony and gear in one route; native decline/retry, both rewards, full bag, repeat talk and save/reload; continue mandatory Bilibin progression, Vale/Vault and McCoy arc. Retain all prior narrative and QA requirements.",
       "status": "open"
     },
@@ -572,7 +572,7 @@
       "name": "Kolima/Tret",
       "last_known_pass": 359,
       "evidence_level": "diagnostic",
-      "known": "Exact three defeats with strong party; ordinary attack control lost",
+      "known": "Exact three defeats with strong party; ordinary attack control lost; Pass399 historical diagnostic starts: weaker party lost; strong party defeated exactly three, entrance 3, 0xabc/0xabf cleared and 0x845 still clear. Retail ROM/ELF rebuilt identically at 11fe2f6d; normal-level balance unresolved.",
       "next": "Normal-level strategy/balance and root route; keep curse separate",
       "status": "open"
     },
@@ -602,7 +602,7 @@
       "name": "Fuchin Temple",
       "last_known_pass": 359,
       "evidence_level": "diagnostic",
-      "known": "One-enemy Ape return corrected and Claude passed",
+      "known": "One-enemy Ape return corrected and Claude passed; Pass399 historical diagnostic fixture: exact one Ape defeated, entrance 6, 0xa66 clear and 0xa67 set. Retail ROM/ELF rebuilt identically at 11fe2f6d; natural progression unresolved.",
       "next": "Natural encounter on integrated candidate",
       "status": "open"
     },
@@ -1099,6 +1099,19 @@
         "waystation",
         "architecture",
         "native"
+      ],
+      "substantive": false
+    },
+    {
+      "pass": 401,
+      "entries": [
+        "survey",
+        "aqueduct",
+        "bilibin",
+        "vault",
+        "goma",
+        "tret",
+        "fuchin"
       ],
       "substantive": false
     }
