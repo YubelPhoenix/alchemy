@@ -1398,7 +1398,7 @@ static void VenusLighthouse_SelectPath(s32 first) {
 
 static void VenusLighthouse_SearchStatue(void) {
   struct FieldWork *work;
-  s32 first;
+  s32 first, revisiting;
 
   work = gFieldWork;
   work->revealFrames = 0;
@@ -1408,6 +1408,8 @@ static void VenusLighthouse_SearchStatue(void) {
   /* Reopening the statue is a reversible route decision, not a forced
    * rerun of the lengthy light/camera sequence. Normalize inconsistent old
    * flags through the original initial selection prompt. */
+  revisiting = !!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) !=
+      !!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
   if (!!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) !=
       !!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH)) {
     first = GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) != 0;
@@ -1427,22 +1429,23 @@ static void VenusLighthouse_SearchStatue(void) {
   }
   PaletteFade_ApplySource(PALETTE_TINT_NONE, PALETTES_ALL);
   PaletteFade_ApplyTarget(PALETTE_TINT_PALE, PALETTES_ALL);
-  PaletteFade_StartInterpolation(120);
-  Event_WaitFrames(100);
+  PaletteFade_StartInterpolation(revisiting ? 20 : 120);
+  Event_WaitFrames(revisiting ? 16 : 100);
   Event_PlaySong(SE_SWIRL);
-  Event_WaitFrames(30);
+  Event_WaitFrames(revisiting ? 10 : 30);
   PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
-  PaletteFade_StartInterpolation(60);
-  Event_WaitFrames(70);
+  PaletteFade_StartInterpolation(revisiting ? 15 : 60);
+  Event_WaitFrames(revisiting ? 20 : 70);
   VenusLighthouse_SelectPath(first);
   PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_ALL);
   PaletteFade_StartInterpolation(20);
-  Event_WaitFrames(40);
+  Event_WaitFrames(revisiting ? 20 : 40);
   // Follow the revealed path after the statue and color effect have finished.
-  FieldCamera_SetSpeed(PIXELS(1) / 2, PIXELS(1) / 16);
+  FieldCamera_SetSpeed(revisiting ? PIXELS(2) : PIXELS(1) / 2,
+                       revisiting ? PIXELS(1) / 4 : PIXELS(1) / 16);
   FieldCamera_MoveTo(PIXELS(456), -1, PIXELS(542), 1);
   FieldCamera_WaitForArrival();
-  Event_WaitFrames(50);
+  Event_WaitFrames(revisiting ? 20 : 50);
   FieldCamera_MoveTo(PIXELS(456), -1, PIXELS(423), 1);
   FieldCamera_WaitForArrival();
   Event_End();

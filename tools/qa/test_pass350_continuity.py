@@ -27,7 +27,7 @@ int main(void){for(int initial=0;initial<2;initial++)for(int earlier=0;earlier<2
  def test_mercury_restores_pipe_flags(self):
   code=section('mercury_lighthouse.c','static void MercuryLighthouse_ExitWhenChannelsOpen(void) {','/// MercuryLighthouseLower, pushing')
   self.assertLess(code.index('if (GameFlag_Get(FLAG_MERCURY_LIGHTHOUSE_CHANNELS_OPEN)) return;'),code.index('GameFlag_Set(FLAG_MERCURY_LIGHTHOUSE_CHANNELS_OPEN)'))
-  s=section('mercury_lighthouse.c','        Actor_SetPosition(ACTOR_FIRST_PIPE, PIXELS(672), PIXELS(128));','      } else if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))')
+  s=section('mercury_lighthouse.c','      if (GameFlag_Get(FLAG_MERCURY_LIGHTHOUSE_CHANNELS_OPEN)) {','      } else if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))')
   for i in range(1,4):self.assertIn(f'GameFlag_Set(FLAG_PIPE_{i}_JOINED);',s)
  def test_gallery_visual_changes_preserve_collision(self):
   import subprocess

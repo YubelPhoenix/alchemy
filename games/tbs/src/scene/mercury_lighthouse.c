@@ -548,6 +548,17 @@ static void MercuryLighthouse_ExitWhenChannelsOpen(void) {
 /* Flow order is now part of the puzzle. A downstream connection cannot
  * be made while its upstream channel is dry. Moving a pipe away is always
  * allowed, and already joined pipes in legacy saves are not invalidated. */
+/* Restore each confirmed connection independently. On a partial resume the
+ * other pipe positions belong to the saved actor state; do not move them. */
+static void MercuryLighthouse_RestoreJoinedPipes(void) {
+  if (GameFlag_Get(FLAG_PIPE_1_JOINED))
+    Actor_SetPosition(ACTOR_FIRST_PIPE, PIXELS(672), PIXELS(128));
+  if (GameFlag_Get(FLAG_PIPE_2_JOINED))
+    Actor_SetPosition(ACTOR_SECOND_PIPE, PIXELS(704), PIXELS(192));
+  if (GameFlag_Get(FLAG_PIPE_3_JOINED))
+    Actor_SetPosition(ACTOR_THIRD_PIPE, PIXELS(648), PIXELS(240));
+}
+
 static s32 MercuryLighthouse_ChannelCanJoin(s32 pipe) {
   if (pipe == ACTOR_SECOND_PIPE) return GameFlag_Get(FLAG_PIPE_1_JOINED);
   if (pipe == ACTOR_THIRD_PIPE) return GameFlag_Get(FLAG_PIPE_1_JOINED) &&
@@ -2366,9 +2377,6 @@ s32 MercuryLighthouse_Initialize(void) {
     case MERCURY_LIGHTHOUSE_LOWER_FROM_MERCURY_LIGHTHOUSE_ENTRANCE_EAST_NORTHEAST:
       if (GameFlag_Get(FLAG_MERCURY_LIGHTHOUSE_CHANNELS_OPEN)) {
         WaitFrames(1);
-        Actor_SetPosition(ACTOR_FIRST_PIPE, PIXELS(672), PIXELS(128));
-        Actor_SetPosition(ACTOR_SECOND_PIPE, PIXELS(704), PIXELS(192));
-        Actor_SetPosition(ACTOR_THIRD_PIPE, PIXELS(648), PIXELS(240));
         /* Area-temporary flags can be lost when revisiting a solved room.
          * Restore the flags together with the connected pipe positions. */
         GameFlag_Set(FLAG_PIPE_1_JOINED);
@@ -2380,6 +2388,7 @@ s32 MercuryLighthouse_Initialize(void) {
         GameFlag_Clear(FLAG_PIPE_3_JOINED);
         GameFlag_Clear(FLAG_UNUSED_PIPE_4_JOINED);
       }
+      MercuryLighthouse_RestoreJoinedPipes();
       SetEffectRecordMode(Actor_GetById(ACTOR_FIRST_PIPE), 1);
       SetEffectRecordMode(Actor_GetById(ACTOR_SECOND_PIPE), 1);
       SetEffectRecordMode(Actor_GetById(ACTOR_THIRD_PIPE), 1);

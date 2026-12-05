@@ -1,5 +1,5 @@
 {
-  "checkpoint": 380,
+  "checkpoint": 381,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -560,10 +560,10 @@
       "id": "mercury",
       "group": "Mandatory campaign",
       "name": "Imil/Mercury Lighthouse",
-      "last_known_pass": 350,
+      "last_known_pass": 381,
       "evidence_level": "diagnostic",
-      "known": "Water state revisit tested; Mia/Menardi story",
-      "next": "Review solo prologue and native water channels, later continuity",
+      "known": "Water state revisit tested; Mia/Menardi story; Pass381: restore each flagged pipe independently on room resume; preserve the unjoined actor positions and do not mark partial completion. Native diagnostic first-only fixture passed with exact coordinates 672/128, 704/272 and 744/240, completion unset. All eight partial flag combinations passed host restoration tests.",
+      "next": "Full natural channel order, wrong pushes, partial save through actual game menu, re-entry and transport still required; review solo prologue and Mia/Menardi continuity.",
       "status": "open"
     },
     {
@@ -670,10 +670,10 @@
       "id": "venus",
       "group": "Mandatory campaign",
       "name": "Venus Lighthouse",
-      "last_known_pass": 356,
+      "last_known_pass": 381,
       "evidence_level": "diagnostic",
-      "known": "Both reversible path choices independently passed",
-      "next": "Full switching, natural route, ending and late encounters",
+      "known": "Both reversible path choices independently passed; Pass381: repeated statue switch keeps first-time cinematic but shortens palette effect and camera movement. Exact map-copy test proves both routes overwrite previous graphics/collision state correctly. Native diagnostic first-to-second-to-first switching passed without leaving room.",
+      "next": "Full route walking, both route exit connections, native save and natural ending still pending.",
       "status": "open"
     },
     {
@@ -760,10 +760,10 @@
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 376,
+      "last_known_pass": 381,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.",
-      "next": "Final integration; natural campaigns; remaining Altmiller, Parish, Suhalla, Gaol, Waystation and Ossuary routes; Survey full route.",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.; Pass381: added read-only actor-position assertion based on FieldWork.actors with pointer/ID validation. Venus two-way switching and Mercury partial boot verified in native diagnostic scenes.",
+      "next": "Complete remaining natural routes, battle-to-reward cases and genuine integration; retain prior failures.",
       "status": "open"
     },
     {
@@ -933,6 +933,15 @@
         "gear",
         "sarah",
         "tolbi"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 381,
+      "entries": [
+        "mercury",
+        "venus",
+        "native"
       ],
       "substantive": true
     }

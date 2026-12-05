@@ -218,3 +218,25 @@ class StrictWalk(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class ActorPositionCondition(unittest.TestCase):
+    def test_reads_actor_id_table_and_rejects_bad_pointer(self):
+        import struct
+        class Memory:
+            def __init__(self): self.data={}; self.halted=False
+            def halt(self): self.halted=True
+            def resume(self): self.halted=False
+            def put(self,a,b): self.data.update((a+i,v) for i,v in enumerate(b))
+            def read(self,a,n):
+                assert self.halted
+                return bytes(self.data.get(a+i,0) for i in range(n))
+        r=object.__new__(Run);r.g=Memory();r.sym={'gFieldWork':0x03001000}
+        fw=0x02001000;actor=0x02002000
+        r.g.put(r.sym['gFieldWork'],struct.pack('<I',fw))
+        r.g.put(fw+0x14+9*4,struct.pack('<I',actor))
+        r.g.put(actor+8,struct.pack('<iii',672<<16,0,128<<16))
+        self.assertEqual(r.check({'actor_xz':{'9':[672,128]}},{}),[])
+        self.assertTrue(r.check({'actor_xz':{'9':[672,176]}},{}))
+        with self.assertRaisesRegex(Fail,'absent or invalid'):r.actor_xz(10)
+        self.assertFalse(r.g.halted)
+        with self.assertRaises(Fail):r.actor_xz(66)

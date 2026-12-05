@@ -169,6 +169,18 @@ class Run:
                 raise Fail(f'invalid native rock state: {(rounds, phase, chosen)}')
             return dict(rounds=rounds, phase=phase, chosen=chosen)
         finally: s.g.resume()
+    def actor_xz(s, actor_id):
+        """Read an actor's position from FieldWork.actors (not the gActors slots)."""
+        if not 0 <= actor_id < 66: raise Fail('actor ID outside FieldWork.actors')
+        s.g.halt()
+        try:
+            fw = int.from_bytes(s.g.read(s.sym['gFieldWork'], 4), 'little')
+            if not 0x02000000 <= fw <= 0x02040000 - 0x11c: raise Fail('invalid FieldWork pointer')
+            ptr = int.from_bytes(s.g.read(fw + 0x14 + 4 * actor_id, 4), 'little')
+            if not 0x02000000 <= ptr <= 0x02040000 - 20: raise Fail(f'actor {actor_id} absent or invalid')
+            x, _, z = struct.unpack('<iii', s.g.read(ptr + 8, 12))
+            return [x / 65536, z / 65536]
+        finally: s.g.resume()
     def read_flags_halted(s, ids):
         """Coalesce adjacent flag bytes; caller keeps the CPU halted."""
         ids = sorted(set(ids))
@@ -239,6 +251,10 @@ class Run:
                     actual = st.get('flags', {}).get(key)
                     if actual is None: actual = s.flag(int(str(n), 0))
                     if actual != int(want): bad.append(f'flag {n} != {want}')
+            elif k == 'actor_xz':
+                for actor_id, want in v.items():
+                    actual = s.actor_xz(int(actor_id))
+                    if actual != want: bad.append(f'actor {actor_id} position {actual} != {want}')
             elif k == 'item_count':
                 for item, want in v.items():
                     actual = s.item_count(int(str(item), 0))
@@ -331,6 +347,7 @@ class Run:
         elif kind == 'expect':
             rec['state'] = s.observe(st['expect']); bad = s.check(st['expect'], rec['state']); rec['ok'] = not bad
             if 'altmiller_rock_state' in st['expect']: rec['rock_state'] = s.altmiller_rock_state()
+            if 'actor_xz' in st['expect']: rec['actor_xz'] = {a: s.actor_xz(int(a)) for a in st['expect']['actor_xz']}
             if bad: rec['file'] = s.shot(f'FAIL-{i}'); rec['bad'] = bad; s.rep['steps'].append(rec); raise Fail(f'{st.get("label", "expect")}: {"; ".join(bad)}')
         elif kind == 'free':        # advance dialogue with A ONLY while the message window is open (never blind-press after control returns)
             for n in range(st.get('max', 20)):
