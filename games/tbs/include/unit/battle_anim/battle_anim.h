@@ -26,7 +26,9 @@ enum SummonAnimId {
   SUMMON_ANIM_JUDGMENT, ///< BattleAnim_RunJudgment (judgment.c)
   SUMMON_ANIM_BOREAS,   ///< BattleAnim_RunBoreas (boreas.c)
   SUMMON_ANIM_METEOR,   ///< BattleAnim_RunMeteor (particle_streams.c)
-  SUMMON_ANIM_THOR      ///< BattleAnim_RunThor (thor.c)
+  SUMMON_ANIM_THOR,     ///< BattleAnim_RunThor (thor.c)
+  /// Ashfall's demonstration summon (ashfall_demo_effects.c).
+  SUMMON_ANIM_DEMO_TWIN_PYRE ///< BattleAnim_RunDemoTwinPyre
 };
 
 /// An animation handler: plays one animation over the battle, frame by frame,
@@ -227,8 +229,7 @@ enum BattleAnimId {
   BATTLE_ANIM_AJA_FLARE_COMBO = 423,
   /// Ashfall demonstration content (ashfall_demo_effects.c); diagnostic only.
   BATTLE_ANIM_DEMO_CINDER_SPIRAL = 424,
-  BATTLE_ANIM_DEMO_TWIN_PYRE = 425,
-  BATTLE_ANIM_COUNT = 426 ///< one more than the last kind
+  BATTLE_ANIM_COUNT = 425 ///< one more than the last kind
 };
 
 /// An animation's variant: the strength of the ability that plays it, from bits

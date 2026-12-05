@@ -684,7 +684,7 @@ const u32 gAbilityAnimations[] = {
     0, // Avoid
     BATTLE_ANIM_OUTER_SPACE | ANIM_VIEW_REVERSED, // Outer Space (Heart, Ashfall)
     BATTLE_ANIM_DEMO_CINDER_SPIRAL, // Cinder Spiral (Ashfall demonstration)
-    BATTLE_ANIM_DEMO_TWIN_PYRE | ANIM_SUMMON, // Twin Pyre (Ashfall demonstration summon)
+    SUMMON_ANIM_DEMO_TWIN_PYRE | ANIM_SUMMON, // Twin Pyre (Ashfall demonstration summon)
     0, // ?
     0, // ?
     0, // ?

@@ -90,6 +90,9 @@ void BattleAnim_RunSummon(struct BattleAnimArgs *args) {
     case SUMMON_ANIM_THOR:
       BattleAnim_RunThor(args);
       break;
+    case SUMMON_ANIM_DEMO_TWIN_PYRE:
+      BattleAnim_RunDemoTwinPyre(args);
+      break;
     }
   }
 

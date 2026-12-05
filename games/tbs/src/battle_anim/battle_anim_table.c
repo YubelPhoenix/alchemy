@@ -521,8 +521,6 @@ BattleAnimHandler gBattleAnim_Handlers[BATTLE_ANIM_COUNT - 1] = {
         BattleAnim_RunFallingWindRevive, // falling_wind.c (Ashfall)
     [BATTLE_ANIM_DEMO_CINDER_SPIRAL - 1] =
         BattleAnim_RunDemoCinderSpiral, // ashfall_demo_effects.c (diagnostic)
-    [BATTLE_ANIM_DEMO_TWIN_PYRE - 1] =
-        BattleAnim_RunDemoTwinPyre, // ashfall_demo_effects.c (diagnostic)
     [BATTLE_ANIM_GRANITE - 1] = BattleAnim_RunGranite, // stat_change.c: Granite
     [BATTLE_ANIM_QUARTZ - 1] = BattleAnim_RunRevive,   // djinn_beams.c: Revive
     [BATTLE_ANIM_VINE - 1] = BattleAnim_RunVine,       // growth.c: Vine
