@@ -18,6 +18,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rom', required=True); ap.add_argument('--appdir', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--summon-down', type=int, default=0,
+                    help='rows down the summon list: 0 Twin Pyre, 1 Mars, 2 Venus (vanilla regression)')
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     log, n = [], [0]
@@ -74,7 +76,8 @@ def main():
         isaac = portrait()
         for _ in range(3): press('RIGHT', 0.5, 'Isaac: toward Summon')
         shot('isaac-on-summon'); press('A', 1.2, 'open Summon'); shot('summon-list')
-        press('A', 1.0, 'Twin Pyre (first while affordable)')
+        for _ in range(a.summon_down): press('DOWN', 0.5, 'next summon')
+        shot('summon-chosen'); press('A', 1.0, 'summon')
         next_member(isaac, 'garet-commands'); garet = portrait()
         press('RIGHT', 0.5, 'Garet: Psynergy'); press('A', 1.2, 'open Psynergy'); shot('psynergy-list')
         press('A', 1.0, 'Cinder Spiral (first)'); shot('cinder-target'); press('A', 0.6, 'target')

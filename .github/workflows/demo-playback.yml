@@ -46,6 +46,9 @@ jobs:
       - name: Play the demo
         run: |
           python3 tools/qa/demo_playback.py --rom "$RUNNER_TEMP/diag/out/tbs-en/tbs-en.gba" --appdir squashfs-root --out evidence
+          # Vanilla summon regression on the same ROM: Mars, then Venus.
+          python3 tools/qa/demo_playback.py --rom "$RUNNER_TEMP/diag/out/tbs-en/tbs-en.gba" --appdir squashfs-root --out evidence/vanilla-mars --summon-down 1
+          python3 tools/qa/demo_playback.py --rom "$RUNNER_TEMP/diag/out/tbs-en/tbs-en.gba" --appdir squashfs-root --out evidence/vanilla-venus --summon-down 2
           cp release.sha256 diag.sha256 evidence/
           echo "commit $GITHUB_SHA tree $(git rev-parse HEAD^{tree})" > evidence/source.txt
           tail -20 evidence/session/mgba.log || true
@@ -53,7 +56,7 @@ jobs:
         if: always()
         run: |
           mkdir -p evidence; echo "job status: ${{ job.status }}" > evidence/status.txt
-          rm -rf evidence/session/home evidence/session/qa.gba evidence/session/qa.sav
+          rm -rf evidence/session/home evidence/session/qa.gba evidence/session/qa.sav evidence/*/session/home evidence/*/session/qa.gba
           branch="evidence/${GITHUB_REF_NAME}"
           git config user.name "ashfall-ci"; git config user.email "ci@users.noreply.github.com"
           git checkout --orphan "$branch"

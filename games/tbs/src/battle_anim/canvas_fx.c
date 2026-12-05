@@ -83,7 +83,8 @@ void CanvasFx_Run(struct BattleAnimArgs *args) {
   s32 index, tick, i, e, t, x, y, size, lean, cx = 60, cy = 64, lastHit = 0;
   u32 seed;
 
-  index = (args->kind & ANIM_ID_MASK) - CANVAS_FX_KIND_FIRST;
+  // Both dispatchers pass the kind already masked to its twelve bits.
+  index = args->kind - CANVAS_FX_KIND_FIRST;
   if (index < 0 || index >= gCanvasFx_Count)
     return;
   fx = &gCanvasFx_Definitions[index];
