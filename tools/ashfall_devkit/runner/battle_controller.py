@@ -135,7 +135,8 @@ def main():
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     sym = symbols(a.elf)
-    s = Session(Path(a.appdir), Path(a.rom), out / 'session', gdb=True, isolate=False).start()
+    # mGBA 0.10.5 listens on its fixed GDB port; CI runs one session at a time.
+    s = Session(Path(a.appdir), Path(a.rom), out / 'session', gdb=True, isolate=False, gdb_port=2345).start()
     try:
         time.sleep(4)
         reader = BattleReader(s.gdb(), sym)
