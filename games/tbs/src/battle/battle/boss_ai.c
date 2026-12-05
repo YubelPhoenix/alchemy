@@ -925,6 +925,19 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                         const s32 *unitIds, const s32 *targetPositions,
                         s32 count) {
   struct Unit *user = Unit_GetFar(userId);
+  s32 i;
+
+  // Suhalla's Heart uses a distinct ordered ability list. A direct strike
+  // or Heartrender seeks Isaac, not a random party member. Candidates were
+  // already filtered by the native effect/HP check; when Isaac is absent or
+  // cannot be affected, retain the stock valid-target selection.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN &&
+      userId > ALLY_MAX && action->range == 1) {
+    for (i = 0; i < count; i++) {
+      if (unitIds[i] == ISAAC)
+        return i;
+    }
+  }
 
   if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE) {
     if (action->effect == ABILITY_EFFECT_DRAIN_PP ||

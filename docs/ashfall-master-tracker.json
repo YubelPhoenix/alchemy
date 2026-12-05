@@ -1,5 +1,5 @@
 {
-  "checkpoint": 391,
+  "checkpoint": 392,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -480,10 +480,10 @@
       "id": "heart",
       "group": "Characters",
       "name": "??? Heart",
-      "last_known_pass": 384,
-      "evidence_level": "host",
-      "known": "Protected dialogue baseline; Matthew motive; commander relationship; Pass384: field evidence callback in Suhalla requires witnessed private return and actual comparison; no disclosure of private visit to commander, no motive or protected dialogue changes. Exact-source host branch tests passed.",
-      "next": "New compatible scenes, campaign variant progression, music and choreography verification; Verify native callbacks, campaign fight and aftermath, further consequential scenes, music and choreography.",
+      "last_known_pass": 392,
+      "evidence_level": "diagnostic",
+      "known": "Protected dialogue baseline; Matthew motive; commander relationship; Pass384: field evidence callback in Suhalla requires witnessed private return and actual comparison; no disclosure of private visit to commander, no motive or protected dialogue changes. Exact-source host branch tests passed.; Pass392: Suhalla campaign row 169 now has its own ordered four-pair attack cycle; single-target attacks/debuffs prefer Isaac when eligible. Protected superboss/Rift variants untouched. Native four-party diagnostic field entry and segmented first two enemy actions confirmed Heartrender lowered Isaac attack by 44 and Dark Blessing followed. Not a complete battle or natural route.",
+      "next": "New compatible scenes, campaign variant progression, music and choreography verification; Verify native callbacks, campaign fight and aftermath, further consequential scenes, music and choreography.; Verify remaining move cycle, PP/seal retries, Isaac down/absent, realistic level/gear and actual victory/defeat/aftermath; no new narrative milestone claimed.",
       "status": "open"
     },
     {
@@ -690,10 +690,10 @@
       "id": "formations",
       "group": "Combat and progression",
       "name": "Bosses and formations",
-      "last_known_pass": 390,
+      "last_known_pass": 392,
       "evidence_level": "diagnostic",
-      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions; Pass384 read-only compiled combat export and separate exact-source commander survival/action-count regression; no balance changes or native fights; last substantive pass unchanged. Pass390: Vault formation 29 preserved at three enemies; leader/accomplice stats, targeting, recovery and Sleep weakness retuned; scoped item-formula decoding fix. Compiled combat export and exact-source tests passed, live encounter unverified.",
-      "next": "Reconcile main, rerun failures and assess normal-level strategies; Validate Vault at normal levels and inspect actual enemy item actions and inventory in both preparation branches.",
+      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions; Pass384 read-only compiled combat export and separate exact-source commander survival/action-count regression; no balance changes or native fights; last substantive pass unchanged. Pass390: Vault formation 29 preserved at three enemies; leader/accomplice stats, targeting, recovery and Sleep weakness retuned; scoped item-formula decoding fix. Compiled combat export and exact-source tests passed, live encounter unverified.; Pass392: campaign Heart ordered direct/area attacks and Isaac-specific target priority; exact-source host tests and compiled export matched, first two enemy moves observed in diagnostic native battle. No stat/formation count changes. Initial more elaborate AI overflowed battle bank by 360 bytes; compact alternative fits with 116 bytes remaining.",
+      "next": "Reconcile main, rerun failures and assess normal-level strategies; Validate Vault at normal levels and inspect actual enemy item actions and inventory in both preparation branches.; Test complete Heart fight and repeat/counterplay; retain original row 101 and 165 behavior. Battle bank margin requires caution for future combat features.",
       "status": "open"
     },
     {
@@ -1027,6 +1027,14 @@
       "pass": 391,
       "entries": [
         "vale"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 392,
+      "entries": [
+        "heart",
+        "formations"
       ],
       "substantive": true
     }

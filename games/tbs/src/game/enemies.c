@@ -3310,10 +3310,14 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .turns = 2,
         .elementPreset = 45,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .actionStrategy = ACTION_STRATEGY_FALLING,
-        // Dark Blessing (70 power), Death Plunge, Avalanche, Heartrender.
-        // No superboss-only Outer Space, Dragon Driver, Annihilation or Severe Blow.
-        .abilities = {429, 176, 166, ABILITY_ATTACK, ABILITY_HEARTRENDER, 176, 429, ABILITY_ATTACK},
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        // Four paired beats: weaken Isaac and spread Delusion, strike and
+        // Avalanche, Death Plunge and Dark Blessing, strike and Dark Blessing.
+        // Native in-order retries skip unaffordable or ineffective abilities.
+        // Direct attacks prefer Isaac; area attacks keep the stock aim.
+        // Keep the campaign list separate from the protected superboss.
+        .abilities = {ABILITY_HEARTRENDER, 429, ABILITY_ATTACK, 166,
+                      176, 429, ABILITY_ATTACK, 429},
         .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 1800,
         .item = ITEM_ELIXIR,
