@@ -59,6 +59,7 @@
 #include "songs.h"
 #include "audio_engine_symbols.h"
 #include "item_ids.h"
+#include "ability_ids.h"
 #include "heap.h"
 
 /// The actors, numbering gKolimaForestFloodgateActorTemplates'
@@ -75,7 +76,8 @@ enum {
   ACTOR_FLOODGATE_SPRAY,
   /// ★ Named from the game: "Do not touch Floodgate Switch!"
   /// (MsgKolimaDoNotTouchFloodgate)
-  ACTOR_SIGN
+  ACTOR_SIGN,
+  ACTOR_SWITCH_ROOTS
 };
 
 /// The metatile behavior of the Floodgate Switch's cell, which a search flips.
@@ -106,6 +108,9 @@ const u32 *KolimaForestFloodgate_GetExits(void) {
 
 /// The short log, the switch and the sign.
 const struct ActorTemplate *KolimaForestFloodgate_GetActorTemplates(void) {
+  /* Tret's defeated/legacy returns must not acquire a new obstruction. */
+  if (GameFlag_Get(FLAG_TRET_DEFEATED) || GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED))
+    GameFlag_Set(FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED);
   return gKolimaForestFloodgateActorTemplates;
 }
 
@@ -246,8 +251,22 @@ static void KolimaForestFloodgate_CaptureShakeScroll(void) {
 /// Switch flips it. "Isaac flipped the switch." The camera turns to the
 /// floodgate, which opens or closes; the ground rumbles and the top of the
 /// screen shakes harder for 100 frames, and the river rises or falls.
+static void KolimaForestFloodgate_ClearSwitchRoots(void) {
+  GameFlag_Set(FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED);
+}
+
 static void KolimaForestFloodgate_FlipFloodgateSwitch(void) {
   s32 nextShakeChance;
+
+  /* The cursed growth obstructs the lever, not the walking route. Whirlwind
+   * clears the native ivy actor. After that, the original reversible puzzle
+   * and its map/collision updates run exactly as before. */
+  if (!GameFlag_Get(FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED)) {
+    Event_Start();
+    FieldMessage_Show(MsgWeyardFloodgateRoots, 1);
+    Event_End();
+    return;
+  }
 
   Event_Start();
   FieldCamera_SetSpeedParameters(PIXELS(1), PIXELS(1) / 8);
@@ -653,6 +672,8 @@ struct ActorTemplate gKolimaForestFloodgateActorTemplates[] = {
         PIXELS(256), 0, PIXELS(464), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_SIGNPOST, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(348), 0, PIXELS(456), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_IVY, FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED, MOVEMENT_TYPE_STAND,
+        PIXELS(312), 0, PIXELS(440), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 // clang-format on
@@ -672,6 +693,10 @@ struct Trigger gKolimaForestFloodgateTriggers[] = {
      EVENT(KolimaForestFloodgate_PushShortLogEast)},
     {TRIGGER_TALK, ACTOR_SIGN, CONDITION_ALWAYS,
      MSGNO(MsgKolimaDoNotTouchFloodgate)},
+    {PSYNERGY_ON_ACTOR(ABILITY_WHIRLWIND), ACTOR_SWITCH_ROOTS,
+     FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED, EVENT(KolimaForestFloodgate_ClearSwitchRoots)},
+    {TRIGGER_TALK, ACTOR_SWITCH_ROOTS, FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED,
+     MSGNO(MsgWeyardFloodgateRoots)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), MB_KOLIMA_FOREST_FLOODGATE_SWITCH,
      CONDITION_ALWAYS, EVENT(KolimaForestFloodgate_FlipFloodgateSwitch)},
     {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, 0xf00, FIND_ITEM(ITEM_FUR_COAT)},

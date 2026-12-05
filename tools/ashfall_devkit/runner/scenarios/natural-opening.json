@@ -1,0 +1,63 @@
+{
+  "name": "natural-opening",
+  "note": "Fresh cartridge, ordinary inputs only. Opening bedroom arrival and storm-night prologue, not campaign completion.",
+  "start": {
+    "mode": "natural",
+    "scene": "SceneId_CottageRoomsB",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsB",
+        "flags": {
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.85,
+      "times": 7
+    },
+    {
+      "shot": "opening-prologue"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsB",
+        "flags": {
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0
+        }
+      }
+    }
+  ]
+}

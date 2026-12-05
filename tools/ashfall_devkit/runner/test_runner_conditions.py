@@ -78,5 +78,143 @@ class RockStateCondition(unittest.TestCase):
         self.assertTrue(run.check({'altmiller_rock_state': {'rounds': 0}}, {'scene': 1}))
         with self.assertRaises(Fail): run.check({'altmiller_rock_state': {'unknown': 1}}, {'scene': 1})
 
+class ReportJournal(unittest.TestCase):
+    def test_running_and_passed_reports_are_atomic(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            r = object.__new__(Run); r.out = Path(d)
+            r.rep = {'ok': False, 'status': 'running', 'current_step': {'index': 3}}
+            r.write_report()
+            self.assertEqual(json.loads((r.out / 'report.json').read_text()), r.rep)
+            r.rep.update(ok=True, status='passed', current_step=None)
+            r.write_report()
+            self.assertEqual(json.loads((r.out / 'report.json').read_text()), r.rep)
+            self.assertFalse((r.out / 'report.json.tmp').exists())
+
+    def test_step_failure_report_written_before_teardown(self):
+        import json, tempfile
+        from pathlib import Path
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as d:
+            r = object.__new__(Run); r.out = Path(d); r.sym = {}
+            r.sc = {'steps': [{'expect': {'scene': 42}}]}
+            r.rep = {'ok': False, 'steps': []}
+            def start_session(save):
+                def stop():
+                    report = json.loads((r.out / 'report.json').read_text())
+                    self.assertEqual(report['status'], 'failed')
+                    self.assertFalse(report['ok'])
+                r.s = SimpleNamespace(stop=stop)
+            r.make_save = lambda: setattr(r, 'save', None)
+            r.start_session = start_session
+            r.boot = lambda: r.rep.update(boot_state={'scene': 41, 'frame': 17})
+            r.shot = lambda name: None
+            def fail(i, step): raise Fail('example failed assertion')
+            r.step = fail
+            self.assertFalse(r.go())
+            report = json.loads((r.out / 'report.json').read_text())
+            self.assertEqual(report['current_step']['last_state'], {'scene': 41, 'frame': 17})
+            self.assertEqual(report['error'], 'example failed assertion')
+
+
+class NaturalStart(unittest.TestCase):
+    def test_no_fixture_and_no_patch_fields(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            r = object.__new__(Run); r.out = Path(d); r.rep = {'evidence': {}}
+            r.sc = {'start': {'mode': 'natural', 'scene': 8, 'boot_inputs': ['START', 'A']}}
+            r.make_save()
+            self.assertIsNone(r.save)
+            self.assertIn('blank cartridge', r.rep['evidence']['start'])
+            r.sc['start']['flags'] = ['0xa76']
+            with self.assertRaisesRegex(Fail, 'cannot patch'): r.make_save()
+            del r.sc['start']['flags']
+            (r.out / 'session0').mkdir()
+            with self.assertRaisesRegex(Fail, 'fresh output'): r.make_save()
+
+    def test_natural_boot_records_inputs_and_checks_scene(self):
+        from types import SimpleNamespace
+        r = object.__new__(Run); r.sc = {'start': {'mode': 'natural', 'scene': 8, 'boot_inputs': ['START', 'A']}}
+        r.rep = {}; keys = []; states = iter([{'scene': 1, 'x': 0}, {'scene': 8, 'x': 567}])
+        r.s = SimpleNamespace(press=lambda k, *a, **kw: keys.append(k))
+        r.snap = lambda: next(states); r.shot = lambda n: None; r.write_report = lambda: None
+        r.boot()
+        self.assertEqual(keys, ['START', 'A'])
+        self.assertEqual(r.rep['boot_state'], {'scene': 8, 'x': 567})
+
+    def test_existing_save_copies_without_restamping(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            r = object.__new__(Run); r.out = Path(d); r.rep = {'evidence': {}}
+            r.base = r.out / 'source.sav'; r.base.write_bytes(b'original bytes')
+            r.sc = {'start': {'mode': 'existing-save', 'scene': 20, 'boot_inputs': ['START', 'A']}}
+            r.make_save()
+            self.assertNotEqual(r.save, r.base)
+            self.assertEqual(r.save.read_bytes(), r.base.read_bytes())
+            self.assertIn('no restamping', r.rep['evidence']['start'])
+
+    def test_wrong_scene_fails(self):
+        from types import SimpleNamespace
+        r = object.__new__(Run); r.sc = {'start': {'mode': 'natural', 'scene': 8, 'boot_inputs': ['A']}}
+        r.rep = {}; r.s = SimpleNamespace(press=lambda *a, **kw: None)
+        r.snap = lambda: {'scene': 1, 'x': 0}; r.shot = lambda n: None; r.write_report = lambda: None
+        with self.assertRaisesRegex(Fail, 'natural boot did not reach'): r.boot()
+
+
+class LoopJournal(unittest.TestCase):
+    def test_records_progress_before_press_and_condition_success(self):
+        from types import SimpleNamespace
+        r = object.__new__(Run); r.rep = {'steps': []}; inputs = []; journal = []
+        r.snap = lambda: {'scene': 8, 'frame': len(inputs)}
+        r.check = lambda c, st=None: ['not yet'] if len(inputs) < 2 else []
+        r.s = SimpleNamespace(press=lambda *a, **kw: inputs.append(a[0]))
+        r.write_report = lambda: journal.append(dict(r.rep['loop_progress']))
+        r.step(4, {'until': {'scene': 8}, 'max': 4})
+        self.assertEqual([x['presses'] for x in journal], [0, 1, 2])
+        self.assertEqual(journal[-1]['unmet'], [])
+        self.assertEqual(r.rep['steps'][0]['presses'], 2)
+
+
+class CoherentFlags(unittest.TestCase):
+    def test_group_adjacent_bytes_and_reject_invalid_ids(self):
+        from types import SimpleNamespace
+        r = object.__new__(Run); r.sym = {'gGameFlagBytes': 0x2000000}; reads = []
+        def read(addr, n):
+            reads.append((addr, n)); return bytes([0xff] * n)
+        r.g = SimpleNamespace(read=read)
+        self.assertEqual(r.read_flags_halted([0x21, 0x22, 0x28, 0x834]), {'0x21':1,'0x22':1,'0x28':1,'0x834':1})
+        self.assertEqual(reads, [(0x2000004,2),(0x2000106,1)])
+        with self.assertRaises(Fail): r.read_flags_halted([4096])
+    def test_check_uses_captured_flags_without_second_read(self):
+        r = object.__new__(Run)
+        def forbidden(n): raise AssertionError('second read')
+        r.flag = forbidden
+        self.assertEqual(r.check({'flags':{'0x021':1}}, {'flags':{'0x21':1}}), [])
+        self.assertTrue(r.check({'flags':{'0x21':0}}, {'flags':{'0x21':1}}))
+
+class StrictWalk(unittest.TestCase):
+    def fixture(self, end):
+        r = object.__new__(Run); r.rep={'steps':[]}; r.start_scene=8; r.trace=[]
+        r.walk=lambda *a, **k: end; r.shot=lambda n: n+'.png'
+        return r
+    def test_stalled_walk_is_not_passed(self):
+        r=self.fixture({'scene':8,'x':0,'z':0})
+        with self.assertRaisesRegex(Fail,'did not reach'): r.step(0,{'walk_to':[100,100]})
+        self.assertFalse(r.rep['steps'][0]['ok'])
+    def test_unexpected_scene_is_not_passed(self):
+        r=self.fixture({'scene':9,'x':100,'z':100})
+        with self.assertRaisesRegex(Fail,'ended in scene'): r.step(0,{'walk_to':[100,100]})
+    def test_explicit_transition_is_allowed(self):
+        r=self.fixture({'scene':9,'x':0,'z':0})
+        r.step(0,{'walk_to':[100,100],'expect_scene':9})
+        self.assertTrue(r.rep['steps'][0]['ok'])
+    def test_target_in_tolerance(self):
+        r=self.fixture({'scene':8,'x':98,'z':103})
+        r.step(0,{'walk_to':[100,100],'tol':4})
+        self.assertTrue(r.rep['steps'][0]['ok'])
+
 if __name__ == '__main__':
     unittest.main()

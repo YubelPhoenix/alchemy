@@ -8,10 +8,11 @@ class Pass324(unittest.TestCase):
   run_c('''#include <assert.h>
 #include <string.h>
 typedef int s32;
-enum{ACTOR_PARTY_LEADER,ACTOR_FIRST_SOLDIER,ACTOR_SECOND_SOLDIER,ACTOR_THIRD_SOLDIER,GONDOWAN_PASSAGE_TO_WORLD_MAP_SOUTH};
+enum{ACTOR_PARTY_LEADER,ACTOR_FIRST_SOLDIER,ACTOR_SECOND_SOLDIER,ACTOR_THIRD_SOLDIER,GONDOWAN_PASSAGE_TO_WORLD_MAP_SOUTH,ITEM_COURIER_BOOTS};
 #define PIXELS(x) ((x)*65536)
 '''+ 'enum{'+','.join(ids)+'};\n'+'''
-static int f[256],msg,choice,asks,exit_requests,walks,depth;
+static int f[256],msg,choice,asks,exit_requests,walks,depth,full,adds;
+static int PartyInventory_Add(int i){assert(i==ITEM_COURIER_BOOTS);if(full)return -1;adds++;return 0;}
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}static void GameFlag_Clear(int x){f[x]=0;}
 static void Event_Start(void){assert(!depth++);}static void Event_End(void){assert(depth--==1);}
 static void Event_SetMessageId(int m){msg=m;}
@@ -25,11 +26,12 @@ static void Event_FinishScreenTransition(void){}static void Event_WaitTransition
 '''+code+'''
 int main(void){
 for(int pending=0;pending<2;pending++)for(int sent=0;sent<2;sent++)for(int arrived=0;arrived<2;arrived++)for(int tracks=0;tracks<2;tracks++)for(int seal=0;seal<2;seal++)for(choice=0;choice<2;choice++){
-memset(f,0,sizeof(f));asks=exit_requests=walks=depth=0;
+memset(f,0,sizeof(f));asks=exit_requests=walks=depth=adds=0;full=1;
 f[FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING]=pending;f[FLAG_WEYARD_GONDOWAN_DISPATCH_SENT]=sent;f[FLAG_BABI_LIGHTHOUSE_IODEM_ARRIVED]=arrived;f[FLAG_WEYARD_GONDOWAN_TRACKS]=tracks;f[FLAG_WEYARD_GONDOWAN_SEAL]=seal;
 int active=pending&&!sent&&!arrived;assert(!!GondowanCave_DispatchPending()==active);
 GondowanCave_DispatchGate();assert(walks==active&&exit_requests==!active);
-GondowanCave_DispatchCaptain();assert(asks==(active&&tracks&&seal));if(asks){assert(f[FLAG_WEYARD_GONDOWAN_DISPATCH_SENT]&&!f[FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING]);assert(f[FLAG_WEYARD_GONDOWAN_WARN_NORTH]==!choice);GondowanCave_DispatchCaptain();assert(asks==1);}
+GondowanCave_DispatchCaptain();assert(asks==(active&&tracks&&seal));if(asks){assert(f[FLAG_WEYARD_GONDOWAN_DISPATCH_SENT]&&!f[FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING]);assert(f[FLAG_WEYARD_GONDOWAN_WARN_NORTH]==!choice);assert(!f[FLAG_WEYARD_GONDOWAN_BOOTS]&&!adds);full=0;GondowanCave_DispatchCaptain();assert(asks==1&&adds==1&&f[FLAG_WEYARD_GONDOWAN_BOOTS]);GondowanCave_DispatchCaptain();assert(adds==1);}
+if(!asks&&sent){assert(!adds&&!f[FLAG_WEYARD_GONDOWAN_BOOTS]);full=0;GondowanCave_DispatchCaptain();assert(adds==1&&f[FLAG_WEYARD_GONDOWAN_BOOTS]);}
 }
 memset(f,0,sizeof(f));GondowanCave_DispatchTracks();GondowanCave_DispatchSealMind();assert(!f[FLAG_WEYARD_GONDOWAN_TRACKS]&&!f[FLAG_WEYARD_GONDOWAN_SEAL]);f[FLAG_WEYARD_GONDOWAN_DISPATCH_PENDING]=1;GondowanCave_DispatchTracksMind();assert(f[FLAG_WEYARD_GONDOWAN_TRACKS]&&!f[FLAG_WEYARD_GONDOWAN_SEAL]);GondowanCave_DispatchSeal();assert(f[FLAG_WEYARD_GONDOWAN_SEAL]);return 0;}
 ''')

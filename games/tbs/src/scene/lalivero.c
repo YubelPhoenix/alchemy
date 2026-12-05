@@ -209,6 +209,12 @@ static void Lalivero_WitnessAjaExecution(void) {
     Event_SetMessageId(MsgWeyardExecutionIsaacUnknown);
   }
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
+    Event_SetMessageId(MsgWeyardExecutionKalayIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardExecutionKalayAja);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  }
   Event_SetMessageId(MsgWeyardExecutionAja02);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
@@ -346,6 +352,12 @@ static void Lalivero_TalkToAshJenna(void) {
     Event_SetMessageId(MsgWeyardAshLeadConsequenceIsaac);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
     Event_SetMessageId(MsgWeyardAshLeadConsequenceJenna);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardAshWarningLaliveroIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshWarningLaliveroReply);
     Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
   }
   // Giving aid is independent of challenging Ash Jenna at the gate.

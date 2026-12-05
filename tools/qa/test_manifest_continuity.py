@@ -58,6 +58,7 @@ for(int beaten=0;beaten<2;beaten++)for(int reward=0;reward<2;reward++){
  SurveyAncient_ReadWarning();assert(!depth&&alcove==1&&count==1+beaten&&logbuf[0]==MsgSurveyAncientWarning);
  if(beaten)assert(logbuf[1]==(reward?MsgWeyardSurveyAfterReward:MsgWeyardSurveyAfterVictory));
  assert(flags[FLAG_SURVEY_ANCIENT_WARNING_READ]&&flags[FLAG_SURVEY_GOLEM_BEATEN]==beaten&&flags[FLAG_SURVEY_GOLEM_CHEST]==reward&&!flags[FLAG_SURVEY_GOLEM_PENDING]);
+ count=0;SurveyAncient_ReadWarning();assert(alcove==2&&!depth&&!count);
 }return 0;}'''
         with tempfile.TemporaryDirectory() as td:
             src=Path(td)/'test.c';exe=Path(td)/'test';src.write_text(pre+defs+'\nenum{'+','.join(msgs)+'};\n'+body+tests)

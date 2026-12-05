@@ -1045,5 +1045,11 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .palette = 1,
         .defeatSound = 1,
     },
+    // Dune Sentinel: native golem art for this trial.
+    {
+        .animation = 403,
+        .palette = 0,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

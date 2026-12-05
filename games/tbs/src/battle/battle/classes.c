@@ -18,7 +18,7 @@ u32 BattleSprite_GetDefeatSound(s32 index) {
 }
 
 /// The last class with a row in gBattleSprites (battle_sprites.c).
-#define ENEMY_CLASS_LAST (ENEMY_ID_FIRST + ENEMY_ROW_SURVEY_GOLEM)
+#define ENEMY_CLASS_LAST (ENEMY_ID_FIRST + ENEMY_ROW_LAST)
 
 /// Returns the class's battle sprite, row 0's for a class out of range.
 /// Called by BattleObject_Make and EnemySprite_LoadIntoSlots.

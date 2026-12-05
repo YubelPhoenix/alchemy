@@ -60,9 +60,12 @@ static void SurveyAncient_Alcove(void) {
 }
 static void SurveyAncient_ReadWarning(void) {
   Event_Start();
-  FieldMessage_Show(MsgSurveyAncientWarning, 1);
-  // The written warning remains unchanged. Isaac reflects on the current state.
-  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) {
+  if (!GameFlag_Get(FLAG_SURVEY_ANCIENT_WARNING_READ)) {
+    FieldMessage_Show(MsgSurveyAncientWarning, 1);
+  }
+  // Do not repeat the sanctuary reflection while collecting an alcove reward.
+  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN) &&
+      !GameFlag_Get(FLAG_SURVEY_ANCIENT_WARNING_READ)) {
     Event_SetMessageId(GameFlag_Get(FLAG_SURVEY_GOLEM_CHEST) ?
         MsgWeyardSurveyAfterReward : MsgWeyardSurveyAfterVictory);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
