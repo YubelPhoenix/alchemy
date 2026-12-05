@@ -1,0 +1,143 @@
+{
+  "id": "parish",
+  "name": "Forsaken Parish",
+  "group": "Settlements",
+  "tracker_known": "Hall, two homes, orchard, memorial; three roundtrips and hearing tested; Pass374: both remaining southern residences connected, scenes 253/254, map rows 238/239; furnished native room layouts, hearing-dependent ordinary dialogue and Mind Read scripts; both diagnostic roundtrips and NPC approaches/talk passed (mender pre-hearing, pantry post-hearing).",
+  "tracker_next": "Full natural hearing progression, both dialogue branches and Mind Read natively, complete exterior/interior collision and architecture review; public access remains disabled.",
+  "purpose": "Displaced community with religious conflict and a hearing.",
+  "player_objective": "Investigate testimony and resolve the hearing.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 56 probable and 116 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 230,
+      "label": "Field_EditorParishExterior",
+      "scenes": [
+        "ForsakenParish"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishexterior/map.s"
+    },
+    {
+      "row": 231,
+      "label": "Field_EditorParishHall",
+      "scenes": [
+        "ForsakenParishHall"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishhall/map.s"
+    },
+    {
+      "row": 234,
+      "label": "Field_ParishReaderHome",
+      "scenes": [
+        "ParishReaderHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishreaderhome/map.s"
+    },
+    {
+      "row": 235,
+      "label": "Field_ParishShelter",
+      "scenes": [
+        "ParishShelter"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishshelter/map.s"
+    },
+    {
+      "row": 238,
+      "label": "Field_ParishMenderHome",
+      "scenes": [
+        "ParishMenderHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishmenderhome/map.s"
+    },
+    {
+      "row": 239,
+      "label": "Field_ParishPantry",
+      "scenes": [
+        "ParishPantry"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishpantry/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 6,
+    "probable_candidates": 56,
+    "heuristic_candidates": 116,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 230,
+        "label": "Field_EditorParishExterior",
+        "probable": 23
+      },
+      {
+        "row": 235,
+        "label": "Field_ParishShelter",
+        "probable": 14
+      },
+      {
+        "row": 238,
+        "label": "Field_ParishMenderHome",
+        "probable": 8
+      },
+      {
+        "row": 234,
+        "label": "Field_ParishReaderHome",
+        "probable": 6
+      },
+      {
+        "row": 239,
+        "label": "Field_ParishPantry",
+        "probable": 5
+      },
+      {
+        "row": 231,
+        "label": "Field_EditorParishHall",
+        "probable": 0
+      }
+    ]
+  }
+}

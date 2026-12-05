@@ -3,13 +3,16 @@
 Existing IDs, including the historical interior null slot, must stay fixed.
 Every TSV row must match by ID (numeric rows) or unique context (N rows).
 Any documented private override must be exact, not a wildcard exemption.
+A reviewed revision that rewords a line so it no longer needs a run-time
+token lists exactly the tokens it removes ("removed_runtime_tokens"); every
+other token change is still refused.
 """
 import argparse, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools'))
-from dark_story_rewrite import decode_msgstr, load_replacements, validate, validate_dark_message_references
+from dark_story_rewrite import RUNTIME_RE, decode_msgstr, load_replacements, validate, validate_dark_message_references
 
 def parse_catalogue(text):
     ids = {}; contexts = defaultdict(list); nulls = []
@@ -39,12 +42,21 @@ def verify(text, replacements, override):
         else:
             ctx, actual = ids.get(int(key), (None,None))
             if ctx != context: raise ValueError(f'{key}: context mismatch {ctx} != {context}')
+        compare = desired
         if actual != desired:
-            row = override.get(key)
+            row = dict(override.get(key) or {})
+            removed = row.pop('removed_runtime_tokens', [])
             if row != {'context': context, 'tsv': desired, 'effective': actual}:
                 raise ValueError(f'{key} {context}: unapproved effective text drift')
+            gone = sorted(RUNTIME_RE.findall(desired))
+            for token in RUNTIME_RE.findall(actual):
+                gone.remove(token) if token in gone else None
+            if sorted(removed) != gone:
+                raise ValueError(f'{key} {context}: run-time tokens removed {gone}, reviewed {sorted(removed)}')
+            for token in removed:
+                compare = compare.replace(token, '', 1)
             used.add(key)
-        validate(key, desired, actual); checked += 1
+        validate(key, compare, actual); checked += 1
     if used != set(override): raise ValueError('unused or stale effective override')
     return {'message_count': len(ids), 'tsv_rows_verified': checked, 'exact_overrides': sorted(used), 'null_id': 11347}
 

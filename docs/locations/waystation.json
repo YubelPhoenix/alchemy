@@ -1,0 +1,115 @@
+{
+  "id": "waystation",
+  "name": "Northern Waystation",
+  "group": "Settlements",
+  "tracker_known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting",
+  "tracker_next": "Natural campaign access and architecture/collision sweep; both allocation choices; services, Mind Read and other persistence",
+  "purpose": "Winter refuge and allocation point.",
+  "player_objective": "Rest, choose winter supplies, and deliver firewood to the refuge.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 72 probable and 33 heuristic candidates on 4 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 210,
+      "label": "Field_EditorNorthroadWaystation",
+      "scenes": [
+        "NorthroadWaystation"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_northroadwaystation/map.s"
+    },
+    {
+      "row": 211,
+      "label": "Field_EditorNorthroadRefuge",
+      "scenes": [
+        "NorthroadRefuge"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_northroadrefuge/map.s"
+    },
+    {
+      "row": 212,
+      "label": "Field_EditorNorthroadStorehouse",
+      "scenes": [
+        "NorthroadStorehouse"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_northroadstorehouse/map.s"
+    },
+    {
+      "row": 213,
+      "label": "Field_EditorNorthroadHome",
+      "scenes": [
+        "NorthroadHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_northroadhome/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 4,
+    "probable_candidates": 72,
+    "heuristic_candidates": 33,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 210,
+        "label": "Field_EditorNorthroadWaystation",
+        "probable": 21
+      },
+      {
+        "row": 211,
+        "label": "Field_EditorNorthroadRefuge",
+        "probable": 21
+      },
+      {
+        "row": 212,
+        "label": "Field_EditorNorthroadStorehouse",
+        "probable": 16
+      },
+      {
+        "row": 213,
+        "label": "Field_EditorNorthroadHome",
+        "probable": 14
+      }
+    ]
+  }
+}

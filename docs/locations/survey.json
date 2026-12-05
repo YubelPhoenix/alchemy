@@ -1,0 +1,148 @@
+{
+  "id": "survey",
+  "name": "Kalay Survey Cavern",
+  "group": "Dungeons",
+  "tracker_known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.",
+  "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.",
+  "purpose": "Abandoned survey operation and ancient guardian site.",
+  "player_objective": "Explore the rooms, operate the winch, confront the guardian, report findings and return tools.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Excavation wall boundary beside wood railing: one adjacency candidate; source crop shows no clear missing object; retain for visual review.",
+      "status": "open",
+      "evidence": "custom-visual-review/207-review.png"
+    },
+    {
+      "finding": "Collision review: 29 probable and 23 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 204,
+      "label": "Field_EditorKalaySurveyCavern",
+      "scenes": [
+        "KalaySurveyCavern"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveycavern/map.s"
+    },
+    {
+      "row": 205,
+      "label": "Field_EditorKalaySurveyEntranceStudy",
+      "scenes": [
+        "SurveyCavernEntrance"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyentrancestudy/map.s"
+    },
+    {
+      "row": 206,
+      "label": "Field_EditorKalaySurveyFloodedOriginal",
+      "scenes": [
+        "SurveyCavernFlooded"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyfloodedoriginal/map.s"
+    },
+    {
+      "row": 207,
+      "label": "Field_EditorKalaySurveyExcavationOriginal",
+      "scenes": [
+        "SurveyCavernExcavation"
+      ],
+      "graphics_candidates": 1,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal/map.s"
+    },
+    {
+      "row": 208,
+      "label": "Field_EditorKalaySurveyAncientChamber",
+      "scenes": [
+        "SurveyCavernAncient"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyancientchamber/map.s"
+    },
+    {
+      "row": 209,
+      "label": "Field_EditorKalaySurveyRiftGolemSanctuary",
+      "scenes": [
+        "SurveyCavernSanctuary"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 6,
+    "probable_candidates": 29,
+    "heuristic_candidates": 23,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 205,
+        "label": "Field_EditorKalaySurveyEntranceStudy",
+        "probable": 16
+      },
+      {
+        "row": 206,
+        "label": "Field_EditorKalaySurveyFloodedOriginal",
+        "probable": 11
+      },
+      {
+        "row": 208,
+        "label": "Field_EditorKalaySurveyAncientChamber",
+        "probable": 2
+      },
+      {
+        "row": 204,
+        "label": "Field_EditorKalaySurveyCavern",
+        "probable": 0
+      },
+      {
+        "row": 207,
+        "label": "Field_EditorKalaySurveyExcavationOriginal",
+        "probable": 0
+      },
+      {
+        "row": 209,
+        "label": "Field_EditorKalaySurveyRiftGolemSanctuary",
+        "probable": 0
+      }
+    ]
+  }
+}

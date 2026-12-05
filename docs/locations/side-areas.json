@@ -1,0 +1,252 @@
+{
+  "id": "side-areas",
+  "name": "Existing Golden Sun optional areas",
+  "group": "Dungeons",
+  "tracker_known": "Existing optional areas retained",
+  "tracker_next": "Inventory Vault Cave, Lunpa, Crossbone Isle and other optional routes; audit changed flags and rewards",
+  "purpose": "Retained optional Golden Sun locations.",
+  "player_objective": "Complete existing optional quests and verify modified rewards and flags.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 27,
+      "label": "Field_Map025",
+      "scenes": [
+        "VaultCavePassage"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_025/map.s"
+    },
+    {
+      "row": 28,
+      "label": "Field_Map026",
+      "scenes": [
+        "VaultCaveVambrace"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_026/map.s"
+    },
+    {
+      "row": 29,
+      "label": "Field_Map027",
+      "scenes": [
+        "VaultCaveMouth"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_027/map.s"
+    },
+    {
+      "row": 100,
+      "label": "Field_Map098",
+      "scenes": [
+        "Lunpa"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_098/map.s"
+    },
+    {
+      "row": 102,
+      "label": "Field_Map100",
+      "scenes": [
+        "WestLunpaCave"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_100/map.s"
+    },
+    {
+      "row": 109,
+      "label": "Field_Map107",
+      "scenes": [
+        "CrossboneIsle"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_107/map.s"
+    },
+    {
+      "row": 110,
+      "label": "Field_Map108",
+      "scenes": [
+        "CrossboneIsleSteppingStones"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_108/map.s"
+    },
+    {
+      "row": 111,
+      "label": "Field_Map109",
+      "scenes": [
+        "CrossboneIsleIcePillars"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_109/map.s"
+    },
+    {
+      "row": 112,
+      "label": "Field_Map110",
+      "scenes": [
+        "CrossboneIsleKeys"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_110/map.s"
+    },
+    {
+      "row": 113,
+      "label": "Field_Map111",
+      "scenes": [
+        "CrossboneIsleStatues"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_111/map.s"
+    },
+    {
+      "row": 114,
+      "label": "Field_Map112",
+      "scenes": [
+        "CrossboneIsleFloodgate"
+      ],
+      "graphics_candidates": 14,
+      "source": "games/tbs/src/map/map_112/map.s"
+    },
+    {
+      "row": 115,
+      "label": "Field_Map110",
+      "scenes": [
+        "CrossboneIsleBane"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_110/map.s"
+    },
+    {
+      "row": 116,
+      "label": "Field_Map113",
+      "scenes": [
+        "CrossboneIsleStackedPillars"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_113/map.s"
+    },
+    {
+      "row": 117,
+      "label": "Field_Map114",
+      "scenes": [
+        "CrossboneIsleDragonStatue"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_114/map.s"
+    },
+    {
+      "row": 118,
+      "label": "Field_Map115",
+      "scenes": [
+        "CrossboneIsleFloatingLogs"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_115/map.s"
+    },
+    {
+      "row": 119,
+      "label": "Field_Map116",
+      "scenes": [
+        "CrossboneIslePier"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_116/map.s"
+    },
+    {
+      "row": 121,
+      "label": "Field_Map118",
+      "scenes": [
+        "CrossboneIsleCaveEntrance",
+        "CrossboneIsleFirstFloor",
+        "CrossboneIsleSecondFloor",
+        "CrossboneIsleThirdFloor",
+        "CrossboneIsleFourthFloor",
+        "CrossboneIsleFifthFloor",
+        "CrossboneIsleSixthFloor",
+        "CrossboneIsleSeventhFloor",
+        "CrossboneIsleEighthFloor",
+        "CrossboneIsleNinthFloor"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_118/map.s"
+    },
+    {
+      "row": 142,
+      "label": "Field_Map138",
+      "scenes": [
+        "LunpaFortressGates"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_138/map.s"
+    },
+    {
+      "row": 143,
+      "label": "Field_Map139",
+      "scenes": [
+        "LunpaFortressGroundFloor"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_139/map.s"
+    },
+    {
+      "row": 144,
+      "label": "Field_Map140",
+      "scenes": [
+        "LunpaFortressUpperFloor"
+      ],
+      "graphics_candidates": 2,
+      "source": "games/tbs/src/map/map_140/map.s"
+    },
+    {
+      "row": 145,
+      "label": "Field_Map141",
+      "scenes": [
+        "LunpaFortressCave"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_141/map.s"
+    },
+    {
+      "row": 146,
+      "label": "Field_Map142",
+      "scenes": [
+        "LunpaFortressToadonpa"
+      ],
+      "graphics_candidates": 2,
+      "source": "games/tbs/src/map/map_142/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval."
+}

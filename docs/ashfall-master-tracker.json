@@ -1,5 +1,5 @@
 {
-  "checkpoint": 377,
+  "checkpoint": 378,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -282,7 +282,7 @@
       "name": "Ossuary",
       "last_known_pass": 367,
       "evidence_level": "diagnostic",
-      "known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested",
+      "known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.",
       "next": "Continuous battle-to-reward, architecture, puzzles, graphics audit and persistence",
       "status": "open",
       "quality_gate": {
@@ -722,7 +722,7 @@
       "name": "Architecture and collision",
       "last_known_pass": 374,
       "evidence_level": "diagnostic",
-      "known": "Aqueduct visual corrections, native asset animation and explicit shape row; all original locations subject to 5-category quality gate; Pass374: Parish remaining two houses use distinct furnished native room crops with original light/blend and animation data; both native entrance/exit roundtrips passed.",
+      "known": "Aqueduct visual corrections, native asset animation and explicit shape row; all original locations subject to 5-category quality gate; Pass374: Parish remaining two houses use distinct furnished native room crops with original light/blend and animation data; both native entrance/exit roundtrips passed.; Pass378: Global graphics scan and review of three original map candidate regions (Alderwatch shop lamp, Survey Excavation boundary, Aqueduct Regulator cascade edge); no confirmed missing object, no automatic edits. 616 candidates and full manual location review still pending. Source-linked manifests retain all 54 map collision results; Mournhollow exterior 69 probable, Veilrest exterior 43, Umbral Beacon 40, Gaol archive 38. Prioritize review, no blind tile changes.",
       "next": "Review every location against all five quality gates, full collision, visual acceptance and access; no location accepted.",
       "status": "open"
     },
@@ -750,10 +750,10 @@
       "id": "dialogue",
       "group": "Presentation",
       "name": "Dialogue presentation",
-      "last_known_pass": 375,
+      "last_known_pass": 378,
       "evidence_level": "build",
-      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.; Pass375: 11 additive messages 12483–12493; 1295 covered messages/1586 pages, max width 27, zero violations; native conversation not tested.",
-      "next": "Native font, pagination, portraits and voices across campaign; Parish hearing states and Mind Read; Veilrest conversations and reward; Kegare conditional aftermath; Altmiller full sequence.",
+      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.; Pass375: 11 additive messages 12483–12493; 1295 covered messages/1586 pages, max width 27, zero violations; native conversation not tested.; Pass378: Full catalogue presentation inventory (12,494 entries; 7,619 measured plain messages). Corrected 14 width-limit messages by line reflow only, preserving exact words, pages, controls and 280 protected messages. 0 remaining measured plain policy-limit findings; 353 advisory messages remain; 1,521 special-control entries and native presentation need contextual review. Catalogue guard 6,321 rows and five exact overrides passed; compiled.",
+      "next": "Native font, pagination, portraits and voices across campaign; Parish hearing states and Mind Read; Veilrest conversations and reward; Kegare conditional aftermath; Altmiller full sequence.; review 353 advisory messages and special-control/voice/native presentation; no mass edits to approved wording.",
       "status": "open"
     },
     {
@@ -762,7 +762,7 @@
       "name": "Native QA / tools",
       "last_known_pass": 376,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.",
       "next": "Final integration; natural campaigns; remaining Altmiller, Parish, Suhalla, Gaol, Waystation and Ossuary routes; Survey full route.",
       "status": "open"
     },
@@ -772,7 +772,7 @@
       "name": "Genuine Git integration",
       "last_known_pass": null,
       "evidence_level": "unverified",
-      "known": "Local history diverges; last reported main 5508cb3c; remote main reverified 5508cb3c1c23a34a50cf2d2029034721611e309d; object absent locally, direct Git DNS unavailable; no fabricated merge or remote writes",
+      "known": "Local history diverges; last reported main 5508cb3c; remote main reverified 5508cb3c1c23a34a50cf2d2029034721611e309d; object absent locally, direct Git DNS unavailable; no fabricated merge or remote writes; Claude integration branch verified 7a9e6ef3 with failed graphics guard and motion capture. Pass378 local resource-ownership correction addresses graphics guard; genuine branch objects still unavailable locally; no remote writes.",
       "next": "Reconcile real Git histories on private branch, preserve both developers, 406 formations and 812-byte margin",
       "status": "open"
     },
@@ -790,10 +790,10 @@
       "id": "tracker",
       "group": "Engineering and QA",
       "name": "Master tracker",
-      "last_known_pass": 371,
+      "last_known_pass": 378,
       "evidence_level": "host",
-      "known": "Versioned master tracker and location-specific five-category completion gate",
-      "next": "Retrospective review of all locations; retain unresolved visual findings, no acceptance without evidence",
+      "known": "Versioned master tracker and location-specific five-category completion gate; Pass378: Claude master tracker, location manifest, mechanism checker, map quality and evidence-summary source recovered via verified Git blob hashes; local extensions explicitly recorded. 15 source-linked location inventories; acceptance remains open. CI steps prepared locally, not remote-run.",
+      "next": "Retrospective review of all locations; retain unresolved visual findings, no acceptance without evidence; use upgraded audit and location manifests at every pass, reconcile true Claude history and verify CI on combined branch.",
       "status": "open"
     },
     {
@@ -884,10 +884,10 @@
       "id": "legacy-audit",
       "group": "Engineering and QA",
       "name": "Historical technical worklist",
-      "last_known_pass": null,
-      "evidence_level": "unverified",
-      "known": "Earlier master task list recovered; completion of each item not rechecked",
-      "next": "Reconcile all older items against source: flag registry, null tables, unresolved message mapping, Djinn discrepancy, budget and graphics audit",
+      "last_known_pass": 378,
+      "evidence_level": "host",
+      "known": "Earlier master task list recovered; completion of each item not rechecked; Pass378: Corrected hybrid map local asset ownership check; 46 local directories, 242 compiled map rows/1,452 resource links, 507 regenerated graphics assets all passed on Pass377 ROM. Claude map quality scan 241 field rows, 0 structural errors, 616 advisory candidates across 56 rows. World renderer not covered by that tool. Source flag, actor and scene audits run; no new native acceptance. Final Pass378 ROM linked audit also passed. Static collision audit of 54 authored and Umbral rows: 854 probable and 611 heuristic candidates; no known-defect hits/misses; not native evidence.",
+      "next": "Reconcile all older items against source: flag registry, null tables, unresolved message mapping, Djinn discrepancy, budget and graphics audit; resolve remaining heuristic candidates by visual/native evidence; verify all static/runtime guards on genuine integrated candidate.",
       "status": "open"
     },
     {
@@ -908,6 +908,15 @@
         "aqueduct"
       ],
       "substantive": true
+    },
+    {
+      "entries": [
+        "tracker",
+        "dialogue",
+        "legacy-audit"
+      ],
+      "substantive": true,
+      "pass": 378
     }
   ]
 }

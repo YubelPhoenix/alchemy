@@ -24,6 +24,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+          fetch-depth: 0
       - name: Initialize required compiler submodule
         run: git submodule update --init --recursive -- alchemy-gcc
       - name: Install native build dependencies
@@ -33,6 +34,8 @@ jobs:
       - name: Validate existing materialized content without generators
         run: |
           test -f tools/dark_story/effective_catalogue.json
+          python3 tools/qa/master_tracker.py --github
+          python3 tools/qa/location_manifest.py check
           python3 tools/dark_story/verify_effective_catalogue.py
           python3 tools/dark_story/check_story_contract.py
           python3 tools/dark_story/check_weyard_layout.py games/tbs/text/en.po
@@ -53,6 +56,8 @@ jobs:
           cd tools/qa/map_graphics
           python3 -m pytest -q test_native_map_graphics.py
           python3 native_map_graphics.py "$GITHUB_WORKSPACE" --json "$RUNNER_TEMP/local-graphics.json"
+      - name: Mechanism states (static, not natural acceptance)
+        run: python3 tools/qa/collision/mechanism_states.py --out "$RUNNER_TEMP/mechanism-states"
       - name: Collision toolkit regression tests (static; includes the deliberate Alderwatch ALD-001 reproduction)
         run: |
           python3 tools/qa/collision/tests/test_collision.py

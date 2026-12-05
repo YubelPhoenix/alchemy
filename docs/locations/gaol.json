@@ -1,0 +1,101 @@
+{
+  "id": "gaol",
+  "name": "Forgotten Gaol",
+  "group": "Dungeons",
+  "tracker_known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370; Pass373: Warded Vest is independently retryable and prioritized with one free slot after register + physical evidence; host tested and compiled; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: real cartridge save produced by Pass373 reward test reloaded natively on new candidate; both reward flags and one Vest/one Vial persisted.",
+  "tracker_next": "Native full-bag/one-slot, full intake-to-register-to-report route, decline, Mind Read, continuous natural quest persistence; architecture and environmental review.",
+  "purpose": "Detention and archive investigation connected to Blackmere.",
+  "player_objective": "Enter via escort, open gates, inspect physical records, return and report.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 90 probable and 9 heuristic candidates on 3 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 214,
+      "label": "Field_EditorGaolIntake",
+      "scenes": [
+        "GaolIntake"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_gaolintake/map.s"
+    },
+    {
+      "row": 215,
+      "label": "Field_EditorGaolWard",
+      "scenes": [
+        "GaolWard"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_gaolward/map.s"
+    },
+    {
+      "row": 219,
+      "label": "Field_EditorGaolArchive",
+      "scenes": [
+        "GaolArchive"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_gaolarchive/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 3,
+    "probable_candidates": 90,
+    "heuristic_candidates": 9,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 219,
+        "label": "Field_EditorGaolArchive",
+        "probable": 38
+      },
+      {
+        "row": 215,
+        "label": "Field_EditorGaolWard",
+        "probable": 30
+      },
+      {
+        "row": 214,
+        "label": "Field_EditorGaolIntake",
+        "probable": 22
+      }
+    ]
+  }
+}

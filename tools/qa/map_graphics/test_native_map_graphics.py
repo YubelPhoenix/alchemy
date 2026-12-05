@@ -58,3 +58,24 @@ def test_invalid_rgb555_palette_rejected(tmp_path):
 def test_transparent_palette_rejected(tmp_path):
     fixture(tmp_path); p=tmp_path/'palette.png'; im=Image.open(p); im.save(p,transparency=0)
     assert any('transparent palette' in e for e in g.check_map(tmp_path))
+
+
+def test_hybrid_map_owns_only_one_sheet(tmp_path):
+    fixture(tmp_path)
+    for name in g.NAMES:
+        if name != 'tiles_c.png': (tmp_path/name).unlink()
+    (tmp_path/'map.s').write_text('.incbin "games/tbs/src/map/'+tmp_path.name+'/tiles_c.4bpp.mtf"\n')
+    assert g.required_names(tmp_path)==('tiles_c.png',)
+    assert not g.check_map(tmp_path)
+    (tmp_path/'tiles_c.png').unlink()
+    assert g.owns_local_graphics(tmp_path)
+    assert any('tiles_c.png' in x for x in g.check_map(tmp_path))
+
+
+def test_shared_incbin_is_not_local(tmp_path):
+    fixture(tmp_path)
+    for name in g.NAMES:
+        if name != 'palette.png': (tmp_path/name).unlink()
+    (tmp_path/'map.s').write_text('.incbin "palette.gbapal.lz"\n.incbin "games/tbs/src/map/map_other/tiles_c.4bpp.mtf"\n')
+    assert g.required_names(tmp_path)==('palette.png',)
+    assert not g.check_map(tmp_path)

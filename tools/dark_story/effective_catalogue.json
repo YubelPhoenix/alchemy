@@ -1,6 +1,35 @@
 {
   "mode": "materialized",
   "historical_null_id": 11347,
-  "overrides": {},
+  "overrides": {
+    "04288": {
+      "context": "message",
+      "tsv": "You said you'd free\\n{actor_name:6} once we hand over\\nthe Elemental Stars.{page_break}You promised.{end_wait}",
+      "effective": "You said our friends\\nwould be safe if we\\nhanded over the Stars.{page_break}You promised.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "09992": {
+      "context": "message",
+      "tsv": "But I saw them pass\\nthrough it. I know\\nwhat I witnessed.{end_wait}",
+      "effective": "I saw them beyond it.\\nThere was a flash by\\nthe wall, I swear it.{end_wait}"
+    },
+    "05962": {
+      "context": "MsgBilibinTheseCourageousWarriorsDeserveToReceive",
+      "tsv": "They went where our own men\\nwouldnae go. They deserve a\\nproper reward.{end_wait}",
+      "effective": "They went where our own\\nmen wouldnae go. They\\ndeserve a proper reward.{end_wait}"
+    },
+    "06836": {
+      "context": "message",
+      "tsv": "Everyone was warned. Anyone\\nlate would be left behind.{end_wait}",
+      "effective": "Everyone was warned.\\nAnyone late would be\\nleft behind.{end_wait}"
+    },
+    "06869": {
+      "context": "MsgKalayLadyLayanaSharedInLord",
+      "tsv": "Layana worked beside Hammet\\nwhen they built this town.{page_break}People forget how\\nmuch she gave up.{end_wait}",
+      "effective": "Layana worked beside\\nHammet when they built\\nthis town.{page_break}People forget how\\nmuch she gave up.{end_wait}"
+    }
+  },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
 }

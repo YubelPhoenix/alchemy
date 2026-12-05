@@ -12,16 +12,27 @@ import viewer
 
 NAMES=('palette.png','tiles_a.png','tiles_b.png','tiles_c.png','tiles_d.png')
 
+def local_binary_names(d):
+    """Only graphics incbins owned by this map, not other maps or shared sets."""
+    d=Path(d); asm=d/'map.s'
+    if not asm.is_file(): return set()
+    paths=re.findall(r'^\s*\.incbin\s+"([^"\n]+)"', asm.read_text(), re.M)
+    return {Path(p).name for p in paths if Path(p).name in BINARIES
+            and (len(Path(p).parts)==1 or Path(p).parent.name==d.name)}
+
+
 def required_names(d):
-    """Local PNGs this map must carry. A map whose map.s embeds only its own
-    palette borrows another map's tile sheets through its gMaps row (Blackmere
-    Depot and Home reuse Northroad's); it needs palette.png alone. Any local
-    tile sheet, as a PNG or an incbin, still requires all four."""
-    asm=d/'map.s'
-    if not asm.is_file() or any((d/n).exists() for n in NAMES[1:]): return NAMES
-    names={Path(p).name for p in re.findall(r'^\s*\.incbin\s+"([^"\n]+)"', asm.read_text(), re.M)}
-    if 'palette.gbapal.lz' in names and not names.intersection(BINARIES[1:]): return NAMES[:1]
-    return NAMES
+    """Validate the PNG for each locally owned resource slot independently.
+
+    Hybrid maps may embed a single local sheet and borrow the rest via gMaps.
+    Existing PNGs are checked too. Missing locally referenced PNGs still fail.
+    The linked-resource audit checks borrowed resources against the ROM.
+    Unregistered loose asset directories retain the full-set requirement.
+    """
+    d=Path(d)
+    owned=local_binary_names(d)
+    if not (d/'map.s').is_file(): return NAMES
+    return tuple(n for n,b in zip(NAMES,BINARIES) if b in owned or (d/n).exists())
 
 def check_map(d):
     d=Path(d); errors=[]
@@ -69,15 +80,7 @@ BINARIES=('palette.gbapal.lz', 'tiles_a.4bpp.mtf', 'tiles_b.4bpp.mtf', 'tiles_c.
 def owns_local_graphics(d):
     d=Path(d)
     if any((d/n).exists() for n in NAMES): return True
-    asm=d/'map.s'
-    if not asm.is_file(): return False
-    paths=re.findall(r'^\s*\.incbin\s+"([^"\n]+)"', asm.read_text(), re.M)
-    # Local generated incbins end in the map's own directory and graphics filename.
-    for path in paths:
-        parts=Path(path).parts
-        if Path(path).name in BINARIES and (len(parts)==1 or tuple(parts[:-1])[-1:]==(d.name,)):
-            return True
-    return False
+    return bool(local_binary_names(d))
 
 def scan(root):
     root=Path(root); maps=root/'games/tbs/src/map' if (root/'games/tbs/src/map').is_dir() else root/'src/map' if (root/'src/map').is_dir() else root

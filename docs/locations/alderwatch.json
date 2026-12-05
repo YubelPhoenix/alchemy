@@ -1,0 +1,176 @@
+{
+  "id": "alderwatch",
+  "name": "Alderwatch",
+  "group": "Settlements",
+  "tracker_known": "Eight maps; quests/services; shortened Aja exit compiled",
+  "tracker_next": "Natural quest order, collision, departure timing, retry and save/reload",
+  "purpose": "Refuge from Zealandia, services and Aja encounter.",
+  "player_objective": "Help villagers with blanket and road quests; encounter Aja.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Hanging lamp at item shop: two adjacency candidates, source crop shows complete suspended lamp; no automatic edit.",
+      "status": "open",
+      "evidence": "custom-visual-review/198-review.png"
+    },
+    {
+      "finding": "Collision review: 77 probable and 68 heuristic candidates on 8 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 196,
+      "label": "Field_Alderwatch_Exterior",
+      "scenes": [
+        "Alderwatch"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/alderwatch/exterior/map.s"
+    },
+    {
+      "row": 197,
+      "label": "Field_Alderwatch_inn",
+      "scenes": [
+        "AlderwatchInn"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/alderwatch/village_inn/map.s"
+    },
+    {
+      "row": 198,
+      "label": "Field_Alderwatch_item_shop",
+      "scenes": [
+        "AlderwatchItemShop"
+      ],
+      "graphics_candidates": 2,
+      "source": "games/tbs/src/map/alderwatch/village_item_shop/map.s"
+    },
+    {
+      "row": 199,
+      "label": "Field_Alderwatch_hall",
+      "scenes": [
+        "AlderwatchHall"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/alderwatch/village_hall/map.s"
+    },
+    {
+      "row": 200,
+      "label": "Field_Alderwatch_west_home",
+      "scenes": [
+        "AlderwatchWestHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/alderwatch/village_west_home/map.s"
+    },
+    {
+      "row": 201,
+      "label": "Field_Alderwatch_weapon_shop",
+      "scenes": [
+        "AlderwatchWeaponShop"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/alderwatch/village_weapon_shop/map.s"
+    },
+    {
+      "row": 202,
+      "label": "Field_Alderwatch_east_home",
+      "scenes": [
+        "AlderwatchEastHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/alderwatch/village_east_home/map.s"
+    },
+    {
+      "row": 203,
+      "label": "Field_Alderwatch_south_home",
+      "scenes": [
+        "AlderwatchSouthHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/alderwatch/village_south_home/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 8,
+    "probable_candidates": 77,
+    "heuristic_candidates": 68,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 196,
+        "label": "Field_Alderwatch_Exterior",
+        "probable": 28
+      },
+      {
+        "row": 202,
+        "label": "Field_Alderwatch_east_home",
+        "probable": 15
+      },
+      {
+        "row": 197,
+        "label": "Field_Alderwatch_inn",
+        "probable": 12
+      },
+      {
+        "row": 198,
+        "label": "Field_Alderwatch_item_shop",
+        "probable": 8
+      },
+      {
+        "row": 200,
+        "label": "Field_Alderwatch_west_home",
+        "probable": 7
+      },
+      {
+        "row": 203,
+        "label": "Field_Alderwatch_south_home",
+        "probable": 5
+      },
+      {
+        "row": 199,
+        "label": "Field_Alderwatch_hall",
+        "probable": 1
+      },
+      {
+        "row": 201,
+        "label": "Field_Alderwatch_weapon_shop",
+        "probable": 1
+      }
+    ]
+  }
+}

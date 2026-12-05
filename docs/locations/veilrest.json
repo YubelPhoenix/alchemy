@@ -1,0 +1,115 @@
+{
+  "id": "veilrest",
+  "name": "Veilrest",
+  "group": "Settlements",
+  "tracker_known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed",
+  "tracker_next": "Full infirmary donation-to-reward, full bag, family conversation/Mind Read, eastern residences, concealed public access, refugee quest, complete architecture/collision and natural verification.",
+  "purpose": "Concealed sanctuary for displaced people.",
+  "player_objective": "Help the infirmary and return to the provisioner; wider refugee quest still open.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 100 probable and 89 heuristic candidates on 4 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 232,
+      "label": "Field_EditorVeilrestExterior",
+      "scenes": [
+        "Veilrest"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_veilrestexterior/map.s"
+    },
+    {
+      "row": 233,
+      "label": "Field_EditorVeilrestInfirmary",
+      "scenes": [
+        "VeilrestInfirmary"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_veilrestinfirmary/map.s"
+    },
+    {
+      "row": 240,
+      "label": "Field_VeilrestFamilyHome",
+      "scenes": [
+        "VeilrestFamilyHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_veilrestfamilyhome/map.s"
+    },
+    {
+      "row": 241,
+      "label": "Field_VeilrestProvisioner",
+      "scenes": [
+        "VeilrestProvisioner"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_veilrestprovisioner/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 4,
+    "probable_candidates": 100,
+    "heuristic_candidates": 89,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 232,
+        "label": "Field_EditorVeilrestExterior",
+        "probable": 43
+      },
+      {
+        "row": 233,
+        "label": "Field_EditorVeilrestInfirmary",
+        "probable": 28
+      },
+      {
+        "row": 240,
+        "label": "Field_VeilrestFamilyHome",
+        "probable": 21
+      },
+      {
+        "row": 241,
+        "label": "Field_VeilrestProvisioner",
+        "probable": 8
+      }
+    ]
+  }
+}

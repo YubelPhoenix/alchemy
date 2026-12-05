@@ -1,0 +1,129 @@
+{
+  "id": "mournhollow",
+  "name": "Mournhollow",
+  "group": "Settlements",
+  "tracker_known": "Five maps; four-clue investigation; first clue native",
+  "tracker_next": "All clues, memorial, clerk, workshop reward, Sarah relay and persistence; decay/music/polish",
+  "purpose": "Abandoned settlement and memorial investigation.",
+  "player_objective": "Find four clues and reconstruct events, then report evidence to the clerk.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 132 probable and 55 heuristic candidates on 5 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 225,
+      "label": "Field_EditorMournhollow",
+      "scenes": [
+        "Mournhollow"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_mournhollow/map.s"
+    },
+    {
+      "row": 226,
+      "label": "Field_EditorMournhollowRecords",
+      "scenes": [
+        "MournhollowRecords"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_mournhollowrecords/map.s"
+    },
+    {
+      "row": 227,
+      "label": "Field_EditorMournhollowCottage",
+      "scenes": [
+        "MournhollowCottage"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_mournhollowcottage/map.s"
+    },
+    {
+      "row": 228,
+      "label": "Field_EditorMournhollowHome",
+      "scenes": [
+        "MournhollowHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_mournhollowhome/map.s"
+    },
+    {
+      "row": 229,
+      "label": "Field_EditorMournhollowProvisioner",
+      "scenes": [
+        "MournhollowProvisioner"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_mournhollowprovisioner/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 5,
+    "probable_candidates": 132,
+    "heuristic_candidates": 55,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 225,
+        "label": "Field_EditorMournhollow",
+        "probable": 69
+      },
+      {
+        "row": 229,
+        "label": "Field_EditorMournhollowProvisioner",
+        "probable": 24
+      },
+      {
+        "row": 228,
+        "label": "Field_EditorMournhollowHome",
+        "probable": 20
+      },
+      {
+        "row": 226,
+        "label": "Field_EditorMournhollowRecords",
+        "probable": 14
+      },
+      {
+        "row": 227,
+        "label": "Field_EditorMournhollowCottage",
+        "probable": 5
+      }
+    ]
+  }
+}

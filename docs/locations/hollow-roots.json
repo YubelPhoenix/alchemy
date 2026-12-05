@@ -1,0 +1,43 @@
+{
+  "id": "hollow-roots",
+  "name": "Hollow Roots",
+  "group": "Dungeons",
+  "tracker_known": "Previously established assignment",
+  "tracker_next": "Recover and inspect actual assets, native progression",
+  "purpose": "OPEN: not yet recorded; fill from the location source and design review",
+  "player_objective": "OPEN: not yet recorded; fill from the location source and design review",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: not yet recorded; fill from the location source and design review",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "No matching native map registration located by name in current source; recover actual historical design before expanding.",
+      "status": "open",
+      "evidence": "Pass378 map registry inventory; absence of name is not proof no assets exist elsewhere."
+    }
+  ],
+  "map_inventory": [],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval."
+}

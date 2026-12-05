@@ -1,0 +1,87 @@
+{
+  "id": "ossuary",
+  "name": "Ossuary",
+  "group": "Dungeons",
+  "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested",
+  "tracker_next": "Continuous battle-to-reward, architecture, puzzles, graphics audit and persistence",
+  "purpose": "Burial chambers linked to the forgotten gaol.",
+  "player_objective": "Investigate inscriptions/register, defeat guardian and recover the Spirit Armlet.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 30 probable and 2 heuristic candidates on 2 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 220,
+      "label": "Field_EditorOssuaryGallery",
+      "scenes": [
+        "OssuaryGallery"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_ossuarygallery/map.s"
+    },
+    {
+      "row": 221,
+      "label": "Field_EditorOssuaryVault",
+      "scenes": [
+        "OssuaryVault"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_ossuaryvault/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 2,
+    "probable_candidates": 30,
+    "heuristic_candidates": 2,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 220,
+        "label": "Field_EditorOssuaryGallery",
+        "probable": 18
+      },
+      {
+        "row": 221,
+        "label": "Field_EditorOssuaryVault",
+        "probable": 12
+      }
+    ]
+  }
+}
