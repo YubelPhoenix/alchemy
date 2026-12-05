@@ -1374,6 +1374,11 @@
    "name": "FLAG_WEYARD_VALE_SURVIVOR_REWARD",
    "owner": "Vale storm rescue and later gratitude",
    "state": "registered"
+  },
+  "0xb12": {
+   "name": "FLAG_WEYARD_SANCTUM_DUEL_PENDING",
+   "owner": "Sol Sanctum Menardi exact victory routing",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

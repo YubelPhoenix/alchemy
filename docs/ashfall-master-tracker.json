@@ -1,5 +1,5 @@
 {
-  "checkpoint": 392,
+  "checkpoint": 393,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -510,10 +510,10 @@
       "id": "sol",
       "group": "Mandatory campaign",
       "name": "Sol Sanctum",
-      "last_known_pass": 371,
-      "evidence_level": "source",
-      "known": "Elemental Star negotiations checked against actual event and promise; corrected Garet line to friends safety, Felix remains grounded; no Alex/watchers restored.",
-      "next": "Natural scene test, rest of early campaign and Mia/Mercury continuity audit",
+      "last_known_pass": 393,
+      "evidence_level": "diagnostic",
+      "known": "Elemental Star negotiations checked against actual event and promise; corrected Garet line to friends safety, Felix remains grounded; no Alex/watchers restored.; Pass393: mandatory Menardi duel revised ordered physical/Flare/Defend/Fire pattern and HP/defense, pending + exact victory guard. Native diagnostic field-to-battle-to-exact return (result 1), aftermath closed, done flag set and passage ascent started through same-ROM checkpoints. Star Room arrival not asserted; Goma party not canonical.",
+      "next": "Natural scene test, rest of early campaign and Mia/Mercury continuity audit; Verify canonical party balance, loss/flee/retry, final arrival and native save/reload, natural full Sanctum route.",
       "status": "open"
     },
     {
@@ -690,10 +690,10 @@
       "id": "formations",
       "group": "Combat and progression",
       "name": "Bosses and formations",
-      "last_known_pass": 392,
+      "last_known_pass": 393,
       "evidence_level": "diagnostic",
-      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions; Pass384 read-only compiled combat export and separate exact-source commander survival/action-count regression; no balance changes or native fights; last substantive pass unchanged. Pass390: Vault formation 29 preserved at three enemies; leader/accomplice stats, targeting, recovery and Sleep weakness retuned; scoped item-formula decoding fix. Compiled combat export and exact-source tests passed, live encounter unverified.; Pass392: campaign Heart ordered direct/area attacks and Isaac-specific target priority; exact-source host tests and compiled export matched, first two enemy moves observed in diagnostic native battle. No stat/formation count changes. Initial more elaborate AI overflowed battle bank by 360 bytes; compact alternative fits with 116 bytes remaining.",
-      "next": "Reconcile main, rerun failures and assess normal-level strategies; Validate Vault at normal levels and inspect actual enemy item actions and inventory in both preparation branches.; Test complete Heart fight and repeat/counterplay; retain original row 101 and 165 behavior. Battle bank margin requires caution for future combat features.",
+      "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions; Pass384 read-only compiled combat export and separate exact-source commander survival/action-count regression; no balance changes or native fights; last substantive pass unchanged. Pass390: Vault formation 29 preserved at three enemies; leader/accomplice stats, targeting, recovery and Sleep weakness retuned; scoped item-formula decoding fix. Compiled combat export and exact-source tests passed, live encounter unverified.; Pass392: campaign Heart ordered direct/area attacks and Isaac-specific target priority; exact-source host tests and compiled export matched, first two enemy moves observed in diagnostic native battle. No stat/formation count changes. Initial more elaborate AI overflowed battle bank by 360 bytes; compact alternative fits with 116 bytes remaining.; Pass393: formation 6 and single Menardi remain, row118 HP145 DEF13 native ordered list. Native segmented diagnostic victory confirmed exact result 1; other rows unchanged.",
+      "next": "Reconcile main, rerun failures and assess normal-level strategies; Validate Vault at normal levels and inspect actual enemy item actions and inventory in both preparation branches.; Test complete Heart fight and repeat/counterplay; retain original row 101 and 165 behavior. Battle bank margin requires caution for future combat features.; Test Menardi with canonical early party, native defeat/retry and complete move cycle.",
       "status": "open"
     },
     {
@@ -1034,6 +1034,14 @@
       "pass": 392,
       "entries": [
         "heart",
+        "formations"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 393,
+      "entries": [
+        "sol",
         "formations"
       ],
       "substantive": true

@@ -167,6 +167,7 @@ void Scene_ReturnFromSequence(s32 result) {
     // Atropos is retryable after defeat; never mark a loss as a victory.
     GameFlag_ClearFar(FLAG_DARK_ATROPOS_PENDING);
     GameFlag_ClearFar(FLAG_WEYARD_GOMA_BRIDGE_FIGHT);
+    GameFlag_ClearFar(FLAG_WEYARD_SANCTUM_DUEL_PENDING);
     GameFlag_ClearFar(FLAG_SURVEY_ALCOVE_PENDING);
     // ... and Karis in her pentagram.
     if (GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN) == 0)
