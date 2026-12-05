@@ -45,6 +45,18 @@ CASES = {
         fixture='altin-flood-low-level.sav', scene='SceneId_AltinPeakThirdWaterBeast',
         entry=[('DOWN', 0.15, 0.4), ('A', 0.25, 1.4), ('A', 0.25, 1.2), ('A', 0.25, 1.2)],
         strategy='fight', expect=dict(sequence_result=-1, flags={0x907: 0})),
+    # Pass 352 fixtures: walk north to Tret, talk, accept (Yes is the default).
+    'tret-roots-victory': dict(
+        fixture='tret-root-defense.sav', scene='SceneId_KolimaForestTree',
+        entry=[('UP', 0.7, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=3, scene='SceneId_KolimaForestTree', entrance=3,
+                                      flags={0xabc: 0, 0xabf: 0, 0xabd: 1, 0xabe: 1, 0x845: 0})),
+    # Walk north to the Lifting Gem chest and examine it.
+    'altin-remnants-victory': dict(
+        fixture='altin-remnants.sav', scene='SceneId_AltinPeakHydrosStatue',
+        entry=[('UP', 0.7, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=2, scene='SceneId_AltinPeakHydrosStatue', entrance=97,
+                                      flags={0xa9b: 0, 0xa9c: 0, 0xa9d: 1, 0xf08: 0})),
 }
 
 
@@ -122,7 +134,10 @@ def run(case, a):
             if sc != BATTLE_SCENE: break
             if menu_up(s):
                 if spec['strategy'] == 'flee':
-                    s.press('RIGHT', 0.4); s.press('A', 2.0); fled_tries += 1   # Run, beside Fight
+                    # B backs out of a member's commands to the Fight/Run menu
+                    # and does nothing there; Run is the next icon after Fight.
+                    s.press('B', 0.4); s.press('B', 0.4)
+                    s.press('RIGHT', 0.4); s.press('A', 2.0); fled_tries += 1
                 else:
                     s.press('A', 0.45)
             else:
