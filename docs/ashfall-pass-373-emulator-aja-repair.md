@@ -23,6 +23,25 @@ Northroad Refuge found at high confidence and restored exactly). On current cust
 16 probable (inspected ones are false positives), 4 review. Alderwatch cannot be judged statistically
 (each picture appears once).
 
+**Ossuary graphics** (`dac86420`): nothing was missing. `map_editor_ossuaryvault` embeds its own tiles_c
+and borrows palette 45 and Set58 sheets A/B/D through its gMaps row (renders cleanly). The graphics guard
+now requires exactly the sheets a map embeds; a stray sheet PNG still requires all four. 42 maps, 0 errors.
+
+**Workspace checkpoints** (`tools/qa/workspace_checkpoint.py`, `caad61f6`): `create [--note] [--push]`
+snapshots the working tree into a git commit without touching the checkout (manifest: branch, base, unpushed
+commits, remote/evidence tips, tools, ROM hashes, next step); pushed to `checkpoint/<branch>`, only new
+objects upload. `restore checkpoint/<branch> --fetch` in a fresh clone; `verify`. ROMs, saves, ELFs,
+credentials and ignored files are never captured. Live checkpoint: `checkpoint/dev/pass-373-aja-motion`.
+
+**Map expansion** (`tools/ashfall_devkit/map_factory/expand.py`, `d32bc7b4`): `plan|apply|undo` places a
+same-map rectangle or a prefab into void cells; bounds never move. Refuses on non-void targets, scene
+entrances/actors/waypoints/treasure/script cells in the target (tables found via dispatch; unreadable
+tables refuse), fff placeholders, packing patches, new floor touching old floor, trigger collisions. Scene
+rows are suggested, not written. Dry run on Kalay Survey Excavation only.
+
+**Map Factory**: blend layers composited in all previews (`73b23a7b`); autotile library kind + `patch` op
+for shapes with native borders (`244534d9`; no Vale sample yet: Vale has no clean bordered dirt patch).
+
 ## Aja: measured, not fixed
 
 From `evidence/dev/pass-373-aja-motion`:
