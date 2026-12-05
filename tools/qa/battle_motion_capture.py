@@ -383,11 +383,19 @@ def main():
                 st.step(); state = rd.state()
                 if state is None: continue
                 img = s.frame(); trace.append(state); imgs.append(img)
-                if n > 30 and menu_up(img) and not held: break
+                # Probe (pass 398): the stretch after the strike, every 60 frames, and the frame the menu returns.
+                if HEADLESS and n % 60 == 0 and n >= 240:
+                    probe = out / f'probe-round{rnd + 1:02d}'; probe.mkdir(exist_ok=True); img.save(probe / f'f{n:05d}.png')
+                if n > 30 and menu_up(img) and not held:
+                    if HEADLESS: img.save(out / f'probe-round{rnd + 1:02d}-menu-f{n:05d}.png')
+                    break
                 quiet = 0 if busy(state) else quiet + 1
                 # Nothing at all changes (a message waits for A while the enemy holds a pose): same picture of
                 # the enemy and party for 240 frames.
                 sig = json.dumps([state['enemy'], [(p.get('x'), p.get('z'), p.get('pose'), p.get('frame')) for p in state['party']]], sort_keys=True)
+                if HEADLESS and prev is not None and sig != prev and n >= 240 and len(log) < 400:
+                    a_, b_ = json.loads(prev), json.loads(sig)
+                    log.append(f'round {rnd + 1}: frame {n} changed: ' + ('enemy ' + json.dumps({k: b_[0][k] for k in b_[0] if a_[0].get(k) != b_[0][k]}) if a_[0] != b_[0] else 'party ' + json.dumps(b_[1])))
                 still = still + 1 if sig == prev else 0; prev = sig
                 if HEADLESS and held:                           # keep recording while A is down
                     held -= 1
