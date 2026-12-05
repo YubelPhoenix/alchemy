@@ -243,6 +243,12 @@ class Run:
                 for item, want in v.items():
                     actual = s.item_count(int(str(item), 0))
                     if actual != want: bad.append(f'item {item} quantity {actual} != {want}')
+            elif k == 'item_delta':
+                for item, want in v.items():
+                    key = hex(int(str(item), 0)); base = getattr(s, 'item_base', {}).get(key)
+                    if base is None: raise Fail(f'item_delta {item}: no remember_items baseline')
+                    actual = s.item_count(int(key, 16)) - base
+                    if actual != want: bad.append(f'item {item} changed by {actual}, wanted {want}')
             elif k == 'dialogue':
                 if (s.dialogue_open()) != (v == 'open'): bad.append(f'dialogue is {"open" if s.dialogue_open() else "closed"}, wanted {v} raw={getattr(s, "dlg_raw", None)}')
             elif k == 'facing':
@@ -277,8 +283,10 @@ class Run:
         return s.snap()
     def step(s, i, st):
         rec = dict(i=i, step={k: v for k, v in st.items()})
-        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'checkpoint', 'battle_checkpoint', 'note', 'wait') if k in st), None)
-        if kind == 'press':
+        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'checkpoint', 'battle_checkpoint', 'remember_items', 'note', 'wait') if k in st), None)
+        if kind == 'remember_items':   # read-only baseline for item_delta: the fixture's own stock need not be known
+            s.item_base = {hex(int(str(n), 0)): s.item_count(int(str(n), 0)) for n in st['remember_items']}; rec['items'] = dict(s.item_base)
+        elif kind == 'press':
             for _ in range(st.get('times', 1)): s.s.press(st['press'], st.get('wait', 0.5), hold=st.get('hold', 0.12))
         elif kind == 'wait': time.sleep(st['wait'])
         elif kind == 'shot': rec['file'] = s.shot(st['shot'])
