@@ -69758,3 +69758,11 @@ msgstr "Your bags are full.\nI will hold it for you.{end_wait}"
 msgctxt "MsgWeyardAltinRouteGiven"
 msgid "12438"
 msgstr "There. Save it for when\nyou cannot afford a fight.{end_wait}"
+
+msgctxt "MsgWeyardParishOrchardKeeper"
+msgid "12439"
+msgstr "I tend these trees for\nanyone who comes hungry.\nFruit needs no seal.{end_wait}"
+
+msgctxt "MsgWeyardParishOrchardKeeperMind"
+msgid "12440"
+msgstr "I keep a basket aside\nfor the children.{end_wait}"
