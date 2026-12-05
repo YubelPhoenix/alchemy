@@ -1,0 +1,52 @@
+{
+ "case": "fuchin-ape-victory",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "fuchin-ape.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": 1,
+  "scene": "SceneId_FuchinTempleGrounds",
+  "entrance": 6,
+  "flags": {
+   "2662": 0,
+   "2663": 1
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 60,
+  "entrance": 0,
+  "stale_result": 0
+ },
+ "battle": {
+  "formation": 138,
+  "enemies": [
+   290
+  ],
+  "party": [
+   322,
+   281,
+   203
+  ]
+ },
+ "flee_attempts": null,
+ "after": {
+  "scene": 60,
+  "entrance": 6,
+  "sequence_result": 1,
+  "flags": {
+   "0xa66": 0,
+   "0xa67": 1
+  }
+ },
+ "checks": {
+  "sequence_result": true,
+  "flags": true,
+  "scene": true,
+  "entrance": true
+ },
+ "passed": true
+}

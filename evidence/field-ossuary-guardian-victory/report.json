@@ -1,0 +1,59 @@
+{
+ "case": "ossuary-guardian-victory",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "ossuary-guardian.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": 3,
+  "scene": "SceneId_OssuaryVault",
+  "entrance": 2,
+  "flags": {
+   "2775": 0,
+   "2776": 1,
+   "2777": 0,
+   "2770": 0
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 236,
+  "entrance": 1,
+  "stale_result": 0
+ },
+ "battle": {
+  "formation": 405,
+  "enemies": [
+   56,
+   56,
+   900
+  ],
+  "party": [
+   322,
+   281,
+   203,
+   320
+  ]
+ },
+ "flee_attempts": null,
+ "after": {
+  "scene": 236,
+  "entrance": 2,
+  "sequence_result": 3,
+  "flags": {
+   "0xad7": 0,
+   "0xad8": 1,
+   "0xad9": 0,
+   "0xad2": 0
+  }
+ },
+ "checks": {
+  "sequence_result": true,
+  "flags": true,
+  "scene": true,
+  "entrance": true
+ },
+ "passed": true
+}

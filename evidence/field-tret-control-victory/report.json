@@ -1,0 +1,60 @@
+{
+ "case": "tret-control-victory",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "tret-root-defense-control.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": 3,
+  "scene": "SceneId_KolimaForestTree",
+  "entrance": 3,
+  "flags": {
+   "2748": 0,
+   "2751": 0,
+   "2749": 1,
+   "2750": 1,
+   "2117": 0
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 44,
+  "entrance": 0,
+  "stale_result": 0
+ },
+ "battle": {
+  "formation": 402,
+  "enemies": [
+   109,
+   85,
+   85
+  ],
+  "party": [
+   117,
+   100,
+   48
+  ]
+ },
+ "flee_attempts": null,
+ "after": {
+  "scene": 9,
+  "entrance": 12,
+  "sequence_result": -1,
+  "flags": {
+   "0xabc": 1,
+   "0xabf": 1,
+   "0xabd": 1,
+   "0xabe": 1,
+   "0x845": 0
+  }
+ },
+ "checks": {
+  "sequence_result": false,
+  "flags": false,
+  "scene": false,
+  "entrance": false
+ },
+ "passed": false
+}

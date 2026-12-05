@@ -1,0 +1,82 @@
+{
+ "verdict": "FAIL",
+ "passed": 8,
+ "total": 10,
+ "source": "commit 9d92bb172454b54762f20a082976f83ceddf7590 tree c07f0cb2bb278bda62f9858606b4b42e124def10",
+ "roms": [
+  "6c74537ed59f8090f12675ed6d9ddf26b3d0eb06818b2ad3d53b08558d97de86  out/tbs-en/tbs-en.gba",
+  "ff764a240409bda4fe2b7f1f25dc329e86a11bdecbaff54ef17a1d58b3022b85  out/tbs-en/tbs-en.elf"
+ ],
+ "results": [
+  {
+   "kind": "field battle",
+   "name": "altin-flood-defeat",
+   "passed": true,
+   "why": "",
+   "report": "field-altin-flood-defeat/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "altin-flood-victory",
+   "passed": true,
+   "why": "",
+   "report": "field-altin-flood-victory/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "altin-remnants-victory",
+   "passed": true,
+   "why": "",
+   "report": "field-altin-remnants-victory/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "fuchin-ape-victory",
+   "passed": true,
+   "why": "",
+   "report": "field-fuchin-ape-victory/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "goma-victory",
+   "passed": true,
+   "why": "",
+   "report": "field-goma-victory/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "lamakan-guard-victory",
+   "passed": false,
+   "why": "battle did not start",
+   "report": "field-lamakan-guard-victory/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "ossuary-guardian-victory",
+   "passed": true,
+   "why": "",
+   "report": "field-ossuary-guardian-victory/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "survey-alcove-victory",
+   "passed": true,
+   "why": "",
+   "report": "field-survey-alcove-victory/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "tret-control-victory",
+   "passed": false,
+   "why": "sequence_result -1 (expected 3); flags expected/actual 0xabc 0/1, 0xabf 0/1; scene 9 (expected SceneId_KolimaForestTree); entrance 12 (expected 3); the party was defeated",
+   "report": "field-tret-control-victory/report.json"
+  },
+  {
+   "kind": "field battle",
+   "name": "tret-strong-victory",
+   "passed": true,
+   "why": "",
+   "report": "field-tret-strong-victory/report.json"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "case": "survey-alcove-victory",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "survey-alcove.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": 3,
+  "scene": "SceneId_SurveyCavernAncient",
+  "entrance": 3,
+  "flags": {
+   "2745": 0,
+   "2746": 1,
+   "2747": 0,
+   "2757": 0
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 223,
+  "entrance": 1,
+  "stale_result": 0
+ },
+ "battle": {
+  "formation": 401,
+  "enemies": [
+   212,
+   104,
+   104
+  ],
+  "party": [
+   322,
+   281,
+   203,
+   320
+  ]
+ },
+ "flee_attempts": null,
+ "after": {
+  "scene": 223,
+  "entrance": 3,
+  "sequence_result": 3,
+  "flags": {
+   "0xab9": 0,
+   "0xaba": 1,
+   "0xabb": 0,
+   "0xac5": 0
+  }
+ },
+ "checks": {
+  "sequence_result": true,
+  "flags": true,
+  "scene": true,
+  "entrance": true
+ },
+ "passed": true
+}
