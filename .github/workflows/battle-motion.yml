@@ -61,7 +61,9 @@ jobs:
           chmod +x mgba.appimage && ./mgba.appimage --appimage-extract >/dev/null
       - name: Prepare the baseline (origin/main plus the diagnostic hooks)
         run: |
-          hooks="games/tbs/src/battle/battle/debug.c games/tbs/src/runtime/runtime/system.c games/tbs/src/battle/battle/enemy_ai.c"
+          # The hooks plus what they need from this branch: the formation ids
+          # enemy_ai.c names and the bank layout with room for the hooks.
+          hooks="games/tbs/src/battle/battle/debug.c games/tbs/src/runtime/runtime/system.c games/tbs/src/battle/battle/enemy_ai.c games/tbs/include/heart_campaign.h games/tbs/main.ld"
           # Only a change to battle code makes main's motion a different reference.
           if git diff --quiet origin/main HEAD -- games/tbs/src/battle games/tbs/src/battle_anim games/tbs/include/battle $(for f in $hooks; do echo ":!$f"; done); then
             echo "BASELINE=0" >> "$GITHUB_ENV"; exit 0; fi

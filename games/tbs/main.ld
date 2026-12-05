@@ -78,11 +78,15 @@ SECTIONS
         /* Ashfall EN: expanded battle code exceeded the old bank by 0xa0.
            The last successful linker map had 0xf04 bytes of padding after
            rom_main_08. Borrow 0x400 from that padding; keep other editions
-           and the following bank's original start unchanged. */
+           and the following bank's original start unchanged.
+           Pass 398: the battle bank had 0x44 bytes left (the diagnostic
+           battle hooks overran it by 0x48) while rom_main_08 had 0xa68;
+           borrow 0x600 more, leaving about 0x640 in each
+           (tools/ci/bank_headroom.py). */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080c0000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080cae00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080cc800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080c9400 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080c9a00 :
                                                                           0x080c9000);
         INCLUDE "rom_main_08.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080e7000 :
