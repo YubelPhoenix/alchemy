@@ -16,10 +16,19 @@ def required_names(d):
     """Local PNGs this map must carry. A map whose map.s embeds only its own
     palette borrows another map's tile sheets through its gMaps row (Blackmere
     Depot and Home reuse Northroad's); it needs palette.png alone. Any local
-    tile sheet, as a PNG or an incbin, still requires all four."""
+    tile sheet, as a PNG or an incbin, still requires all four, except that a
+    map embedding some of its own sheets needs exactly the PNGs it embeds."""
     asm=d/'map.s'
-    if not asm.is_file() or any((d/n).exists() for n in NAMES[1:]): return NAMES
-    names={Path(p).name for p in re.findall(r'^\s*\.incbin\s+"([^"\n]+)"', asm.read_text(), re.M)}
+    if not asm.is_file(): return NAMES
+    paths=re.findall(r'^\s*\.incbin\s+"([^"\n]+)"', asm.read_text(), re.M)
+    # Only this folder's own graphics count (Pass 355: Ossuary Vault embeds its own tiles_c and borrows the
+    # palette and sheets A, B and D through its gMaps row, so it carries tiles_c.png alone).
+    local={Path(p).name for p in paths if Path(p).parent.name==d.name}
+    wanted=[n for n,b in zip(NAMES,BINARIES) if b in local]
+    stray=[n for n in NAMES[1:] if (d/n).exists() and n not in wanted]
+    if wanted and not stray: return tuple(wanted)
+    if any((d/n).exists() for n in NAMES[1:]): return NAMES   # a sheet PNG nothing embeds: all four, as before
+    names={Path(p).name for p in paths}
     if 'palette.gbapal.lz' in names and not names.intersection(BINARIES[1:]): return NAMES[:1]
     return NAMES
 

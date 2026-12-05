@@ -58,3 +58,21 @@ def test_invalid_rgb555_palette_rejected(tmp_path):
 def test_transparent_palette_rejected(tmp_path):
     fixture(tmp_path); p=tmp_path/'palette.png'; im=Image.open(p); im.save(p,transparency=0)
     assert any('transparent palette' in e for e in g.check_map(tmp_path))
+
+def _partial(tmp_path, keep):
+    d=tmp_path/'map_part'; d.mkdir(); fixture(d)
+    for n in g.NAMES:
+        if n not in keep: (d/n).unlink()
+    (d/'map.s').write_text('.incbin "games/tbs/src/map/map_part/tiles_c.4bpp.mtf"\n'
+                           '.incbin "games/tbs/src/graphics/tileset/set_58/tiles_a.4bpp.mtf"\n')
+    return d
+
+def test_partial_embed_needs_only_its_own_sheet(tmp_path):
+    # Pass 355 Ossuary Vault: its own tiles_c, palette and sheets A/B/D borrowed through gMaps.
+    assert not g.check_map(_partial(tmp_path, {'tiles_c.png'}))
+
+def test_partial_embed_missing_its_png_still_fails(tmp_path):
+    assert any('tiles_c.png' in e for e in g.check_map(_partial(tmp_path, set())))
+
+def test_stray_sheet_png_still_requires_all_four(tmp_path):
+    assert any('palette.png' in e for e in g.check_map(_partial(tmp_path, {'tiles_c.png', 'tiles_b.png'})))
