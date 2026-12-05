@@ -1,4 +1,4 @@
-"""Compile the real rear-pose helper; action poses must not become rear idle."""
+"""Compile the real rear-pose helper: frame 5 only as the back of the slash's frame 4."""
 import subprocess
 import tempfile
 from pathlib import Path
@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HEADER = ROOT / 'games/tbs/src/field/field/ashfall_rear_facing.h'
 
 
-def test_aja_rear_only_for_standing():
+def test_aja_rear_only_on_slash_start():
     code = '''#include <assert.h>
 typedef unsigned int u32;
 typedef int s32;
@@ -18,12 +18,15 @@ int main(void) {
     for (pose = 0; pose < 7; ++pose)
       for (frame = 0; frame < 256; ++frame)
         for (facing = 0; facing < 2; ++facing) {
-          int expected = pose == 1 && facing && frame < (id == 493 ? 34 : 14);
+          int expected = pose == 2 && frame == 4 && facing;
           assert(!!AshfallAjaUseRear(id | 0x3000, frame, facing, pose) == expected);
           assert(AshfallAjaRearFrame(id | 0x3000, frame, facing, pose) == (expected ? 5 : frame));
         }
   assert(AshfallAjaRearFrame(493, 6, 0x81, 3) == 6);
   assert(AshfallAjaRearFrame(493, 2, 0x81, 2) == 2);
+  assert(AshfallAjaRearFrame(493, 4, 0x81, 2) == 5);
+  assert(AshfallAjaRearFrame(493, 0, 0x81, 1) == 0);
+  assert(AshfallAjaRearFrame(493, 10, 0x81, 1) == 10);
   assert(AshfallAjaRearFrame(493, 8, 0x81, 5) == 8);
   assert(AshfallAjaRearFrame(492, 0, 1, 1) == 0);
   return 0;

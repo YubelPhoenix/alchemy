@@ -1,0 +1,269 @@
+{
+ "name": "fab-demo-roundtrip",
+ "rom_note": "needs a ROM built with tools/ashfall_devkit/map_factory/specs/demo_plan.json integrated (FLAG_FAB_DEMO_GIFT_GIVEN 0xaf9). Disposable demonstration content.",
+ "requires_symbols": [
+  "MsgFabDemoGiftOffer",
+  "SceneId_NorthroadFabDemoYard",
+  "SceneId_NorthroadFabDemoCottage"
+ ],
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadFabDemoYard",
+  "entrance": 1,
+  "xz": [
+   168,
+   152
+  ],
+  "flags": [],
+  "diagnostic_notes": "Starts in the generated yard from a patched save; the yard is reachable from nothing else by design (isolated demonstration). Every step after the start is ordinary key input."
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadFabDemoYard",
+    "flags": {
+     "0xaf9": 0
+    }
+   },
+   "label": "arrived in the generated yard, gift not given"
+  },
+  {
+   "shot": "yard-arrival"
+  },
+  {
+   "remember_items": [
+    "0xb4"
+   ]
+  },
+  {
+   "walk_to": [
+    200,
+    180
+   ],
+   "tol": 6,
+   "budget": 40
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "the yard NPC speaks (generated actor and message)"
+  },
+  {
+   "shot": "yard-npc"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   },
+   "label": "yard dialogue closed"
+  },
+  {
+   "walk_to": [
+    168,
+    164
+   ],
+   "tol": 4,
+   "budget": 30
+  },
+  {
+   "walk_to": [
+    168,
+    112
+   ],
+   "tol": 6,
+   "budget": 50,
+   "expect_scene": "SceneId_NorthroadFabDemoCottage"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadFabDemoCottage",
+    "near": [
+     88,
+     200,
+     16
+    ]
+   },
+   "label": "the prefab's door (remapped to exit 1) leads into the generated cottage"
+  },
+  {
+   "shot": "cottage-arrival"
+  },
+  {
+   "walk_to": [
+    152,
+    200
+   ],
+   "tol": 6,
+   "budget": 30
+  },
+  {
+   "walk_to": [
+    152,
+    156
+   ],
+   "tol": 6,
+   "budget": 40
+  },
+  {
+   "press": "UP",
+   "hold": 0.1,
+   "wait": 0.4
+  },
+  {
+   "shot": "facing-cottage-npc"
+  },
+  {
+   "press": "A",
+   "wait": 0.9
+  },
+  {
+   "shot": "offer"
+  },
+  {
+   "until": {
+    "flags": {
+     "0xaf9": 1
+    }
+   },
+   "press": "A",
+   "max": 12,
+   "wait": 0.9,
+   "shots": true
+  },
+  {
+   "press": "A",
+   "wait": 0.9,
+   "times": 3
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xaf9": 1
+    },
+    "item_delta": {
+     "0xb4": 1
+    },
+    "dialogue": "closed"
+   },
+   "label": "yes: exactly one herb granted, flag set"
+  },
+  {
+   "shot": "rewarded"
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "repeat talk started"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xaf9": 1
+    },
+    "item_delta": {
+     "0xb4": 1
+    },
+    "dialogue": "closed"
+   },
+   "label": "repeat talk: no second herb"
+  },
+  {
+   "native_save": {
+    "flags": [
+     "0xaf9"
+    ]
+   }
+  },
+  {
+   "reload": true
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadFabDemoCottage",
+    "flags": {
+     "0xaf9": 1
+    },
+    "item_delta": {
+     "0xb4": 1
+    },
+    "dialogue": "closed"
+   },
+   "label": "after native save + power cycle: reward and flag persisted, no duplicate"
+  },
+  {
+   "shot": "after-reload"
+  },
+  {
+   "walk_to": [
+    152,
+    200
+   ],
+   "tol": 6,
+   "budget": 30
+  },
+  {
+   "walk_to": [
+    88,
+    200
+   ],
+   "tol": 6,
+   "budget": 30
+  },
+  {
+   "walk_to": [
+    88,
+    240
+   ],
+   "tol": 6,
+   "budget": 30,
+   "expect_scene": "SceneId_NorthroadFabDemoYard"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadFabDemoYard",
+    "near": [
+     168,
+     152,
+     16
+    ]
+   },
+   "label": "the cottage doorway (exit 1) returns to the yard door: reciprocal transitions"
+  },
+  {
+   "shot": "back-in-yard"
+  }
+ ]
+}

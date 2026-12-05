@@ -1,146 +1,146 @@
 {
-  "id": "mournhollow",
-  "name": "Mournhollow",
-  "group": "Settlements",
-  "tracker_known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.; Pass385: memorial now asks two evidence-based questions once all four physical clues have been read; wrong conclusions give specific feedback and are retryable, incomplete investigations show missing sources. Existing reconstructed saves skip the new questions. Final native diagnostic correct-answer and repeat test passed with all four clue flags supplied by the initial fixture; long wrong-answer run interrupted after both feedback screenshots. No continuous acquisition or save persistence proved.",
-  "tracker_next": "Natural acquisition of all four records in either order; complete wrong-answer retry and successful reconstruction in one run; Blackmere comparison, workshop reward, Sarah relay and persistence; decay/music/polish.",
-  "purpose": "Abandoned settlement and memorial investigation.",
-  "player_objective": "Find four clues and reconstruct events, then report evidence to the clerk.",
-  "why_the_party_visits": "Optional follow-up to the Forgotten Gaol detention register: discover why deliveries stopped and families left, without assuming their deaths.",
-  "entrances": "Overworld icon at (5482,1902) requires ordinary world actors and Gaol archive read. Exterior entrances 2\u20135 connect the records, cottage, home and provisioner.",
-  "exits": "Exterior exit 1 returns to the world map; each of four interiors returns to its own doorstep.",
-  "required_progression": "Read four independent records in any order; examine memorial and answer two evidence-based questions (retryable); optionally accept Blackmere clerk comparison; report evidence to Sarah in Kalay or Lalivero. Previously reconstructed saves retain completion.",
-  "quest_and_puzzle_dependencies": "Four clue flags, reconstruction flag, clerk comparison flag, separate workshop reward and Sarah report flags. No new gate on the mandatory campaign.",
-  "npc_interactions": "No living residents in Mournhollow itself. Clerk and workshop in Blackmere; Sarah may receive the evidence later.",
-  "encounters": "No dedicated story battle in the five Mournhollow scenes; native random encounter behavior remains to be checked.",
-  "rewards": "Blackmere workshop gives one Smoke Bomb after clerk comparison; inventory-full attempts do not consume the reward.",
-  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
-  "narrative_connections": "Missing families, diverted goods and false ration signatures; destination remains unknown. Evidence connects Gaol, Blackmere and Sarah.",
-  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
-  "architecture_review": "OPEN: Pass379 source render examined alongside all 100 exterior candidate coordinates; many boundary/roof/debris annotations are intentional or inconclusive. Native traversal and detailed art review remain pending. No mass collision edit.",
-  "native_tests": [
-    {
-      "test": "natural arrival-to-completion playthrough, save and reload",
-      "kind": "natural",
-      "status": "pending",
-      "evidence": ""
-    },
-    {
-      "test": "Pass378 registered map resources and static graphics scan",
-      "kind": "static",
-      "status": "passed",
-      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
-    },
-    {
-      "test": "Pass385 reconstruction and repeat with four clues in diagnostic starting save",
-      "kind": "diagnostic",
-      "status": "passed",
-      "evidence": "pass385-evidence/mournhollow-reconstruction-success/report.json; 19 steps, exact final ROM; no natural acquisition"
-    },
-    {
-      "test": "Pass385 both wrong conclusions, retry and completion in one run",
-      "kind": "diagnostic",
-      "status": "pending",
-      "evidence": "pass385-evidence/mournhollow-reconstruction-retry/report.json interrupted at step 20; both feedback screens captured, no complete assertion"
-    }
-  ],
-  "visual_findings": [
-    {
-      "finding": "location-specific visual review not yet done",
-      "status": "open",
-      "evidence": ""
-    },
-    {
-      "finding": "Collision review: 132 probable and 55 heuristic candidates on 5 map rows. Inspect exact art and native movement before editing.",
-      "status": "open",
-      "evidence": "collision-original.json"
-    },
-    {
-      "finding": "Pass379 exterior source visual overlay inspected; roof, tree and map-edge warnings are not sufficient to establish actual collision defects. Confirm routes in mGBA before editing.",
-      "status": "open",
-      "evidence": "Pass379 evidence/mournhollow-source.png and mournhollow-candidates.png"
-    }
-  ],
-  "map_inventory": [
-    {
-      "row": 225,
-      "label": "Field_EditorMournhollow",
-      "scenes": [
-        "Mournhollow"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_editor_mournhollow/map.s"
-    },
-    {
-      "row": 226,
-      "label": "Field_EditorMournhollowRecords",
-      "scenes": [
-        "MournhollowRecords"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_editor_mournhollowrecords/map.s"
-    },
-    {
-      "row": 227,
-      "label": "Field_EditorMournhollowCottage",
-      "scenes": [
-        "MournhollowCottage"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_editor_mournhollowcottage/map.s"
-    },
-    {
-      "row": 228,
-      "label": "Field_EditorMournhollowHome",
-      "scenes": [
-        "MournhollowHome"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_editor_mournhollowhome/map.s"
-    },
-    {
-      "row": 229,
-      "label": "Field_EditorMournhollowProvisioner",
-      "scenes": [
-        "MournhollowProvisioner"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_editor_mournhollowprovisioner/map.s"
-    }
-  ],
-  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
-  "collision_audit": {
-    "scope": "Static terrain/art heuristics; no native collision acceptance",
-    "maps_checked": 5,
-    "probable_candidates": 132,
-    "heuristic_candidates": 55,
-    "report": "collision-original.json",
-    "priority_maps": [
-      {
-        "row": 225,
-        "label": "Field_EditorMournhollow",
-        "probable": 69
-      },
-      {
-        "row": 229,
-        "label": "Field_EditorMournhollowProvisioner",
-        "probable": 24
-      },
-      {
-        "row": 228,
-        "label": "Field_EditorMournhollowHome",
-        "probable": 20
-      },
-      {
-        "row": 226,
-        "label": "Field_EditorMournhollowRecords",
-        "probable": 14
-      },
-      {
-        "row": 227,
-        "label": "Field_EditorMournhollowCottage",
-        "probable": 5
-      }
-    ]
+ "id": "mournhollow",
+ "name": "Mournhollow",
+ "group": "Settlements",
+ "tracker_known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.; Pass385: memorial now asks two evidence-based questions once all four physical clues have been read; wrong conclusions give specific feedback and are retryable, incomplete investigations show missing sources. Existing reconstructed saves skip the new questions. Final native diagnostic correct-answer and repeat test passed with all four clue flags supplied by the initial fixture; long wrong-answer run interrupted after both feedback screenshots. No continuous acquisition or save persistence proved.",
+ "tracker_next": "Natural acquisition of all four records in either order; complete wrong-answer retry and successful reconstruction in one run; Blackmere comparison, workshop reward, Sarah relay and persistence; decay/music/polish.",
+ "purpose": "Abandoned settlement and memorial investigation.",
+ "player_objective": "Find four clues and reconstruct events, then report evidence to the clerk.",
+ "why_the_party_visits": "Optional follow-up to the Forgotten Gaol detention register: discover why deliveries stopped and families left, without assuming their deaths.",
+ "entrances": "Overworld icon at (5482,1902) requires ordinary world actors and Gaol archive read. Exterior entrances 2–5 connect the records, cottage, home and provisioner.",
+ "exits": "Exterior exit 1 returns to the world map; each of four interiors returns to its own doorstep.",
+ "required_progression": "Read four independent records in any order; examine memorial and answer two evidence-based questions (retryable); optionally accept Blackmere clerk comparison; report evidence to Sarah in Kalay or Lalivero. Previously reconstructed saves retain completion.",
+ "quest_and_puzzle_dependencies": "Four clue flags, reconstruction flag, clerk comparison flag, separate workshop reward and Sarah report flags. No new gate on the mandatory campaign.",
+ "npc_interactions": "No living residents in Mournhollow itself. Clerk and workshop in Blackmere; Sarah may receive the evidence later.",
+ "encounters": "No dedicated story battle in the five Mournhollow scenes; native random encounter behavior remains to be checked.",
+ "rewards": "Blackmere workshop gives one Smoke Bomb after clerk comparison; inventory-full attempts do not consume the reward.",
+ "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+ "narrative_connections": "Missing families, diverted goods and false ration signatures; destination remains unknown. Evidence connects Gaol, Blackmere and Sarah.",
+ "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+ "architecture_review": "OPEN: Pass379 source render examined alongside all 100 exterior candidate coordinates; many boundary/roof/debris annotations are intentional or inconclusive. Native traversal and detailed art review remain pending. No mass collision edit.",
+ "native_tests": [
+  {
+   "test": "natural arrival-to-completion playthrough, save and reload",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": ""
+  },
+  {
+   "test": "Pass378 registered map resources and static graphics scan",
+   "kind": "static",
+   "status": "passed",
+   "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+  },
+  {
+   "test": "Pass385 reconstruction and repeat with four clues in diagnostic starting save",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "pass385-evidence/mournhollow-reconstruction-success/report.json; 19 steps, exact final ROM; no natural acquisition"
+  },
+  {
+   "test": "Pass385 both wrong conclusions, retry and completion in one run",
+   "kind": "diagnostic",
+   "status": "pending",
+   "evidence": "pass385-evidence/mournhollow-reconstruction-retry/report.json interrupted at step 20; both feedback screens captured, no complete assertion"
   }
+ ],
+ "visual_findings": [
+  {
+   "finding": "location-specific visual review not yet done",
+   "status": "open",
+   "evidence": ""
+  },
+  {
+   "finding": "Collision review: 132 probable and 55 heuristic candidates on 5 map rows. Inspect exact art and native movement before editing.",
+   "status": "open",
+   "evidence": "collision-original.json"
+  },
+  {
+   "finding": "Pass379 exterior source visual overlay inspected; roof, tree and map-edge warnings are not sufficient to establish actual collision defects. Confirm routes in mGBA before editing.",
+   "status": "open",
+   "evidence": "Pass379 evidence/mournhollow-source.png and mournhollow-candidates.png"
+  }
+ ],
+ "map_inventory": [
+  {
+   "row": 225,
+   "label": "Field_EditorMournhollow",
+   "scenes": [
+    "Mournhollow"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_editor_mournhollow/map.s"
+  },
+  {
+   "row": 226,
+   "label": "Field_EditorMournhollowRecords",
+   "scenes": [
+    "MournhollowRecords"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_editor_mournhollowrecords/map.s"
+  },
+  {
+   "row": 227,
+   "label": "Field_EditorMournhollowCottage",
+   "scenes": [
+    "MournhollowCottage"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_editor_mournhollowcottage/map.s"
+  },
+  {
+   "row": 228,
+   "label": "Field_EditorMournhollowHome",
+   "scenes": [
+    "MournhollowHome"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_editor_mournhollowhome/map.s"
+  },
+  {
+   "row": 229,
+   "label": "Field_EditorMournhollowProvisioner",
+   "scenes": [
+    "MournhollowProvisioner"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_editor_mournhollowprovisioner/map.s"
+  }
+ ],
+ "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+ "collision_audit": {
+  "scope": "Static terrain/art heuristics; no native collision acceptance",
+  "maps_checked": 5,
+  "probable_candidates": 132,
+  "heuristic_candidates": 55,
+  "report": "collision-original.json",
+  "priority_maps": [
+   {
+    "row": 225,
+    "label": "Field_EditorMournhollow",
+    "probable": 69
+   },
+   {
+    "row": 229,
+    "label": "Field_EditorMournhollowProvisioner",
+    "probable": 24
+   },
+   {
+    "row": 228,
+    "label": "Field_EditorMournhollowHome",
+    "probable": 20
+   },
+   {
+    "row": 226,
+    "label": "Field_EditorMournhollowRecords",
+    "probable": 14
+   },
+   {
+    "row": 227,
+    "label": "Field_EditorMournhollowCottage",
+    "probable": 5
+   }
+  ]
+ }
 }

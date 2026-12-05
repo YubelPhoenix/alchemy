@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Fight a campaign battle from the field, through its real event, and check
+what the game records afterwards.
+
+    python3 field_battle.py CASE --rom R --elf E --appdir squashfs-root \
+        --fixture-dir DIR --out runs/CASE
+
+Each CASE (CASES below) names a diagnostic fixture save, how the battle is
+entered from the field, the strategy (fight or flee) and what must hold once
+the party is back on the field: gSaveBlock.sequenceResult (defeated count, -1
+defeat, 999 fled), the scene and entrance, and the completion flags.
+
+The fixture is never modified: a copy is restamped for this ROM (the runner's
+rom_build_stamp, stamp_diagnostic_buffer and Sav.store), as GPT's runner does
+for diagnostic starts. Battle memory is read only after the battle has closed
+and the field is back, so a stale sequenceResult cannot pass. Evidence class:
+DIAGNOSTIC NATIVE GAMEPLAY (diagnostic start, ordinary key inputs).
+"""
+import argparse, json, struct, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import save_patch as sp  # noqa: E402
+from qt_driver import Session  # noqa: E402
+from battle_controller import BattleReader, symbols, menu_up, choose, SEQUENCE_RESULT  # noqa: E402
+
+BATTLE_SCENE = 0x1fe
+BOOT = ['START', 'START'] + ['A'] * 32
+
+CASES = {
+    'goma-victory': dict(
+        fixture='goma-bridge-early.sav', scene='SceneId_GomaCaveBridge',
+        entry=[('DOWN', 0.4, 1.1), ('A', 0.35, 1.5), ('A', 0.35, 1.5), ('A', 0.35, 1.5)],
+        strategy='fight', expect=dict(sequence_result=3, scene='SceneId_GomaCaveBridge', entrance=97,
+                                      flags={0xaab: 0, 0xaad: 1, 0xaac: 0})),
+    'goma-flee': dict(
+        fixture='goma-bridge-early.sav', scene='SceneId_GomaCaveBridge',
+        entry=[('DOWN', 0.4, 1.1), ('A', 0.35, 1.5), ('A', 0.35, 1.5), ('A', 0.35, 1.5)],
+        # A scripted battle refuses Run ("This is no time to be running away!"):
+        # the battle must go on, then end as a normal victory.
+        strategy='flee', expect=dict(sequence_result=3, scene='SceneId_GomaCaveBridge', entrance=97,
+                                     flee_refused=True, flags={0xaab: 0, 0xaad: 1, 0xaac: 0})),
+    'goma-psynergy-djinn-item': dict(
+        fixture='goma-bridge-early.sav', scene='SceneId_GomaCaveBridge',
+        entry=[('DOWN', 0.4, 1.1), ('A', 0.35, 1.5), ('A', 0.35, 1.5), ('A', 0.35, 1.5)],
+        strategy='plan', plan=['psy:0', 'djinn:0', 'item:0'],
+        expect=dict(sequence_result=3, scene='SceneId_GomaCaveBridge', entrance=97,
+                    flags={0xaab: 0, 0xaad: 1, 0xaac: 0})),
+    'altin-flood-victory': dict(
+        fixture='altin-flood-four-party.sav', scene='SceneId_AltinPeakThirdWaterBeast',
+        entry=[('DOWN', 0.15, 0.4), ('A', 0.25, 1.4), ('A', 0.25, 1.2), ('A', 0.25, 1.2)],
+        strategy='fight', expect=dict(sequence_result=2, scene='SceneId_AltinPeakThirdWaterBeast',
+                                      entrance=99, flags={0x907: 1})),
+    'altin-flood-defeat': dict(
+        fixture='altin-flood-low-level.sav', scene='SceneId_AltinPeakThirdWaterBeast',
+        entry=[('DOWN', 0.15, 0.4), ('A', 0.25, 1.4), ('A', 0.25, 1.2), ('A', 0.25, 1.2)],
+        strategy='fight', expect=dict(sequence_result=-1, flags={0x907: 0})),
+    # Pass 352 fixtures: walk north to Tret, talk, accept (Yes is the default).
+    'tret-roots-victory': dict(
+        fixture='tret-root-defense.sav', scene='SceneId_KolimaForestTree',
+        entry=[('UP', 0.7, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=3, scene='SceneId_KolimaForestTree', entrance=3,
+                                      flags={0xabc: 0, 0xabf: 0, 0xabd: 1, 0xabe: 1, 0x845: 0})),
+    # Walk north to the Lifting Gem chest and examine it.
+    'altin-remnants-victory': dict(
+        fixture='altin-remnants.sav', scene='SceneId_AltinPeakHydrosStatue',
+        entry=[('UP', 0.7, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=2, scene='SceneId_AltinPeakHydrosStatue', entrance=97,
+                                      flags={0xa9b: 0, 0xa9c: 0, 0xa9d: 1, 0xf08: 0})),
+    # Pass 359 fixtures (GPT): entries and expectations from their manifest.
+    'tret-strong-victory': dict(
+        fixture='tret-root-defense-strong.sav', scene='SceneId_KolimaForestTree',
+        entry=[('UP', 0.7, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=3, scene='SceneId_KolimaForestTree', entrance=3,
+                                      flags={0xabc: 0, 0xabf: 0, 0xabd: 1, 0xabe: 1, 0x845: 0})),
+    'tret-control-victory': dict(
+        fixture='tret-root-defense-control.sav', scene='SceneId_KolimaForestTree',
+        entry=[('UP', 0.7, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=3, scene='SceneId_KolimaForestTree', entrance=3,
+                                      flags={0xabc: 0, 0xabf: 0, 0xabd: 1, 0xabe: 1, 0x845: 0})),
+    'fuchin-ape-victory': dict(
+        fixture='fuchin-ape.sav', scene='SceneId_FuchinTempleGrounds',
+        entry=[('UP', 0.55, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=1, scene='SceneId_FuchinTempleGrounds', entrance=6,
+                                      flags={0xa66: 0, 0xa67: 1})),
+    'lamakan-guard-victory': dict(
+        fixture='lamakan-trail-guard.sav', scene='SceneId_LamakanDesertCave',
+        entry=[('UP', 0.25, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=2, scene='SceneId_LamakanDesertCave', entrance=97,
+                                      flags={0xaa7: 0, 0xaa8: 0, 0xa9a: 0})),
+    'survey-alcove-victory': dict(
+        fixture='survey-alcove.sav', scene='SceneId_SurveyCavernAncient',
+        entry=[('LEFT', 0.45, 0.6), ('A', 0.25, 1.4)],
+        strategy='fight', expect=dict(sequence_result=3, scene='SceneId_SurveyCavernAncient', entrance=3,
+                                      flags={0xab9: 0, 0xaba: 1, 0xabb: 0, 0xac5: 0})),
+    'ossuary-guardian-victory': dict(
+        fixture='ossuary-guardian.sav', scene='SceneId_OssuaryVault',
+        entry=[('LEFT', 0.16, 0.8), ('A', 0.18, 1.2)],
+        strategy='fight', expect=dict(sequence_result=3, scene='SceneId_OssuaryVault', entrance=2,
+                                      flags={0xad7: 0, 0xad8: 1, 0xad9: 0, 0xad2: 0})),
+}
+
+
+def restamped_copy(fixture, rom, sym, out):
+    sav = sp.Sav(fixture.read_bytes()); buf = sav.buffer(0)
+    stamp = sp.rom_build_stamp(rom.read_bytes(), sym['Resource_BuildStamp'])
+    previous = sp.stamp_diagnostic_buffer(buf, stamp); sav.store(0, buf)
+    out.write_bytes(sav.d)
+    return dict(previous=hex(previous), target=hex(stamp))
+
+
+class Field:
+    def __init__(self, gdb, sym):
+        self.g, self.sym = gdb, sym
+
+    def save_s16(self, off):
+        return struct.unpack('<h', self.g.read(self.sym['gSaveBlock'] + off, 2))[0]
+
+    def scene(self): return self.save_s16(448) & 0xffff
+    def entrance(self): return self.save_s16(450)
+    def sequence_result(self): return self.save_s16(SEQUENCE_RESULT)
+
+    def flag(self, n):
+        b = self.g.read(self.sym['gGameFlagBytes'] + ((n & 0xfff) >> 3), 1)[0]
+        return (b >> (n & 7)) & 1
+
+
+def run(case, a):
+    spec = CASES[case]; out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    sym = symbols(a.elf); rom = Path(a.rom)
+    rep = dict(case=case, evidence='diagnostic native gameplay (diagnostic fixture start, ordinary keys)',
+               fixture=spec['fixture'], strategy=spec['strategy'], expect=spec['expect'])
+    save = out / 'diagnostic.sav'
+    rep['stamp'] = restamped_copy(Path(a.fixture_dir) / spec['fixture'], rom, sym, save)
+    s = Session(Path(a.appdir), rom, out / 'session', gdb=True, isolate=False, gdb_port=2345, save=save).start()
+    try:
+        # With its GDB stub on, mGBA waits for a debugger before running:
+        # attach and resume first, then boot.
+        time.sleep(3)
+        g = s.gdb(); g.resume(); f = Field(g, sym); reader = BattleReader(g, sym)
+        time.sleep(2)
+        want_scene = sym[spec['scene']]
+        # Press through the title and file screen only until the save's scene
+        # is running; a stray A in the field would talk, examine or open the
+        # menu. Then B closes anything that did open.
+        for k in BOOT:
+            g.halt(); sc = f.scene(); g.resume()
+            if sc == want_scene: break
+            s.press(k, 0.4, 0.18)
+        time.sleep(3)
+        for _ in range(4): s.press('B', 0.5, 0.12)
+        time.sleep(1)
+        g.halt(); rep['field_start'] = dict(scene=f.scene(), entrance=f.entrance(), stale_result=f.sequence_result()); g.resume()
+        s.frame(out / 'field-start.png')
+        if rep['field_start']['scene'] != want_scene:
+            rep['error'] = f'not in {spec["scene"]} after boot'; return rep
+        for key, hold, wait in spec['entry']:
+            s.press(key, wait, hold)
+            g.halt(); sc = f.scene(); g.resume()
+            if sc == BATTLE_SCENE: break
+        t0 = time.time()
+        while time.time() - t0 < 20:
+            g.halt(); sc = f.scene(); g.resume()
+            if sc == BATTLE_SCENE: break
+            s.press('A', 1.0)
+        else:
+            rep['error'] = 'battle did not start'; s.frame(out / 'no-battle.png'); return rep
+        time.sleep(3); first = reader.snapshot(); s.frame(out / 'battle.png')
+        rep['battle'] = dict(formation=first.get('formation'), enemies=[e['hp'] for e in first.get('enemies', [])],
+                             party=[p['hp'] for p in first.get('party', [])])
+        # Fight or flee until the scene is no longer the battle.
+        t0 = time.time(); fled_tries = 0; at_fight_menu = True; member = 0; chosen = []
+        while time.time() - t0 < a.max_seconds:
+            g.halt(); sc = f.scene(); g.resume()
+            if sc != BATTLE_SCENE: break
+            if menu_up(s):
+                if spec['strategy'] == 'flee' and fled_tries < 2 and at_fight_menu:
+                    # Run is the icon after Fight on the round's first menu.
+                    s.press('RIGHT', 0.4); s.press('A', 3.0); fled_tries += 1
+                    s.frame(out / f'flee-{fled_tries}.png')
+                    for _ in range(3): s.press('A', 0.8)   # clear the refusal
+                elif at_fight_menu:
+                    s.press('A', 1.0); at_fight_menu = False; member = 0   # Fight
+                elif spec['strategy'] == 'plan':
+                    plan = spec['plan']; chosen.append(choose(s, plan[member % len(plan)])); member += 1
+                else:
+                    s.press('A', 0.45)
+            else:
+                at_fight_menu = True; member = 0          # the round plays; next menu is Fight
+                s.press('A', 0.9)
+        else:
+            rep['error'] = 'battle did not end'; s.frame(out / 'stuck.png'); return rep
+        rep['flee_attempts'] = fled_tries if spec['strategy'] == 'flee' else None
+        if spec['strategy'] == 'plan': rep['commands_chosen'] = chosen
+        # Back on the field: let return events run with no input, then read.
+        time.sleep(6); s.frame(out / 'after.png')
+        g.halt()
+        try:
+            rep['after'] = dict(scene=f.scene(), entrance=f.entrance(), sequence_result=f.sequence_result(),
+                                flags={hex(n): f.flag(n) for n in spec['expect']['flags']})
+        finally:
+            g.resume()
+    finally:
+        s.stop()
+    e, aft = spec['expect'], rep['after']
+    checks = dict(sequence_result=aft['sequence_result'] == e['sequence_result'],
+                  flags=all(aft['flags'][hex(n)] == v for n, v in e['flags'].items()))
+    if 'scene' in e: checks['scene'] = aft['scene'] == sym[e['scene']]
+    if 'entrance' in e: checks['entrance'] = aft['entrance'] == e['entrance']
+    if e.get('flee_refused'): checks['flee_refused'] = rep.get('flee_attempts', 0) >= 1
+    rep['checks'] = checks; rep['passed'] = all(checks.values())
+    return rep
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('case', choices=sorted(CASES)); ap.add_argument('--rom', required=True)
+    ap.add_argument('--elf', required=True); ap.add_argument('--appdir', required=True)
+    ap.add_argument('--fixture-dir', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--max-seconds', type=int, default=300)
+    a = ap.parse_args()
+    rep = run(a.case, a)
+    rep.setdefault('passed', False)
+    (Path(a.out) / 'report.json').write_text(json.dumps(rep, indent=1))
+    print(json.dumps({k: rep.get(k) for k in ('case', 'battle', 'after', 'checks', 'passed', 'error')}))
+    return 0 if rep['passed'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

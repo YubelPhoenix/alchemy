@@ -1,0 +1,106 @@
+name: Ashfall — Battle Motion Capture (mGBA, frame-stepped)
+
+# Builds the release ROM (checked to contain no diagnostic code) and
+# diagnostic ROMs (-DASHFALL_DIAG_BATTLE) that fight formation 392 (Aja) and
+# 393 (the campaign Heart, the motion reference) with a four-member party
+# that Defends, then steps mGBA 0.10.5 one frame at a time through each enemy
+# action. When the branch changes battle code beyond the diagnostic hooks, a
+# baseline built from origin/main plus the same hooks is captured too.
+# Commits GIFs, numbered contact sheets and frame traces to
+# evidence/<branch>. Never runs on main and never publishes a ROM or patch.
+on:
+  push:
+    branches: ['dev/*-motion*', 'dev/*-integration']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          submodules: false
+          fetch-depth: 0
+      - run: git submodule update --init --recursive -- alchemy-gcc
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch rsync binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil xvfb libxtst6 libx11-6 libgl1 libegl1 libfuse2 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxcb-randr0 libxcb-render-util0 libxcb-image0 cmake zlib1g-dev
+      - name: Fetch GNU sources with mirror fallback
+        # ftp.gnu.org alone has stalled whole runs. Fill in the two archives the
+        # bootstrap downloads, checked against the SHA-256 the build pins.
+        run: |
+          fetch() {  # path sha256 gnu-path
+            mkdir -p "$(dirname "$1")"
+            for m in https://ftp.gnu.org/gnu https://ftpmirror.gnu.org/gnu https://mirrors.kernel.org/gnu https://mirror.csclub.uwaterloo.ca/gnu; do
+              curl -fsSL --connect-timeout 20 --max-time 300 --retry 2 -o "$1.part" "$m/$3" &&
+                echo "$2  $1.part" | sha256sum -c - && mv "$1.part" "$1" && return 0
+            done
+            return 1
+          }
+          fetch alchemy-gcc/arm/sources/gcc-2.95.2.tar.gz "$(sed -n 's/^SHA256 := //p' alchemy-gcc/arm/Makefile)" gcc/gcc-2.95.2.tar.gz
+          fetch tools/out/toolchain/binutils-2.10.tar.gz "$(sed -n 's/^GAS_SHA256 := //p' Makefile)" binutils/binutils-2.10.tar.gz
+      - name: Build the release ROM
+        run: |
+          make bootstrap CARGO=false
+          make -j2 tbs-en CARGO=false
+          mkdir -p evidence && sha256sum out/tbs-en/tbs-en.gba | tee evidence/release.sha256
+          echo "commit $GITHUB_SHA tree $(git rev-parse HEAD^{tree})" > evidence/source.txt
+          # The release image must not carry the diagnostic launcher.
+          if arm-none-eabi-nm out/tbs-en/tbs-en.elf | grep -q DebugBattle_RunAshfallDiagnostic; then
+            echo "diagnostic code in the release ROM"; exit 1; fi
+      - name: Fetch mGBA 0.10.5
+        run: |
+          curl -fsSL -o mgba.appimage https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-x64.appimage
+          sha256sum mgba.appimage | tee evidence/mgba.sha256
+          chmod +x mgba.appimage && ./mgba.appimage --appimage-extract >/dev/null
+      - name: Prepare the baseline (origin/main plus the diagnostic hooks)
+        run: |
+          hooks="games/tbs/src/battle/battle/debug.c games/tbs/src/runtime/runtime/system.c games/tbs/src/battle/battle/enemy_ai.c"
+          # Only a change to battle code makes main's motion a different reference.
+          if git diff --quiet origin/main HEAD -- games/tbs/src/battle games/tbs/src/battle_anim games/tbs/include/battle $(for f in $hooks; do echo ":!$f"; done); then
+            echo "BASELINE=0" >> "$GITHUB_ENV"; exit 0; fi
+          echo "BASELINE=1" >> "$GITHUB_ENV"
+          # A copy of this checkout (with its bootstrap tools) with every game
+          # change but the hooks reversed back to origin/main.
+          rsync -a --exclude /out ./ "$RUNNER_TEMP/base/"
+          git diff --binary HEAD origin/main -- games/ $(for f in $hooks; do echo ":!$f"; done) | (cd "$RUNNER_TEMP/base" && git apply)
+          echo "baseline $(git rev-parse origin/main) plus the diagnostic hooks" >> evidence/source.txt
+      - name: Build the headless emulator host (libmgba 0.10.5)
+        run: make -C tools/ashfall_devkit/runner/headless
+      - name: Capture
+        run: |
+          set +e
+          failed=
+          flags='-O2 -mthumb -mthumb-interwork -nostdinc -fcall-used-r4 -DASHFALL_DIAG_BATTLE=1'
+          capture() {  # tree label formation rounds
+            rsync -a --exclude /out "$1/" "$RUNNER_TEMP/b-$2/"
+            (cd "$RUNNER_TEMP/b-$2" && make -j2 tbs-en CARGO=false CFLAGS_tbs="$flags -DASHFALL_DIAG_ENCOUNTER=$3" >/dev/null) || { echo "$2 build failed" >> evidence/summary.txt; failed=1; return; }
+            sha256sum "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.gba" >> evidence/diag.sha256
+            timeout 10m python3 tools/qa/battle_motion_capture.py --rom "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.gba" \
+              --elf "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.elf" --backend headless --out "evidence/$2" --rounds $4 --label $2 \
+              > "evidence/$2.log" 2>&1
+            code=$?
+            echo "$2 capture exit $code" >> evidence/summary.txt
+            [ $code = 0 ] || failed=1
+          }
+          capture . heart-reference 393 2
+          capture . aja 392 8
+          if [ "$BASELINE" = 1 ]; then capture "$RUNNER_TEMP/base" aja-baseline-main 392 8; fi
+          find evidence -path '*/session/*' ! -name mgba.log -type f -delete
+          # Collecting evidence is not passing it: the verdict judges the motion.
+          python3 tools/qa/battle_motion_verdict.py evidence; verdict=$?
+          echo "verdict exit $verdict" >> evidence/summary.txt
+          python3 tools/qa/evidence_summary.py evidence --title 'Battle motion verification'
+      - name: Commit evidence
+        if: always()
+        run: |
+          branch="evidence/${GITHUB_REF_NAME}"
+          git config user.name "ashfall-ci"; git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan "$branch"; git rm -rq --cached . && git add -f evidence
+          git commit -qm "Battle motion capture for $GITHUB_SHA"; git push -f origin "$branch"

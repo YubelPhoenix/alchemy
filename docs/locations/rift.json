@@ -1,177 +1,177 @@
 {
-  "id": "rift",
-  "name": "Umbral Rift",
-  "group": "Dungeons",
-  "tracker_known": "Established multiple rooms and protected Heart/??? scenes; Pass384: new callback only for actual affirmative Venus disclosure. No other changes to rooms, anchor or optional ritual. Host branch verified.",
-  "tracker_next": "Full native route, anchor and optional ritual, no premature resolution; Verify native callback and full Rift route, anchor and optional ritual, no premature resolution.",
-  "purpose": "Established optional ritual/anchor and protected Heart/??? narrative.",
-  "player_objective": "Explore existing rooms and investigate anchors/ritual; complete route pending.",
-  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
-  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
-  "exits": "OPEN: not yet recorded; fill from the location source and design review",
-  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
-  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
-  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
-  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
-  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
-  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
-  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
-  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
-  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
-  "native_tests": [
-    {
-      "test": "natural arrival-to-completion playthrough, save and reload",
-      "kind": "natural",
-      "status": "pending",
-      "evidence": ""
-    },
-    {
-      "test": "Pass378 registered map resources and static graphics scan",
-      "kind": "static",
-      "status": "passed",
-      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
-    },
-    {
-      "test": "Pass384 voluntary disclosure callback at Rift",
-      "kind": "diagnostic",
-      "status": "pending",
-      "evidence": "Host branch test only; native pending."
-    }
-  ],
-  "visual_findings": [
-    {
-      "finding": "location-specific visual review not yet done",
-      "status": "open",
-      "evidence": ""
-    },
-    {
-      "finding": "Collision review: 157 probable and 147 heuristic candidates on 8 map rows. Inspect exact art and native movement before editing.",
-      "status": "open",
-      "evidence": "collision-original.json"
-    }
-  ],
-  "map_inventory": [
-    {
-      "row": 186,
-      "label": "Field_Map180",
-      "scenes": [
-        "UmbralThrone"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_180/map.s"
-    },
-    {
-      "row": 187,
-      "label": "Field_Map181",
-      "scenes": [
-        "UmbralFountain"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_181/map.s"
-    },
-    {
-      "row": 188,
-      "label": "Field_Map182",
-      "scenes": [
-        "UmbralMaze"
-      ],
-      "graphics_candidates": 56,
-      "source": "games/tbs/src/map/map_182/map.s"
-    },
-    {
-      "row": 189,
-      "label": "Field_Map183",
-      "scenes": [
-        "UmbralMemory"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_183/map.s"
-    },
-    {
-      "row": 190,
-      "label": "Field_Map184",
-      "scenes": [
-        "UmbralCauseway"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_184/map.s"
-    },
-    {
-      "row": 191,
-      "label": "Field_Map190",
-      "scenes": [
-        "UmbralBeacon"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_190/map.s"
-    },
-    {
-      "row": 192,
-      "label": "Field_Map191",
-      "scenes": [
-        "UmbralCrossbone"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_191/map.s"
-    },
-    {
-      "row": 193,
-      "label": "Field_Map192",
-      "scenes": [
-        "UmbralRitual"
-      ],
-      "graphics_candidates": 0,
-      "source": "games/tbs/src/map/map_192/map.s"
-    }
-  ],
-  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
-  "collision_audit": {
-    "scope": "Static terrain/art heuristics; no native collision acceptance",
-    "maps_checked": 8,
-    "probable_candidates": 157,
-    "heuristic_candidates": 147,
-    "report": "collision-original.json",
-    "priority_maps": [
-      {
-        "row": 191,
-        "label": "Field_Map190",
-        "probable": 40
-      },
-      {
-        "row": 190,
-        "label": "Field_Map184",
-        "probable": 27
-      },
-      {
-        "row": 186,
-        "label": "Field_Map180",
-        "probable": 26
-      },
-      {
-        "row": 192,
-        "label": "Field_Map191",
-        "probable": 22
-      },
-      {
-        "row": 187,
-        "label": "Field_Map181",
-        "probable": 21
-      },
-      {
-        "row": 189,
-        "label": "Field_Map183",
-        "probable": 18
-      },
-      {
-        "row": 193,
-        "label": "Field_Map192",
-        "probable": 3
-      },
-      {
-        "row": 188,
-        "label": "Field_Map182",
-        "probable": 0
-      }
-    ]
+ "id": "rift",
+ "name": "Umbral Rift",
+ "group": "Dungeons",
+ "tracker_known": "Established multiple rooms and protected Heart/??? scenes; Pass384: new callback only for actual affirmative Venus disclosure. No other changes to rooms, anchor or optional ritual. Host branch verified.",
+ "tracker_next": "Full native route, anchor and optional ritual, no premature resolution; Verify native callback and full Rift route, anchor and optional ritual, no premature resolution.",
+ "purpose": "Established optional ritual/anchor and protected Heart/??? narrative.",
+ "player_objective": "Explore existing rooms and investigate anchors/ritual; complete route pending.",
+ "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+ "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+ "exits": "OPEN: not yet recorded; fill from the location source and design review",
+ "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+ "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+ "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+ "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+ "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+ "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+ "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+ "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+ "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+ "native_tests": [
+  {
+   "test": "natural arrival-to-completion playthrough, save and reload",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": ""
+  },
+  {
+   "test": "Pass378 registered map resources and static graphics scan",
+   "kind": "static",
+   "status": "passed",
+   "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+  },
+  {
+   "test": "Pass384 voluntary disclosure callback at Rift",
+   "kind": "diagnostic",
+   "status": "pending",
+   "evidence": "Host branch test only; native pending."
   }
+ ],
+ "visual_findings": [
+  {
+   "finding": "location-specific visual review not yet done",
+   "status": "open",
+   "evidence": ""
+  },
+  {
+   "finding": "Collision review: 157 probable and 147 heuristic candidates on 8 map rows. Inspect exact art and native movement before editing.",
+   "status": "open",
+   "evidence": "collision-original.json"
+  }
+ ],
+ "map_inventory": [
+  {
+   "row": 186,
+   "label": "Field_Map180",
+   "scenes": [
+    "UmbralThrone"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_180/map.s"
+  },
+  {
+   "row": 187,
+   "label": "Field_Map181",
+   "scenes": [
+    "UmbralFountain"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_181/map.s"
+  },
+  {
+   "row": 188,
+   "label": "Field_Map182",
+   "scenes": [
+    "UmbralMaze"
+   ],
+   "graphics_candidates": 56,
+   "source": "games/tbs/src/map/map_182/map.s"
+  },
+  {
+   "row": 189,
+   "label": "Field_Map183",
+   "scenes": [
+    "UmbralMemory"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_183/map.s"
+  },
+  {
+   "row": 190,
+   "label": "Field_Map184",
+   "scenes": [
+    "UmbralCauseway"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_184/map.s"
+  },
+  {
+   "row": 191,
+   "label": "Field_Map190",
+   "scenes": [
+    "UmbralBeacon"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_190/map.s"
+  },
+  {
+   "row": 192,
+   "label": "Field_Map191",
+   "scenes": [
+    "UmbralCrossbone"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_191/map.s"
+  },
+  {
+   "row": 193,
+   "label": "Field_Map192",
+   "scenes": [
+    "UmbralRitual"
+   ],
+   "graphics_candidates": 0,
+   "source": "games/tbs/src/map/map_192/map.s"
+  }
+ ],
+ "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+ "collision_audit": {
+  "scope": "Static terrain/art heuristics; no native collision acceptance",
+  "maps_checked": 8,
+  "probable_candidates": 157,
+  "heuristic_candidates": 147,
+  "report": "collision-original.json",
+  "priority_maps": [
+   {
+    "row": 191,
+    "label": "Field_Map190",
+    "probable": 40
+   },
+   {
+    "row": 190,
+    "label": "Field_Map184",
+    "probable": 27
+   },
+   {
+    "row": 186,
+    "label": "Field_Map180",
+    "probable": 26
+   },
+   {
+    "row": 192,
+    "label": "Field_Map191",
+    "probable": 22
+   },
+   {
+    "row": 187,
+    "label": "Field_Map181",
+    "probable": 21
+   },
+   {
+    "row": 189,
+    "label": "Field_Map183",
+    "probable": 18
+   },
+   {
+    "row": 193,
+    "label": "Field_Map192",
+    "probable": 3
+   },
+   {
+    "row": 188,
+    "label": "Field_Map182",
+    "probable": 0
+   }
+  ]
+ }
 }

@@ -41,6 +41,13 @@ void BattleMotion_ReturnToSpot(s32 unitId) {
   if (z < 0)
     z += 7;
   actor->facing = ArcTan2(z >> 3, battleObject->anchorX) - 0x8000;
+  // Aja's leap ends on the last frame of her airborne slash, which it holds;
+  // she walks back standing, in her idle, as Heart's grounded strike reads.
+  if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
+    struct Sprite *sprite = GetMotionRecord(actor, 0);
+    if (sprite != NULL && sprite->lastNo == POSE_LEAP)
+      Actor_SelectAnimationFar(actor, POSE_STANDING);
+  }
   if (Unit_GetFar(unitId)->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS) {
     struct Sprite *sprite = GetMotionRecord(actor, 0);
     // Pose 6 starts at partial hover and loops back into idle. Only a grounded

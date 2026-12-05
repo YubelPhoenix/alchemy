@@ -26,10 +26,11 @@ static u32 AshfallRearFacing(u32 animationId, s32 frame, u32 nativeFacing,
   }
 }
 
-/* Aja's single rear-facing image is a standing pose, not an action.
- * Restrict substitution to POSE_STANDING (1), including its idle frames.
- * Casting, leaping, damage and held poses keep their authored script frames
- * and the normal camera mirroring. Blank and unknown frames stay untouched. */
+/* Aja's single rear-facing image, frame 5, is drawn as the back of frame 4,
+ * the start of her turning slash in POSE_LEAP (2). Show it only there. Her
+ * idle has no rear art: seen from behind she keeps her front idle with the
+ * normal camera mirroring, as enemies without rear frames do, so she never
+ * stands in an attack pose. Blank and unknown frames stay untouched. */
 static s32 AshfallIsAjaSprite(u32 id) {
   id &= 0xfff;
   return id >= 493 && id <= 497;
@@ -40,7 +41,8 @@ static s32 AshfallAjaFrameValid(u32 id, s32 frame) {
          frame < (number == 493 ? 34 : 14);
 }
 static s32 AshfallAjaUseRear(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
-  return pose == 1 && (nativeFacing & 1) && AshfallAjaFrameValid(id, frame);
+  return pose == 2 && frame == 4 && (nativeFacing & 1) &&
+         AshfallAjaFrameValid(id, frame);
 }
 static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
   if (AshfallAjaUseRear(id, frame, nativeFacing, pose))
@@ -58,6 +60,34 @@ static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {
       return 8;
   }
   return 0;
+}
+/* Aja's run-up (frame 2) and strike (frame 4) are drawn facing left, the
+ * opposite of Heart's dash and strike, which share this unmirrored battle
+ * path; mirror them so she faces the way she runs. Her rear frame 5 stands
+ * for frame 4 and is mirrored with it. Idle, cast and damage stay as drawn. */
+static s32 AshfallAjaMirrorsLeap(u32 animationId, s32 frameBase) {
+  return (animationId & 0xfff) == 493 && (frameBase == 2 || frameBase == 4);
+}
+
+/* Aja's run-up and slash frames are drawn high in their 64x64 cells (lowest
+ * row 41, 53 and 55 against 62 for her idle), so a grounded actor looked
+ * airborne. Draw them lower, in sprite pixels, so the feet meet the floor as
+ * Heart's do in every frame. The artwork itself is unchanged. */
+static s32 AshfallAjaGroundOffsetY(u32 animationId, s32 frame) {
+  if ((animationId & 0xfff) != 493)
+    return 0;
+  switch (frame) {
+  case 2:
+  case 3:
+    return 62 - 41;
+  case 4:
+    return 62 - 53;
+  case 28:
+  case 29:
+    return 62 - 55;
+  default:
+    return 0;
+  }
 }
 /* T-007: the upright rear slash is 48 pixels high versus 60 for idle.
  * Use one uniform 5/4 multiplier, only on that pose and within the native

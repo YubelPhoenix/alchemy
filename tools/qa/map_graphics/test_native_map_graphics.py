@@ -79,3 +79,18 @@ def test_shared_incbin_is_not_local(tmp_path):
     (tmp_path/'map.s').write_text('.incbin "palette.gbapal.lz"\n.incbin "games/tbs/src/map/map_other/tiles_c.4bpp.mtf"\n')
     assert g.required_names(tmp_path)==('palette.png',)
     assert not g.check_map(tmp_path)
+
+def _partial(tmp_path, keep):
+    d=tmp_path/'map_part'; d.mkdir(); fixture(d)
+    for n in g.NAMES:
+        if n not in keep: (d/n).unlink()
+    (d/'map.s').write_text('.incbin "games/tbs/src/map/map_part/tiles_c.4bpp.mtf"\n'
+                           '.incbin "games/tbs/src/graphics/tileset/set_58/tiles_a.4bpp.mtf"\n')
+    return d
+
+def test_partial_embed_needs_only_its_own_sheet(tmp_path):
+    # Pass 355 Ossuary Vault: its own tiles_c, palette and sheets A/B/D borrowed through gMaps.
+    assert not g.check_map(_partial(tmp_path, {'tiles_c.png'}))
+
+def test_partial_embed_missing_its_png_still_fails(tmp_path):
+    assert any('tiles_c.png' in e for e in g.check_map(_partial(tmp_path, set())))

@@ -3,6 +3,9 @@
 // Part of runtime.c.
 
 #include "../runtime_internal.h"
+#ifdef ASHFALL_DIAG_BATTLE
+#include "farcall/battle.h"
+#endif
 
 // The German, French, Spanish and Italian editions also take the
 // cartridge-removed interrupt, whose handler is Iwram_Halt.
@@ -59,6 +62,12 @@ void System_Initialize(void) {
   gOamCopyEnabled = 1;
   gSleepDisabled = 0;
   WaitFrames(10);
+#ifdef ASHFALL_DIAG_BATTLE
+  // Diagnostic ROM only (never the release build): debug mode on, straight
+  // into the diagnostic battle.
+  gDebugMode = 1;
+  DebugBattle_RunMenuFar();
+#endif
   SequenceManager_RunFar(0);
 }
 
