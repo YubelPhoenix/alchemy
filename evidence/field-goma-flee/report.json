@@ -1,0 +1,41 @@
+{
+ "case": "goma-flee",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "goma-bridge-early.sav",
+ "strategy": "flee",
+ "expect": {
+  "sequence_result": 3,
+  "scene": "SceneId_GomaCaveBridge",
+  "entrance": 97,
+  "flee_refused": true,
+  "flags": {
+   "2731": 0,
+   "2733": 1,
+   "2732": 0
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 29,
+  "entrance": 2,
+  "stale_result": 3
+ },
+ "battle": {
+  "formation": 400,
+  "enemies": [
+   35,
+   40,
+   42
+  ],
+  "party": [
+   112,
+   92,
+   48
+  ]
+ },
+ "error": "battle did not end",
+ "passed": false
+}

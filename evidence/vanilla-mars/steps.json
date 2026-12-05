@@ -1,0 +1,118 @@
+{
+ "evidence": "diagnostic native gameplay",
+ "steps": [
+  {
+   "press": "A",
+   "note": "advance message"
+  },
+  {
+   "press": "A",
+   "note": "advance message"
+  },
+  {
+   "press": "A",
+   "note": "advance message"
+  },
+  {
+   "shot": "001-fight-menu.png"
+  },
+  {
+   "press": "A",
+   "note": "Fight"
+  },
+  {
+   "shot": "002-isaac-commands.png"
+  },
+  {
+   "press": "RIGHT",
+   "note": "Isaac: toward Summon"
+  },
+  {
+   "press": "RIGHT",
+   "note": "Isaac: toward Summon"
+  },
+  {
+   "press": "RIGHT",
+   "note": "Isaac: toward Summon"
+  },
+  {
+   "shot": "003-isaac-on-summon.png"
+  },
+  {
+   "press": "A",
+   "note": "open Summon"
+  },
+  {
+   "shot": "004-summon-list.png"
+  },
+  {
+   "press": "DOWN",
+   "note": "next summon"
+  },
+  {
+   "shot": "005-summon-chosen.png"
+  },
+  {
+   "press": "A",
+   "note": "summon"
+  },
+  {
+   "press": "A",
+   "note": "confirm target"
+  },
+  {
+   "shot": "006-garet-commands.png"
+  },
+  {
+   "press": "RIGHT",
+   "note": "Garet: Psynergy"
+  },
+  {
+   "press": "A",
+   "note": "open Psynergy"
+  },
+  {
+   "shot": "007-psynergy-list.png"
+  },
+  {
+   "press": "A",
+   "note": "Cinder Spiral (first)"
+  },
+  {
+   "shot": "008-cinder-target.png"
+  },
+  {
+   "press": "A",
+   "note": "target"
+  },
+  {
+   "shot": "009-ivan-commands.png"
+  },
+  {
+   "press": "A",
+   "note": "Ivan: Attack"
+  },
+  {
+   "press": "A",
+   "note": "target"
+  },
+  {
+   "shot": "010-mia-commands.png"
+  },
+  {
+   "press": "A",
+   "note": "Mia: Attack"
+  },
+  {
+   "press": "A",
+   "note": "target"
+  },
+  {
+   "film": "round1.gif",
+   "frames": 560
+  },
+  {
+   "shot": "011-after.png"
+  }
+ ]
+}

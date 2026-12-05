@@ -1,0 +1,52 @@
+{
+ "case": "altin-flood-victory",
+ "evidence": "diagnostic native gameplay (diagnostic fixture start, ordinary keys)",
+ "fixture": "altin-flood-four-party.sav",
+ "strategy": "fight",
+ "expect": {
+  "sequence_result": 2,
+  "scene": "SceneId_AltinPeakThirdWaterBeast",
+  "entrance": 99,
+  "flags": {
+   "2311": 1
+  }
+ },
+ "stamp": {
+  "previous": "0x7ade",
+  "target": "0x7ade"
+ },
+ "field_start": {
+  "scene": 81,
+  "entrance": 98,
+  "stale_result": 1
+ },
+ "battle": {
+  "formation": 403,
+  "enemies": [
+   540,
+   104
+  ],
+  "party": [
+   119,
+   210,
+   149,
+   270
+  ]
+ },
+ "flee_attempts": null,
+ "after": {
+  "scene": 81,
+  "entrance": 99,
+  "sequence_result": 2,
+  "flags": {
+   "0x907": 1
+  }
+ },
+ "checks": {
+  "sequence_result": true,
+  "flags": true,
+  "scene": true,
+  "entrance": true
+ },
+ "passed": true
+}
