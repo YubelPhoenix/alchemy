@@ -2,7 +2,7 @@
   "id": "blackmere",
   "name": "Blackmere",
   "group": "Settlements",
-  "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370",
+  "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370; Pass385 corrected choice terminators for Herb donation and anonymous Gaol report; native refusal of report and separate escort passed on final candidate. Herb decline still needs native verification.",
   "tracker_next": "Services, inhabitants, investigation persistence and full collision; verify decline, Mind Read, full archive-to-report route and persistence",
   "purpose": "Oppressive ration-control settlement and archive investigation hub.",
   "player_objective": "Investigate the ration system, compare evidence and report the Gaol findings.",
@@ -30,6 +30,12 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass385 explicit report refusal and separate escort refusal",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "pass385-evidence/gaol-report-decline-explicit-retry/report.json; 19 steps, exact final ROM, report flag clear and stayed in depot"
     }
   ],
   "visual_findings": [

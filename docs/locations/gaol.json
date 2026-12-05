@@ -2,7 +2,7 @@
   "id": "gaol",
   "name": "Forgotten Gaol",
   "group": "Dungeons",
-  "tracker_known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370; Pass373: Warded Vest is independently retryable and prioritized with one free slot after register + physical evidence; host tested and compiled; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: real cartridge save produced by Pass373 reward test reloaded natively on new candidate; both reward flags and one Vest/one Vial persisted.",
+  "tracker_known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370; Pass373: Warded Vest is independently retryable and prioritized with one free slot after register + physical evidence; host tested and compiled; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: real cartridge save produced by Pass373 reward test reloaded natively on new candidate; both reward flags and one Vest/one Vial persisted.; Pass385 corrected report choice control from end_wait to end_now without wording change; native explicit report refusal followed by escort refusal passed on retry. First run entered Gaol because the runner missed the escort menu; report flag remained clear.",
   "tracker_next": "Native full-bag/one-slot, full intake-to-register-to-report route, decline, Mind Read, continuous natural quest persistence; architecture and environmental review.",
   "purpose": "Detention and archive investigation connected to Blackmere.",
   "player_objective": "Enter via escort, open gates, inspect physical records, return and report.",
@@ -30,6 +30,12 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass385 explicit report refusal and separate escort refusal",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "pass385-evidence/gaol-report-decline-explicit-retry/report.json; 19 steps, exact final ROM, report flag clear and stayed in depot"
     }
   ],
   "visual_findings": [

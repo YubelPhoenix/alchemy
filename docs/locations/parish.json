@@ -2,7 +2,7 @@
   "id": "parish",
   "name": "Forsaken Parish",
   "group": "Settlements",
-  "tracker_known": "Hall, two homes, orchard, memorial; three roundtrips and hearing tested; Pass374: both remaining southern residences connected, scenes 253/254, map rows 238/239; furnished native room layouts, hearing-dependent ordinary dialogue and Mind Read scripts; both diagnostic roundtrips and NPC approaches/talk passed (mender pre-hearing, pantry post-hearing).",
+  "tracker_known": "Hall, two homes, orchard, memorial; three roundtrips and hearing tested; Pass374: both remaining southern residences connected, scenes 253/254, map rows 238/239; furnished native room layouts, hearing-dependent ordinary dialogue and Mind Read scripts; both diagnostic roundtrips and NPC approaches/talk passed (mender pre-hearing, pantry post-hearing).; Pass385 corrected existing explicit choice prompt terminator to end_now without changing wording; compiled, native refusal/accept retest pending.",
   "tracker_next": "Full natural hearing progression, both dialogue branches and Mind Read natively, complete exterior/interior collision and architecture review; public access remains disabled.",
   "purpose": "Displaced community with religious conflict and a hearing.",
   "player_objective": "Investigate testimony and resolve the hearing.",
@@ -30,6 +30,12 @@
       "kind": "static",
       "status": "passed",
       "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass385 corrected anonymous hearing choice explicit decline and accept",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "Source prompt regression and compilation only"
     }
   ],
   "visual_findings": [

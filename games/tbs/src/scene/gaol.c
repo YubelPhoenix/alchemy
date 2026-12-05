@@ -464,10 +464,34 @@ static void MournhollowMemorial(void) {
        GameFlag_Get(FLAG_MOURNHOLLOW_COTTAGE_READ) &&
        GameFlag_Get(FLAG_MOURNHOLLOW_HOME_READ) &&
        GameFlag_Get(FLAG_MOURNHOLLOW_PROVISIONER_READ)) {
+     /* The observations are collected in any order. Reconstruct only what
+      * those observations support; an incorrect inference is retryable. */
+     Event_SetMessageId(MsgWeyardMournhollowCompareCargo);
+     Event_OpenMessage(ACTOR_PARTY_LEADER,0);
+     if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)!=0) {
+       FieldMessage_Show(MsgWeyardMournhollowCargoReview,1);
+       Event_End(); return;
+     }
+     Event_SetMessageId(MsgWeyardMournhollowCompareFate);
+     Event_OpenMessage(ACTOR_PARTY_LEADER,0);
+     if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+       FieldMessage_Show(MsgWeyardMournhollowFateReview,1);
+       Event_End(); return;
+     }
      BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardMournhollowReconstructIsaac);
      FieldMessage_Show(MsgWeyardMournhollowReconstruct,1);
      GameFlag_Set(FLAG_MOURNHOLLOW_RECONSTRUCTED);
-   } else FieldMessage_Show(MsgWeyardMournhollowNeedClues,1);
+   } else {
+     /* Report missing sources, not a single generic hint. */
+     if (!GameFlag_Get(FLAG_MOURNHOLLOW_RECORDS_READ))
+       FieldMessage_Show(MsgWeyardMournhollowMissingRecords,1);
+     if (!GameFlag_Get(FLAG_MOURNHOLLOW_COTTAGE_READ))
+       FieldMessage_Show(MsgWeyardMournhollowMissingCottage,1);
+     if (!GameFlag_Get(FLAG_MOURNHOLLOW_HOME_READ))
+       FieldMessage_Show(MsgWeyardMournhollowMissingHome,1);
+     if (!GameFlag_Get(FLAG_MOURNHOLLOW_PROVISIONER_READ))
+       FieldMessage_Show(MsgWeyardMournhollowMissingProvisioner,1);
+   }
  }
  Event_End();
 }

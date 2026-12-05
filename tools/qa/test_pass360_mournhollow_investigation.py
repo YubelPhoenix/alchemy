@@ -9,13 +9,13 @@ class Investigation(unittest.TestCase):
 #include <string.h>
 enum{ACTOR_PARTY_LEADER,ACTOR_FIRST_PLACED,ITEM_SMOKE_BOMB};
 '''+ 'enum{'+','.join(ids)+'};\n'+'''
-static int f[256],depth,choice,asks,full,adds,attempts,last;
+static int f[256],depth,choice,asks,full,adds,attempts,last,deduction,deduction1,deduction2;
 static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(depth--==1);}
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void FieldMessage_Show(int m,int v){assert(v==1);last=m;}
 static void BlackmereSay(int a,int m){assert(a==0||a==1);last=m;}
-static void Event_SetMessageId(int m){last=m;}static void Event_OpenMessage(int a,int v){assert(a==1&&!v);}
-static int Event_AskYesNoWithActorAnimation(int a,int v){assert(a==0&&!v);asks++;return choice;}
+static void Event_SetMessageId(int m){last=m;}static void Event_OpenMessage(int a,int v){assert((a==0||a==1)&&!v);}
+static int Event_AskYesNoWithActorAnimation(int a,int v){assert(a==0&&!v);if(deduction){if(last==MsgWeyardMournhollowCompareCargo)return deduction1;if(last==MsgWeyardMournhollowCompareFate)return deduction2;assert(0);}asks++;return choice;}
 static int PartyInventory_Add(int i){assert(i==ITEM_SMOKE_BOMB);attempts++;if(full)return -1;adds++;return 0;}
 static void Read(int flag,int msg){Event_Start();FieldMessage_Show(msg,1);GameFlag_Set(flag);Event_End();}
 '''+code+'''
@@ -26,7 +26,12 @@ for(int mask=0;mask<16;mask++){
  if(mask&2)Read(FLAG_MOURNHOLLOW_COTTAGE_READ,0);
  if(mask&4)Read(FLAG_MOURNHOLLOW_HOME_READ,0);
  if(mask&8)Read(FLAG_MOURNHOLLOW_PROVISIONER_READ,0);
- MournhollowMemorial();assert(f[FLAG_MOURNHOLLOW_RECONSTRUCTED]==(mask==15));
+ deduction=1;deduction1=1;deduction2=1;MournhollowMemorial();assert(!f[FLAG_MOURNHOLLOW_RECONSTRUCTED]);
+ if(mask==15)assert(last==MsgWeyardMournhollowCargoReview);
+ deduction1=0;deduction2=0;MournhollowMemorial();assert(!f[FLAG_MOURNHOLLOW_RECONSTRUCTED]);
+ if(mask==15)assert(last==MsgWeyardMournhollowFateReview);
+ deduction1=0;deduction2=1;MournhollowMemorial();assert(f[FLAG_MOURNHOLLOW_RECONSTRUCTED]==(mask==15));
+ deduction=0;
  choice=1;ClerkHomeTalk();assert(asks==(mask==15));assert(!f[FLAG_MOURNHOLLOW_CLERK_COMPARED]);WorkshopTalk();assert(!attempts);
  choice=0;ClerkHomeTalk();assert(f[FLAG_MOURNHOLLOW_CLERK_COMPARED]==(mask==15));
  full=1;WorkshopTalk();assert(attempts==(mask==15)&&!adds&&!f[FLAG_MOURNHOLLOW_WORKSHOP_REWARD]);
