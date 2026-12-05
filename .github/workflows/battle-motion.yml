@@ -59,20 +59,28 @@ jobs:
       - name: Capture
         run: |
           set +e
+          failed=
           flags='-O2 -mthumb -mthumb-interwork -nostdinc -fcall-used-r4 -DASHFALL_DIAG_BATTLE=1'
           capture() {  # tree label formation rounds
             rsync -a --exclude /out "$1/" "$RUNNER_TEMP/b-$2/"
-            (cd "$RUNNER_TEMP/b-$2" && make -j2 tbs-en CARGO=false CFLAGS_tbs="$flags -DASHFALL_DIAG_ENCOUNTER=$3" >/dev/null) || { echo "$2 build failed" >> evidence/summary.txt; return; }
+            (cd "$RUNNER_TEMP/b-$2" && make -j2 tbs-en CARGO=false CFLAGS_tbs="$flags -DASHFALL_DIAG_ENCOUNTER=$3" >/dev/null) || { echo "$2 build failed" >> evidence/summary.txt; failed=1; return; }
             sha256sum "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.gba" >> evidence/diag.sha256
             timeout 40m python3 tools/qa/battle_motion_capture.py --rom "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.gba" \
-              --elf "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.elf" --appdir squashfs-root --out "evidence/$2" --rounds $4 --label $2
-            echo "$2 exit $?" >> evidence/summary.txt
+              --elf "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.elf" --appdir squashfs-root --out "evidence/$2" --rounds $4 --label $2 \
+              > "evidence/$2.log" 2>&1
+            code=$?
+            echo "$2 capture exit $code" >> evidence/summary.txt
+            [ $code = 0 ] || failed=1
           }
           capture . heart-reference 393 2
           capture . aja 392 8
           if [ "$BASELINE" = 1 ]; then capture "$RUNNER_TEMP/base" aja-baseline-main 392 8; fi
+          find evidence -path '*/session/*' ! -name mgba.log -type f -delete
+          # Collecting evidence is not passing it: the verdict judges the motion.
+          python3 tools/qa/battle_motion_verdict.py evidence; verdict=$?
+          echo "verdict exit $verdict" >> evidence/summary.txt
           cat evidence/summary.txt
-          find evidence -path '*/session/*' \( -name 'qa.gba' -o -name 'qa.sav' -o -name home \) -prune -exec rm -rf {} +
+          [ -z "$failed" ] && [ $verdict = 0 ]
       - name: Commit evidence
         if: always()
         run: |

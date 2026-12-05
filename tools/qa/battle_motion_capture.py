@@ -157,6 +157,17 @@ def defend_all(s, log):
         log.append(f'member {member}: defend')
 
 
+def wait_menu(s, log, what, limit=90):
+    """Free-running: press A for any waiting message until the command menu."""
+    t0, presses = time.time(), 0
+    while True:
+        time.sleep(0.6)
+        if menu_up(s.frame()): return
+        if time.time() - t0 > limit: raise SystemExit(f'{what}: no command menu after {limit}s')
+        s.press('A', 0.4); presses += 1
+        log.append(f'{what}: A for a message ({presses})')
+
+
 def busy(st):
     e = st['enemy']
     away = abs(e['x'] - e['ax']) > 0.25 or abs(e['z'] - e['az']) > 0.25 or e['y'] < -0.25
@@ -220,15 +231,28 @@ def measure(trace):
     return out
 
 
-def sheet(images, labels, path, cols=10):
+def sheet(images, labels, path, cols=10, w=120, h=80):
+    """Every frame at half size, labelled with its index, game frame, pose,
+    shown frame and height."""
     from PIL import Image, ImageDraw
-    w, h = 240, 160
     rows = (len(images) + cols - 1) // cols
-    out = Image.new('RGB', (cols * w, rows * (h + 12)), (20, 20, 20))
+    out = Image.new('RGB', (cols * w, rows * (h + 11)), (20, 20, 20))
     d = ImageDraw.Draw(out)
     for k, (im, lab) in enumerate(zip(images, labels)):
-        x, y = (k % cols) * w, (k // cols) * (h + 12)
-        out.paste(im.convert('RGB'), (x, y + 12)); d.text((x + 2, y), lab, fill=(255, 255, 0))
+        x, y = (k % cols) * w, (k // cols) * (h + 11)
+        out.paste(im.convert('RGB').resize((w, h)), (x, y + 11)); d.text((x + 1, y), lab, fill=(255, 255, 0))
+    out.save(path, optimize=True)
+
+
+def keyframes(images, m, path):
+    """Full-size strip of the moments the measurements name."""
+    from PIL import Image, ImageDraw
+    keys = [(k, m.get(k)) for k in ('leave', 'arrive', 'contact', 'returned_at')]
+    keys = [(k, i) for k, i in keys if isinstance(i, int) and 0 <= i < len(images)] + [('final', len(images) - 1)]
+    out = Image.new('RGB', (len(keys) * 244, 176), (20, 20, 20))
+    d = ImageDraw.Draw(out)
+    for n, (k, i) in enumerate(keys):
+        out.paste(images[i].convert('RGB'), (n * 244, 14)); d.text((n * 244 + 2, 1), f'{k} (frame {i})', fill=(255, 255, 0))
     out.save(path, optimize=True)
 
 
@@ -237,12 +261,13 @@ def write_span(out, name, trace, images):
     m = measure(trace)
     (out / f'{name}.json').write_text(json.dumps(dict(measure=m, trace=trace), indent=1))
     rt = images[::2]
-    rt[0].save(out / f'{name}.gif', save_all=True, append_images=rt[1:], duration=33, loop=0)
+    rt[0].save(out / f'{name}.gif', save_all=True, append_images=rt[1:], duration=33, loop=0, optimize=True)
     labels = []
     for i, t in enumerate(trace):
         e = t['enemy']
-        labels.append(f"{i} f{t['f']} p{e['pose']} fr{e['frame']} y{-e['y']:.0f}")
+        labels.append(f"{i} p{e['pose']} fr{e['frame']} y{-e['y']:.0f}")
     sheet(images, labels, out / f'{name}-sheet.png')
+    keyframes(images, m, out / f'{name}-keys.png')
     return m
 
 
@@ -252,6 +277,7 @@ def main():
     ap.add_argument('--appdir', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--rounds', type=int, default=8); ap.add_argument('--label', default='enemy')
     ap.add_argument('--max-round-frames', type=int, default=2400)
+    ap.add_argument('--entry-frames', type=int, default=240)
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     sym = symbols(a.elf)
@@ -271,24 +297,24 @@ def main():
             raise SystemExit('the battle never started')
         st.arm()
         entry, eimg = [], []
-        for _ in range(1500):
+        while len(entry) < a.entry_frames:
             st.step(); state = rd.state()
             if state is None: continue
-            img = s.frame(); entry.append(state); eimg.append(img)
-            if menu_up(img): break
+            entry.append(state); eimg.append(s.frame())
+        # Offsets: the enemy stands on its anchor and its sprite anim appears
+        # within the entry window (it is allocated a few frames in).
         e0 = entry[0]['enemy']
-        summary['offsets_check'] = dict(anchor=(e0['ax'], e0['az']), position=(e0['x'], e0['z']), anim=e0['anim'])
-        if abs(e0['x'] - e0['ax']) > 2 or abs(e0['z'] - e0['az']) > 2 or e0['anim'] is None:
+        anims = {t['enemy']['anim'] for t in entry} - {None}
+        summary['offsets_check'] = dict(anchor=(e0['ax'], e0['az']), position=(e0['x'], e0['z']), anims=sorted(anims))
+        if abs(e0['x'] - e0['ax']) > 2 or abs(e0['z'] - e0['az']) > 2 or not anims:
             raise SystemExit(f'offset check failed: {summary["offsets_check"]}')
         m = write_span(out / 'entry', 'entry', entry, eimg)
         summary['entry'] = dict(frames=len(entry), poses=m['poses'], rear_frames=m['rear_frames'],
-                                yaw=[entry[0]['yaw'], entry[-1]['yaw']])
+                                yaw=[entry[0]['yaw'], entry[-1]['yaw']],
+                                party_frames_missing=m['party_frames_missing'])
         st.disarm()
         for rnd in range(a.rounds):
-            t0 = time.time()
-            while not menu_up(s.frame()):
-                if time.time() - t0 > 90: raise SystemExit(f'round {rnd}: no menu')
-                time.sleep(0.3)
+            wait_menu(s, log, f'round {rnd + 1}')
             defend_all(s, log)
             st.arm()
             trace, imgs, quiet = [], [], 0
@@ -298,13 +324,12 @@ def main():
                 img = s.frame(); trace.append(state); imgs.append(img)
                 if n > 30 and menu_up(img): break
                 quiet = 0 if busy(state) else quiet + 1
-                if quiet > 900:   # a message waiting for A
+                if quiet > 300:   # a message waiting for A
                     st.disarm(); s.press('A', 0.5); st.arm(); quiet = 0
             st.disarm()
             for k, (lo, hi) in enumerate(segments(trace)):
                 name = f'round{rnd + 1:02d}-action{k + 1}'
                 m = write_span(out / name, name, trace[lo:hi + 1], imgs[lo:hi + 1])
-                m.pop('poses', None)
                 summary['actions'].append(dict(name=name, **m))
                 print(name, json.dumps(m), flush=True)
             (out / 'summary.json').write_text(json.dumps(summary, indent=1))
