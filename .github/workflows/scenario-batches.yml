@@ -65,6 +65,8 @@ jobs:
           export -f play; export RUNNER_TEMP
           xargs -P 4 -L 1 bash -c 'play "$0" "$1"' < "$RUNNER_TEMP/list"
           sort -o evidence/summary.txt evidence/summary.txt; cat evidence/summary.txt
+          # Results in the log too: the artifact expires, and some readers can only reach logs.
+          for f in evidence/*.out; do echo "== $f"; tail -n 2 "$f"; done
           find evidence -name '*.sav' -delete; find evidence -name 'frame.ppm' -delete
           find evidence -path '*/session*/*' ! -name mgba.log -type f -delete
           ! grep -v ' exit 0$' evidence/summary.txt
