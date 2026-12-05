@@ -155,6 +155,11 @@ def menu_up(img):
     return px[0] < 60 and px[1] > 80 and px[2] > 120
 
 
+def label(img):
+    """The command name box beside the icons ("Attack", ...): changes when the cursor moves."""
+    return img.crop((176, 136, 240, 156)).tobytes()
+
+
 def portrait(img):
     return tuple(img.getpixel((x, 140))[:3] for x in (4, 10, 16, 22))
 
@@ -167,10 +172,20 @@ def defend_all(s, log, shots=None):
         # Qt window needed, selects Attack for the next member at full speed).
         s.press('A', 1.0)
         for member in range(4):
-            for _ in range(COMMAND_DEFEND): s.press('RIGHT', 0.25)
+            moves, tries = 0, []
+            for _ in range(COMMAND_DEFEND):
+                before = label(s.frame())
+                for n, (hold, wait) in enumerate(((0.12, 0.3), (0.25, 0.5), (0.5, 0.8), (0.12, 1.5), (0.8, 1.0))):
+                    s.press('RIGHT', wait, hold=hold)
+                    if label(s.frame()) != before:
+                        moves += 1; tries.append(n + 1); break
+                else:
+                    tries.append(None)
             if shots is not None: s.frame(shots / f'member{member}-defend.png')
+            log.append(f'member {member}: command label moved {moves} of {COMMAND_DEFEND} times (tries {tries})')
+            if moves != COMMAND_DEFEND:
+                raise SystemExit(f'member {member}: the command cursor did not reach Defend (tries {tries}); see {shots}')
             s.press('A', 1.0)
-            log.append(f'member {member}: defend (fixed sequence)')
         return
     s.press('A', 0.9)
     for member in range(4):
