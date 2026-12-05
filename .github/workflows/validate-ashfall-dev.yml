@@ -25,6 +25,13 @@ jobs:
           persist-credentials: false
           submodules: false
           fetch-depth: 0
+      - name: Storage policy (no generated evidence, saves or ROM builds in Git; no workflow pushes)
+        run: |
+          # docs/ashfall-development-policy.md section 7. Evidence is an expiring artifact; saves live on ci-fixtures.
+          bad=$(git ls-files | grep -E '^(evidence|runs|out)/|\.(gba|ppm|sav|ips|ss[0-9])$' || true)
+          if [ -n "$bad" ]; then echo "generated files tracked in Git:"; echo "$bad"; exit 1; fi
+          if grep -nE 'git push|checkout --orphan' .github/workflows/*.yml | grep -v 'validate-ashfall-dev.yml'; then
+            echo "a workflow commits or pushes to the repository; upload an artifact instead"; exit 1; fi
       - name: Initialize required compiler submodule
         run: git submodule update --init --recursive -- alchemy-gcc
       - name: Install native build dependencies
