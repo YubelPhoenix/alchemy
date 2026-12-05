@@ -1506,6 +1506,20 @@ static void Altin_KegareSupplies(void) {
 
 // The miner can introduce the same incident when Kegare is already beside him.
 // Preserve the recovered-town line when the optional encounter is unavailable.
+static void Altin_RemnantsSupplies(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED) ||
+      GameFlag_Get(FLAG_WEYARD_ALTIN_ROUTE_SUPPLIES)) return;
+  Event_SetMessageId(MsgWeyardAltinRouteSupplies);
+  Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  if (PartyInventory_Add(ITEM_SMOKE_BOMB) == -1) {
+    Event_SetMessageId(MsgWeyardAltinRouteFull);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_ROUTE_SUPPLIES);
+    Event_SetMessageId(MsgWeyardAltinRouteGiven);
+  }
+  Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+}
+
 static void Altin_TalkToRecoveredMiner(void) {
   if (Altin_ShouldMeetKegare() && Actor_GetById(ACTOR_WEYARD_KEGARE_ALTIN) &&
       Actor_GetById(ACTOR_MAN_WATERS_SUBSIDED)) {
@@ -1515,6 +1529,7 @@ static void Altin_TalkToRecoveredMiner(void) {
   Event_Start();
   Event_SetMessageId(MsgAltinTheVillageWentRightBackTo);
   Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  Altin_RemnantsSupplies();
   Event_End();
 }
 
@@ -1574,6 +1589,7 @@ static void Altin_ReplaceMedicine(void) {
     }
   }
   Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  Altin_RemnantsSupplies();
   if (GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED) &&
       GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED) &&
       !GameFlag_Get(FLAG_DARK_KEGARE_MET)) {

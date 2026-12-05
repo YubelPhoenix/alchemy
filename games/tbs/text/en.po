@@ -69646,3 +69646,115 @@ msgstr "The outpost saved some\ncloth? Thank goodness.\nI hope it was enough.{en
 msgctxt "MsgWeyardGondowanVillageReminder"
 msgid "12410"
 msgstr "They saved some cloth?\nTake it to the wounded\nguard while it is clean.{end_wait}"
+
+msgctxt "MsgForsakenParishAreaLabel"
+msgid "12411"
+msgstr "Forsaken Parish"
+
+msgctxt "MsgVeilrestAreaLabel"
+msgid "12412"
+msgstr "Veilrest"
+
+msgctxt "MsgWeyardParishWitness"
+msgid "12413"
+msgstr "The keeper barred a family\nfrom the meeting hall.\nThey had no ration seal.{end_wait}"
+
+msgctxt "MsgWeyardParishWitnessMind"
+msgid "12414"
+msgstr "I saw the children too.\nWhy did I say nothing?{end_wait}"
+
+msgctxt "MsgWeyardParishPetitioner"
+msgid "12415"
+msgstr "My sister had the seal.\nShe died on the road.\nMust we starve for that?{end_wait}"
+
+msgctxt "MsgWeyardParishPetitionerMind"
+msgid "12416"
+msgstr "I am tired of begging.\nI just want to go home.{end_wait}"
+
+msgctxt "MsgWeyardParishKeeperMind"
+msgid "12417"
+msgstr "If I defy the order,\nwill they cut our food?{end_wait}"
+
+msgctxt "MsgWeyardParishNeedBoth"
+msgid "12418"
+msgstr "Speak to the witness\noutside and the woman\nin this hall first.{end_wait}"
+
+msgctxt "MsgWeyardParishIsaac"
+msgid "12419"
+msgstr "Both of them saw what\nhappened. The seal is\nnot proof of a crime.{end_wait}"
+
+msgctxt "MsgWeyardParishKeeperChoiceIntro"
+msgid "12420"
+msgstr "The ration officers may\ncome back. We can record\nthe case without names.{end_wait}"
+
+msgctxt "MsgWeyardParishChoice"
+msgid "12421"
+msgstr "Shall I record it?{end_wait}"
+
+msgctxt "MsgWeyardParishDecline"
+msgid "12422"
+msgstr "I will keep the record\nblank until you return.{end_wait}"
+
+msgctxt "MsgWeyardParishDecision"
+msgid "12423"
+msgstr "Then let the hall admit\nthose who need shelter.\nI will face the officers.{end_wait}"
+
+msgctxt "MsgWeyardParishRepeat"
+msgid "12424"
+msgstr "No one needs a seal\nto enter this hall now.{end_wait}"
+
+msgctxt "MsgWeyardParishFull"
+msgid "12425"
+msgstr "I have a spare Vial.\nYour bag is full, so\nI will keep it here.{end_wait}"
+
+msgctxt "MsgWeyardParishReward"
+msgid "12426"
+msgstr "Isaac received a Vial!{end_wait}"
+
+msgctxt "MsgWeyardVeilrestRefugee"
+msgid "12427"
+msgstr "No one asks for a seal\nhere. Please do not tell\nthe patrols about us.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestRefugeeMind"
+msgid "12428"
+msgstr "My brother will find us.\nHe knows the old trail.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestCaregiverMind"
+msgid "12429"
+msgstr "The fever is lower.\nIf only I had more herbs.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestNeed"
+msgid "12430"
+msgstr "The fever has spread.\nDo you have an Herb\nyou can spare?{end_wait}"
+
+msgctxt "MsgWeyardVeilrestNoHerb"
+msgid "12431"
+msgstr "We can wait a little.\nPlease do not risk\nyour lives for us.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestChoice"
+msgid "12432"
+msgstr "Give an Herb?{end_wait}"
+
+msgctxt "MsgWeyardVeilrestThanks"
+msgid "12433"
+msgstr "Thank you. I can make\na fresh remedy tonight.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestDecline"
+msgid "12434"
+msgstr "Keep it if you need it.\nWe will manage.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestRepeat"
+msgid "12435"
+msgstr "The fever has broken.\nShe is sleeping now.{end_wait}"
+
+msgctxt "MsgWeyardAltinRouteSupplies"
+msgid "12436"
+msgstr "The mine route is clear.\nTake a smoke bomb for\nthe road ahead.{end_wait}"
+
+msgctxt "MsgWeyardAltinRouteFull"
+msgid "12437"
+msgstr "Your bags are full.\nI will hold it for you.{end_wait}"
+
+msgctxt "MsgWeyardAltinRouteGiven"
+msgid "12438"
+msgstr "There. Save it for when\nyou cannot afford a fight.{end_wait}"
