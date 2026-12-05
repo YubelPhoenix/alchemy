@@ -62,7 +62,8 @@ jobs:
       - name: Prepare the baseline (origin/main plus the diagnostic hooks)
         run: |
           hooks="games/tbs/src/battle/battle/debug.c games/tbs/src/runtime/runtime/system.c games/tbs/src/battle/battle/enemy_ai.c"
-          if git diff --quiet origin/main HEAD -- games/ $(for f in $hooks; do echo ":!$f"; done); then
+          # Only a change to battle code makes main's motion a different reference.
+          if git diff --quiet origin/main HEAD -- games/tbs/src/battle games/tbs/src/battle_anim games/tbs/include/battle $(for f in $hooks; do echo ":!$f"; done); then
             echo "BASELINE=0" >> "$GITHUB_ENV"; exit 0; fi
           echo "BASELINE=1" >> "$GITHUB_ENV"
           # A copy of this checkout (with its bootstrap tools) with every game

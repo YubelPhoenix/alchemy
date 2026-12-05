@@ -159,8 +159,19 @@ def portrait(img):
     return tuple(img.getpixel((x, 140))[:3] for x in (4, 10, 16, 22))
 
 
-def defend_all(s, log):
+def defend_all(s, log, shots=None):
     """At the round's first menu: Fight, then Defend for each member."""
+    if HEADLESS:
+        # Game time is exact, so the menu needs no pixel feedback: a fixed sequence, and a picture of the
+        # command row after each member as evidence (re-pressing A on an unchanged portrait, which the slow
+        # Qt window needed, selects Attack for the next member at full speed).
+        s.press('A', 1.0)
+        for member in range(4):
+            for _ in range(COMMAND_DEFEND): s.press('RIGHT', 0.25)
+            if shots is not None: s.frame(shots / f'member{member}-defend.png')
+            s.press('A', 1.0)
+            log.append(f'member {member}: defend (fixed sequence)')
+        return
     s.press('A', 0.9)
     for member in range(4):
         start = portrait(s.frame())
@@ -340,17 +351,23 @@ def main():
         st.disarm()
         for rnd in range(a.rounds):
             wait_menu(s, log, f'round {rnd + 1}')
-            defend_all(s, log)
+            shots = out / f'inputs-round{rnd + 1:02d}'; shots.mkdir(exist_ok=True)
+            defend_all(s, log, shots if HEADLESS else None)
             st.arm()
-            trace, imgs, quiet = [], [], 0
+            trace, imgs, quiet, still, prev = [], [], 0, 0, None
             for n in range(a.max_round_frames):
                 st.step(); state = rd.state()
                 if state is None: continue
                 img = s.frame(); trace.append(state); imgs.append(img)
                 if n > 30 and menu_up(img): break
                 quiet = 0 if busy(state) else quiet + 1
-                if quiet > 300:   # a message waiting for A
-                    st.disarm(); s.press('A', 0.5); st.arm(); quiet = 0
+                # Nothing at all changes (a message waits for A while the enemy holds a pose): same picture of
+                # the enemy and party for 240 frames.
+                sig = json.dumps([state['enemy'], [(p.get('x'), p.get('z'), p.get('pose'), p.get('frame')) for p in state['party']]], sort_keys=True)
+                still = still + 1 if sig == prev else 0; prev = sig
+                if quiet > 300 or (HEADLESS and still > 240):   # a message waiting for A
+                    st.disarm(); s.press('A', 0.5); st.arm(); quiet = still = 0
+                    log.append(f'round {rnd + 1}: A for a waiting message at frame {n}')
             st.disarm()
             for k, (lo, hi) in enumerate(segments(trace)):
                 name = f'round{rnd + 1:02d}-action{k + 1}'
