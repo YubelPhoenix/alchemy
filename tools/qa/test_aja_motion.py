@@ -58,3 +58,13 @@ int main(void) { int n; for (n = 0; n < 34; n++) printf("%d\\n", (int)AshfallAja
     for n in (2, 4, 28, 30, 32):
         assert lowest(n) + offsets[n] == idle, n
     assert all(offsets[n] == 0 for n in [0, 6, 8] + list(range(10, 27, 2)))
+
+
+def test_run_and_strike_face_like_heart():
+    """Heart's dash and strike face right; Aja's are drawn facing left, so the
+    battle mirrors exactly those two frames (and the rear frame standing for 4)."""
+    head = (SRC / 'field/field/ashfall_rear_facing.h').read_text()
+    body = head.split('static s32 AshfallAjaMirrorsLeap(', 1)[1].split('}', 1)[0]
+    assert '493' in body and 'frameBase == 2 || frameBase == 4' in body
+    draw = (SRC / 'field/field/sprite_draw.c').read_text()
+    assert 'AshfallAjaMirrorsLeap(layer->animationId, layer->frameBase))\n      facing ^= 0x80;' in draw

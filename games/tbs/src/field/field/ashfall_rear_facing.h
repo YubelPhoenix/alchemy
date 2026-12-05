@@ -61,6 +61,14 @@ static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {
   }
   return 0;
 }
+/* Aja's run-up (frame 2) and strike (frame 4) are drawn facing left, the
+ * opposite of Heart's dash and strike, which share this unmirrored battle
+ * path; mirror them so she faces the way she runs. Her rear frame 5 stands
+ * for frame 4 and is mirrored with it. Idle, cast and damage stay as drawn. */
+static s32 AshfallAjaMirrorsLeap(u32 animationId, s32 frameBase) {
+  return (animationId & 0xfff) == 493 && (frameBase == 2 || frameBase == 4);
+}
+
 /* Aja's run-up and slash frames are drawn high in their 64x64 cells (lowest
  * row 41, 53 and 55 against 62 for her idle), so a grounded actor looked
  * airborne. Draw them lower, in sprite pixels, so the feet meet the floor as

@@ -207,6 +207,9 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
       }
       break;
     }
+    if (layer->kind == 44 && gBattleCamera != 0 && i == 0 &&
+        AshfallAjaMirrorsLeap(layer->animationId, layer->frameBase))
+      facing ^= 0x80;
     frame += facing & 7;
     if (i == 0 && (facing >> 7) != 0) {
       mirrored = 1;
