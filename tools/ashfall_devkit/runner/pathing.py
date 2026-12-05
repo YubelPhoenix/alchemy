@@ -1,0 +1,39 @@
+"""Collision-aware routes for the runner's walk_to: breadth-first search over the native map's cells with the
+collision model in tools/qa/collision (sim.edge: wall behavior, shapes and step heights), then the corner cells of
+that route as waypoints for the ordinary straight-line walker. Static map collision only: NPCs that stand in the way
+are not known here (the walker's sidestep still handles them)."""
+import sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[3]
+_MAPS = {}
+
+def _modules():
+    p = str(ROOT / 'tools/qa/collision')
+    if p not in sys.path: sys.path.insert(0, p)
+    import core, sim
+    return core, sim
+
+def load(label):
+    core, _ = _modules()
+    if label not in _MAPS: _MAPS[label] = core.Map(str(ROOT), label)
+    return _MAPS[label]
+
+def cell_pixel(m, cell, layer=0):
+    """Centre pixel of a layer cell (inverse of terrain.cell_index)."""
+    ox, oy = m.d['layers'][layer][:2]
+    return (cell[0] - ox // 2) * 16 + 8, (cell[1] - oy // 2) * 16 + 8
+
+def route(label, start_px, goal_px, layer=0):
+    """Waypoints in pixels from start to goal (goal last), or raise ValueError when the map has no route."""
+    _, sim = _modules(); m = load(label)
+    a = m.actor_cell(int(start_px[0]), int(start_px[1]), layer); b = m.actor_cell(int(goal_px[0]), int(goal_px[1]), layer)
+    if a is None or b is None: raise ValueError(f'{label}: position outside the map ({start_px} -> {goal_px})')
+    seen, par = sim.reach(m, [a], layer=layer)
+    if b not in seen: raise ValueError(f'{label}: no route from cell {a} to cell {b} in the collision model')
+    path = [b]
+    while par[path[-1]] is not None: path.append(par[path[-1]])
+    path.reverse()
+    # Corners only: a waypoint wherever the direction changes.
+    pts = [path[i] for i in range(1, len(path) - 1)
+           if (path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]) != (path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1])]
+    return [cell_pixel(m, c, layer) for c in pts] + [tuple(goal_px)], len(path)
