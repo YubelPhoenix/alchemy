@@ -69249,7 +69249,7 @@ msgstr "The register is intact.\nWe have the evidence\nwe came for.{end_wait}"
 
 msgctxt "MsgWeyardVenusPathChoice"
 msgid "12311"
-msgstr "Open the first path?\nChoose No for the second.{end_wait}"
+msgstr "Open the first path?\nChoose No for the second.{end_now}"
 
 msgctxt "MsgWeyardExecutionKalayIsaac"
 msgid "12312"
@@ -69450,3 +69450,31 @@ msgstr "Then it may not belong\nto the missing traveler.{end_wait}"
 msgctxt "MsgWeyardSarahStrapReply"
 msgid "12361"
 msgstr "Exactly. I'll keep it in\nmy notes, but a strap\nis not a person's name.{end_wait}"
+
+msgctxt "MsgWeyardSurveyCrewClosed"
+msgid "12362"
+msgstr "The crew is back at work.\nThey told me you found\ntheir tools for them.{page_break}I am glad they can earn\ntheir living again.\nThank you.{end_wait}"
+
+msgctxt "MsgWeyardVenusSwitchSecond"
+msgid "12363"
+msgstr "The first path is open.\nOpen the second instead?{end_now}"
+
+msgctxt "MsgWeyardVenusSwitchFirst"
+msgid "12364"
+msgstr "The second path is open.\nOpen the first instead?{end_now}"
+
+msgctxt "MsgWeyardKegareAfterIsaac"
+msgid "12365"
+msgstr "Do you think she meant it?\nWhen she spoke about\nthe man by the wharf?{end_wait}"
+
+msgctxt "MsgWeyardKegareAfterMia"
+msgid "12366"
+msgstr "I think she was afraid\nhe would turn away if\nhe knew who she was.{end_wait}"
+
+msgctxt "MsgWeyardKegareAfterIsaacReply"
+msgid "12367"
+msgstr "We may see her again.\nWhat will you do then?{end_wait}"
+
+msgctxt "MsgWeyardKegareAfterMiaReply"
+msgid "12368"
+msgstr "Ask her what she wants.\nNot what she wants\nto take from me.{end_wait}"

@@ -1307,6 +1307,16 @@ static void Lalivero_KegareAftermath(void) {
   Event_WaitFrames(16);
   Event_SetMessageId(MsgDarkKegareMiaReflects);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
+    Event_SetMessageId(MsgWeyardKegareAfterIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterMia);
+    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterIsaacReply);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterMiaReply);
+    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  }
   Event_End();
 }
 

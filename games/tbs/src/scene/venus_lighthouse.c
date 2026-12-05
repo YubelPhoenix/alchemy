@@ -1405,10 +1405,26 @@ static void VenusLighthouse_SearchStatue(void) {
   work->busy = 1;
   Event_Start();
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
-  FieldMessage_Show(MsgVenusStatueSpeaksIsaacSoulYe, 1);
-  Event_SetMessageId(MsgWeyardVenusPathChoice);
-  Event_OpenMessage(ACTOR_PARTY_LEADER, 1);
-  first = Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 1) == 0;
+  /* Reopening the statue is a reversible route decision, not a forced
+   * rerun of the lengthy light/camera sequence. Normalize inconsistent old
+   * flags through the original initial selection prompt. */
+  if (!!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) !=
+      !!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH)) {
+    first = GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) != 0;
+    Event_SetMessageId(first ? MsgWeyardVenusSwitchSecond : MsgWeyardVenusSwitchFirst);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 1);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 1) != 0) {
+      Event_End();
+      work->busy = 0;
+      return;
+    }
+    first = !first;
+  } else {
+    FieldMessage_Show(MsgVenusStatueSpeaksIsaacSoulYe, 1);
+    Event_SetMessageId(MsgWeyardVenusPathChoice);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 1);
+    first = Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 1) == 0;
+  }
   PaletteFade_ApplySource(PALETTE_TINT_NONE, PALETTES_ALL);
   PaletteFade_ApplyTarget(PALETTE_TINT_PALE, PALETTES_ALL);
   PaletteFade_StartInterpolation(120);
