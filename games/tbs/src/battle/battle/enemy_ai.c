@@ -190,13 +190,14 @@ select_again:
 #ifdef ASHFALL_DIAG_BATTLE
   // Diagnostic ROM only: Aja walks her eight places in order, one a turn, so
   // a capture sees every technique; the campaign Heart uses her plain attack
-  // (place 3), the motion reference.
+  // (place 2, ABILITY_ATTACK in enemies.c; place 3 is Avalanche), the motion
+  // reference.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
     selection = selectionMemory->selection & 7;
     if (retry != 0)
       selectionMemory->selection = selection + 1;
   } else if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN) {
-    selection = 3;
+    selection = 2;
   }
 #endif
   // A place marked for an item: use the first item held, if any. Once an

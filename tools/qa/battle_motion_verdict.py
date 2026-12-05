@@ -9,9 +9,10 @@ evidence/verdict.md. Exits 1 unless every check on the aja capture passes.
 Collecting evidence and passing it are separate: a capture that ran but
 whose motion fails is a failure here.
 
-Aja's eight places run in order, one a round (the diagnostic ROM's cycle):
-round 1 Attack, 2 Terra Strike, 3 Cyclone Slash, 4 Barrage, 5 Brute Force,
-6 Onslaught, 7 Swift Strike, 8 Stand Ready.
+Aja's eight places run in order, one a round (the diagnostic ROM's cycle). The
+cycle starts on her last place: round 1 Stand Ready, 2 Attack, 3 Terra Strike,
+4 Cyclone Slash, 5 Barrage, 6 Brute Force, 7 Onslaught, 8 Swift Strike (each
+confirmed by its battle message in the pass-398 capture).
 """
 import json, statistics, sys
 from pathlib import Path
@@ -42,7 +43,8 @@ def main():
         checks.append((name, bool(ok), detail))
 
     check('heart capture complete', heart and heart.get('actions'), 'heart-reference/summary.json')
-    check('aja capture complete', aja and len(by_round(aja)) >= 8, f"{len(by_round(aja)) if aja else 0} of 8 rounds")
+    # Stand Ready (round 1) leaves no motion span; the seven moving techniques must each have one.
+    check('aja capture complete', aja and all(r in by_round(aja) for r in range(2, 9)), f"{len(by_round(aja)) if aja else 0} of 7 moving rounds")
     if not (heart and aja):
         return finish(root, checks, notes)
 
@@ -58,7 +60,7 @@ def main():
 
     rounds = by_round(aja)
     for r in range(1, 9):
-        name = TECHNIQUES[r - 1]
+        name = TECHNIQUES[(r - 2) % 8]
         acts = rounds.get(r, [])
         moving = [a for a in acts if 'approach_frames' in a]
         if name == 'Stand Ready':
@@ -87,7 +89,7 @@ def main():
     if base:
         b = base.get('entry', {})
         notes.append(f"Baseline main at battle entry: rear frame 5 on {len(b.get('rear_frames', []))} frames")
-        ba = [x for x in base.get('actions', []) if 'approach_frames' in x and x['name'].startswith('round01')]
+        ba = [x for x in base.get('actions', []) if 'approach_frames' in x and x['name'].startswith('round02')]
         if ba:
             notes.append(f"Baseline main Attack: approach {ba[0]['approach_frames']} frames, travelled "
                          f"{ba[0]['travelled_fraction']} of the way, overshoot {ba[0]['overshoot']}")

@@ -276,7 +276,9 @@ def measure(trace):
     bad = {}
     for t in trace:
         for p in t['party']:
-            if p.get('frame') in (None, 255) or p.get('anim') is None:
+            # frame 255 with a sprite anim is a pose held past its last frame (the damage pose under a long
+            # message), and the sprite is still drawn: pass-398 capture, Ivan under Barrage. Missing is no anim.
+            if p.get('anim') is None or p.get('frame') is None:
                 bad.setdefault(p['unit'], 0); bad[p['unit']] += 1
     out['party_frames_missing'] = bad
     return out
