@@ -35,7 +35,7 @@ int main(void){for(int west=0;west<2;west++)for(int east=0;east<2;east++)for(int
 ''')
  def test_native_interaction_locations(self):
   p=viewer.Project(ROOT)
-  for idx,points in [(220,[(5,10,50),(21,10,51)]),(221,[(11,16,52)])]:
+  for idx,points in [(220,[(5,5,50),(21,5,51)]),(221,[(11,16,52)])]:
    d=p.load(idx)
    for x,y,b in points:
     self.assertEqual(d['cells'][128*y+x][1:],(b,0))
