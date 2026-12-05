@@ -1,0 +1,61 @@
+{
+  "name": "road-approach-retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BilibinBarricade",
+    "entrance": 1,
+    "xz": [
+      56,
+      376
+    ],
+    "flags": [
+      "0xa20",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb0a",
+      "0xa46",
+      "0xa4e",
+      "0x881"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb0a": 0,
+          "0xa46": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0a": 1
+        }
+      },
+      "press": "RIGHT",
+      "hold": 0.35,
+      "wait": 0.5,
+      "max": 6
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BilibinBarricade",
+        "flags": {
+          "0xb0a": 1,
+          "0xa46": 0
+        }
+      }
+    }
+  ],
+  "requires_symbols": [
+    "SceneId_BilibinBarricade",
+    "MsgWeyardBilibinChiefCache"
+  ]
+}

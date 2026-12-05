@@ -397,6 +397,21 @@ static void Bilibin_AshAmbush(void) {
   Event_End();
 }
 
+// Crossing the western approach brings the hired men into the route. A
+// refusal does not block the road; direct talk can still retry the encounter.
+static void Bilibin_ApproachAshAmbush(void) {
+  if (!Bilibin_AshAmbushActive() ||
+      GameFlag_Get(FLAG_WEYARD_ASH_ROAD_APPROACHED) ||
+      GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_PENDING) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE) ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_JENNA) ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF) ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_HIRELING)) return;
+  GameFlag_Set(FLAG_WEYARD_ASH_ROAD_APPROACHED);
+  Bilibin_AshAmbush();
+}
+
 static void Bilibin_AshAmbushAftermath(void) {
   s32 victory = Bilibin_AshAmbushActive() &&
       gSaveBlock.entrance == BILIBIN_BARRICADE_AFTER_ASH_AMBUSH &&
@@ -413,6 +428,13 @@ static void Bilibin_AshAmbushAftermath(void) {
   if (Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF)) {
     Event_SetMessageId(MsgWeyardAshAmbushChiefLost);
     Event_ShowMessageAndWait(ACTOR_BARRICADE_ASH_CHIEF, 0);
+    // The chief saw the witness conceal the written directions. Winning the
+    // confrontation opens the existing physical search without a town detour.
+    if (!GameFlag_Get(FLAG_WEYARD_ASH_CACHE_HINT)) {
+      Event_SetMessageId(MsgWeyardBilibinChiefCache);
+      Event_ShowMessageAndWait(ACTOR_BARRICADE_ASH_CHIEF, 0);
+      GameFlag_Set(FLAG_WEYARD_ASH_CACHE_HINT);
+    }
   }
   // The western path is ordinary flat ground. Move one man at a time so the
   // other cannot obstruct his route. Park off map after walking out of view.
@@ -1594,6 +1616,7 @@ struct Trigger gBilibinTriggers[] = {
 };
 
 struct Trigger gBilibinBarricadeTriggers[] = {
+    { TRIGGER_STEP, 61, FLAG_WEYARD_ASH_ROAD_APPROACHED, EVENT(Bilibin_ApproachAshAmbush) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, BILIBIN_BARRICADE_TO_WORLD_MAP_EAST },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, BILIBIN_BARRICADE_TO_WORLD_MAP_WEST },
     { TRIGGER_TALK, ACTOR_BARRICADE_ASH_JENNA, FLAG_WEYARD_ASH_AMBUSH_DONE, EVENT(Bilibin_AshAmbush) },

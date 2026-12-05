@@ -1334,6 +1334,21 @@
    "name": "FLAG_OSSUARY_EAST_COPIED",
    "owner": "Ossuary Reveal and burial-record comparison",
    "state": "registered"
+  },
+  "0xb0a": {
+   "name": "FLAG_WEYARD_ASH_ROAD_APPROACHED",
+   "owner": "Bilibin road confrontation and evidence",
+   "state": "registered"
+  },
+  "0xb0b": {
+   "name": "FLAG_WEYARD_ASH_ROAD_LETTER_REPORTED",
+   "owner": "Bilibin road confrontation and evidence",
+   "state": "registered"
+  },
+  "0xb0c": {
+   "name": "FLAG_WEYARD_ASH_ROAD_REWARD",
+   "owner": "Bilibin road confrontation and evidence",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

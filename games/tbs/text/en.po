@@ -70172,3 +70172,31 @@ msgstr "The named graves carry\nfamily marks. The last\nthree entries lack them.
 msgctxt "MsgWeyardOssuaryImpressionsReply"
 msgid "12547"
 msgstr "Then numbers alone will\nnot identify them. I will\nkeep the marks on record.{end_wait}"
+
+msgctxt "MsgWeyardBilibinChiefCache"
+msgid "12548"
+msgstr "A woman hid a note\nunder the river crates.\nMaybe it tells you why.{end_wait}"
+
+msgctxt "MsgWeyardBilibinLetterPresent"
+msgid "12549"
+msgstr "Someone tried to lure\nme away from my friends.\nThese are her directions.{end_wait}"
+
+msgctxt "MsgWeyardBilibinLetterGuard"
+msgid "12550"
+msgstr "I will keep a copy.\nWe can warn travelers,\nbut a note proves little.{end_wait}"
+
+msgctxt "MsgWeyardBilibinRoadProof"
+msgid "12551"
+msgstr "The man confessed. His\naccount matches the note.\nYou saved us trouble.{page_break}Take some spare gear\nfor the road to Kolima.\nYou will need it.{end_wait}"
+
+msgctxt "MsgWeyardBilibinRoadGearChoice"
+msgid "12552"
+msgstr "Take a Bronze Shield?\nNo: take Leather Gloves.{end_now}"
+
+msgctxt "MsgWeyardBilibinRoadGearFull"
+msgid "12553"
+msgstr "No room? Come back.\nI will keep both here.{end_wait}"
+
+msgctxt "MsgWeyardBilibinRoadGearGiven"
+msgid "12554"
+msgstr "Keep your companions\nclose on the road.\nWe will watch this one.{end_wait}"
