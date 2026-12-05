@@ -1,0 +1,51 @@
+{
+ "id": "aqueduct",
+ "name": "Sunken Aqueduct",
+ "group": "Dungeons",
+ "tracker_known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.",
+ "tracker_next": "DESIGN HOLD: establish purpose, visible player objective, room progression, hydraulic source/waterfall/receiving basin/outlet, readable puzzle feedback, meaningful encounters/reward and narrative. Show coherent layout for review before further art or mechanics. Waterfall animation separately unverified. Corrected continuous route stopped at (295.3,90.7) on way to (264,88); separate detour/regulator passed. Natural route, full collision, save/reload and public access remain pending.",
+ "purpose": "OPEN: not yet recorded; fill from the location source and design review",
+ "player_objective": "OPEN: user asked what the player is supposed to do here; design hold until answered",
+ "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+ "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+ "exits": "OPEN: not yet recorded; fill from the location source and design review",
+ "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+ "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+ "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+ "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+ "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+ "environmental_animations": "OPEN: not yet recorded; fill from the location source and design review",
+ "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+ "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+ "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+ "native_tests": [
+  {
+   "test": "natural arrival-to-completion playthrough, save and reload",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": ""
+  }
+ ],
+ "visual_findings": [
+  {
+   "finding": "User rejected the overall layout and composition (Pass 371 review)",
+   "status": "open",
+   "evidence": "docs/ashfall-continuity-review.md, Pass 371 findings"
+  },
+  {
+   "finding": "Waterfall has no believable hydraulic role (source, receiving basin, outlet); its animation is separately unverified",
+   "status": "open",
+   "evidence": "docs/ashfall-tracker-policy.md, player-first design gate"
+  },
+  {
+   "finding": "Both-drained gallery state: the east bridge shows dark cells whose picture changes without collision (cells 21-22,17)",
+   "status": "open",
+   "evidence": "tools/qa/collision/mechanism_states.py, AqueductGallery-states.png"
+  },
+  {
+   "finding": "Both-drained gallery state: a corridor strip is drawn past the top edge of the room",
+   "status": "open",
+   "evidence": "tools/qa/collision/mechanism_states.py, AqueductGallery-states.png"
+  }
+ ]
+}

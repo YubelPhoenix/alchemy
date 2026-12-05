@@ -1,0 +1,36 @@
+{
+ "id": "side-areas",
+ "name": "Existing Golden Sun optional areas",
+ "group": "Dungeons",
+ "tracker_known": "Existing optional areas retained",
+ "tracker_next": "Inventory Vault Cave, Lunpa, Crossbone Isle and other optional routes; audit changed flags and rewards",
+ "purpose": "OPEN: not yet recorded; fill from the location source and design review",
+ "player_objective": "OPEN: not yet recorded; fill from the location source and design review",
+ "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+ "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+ "exits": "OPEN: not yet recorded; fill from the location source and design review",
+ "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+ "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+ "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+ "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+ "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+ "environmental_animations": "OPEN: not yet recorded; fill from the location source and design review",
+ "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+ "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+ "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+ "native_tests": [
+  {
+   "test": "natural arrival-to-completion playthrough, save and reload",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": ""
+  }
+ ],
+ "visual_findings": [
+  {
+   "finding": "location-specific visual review not yet done",
+   "status": "open",
+   "evidence": ""
+  }
+ ]
+}

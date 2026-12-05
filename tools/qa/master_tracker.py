@@ -13,12 +13,14 @@ previous checkpoint; default the last earlier commit that changed the tracker).
 """
 import argparse
 import json
+import sys
 import re
 import subprocess
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 REQUIRED = set('alderwatch blackmere waystation mournhollow parish veilrest survey gaol ossuary aqueduct observatory hollow-roots forbidden-sanctum aja ash-jenna kegare sarah heart mystery vale sol vault goma bilibin tret mercury mogall fuchin altin lamakan kalay tolbi altmiller babi gondowan lalivero venus ending formations gear abilities architecture music sprites dialogue native integration continuity tracker rift wraith side-areas map-editor legacy-audit release'.split())
 LEVELS = {'unverified','source','host','build','diagnostic','natural'}
 LOCATION_GATE = {'architecture','visual_presentation','gameplay','narrative','native_verification'}
@@ -169,8 +171,18 @@ def default_rev():
     return revs[0] if revs else ((git('merge-base', 'HEAD', 'origin/main') or '').strip() or None)
 
 
+def manifest_audit(data):
+    """Location manifests (location_manifest.py): broken or missing manifests and
+    acceptance with open items are errors; open items are one summary warning."""
+    import location_manifest
+    errors, open_items = location_manifest.audit(data)
+    return errors, ([f'{len(open_items)} open location manifest items (python3 tools/qa/location_manifest.py check '
+                      f'--show-open); they block acceptance only'] if open_items else [])
+
+
 def full_audit(data, rev=None, release=False):
     errors, warnings = audit(data)
+    e, w = manifest_audit(data); errors += e; warnings += w
     for e, w in (rotation_audit(data), evidence_audit(data, release), history_audit(data, rev) if rev else ([], [])):
         errors += e; warnings += w
     return errors, warnings
