@@ -30,7 +30,7 @@ jobs:
       - name: Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential git curl patch rsync binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil xvfb libxtst6 libx11-6 libgl1 libegl1 libfuse2 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxcb-randr0 libxcb-render-util0 libxcb-image0
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch rsync binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil xvfb libxtst6 libx11-6 libgl1 libegl1 libfuse2 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxcb-randr0 libxcb-render-util0 libxcb-image0 cmake zlib1g-dev
       - name: Fetch GNU sources with mirror fallback
         # ftp.gnu.org alone has stalled whole runs. Fill in the two archives the
         # bootstrap downloads, checked against the SHA-256 the build pins.
@@ -70,6 +70,8 @@ jobs:
           rsync -a --exclude /out ./ "$RUNNER_TEMP/base/"
           git diff HEAD origin/main -- games/ $(for f in $hooks; do echo ":!$f"; done) | (cd "$RUNNER_TEMP/base" && git apply)
           echo "baseline $(git rev-parse origin/main) plus the diagnostic hooks" >> evidence/source.txt
+      - name: Build the headless emulator host (libmgba 0.10.5)
+        run: make -C tools/ashfall_devkit/runner/headless
       - name: Capture
         run: |
           set +e
@@ -79,8 +81,8 @@ jobs:
             rsync -a --exclude /out "$1/" "$RUNNER_TEMP/b-$2/"
             (cd "$RUNNER_TEMP/b-$2" && make -j2 tbs-en CARGO=false CFLAGS_tbs="$flags -DASHFALL_DIAG_ENCOUNTER=$3" >/dev/null) || { echo "$2 build failed" >> evidence/summary.txt; failed=1; return; }
             sha256sum "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.gba" >> evidence/diag.sha256
-            timeout 40m python3 tools/qa/battle_motion_capture.py --rom "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.gba" \
-              --elf "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.elf" --appdir squashfs-root --out "evidence/$2" --rounds $4 --label $2 \
+            timeout 10m python3 tools/qa/battle_motion_capture.py --rom "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.gba" \
+              --elf "$RUNNER_TEMP/b-$2/out/tbs-en/tbs-en.elf" --backend headless --out "evidence/$2" --rounds $4 --label $2 \
               > "evidence/$2.log" 2>&1
             code=$?
             echo "$2 capture exit $code" >> evidence/summary.txt

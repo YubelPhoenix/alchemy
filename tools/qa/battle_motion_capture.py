@@ -31,6 +31,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ashfall_devkit/runner'))
 from qt_driver import Session, Gdb  # noqa: E402
 
+HEADLESS = False                # --backend headless: libmgba 0.10.5, one `run 1` per game frame
+
 # struct offsets (games/tbs/include; see the module docstring)
 WORK_OBJECTS = 116          # BattleWork.objects
 OBJECT_SIZE = 44            # sizeof(struct BattleObject)
@@ -85,6 +87,20 @@ class Stepper:
             if Gdb._stop_reply(body):
                 self.g._running = False; return
         raise IOError('no stop after continue')
+
+
+class FrameStepper:
+    """Headless: the core stops at the end of every frame by itself, so a step is one frame."""
+    def __init__(self, session): self.s = session
+    def arm(self): pass
+    def disarm(self): pass
+    def step(self): self.s.run(1)
+
+
+def pause(s, seconds):
+    """Wall clock with Qt; game time headless."""
+    if HEADLESS: s.advance(seconds)
+    else: time.sleep(seconds)
 
 
 class Reader:
@@ -159,11 +175,11 @@ def defend_all(s, log):
 
 def wait_menu(s, log, what, limit=90):
     """Free-running: press A for any waiting message until the command menu."""
-    t0, presses = time.time(), 0
+    t0, presses = (s.frames / 60 if HEADLESS else time.time()), 0
     while True:
-        time.sleep(0.6)
+        pause(s, 0.6)
         if menu_up(s.frame()): return
-        if time.time() - t0 > limit: raise SystemExit(f'{what}: no command menu after {limit}s')
+        if (s.frames / 60 if HEADLESS else time.time()) - t0 > limit: raise SystemExit(f'{what}: no command menu after {limit}s')
         s.press('A', 0.4); presses += 1
         log.append(f'{what}: A for a message ({presses})')
 
@@ -274,7 +290,8 @@ def write_span(out, name, trace, images):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rom', required=True); ap.add_argument('--elf', required=True)
-    ap.add_argument('--appdir', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--appdir'); ap.add_argument('--out', required=True)
+    ap.add_argument('--backend', choices=('qt', 'headless'), default='qt')
     ap.add_argument('--rounds', type=int, default=8); ap.add_argument('--label', default='enemy')
     ap.add_argument('--max-round-frames', type=int, default=2400)
     ap.add_argument('--entry-frames', type=int, default=240)
@@ -282,17 +299,25 @@ def main():
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     sym = symbols(a.elf)
     log, summary = [], dict(label=a.label, evidence='diagnostic native gameplay, frame-stepped', actions=[])
-    s = Session(Path(a.appdir), Path(a.rom), out / 'session', gdb=True, isolate=False, gdb_port=2345)
+    global HEADLESS
+    HEADLESS = a.backend == 'headless'
+    if HEADLESS:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ashfall_devkit/runner/headless'))
+        from headless_driver import HeadlessSession
+        s = HeadlessSession(Path(a.rom), out / 'session')
+        summary['evidence'] = 'diagnostic native gameplay, frame-stepped (headless libmgba 0.10.5, game time)'
+    else:
+        if not a.appdir: raise SystemExit('--appdir is required with the Qt backend')
+        s = Session(Path(a.appdir), Path(a.rom), out / 'session', gdb=True, isolate=False, gdb_port=2345)
     s.start()
     try:
         g = s.gdb(); g.resume()
-        st = Stepper(g, sym['Oam_BuildBuffer']); rd = Reader(g, sym)
+        st = FrameStepper(s) if HEADLESS else Stepper(g, sym['Oam_BuildBuffer']); rd = Reader(g, sym)
         # battle entry: step from the first battle frame to the first menu
-        t0 = time.time()
-        while time.time() - t0 < 60:
+        for _ in range(300):
             g.halt(); ok = rd.state(); g.resume()
             if ok: break
-            time.sleep(0.2)
+            pause(s, 0.2)
         else:
             raise SystemExit('the battle never started')
         st.arm()
