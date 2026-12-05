@@ -271,8 +271,8 @@
   },
   {
    "walk_to": [
-    248,
-    384
+    272,
+    360
    ],
    "map": "map_editor_northroadwaystation",
    "tol": 5,
@@ -301,7 +301,7 @@
    ]
   },
   {
-   "press": "UP",
+   "press": "LEFT",
    "hold": 0.08,
    "wait": 0.4
   },
