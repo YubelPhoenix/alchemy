@@ -133,7 +133,9 @@ class Run:
         if st.get('clear_inventory'):             # diagnostic: empty the leader's inventory
             for k in range(15): struct.pack_into('<H', b, sb + 0x2c0 + 0xd8 + 2 * k, 0)
         if st.get('fill_inventory'):              # diagnostic: fill the leader's 15 inventory slots (struct Unit.inventory at +0xd8) so the bag is full
-            for k in range(15): struct.pack_into('<H', b, sb + 0x2c0 + 0xd8 + 2 * k, 0xb4)
+            # "party": all eight characters (struct Unit, 0x14c bytes each), so PartyInventory_HasSpace is 0 for any party.
+            for u in range(8 if st['fill_inventory'] == 'party' else 1):
+                for k in range(15): struct.pack_into('<H', b, sb + 0x2c0 + 0x14c * u + 0xd8 + 2 * k, 0xb4)
         if 'injure' in st:
             i = st['injure']; u = sb + 0x2c0; struct.pack_into('<hh', b, u + 0x14, i.get('gauge_hp', 0x1800), i.get('gauge_pp', 0x1000)); struct.pack_into('<hh', b, u + 0x38, i['hp'], i['pp'])
         stamp = sp.rom_build_stamp(s.rom.read_bytes(), s.sym['Resource_BuildStamp'])
@@ -306,7 +308,7 @@ class Run:
         return s.snap()
     def step(s, i, st):
         rec = dict(i=i, step={k: v for k, v in st.items()})
-        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'native_save', 'reload', 'press', 'shot', 'checkpoint', 'battle_checkpoint', 'remember_items', 'note', 'wait') if k in st), None)
+        kind = next((k for k in ('until', 'walk_to', 'expect', 'free', 'fight', 'native_save', 'reload', 'press', 'shot', 'checkpoint', 'battle_checkpoint', 'remember_items', 'note', 'wait') if k in st), None)
         if kind == 'remember_items':   # read-only baseline for item_delta: the fixture's own stock need not be known
             s.item_base = {hex(int(str(n), 0)): s.item_count(int(str(n), 0)) for n in st['remember_items']}; rec['items'] = dict(s.item_base)
         elif kind == 'press':
@@ -368,10 +370,25 @@ class Run:
             for n in range(st.get('max', 20)):
                 if not s.dialogue_open(): s.sleep(0.4)
                 if not s.dialogue_open(): break
+                # "pre": a key pressed first each time (RIGHT moves a Yes/No cursor to No and does nothing to plain text).
+                if st.get('pre'): s.s.press(st['pre'], 0.25, hold=0.08)
                 s.s.press('A', st.get('wait', 0.7), hold=st.get('hold', 0.12)); rec['presses'] = n + 1
             else:
                 # The last allowed input may have closed the window.
                 if s.dialogue_open(): raise Fail('dialogue still open after max presses')
+        elif kind == 'fight':   # the battle an event just requested: wait for it, fight it with Attack, let the return events run
+            from battle_controller import BattleReader, fight as fight_battle
+            f = st['fight'] if isinstance(st['fight'], dict) else {}; reader = BattleReader(s.g, s.sym)
+            for _ in range(int(f.get('start_seconds', 12) / 0.5)):
+                if reader.snapshot().get('active'): break
+                s.sleep(0.5)
+            else:
+                rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail('fight: no battle started')
+            r = fight_battle(s.s, reader, s.out, max_seconds=f.get('max_seconds', 300), log=lambda *a: None)
+            rec['battle'] = {k: r.get(k) for k in ('ending', 'sequence_result', 'formation', 'seconds')}
+            s.sleep(f.get('settle', 6))
+            if r.get('ending') != f.get('ending', 'victory'):
+                rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail(f'fight ended {r.get("ending")}, wanted {f.get("ending", "victory")}')
         elif kind == 'native_save':   # the game's own route: START -> Pause menu -> Save your quest -> file 1 -> Yes -> "saved"
             for k, w in (('START', 1.5), ('A', 1.5), ('A', 2.0), ('LEFT', 0.6)): s.s.press(k, w)
             rec['file_prompt'] = s.shot(f'save-prompt-{i}'); s.s.press('A', 3.0); rec['file_saved'] = s.shot(f'save-done-{i}'); s.s.press('A', 2.5)

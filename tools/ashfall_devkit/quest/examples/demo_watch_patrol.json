@@ -1,0 +1,61 @@
+{
+  "id": "watch_patrol",
+  "note": "Quest Factory demonstration and CI fixture, applied only in a scratch checkout; not campaign content.",
+  "scene_file": "games/tbs/src/scene/alderwatch.c",
+  "include_after": "alderwatch_services.inc",
+  "enter_hook": {"file": "games/tbs/src/scene/alderwatch.c", "after": "if (gSaveBlock.sceneId==(s32)&SceneId_Alderwatch) Alderwatch_ResolveAjaReturn();"},
+  "stages": ["accepted", "done"],
+  "flags": ["bombs_given", "thanked", "traded"],
+  "battles": {
+    "patrol": {"zone": "ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD", "slot": 0, "formation": "FORMATION_GOMA_BRIDGE_GUARD", "enemies": 3,
+               "return_scene": "SceneId_Alderwatch", "return_entrance": 1}
+  },
+  "messages": {
+    "offer": "Raiders have been seen on the south road. Will you drive them off for us?",
+    "accepted": "Thank you. Tell me when you are ready to go.",
+    "declined": "I understand. We will hold the gate as long as we can.",
+    "ready": "The raiders are close. Shall we go now?",
+    "later": "Then rest a while. They will not wait forever.",
+    "reward": "They are gone. Take these smoke bombs. They served me well.",
+    "bag_full": "Your packs are full. Come back when you have room.",
+    "after": "The road is quiet again, thanks to you.",
+    "relief_thought": "I hope they come back safe...",
+    "watch_thanks": "You cleared the road? Here, this is from the watch.",
+    "trade": "Could you spare two of those smoke bombs? I will pay thirty coins.",
+    "trade_done": "Much obliged. These will keep the gate safe.",
+    "trade_no": "No matter. Keep them."
+  },
+  "npcs": [
+    {
+      "name": "gate_relief", "table": "sAlderwatchTriggers", "actor": 12,
+      "when": [
+        {"if": {"stage": "done"}, "script": [{"say": "after"}]},
+        {"if": {"won": "patrol"}, "script": [{"say": "reward"},
+          {"give_item": "ITEM_SMOKE_BOMB", "count": 3, "stackable": true, "once_flag": "bombs_given", "full_say": "bag_full"},
+          {"if": {"flag": "bombs_given"}, "then": [{"stage": "done"}]}]},
+        {"if": {"stage": "accepted"}, "script": [{"ask": "ready", "yes": [{"battle": "patrol"}], "no": [{"say": "later"}]}]}
+      ],
+      "chain_first": true,
+      "script": [{"ask": "offer", "yes": [{"stage": "accepted"}, {"say": "accepted"}], "no": [{"say": "declined"}]}],
+      "mind_read": {"when": [{"if": {"all": [{"stage": "accepted"}, {"not_stage": "done"}]}, "script": [{"say": "relief_thought"}]}]}
+    },
+    {
+      "name": "gate_watch", "table": "sAlderwatchTriggers", "actor": 8,
+      "when": [
+        {"if": {"all": [{"stage": "done"}, {"not_flag": "thanked"}]}, "script": [{"say": "watch_thanks"}, {"give_coins": 40, "once_flag": "thanked"}]},
+        {"if": {"all": [{"flag": "thanked"}, {"not_flag": "traded"}, {"has_item": "ITEM_SMOKE_BOMB", "count": 2}]},
+         "script": [{"ask": "trade", "yes": [{"take_item": "ITEM_SMOKE_BOMB", "count": 2}, {"give_coins": 30, "once_flag": "traded"}, {"say": "trade_done"}], "no": [{"say": "trade_no"}]}]}
+      ]
+    }
+  ],
+  "test": {
+    "start": {"scene": "SceneId_Alderwatch", "entrance": 1, "flags": ["0x96f", "0x89f", "0x8e2", "0xa11"], "coins": 100},
+    "npcs": {
+      "gate_relief": {"scene": "SceneId_Alderwatch", "stand": [280, 544], "face": "DOWN"},
+      "gate_watch": {"scene": "SceneId_Alderwatch", "stand": [360, 544], "face": "DOWN"}
+    },
+    "mind_read_shortcut": "0x28d",
+    "items_not_held": ["ITEM_SMOKE_BOMB"],
+    "base_save": "goma-bridge-early.sav"
+  }
+}
