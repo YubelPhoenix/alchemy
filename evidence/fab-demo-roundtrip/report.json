@@ -1,0 +1,1149 @@
+{
+  "scenario": "fab-demo-roundtrip",
+  "rom_sha256": "7e7c2e6ac412b632df83a9f2760a6b45834f6aeaa51717dd531c44756045ae11",
+  "elf_sha256": "af456a50f6eb3e364b82b3b18a3617dcae7b30d982dadefd1c9d1c6925d89744",
+  "scenario_sha256": "7a616b7dfba7eba831e63b3fb91c4110bd04e7d9a6685ad56da440ab05b922dc",
+  "runner_sha256": "52f8ae7b3ee3424389aa8cd3f516e2912f9574345494c82f4a33d773c2b5b636",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadFabDemoYard",
+    "entrance": 1,
+    "xz": [
+      168,
+      152
+    ],
+    "flags": [],
+    "diagnostic_notes": "Starts in the generated yard from a patched save; the yard is reachable from nothing else by design (isolated demonstration). Every step after the start is ordinary key input."
+  },
+  "steps": [
+    {
+      "i": 0,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadFabDemoYard",
+          "flags": {
+            "0xaf9": 0
+          }
+        },
+        "label": "arrived in the generated yard, gift not given"
+      },
+      "state": {
+        "flags": {
+          "0xaf9": 0
+        },
+        "scene": 253,
+        "frame": 473,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 152.0,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 1,
+      "step": {
+        "shot": "yard-arrival"
+      },
+      "file": "yard-arrival.png"
+    },
+    {
+      "i": 2,
+      "step": {
+        "remember_items": [
+          "0xb4"
+        ]
+      },
+      "items": {
+        "0xb4": 8
+      }
+    },
+    {
+      "i": 3,
+      "step": {
+        "walk_to": [
+          200,
+          180
+        ],
+        "tol": 6,
+        "budget": 40
+      },
+      "end": {
+        "flags": {},
+        "scene": 253,
+        "frame": 621,
+        "x": 194.71499633789062,
+        "y": 0.0,
+        "z": 174.21774291992188,
+        "facing": 4096,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          253,
+          168,
+          152
+        ],
+        [
+          253,
+          184,
+          152
+        ],
+        [
+          253,
+          184,
+          165
+        ],
+        [
+          253,
+          190,
+          165
+        ],
+        [
+          253,
+          190,
+          171
+        ],
+        [
+          253,
+          192,
+          171
+        ],
+        [
+          253,
+          192,
+          173
+        ],
+        [
+          253,
+          194,
+          173
+        ],
+        [
+          253,
+          194,
+          174
+        ],
+        [
+          253,
+          195,
+          174
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 4,
+      "step": {
+        "press": "DOWN",
+        "hold": 0.1,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 5,
+      "step": {
+        "press": "A",
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 6,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "the yard NPC speaks (generated actor and message)"
+      },
+      "state": {
+        "flags": {},
+        "scene": 253,
+        "frame": 692,
+        "x": 194.71499633789062,
+        "y": 0.0,
+        "z": 176.69406127929688,
+        "facing": 14080,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 8,
+        "voice_sound": 280
+      },
+      "ok": true
+    },
+    {
+      "i": 7,
+      "step": {
+        "shot": "yard-npc"
+      },
+      "file": "yard-npc.png"
+    },
+    {
+      "i": 8,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 2
+    },
+    {
+      "i": 9,
+      "step": {
+        "expect": {
+          "dialogue": "closed"
+        },
+        "label": "yard dialogue closed"
+      },
+      "state": {
+        "flags": {},
+        "scene": 253,
+        "frame": 783,
+        "x": 194.71499633789062,
+        "y": 0.0,
+        "z": 176.69406127929688,
+        "facing": 14080,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 10,
+      "step": {
+        "walk_to": [
+          168,
+          164
+        ],
+        "tol": 4,
+        "budget": 30
+      },
+      "end": {
+        "flags": {},
+        "scene": 253,
+        "frame": 1045,
+        "x": 164.0022735595703,
+        "y": 0.0,
+        "z": 167.9933624267578,
+        "facing": 4096,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          253,
+          195,
+          177
+        ],
+        [
+          253,
+          182,
+          177
+        ],
+        [
+          253,
+          178,
+          177
+        ],
+        [
+          253,
+          178,
+          172
+        ],
+        [
+          253,
+          175,
+          172
+        ],
+        [
+          253,
+          175,
+          170
+        ],
+        [
+          253,
+          175,
+          170
+        ],
+        [
+          253,
+          174,
+          170
+        ],
+        [
+          253,
+          173,
+          170
+        ],
+        [
+          253,
+          173,
+          169
+        ],
+        [
+          253,
+          172,
+          169
+        ],
+        [
+          253,
+          172,
+          168
+        ],
+        [
+          253,
+          172,
+          168
+        ],
+        [
+          253,
+          172,
+          168
+        ],
+        [
+          253,
+          172,
+          168
+        ],
+        [
+          253,
+          172,
+          168
+        ],
+        [
+          253,
+          162,
+          168
+        ],
+        [
+          253,
+          162,
+          168
+        ],
+        [
+          253,
+          163,
+          168
+        ],
+        [
+          253,
+          164,
+          168
+        ],
+        [
+          253,
+          164,
+          168
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 11,
+      "step": {
+        "walk_to": [
+          168,
+          112
+        ],
+        "tol": 6,
+        "budget": 50,
+        "expect_scene": "SceneId_NorthroadFabDemoCottage"
+      },
+      "end": {
+        "flags": {},
+        "scene": 254,
+        "frame": 1089,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          253,
+          164,
+          168
+        ],
+        [
+          253,
+          164,
+          137
+        ],
+        [
+          254,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 12,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 13,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadFabDemoCottage",
+          "near": [
+            88,
+            200,
+            16
+          ]
+        },
+        "label": "the prefab's door (remapped to exit 1) leads into the generated cottage"
+      },
+      "state": {
+        "flags": {},
+        "scene": 254,
+        "frame": 1177,
+        "x": 88.0,
+        "y": 0.0,
+        "z": 200.0,
+        "facing": 49152,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 14,
+      "step": {
+        "shot": "cottage-arrival"
+      },
+      "file": "cottage-arrival.png"
+    },
+    {
+      "i": 15,
+      "step": {
+        "walk_to": [
+          152,
+          200
+        ],
+        "tol": 6,
+        "budget": 30
+      },
+      "end": {
+        "flags": {},
+        "scene": 254,
+        "frame": 1301,
+        "x": 146.54083251953125,
+        "y": 0.0,
+        "z": 200.0,
+        "facing": 0,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          254,
+          88,
+          200
+        ],
+        [
+          254,
+          114,
+          200
+        ],
+        [
+          254,
+          132,
+          200
+        ],
+        [
+          254,
+          141,
+          200
+        ],
+        [
+          254,
+          145,
+          200
+        ],
+        [
+          254,
+          146,
+          200
+        ],
+        [
+          254,
+          147,
+          200
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 16,
+      "step": {
+        "walk_to": [
+          152,
+          156
+        ],
+        "tol": 6,
+        "budget": 40
+      },
+      "end": {
+        "flags": {},
+        "scene": 254,
+        "frame": 1397,
+        "x": 149.7485809326172,
+        "y": 0.0,
+        "z": 161.97283935546875,
+        "facing": 53248,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          254,
+          147,
+          200
+        ],
+        [
+          254,
+          147,
+          177
+        ],
+        [
+          254,
+          147,
+          169
+        ],
+        [
+          254,
+          149,
+          165
+        ],
+        [
+          254,
+          149,
+          163
+        ],
+        [
+          254,
+          150,
+          162
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 17,
+      "step": {
+        "press": "UP",
+        "hold": 0.1,
+        "wait": 0.4
+      }
+    },
+    {
+      "i": 18,
+      "step": {
+        "shot": "facing-cottage-npc"
+      },
+      "file": "facing-cottage-npc.png"
+    },
+    {
+      "i": 19,
+      "step": {
+        "press": "A",
+        "wait": 0.9
+      }
+    },
+    {
+      "i": 20,
+      "step": {
+        "shot": "offer"
+      },
+      "file": "offer.png"
+    },
+    {
+      "i": 21,
+      "step": {
+        "until": {
+          "flags": {
+            "0xaf9": 1
+          }
+        },
+        "press": "A",
+        "max": 12,
+        "wait": 0.9,
+        "shots": true
+      },
+      "presses": 3
+    },
+    {
+      "i": 22,
+      "step": {
+        "press": "A",
+        "wait": 0.9,
+        "times": 3
+      }
+    },
+    {
+      "i": 23,
+      "step": {
+        "free": true,
+        "max": 20
+      }
+    },
+    {
+      "i": 24,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xaf9": 1
+          },
+          "item_delta": {
+            "0xb4": 1
+          },
+          "dialogue": "closed"
+        },
+        "label": "yes: exactly one herb granted, flag set"
+      },
+      "state": {
+        "flags": {
+          "0xaf9": 1
+        },
+        "scene": 254,
+        "frame": 1757,
+        "x": 149.7485809326172,
+        "y": 0.0,
+        "z": 159.49652099609375,
+        "facing": 50112,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 25,
+      "step": {
+        "shot": "rewarded"
+      },
+      "file": "rewarded.png"
+    },
+    {
+      "i": 26,
+      "step": {
+        "press": "A",
+        "wait": 1.0
+      }
+    },
+    {
+      "i": 27,
+      "step": {
+        "expect": {
+          "dialogue": "open"
+        },
+        "label": "repeat talk started"
+      },
+      "state": {
+        "flags": {},
+        "scene": 254,
+        "frame": 1807,
+        "x": 149.7485809326172,
+        "y": 0.0,
+        "z": 159.49652099609375,
+        "facing": 50112,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": 8,
+        "voice_sound": 276
+      },
+      "ok": true
+    },
+    {
+      "i": 28,
+      "step": {
+        "free": true,
+        "max": 20
+      },
+      "presses": 1
+    },
+    {
+      "i": 29,
+      "step": {
+        "expect": {
+          "flags": {
+            "0xaf9": 1
+          },
+          "item_delta": {
+            "0xb4": 1
+          },
+          "dialogue": "closed"
+        },
+        "label": "repeat talk: no second herb"
+      },
+      "state": {
+        "flags": {
+          "0xaf9": 1
+        },
+        "scene": 254,
+        "frame": 1860,
+        "x": 149.7485809326172,
+        "y": 0.0,
+        "z": 159.49652099609375,
+        "facing": 50112,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 30,
+      "step": {
+        "native_save": {
+          "flags": [
+            "0xaf9"
+          ]
+        }
+      },
+      "file_prompt": "save-prompt-30.png",
+      "file_saved": "save-done-30.png",
+      "saved_file": {
+        "scene": 254,
+        "flags": {
+          "0xaf9": 1
+        },
+        "coins": 488
+      }
+    },
+    {
+      "i": 31,
+      "step": {
+        "reload": true
+      },
+      "state": {
+        "flags": {},
+        "scene": 254,
+        "frame": 474,
+        "x": 149.7485809326172,
+        "y": 0.0,
+        "z": 159.49652099609375,
+        "facing": 50112,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      }
+    },
+    {
+      "i": 32,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadFabDemoCottage",
+          "flags": {
+            "0xaf9": 1
+          },
+          "item_delta": {
+            "0xb4": 1
+          },
+          "dialogue": "closed"
+        },
+        "label": "after native save + power cycle: reward and flag persisted, no duplicate"
+      },
+      "state": {
+        "flags": {
+          "0xaf9": 1
+        },
+        "scene": 254,
+        "frame": 474,
+        "x": 149.7485809326172,
+        "y": 0.0,
+        "z": 159.49652099609375,
+        "facing": 50112,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 33,
+      "step": {
+        "shot": "after-reload"
+      },
+      "file": "after-reload.png"
+    },
+    {
+      "i": 34,
+      "step": {
+        "walk_to": [
+          152,
+          200
+        ],
+        "tol": 6,
+        "budget": 30
+      },
+      "end": {
+        "flags": {},
+        "scene": 254,
+        "frame": 565,
+        "x": 149.7485809326172,
+        "y": 0.0,
+        "z": 194.4969024658203,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          254,
+          150,
+          159
+        ],
+        [
+          254,
+          150,
+          180
+        ],
+        [
+          254,
+          150,
+          189
+        ],
+        [
+          254,
+          150,
+          193
+        ],
+        [
+          254,
+          150,
+          194
+        ],
+        [
+          254,
+          150,
+          194
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 35,
+      "step": {
+        "walk_to": [
+          88,
+          200
+        ],
+        "tol": 6,
+        "budget": 30
+      },
+      "end": {
+        "flags": {},
+        "scene": 254,
+        "frame": 677,
+        "x": 93.23185729980469,
+        "y": 0.0,
+        "z": 194.4969024658203,
+        "facing": 32768,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          254,
+          150,
+          194
+        ],
+        [
+          254,
+          124,
+          194
+        ],
+        [
+          254,
+          108,
+          194
+        ],
+        [
+          254,
+          99,
+          194
+        ],
+        [
+          254,
+          96,
+          194
+        ],
+        [
+          254,
+          93,
+          194
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 36,
+      "step": {
+        "walk_to": [
+          88,
+          240
+        ],
+        "tol": 6,
+        "budget": 30,
+        "expect_scene": "SceneId_NorthroadFabDemoYard"
+      },
+      "end": {
+        "flags": {},
+        "scene": 253,
+        "frame": 738,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "facing": null,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "trace": [
+        [
+          254,
+          93,
+          194
+        ],
+        [
+          254,
+          90,
+          217
+        ],
+        [
+          254,
+          90,
+          231
+        ],
+        [
+          253,
+          0,
+          0
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "i": 37,
+      "step": {
+        "wait": 2.0
+      }
+    },
+    {
+      "i": 38,
+      "step": {
+        "expect": {
+          "scene": "SceneId_NorthroadFabDemoYard",
+          "near": [
+            168,
+            152,
+            16
+          ]
+        },
+        "label": "the cottage doorway (exit 1) returns to the yard door: reciprocal transitions"
+      },
+      "state": {
+        "flags": {},
+        "scene": 253,
+        "frame": 816,
+        "x": 168.0,
+        "y": 0.0,
+        "z": 152.0,
+        "facing": 16384,
+        "coins": 488,
+        "hpMax": 117,
+        "ppMax": 29,
+        "hp": 112,
+        "pp": 9,
+        "talk_actor": null,
+        "voice_sound": null
+      },
+      "ok": true
+    },
+    {
+      "i": 39,
+      "step": {
+        "shot": "back-in-yard"
+      },
+      "file": "back-in-yard.png"
+    }
+  ],
+  "ok": true,
+  "evidence": {
+    "start": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+    "inputs": "ordinary controller key presses (X11 XTest) into mGBA",
+    "reads": "read-only memory reads via the GDB stub (diagnostic-emulator)",
+    "hardware": "NOT hardware",
+    "save": "NATIVE save through the game's own Pause menu; the cartridge file was read back"
+  },
+  "status": "passed",
+  "current_step": null,
+  "diagnostic_build_stamp": {
+    "previous": "0x7ade",
+    "target": "0x7ade",
+    "scope": "generated fixture only"
+  },
+  "focus": "mGBA - Golden_Sun_A (5.5 fps) - 0.10.5",
+  "boot_inputs": [
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "START",
+    "START",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A",
+    "A"
+  ],
+  "boot_state": {
+    "flags": {},
+    "scene": 253,
+    "frame": 437,
+    "x": 168.0,
+    "y": 0.0,
+    "z": 152.0,
+    "facing": 16384,
+    "coins": 488,
+    "hpMax": 117,
+    "ppMax": 29,
+    "hp": 112,
+    "pp": 9,
+    "talk_actor": null,
+    "voice_sound": null
+  },
+  "last_completed": {
+    "index": 39,
+    "state": {
+      "flags": {},
+      "scene": 253,
+      "frame": 816,
+      "x": 168.0,
+      "y": 0.0,
+      "z": 152.0,
+      "facing": 16384,
+      "coins": 488,
+      "hpMax": 117,
+      "ppMax": 29,
+      "hp": 112,
+      "pp": 9,
+      "talk_actor": null,
+      "voice_sound": null
+    }
+  }
+}

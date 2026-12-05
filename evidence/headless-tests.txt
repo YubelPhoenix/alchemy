@@ -1,0 +1,27 @@
+  self.log = open(self.work / 'mgba.log', 'w')
+  _warn("subprocess %s is still running" % self.pid,
+  self.log = open(self.work / 'mgba.log', 'w')
+  _warn("subprocess %s is still running" % self.pid,
+  self.log = open(self.work / 'mgba.log', 'w')
+  _warn("subprocess %s is still running" % self.pid,
+  self.log = open(self.work / 'mgba.log', 'w')
+  self.log = open(self.work / 'mgba.log', 'w')
+  self.log = open(self.work / 'mgba.log', 'w')
+  _warn("subprocess %s is still running" % self.pid,
+  self.log = open(self.work / 'mgba.log', 'w')
+  _warn("subprocess %s is still running" % self.pid,
+  _warn("subprocess %s is still running" % self.pid,
+  _warn("subprocess %s is still running" % self.pid,
+  self.log = open(self.work / 'mgba.log', 'w')
+  _warn("subprocess %s is still running" % self.pid,
+  self.log = open(self.work / 'mgba.log', 'w')
+  _warn("subprocess %s is still running" % self.pid,
+  self.log = open(self.work / 'mgba.log', 'w')
+  _warn("subprocess %s is still running" % self.pid,
+.
+----------------------------------------------------------------------
+Ran 7 tests in 1.379s
+
+OK
+
+  headless speed on the test ROM: 5121 frames/s

@@ -1,0 +1,54 @@
+{
+ "spec": "demo_yard",
+ "out": "games/tbs/src/map/fab_demo_yard",
+ "evidence": "STATIC",
+ "status": "passed",
+ "structural": [],
+ "prefab_damage": [],
+ "manual_edits": [],
+ "reachability": {
+  "status": "passed",
+  "evidence": "STATIC",
+  "reachable_cells": 343,
+  "unreachable_triggers": [],
+  "unreachable_targets": [],
+  "targets": 2
+ },
+ "composition": {
+  "mirror_symmetry": 0.069,
+  "occupied_share": 0.287,
+  "largest_open_square": 9,
+  "placements": 11,
+  "prefab_use": {
+   "house_thatch_gable": 1,
+   "tree_pair": 1,
+   "tree_red_b": 5,
+   "tree_red": 2,
+   "tree_teal": 2
+  },
+  "mean_nearest_neighbour": 3.75,
+  "same_prefab_touching_across_ops": 1,
+  "notes": [
+   "mirror_symmetry above ~0.6 reads as artificial",
+   "largest_open_square under 3 reads as cluttered",
+   "composition numbers inform review; they do not approve a map"
+  ]
+ },
+ "budget": {
+  "status": "passed",
+  "evidence": "encoded with tools/out/ags-graphics",
+  "bytes": {
+   "map.grid.lz": 2000,
+   "metatiles.delta1.lz": 1071,
+   "shapes.table.lz": 59,
+   "tileset_anims.script.lz": 271
+  },
+  "total": 3401,
+  "new_resources": 1,
+  "note": "borrows the primary palette and tile sheets: no new graphics resources"
+ },
+ "warnings": [
+  "clearing op 1: placed 1 of 2 (no room)"
+ ],
+ "summary": "passed: 0 damaged prefab cells, 0 manual edits (reviewable), reachability passed"
+}
