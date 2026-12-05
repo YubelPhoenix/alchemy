@@ -1,5 +1,5 @@
 {
-  "checkpoint": 388,
+  "checkpoint": 389,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -542,7 +542,7 @@
       "name": "Bilibin",
       "last_known_pass": 388,
       "evidence_level": "diagnostic",
-      "known": "Aja/Lady McCoy and Ash Jenna material; ambush assignment; Pass388 native west road step begins existing Ash Jenna confrontation; victory source opens physical cache search, existing testimony and letter report converge on one-time shield/gloves choice; guard diagnostic verified report and shield inventory, repeat/persistence and complete route pending.",
+      "known": "Aja/Lady McCoy and Ash Jenna material; ambush assignment; Pass388 native west road step begins existing Ash Jenna confrontation; victory source opens physical cache search, existing testimony and letter report converge on one-time shield/gloves choice; guard diagnostic verified report and shield inventory, repeat/persistence and complete route pending.; Pass389 partial follow-up: witness testimony hands directly to existing letter/gear report if letter held; native diagnostic reached all three report/reward flags but final inventory/control/persistence checks interrupted; baseline shield exact inventory confirmed again before repeat timeout. Not a complete milestone.",
       "next": "Complete actual normal-level battle, victory hint, Move/cache discovery, testimony and gear in one route; native decline/retry, both rewards, full bag, repeat talk and save/reload; continue mandatory Bilibin progression, Vale/Vault and McCoy arc. Retain all prior narrative and QA requirements.",
       "status": "open"
     },
@@ -1007,6 +1007,13 @@
         "bilibin"
       ],
       "substantive": true
+    },
+    {
+      "pass": 389,
+      "entries": [
+        "bilibin"
+      ],
+      "substantive": false
     }
   ]
 }

@@ -164,9 +164,12 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   return gMcCoyPalaceGroundsNoActorTemplates;
 }
 
+static void McCoyPalaceGrounds_RoadEvidence(void);
+
 // The east guard remains an ordinary native actor. This optional report
 // must not affect palace admission, the curse or the reward sequence.
 static void McCoyPalaceGrounds_AshTestimony(void) {
+  s32 reportedNow = 0;
   if (!GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) ||
       !GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_AGREED) ||
       !Actor_GetById(ACTOR_ASH_AMBUSH_WITNESS)) return;
@@ -185,12 +188,16 @@ static void McCoyPalaceGrounds_AshTestimony(void) {
     Event_SetMessageId(MsgWeyardAshTestimonyFinish);
     Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
     GameFlag_Set(FLAG_WEYARD_ASH_TESTIMONY_REPORTED);
+    reportedNow = 1;
     Actor_FaceDirection(ACTOR_EAST_GUARD, FACING_SOUTHEAST + FACING_STEP, 0);
   } else {
     Event_SetMessageId(MsgWeyardAshTestimonyWaiting);
     Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
   }
   Event_End();
+  // When the physical evidence is already in hand, finish the inquiry
+  // in the same visit. Otherwise the east guard remains a later retry.
+  if (reportedNow) McCoyPalaceGrounds_RoadEvidence();
 }
 
 /// McCoy's Palace, outside: Catch on the Nut floating over the grounds gives
@@ -440,6 +447,10 @@ static void McCoyPalaceGrounds_RoadEvidence(void) {
   if (!GameFlag_Get(FLAG_WEYARD_ASH_CACHE_FOUND) ||
       GameFlag_Get(FLAG_WEYARD_ASH_ROAD_REWARD) ||
       !Actor_GetById(ACTOR_EAST_GUARD)) return;
+  // A reported letter without testimony has no new business yet.
+  if (GameFlag_Get(FLAG_WEYARD_ASH_ROAD_LETTER_REPORTED) &&
+      (!GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) ||
+       !GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED))) return;
   Event_Start();
   if (!GameFlag_Get(FLAG_WEYARD_ASH_ROAD_LETTER_REPORTED)) {
     Event_SetMessageId(MsgWeyardBilibinLetterPresent);
