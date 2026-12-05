@@ -3,7 +3,7 @@
   "name": "Kalay Survey Cavern",
   "group": "Dungeons",
   "tracker_known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.",
-  "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards.",
+  "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.",
   "purpose": "Abandoned survey operation and ancient guardian site.",
   "player_objective": "Explore the rooms, operate the winch, confront the guardian, report findings and return tools.",
   "why_the_party_visits": "Optional Kalay survey route; the abandoned crew and stone guardian provide a concrete investigation. The downstream record connects to Heart only if the relevant tunnel search was witnessed.",
@@ -36,6 +36,12 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "survey-alcove-one-slot/report.json, exact candidate hash; actual inventory counts; not battle-to-reward or natural"
+    },
+    {
+      "test": "Pass383 winch crossing and return",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "survey-winch-cross-and-return{,-final,-retry}/report.json; final retry failed walk_to tolerance at (344.0,315.8), before winch interaction; not evidence of broken mechanism."
     }
   ],
   "visual_findings": [

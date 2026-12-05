@@ -1174,6 +1174,10 @@ static void Lalivero_TalkToSarah(void) {
       !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
     SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardMogallRecordSarahReply);
+    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE)) {
+      SARAH_ISAAC_SAYS(MsgWeyardMogallRescueSarahIsaac);
+      SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardMogallRescueSarahReply);
+    }
     GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
   }
   if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&

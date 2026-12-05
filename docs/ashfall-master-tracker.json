@@ -1,5 +1,5 @@
 {
-  "checkpoint": 382,
+  "checkpoint": 383,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -219,7 +219,7 @@
       "last_known_pass": 380,
       "evidence_level": "diagnostic",
       "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.",
-      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards.",
+      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -472,8 +472,8 @@
       "name": "Sarah",
       "last_known_pass": 380,
       "evidence_level": "diagnostic",
-      "known": "Mogall report in Kalay/Tolbi/Lalivero; separate dock investigation retained; Pass380: existing Lamakan upper-trace exchange now available at Tolbi before list followup or spar, using shared flag across Kalay/Tolbi. Eight host flag combinations tested; diagnostic native Tolbi encounter set shared flag with spar unset. No new dialogue or later Lalivero playthrough claim.",
-      "next": "Native independent leads, Sheba concern, sparring and consequences; verify full Tolbi-to-Lalivero strap followup, including delayed clues and optional spar.",
+      "known": "Mogall report in Kalay/Tolbi/Lalivero; separate dock investigation retained; Pass380: existing Lamakan upper-trace exchange now available at Tolbi before list followup or spar, using shared flag across Kalay/Tolbi. Eight host flag combinations tested; diagnostic native Tolbi encounter set shared flag with spar unset. No new dialogue or later Lalivero playthrough claim.; Pass383: conditional rescued traveler report appended to existing shared relay (source/host only); no substantial character-arc acceptance.",
+      "next": "Native independent leads, Sheba concern, sparring and consequences; verify full Tolbi-to-Lalivero strap followup, including delayed clues and optional spar. Verify rescued-traveler report and its consequences.",
       "status": "open"
     },
     {
@@ -570,10 +570,10 @@
       "id": "mogall",
       "group": "Mandatory campaign",
       "name": "Mogall Forest",
-      "last_known_pass": 366,
-      "evidence_level": "host",
-      "known": "Sarah trail evidence relay; Kegare material",
-      "next": "New mandatory progression mechanics, natural route and encounter",
+      "last_known_pass": 383,
+      "evidence_level": "diagnostic",
+      "known": "Sarah trail evidence relay; Kegare material; Pass383: fresh-victory stranded traveler, separate cloth record, branch splint/Herb/Ply alternatives, Sarah relay. Final native post-victory diagnostic verified branch examine and rescue completion flags; HP/PP unchanged. Not natural progression.",
+      "next": "New mandatory progression mechanics, natural route and encounter; verify fresh battle-to-rescue, both medical alternatives, blocked exit/reopening, departure, Sarah relay and save/reload naturally.",
       "status": "open"
     },
     {
@@ -760,10 +760,10 @@
       "id": "native",
       "group": "Engineering and QA",
       "name": "Native QA / tools",
-      "last_known_pass": 382,
+      "last_known_pass": 383,
       "evidence_level": "diagnostic",
-      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.; Pass381: added read-only actor-position assertion based on FieldWork.actors with pointer/ID validation. Venus two-way switching and Mercury partial boot verified in native diagnostic scenes.; Pass382: genuine Pass381 source and portable build restored; baseline ROM/ELF reproduced byte-for-byte; 437 host tests passed, eight skipped, four subtests. Native choice terminator regression exposed and corrected; final Goma retreat and Veilrest focused delivery passed, two earlier-candidate door roundtrips passed; failure preserved. All 244 linked map rows passed, 1464 refs, 509 unique assets. New rooms have unresolved collision heuristic candidates. Five scenario definitions added, full water/lodging not run.",
-      "next": "Complete remaining natural routes, battle-to-reward cases and genuine integration; retain prior failures. Full water/lodging, native choice acceptance, quest persistence, map traversal and dialogue/Mind Read remain.",
+      "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.; Pass381: added read-only actor-position assertion based on FieldWork.actors with pointer/ID validation. Venus two-way switching and Mercury partial boot verified in native diagnostic scenes.; Pass382: genuine Pass381 source and portable build restored; baseline ROM/ELF reproduced byte-for-byte; 437 host tests passed, eight skipped, four subtests. Native choice terminator regression exposed and corrected; final Goma retreat and Veilrest focused delivery passed, two earlier-candidate door roundtrips passed; failure preserved. All 244 linked map rows passed, 1464 refs, 509 unique assets. New rooms have unresolved collision heuristic candidates. Five scenario definitions added, full water/lodging not run.; Pass383: compiled candidate, 429 selected host tests passed, eight skipped, four subtests; 7710 story contracts, 280 protected messages. Corrected Mogall actor/search conflict, final 15-step splint diagnostic passed; previous Mogall and all Survey approach failures retained. No full-route acceptance.",
+      "next": "Complete remaining natural routes, battle-to-reward cases and genuine integration; retain prior failures. Full water/lodging, native choice acceptance, quest persistence, map traversal and dialogue/Mind Read remain. Retest Survey winch approach, verify Mogall full route and alternatives.",
       "status": "open"
     },
     {
@@ -950,6 +950,14 @@
       "entries": [
         "goma",
         "veilrest",
+        "native"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 383,
+      "entries": [
+        "mogall",
         "native"
       ],
       "substantive": true

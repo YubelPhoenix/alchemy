@@ -19,16 +19,16 @@ class Pass366(unittest.TestCase):
   b=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&','  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&')
   c=section('tolbi.c','    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {','    GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);')
   run_c('''#include <assert.h>
-  enum{FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_SARAH_MOGALL_SHARED,ACTOR_PARTY_LEADER,ACTOR_LALIVERO_SARAH,ACTOR_TOLBI_SARAH,MsgWeyardMogallRecordSarahIsaac,MsgWeyardMogallRecordSarahReply};
-  static int f[2],messages,msg;
+  enum{FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_SARAH_MOGALL_SHARED,FLAG_WEYARD_MOGALL_RESCUE_DONE,ACTOR_PARTY_LEADER,ACTOR_LALIVERO_SARAH,ACTOR_TOLBI_SARAH,MsgWeyardMogallRecordSarahIsaac,MsgWeyardMogallRecordSarahReply,MsgWeyardMogallRescueSarahIsaac,MsgWeyardMogallRescueSarahReply};
+  static int f[3],messages,msg;
   static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){assert(x==FLAG_WEYARD_SARAH_MOGALL_SHARED);f[x]=1;}
   static void Event_SetMessageId(int m){msg=m;}
-  static void Event_ShowMessageThenWait(int a,int v,int w){assert(a==ACTOR_PARTY_LEADER&&!v&&w==2&&msg==MsgWeyardMogallRecordSarahIsaac);messages++;}
-  static void Kalay_SarahSays(void){assert(msg==MsgWeyardMogallRecordSarahReply);messages++;}
-  #define SARAH_ISAAC_SAYS(m) do{assert(m==MsgWeyardMogallRecordSarahIsaac);messages++;}while(0)
-  #define SARAH_SAYS(a,m) do{assert((a==ACTOR_LALIVERO_SARAH||a==ACTOR_TOLBI_SARAH)&&m==MsgWeyardMogallRecordSarahReply);messages++;}while(0)
+  static void Event_ShowMessageThenWait(int a,int v,int w){assert(a==ACTOR_PARTY_LEADER&&!v&&w==2&&(msg==MsgWeyardMogallRecordSarahIsaac||msg==MsgWeyardMogallRescueSarahIsaac));messages++;}
+  static void Kalay_SarahSays(void){assert((msg==MsgWeyardMogallRecordSarahReply||msg==MsgWeyardMogallRescueSarahReply));messages++;}
+  #define SARAH_ISAAC_SAYS(m) do{assert(m==MsgWeyardMogallRecordSarahIsaac||m==MsgWeyardMogallRescueSarahIsaac);messages++;}while(0)
+  #define SARAH_SAYS(a,m) do{assert((a==ACTOR_LALIVERO_SARAH||a==ACTOR_TOLBI_SARAH)&&(m==MsgWeyardMogallRecordSarahReply||m==MsgWeyardMogallRescueSarahReply));messages++;}while(0)
   static void kalay(void){'''+a+'}\nstatic void lalivero(void){'+b+'}\nstatic void tolbi(void){'+c+'''}
-  int main(void){void(*routes[])(void)={kalay,lalivero,tolbi};for(int first=0;first<3;first++)for(int read=0;read<2;read++)for(int shared=0;shared<2;shared++){
-  f[0]=read;f[1]=shared;messages=0;routes[first]();routes[(first+1)%3]();routes[(first+2)%3]();assert(messages==2*(read&&!shared));assert(f[1]==(shared||read));assert(f[0]==read);}return 0;}
+  int main(void){void(*routes[])(void)={kalay,lalivero,tolbi};for(int first=0;first<3;first++)for(int read=0;read<2;read++)for(int shared=0;shared<2;shared++)for(int rescue=0;rescue<2;rescue++){
+  f[0]=read;f[1]=shared;f[2]=rescue;messages=0;routes[first]();routes[(first+1)%3]();routes[(first+2)%3]();assert(messages==(2+2*rescue)*(read&&!shared));assert(f[1]==(shared||read));assert(f[0]==read);}return 0;}
   ''')
 if __name__=='__main__':unittest.main()

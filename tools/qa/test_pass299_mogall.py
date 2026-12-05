@@ -7,8 +7,8 @@ class Mogall(unittest.TestCase):
   arm=section('mogall_forest.c','      // Do not arm a new objective','      GameFlag_Set(FLAG_MOGALL_FOREST_KILLER_APE_BEATEN);')
   read=section('mogall_forest.c','static void MogallForest_ReadTrailRecord(void) {','static void MogallForest_CheckTrailRecord')
   run_c('''#include <assert.h>
-enum{FLAG_MOGALL_FOREST_KILLER_APE_BEATEN,FLAG_KEEP_PARTY_POSITION,FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_MOGALL_RECORD_PENDING,MsgWeyardMogallRecord,ACTOR_PARTY_LEADER};
-static int flags[4],start,end,msg;
+enum{FLAG_MOGALL_FOREST_KILLER_APE_BEATEN,FLAG_KEEP_PARTY_POSITION,FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_MOGALL_RECORD_PENDING,FLAG_WEYARD_MOGALL_RESCUE_PENDING,FLAG_WEYARD_MOGALL_RESCUE_DONE,MsgWeyardMogallRecord,ACTOR_PARTY_LEADER};
+static int flags[6],start,end,msg;
 static struct{int sequenceResult;}gSaveBlock;
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){flags[f]=1;}
@@ -21,8 +21,8 @@ static void Event_ShowMessageAndWait(int a,int f){assert(a==ACTOR_PARTY_LEADER&&
 static void arm(void){'''+arm+'''}
 '''+read+'''
 int main(void){int results[]={-1,0,1,999};
-for(int b=0;b<2;b++)for(int k=0;k<2;k++)for(int d=0;d<2;d++)for(int r=0;r<4;r++){
-flags[0]=b;flags[1]=k;flags[2]=d;flags[3]=0;gSaveBlock.sequenceResult=results[r];arm();assert(flags[3]==(!b&&!k&&!d&&results[r]==1));}
+for(int b=0;b<2;b++)for(int k=0;k<2;k++)for(int d=0;d<2;d++)for(int q=0;q<2;q++)for(int r=0;r<4;r++){
+flags[0]=b;flags[1]=k;flags[2]=d;flags[3]=flags[4]=0;flags[5]=q;gSaveBlock.sequenceResult=results[r];arm();assert(flags[3]==(!b&&!k&&!d&&results[r]==1));assert(flags[4]==(!b&&!k&&!q&&results[r]==1));}
 flags[2]=0;flags[3]=1;MogallForest_ReadTrailRecord();assert(flags[2]==1&&!flags[3]&&start==1&&end==1);return 0;}
 ''')
  def test_trigger_and_callback(self):

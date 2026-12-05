@@ -70028,3 +70028,47 @@ msgstr "I count bowls, not names.\nNo one leaves hungry.{end_wait}"
 msgctxt "MsgWeyardVeilrestLodgingMind"
 msgid "12511"
 msgstr "I once slept in the rain.\nI will not turn them away.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueInjury"
+msgid "12512"
+msgstr "I hid when that ape came.\nMy ankle gave way.\nI cannot walk far.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueHint"
+msgid "12513"
+msgstr "A stout branch lies by\nthe eastern stump.\nI can bind it to my leg.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueHerbChoice"
+msgid "12514"
+msgstr "Give him an Herb?{end_now}"
+
+msgctxt "MsgWeyardMogallSplintFound"
+msgid "12515"
+msgstr "Isaac picked up a stout\nbranch for a splint.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueSplint"
+msgid "12516"
+msgstr "That will hold my ankle.\nLet me bind it with\na strip of my cloak.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescuePly"
+msgid "12517"
+msgstr "The pain is easing.\nI can stand now.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueThanks"
+msgid "12518"
+msgstr "Thank you. I can make\nit to Xian from here.\nI'll stay on the path.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueExit"
+msgid "12519"
+msgstr "Someone is still hurt\nby the western stump.\nWe cannot leave him.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueMind"
+msgid "12520"
+msgstr "The others must have\nmade it out. I hope\nI am not the last.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueSarahIsaac"
+msgid "12521"
+msgstr "We helped a man in\nMogall after the fight.\nHe was heading for Xian.{end_wait}"
+
+msgctxt "MsgWeyardMogallRescueSarahReply"
+msgid "12522"
+msgstr "Then I have someone\nto look for in Xian.\nHe may know those names.{end_wait}"

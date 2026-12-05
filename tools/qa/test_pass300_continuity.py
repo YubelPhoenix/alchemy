@@ -3,7 +3,7 @@ import unittest
 from test_pass295_continuity import section, run_c, SC
 class Pass300(unittest.TestCase):
  def test_mogall_marker(self):
-  body=section('mogall_forest.c','static void MogallForest_UpdateTrailMarker(void) {','// New-victory-only trail record.')
+  body=section('mogall_forest.c','static void MogallForest_UpdateTrailMarker(void) {','// A fresh Killer Ape victory exposes a stranded traveler')
   run_c('''#include <assert.h>
 #include <stddef.h>
 #define PIXELS(x) ((x)*65536)

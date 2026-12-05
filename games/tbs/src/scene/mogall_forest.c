@@ -222,7 +222,8 @@ enum MogallForestKillerApeActorId {
   /// ★ Named from what the player sees: a hollow purple stump an ape hides in
   /// (its render)
   ACTOR_THIRD_AREA_EAST_APE_STUMP,
-  ACTOR_THIRD_AREA_TRAIL_GLINT
+  ACTOR_THIRD_AREA_TRAIL_GLINT,
+  ACTOR_THIRD_AREA_STRANDED_TRAVELER
 };
 
 /// The animations of a river log's sprite (SPRITE_LOG_NORTH_SOUTH and
@@ -1419,6 +1420,86 @@ static void MogallForest_UpdateTrailMarker(void) {
   }
 }
 
+// A fresh Killer Ape victory exposes a stranded traveler in the exit clearing.
+// A branch near the eastern stump permits rescue even with no PP/items.
+static void MogallForest_UpdateRescue(void) {
+  struct Actor *traveler = Actor_GetById(ACTOR_THIRD_AREA_STRANDED_TRAVELER);
+  if (!traveler) return;
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_PENDING)) {
+    Actor_SetPosition(ACTOR_THIRD_AREA_STRANDED_TRAVELER, PIXELS(104), PIXELS(456));
+    traveler->collisionFlags = ACTOR_SOLID | ACTOR_NEAR_TALK | ACTOR_NEAR_PSYNERGY;
+    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_STRANDED_TRAVELER, SPRITE_COLOR_NORMAL);
+    MapGrid_SetMetatileBehaviorAt(0, PIXELS(168), PIXELS(456),
+        GameFlag_Get(FLAG_WEYARD_MOGALL_SPLINT_FOUND) ? 0 : 56);
+  } else {
+    traveler->collisionFlags = ACTOR_NOT_TARGETED;
+    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_STRANDED_TRAVELER, SPRITE_COLOR_HIDDEN);
+    Actor_SetPosition(ACTOR_THIRD_AREA_STRANDED_TRAVELER, PIXELS(-64), PIXELS(-64));
+    MapGrid_SetMetatileBehaviorAt(0, PIXELS(168), PIXELS(456), 0);
+  }
+}
+
+static void MogallForest_RescueSay(s32 message) {
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 0);
+}
+
+static void MogallForest_CompleteRescue(void) {
+  MogallForest_RescueSay(MsgWeyardMogallRescueThanks);
+  GameFlag_Set(FLAG_WEYARD_MOGALL_RESCUE_DONE);
+  GameFlag_Clear(FLAG_WEYARD_MOGALL_RESCUE_PENDING);
+  Actor_SetSpeed(ACTOR_THIRD_AREA_STRANDED_TRAVELER, PIXELS(1), PIXELS(1)/2);
+  Actor_WalkToAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 120, 472);
+  Actor_WalkToAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 136, 488);
+  MogallForest_UpdateRescue();
+}
+
+static void MogallForest_FindSplint(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_PENDING) ||
+      GameFlag_Get(FLAG_WEYARD_MOGALL_SPLINT_FOUND)) return;
+  Event_Start();
+  FieldMessage_Show(MsgWeyardMogallSplintFound, 1);
+  GameFlag_Set(FLAG_WEYARD_MOGALL_SPLINT_FOUND);
+  MapGrid_SetMetatileBehaviorAt(0, PIXELS(168), PIXELS(456), 0);
+  Event_End();
+}
+
+static void MogallForest_TalkRescue(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_PENDING)) return;
+  Event_Start();
+  MogallForest_RescueSay(MsgWeyardMogallRescueInjury);
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_SPLINT_FOUND)) {
+    MogallForest_RescueSay(MsgWeyardMogallRescueSplint);
+    MogallForest_CompleteRescue();
+  } else if (PartyInventory_FindMember(ITEM_HERB) != -1) {
+    Event_SetMessageId(MsgWeyardMogallRescueHerbChoice);
+    Event_OpenMessage(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0 &&
+        PartyInventory_FindMember(ITEM_HERB) != -1) {
+      PartyInventory_Remove(ITEM_HERB);
+      MogallForest_CompleteRescue();
+    } else MogallForest_RescueSay(MsgWeyardMogallRescueHint);
+  } else MogallForest_RescueSay(MsgWeyardMogallRescueHint);
+  Event_End();
+}
+
+static void MogallForest_PlyRescue(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_PENDING)) return;
+  Event_Start();
+  MogallForest_RescueSay(MsgWeyardMogallRescuePly);
+  MogallForest_CompleteRescue();
+  Event_End();
+}
+
+static void MogallForest_CheckRescue(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardMogallRescueExit);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 136, 472);
+  Event_End();
+}
+
 // New-victory-only trail record. Old saves and the reverse entrance retain
 // their original exit route; only an outstanding record intercepts the exit.
 static void MogallForest_ReadTrailRecord(void) {
@@ -1763,10 +1844,17 @@ s32 MogallForest_Initialize(void) {
           !GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {
         GameFlag_Set(FLAG_WEYARD_MOGALL_RECORD_PENDING);
       }
+      // Arm only a genuinely new victory; old pending cloth saves stay valid.
+      if (!GameFlag_Get(FLAG_MOGALL_FOREST_KILLER_APE_BEATEN) &&
+          !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+          gSaveBlock.sequenceResult == 1 &&
+          !GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE))
+        GameFlag_Set(FLAG_WEYARD_MOGALL_RESCUE_PENDING);
       GameFlag_Set(FLAG_MOGALL_FOREST_KILLER_APE_BEATEN);
       break;
     }
     MogallForest_UpdateTrailMarker();
+    MogallForest_UpdateRescue();
   }
   return 0;
 }
@@ -2069,6 +2157,8 @@ struct ActorTemplate gMogallForestKillerApe_ActorTemplates[] = {
         PIXELS(744), 0, PIXELS(400), FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
     { SPRITE_SPARKLE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH + FACING_STEP, TALK_FACING_KEEP, 0 },
+    { SPRITE_MAN_IN_GREEN_SHIRT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -2151,6 +2241,16 @@ struct Trigger gMogallForestKillerApe_Triggers[] = {
      EVENT(MogallForest_CheckTrailRecord)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 55, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING),
      EVENT(MogallForest_ReadTrailRecord)},
+    {TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING),
+     EVENT(MogallForest_CheckRescue)},
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 56, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING),
+     EVENT(MogallForest_FindSplint)},
+    {TRIGGER_TALK, ACTOR_THIRD_AREA_STRANDED_TRAVELER,
+     IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING), EVENT(MogallForest_TalkRescue)},
+    {PSYNERGY_ON_ACTOR(ABILITY_PLY), ACTOR_THIRD_AREA_STRANDED_TRAVELER,
+     IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING), EVENT(MogallForest_PlyRescue)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_THIRD_AREA_STRANDED_TRAVELER,
+     IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING), MSGNO(MsgWeyardMogallRescueMind)},
     {TRIGGER_EXIT, 13, CONDITION_ALWAYS, MOGALL_FOREST_KILLER_APE_TO_WORLD_MAP},
     {STEP_TRIGGER_WALKING, 20, CONDITION_ALWAYS,
      EVENT(MogallForest_ThirdArea_PushLog)},

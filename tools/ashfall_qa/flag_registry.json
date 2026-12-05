@@ -1274,6 +1274,21 @@
    "name": "FLAG_VEILREST_WATER_DELIVERED",
    "owner": "Veilrest communal water and refuge",
    "state": "registered"
+  },
+  "0xafe": {
+   "name": "FLAG_WEYARD_MOGALL_RESCUE_PENDING",
+   "owner": "Mogall stranded traveler rescue",
+   "state": "registered"
+  },
+  "0xaff": {
+   "name": "FLAG_WEYARD_MOGALL_SPLINT_FOUND",
+   "owner": "Mogall stranded traveler rescue",
+   "state": "registered"
+  },
+  "0xb00": {
+   "name": "FLAG_WEYARD_MOGALL_RESCUE_DONE",
+   "owner": "Mogall stranded traveler rescue",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
