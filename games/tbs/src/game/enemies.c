@@ -3372,22 +3372,23 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .itemChance = 1,
         .experience = 1800,
     },
-    // Pass 53 detached prototype: Rift Golem, not a released encounter.
+    // Row 172: Rift Golem, Survey Cavern sanctuary guardian.
     {
         .name = "              ",
         .level = 21,
-        .hp = 1850,
-        .pp = 70,
-        .atk = 205,
-        .def = 78,
-        .agi = 74,
+        .hp = 1500,
+        .pp = 100,
+        .atk = 155,
+        .def = 70,
+        .agi = 53,
         .luck = 15,
         .turns = 2,
         .elementPreset = 23,
         .targetStrategy = TARGET_STRATEGY_RANDOM,
-        .actionStrategy = ACTION_STRATEGY_FALLING,
-        // Rockslide, Attack, Guard, Impair, Earthquake, Attack, Guard, Attack.
-        .abilities = {165, ABILITY_ATTACK, 106, 108, 4, ABILITY_ATTACK, 106, ABILITY_ATTACK},
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        // Guard/Earthquake, Impair/Attack, Defend/Rockslide, Attack/Earthquake.
+        // Defensive opening, a physical pressure round, then a stronger area attack.
+        .abilities = {106, 4, 108, ABILITY_ATTACK, 2, 165, ABILITY_ATTACK, 4},
         .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN_2, ABILITY_EFFECT_DEFENSE_DOWN},
         .coins = 750,
         .item = ITEM_VIAL,

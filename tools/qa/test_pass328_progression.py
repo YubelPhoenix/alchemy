@@ -34,5 +34,6 @@ int main(void){int results[]={-1,0,1,2,3,999};int entrances[]={1,96,98,99};for(k
 ''')
   src=(SC/'altin_peak.c').read_text();self.assertIn('if (AltinPeak_ThirdBeastVictory()) {',src);self.assertIn('{ENTRANCE_AFTER_FLOOD_GUARD, CONDITION_ALWAYS, 747, 0, 258',src)
  def test_item_allocation(self):
-  root=SC.parents[1];t=(root/'src/game/item_table.c').read_text();ids=(root/'include/item_ids.h').read_text();self.assertIn('ITEM_SILT_BOOTS = 0x104',ids);b=t.split('// Silt Boots (previously unused 0x104).')[1].split('// Adept Ring')[0];self.assertIn('EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 10',b);self.assertIn('EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 10',b);self.assertIn('ITEM_TYPE_BOOTS',b)
+  # Pass394 intentionally revises Venus resistance 10 -> 20 for guardian preparation.
+  root=SC.parents[1];t=(root/'src/game/item_table.c').read_text();ids=(root/'include/item_ids.h').read_text();self.assertIn('ITEM_SILT_BOOTS = 0x104',ids);b=t.split('// Silt Boots (previously unused 0x104).')[1].split('// Courier Boots:')[0];self.assertIn('EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 20',b);self.assertIn('EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 10',b);self.assertIn('ITEM_TYPE_BOOTS',b)
 if __name__=='__main__':unittest.main()

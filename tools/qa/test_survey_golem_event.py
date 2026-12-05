@@ -4,6 +4,19 @@ from pathlib import Path
 import subprocess, tempfile, unittest
 ROOT=Path(__file__).resolve().parents[2]
 class SurveyGolem(unittest.TestCase):
+    def test_guardian_tactics_are_isolated(self):
+        rows=(ROOT/'games/tbs/src/game/enemies.c').read_text()
+        guardian=rows.split('// Row 172: Rift Golem,',1)[1].split('// Row 173:',1)[0]
+        for field in ('.hp = 1500,','.pp = 100,','.atk = 155,','.def = 70,',
+                      '.agi = 53,','.turns = 2,','.actionStrategy = ACTION_STRATEGY_IN_ORDER,',
+                      '.abilities = {106, 4, 108, ABILITY_ATTACK, 2, 165, ABILITY_ATTACK, 4}'):
+            self.assertIn(field,guardian)
+        formations=(ROOT/'games/tbs/src/battle/formations.c').read_text()
+        self.assertEqual(formations.count('.memberIds = {ENEMY_ROW_SURVEY_GOLEM}'),1)
+        formation=formations.split('// 396: Rift Golem,',1)[1].split('// 397:',1)[0]
+        self.assertIn('.minimumCounts = {1}',formation)
+        self.assertIn('.maximumCounts = {1}',formation)
+        self.assertIn('.memberIds = {ENEMY_ROW_SURVEY_GOLEM}',formation)
     def test_request_decline_retry_and_reward(self):
         src=(ROOT/'games/tbs/src/scene/survey_golem_event.inc').read_text()
         pre=r'''

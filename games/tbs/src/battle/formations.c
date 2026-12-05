@@ -1628,7 +1628,7 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
-    // Pass 53 detached Rift Golem (formation 396).
+    // 396: Rift Golem, the Survey Cavern sanctuary guardian.
     {
         .memberIds = {ENEMY_ROW_SURVEY_GOLEM},
         .minimumCounts = {1},

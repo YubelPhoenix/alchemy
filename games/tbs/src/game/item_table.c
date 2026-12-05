@@ -2051,7 +2051,7 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .effects = {{.kind = EQUIP_EFFECT_SCALE_AGILITY, .amount = 5}},
     },
-    // Silt Boots (previously unused 0x104). Balanced mixed resistance.
+    // Silt Boots (previously unused 0x104). Venus-focused protection, with secondary Mercury resistance.
     {
         .price = 1500,
         .type = ITEM_TYPE_BOOTS,
@@ -2061,7 +2061,7 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .secondaryBonus = 3,
         .element = ELEMENT_NONE,
         .effects = {
-            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 10},
+            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 20},
             {.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 10},
         },
     },

@@ -1,5 +1,5 @@
 {
-  "checkpoint": 393,
+  "checkpoint": 394,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -216,10 +216,10 @@
       "id": "survey",
       "group": "Dungeons",
       "name": "Kalay Survey Cavern",
-      "last_known_pass": 384,
+      "last_known_pass": 394,
       "evidence_level": "diagnostic",
-      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.; Pass384: 20-step winch crossing/return diagnostic passed on exact Pass383 ROM after correcting input; no geometry changed. New intake and downstream record comparison independent of previous quests; two separate 13-step diagnostic interactions passed on Pass384 candidate, each starting with other record read.",
-      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.; Complete continuous release/open, record discovery, guard/report/reward and natural five-room run, alternate branches and save/reload.",
+      "known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.; Pass384: 20-step winch crossing/return diagnostic passed on exact Pass383 ROM after correcting input; no geometry changed. New intake and downstream record comparison independent of previous quests; two separate 13-step diagnostic interactions passed on Pass384 candidate, each starting with other record read.; Pass394: sanctuary guardian isolated row 172 revised HP/PP/attack/defense/agility and ordered tactical sequence; native diagnostic approach, actual formation 396, four-member readback, Guard and Earthquake observed. Silt Boots Venus resistance raised 10 to 20 for pre-guardian preparation. Full victory, native equip effect, natural route and persistence unverified.",
+      "next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.; Complete continuous release/open, record discovery, guard/report/reward and natural five-room run, alternate branches and save/reload. Verify revised guardian using realistic party, all attack phases, actual victory and reward return; verify Silt Boots equipped resistance and route from alcove. No acceptance gate closed.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -232,7 +232,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Pass394 native formation 396 and opening Guard/Earthquake observed; complete victory and equipment effect not accepted."
         },
         "narrative": {
           "status": "review_required",
@@ -240,7 +240,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Pass394 same-ROM segmented diagnostics from copied Altin party; no natural completion."
         }
       }
     },
@@ -512,8 +512,8 @@
       "name": "Sol Sanctum",
       "last_known_pass": 393,
       "evidence_level": "diagnostic",
-      "known": "Elemental Star negotiations checked against actual event and promise; corrected Garet line to friends safety, Felix remains grounded; no Alex/watchers restored.; Pass393: mandatory Menardi duel revised ordered physical/Flare/Defend/Fire pattern and HP/defense, pending + exact victory guard. Native diagnostic field-to-battle-to-exact return (result 1), aftermath closed, done flag set and passage ascent started through same-ROM checkpoints. Star Room arrival not asserted; Goma party not canonical.",
-      "next": "Natural scene test, rest of early campaign and Mia/Mercury continuity audit; Verify canonical party balance, loss/flee/retry, final arrival and native save/reload, natural full Sanctum route.",
+      "known": "Elemental Star negotiations checked against actual event and promise; corrected Garet line to friends safety, Felix remains grounded; no Alex/watchers restored.; Pass393: mandatory Menardi duel revised ordered physical/Flare/Defend/Fire pattern and HP/defense, pending + exact victory guard. Native diagnostic field-to-battle-to-exact return (result 1), aftermath closed, done flag set and passage ascent started through same-ROM checkpoints. Goma party not canonical. Pass394 evidence follow-up: recovered completed same-ROM checkpoint report; scene 17 entrance 10, exact result 1, 0x888 and 0x819 set, pending 0xb12 clear; Star Room arrival assertion passed. No natural or canonical-party acceptance.",
+      "next": "Natural scene test, rest of early campaign and Mia/Mercury continuity audit; Verify canonical party balance, loss/flee/retry, native save/reload, natural full Sanctum route.",
       "status": "open"
     },
     {
@@ -700,10 +700,10 @@
       "id": "gear",
       "group": "Combat and progression",
       "name": "Equipment and rewards",
-      "last_known_pass": 380,
+      "last_known_pass": 394,
       "evidence_level": "diagnostic",
-      "known": "Spirit Armlet isolated reward; other equipment candidates; Pass373: Gaol vest reward access no longer depends on consumable reward; one-slot host coverage; no stat changes; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: native reload confirmed one Warded Vest and one Vial and both reward flags persisted from Pass373 cartridge save. No equipment stat changes.; Pass380: Survey Silt Boots offered before Psy Crystal; no stat changes, one-slot native test verified priority, separate rewards/legacy claims preserved.",
-      "next": "Audit placement, stat curves and access; verify Gaol one-slot/full-bag natively; new meaningful rewards.; survey full battle-to-reward and persistence.",
+      "known": "Spirit Armlet isolated reward; other equipment candidates; Pass373: Gaol vest reward access no longer depends on consumable reward; one-slot host coverage; no stat changes; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: native reload confirmed one Warded Vest and one Vial and both reward flags persisted from Pass373 cartridge save. No equipment stat changes.; Pass380: Survey Silt Boots offered before Psy Crystal; no stat changes, one-slot native test verified priority, separate rewards/legacy claims preserved.; Pass394: Silt Boots isolated item 0x104 Venus resist 10 -> 20, Mercury 10, other properties unchanged; candidate compiled and existing allocation assertion intentionally revised and narrowed to this item. Actual equipped effects unverified.",
+      "next": "Audit placement, stat curves and access; verify Gaol one-slot/full-bag natively; new meaningful rewards.; survey full battle-to-reward and persistence. Verify native equip menu/resistance readback and damage difference; preserve prior award and persistence tests.",
       "status": "open"
     },
     {
@@ -772,7 +772,7 @@
       "name": "Genuine Git integration",
       "last_known_pass": null,
       "evidence_level": "unverified",
-      "known": "Local history diverges; last reported main 5508cb3c; remote main reverified 5508cb3c1c23a34a50cf2d2029034721611e309d; object absent locally, direct Git DNS unavailable; no fabricated merge or remote writes; Claude integration branch verified 7a9e6ef3 with failed graphics guard and motion capture. Pass378 local resource-ownership correction addresses graphics guard; genuine branch objects still unavailable locally; no remote writes.",
+      "known": "Local history diverges; last reported main 5508cb3c; remote main reverified 5508cb3c1c23a34a50cf2d2029034721611e309d; object absent locally, direct Git DNS unavailable; no fabricated merge or remote writes; Claude integration branch verified 7a9e6ef3 with failed graphics guard and motion capture. Pass378 local resource-ownership correction addresses graphics guard; genuine branch objects still unavailable locally; no remote writes. Pass394: remote Claude Pass373 head 07d41a665125d490805bed46d961094d0675a5c8 confirmed via connector, private validation run 47550100766 success, battle motion run 47550100768 failure. Headless backend and map/checkpoint tools exist remotely; genuine objects absent locally and direct Git DNS unavailable. Need genuine incremental bundle and offline headless dependency payload; no copied history or merge.",
       "next": "Reconcile real Git histories on private branch, preserve both developers, 406 formations and 812-byte margin",
       "status": "open"
     },
@@ -1043,6 +1043,14 @@
       "entries": [
         "sol",
         "formations"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 394,
+      "entries": [
+        "survey",
+        "gear"
       ],
       "substantive": true
     }
