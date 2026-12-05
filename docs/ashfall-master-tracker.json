@@ -314,21 +314,21 @@
       "name": "Sunken Aqueduct",
       "last_known_pass": 371,
       "evidence_level": "build",
-      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected.",
-      "next": "Verify actual animation in corrected ROM and full puzzle regression, save/reload, cardinal/diagonal collision. Obtain user visual approval; further architecture, encounters, meaningful reward and legitimate entrance still needed.",
+      "known": "Two isolated native scenes, seven progression flags, packed water-state transitions; prior prototype continuous diagnostic puzzle passed. Native Set43 animation restored; sidewalls, rims, pilasters, inlays, palette and missing shape row corrected. Corrected gallery drains and inspection passed before route timeout; separate regulator detour, completion, reward and return passed. Water-only native crops changed in all five states. User rejected overall design and questioned the waterfall and player objective.",
+      "next": "DESIGN HOLD: establish purpose, visible player objective, room progression, hydraulic source/waterfall/receiving basin/outlet, readable puzzle feedback, meaningful encounters/reward and narrative. Show coherent layout for review before further art or mechanics. Waterfall animation separately unverified. Corrected continuous route stopped at (295.3,90.7) on way to (264,88); separate detour/regulator passed. Natural route, full collision, save/reload and public access remain pending.",
       "status": "open",
       "quality_gate": {
         "architecture": {
           "status": "review_required",
-          "evidence": "User rejected initial bare prototype; sidewall, basin and gate frame corrections made; source renders available, final art not approved."
+          "evidence": "User rejected unfinished layout; hydraulic coherence and waterfall connection unresolved."
         },
         "visual_presentation": {
           "status": "review_required",
-          "evidence": "Native nine-channel animation script restored, all five states source-rendered with changing pixels. Corrected ROM native capture pending."
+          "evidence": "Native basin water animation confirmed in five states; waterfall not separately verified; user has not approved layout."
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Earlier diagnostic continuous two-room puzzle passed; corrected art candidate regression and natural access pending."
+          "evidence": "Prototype continuous diagnostic passed; revised split diagnostic tests only; player objective and reward design unresolved."
         },
         "narrative": {
           "status": "review_required",
