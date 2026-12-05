@@ -156,9 +156,11 @@ static void Suhalla_GiveGateDressings(void) {
   Event_ShowMessageAndWait(ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, 0);
   if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST)) {
     if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
-      Event_SetMessageId(MsgWeyardGateDressingsVillageAfter);
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+          MsgWeyardGondowanVillageAfter : MsgWeyardGateDressingsVillageAfter);
     } else if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED)) {
-      Event_SetMessageId(MsgWeyardGateDressingsVillageReminder);
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+          MsgWeyardGondowanVillageReminder : MsgWeyardGateDressingsVillageReminder);
     } else {
       Event_SetMessageId(MsgWeyardGateDressingsVillageAsk);
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);

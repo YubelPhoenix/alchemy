@@ -69610,3 +69610,39 @@ msgstr "Mournhollow was emptied.\nThe food records show\nmissing deliveries.{end
 msgctxt "MsgWeyardSarahMournhollowReply"
 msgid "12401"
 msgstr "I will ask the drivers.\nWe have no proof yet\nthat the people were taken.{page_break}I will keep the village\nseparate from my other\nmissing-person reports.{end_wait}"
+
+msgctxt "MsgWeyardGondowanBriefNorth"
+msgid "12402"
+msgstr "The caravans were warned.\nOne driver sent medicine\nwith a later patrol.{end_wait}"
+
+msgctxt "MsgWeyardGondowanBriefSouth"
+msgid "12403"
+msgstr "Your warning reached us.\nWe hid some clean cloth\nbefore the attack.{end_wait}"
+
+msgctxt "MsgWeyardGondowanParcelFull"
+msgid "12404"
+msgstr "A driver sent an Herb.\nMake room in your bag\nand I will give it to you.{end_wait}"
+
+msgctxt "MsgWeyardGondowanParcelHerb"
+msgid "12405"
+msgstr "A driver sent this Herb.\nTake it. You can decide\nwhere it is needed.{end_wait}"
+
+msgctxt "MsgWeyardGondowanCourierCloth"
+msgid "12406"
+msgstr "The warning gave us time\nto hide a little cloth.\nHere, take it to him.{end_wait}"
+
+msgctxt "MsgWeyardGondowanCourierHandOver"
+msgid "12407"
+msgstr "Here. Your fellow guard\nsaved these dressings\nbefore the attack.{end_wait}"
+
+msgctxt "MsgWeyardGondowanCourierThanks"
+msgid "12408"
+msgstr "Clean cloth! Now we can\nchange his bandages.\nAt least this survived.{end_wait}"
+
+msgctxt "MsgWeyardGondowanVillageAfter"
+msgid "12409"
+msgstr "The outpost saved some\ncloth? Thank goodness.\nI hope it was enough.{end_wait}"
+
+msgctxt "MsgWeyardGondowanVillageReminder"
+msgid "12410"
+msgstr "They saved some cloth?\nTake it to the wounded\nguard while it is clean.{end_wait}"

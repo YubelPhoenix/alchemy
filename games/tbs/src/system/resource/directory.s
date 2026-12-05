@@ -532,6 +532,14 @@ Resource_DirectoryTable:
 	resource Tileset_EditorMournhollowHomePalette, Tileset_EditorMournhollowHomePalette
 	resource Field_EditorMournhollowProvisioner, Field_EditorMournhollowProvisioner
 	resource Tileset_EditorMournhollowProvisionerPalette, Tileset_EditorMournhollowProvisionerPalette
+	resource Field_EditorParishExterior, Field_EditorParishExterior
+	resource Tileset_EditorParishExteriorPalette, Tileset_EditorParishExteriorPalette
+	resource Field_EditorParishHall, Field_EditorParishHall
+	resource Tileset_EditorParishHallPalette, Tileset_EditorParishHallPalette
+	resource Field_EditorVeilrestExterior, Field_EditorVeilrestExterior
+	resource Tileset_EditorVeilrestExteriorPalette, Tileset_EditorVeilrestExteriorPalette
+	resource Field_EditorVeilrestInfirmary, Field_EditorVeilrestInfirmary
+	resource Tileset_EditorVeilrestInfirmaryPalette, Tileset_EditorVeilrestInfirmaryPalette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
