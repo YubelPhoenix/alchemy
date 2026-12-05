@@ -257,6 +257,9 @@ gScenes:
 	scene BlackmereDepot, 0x468, 0x49, 2, 0xd9
 	scene BlackmereHome, 0x468, 0x49, 2, 0xda
 	scene GaolArchive, 0x468, 0x2e, 1, 0xdb
+	@ Isolated Ossuary native preview, no inbound campaign portal.
+	scene OssuaryGallery, 0x468, 0x2e, 1, 0xdc
+	scene OssuaryVault, 0x468, 0x2e, 1, 0xdd
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

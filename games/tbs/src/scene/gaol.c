@@ -243,13 +243,23 @@ static const struct Trigger archiveTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(ArchiveLever)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),53,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_OPEN),EVENT(ArchiveRegister)},
  {TRIGGERS_END}};
+/* Ossuary preview pair, isolated from the gaol and the campaign. Gallery's
+ * south entrance has no overworld link yet; vault return is always open. */
+static const struct SceneEntrance ossuaryGalleryEntrances[]={
+ {1,CONDITION_ALWAYS,232,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},
+ {2,CONDITION_ALWAYS,232,0,88,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance ossuaryVaultEntrances[]={
+ {1,CONDITION_ALWAYS,104,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 ossuaryGalleryExits[]={SCENE_EXITS(OssuaryGallery),SCENE_EXIT(1,OssuaryVault,1),SCENE_EXITS_END};
+static const u32 ossuaryVaultExits[]={SCENE_EXITS(OssuaryVault),SCENE_EXIT(1,OssuaryGallery,2),SCENE_EXITS_END};
+static const struct Trigger ossuaryPreviewTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGERS_END}};
 static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
 static const struct Trigger noTriggers[]={{TRIGGERS_END}};
 static const u32 noExits[]={SCENE_EXITS_END};
-const struct SceneEntrance *Scene_GetEntrances(void){return GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
-const u32 *Scene_GetExits(void){if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
+const struct SceneEntrance *Scene_GetEntrances(void){return GAOL_IS(OssuaryGallery)?ossuaryGalleryEntrances:GAOL_IS(OssuaryVault)?ossuaryVaultEntrances:GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
+const u32 *Scene_GetExits(void){if(GAOL_IS(OssuaryGallery))return ossuaryGalleryExits;if(GAOL_IS(OssuaryVault))return ossuaryVaultExits;if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
 const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
-const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
+const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(OssuaryGallery)||GAOL_IS(OssuaryVault))return ossuaryPreviewTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);

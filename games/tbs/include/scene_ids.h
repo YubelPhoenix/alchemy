@@ -590,6 +590,8 @@ extern char SceneId_Count;
 extern char SceneId_GaolIntake;
 extern char SceneId_GaolWard;
 extern char SceneId_GaolArchive;
+extern char SceneId_OssuaryGallery;
+extern char SceneId_OssuaryVault;
 extern char SceneId_Blackmere;
 extern char SceneId_BlackmereDepot;
 extern char SceneId_BlackmereHome;
