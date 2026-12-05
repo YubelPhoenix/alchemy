@@ -378,7 +378,7 @@ def main():
             shots = out / f'inputs-round{rnd + 1:02d}'; shots.mkdir(exist_ok=True)
             defend_all(s, log, shots if HEADLESS else None)
             st.arm()
-            trace, imgs, quiet, still, prev, held = [], [], 0, 0, None, 0
+            trace, imgs, quiet, still, prev, held, estill, eprev = [], [], 0, 0, None, 0, 0, None
             for n in range(a.max_round_frames):
                 st.step(); state = rd.state()
                 if state is None: continue
@@ -397,10 +397,14 @@ def main():
                     a_, b_ = json.loads(prev), json.loads(sig)
                     log.append(f'round {rnd + 1}: frame {n} changed: ' + ('enemy ' + json.dumps({k: b_[0][k] for k in b_[0] if a_[0].get(k) != b_[0][k]}) if a_[0] != b_[0] else 'party ' + json.dumps(b_[1])))
                 still = still + 1 if sig == prev else 0; prev = sig
+                # The enemy alone frozen (the party's idle frames keep changing, so `still` never fills while a
+                # damage message waits under a held strike pose).
+                esig = json.dumps(state['enemy'], sort_keys=True)
+                estill = estill + 1 if esig == eprev else 0; eprev = esig
                 if HEADLESS and held:                           # keep recording while A is down
                     held -= 1
                     if held == 0: s._cmd('keys 0')
-                elif quiet > 300 or (HEADLESS and still > 240):  # a message waiting for A
+                elif quiet > 300 or (HEADLESS and (still > 240 or estill > 90)):  # a message waiting for A
                     if HEADLESS:
                         # Hold A for 8 frames through the stepper, so every frame after it (the enemy's walk
                         # back to its spot happens here) is traced; s.press would run them unrecorded.
@@ -409,7 +413,7 @@ def main():
                         s._cmd('keys 1'); held = 40
                     else:
                         st.disarm(); s.press('A', 0.5); st.arm()
-                    quiet = still = 0
+                    quiet = still = estill = 0
                     log.append(f'round {rnd + 1}: A for a waiting message at frame {n}')
             if HEADLESS and held: s._cmd('keys 0')
             st.disarm()
