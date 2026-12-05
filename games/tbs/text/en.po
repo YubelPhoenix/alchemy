@@ -70213,3 +70213,28 @@ msgstr "Take the Smoke Bomb?{end_now}"
 msgctxt "MsgWeyardVaultSmokeFull"
 msgid "12557"
 msgstr "No room in the bag.\nWe can come back for it.{end_wait}"
+
+
+msgctxt "MsgWeyardValeRescueDanger"
+msgid "12558"
+msgstr "The monsters are still\nnear the fence. I cannot\nrun past them.{end_wait}"
+
+msgctxt "MsgWeyardValeRescueReturn"
+msgid "12559"
+msgstr "You came back for me?\nIs the way clear?{end_wait}"
+
+msgctxt "MsgWeyardValeRescueCourage"
+msgid "12560"
+msgstr "If you two can do that,\nI can at least try to\nstand up.{end_wait}"
+
+msgctxt "MsgWeyardValeRescueGift"
+msgid "12561"
+msgstr "A man who fixes the fence\nasked me to give you these.\nHe said you saved him.{end_wait}"
+
+msgctxt "MsgWeyardValeRescueGiftChoice"
+msgid "12562"
+msgstr "Take the Padded Gloves?{end_now}"
+
+msgctxt "MsgWeyardValeRescueGiftFull"
+msgid "12563"
+msgstr "I will keep them here\nuntil you have room.{end_wait}"

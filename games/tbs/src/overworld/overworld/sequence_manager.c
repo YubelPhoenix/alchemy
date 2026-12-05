@@ -106,6 +106,20 @@ void Scene_ReturnFromSequence(s32 result) {
   s32 entrance;
 
   gSaveBlock.sequenceResult = result;
+  // The two single-monster encounters at Vale's broken fence must actually
+  // be won before the trapped villager trusts the escape route. A flight or
+  // loss leaves the corresponding step trigger armed. Consume pending state
+  // here, including on defeat, before changing the destination.
+  if (GameFlag_GetFar(FLAG_WEYARD_VALE_FIRST_PENDING)) {
+    GameFlag_ClearFar(FLAG_WEYARD_VALE_FIRST_PENDING);
+    if (GameFlag_GetFar(FLAG_CHILDHOOD) && result == 1)
+      GameFlag_SetFar(FLAG_VALE_STORM_FIRST_MONSTER_FOUGHT);
+  }
+  if (GameFlag_GetFar(FLAG_WEYARD_VALE_SECOND_PENDING)) {
+    GameFlag_ClearFar(FLAG_WEYARD_VALE_SECOND_PENDING);
+    if (GameFlag_GetFar(FLAG_CHILDHOOD) && result == 1)
+      GameFlag_SetFar(FLAG_VALE_STORM_SECOND_MONSTER_FOUGHT);
+  }
   // The party must be whole BEFORE any destination scene starts creating its
   // followers. On a loss clear the fight flag here; on a win keep it for
   // Vale_MysteryLeaderAftermath to finish the scene.

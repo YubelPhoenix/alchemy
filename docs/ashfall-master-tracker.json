@@ -1,5 +1,5 @@
 {
-  "checkpoint": 390,
+  "checkpoint": 391,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -500,10 +500,10 @@
       "id": "vale",
       "group": "Mandatory campaign",
       "name": "Vale and disaster",
-      "last_known_pass": null,
-      "evidence_level": "source",
-      "known": "Earlier narrative revisions",
-      "next": "Review prologue, family bonds, storm and revised arcs; native check",
+      "last_known_pass": 391,
+      "evidence_level": "diagnostic",
+      "known": "Earlier narrative revisions; Pass391: returning after both broken-fence battles now reopens a stranded-villager rescue, exact-count result gating in source, adult gratitude gear via existing child. Native diagnostic Padded Gloves reward verified quantity 1 to 2 and persistent reward flag. Native return interaction reached, but escape flag test interrupted; no complete prologue-to-adult chain.",
+      "next": "Review prologue, family bonds, storm and revised arcs; native check; Natural childhood route and both original choices, actual two single-enemy victories/flight/defeat retry, delayed escape/camera/control, adult reward decline/full/repeat/save/reload, remote flag collision review. Preserve all prior prologue and family-bond requirements.",
       "status": "open"
     },
     {
@@ -1020,6 +1020,13 @@
       "entries": [
         "vault",
         "formations"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 391,
+      "entries": [
+        "vale"
       ],
       "substantive": true
     }

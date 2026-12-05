@@ -1354,6 +1354,26 @@
    "name": "FLAG_WEYARD_VAULT_SMOKE_SECURED",
    "owner": "Vault crate investigation and thieves encounter",
    "state": "registered"
+  },
+  "0xb0e": {
+   "name": "FLAG_WEYARD_VALE_FIRST_PENDING",
+   "owner": "Vale storm rescue and later gratitude",
+   "state": "registered"
+  },
+  "0xb0f": {
+   "name": "FLAG_WEYARD_VALE_SECOND_PENDING",
+   "owner": "Vale storm rescue and later gratitude",
+   "state": "registered"
+  },
+  "0xb10": {
+   "name": "FLAG_WEYARD_VALE_SURVIVOR_RESCUED",
+   "owner": "Vale storm rescue and later gratitude",
+   "state": "registered"
+  },
+  "0xb11": {
+   "name": "FLAG_WEYARD_VALE_SURVIVOR_REWARD",
+   "owner": "Vale storm rescue and later gratitude",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
