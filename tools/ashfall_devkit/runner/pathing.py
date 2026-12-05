@@ -1,7 +1,7 @@
 """Collision-aware routes for the runner's walk_to: breadth-first search over the native map's cells with the
 collision model in tools/qa/collision (sim.edge: wall behavior, shapes and step heights), then the corner cells of
 that route as waypoints for the ordinary straight-line walker. Static map collision only: NPCs that stand in the way
-are not known here (the walker's sidestep still handles them)."""
+are not known from the map: pass their positions as `avoid`."""
 import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
@@ -31,12 +31,14 @@ def cell_pixel(m, cell, layer=0):
     ox, oy = m.d['layers'][layer][:2]
     return (cell[0] - ox // 2) * 16 + 8, (cell[1] - oy // 2) * 16 + 8
 
-def route(label, start_px, goal_px, layer=0):
-    """Waypoints in pixels from start to goal (goal last), or raise ValueError when the map has no route."""
+def route(label, start_px, goal_px, layer=0, avoid=()):
+    """Waypoints in pixels from start to goal (goal last), or raise ValueError when the map has no route.
+    `avoid`: pixel positions of things standing on the map (NPCs), whose cells the route must not cross."""
     _, sim = _modules(); m = load(label)
     a = m.actor_cell(int(start_px[0]), int(start_px[1]), layer); b = m.actor_cell(int(goal_px[0]), int(goal_px[1]), layer)
     if a is None or b is None: raise ValueError(f'{label}: position outside the map ({start_px} -> {goal_px})')
-    seen, par = sim.reach(m, [a], layer=layer)
+    blocked = {m.actor_cell(int(x), int(z), layer) for x, z in avoid} - {a, b, None}
+    seen, par = sim.reach(m, [a], dynamic_blocked=blocked, layer=layer)
     if b not in seen: raise ValueError(f'{label}: no route from cell {a} to cell {b} in the collision model')
     path = [b]
     while par[path[-1]] is not None: path.append(par[path[-1]])

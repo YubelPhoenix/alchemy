@@ -344,7 +344,7 @@ class Run:
             if st.get('map'):   # collision-aware: route over the map's cells, then walk corner to corner
                 import pathing
                 here = s.snap(); trace = []
-                try: pts, n = pathing.route(st['map'], (here['x'], here['z']), st['walk_to'], st.get('layer', 0))
+                try: pts, n = pathing.route(st['map'], (here['x'], here['z']), st['walk_to'], st.get('layer', 0), st.get('avoid', ()))
                 except ValueError as e: rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail(f'walk_to: {e}')
                 rec['route'] = dict(cells=n, waypoints=[list(p) for p in pts])
                 for wx, wz in pts[:-1]:

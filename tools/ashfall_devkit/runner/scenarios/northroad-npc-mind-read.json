@@ -30,7 +30,29 @@
    ],
    "map": "map_editor_northroadwaystation",
    "tol": 5,
-   "budget": 60
+   "budget": 60,
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "UP",
@@ -90,7 +112,29 @@
    ],
    "map": "map_editor_northroadwaystation",
    "tol": 5,
-   "budget": 60
+   "budget": 60,
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "UP",
@@ -150,7 +194,29 @@
    ],
    "map": "map_editor_northroadwaystation",
    "tol": 5,
-   "budget": 60
+   "budget": 60,
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "UP",
@@ -210,7 +276,29 @@
    ],
    "map": "map_editor_northroadwaystation",
    "tol": 5,
-   "budget": 60
+   "budget": 60,
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "UP",
@@ -270,7 +358,29 @@
    ],
    "map": "map_editor_northroadwaystation",
    "tol": 5,
-   "budget": 60
+   "budget": 60,
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "UP",

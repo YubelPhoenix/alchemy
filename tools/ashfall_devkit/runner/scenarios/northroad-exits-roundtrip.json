@@ -36,7 +36,29 @@
    "map": "map_editor_northroadwaystation",
    "tol": 5,
    "budget": 60,
-   "expect_scene": "SceneId_NorthroadWaystation"
+   "expect_scene": "SceneId_NorthroadWaystation",
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "UP",
@@ -60,11 +82,10 @@
   {
    "walk_to": [
     152,
-    248
+    264
    ],
-   "map": "map_editor_northroadrefuge",
    "tol": 5,
-   "budget": 30,
+   "budget": 40,
    "expect_scene": "SceneId_NorthroadWaystation"
   },
   {
@@ -92,7 +113,29 @@
    "map": "map_editor_northroadwaystation",
    "tol": 5,
    "budget": 60,
-   "expect_scene": "SceneId_NorthroadWaystation"
+   "expect_scene": "SceneId_NorthroadWaystation",
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "UP",
@@ -116,11 +159,10 @@
   {
    "walk_to": [
     136,
-    216
+    232
    ],
-   "map": "map_editor_northroadstorehouse",
    "tol": 5,
-   "budget": 30,
+   "budget": 40,
    "expect_scene": "SceneId_NorthroadWaystation"
   },
   {
@@ -148,7 +190,29 @@
    "map": "map_editor_northroadwaystation",
    "tol": 5,
    "budget": 60,
-   "expect_scene": "SceneId_NorthroadWaystation"
+   "expect_scene": "SceneId_NorthroadWaystation",
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "UP",
@@ -172,11 +236,10 @@
   {
    "walk_to": [
     136,
-    216
+    232
    ],
-   "map": "map_editor_northroadhome",
    "tol": 5,
-   "budget": 30,
+   "budget": 40,
    "expect_scene": "SceneId_NorthroadWaystation"
   },
   {
@@ -203,7 +266,29 @@
    ],
    "map": "map_editor_northroadwaystation",
    "tol": 5,
-   "budget": 60
+   "budget": 60,
+   "avoid": [
+    [
+     152,
+     200
+    ],
+    [
+     376,
+     248
+    ],
+    [
+     360,
+     328
+    ],
+    [
+     248,
+     360
+    ],
+    [
+     184,
+     296
+    ]
+   ]
   },
   {
    "press": "DOWN",
