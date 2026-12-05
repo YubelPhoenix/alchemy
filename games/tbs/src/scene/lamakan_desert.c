@@ -316,11 +316,10 @@ const struct ActorTemplate *LamakanDesert_GetActorTemplates(void) {
 
 // Cave-only, persistent evidence after a genuine local Reveal. The original
 // floor at (8,16) has behavior zero and shape zero; do not alter its shape.
-/* Optional second clue after the mandatory cave-mouth survey. The preview
- * flag is reserved for testing a stricter exit gate, never set by gameplay. */
+/* Optional second clue after the mandatory cave-mouth survey. It remains
+ * discoverable on a return visit. The preview exit gate is separate. */
 static s32 LamakanDesert_UpperTracePending(void) {
-  return GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
-         GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+  return GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
          !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
 }
 
@@ -387,6 +386,9 @@ static void LamakanDesert_RecordSurvey(void) {
   Event_SetMessageId(MsgWeyardLamakanSurveyTracks);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   GameFlag_Set(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED);
+  // Give the optional northern lead before the player reaches the exit.
+  if (LamakanDesert_UpperTracePending())
+    FieldMessage_Show(MsgWeyardLamakanUpperTraceHint, 1);
   LamakanDesert_UpdateSurveyMarker();
   Event_End();
 }
@@ -478,6 +480,7 @@ static void LamakanDesert_StepOnUpperTrace(void) {
 static void LamakanDesert_LeaveAfterSurvey(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave &&
       GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) &&
+      GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
       LamakanDesert_UpperTracePending()) {
     Event_Start();
     FieldMessage_Show(GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) ?

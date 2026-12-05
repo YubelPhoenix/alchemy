@@ -32,7 +32,7 @@ int main(void){
 for(int p=0;p<2;p++)for(int pending=0;pending<2;pending++)for(int recorded=0;recorded<2;recorded++)for(int same=0;same<2;same++){
  memset(f,0,sizeof(f)); f[FLAG_LAMAKAN_SURVEY_PREVIEW]=p;f[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]=pending;f[FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED]=recorded;
  gSaveBlock.sceneId=same?(s32)&SceneId_LamakanDesertCave:0;
- int active=pending&&recorded&&same, blocking=p&&active;
+ int active=recorded&&same, blocking=p&&pending&&active;
  exists=1;actor.x.part.pixel=136;actor.z.part.pixel=280;updates=s=e=walk=exitreq=0;
  LamakanDesert_RevealUpperTrace();assert(!f[FLAG_LAMAKAN_UPPER_TRACE_FOUND]);
  LamakanDesert_RecordUpperTrace();assert(!f[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]);

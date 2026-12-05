@@ -6,18 +6,18 @@
   "tracker_next": "All clues, memorial, clerk, workshop reward, Sarah relay and persistence; decay/music/polish",
   "purpose": "Abandoned settlement and memorial investigation.",
   "player_objective": "Find four clues and reconstruct events, then report evidence to the clerk.",
-  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
-  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
-  "exits": "OPEN: not yet recorded; fill from the location source and design review",
-  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
-  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
-  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
-  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
-  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "why_the_party_visits": "Optional follow-up to the Forgotten Gaol detention register: discover why deliveries stopped and families left, without assuming their deaths.",
+  "entrances": "Overworld icon at (5482,1902) requires ordinary world actors and Gaol archive read. Exterior entrances 2–5 connect the records, cottage, home and provisioner.",
+  "exits": "Exterior exit 1 returns to the world map; each of four interiors returns to its own doorstep.",
+  "required_progression": "Read four independent records in any order; examine memorial; optionally accept Blackmere clerk comparison; report evidence to Sarah in Kalay or Lalivero.",
+  "quest_and_puzzle_dependencies": "Four clue flags, reconstruction flag, clerk comparison flag, separate workshop reward and Sarah report flags. No new gate on the mandatory campaign.",
+  "npc_interactions": "No living residents in Mournhollow itself. Clerk and workshop in Blackmere; Sarah may receive the evidence later.",
+  "encounters": "No dedicated story battle in the five Mournhollow scenes; native random encounter behavior remains to be checked.",
+  "rewards": "Blackmere workshop gives one Smoke Bomb after clerk comparison; inventory-full attempts do not consume the reward.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
-  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "narrative_connections": "Missing families, diverted goods and false ration signatures; destination remains unknown. Evidence connects Gaol, Blackmere and Sarah.",
   "persistence": "OPEN: not yet recorded; fill from the location source and design review",
-  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: Pass379 source render examined alongside all 100 exterior candidate coordinates; many boundary/roof/debris annotations are intentional or inconclusive. Native traversal and detailed art review remain pending. No mass collision edit.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -42,6 +42,11 @@
       "finding": "Collision review: 132 probable and 55 heuristic candidates on 5 map rows. Inspect exact art and native movement before editing.",
       "status": "open",
       "evidence": "collision-original.json"
+    },
+    {
+      "finding": "Pass379 exterior source visual overlay inspected; roof, tree and map-edge warnings are not sufficient to establish actual collision defects. Confirm routes in mGBA before editing.",
+      "status": "open",
+      "evidence": "Pass379 evidence/mournhollow-source.png and mournhollow-candidates.png"
     }
   ],
   "map_inventory": [

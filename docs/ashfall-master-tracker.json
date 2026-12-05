@@ -1,5 +1,5 @@
 {
-  "checkpoint": 378,
+  "checkpoint": 379,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -122,7 +122,7 @@
       "name": "Mournhollow",
       "last_known_pass": 360,
       "evidence_level": "diagnostic",
-      "known": "Five maps; four-clue investigation; first clue native",
+      "known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.",
       "next": "All clues, memorial, clerk, workshop reward, Sarah relay and persistence; decay/music/polish",
       "status": "open",
       "quality_gate": {
@@ -600,10 +600,10 @@
       "id": "lamakan",
       "group": "Mandatory campaign",
       "name": "Lamakan Desert",
-      "last_known_pass": 359,
-      "evidence_level": "source",
-      "known": "Reveal evidence and guard; runner missed interaction",
-      "next": "Use live facing/coordinates to start guard; natural investigation",
+      "last_known_pass": 379,
+      "evidence_level": "diagnostic",
+      "known": "Reveal evidence and guard; runner missed interaction; Pass379: optional northern clue remains discoverable after first survey is recorded and pending flag cleared; first clue directs player north. Native diagnostic return fixture passed Reveal and recording (0xa98=0, 0xa9a/0xacb/0xacc=1). Initial coordinate assertion failed because step interaction opened the intended dialogue; corrected retry passed. Guard and preview flags unchanged.",
+      "next": "Native first guard battle route and victory, actual first-clue hint, natural arrival/return/save persistence; check later Sarah reporting.",
       "status": "open"
     },
     {
@@ -630,10 +630,10 @@
       "id": "altmiller",
       "group": "Mandatory campaign",
       "name": "Altmiller Cave",
-      "last_known_pass": 374,
+      "last_known_pass": 379,
       "evidence_level": "diagnostic",
-      "known": "Open/closed wall and old-save restore tested; Pass374: activation clue after blue rock, wrong activation feedback, solved state cannot be rotated again. Existing match-reflection-match and wall persistence preserved. Native diagnostic blue interaction reached phase 1; red approach succeeded but dialogue handling timed out, so full puzzle remains unverified.",
-      "next": "Finish native rock puzzle, wrong sequence and solved reinteraction, Babi rescue and save/reload; substantial mandatory gameplay still needed.",
+      "known": "Open/closed wall and old-save restore tested; Pass374: activation clue after blue rock, wrong activation feedback, solved state cannot be rotated again. Existing match-reflection-match and wall persistence preserved. Native diagnostic blue interaction reached phase 1; red approach succeeded but dialogue handling timed out, so full puzzle remains unverified. Pass379: wrong initial activation reuses existing retry hint; failed round resets counter immediately; compiled and host tested. Native wrong-initial-rock diagnostic scenario showed the rotation message and returned to phase=0, rounds=0, wall flag clear, dialogue closed. Exact retry hint not separately captured; full puzzle still pending.",
+      "next": "Finish full native match/reflection/match, wrong response/reset, solved reinteraction, Babi rescue and save/reload.",
       "status": "open"
     },
     {
@@ -917,6 +917,14 @@
       ],
       "substantive": true,
       "pass": 378
+    },
+    {
+      "pass": 379,
+      "entries": [
+        "lamakan",
+        "altmiller"
+      ],
+      "substantive": true
     }
   ]
 }

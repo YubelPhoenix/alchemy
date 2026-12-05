@@ -788,6 +788,9 @@ static void AltmillerCave_TurnRock(s32 rock) {
       Event_End();
     } else {
       Event_PlaySong(SE_MENU_ERROR);
+      Event_Start();
+      Message_ShowCentered(MsgWeyardAltmillerActivationRetry, 1);
+      Event_End();
     }
     gSceneLocalState[0] = 0;
   } else if (state == PUZZLE_LEFT_ROCK_TURNED) {
@@ -852,6 +855,8 @@ static void AltmillerCave_TurnRock(s32 rock) {
   }
   puzzleState = &gSceneLocalState[1];
   puzzleState[0] = state;
+  // A failed attempt is an actual reset, including the completed round count.
+  if (state == PUZZLE_START) puzzleState[-1] = 0;
   // A light matched: choose a different light and spin the ring to it.
   if (correctRock) {
     u8 rounds = puzzleState[-1];
