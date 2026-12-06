@@ -42,6 +42,9 @@ PIN2 = dict(**{'from': 'map_021'}, rect=[3, 14, 5, 5], at=[7, 22 + TOP])   # its
 # and the way down to floor 2 from the stairs room.
 DOOR_UP = dict(**{'from': 'map_021'}, rect=[6, 2, 2, 4], at=[9, 3], snap=True)
 DOOR_DOWN = dict(**{'from': 'map_021'}, rect=[24, 5, 3, 3], at=[28, 1], snap=True)
+# The river's south bank and the cliff under it, whole (map_021 x19..27, y11..13): the river runs along the top of a
+# low cliff, and the hall lies below it, as in Goma Cave.
+BANK = dict(**{'from': 'map_021'}, rect=[19, 11, 9, 3], at=[23, 21])
 PIN = dict(**{'from': 'map_021'}, rect=[3, 5, 26, 13], at=[7, 13 + TOP], only='water')
 # 1D north passage: a bank across the river (the bridge), then a short flooded cut (water HIGH) to the stairs.
 blob(26, 15, 5, 2.5, floor, seed=4)
@@ -55,6 +58,8 @@ blob(44, 18, 3, 2.5, floor, seed=6)
 
 # Goma Cave's lake meets rock at its south-west corner: the cave wall comes in there.
 rock = {(x, y) for x in range(0, 10) for y in range(22, 30)}   # the rock behind the lake's corner
+# The river runs into rock at its east end, as Goma Cave's does, instead of stopping short on open floor.
+rock |= {(x, y) for x in range(31, 34) for y in range(16, 21)}
 floor -= water
 # Cells the repair must keep: ladder foot, stairs, bridge ends, vine foot, chest.
 for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (44, 17)]:
