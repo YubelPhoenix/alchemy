@@ -1,0 +1,69 @@
+{
+  "id": "sareth_harbor_candidate",
+  "label": "SarethHarborCandidate",
+  "note": "Isolated Sareth southern Namaris harbor planning candidate. Not a campaign scene, no sailing permission, no narrative or reward flags allocated. Preserve provisional world geography. Purpose: raised residential refuge, central trade and cargo inspection, working harbor with three docks. Final donor architecture and regional identity pending.",
+  "seed": 455,
+  "size": [
+    56,
+    56
+  ],
+  "library": "harbor",
+  "interior_library": "harbor_interior",
+  "family": {
+    "prefix": "Northroad",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+  },
+  "entry": {
+    "to": "SarethProvisionalWorldLink",
+    "entrance": 1
+  },
+  "waterfront": {
+    "width": 8,
+    "docks": 3
+  },
+  "districts": [
+    {
+      "name": "sheltered-homes",
+      "kind": "residential",
+      "buildings": [
+        "house_small",
+        "house_east",
+        "house_dome",
+        "house_tall"
+      ]
+    },
+    {
+      "name": "cargo-exchange",
+      "kind": "commercial",
+      "buildings": [
+        "inn",
+        "shop_market",
+        "shop_arch",
+        "house_east"
+      ]
+    },
+    {
+      "name": "arrival-quay",
+      "kind": "maritime"
+    }
+  ],
+  "plaza": {
+    "feature": "fountain"
+  },
+  "vegetation": 0.65,
+  "clutter": 0.5,
+  "npcs": 3,
+  "terrace": {
+    "height": 4,
+    "cliff": "cliff",
+    "stairs": "stairs",
+    "treads": [
+      1,
+      2
+    ]
+  },
+  "gardens": 0.4,
+  "owner": "gpt"
+}

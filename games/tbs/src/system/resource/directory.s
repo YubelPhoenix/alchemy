@@ -563,6 +563,10 @@ Resource_DirectoryTable:
 	resource Field_FabPortVeylan, Field_FabPortVeylan
 	resource Field_FabVeylanStorehouse, Field_FabVeylanStorehouse
 	resource Field_FabVeylanLodging, Field_FabVeylanLodging
+	resource UmbralCrossCompositeA, Tileset_UmbralCrossCompositeA
+	resource UmbralCrossCompositeB, Tileset_UmbralCrossCompositeB
+	resource UmbralCrossCompositeC, Tileset_UmbralCrossCompositeC
+	resource UmbralCrossCompositeD, Tileset_UmbralCrossCompositeD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:
