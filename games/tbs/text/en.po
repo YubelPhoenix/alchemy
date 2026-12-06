@@ -31718,12 +31718,7 @@ msgstr ""
 
 msgctxt "MsgXianInteriorsFollowSilkRoadWhenYouSee"
 msgid "06163"
-msgstr ""
-"Follow Silk Road.\n"
-"When you see the mountain\n"
-"fork, go north.{page_break}"
-"Then you will see\n"
-"Altin.{end_wait}"
+msgstr "Follow Silk Road.\nAt the mountain fork,\ngo north.{page_break}That is the road to Altin.\nBe careful out there.{end_wait}"
 
 msgctxt "MsgXianInteriorsThereIsAMineInAltin"
 msgid "06164"
@@ -31911,10 +31906,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "06191"
-msgstr ""
-"You will not see Master\n"
-"Feh? That is\n"
-"too bad.{end_wait}"
+msgstr "You will not see Master\nFeh? A pity. We need\nstrong allies now.{end_wait}"
 
 msgctxt "MsgFuchinTempleMasterFehIsVeryBusyHe"
 msgid "06192"
@@ -32326,10 +32318,7 @@ msgstr "Very good. Now show me.{end_wait}"
 
 msgctxt "message"
 msgid "06256"
-msgstr ""
-"What you can do\n"
-"is an incredible thing.\n"
-"Hiding it is not good.{end_wait}"
+msgstr "That power is remarkable.\nDo not hide it when\nothers need your help.{end_wait}"
 
 msgctxt "MsgFuchinTempleFeizhiIsGoneItIsDangerousOutside"
 msgid "06257"
@@ -33447,10 +33436,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "06421"
-msgstr ""
-"In the hands of an Adept,\n"
-"the Lifting Gem imparts\n"
-"great power.{end_wait}"
+msgstr "The Lifting Gem gives\nan Adept great power.\nUse it with care.{end_wait}"
 
 msgctxt "message"
 msgid "06422"
@@ -70456,3 +70442,43 @@ msgstr "He can walk now, but\nhe's waiting for us\nby the south path.{end_wait}"
 msgctxt "MsgWeyardMogallEscortMind"
 msgid "12650"
 msgstr "I can hear the wind\nbeyond the trees.{page_break}Just a little farther.{end_wait}"
+
+msgctxt "MsgRiftTraceHint"
+msgid "12651"
+msgstr "A faint light hangs here.\nReveal may show what\nis hidden within it.{end_wait}"
+
+msgctxt "MsgRiftTraceWest"
+msgid "12652"
+msgstr "Two shadows crossed here.\nOne followed the other.\nThe light still trembles.{end_wait}"
+
+msgctxt "MsgRiftTraceEast"
+msgid "12653"
+msgstr "The second shadow stopped.\nThe first went ahead.\nBoth traces lead onward.{end_wait}"
+
+msgctxt "MsgRiftTraceCompare"
+msgid "12654"
+msgstr "The traces are alike.\nPerhaps those figures\npassed through this hall.{end_wait}"
+
+msgctxt "MsgRiftTraceRepeat"
+msgid "12655"
+msgstr "We have examined this\ntrace already.{end_wait}"
+
+msgctxt "MsgRiftTraceIsaac"
+msgid "12656"
+msgstr "We found two traces\nin the chamber behind us.\nWere they yours?{end_wait}"
+
+msgctxt "MsgRiftTraceMystery"
+msgid "12657"
+msgstr "You have learned to look\nbeyond what is visible.\nThat will serve you well.{end_wait}"
+
+msgctxt "MsgRiftTraceHeart"
+msgid "12658"
+msgstr "Do not mistake a shadow\nfor the person who cast\nit.{end_wait}"
+
+msgctxt "MsgSarahEscortIsaac"
+msgid "12659"
+msgstr "We saw the injured man\nthrough Mogall Forest.\nHe went toward Xian.{end_wait}"
+
+msgctxt "MsgSarahEscortReply"
+msgid "12660"
+msgstr "Then I will ask in Xian.\nHe may know who was\nstill on the road.{end_wait}"

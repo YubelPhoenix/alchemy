@@ -3277,3 +3277,10 @@
 /* GPT: Mogall treatment-to-safe-departure objective. */
 #define FLAG_WEYARD_MOGALL_ESCORT_PENDING 0xb22
 #define FLAG_WEYARD_MOGALL_ESCORT_DONE 0xb23
+
+/* GPT: optional Crossbone traces and independent Sarah escort report. */
+#define FLAG_RIFT_WEST_TRACE_REVEALED 0xb24
+#define FLAG_RIFT_EAST_TRACE_REVEALED 0xb25
+#define FLAG_RIFT_WEST_TRACE_READ 0xb26
+#define FLAG_RIFT_EAST_TRACE_READ 0xb27
+#define FLAG_WEYARD_SARAH_ESCORT_SHARED 0xb28

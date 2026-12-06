@@ -663,6 +663,12 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgDarkRiftPre021, ACTOR_IVAN);
     UmbralRift_Say(MsgDarkRiftPre022, ACTOR_RIFT_MYSTERY);
   }
+  if (GameFlag_Get(FLAG_RIFT_WEST_TRACE_READ) &&
+      GameFlag_Get(FLAG_RIFT_EAST_TRACE_READ)) {
+    UmbralRift_Say(MsgRiftTraceIsaac, ACTOR_PARTY_LEADER);
+    UmbralRift_Say(MsgRiftTraceMystery, ACTOR_RIFT_MYSTERY);
+    UmbralRift_Say(MsgRiftTraceHeart, ACTOR_RIFT_HEART);
+  }
   UmbralRift_Say(MsgDarkRiftPre023, ACTOR_RIFT_HEART);
   if (GameFlag_Get(FLAG_DARK_HEART_MET) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
     UmbralRift_Say(MsgDarkRiftHeartKnown, ACTOR_PARTY_LEADER);
@@ -1103,7 +1109,44 @@ static struct SceneEntrance sUmbralCrossboneEntrances[] = {
     {SCENE_TABLE_END},
 };
 
+/* Optional traces lie away from the door cells. Reveal records local
+ * discoveries; examination records evidence for the throne conversation.
+ * Neither trace is needed for either exit or for the existing anchor. */
+enum { ACTOR_RIFT_WEST_TRACE = ACTOR_FIRST_PLACED, ACTOR_RIFT_EAST_TRACE };
+static void UmbralRift_RevealTraces(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 x,z;
+  if (!leader) return;
+  x=leader->x.part.pixel; z=leader->z.part.pixel;
+  if (x>=64 && x<=112 && z>=256 && z<=312)
+    GameFlag_Set(FLAG_RIFT_WEST_TRACE_REVEALED);
+  else if (x>=184 && x<=240 && z>=272 && z<=320)
+    GameFlag_Set(FLAG_RIFT_EAST_TRACE_REVEALED);
+}
+static void UmbralRift_ReadTrace(s32 revealed, s32 read, s32 other, s32 message) {
+  Event_Start();
+  if (GameFlag_Get(read)) FieldMessage_Show(MsgRiftTraceRepeat,1);
+  else if (!GameFlag_Get(revealed)) FieldMessage_Show(MsgRiftTraceHint,1);
+  else {
+    FieldMessage_Show(message,1);
+    GameFlag_Set(read);
+    if (GameFlag_Get(other)) FieldMessage_Show(MsgRiftTraceCompare,1);
+  }
+  Event_End();
+}
+static void UmbralRift_ReadWestTrace(void) {
+  UmbralRift_ReadTrace(FLAG_RIFT_WEST_TRACE_REVEALED, FLAG_RIFT_WEST_TRACE_READ,
+                       FLAG_RIFT_EAST_TRACE_READ, MsgRiftTraceWest);
+}
+static void UmbralRift_ReadEastTrace(void) {
+  UmbralRift_ReadTrace(FLAG_RIFT_EAST_TRACE_REVEALED, FLAG_RIFT_EAST_TRACE_READ,
+                       FLAG_RIFT_WEST_TRACE_READ, MsgRiftTraceEast);
+}
 static struct ActorTemplate sUmbralCrossboneActorTemplates[] = {
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(88), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(216), 0, PIXELS(296), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1112,6 +1155,9 @@ static struct Trigger sUmbralCrossboneTriggers[] = {
      UMBRAL_CROSSBONE_TO_FOUNTAIN},
     {TRIGGER_EXIT, UMBRAL_CROSSBONE_TO_MAZE, CONDITION_ALWAYS,
      UMBRAL_CROSSBONE_TO_MAZE},
+    {TRIGGER_TALK, ACTOR_RIFT_WEST_TRACE, CONDITION_ALWAYS, EVENT(UmbralRift_ReadWestTrace)},
+    {TRIGGER_TALK, ACTOR_RIFT_EAST_TRACE, CONDITION_ALWAYS, EVENT(UmbralRift_ReadEastTrace)},
+    {PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, CONDITION_ALWAYS, EVENT(UmbralRift_RevealTraces)},
     {TRIGGERS_END},
 };
 

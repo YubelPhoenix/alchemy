@@ -645,6 +645,10 @@ class Builder:
                     oy = bt - ky if sy > 0 else ah - bt + ky - 1
             src, piece = self.lib.slice_piece(op['autotile'], ox, oy)
             for li, c in piece:
+                # Explicit opt-in for flat sealed rooms: native art can have
+                # decorative wall pixels with ground behavior in the source.
+                if li == 0 and (x, y) in band and op.get('strict_wall', False):
+                    c = (c[0], MB_WALL, c[2])
                 self.put(li, x, y, self.tables.adopt(src, c, li), (sec['name'], i, op['autotile']) if li == 0 else None)
             if (x, y) in band:
                 self.m.solid[y * self.m.W + x] = True

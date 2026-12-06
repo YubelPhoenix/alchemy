@@ -17,7 +17,7 @@
  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
- "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+ "architecture_review": "Pass448: all eight active source maps rendered; Maze and Throne long narrow circulation, Causeway and Beacon narrow linear approaches, Memory and Ritual preserve narrative landmarks. Separate five-chamber Crossbone prototype (38x34); 535 reachable cells in static model, no walkable cells outside floor plan; not integrated or native tested. Existing map source unchanged.",
  "native_tests": [
   {
    "test": "natural arrival-to-completion playthrough, save and reload",
@@ -36,6 +36,24 @@
    "kind": "diagnostic",
    "status": "pending",
    "evidence": "Host branch test only; native pending."
+  },
+  {
+   "test": "Pass448 local Reveal trace west and east, repeat and native reload, both comparison orders, distant negative, independent original Fountain and Maze reciprocal routes",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "Pass448 evidence archive, native-* reports; diagnostic fixture, not natural completion."
+  },
+  {
+   "test": "Pass448 two-trace throne callback and continuous acquisition",
+   "kind": "diagnostic",
+   "status": "pending",
+   "evidence": "Source only; both comparison tests independently seed other read flag."
+  },
+  {
+   "test": "Pass448 candidate installation, collision and complete redevelopment route",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": "Static separate candidate, no active map replacement."
   }
  ],
  "visual_findings": [
@@ -48,6 +66,11 @@
    "finding": "Collision review: 157 probable and 147 heuristic candidates on 8 map rows. Inspect exact art and native movement before editing.",
    "status": "open",
    "evidence": "collision-original.json"
+  },
+  {
+   "finding": "Pass448 candidate is still flat and repetitive; add differentiated art, puzzles and elevation before native candidate acceptance. Existing long corridors need comprehensive review.",
+   "status": "open",
+   "evidence": "rift-existing-audit.png; crossbone-candidate.png; candidate-check.json"
   }
  ],
  "map_inventory": [

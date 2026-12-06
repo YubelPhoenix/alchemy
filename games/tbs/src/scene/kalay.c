@@ -627,6 +627,14 @@ static void Kalay_TalkToSarah(void) {
     }
     GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
   }
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
+    Event_SetMessageId(MsgSarahEscortIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgSarahEscortReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_ESCORT_SHARED);
+  }
   if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
     Event_SetMessageId(MsgWeyardSarahMournhollowIsaac);
