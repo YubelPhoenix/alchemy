@@ -29,6 +29,36 @@
       "context": "MsgKalayLadyLayanaSharedInLord",
       "tsv": "Layana worked beside Hammet\\nwhen they built this town.{page_break}People forget how\\nmuch she gave up.{end_wait}",
       "effective": "Layana worked beside\\nHammet when they built\\nthis town.{page_break}People forget how\\nmuch she gave up.{end_wait}"
+    },
+    "04051": {
+      "context": "MsgSolSanctumKradenFirstTimeAtSol",
+      "tsv": "This is the entrance to\\nSol Sanctum. This is your\\nfirst time here, right?{end_now}",
+      "effective": "This is Sol Sanctum.\\nFew are allowed here.\\nIs this your first visit?{end_now}"
+    },
+    "04291": {
+      "context": "MsgSolSanctumDontWantAnything",
+      "tsv": "You don't want anything\\nto happen to your\\nfriends, do you?{end_now}",
+      "effective": "You want Jenna and\\nKraden to live,\\ndon't you?{end_now}"
+    },
+    "05768": {
+      "context": "MsgKolimaMaybeIfIMeditateHarderIll",
+      "tsv": "Maybe if I meditate\\nharder, I'll turn\\nback into a man...{page_break}Ngg{pause_20_skippable} Ung!!{pause_20_skippable} Ugagaga!!!{end_wait}",
+      "effective": "If I can keep my mind\\nclear, I may yet find\\na way to break this curse.{page_break}I cannot feel my hands.\\nHow am I to heal anyone\\nlike this?{end_wait}"
+    },
+    "05780": {
+      "context": "MsgKolimaYawnTreesAreSoSleepy",
+      "tsv": "Yawn... Trees are so...\\nsleepy...{end_wait}",
+      "effective": "I keep falling asleep.\\nWhen I wake, I have to\\ncheck I can still move.{end_wait}"
+    },
+    "06017": {
+      "context": "MsgBilibinWhoseIdeaWasItToPick",
+      "tsv": "Whose idea was it to\\npick persimmons,\\nanyway?{end_wait}",
+      "effective": "Who wanted to pick\\npersimmons in the first\\nplace? We should be home.{end_wait}"
+    },
+    "06019": {
+      "context": "MsgBilibinThesePersimmonsAreJustLikeMy",
+      "tsv": "These persimmons are\\njust like my memories...\\nSo{pause_20_skippable} bitter...{end_wait}",
+      "effective": "Even these persimmons\\ntaste bitter now. I wish\\nwe had stayed at home.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

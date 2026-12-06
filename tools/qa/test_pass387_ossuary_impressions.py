@@ -28,7 +28,8 @@ int main(void){for(int order=0;order<2;order++){
  actor.x.part.pixel=104;actor.z.part.pixel=184;OssuaryRevealImpressions();assert(!f[FLAG_OSSUARY_WEST_IMPRESSION]);
  actor.z.part.pixel=280;actor.x.part.pixel=order?344:104;OssuaryRevealImpressions();
  if(order){OssuaryEastImpression();assert(f[FLAG_OSSUARY_EAST_COPIED]&&!f[FLAG_OSSUARY_WEST_COPIED]);}else{OssuaryWestImpression();assert(f[FLAG_OSSUARY_WEST_COPIED]&&!f[FLAG_OSSUARY_EAST_COPIED]);}
- f[FLAG_OSSUARY_WEST_READ]=f[FLAG_OSSUARY_EAST_READ]=1;OssuaryRegisterWithImpressions();assert(last==MsgWeyardOssuaryImpressionOther&&!compares);
+ if(order)OssuaryEastImpression();else OssuaryWestImpression();assert(last==MsgWeyardOssuaryCopiedMark);
+ f[FLAG_OSSUARY_WEST_READ]=f[FLAG_OSSUARY_EAST_READ]=1;OssuaryRegisterWithImpressions();assert(last==(order?MsgWeyardOssuaryFindWestMark:MsgWeyardOssuaryFindEastMark)&&!compares);
  actor.x.part.pixel=order?104:344;OssuaryRevealImpressions();OssuaryRegisterWithImpressions();assert(!compares);
  if(order)OssuaryWestImpression();else OssuaryEastImpression();
  f[FLAG_OSSUARY_WEST_READ]=0;OssuaryRegisterWithImpressions();assert(!compares);

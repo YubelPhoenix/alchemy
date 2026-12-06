@@ -350,7 +350,9 @@ static void OssuaryRevealImpressions(void) {
 }
 static void OssuaryWestImpression(void) {
  Event_Start();
- if (GameFlag_Get(FLAG_OSSUARY_WEST_IMPRESSION)) {
+ if (GameFlag_Get(FLAG_OSSUARY_WEST_COPIED)) {
+   FieldMessage_Show(MsgWeyardOssuaryCopiedMark,1);
+ } else if (GameFlag_Get(FLAG_OSSUARY_WEST_IMPRESSION)) {
    FieldMessage_Show(MsgWeyardOssuaryWestImpression,1);
    GameFlag_Set(FLAG_OSSUARY_WEST_COPIED);
  } else FieldMessage_Show(MsgWeyardOssuaryImpressionHint,1);
@@ -358,7 +360,9 @@ static void OssuaryWestImpression(void) {
 }
 static void OssuaryEastImpression(void) {
  Event_Start();
- if (GameFlag_Get(FLAG_OSSUARY_EAST_IMPRESSION)) {
+ if (GameFlag_Get(FLAG_OSSUARY_EAST_COPIED)) {
+   FieldMessage_Show(MsgWeyardOssuaryCopiedMark,1);
+ } else if (GameFlag_Get(FLAG_OSSUARY_EAST_IMPRESSION)) {
    FieldMessage_Show(MsgWeyardOssuaryEastImpression,1);
    GameFlag_Set(FLAG_OSSUARY_EAST_COPIED);
  } else FieldMessage_Show(MsgWeyardOssuaryImpressionHint,1);
@@ -443,7 +447,8 @@ static void OssuaryRegisterWithImpressions(void) {
  } else if (GameFlag_Get(FLAG_OSSUARY_WEST_COPIED) ||
             GameFlag_Get(FLAG_OSSUARY_EAST_COPIED)) {
    Event_Start();
-   FieldMessage_Show(MsgWeyardOssuaryImpressionOther,1);
+   FieldMessage_Show(GameFlag_Get(FLAG_OSSUARY_WEST_COPIED) ?
+       MsgWeyardOssuaryFindEastMark : MsgWeyardOssuaryFindWestMark,1);
    Event_End();
  }
 }
