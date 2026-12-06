@@ -188,7 +188,7 @@ def run(case, a):
             if sc == BATTLE_SCENE: break
             s.press('A', 1.0)
         else:
-            rep['error'] = 'battle did not start'; s.frame(out / 'no-battle.png'); return rep
+            rep['error'] = f"battle did not start (leader at start {rep['field_start'].get('leader')}, after entry {rep.get('after_entry_leader')}, facing taps {[r and r['facing'] for r in rep.get('face', {}).get('readings', [])]})"; s.frame(out / 'no-battle.png'); return rep
         time.sleep(3); first = reader.snapshot(); s.frame(out / 'battle.png')
         rep['battle'] = dict(formation=first.get('formation'), enemies=[e['hp'] for e in first.get('enemies', [])],
                              party=[p['hp'] for p in first.get('party', [])])
