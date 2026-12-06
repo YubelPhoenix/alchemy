@@ -589,9 +589,42 @@ static s32 NavalPilot_ReplaceSprite(struct Actor *actor, s32 id) {
   return 1;
 }
 
-/* First controllable hull proof: direct fixed-point movement, no acceleration,
- * no alternate headings and no menus/save while afloat. The finished system
- * will replace the snap transitions with native animations and persistence. */
+/* Fixed diagnostic dock lane; lock inputs until the transition ends.
+ * Allocation failure returns the leader to the stable land endpoint. */
+static s32 NavalPilot_Transit(struct Actor *actor, s32 boarding) {
+  s32 end = (boarding ? NAVAL_PILOT_WATER_X : NAVAL_PILOT_LAND_X) * Q16_ONE;
+  s32 x = actor->x.fixed;
+  s32 height, distance;
+  if (boarding) {
+    x += Q16_ONE;
+    if (x > end) x = end;
+  } else {
+    x -= Q16_ONE;
+    if (x < end) x = end;
+  }
+  distance = (x - NAVAL_PILOT_LAND_X * Q16_ONE) / Q16_ONE;
+  height = distance < 12 ? distance : 24 - distance;
+  if (height < 0) height = 0;
+  actor->facing = boarding ? FACING_EAST : FACING_WEST;
+  actor->motionFlags = 0;
+  Actor_SetPositionAndResetMotion(actor, x, height * Q16_ONE / 2,
+                                 NAVAL_PILOT_LAND_Z * Q16_ONE);
+  Actor_SelectAnimation(actor, 2);
+  if (x == end) {
+    if (boarding && !NavalPilot_ReplaceSprite(actor, SPRITE_SHIP)) {
+      x = NAVAL_PILOT_LAND_X * Q16_ONE;
+      gSaveBlock.movementMode = 0;
+    } else {
+      gSaveBlock.movementMode = boarding ? NAVAL_PILOT_MODE : 0;
+    }
+    Actor_SetPositionAndResetMotion(actor, x, 0, NAVAL_PILOT_LAND_Z * Q16_ONE);
+    actor->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
+    Actor_SelectAnimation(actor, 1);
+  }
+  return 1;
+}
+
+/* Bounded pilot; no acceleration or alternate headings. */
 static s32 NavalPilot_Control(struct Actor *actor) {
   /* Opposite directions must cancel exactly. Native trig rounds negative
    * diagonals down by one fixed-point unit; that can put the hull on the
@@ -603,6 +636,10 @@ static s32 NavalPilot_Control(struct Actor *actor) {
   struct FieldPosition target;
   u16 heading;
   s32 move = 0;
+  if (gSaveBlock.movementMode == NAVAL_PILOT_BOARDING)
+    return NavalPilot_Transit(actor, 1);
+  if (gSaveBlock.movementMode == NAVAL_PILOT_LANDING)
+    return NavalPilot_Transit(actor, 0);
   if (gSaveBlock.movementMode != NAVAL_PILOT_MODE) {
     if (gSaveBlock.entrance != WORLD_MAP_FROM_KALAY_DOCKS_EAST ||
         gSaveBlock.leaderActorId != 0 || gSaveBlock.movementMode != 0 ||
@@ -615,11 +652,10 @@ static s32 NavalPilot_Control(struct Actor *actor) {
     if (NavalPilot_Clear(NAVAL_PILOT_WATER_X * Q16_ONE,
                          NAVAL_PILOT_WATER_Z * Q16_ONE, 1, 8) &&
         NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
-                         NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4) &&
-        NavalPilot_ReplaceSprite(actor, SPRITE_SHIP)) {
-      Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_WATER_X * Q16_ONE,
-                                     0, NAVAL_PILOT_WATER_Z * Q16_ONE);
-      gSaveBlock.movementMode = NAVAL_PILOT_MODE;
+                         NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4)) {
+      Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_LAND_X * Q16_ONE,
+                                     0, NAVAL_PILOT_LAND_Z * Q16_ONE);
+      gSaveBlock.movementMode = NAVAL_PILOT_BOARDING;
     }
     return 1;
   }
@@ -628,9 +664,9 @@ static s32 NavalPilot_Control(struct Actor *actor) {
       NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
                        NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4) &&
       NavalPilot_ReplaceSprite(actor, 0)) {
-    Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_LAND_X * Q16_ONE,
-                                   0, NAVAL_PILOT_LAND_Z * Q16_ONE);
-    gSaveBlock.movementMode = 0;
+    Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_WATER_X * Q16_ONE,
+                                   0, NAVAL_PILOT_WATER_Z * Q16_ONE);
+    gSaveBlock.movementMode = NAVAL_PILOT_LANDING;
     return 1;
   }
   heading = gWorldMap_KeyHeadings[(gKeysHeld >> 4) & 15];

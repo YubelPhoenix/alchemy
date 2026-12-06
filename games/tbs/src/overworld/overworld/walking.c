@@ -229,7 +229,7 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
 
 #if ASHFALL_NAVAL_PILOT
   if (work != NULL && work->mode == ACTOR_SYSTEM_WORLD_MAP &&
-      gSaveBlock.movementMode == NAVAL_PILOT_MODE)
+      NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode))
     return;
 #endif
   partyHurt = 0;

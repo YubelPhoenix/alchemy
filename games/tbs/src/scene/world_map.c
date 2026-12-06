@@ -853,7 +853,7 @@ static void WorldMap_UpdateAreaContacts(void) {
     }
     actor->spriteStorageKind = 1;
 #if ASHFALL_NAVAL_PILOT
-    if (gSaveBlock.movementMode == NAVAL_PILOT_MODE)
+    if (NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode))
       continue;
 #endif
     if (gDebugMode != 0 && GameFlag_Get(FLAG_DEBUG_STEPS_OFF) != 0) {

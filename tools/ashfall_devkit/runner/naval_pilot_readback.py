@@ -50,7 +50,7 @@ def main():
 
     def press(key,n=6):
         r.s.hold([key],n)
-        r.s.run(4)
+        r.s.run(32 if key == 'A' else 4)
 
     def home_axis(key_pos,key_neg,axis,goal):
         for _ in range(90):
@@ -63,7 +63,9 @@ def main():
     try:
         r.boot();r.s.run(60)
         initial=state('01-land');assert initial['mode']==0 and initial['sprite']==0
-        press('A');board=state('02-board');assert board['mode']==3 and board['sprite']==161 and abs(board['x']-5376)<1 and abs(board['z']-2222)<1
+        r.s.hold(['A'],6); mid=state('01b-boarding'); assert mid['mode']==4 and mid['sprite']==0 and 5352<mid['x']<5376
+        r.s.hold(['START','RIGHT'],6); mid=state('01c-boarding-locked'); assert mid['mode']==4 and mid['menu_open']==0
+        r.s.run(32);board=state('02-board');assert board['mode']==3 and board['sprite']==161 and abs(board['x']-5376)<1 and abs(board['z']-2222)<1
         press('UP',24);north=state('03-north-block');assert north['mode']==3 and north['z']>=2220
         press('DOWN',40);south=state('04-south');assert south['z']>north['z']+15 and south['mode']==3
         press('LEFT',32);west=state('05-west');assert west['x']<south['x']-10
@@ -81,7 +83,9 @@ def main():
             assert abs(m['x']-x)<0.1 and abs(m['z']-z)<0.1
         home_axis('RIGHT','LEFT','x',5376);home_axis('DOWN','UP','z',2222)
         ret=state('08-return');assert abs(ret['x']-5376)<=4 and abs(ret['z']-2222)<=4
-        press('A');landed=state('09-landed');assert landed['mode']==0 and landed['sprite']==0 and abs(landed['x']-5352)<1 and abs(landed['z']-2222)<1
+        r.s.hold(['A'],6); mid=state('08b-landing'); assert mid['mode']==5 and mid['sprite']==0 and 5352<mid['x']<5376
+        r.s.hold(['START','LEFT'],6); mid=state('08c-landing-locked'); assert mid['mode']==5 and mid['menu_open']==0
+        r.s.run(32);landed=state('09-landed');assert landed['mode']==0 and landed['sprite']==0 and abs(landed['x']-5352)<1 and abs(landed['z']-2222)<1
         # Repeated transitions exercise allocation/release, not save persistence.
         for i in range(3):
             press('A');m=state(f'reboard-{i}',False);assert m['mode']==3 and m['sprite']==161
