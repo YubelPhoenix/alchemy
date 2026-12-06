@@ -1469,9 +1469,15 @@ static void Altin_TalkToWomanAfterDrain(void) {
       Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
       GameFlag_Set(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED);
     } else {
-      Event_SetMessageId(MsgWeyardAltinDoubleRepeat);
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED) ?
+          MsgWeyardAltinWitnessCorrection : MsgWeyardAltinDoubleRepeat);
       Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
     }
+  } else if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED) &&
+             GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
+    // The miner's testimony changes how the town remembers the incident.
+    Event_SetMessageId(MsgWeyardAltinWitnessCorrection);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
   }
   Altin_FoodDonor();
   Altin_FoodMedicineReward();
@@ -1654,6 +1660,7 @@ struct Trigger gAltin_Triggers[] = {
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_CURIOUS_STRONGMAN, CONDITION_ALWAYS,
         MSGNO(MsgAltinIWasAfraidMoreWaterWould)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_COATED_HOUSE, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinImGladISavedMyVery)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_COATED_HOUSE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SHOP_CLEARED), MSGNO(MsgWeyardAltinWitnessCorrectionThought)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_COATED_HOUSE, CONDITION_ALWAYS,
         MSGNO(MsgAltinIHopeAltinMineWillThrive)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_SUBMERGED_MINE, FLAG_HYDROS_STATUES_DEFEATED,

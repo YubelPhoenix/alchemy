@@ -120,6 +120,12 @@
    "kind": "diagnostic",
    "status": "passed",
    "evidence": "worker-route/report.json; 46 steps from unmodified native save produced by return-report; +40 coins, 17636 to 17676, repeat/reload unchanged"
+  },
+  {
+   "test": "Pass432 six targeted Survey Cavern scenarios",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "Pass432 survey-comparison-{intake,drain}, survey-crew-request, survey-winch-closed-control, survey-winch-open-forced-step, survey-ancient-warning-decline/report.json. Earlier winch-open skipped movement when already facing north; earlier warning did not decline alcove prompt. Both failures retained, no source changes or natural acceptance."
   }
  ],
  "visual_findings": [

@@ -70354,3 +70354,19 @@ msgstr "Then I will send people\nto the clerk, not ask\nfor the register.{end_wa
 msgctxt "MsgWeyardSarahGaolReportPlan"
 msgid "12591"
 msgstr "I know how it feels\nto follow a name that\nleads nowhere.{page_break}I will not send another\nfamily down a false trail.{end_wait}"
+
+msgctxt "MsgWeyardAltinWitnessCorrection"
+msgid "12592"
+msgstr "The miner told me what\nhappened. I was wrong\nabout you, Mia.{page_break}Next time I will ask\nbefore I send anyone\naway.{end_wait}"
+
+msgctxt "MsgWeyardAltinWitnessCorrectionThought"
+msgid "12593"
+msgstr "He saw both women.\nA face is not enough\nto judge someone.{end_wait}"
+
+msgctxt "MsgWeyardSuhallaHerbWitness"
+msgid "12594"
+msgstr "The guard says travelers\nbrought him medicine.\nAngarans, of all people.{page_break}I still want Sheba home.\nBut I am glad someone\nhelped those men.{end_wait}"
+
+msgctxt "MsgWeyardSuhallaHerbWitnessThought"
+msgid "12595"
+msgstr "I will not forget Sheba.\nBut I do not want more\nfamilies to lose someone.{end_wait}"
