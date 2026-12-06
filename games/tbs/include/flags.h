@@ -3241,4 +3241,10 @@
 
 
 
+/* Reserved GPT naval diagnostic flags. Global persistent bits; never set by
+ * the ordinary campaign. No SaveBlock layout or story flag changes. */
+#define FLAG_ASHFALL_NAVAL_TRIAL 0xb13
+#define FLAG_ASHFALL_NAVAL_OWNED 0xb14
+#define FLAG_ASHFALL_NAVAL_EAST_DOCK 0xb15
+
 #endif

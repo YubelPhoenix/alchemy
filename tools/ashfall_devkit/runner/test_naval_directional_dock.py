@@ -9,7 +9,7 @@ from naval_terrain import ROOT
 
 class DirectionalDockTests(unittest.TestCase):
     def test_exact_c_transition(self):
-        src=(ROOT/'games/tbs/src/field/field/player_control.c').read_text()
+        src=(ROOT/'games/tbs/src/field/field/naval_pilot.inc').read_text()
         routine=src.split('static s32 NavalPilot_Transit(',1)[1].split('/* Bounded pilot;',1)[0]
         stub=r'''
 #include <assert.h>

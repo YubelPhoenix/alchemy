@@ -83,7 +83,12 @@ s32 SceneManager_Run(s32 entrance) {
       NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode)) {
     if (mode == ACTOR_SYSTEM_WORLD_MAP &&
         gSaveBlock.entrance == NAVAL_PILOT_ENTRANCE &&
-        gSaveBlock.leaderActorId == 0) {
+        gSaveBlock.leaderActorId == 0
+#if ASHFALL_NAVAL_EASTERN
+        && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL)
+        && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED)
+#endif
+        ) {
       if (gSaveBlock.movementMode == NAVAL_PILOT_MODE &&
           gSaveBlock.x >= NAVAL_PILOT_MIN_X * Q16_ONE &&
           gSaveBlock.x <= NAVAL_PILOT_MAX_X * Q16_ONE &&

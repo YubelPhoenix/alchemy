@@ -19,10 +19,33 @@
 #ifndef ASHFALL_NAVAL_TOLBI
 #define ASHFALL_NAVAL_TOLBI 0
 #endif
+#ifndef ASHFALL_NAVAL_EASTERN
+#define ASHFALL_NAVAL_EASTERN 0
+#endif
+#if ASHFALL_NAVAL_EASTERN
+#include "ashfall_extended_world.h"
+#if !ASHFALL_NAVAL_PILOT || !ASHFALL_EXTENDED_WORLD || ASHFALL_NAVAL_TOLBI || ASHFALL_NAVAL_OPEN_OCEAN
+#error Eastern fixture requires only pilot and matching extended terrain
+#endif
+#endif
 #if ASHFALL_NAVAL_TOLBI && ASHFALL_NAVAL_OPEN_OCEAN
 #error Select only one naval fixture
 #endif
-#if ASHFALL_NAVAL_TOLBI
+#if ASHFALL_NAVAL_EASTERN
+/* Both exact dock lanes from Pass412/425. While at sea the bit denotes
+ * the last safe port, not a second hull. All sailing bounds are inside
+ * the original terrain grid (including the authored western coast). */
+#define NAVAL_PILOT_ENTRANCE WORLD_MAP_FROM_LALIVERO_WEST
+#define NAVAL_EAST_DOCK GameFlag_GetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK)
+#define NAVAL_PILOT_LAND_X (NAVAL_EAST_DOCK ? 7912 : 6008)
+#define NAVAL_PILOT_LAND_Z (NAVAL_EAST_DOCK ? 3928 : 2792)
+#define NAVAL_PILOT_WATER_X (NAVAL_EAST_DOCK ? 7888 : 6008)
+#define NAVAL_PILOT_WATER_Z (NAVAL_EAST_DOCK ? 3928 : 2768)
+#define NAVAL_PILOT_MIN_X 5992
+#define NAVAL_PILOT_MAX_X 7900
+#define NAVAL_PILOT_MIN_Z 2690
+#define NAVAL_PILOT_MAX_Z 3940
+#elif ASHFALL_NAVAL_TOLBI
 #define NAVAL_PILOT_ENTRANCE WORLD_MAP_FROM_TOLBI_DOCKS
 #define NAVAL_PILOT_LAND_X 4632
 #define NAVAL_PILOT_LAND_Z 2008
@@ -57,8 +80,10 @@
 /* Cardinal 24px dock lanes, validated at compile time. */
 #define NAVAL_PILOT_DX (NAVAL_PILOT_WATER_X - NAVAL_PILOT_LAND_X)
 #define NAVAL_PILOT_DZ (NAVAL_PILOT_WATER_Z - NAVAL_PILOT_LAND_Z)
+#if !ASHFALL_NAVAL_EASTERN
 #if !((NAVAL_PILOT_DX == 0 && (NAVAL_PILOT_DZ == 24 || NAVAL_PILOT_DZ == -24)) || (NAVAL_PILOT_DZ == 0 && (NAVAL_PILOT_DX == 24 || NAVAL_PILOT_DX == -24)))
 #error Naval dock must have a cardinal 24px lane
+#endif
 #endif
 #define NAVAL_PILOT_DOCK_HEADING (NAVAL_PILOT_DX > 0 ? FACING_EAST : NAVAL_PILOT_DX < 0 ? FACING_WEST : NAVAL_PILOT_DZ > 0 ? FACING_SOUTH : FACING_NORTH)
 #endif
