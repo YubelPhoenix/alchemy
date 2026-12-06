@@ -74,35 +74,21 @@
     [
      312,
      488
-    ],
-    [
-     280,
-     216
-    ],
-    [
-     456,
-     248
-    ],
-    [
-     104,
-     392
-    ],
-    [
-     248,
-     408
-    ],
-    [
-     472,
-     376
-    ],
-    [
-     200,
-     552
     ]
    ],
    "tol": 5,
    "budget": 80,
-   "expect_scene": "SceneId_Alderwatch"
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "press": "UP",
@@ -195,35 +181,21 @@
     [
      312,
      488
-    ],
-    [
-     168,
-     248
-    ],
-    [
-     456,
-     248
-    ],
-    [
-     104,
-     392
-    ],
-    [
-     248,
-     408
-    ],
-    [
-     472,
-     376
-    ],
-    [
-     200,
-     552
     ]
    ],
    "tol": 5,
    "budget": 80,
-   "expect_scene": "SceneId_Alderwatch"
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "press": "UP",
@@ -316,35 +288,21 @@
     [
      312,
      488
-    ],
-    [
-     168,
-     248
-    ],
-    [
-     280,
-     216
-    ],
-    [
-     104,
-     392
-    ],
-    [
-     248,
-     408
-    ],
-    [
-     472,
-     376
-    ],
-    [
-     200,
-     552
     ]
    ],
    "tol": 5,
    "budget": 80,
-   "expect_scene": "SceneId_Alderwatch"
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "press": "UP",
@@ -437,35 +395,21 @@
     [
      312,
      488
-    ],
-    [
-     168,
-     248
-    ],
-    [
-     280,
-     216
-    ],
-    [
-     456,
-     248
-    ],
-    [
-     248,
-     408
-    ],
-    [
-     472,
-     376
-    ],
-    [
-     200,
-     552
     ]
    ],
    "tol": 5,
    "budget": 80,
-   "expect_scene": "SceneId_Alderwatch"
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "press": "UP",
@@ -558,35 +502,21 @@
     [
      312,
      488
-    ],
-    [
-     168,
-     248
-    ],
-    [
-     280,
-     216
-    ],
-    [
-     456,
-     248
-    ],
-    [
-     104,
-     392
-    ],
-    [
-     472,
-     376
-    ],
-    [
-     200,
-     552
     ]
    ],
    "tol": 5,
    "budget": 80,
-   "expect_scene": "SceneId_Alderwatch"
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "press": "UP",
@@ -679,35 +609,21 @@
     [
      312,
      488
-    ],
-    [
-     168,
-     248
-    ],
-    [
-     280,
-     216
-    ],
-    [
-     456,
-     248
-    ],
-    [
-     104,
-     392
-    ],
-    [
-     248,
-     408
-    ],
-    [
-     200,
-     552
     ]
    ],
    "tol": 5,
    "budget": 80,
-   "expect_scene": "SceneId_Alderwatch"
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "press": "UP",
@@ -800,35 +716,21 @@
     [
      312,
      488
-    ],
-    [
-     168,
-     248
-    ],
-    [
-     280,
-     216
-    ],
-    [
-     456,
-     248
-    ],
-    [
-     104,
-     392
-    ],
-    [
-     248,
-     408
-    ],
-    [
-     472,
-     376
     ]
    ],
    "tol": 5,
    "budget": 80,
-   "expect_scene": "SceneId_Alderwatch"
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
   },
   {
    "press": "UP",
