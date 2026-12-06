@@ -13,6 +13,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ('rom', 'elf', 'base-save', 'out'):
         p.add_argument('--'+key, required=True, type=Path)
+    p.add_argument('--land-save', action='store_true', help='also test native save/reload at the fixed dock')
     a = p.parse_args()
     if a.out.exists():
         p.error('new evidence directory required')
@@ -25,6 +26,7 @@ def main():
     records = []
     ok = False
     error = None
+    native_save = None
 
     def state(label, shot=True):
         g=r.g; sb=r.sym['gSaveBlock']
@@ -101,6 +103,17 @@ def main():
         for i in range(3):
             press('A');m=state(f'reboard-{i}',False);assert m['mode']==3 and m['sprite']==161
             press('A');m=state(f'reland-{i}',False);assert m['mode']==0 and m['sprite']==0
+        if a.land_save:
+            import save_patch as sp
+            r.step(100, {'native_save':{'flags':[]}})
+            b=sp.Sav(r.saved.read_bytes()).buffer(0)
+            assert b[sp.SAVEBLOCK_OFF+0x1f2]==0
+            assert sp.sb_get(b,'x')==5352*65536 and sp.sb_get(b,'z')==2222*65536
+            native_save=dict(scene=sp.sb_get(b,'sceneId'),mode=b[sp.SAVEBLOCK_OFF+0x1f2],x=sp.sb_get(b,'x')/65536,z=sp.sb_get(b,'z')/65536,steps=r.rep['steps'][-1:])
+            r.step(101, {'reload':True}); r.s.run(60)
+            m=state('09b-native-reload'); assert m['mode']==0 and m['sprite']==0 and m['x']==5352 and m['z']==2222
+            press('A');m=state('09c-reboard-after-reload');assert m['mode']==3 and m['sprite']==161
+            press('A');m=state('09d-reland-after-reload');assert m['mode']==0 and m['sprite']==0
         press('LEFT',20);walk=state('10-walk');assert walk['mode']==0 and walk['x']<landed['x']-2
         ok=True
     except Exception as exc:
@@ -108,7 +121,7 @@ def main():
         print(error,flush=True)
     finally:
         result=dict(ok=ok,records=records,error=error,rom_sha256=r.rep['rom_sha256'],
-                    elf_sha256=r.rep['elf_sha256'],evidence='diagnostic patched starting save; ordinary key inputs; read-only bus')
+                    elf_sha256=r.rep['elf_sha256'],native_save=native_save,evidence='diagnostic patched starting save; ordinary key inputs; read-only bus')
         (a.out/'report.json').write_text(json.dumps(result,indent=2)+'\n')
         r.s.stop()
     print(f'{len(records)} observations; passed={ok}')
