@@ -1,13 +1,13 @@
 {
- "name": "Alderwatch exterior isolated area 9: pressing DOWN from cell [9, 28] does not enter it natively",
+ "name": "Alderwatch exterior isolated area 9: pressing UP from cell [8, 37] does not reach inside it in the game (approached from the south: the cell above it is where the carpenter stands)",
  "note": "Pass 405 collision review. Diagnostic start (patched save), ordinary keys, collision-aware walks. Each step stands on the nearest reachable cell in line with a region the static model reports as unreachable, pushes toward it and checks the leader did not move. A failure means the game lets the party in where the model does not (a model or map defect). Region numbers follow GPT's exterior-reach.json findings.",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_Alderwatch",
   "entrance": 1,
   "xz": [
-   312,
-   632
+   136,
+   600
   ],
   "flags": [
    "0x96f",
@@ -20,79 +20,13 @@
   {
    "expect": {
     "scene": "SceneId_Alderwatch",
+    "near": [
+     136,
+     600,
+     6
+    ],
     "dialogue": "closed"
    }
-  },
-  {
-   "walk_to": [
-    312,
-    600
-   ],
-   "tol": 6,
-   "budget": 20,
-   "expect_scene": "SceneId_Alderwatch"
-  },
-  {
-   "walk_to": [
-    136,
-    600
-   ],
-   "map": "alderwatch/exterior",
-   "tol": 6,
-   "budget": 80,
-   "expect_scene": "SceneId_Alderwatch",
-   "avoid": [
-    [
-     360,
-     568
-    ],
-    [
-     376,
-     360
-    ],
-    [
-     120,
-     408
-    ],
-    [
-     392,
-     264
-    ],
-    [
-     280,
-     568
-    ],
-    [
-     456,
-     568
-    ],
-    [
-     488,
-     280
-    ],
-    [
-     360,
-     408
-    ],
-    [
-     152,
-     456
-    ],
-    [
-     312,
-     488
-    ]
-   ],
-   "avoid_behaviors": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8
-   ]
   },
   {
    "press": "UP",
