@@ -4,6 +4,7 @@
     python3 tools/qa/pass_gate.py pre  [--expect COMMIT]
     python3 tools/qa/pass_gate.py post --evidence DIR [DIR ...] [--base REV] [--checkpoint FILE]
     python3 tools/qa/pass_gate.py dashboard
+    python3 tools/qa/pass_gate.py handoff [--checkpoint FILE]     # handoff from repository records only
 
 Runs locally with the standard library and git; no network, no CI. Reports go to out/pass-gate/ (ignored by git).
 Exit status 1 means the gate failed: do not start (pre) or do not hand off (post) until it passes.
@@ -175,9 +176,11 @@ def dialogue_changes(base):
     return dict(replacements=replaced, additions=added, removals=removed, new=new)
 
 
-def dialogue_check(n, base, changes, reg):
+def dialogue_check(n, base, changes, reg, substantive=False):
     errors, reviews = [], []
     rec = load(f'docs/ashfall-pass{n}-vanilla-revisions.json')
+    if substantive and not changes['replacements']:
+        errors.append('standing requirement: a development pass makes meaningful vanilla dialogue replacements; none in en.po')
     if changes['removals']:
         errors.append(f'en.po messages removed: {changes["removals"][:10]}')
     if not (changes['replacements'] or changes['additions']):
@@ -236,8 +239,14 @@ def native_check(data, base_data, evidence):
     for old in (base_data or {}).get('entries', []):
         for f in (old.get('audit') or {}).get('open_native_failures', []):
             new = rows.get(old['id'], {}).get('audit', {})
-            if f['run'] not in {g['run'] for g in new.get('open_native_failures', [])} and scenario_key(f['run']) not in passed:
+            if f['run'] in {g['run'] for g in new.get('open_native_failures', [])}:
+                continue
+            if scenario_key(f['run']) not in passed:
                 errors.append(f'{old["id"]}: failure {f["run"]} cleared without a passing run of that scenario in this evidence')
+            # History is kept: a cleared failure moves to resolved_native_failures with the run that resolved it.
+            if f['run'] not in {g.get('run') for g in new.get('resolved_native_failures', [])}:
+                errors.append(f'{old["id"]}: failure {f["run"]} cleared but not kept in audit.resolved_native_failures '
+                              f'(record it with resolved_by and pass)')
     natural = {mt.run_owner(n, set(rows)) for n, r in runs.items() if r['outcome'] == 'passed' and r['natural']}
     return errors, runs, natural
 
@@ -281,19 +290,54 @@ def claims_check(data, base_data, impl_files, natural, n):
     return errors, advanced
 
 
-def neglect_check(base_data, data, advanced):
+def legitimate_under_block(base_data, blocked):
+    """Work the block never stops: a dependency of a blocked row, or a repair of an open native failure."""
+    rows = {r['id']: r for r in base_data['entries']}
+    deps = {d for b in blocked for d in (rows[b].get('audit') or {}).get('blocked_by', [])}
+    repairs = {i for i, r in rows.items() if (r.get('audit') or {}).get('open_native_failures')}
+    return deps | repairs
+
+
+def row_scope(row_id):
+    """Scene-file prefixes that belong to a row, from the campaign and continuity validators; None when unknown."""
+    import campaign_validator as cv
+    import continuity_validator as nv
+    for rid, prefixes in cv.SEGMENTS + nv.OPTIONAL:
+        if rid == row_id:
+            return prefixes
+    return None
+
+
+def touches(row_id, impl_files):
+    scope = row_scope(row_id)
+    if scope is None:
+        return None
+    return any(Path(f).name.startswith(p) for f in impl_files for p in scope)
+
+
+def neglect_check(base_data, data, advanced, impl_files=None):
     if not base_data:
         return []
     t = tiers(base_data)
     blocked = sorted(i for i, v in t.items() if v == 'block')
     if not blocked:
         return []
+    errors = []
+    # A blocked row only counts as worked when the pass changed its own source (superficial work elsewhere does not).
+    if impl_files is not None:
+        for i in advanced:
+            if i in blocked and touches(i, impl_files) is False:
+                errors.append(f'{i}: implementation claimed but no changed source file belongs to it '
+                              f'({", ".join(row_scope(i))}*): superficial changes do not satisfy the neglect block')
+        advanced = [i for i in advanced if not (i in blocked and touches(i, impl_files or []) is False)]
     new_rows = sorted({r['id'] for r in data['entries']} - {r['id'] for r in base_data['entries']})
-    discretionary = [i for i in advanced if t.get(i) not in ('block', 'review', 'deferred')]
+    legit = legitimate_under_block(base_data, blocked)
+    discretionary = [i for i in advanced if t.get(i) not in ('block', 'review', 'deferred') and i not in legit]
     if (discretionary or new_rows) and not any(i in blocked for i in advanced):
-        return [f'discretionary work ({discretionary + new_rows}) while {len(blocked)} assignments are at the 20-pass block '
-                f'({", ".join(blocked[:8])}{"..." if len(blocked) > 8 else ""}): work one of them or record a dependency/deferral']
-    return []
+        errors.append(f'discretionary work ({discretionary + new_rows}) while {len(blocked)} assignments are at the 20-pass '
+                      f'block ({", ".join(blocked[:8])}{"..." if len(blocked) > 8 else ""}): work one of them substantively '
+                      f'(dependencies and native-failure repairs are always allowed) or record a dependency/deferral')
+    return errors
 
 
 def periodic_check(data, n, strict):
@@ -331,6 +375,32 @@ def checkpoint_check(data, evidence, ws, rev, committed):
         elif 'native' not in c:
             errors.append(f'{committed} predates native failure ingestion; regenerate with master_tracker.py checkpoint --evidence')
     return errors, rec
+
+
+VALIDATORS = ('campaign_validator', 'continuity_validator')
+
+
+def validator_findings():
+    """Findings of the static validators, each with a stable id and an owning tracker row."""
+    import campaign_validator
+    import continuity_validator
+    out = list(campaign_validator.analyse()['findings'])
+    out += continuity_validator.analyse()['findings']
+    return out
+
+
+def findings_check(data, findings, strict):
+    """Tools feed the tracker: every critical finding, and every narrative review item, must be referenced by a row
+    (audit.tool_findings). Pre reports them; post fails on critical ones."""
+    referenced = {f for r in data['entries'] for f in (r.get('audit') or {}).get('tool_findings', [])}
+    ids = {f['id'] for f in findings}
+    missing = [f for f in findings if f['id'] not in referenced and f['severity'] in ('critical', 'major', 'review')]
+    stale = sorted(referenced - ids)
+    errors = [f'{f["id"]} ({f["row"]}): {f["text"][:110]} is not referenced by any tracker row (audit.tool_findings)'
+              for f in missing if strict and f['severity'] == 'critical']
+    notes = [f'{f["severity"]} {f["id"]} ({f["row"]}) not in the tracker' for f in missing]
+    notes += [f'tracker references {i}, which the validators no longer report: confirm it was fixed, then record that' for i in stale]
+    return errors, notes
 
 
 def report(name, sections, errors, reviews):
@@ -381,6 +451,8 @@ def cmd_pre(args):
     errors += ce; reviews += cr
     guards = run_guards()
     errors += [f'guard {g["guard"]} failed: {g["tail"][0]}' for g in guards if not g['ok']]
+    fe, fnotes = findings_check(data, validator_findings(), strict=False)
+    reviews += [n for n in fnotes if n.startswith('critical') or n.startswith('review')]
     blocked = [i for i, v in tiers(data).items() if v == 'block']
     ranked = mt.roadmap(data)
     sel = [r for r in ranked if r['id'] in blocked] or ranked
@@ -393,6 +465,7 @@ def cmd_pre(args):
                             f'dependency or deferral; this pass must advance one of them' if blocked else '- no block in force']
          + [f'{k}. **{r["id"]}** (score {r["score"]}; {"; ".join(r["reasons"])}): {r["next"][:160]}'
             for k, r in enumerate(sel[:10], 1)]),
+        ('Validator findings not yet in the tracker', [f'- {x}' for x in fnotes] or ['- none']),
         ('Periodic duties for pass ' + str(n), [f'- {x}' for x in periodic_check(data, n, False)] or ['- none this pass']),
         ('Tracker warnings', [f'- {x}' for x in w]),
     ]
@@ -417,13 +490,20 @@ def cmd_post(args):
     errors += ne
     ce, advanced = claims_check(data, base_data, impl_files, natural, n)
     errors += ce
-    errors += neglect_check(base_data, data, advanced)
+    errors += neglect_check(base_data, data, advanced, impl_files)
     changes = dialogue_changes(base)
-    de, dr = dialogue_check(n, base, changes, load(REGISTRY) or {})
+    rec = {p['pass']: p for p in data.get('passes', [])}.get(n, {})
+    de, dr = dialogue_check(n, base, changes, load(REGISTRY) or {}, substantive=bool(advanced) or rec.get('substantive', False))
     errors += de; reviews += dr
     ke, kr = canon_check(data, load(REGISTRY), load(REGISTRY, base))
     errors += ke; reviews += kr
     errors += periodic_check(data, n, True)
+    fe, fnotes = findings_check(data, validator_findings(), strict=True)
+    errors += fe
+    import continuity_validator
+    narrative, removed = continuity_validator.check(base)
+    reviews += narrative
+    errors += [f'message removed: {r}' for r in removed]
     guards = run_guards()
     errors += [f'guard {g["guard"]} failed: {g["tail"][0]}' for g in guards if not g['ok']]
     cp_errors, rec = checkpoint_check(data, args.evidence, ws, base, args.checkpoint)
@@ -495,6 +575,41 @@ def cmd_dashboard(args):
     return 0
 
 
+def cmd_handoff(args):
+    """A handoff written from the repository's records only: tracker, git, checkpoint, gates and validators."""
+    data = load(TRACKER)
+    ws = workspace()
+    cur = data['checkpoint']
+    rows = data['entries']
+    t = tiers(data)
+    log = {p['pass']: p for p in data.get('passes', [])}.get(cur, {})
+    cp = Path(args.checkpoint) if args.checkpoint else None
+    cpd = json.loads(cp.read_text()) if cp and cp.exists() else None
+    fails = [(r['id'], f) for r in rows for f in (r.get('audit') or {}).get('open_native_failures', [])]
+    md = [f'# Ashfall handoff, pass {cur} (generated from repository records)', '',
+          f'- branch `{ws["branch"]}`, HEAD `{ws["head"]}`, tree `{ws["tree"]}`, clean: {not ws["dirty"]}',
+          f'- checkpoint: {("`" + cpd["commit"] + "`, native evidence given: " + str(cpd.get("native", {}).get("evidence_given"))) if cpd else "not given (pass --checkpoint)"}',
+          f'- pass {cur} log: {", ".join(log.get("entries", [])) or "no record"} (substantive: {log.get("substantive")})',
+          f'- {len(rows)} assignments, {sum(1 for r in rows if r["status"] == "accepted")} accepted with natural evidence', '',
+          '## Open native failures (kept until a passing rerun; history in resolved_native_failures)',
+          *([f'- {i}: {f["run"]} (pass {f["pass"]}): {f.get("error", "")[:100]}' for i, f in fails] or ['- none']), '',
+          '## Neglect tiers', *tier_lines(data), '',
+          '## Next actions (ranked by master_tracker.py roadmap)',
+          *[f'{k}. {r["id"]}: {r["next"][:150]}' for k, r in enumerate(mt.roadmap(data)[:12], 1)], '',
+          '## Human decisions pending',
+          *[f'- {r["id"]}: {", ".join(b for b in (r.get("audit") or {}).get("blocked_by", []) if ":" in b or "recovery" in b)}'
+            for r in rows if any(":" in b or "recovery" in b for b in (r.get("audit") or {}).get("blocked_by", []))], '',
+          '## Commands for the next pass', '```',
+          f'python3 tools/qa/pass_gate.py pre --expect {ws["head"][:10]}',
+          'python3 tools/qa/master_tracker.py checkpoint --require-clean --evidence <dirs> --out <dir>',
+          'python3 tools/qa/pass_gate.py post --evidence <dirs> --checkpoint <dir>/checkpoint.json',
+          'python3 tools/qa/pass_gate.py handoff --checkpoint <dir>/checkpoint.json', '```']
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f'handoff-{cur}.md').write_text('\n'.join(md) + '\n')
+    print('\n'.join(md))
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -503,8 +618,9 @@ def main(argv=None):
     a = sub.add_parser('post'); a.add_argument('--evidence', nargs='+', required=True); a.add_argument('--base')
     a.add_argument('--checkpoint', help='the checkpoint.json being handed off, to verify its commit')
     sub.add_parser('dashboard')
+    a = sub.add_parser('handoff'); a.add_argument('--checkpoint')
     args = p.parse_args(argv)
-    return dict(pre=cmd_pre, post=cmd_post, dashboard=cmd_dashboard)[args.cmd](args)
+    return dict(pre=cmd_pre, post=cmd_post, dashboard=cmd_dashboard, handoff=cmd_handoff)[args.cmd](args)
 
 
 if __name__ == '__main__':

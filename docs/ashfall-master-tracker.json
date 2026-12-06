@@ -502,7 +502,8 @@
         "findings": [
           "79 passes without implementation; the oldest open settlement/dungeon work.",
           "Two Pass 456 native failures (regulator completion inventory, revised regulator walk) unreported by the checkpoint.",
-          "Pass 456 continuous-party run passed: evidence is recent even though implementation is not."
+          "Pass 456 continuous-party run passed: evidence is recent even though implementation is not.",
+          "Blocked pending the author's design decision: do not retest the rejected design as if accepted."
         ],
         "open_native_failures": [
           {
@@ -680,10 +681,14 @@
         "last_text_pass": null,
         "blocked_by": [],
         "findings": [
-          "Not described in docs/ashfall-current-canon.md section 2 although one of the six original characters: canon record gap for human review."
+          "Not described in docs/ashfall-current-canon.md section 2 although one of the six original characters: canon record gap for human review.",
+          "Proposed canon entry (from approved Alderwatch dialogue and the Bilibin-to-Lalivero campaign text) awaits author approval: docs/ashfall-pass-456-narrative-audit.md."
         ],
         "open_native_failures": [],
-        "next_step": "Representative balance, four-party Mia integrity; canon entry for Aja (human-approved wording)."
+        "next_step": "Representative balance, four-party Mia integrity; canon entry for Aja (human-approved wording).",
+        "tool_findings": [
+          "NARRATIVE-gap-aja-tret-kalay"
+        ]
       }
     },
     {
@@ -704,7 +709,11 @@
         "blocked_by": [],
         "findings": [],
         "open_native_failures": [],
-        "next_step": "Next consequential scene; native callbacks."
+        "next_step": "Next consequential scene; native callbacks.",
+        "tool_findings": [
+          "NARRATIVE-gap-ash-jenna-bilibin-lamakan",
+          "NARRATIVE-ashjenna-vale-sprites"
+        ]
       }
     },
     {
@@ -725,7 +734,11 @@
         "blocked_by": [],
         "findings": [],
         "open_native_failures": [],
-        "next_step": "Remaining Mia continuity checks."
+        "next_step": "Remaining Mia continuity checks.",
+        "tool_findings": [
+          "NARRATIVE-gap-kegare-kalay-lalivero",
+          "NARRATIVE-gap-kegare-late-start"
+        ]
       }
     },
     {
@@ -744,9 +757,15 @@
         "last_evidence_pass": 451,
         "last_text_pass": null,
         "blocked_by": [],
-        "findings": [],
+        "findings": [
+          "FLAG_DARK_SARAH_STAGE_BIT1 is cleared and read but never set: Sarah stage 2 and 3 entries in gSarahStages look unreachable (static; confirm natively)."
+        ],
         "open_native_failures": [],
-        "next_step": "Natural relay route, repeat/negative branches."
+        "next_step": "Natural relay route, repeat/negative branches.",
+        "tool_findings": [
+          "CAMPAIGN-NEVERSET-FLAG_DARK_SARAH_STAGE_BIT1",
+          "NARRATIVE-gap-sarah-mercury-kalay"
+        ]
       }
     },
     {
@@ -771,7 +790,10 @@
           "No victory with a balanced party; audible music unverified."
         ],
         "open_native_failures": [],
-        "next_step": "Balanced-party victory and aftermath; audible mix."
+        "next_step": "Balanced-party victory and aftermath; audible mix.",
+        "tool_findings": [
+          "NARRATIVE-gap-heart-late-start"
+        ]
       }
     },
     {
@@ -793,7 +815,12 @@
         "blocked_by": [],
         "findings": [],
         "open_native_failures": [],
-        "next_step": "Duel and later Rift consequence; natural route."
+        "next_step": "Duel and later Rift consequence; natural route.",
+        "tool_findings": [
+          "NARRATIVE-gap-mystery-kalay-venus",
+          "NARRATIVE-gap-mystery-late-start",
+          "NARRATIVE-empyror-11898"
+        ]
       }
     },
     {
@@ -840,7 +867,10 @@
           "Date showed 443 from a dialogue-only revision (superficial reset)."
         ],
         "open_native_failures": [],
-        "next_step": "Canonical party balance, loss/flee/retry, natural Sanctum route."
+        "next_step": "Canonical party balance, loss/flee/retry, natural Sanctum route.",
+        "tool_findings": [
+          "CAMPAIGN-VANILLA-sol"
+        ]
       }
     },
     {
@@ -864,7 +894,10 @@
           "Smoke Bomb retry failed (Pass400) retained; actual Move and thieves fight unverified."
         ],
         "open_native_failures": [],
-        "next_step": "Actual Move and complete thieves fight natively."
+        "next_step": "Actual Move and complete thieves fight natively.",
+        "tool_findings": [
+          "CAMPAIGN-VANILLA-vault"
+        ]
       }
     },
     {
@@ -935,7 +968,10 @@
           "97 passes without implementation; normal-level balance unresolved."
         ],
         "open_native_failures": [],
-        "next_step": "Normal-level strategy and root route."
+        "next_step": "Normal-level strategy and root route.",
+        "tool_findings": [
+          "CAMPAIGN-VANILLA-tret"
+        ]
       }
     },
     {
@@ -1009,7 +1045,10 @@
             "pass": 456
           }
         ],
-        "next_step": "Fix or explain the Nyunpa trial flag failure; natural encounter."
+        "next_step": "Fix or explain the Nyunpa trial flag failure; natural encounter.",
+        "tool_findings": [
+          "CAMPAIGN-VANILLA-fuchin"
+        ]
       }
     },
     {
@@ -1051,10 +1090,15 @@
         "date_finding": "Pass 426 reran the Pass 379 trace with the integrated runner; no source change. last_known_pass 426 came from a rerun.",
         "blocked_by": [],
         "findings": [
-          "Date reset by a rerun (426); implementation is 379."
+          "Date reset by a rerun (426); implementation is 379.",
+          "FLAG_LAMAKAN_SENTINEL_PREVIEW and FLAG_LAMAKAN_SURVEY_PREVIEW are read but never set (static): the preview branches are dead."
         ],
         "open_native_failures": [],
-        "next_step": "First guard and battle natively."
+        "next_step": "First guard and battle natively.",
+        "tool_findings": [
+          "CAMPAIGN-NEVERSET-FLAG_LAMAKAN_SENTINEL_PREVIEW",
+          "CAMPAIGN-NEVERSET-FLAG_LAMAKAN_SURVEY_PREVIEW"
+        ]
       }
     },
     {
@@ -1104,7 +1148,10 @@
             "pass": 455
           }
         ],
-        "next_step": "Correct seasick scenario actor selection."
+        "next_step": "Correct seasick scenario actor selection.",
+        "tool_findings": [
+          "CAMPAIGN-VANILLA-tolbi"
+        ]
       }
     },
     {
@@ -1134,7 +1181,10 @@
             "pass": 456
           }
         ],
-        "next_step": "Resolve dialogue timing in retry scenario; full puzzle natively."
+        "next_step": "Resolve dialogue timing in retry scenario; full puzzle natively.",
+        "tool_findings": [
+          "CAMPAIGN-VANILLA-altmiller"
+        ]
       }
     },
     {
@@ -1164,7 +1214,10 @@
             "pass": 456
           }
         ],
-        "next_step": "Fix first-opening switch route; continue mandatory gameplay."
+        "next_step": "Fix first-opening switch route; continue mandatory gameplay.",
+        "tool_findings": [
+          "CAMPAIGN-VANILLA-babi"
+        ]
       }
     },
     {
@@ -1477,16 +1530,29 @@
         "audited_pass": 456,
         "classification": "partial",
         "last_implementation_pass": 404,
-        "last_evidence_pass": null,
+        "last_evidence_pass": 456,
         "last_text_pass": null,
         "date_finding": "docs/ashfall-continuity-review.md has genuine findings through Pass 404 (Kalay prerequisite corrected from review). Nothing reviewed since.",
         "blocked_by": [],
         "findings": [
           "Date corrected 373 -> 404.",
-          "52 passes of new narrative content (Passes 405-456) never reviewed."
+          "52 passes of new narrative content (Passes 405-456) never reviewed.",
+          "Pass 456 (Claude): source-derived narrative record and continuity validator (tools/qa/continuity_validator.py); docs/ashfall-pass-456-narrative-audit.md lists the review items. A written review of Passes 405-456 against canon still needs the author decisions listed there."
         ],
         "open_native_failures": [],
-        "next_step": "Review Passes 405-456 narrative additions against canon; Vale/Mia/Mercury."
+        "next_step": "Review Passes 405-456 narrative additions against canon; Vale/Mia/Mercury.",
+        "tool_findings": [
+          "NARRATIVE-gap-ash-jenna-bilibin-lamakan",
+          "NARRATIVE-gap-mystery-kalay-venus",
+          "NARRATIVE-gap-mystery-late-start",
+          "NARRATIVE-gap-sarah-mercury-kalay",
+          "NARRATIVE-gap-kegare-kalay-lalivero",
+          "NARRATIVE-gap-kegare-late-start",
+          "NARRATIVE-gap-heart-late-start",
+          "NARRATIVE-gap-aja-tret-kalay",
+          "NARRATIVE-empyror-11898",
+          "NARRATIVE-ashjenna-vale-sprites"
+        ]
       }
     },
     {
@@ -1645,13 +1711,14 @@
         "last_implementation_pass": 445,
         "last_evidence_pass": 445,
         "last_text_pass": null,
-        "date_finding": "Claude Map Factory/Townforge/Dunforge export-build-headless-play pipeline integrated Passes 435 and 445 (CI map-factory-verify tours natively). Exact earlier editor version still unrecovered.",
+        "date_finding": "Claude Map Factory/Townforge/Dunforge export-build-headless-play pipeline integrated Passes 435 and 445 (CI map-factory-verify tours natively). Exact earlier editor version still unrecovered; it stays a recovery assignment (author, Pass 456 follow-up).",
         "blocked_by": [],
         "findings": [
-          "Completed work not recorded: disposable export/build/play exists."
+          "Completed work not recorded: disposable export/build/play exists.",
+          "Author direction (Pass 456 follow-up): the original map editor remains a recovery assignment; Map Factory complements it and does not supersede it."
         ],
         "open_native_failures": [],
-        "next_step": "Recover the original editor version or record that Map Factory supersedes it (human decision)."
+        "next_step": "Recover the original editor version (recovery assignment). Claude also owns generator work here: multilevel terrain and elevation, bridges/waterfalls/cliffs, Psynergy puzzles (Force, Frost, Growth, Reveal), irregular settlement layouts, TLA asset integration when available, collision QA and the bar-redraw defect."
       }
     },
     {
@@ -1723,10 +1790,14 @@
         "last_text_pass": null,
         "blocked_by": [],
         "findings": [
-          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit."
+          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit.",
+          "FLAG_ASHFALL_NAVAL_TRIAL is read but never set in source: consistent with no natural ship acquisition yet."
         ],
         "open_native_failures": [],
-        "next_step": "Legitimate acquisition and departure; resolve Lalivero overlap; never hijack the ending wharf."
+        "next_step": "Legitimate acquisition and departure; resolve Lalivero overlap; never hijack the ending wharf.",
+        "tool_findings": [
+          "CAMPAIGN-NEVERSET-FLAG_ASHFALL_NAVAL_TRIAL"
+        ]
       }
     },
     {

@@ -1,0 +1,57 @@
+"""Campaign and narrative validators: static findings grounded in source, never creative decisions."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import campaign_validator as cv  # noqa: E402
+import continuity_validator as nv  # noqa: E402
+
+CAMP = cv.analyse()
+NARR = nv.analyse()
+
+
+def ids(res, prefix):
+    return {f['id'] for f in res['findings'] if f['id'].startswith(prefix)}
+
+
+def test_every_mandatory_segment_has_source():
+    assert len(CAMP['segments']) == 18 and all(s['files'] for s in CAMP['segments'])
+    assert not ids(CAMP, 'CAMPAIGN-NOSOURCE')
+
+
+def test_helpers_and_chests_count_as_setters():
+    # gaol.c sets its records through Read(FLAG, msg); chests are written back by the engine.
+    never = ids(CAMP, 'CAMPAIGN-NEVERSET')
+    assert 'CAMPAIGN-NEVERSET-FLAG_GAOL_INTAKE_LEDGER' not in never
+    assert 'CAMPAIGN-NEVERSET-FLAG_WEYARD_SURVEY_CHEST' not in never
+    assert 'CAMPAIGN-NEVERSET-FLAG_WEYARD_VALE_FIRST_PENDING' not in never
+
+
+def test_real_never_set_flags_found():
+    never = ids(CAMP, 'CAMPAIGN-NEVERSET')
+    assert 'CAMPAIGN-NEVERSET-FLAG_DARK_SARAH_STAGE_BIT1' in never
+    assert 'CAMPAIGN-NEVERSET-FLAG_LAMAKAN_SENTINEL_PREVIEW' in never
+
+
+def test_far_clears_are_seen():
+    assert 'CAMPAIGN-PENDING-FLAG_WEYARD_VALE_FIRST_PENDING' not in ids(CAMP, 'CAMPAIGN-PENDING')
+
+
+def test_divergence_measured_against_upstream_code():
+    seg = {s['row']: s for s in CAMP['segments']}
+    assert seg['lalivero']['code_share'] > 0.1 and seg['vault']['code_share'] < 0.05
+
+
+def test_rules_flag_for_review_only():
+    retired = ['Tideglass']
+    assert nv.rule_hits('MsgX', 'The Tideglass Queen waits.', retired)[0][0] == 'retired'
+    assert nv.rule_hits('MsgDarkRiftKaris001', 'Karis, stop!', [])[0][0] == 'karis'
+    assert nv.rule_hits('MsgDarkSarahX', 'Sarah: Sheba is my sister.', [])[0][0] == 'sarah-kin'
+    assert not nv.rule_hits('MsgX', 'An ordinary awakening at dawn.', retired)
+    assert all(f['severity'] in ('review', 'minor') for f in NARR['findings'])
+
+
+def test_timelines_place_text_invoked_by_number():
+    aja = {e['segment'] for e in NARR['timeline']['aja']}
+    assert {'bilibin', 'kalay', 'babi', 'gondowan', 'lalivero', 'alderwatch'} <= aja
+    assert 'venus' in {e['segment'] for e in NARR['timeline']['mystery']}

@@ -90,6 +90,11 @@ def test_failure_cleared_only_by_passing_rerun(tmp_path):
     write_run(tmp_path, 'gaol-report-decline-explicit-v3', True, 0)
     write_run(tmp_path, 'revised-gaol-report-decline-explicit-retry', True, 0)
     errors, _, _ = pg.native_check(data, DATA, [str(tmp_path)])
+    assert any('not kept in audit.resolved_native_failures' in e for e in errors)   # history must survive the fix
+    g = next(r for r in data['entries'] if r['id'] == 'gaol')
+    g['audit']['resolved_native_failures'] = [dict(f, resolved_by='retry', resolved_pass=457) for f in
+                                              next(r for r in DATA['entries'] if r['id'] == 'gaol')['audit']['open_native_failures']]
+    errors, _, _ = pg.native_check(data, DATA, [str(tmp_path)])
     assert not any('gaol' in e and 'cleared' in e for e in errors)
 
 
@@ -219,3 +224,46 @@ def test_periodic_reviews_required():
     for r in data['entries']:
         r['audit']['audited_pass'] = 460
     assert pg.periodic_check(data, 460, True) == []
+
+
+# Refinements (Pass 456 follow-up).
+def test_block_allows_dependencies_and_regression_repairs():
+    data = copy.deepcopy(DATA)
+    assert not pg.neglect_check(DATA, data, advanced=['maritime-e1'])   # maritime-e2 waits on e1: dependency work
+    assert not pg.neglect_check(DATA, data, advanced=['tolbi'])         # tolbi has an open native failure: repair
+    assert pg.neglect_check(DATA, data, advanced=['parish'])            # discretionary: blocked
+
+
+def test_block_not_satisfied_by_unrelated_source():
+    errors = pg.neglect_check(DATA, copy.deepcopy(DATA), advanced=['tret', 'parish'], impl_files=['games/tbs/src/scene/vale.c'])
+    assert any('tret' in e and 'superficial' in e for e in errors) and any('discretionary' in e for e in errors)
+    assert not pg.neglect_check(DATA, copy.deepcopy(DATA), advanced=['tret', 'parish'],
+                                impl_files=['games/tbs/src/scene/kolima.c'])
+
+
+def test_vanilla_replacements_required_each_development_pass(monkeypatch):
+    monkeypatch.setattr(pg, 'load', lambda path, rev=None: None)
+    none = dict(replacements=[], additions=[], removals=[], new={})
+    assert any('standing requirement' in e for e in pg.dialogue_check(457, 'HEAD', none, {}, substantive=True)[0])
+    assert not pg.dialogue_check(457, 'HEAD', none, {}, substantive=False)[0]
+
+
+def test_tool_findings_must_reach_the_tracker():
+    findings = [dict(id='CAMPAIGN-NEVERSET-FLAG_X', row='lamakan', severity='critical', text='x')]
+    errors, notes = pg.findings_check(DATA, findings, strict=True)
+    assert errors and notes
+    data = copy.deepcopy(DATA)
+    next(r for r in data['entries'] if r['id'] == 'lamakan')['audit'].setdefault('tool_findings', []).append('CAMPAIGN-NEVERSET-FLAG_X')
+    errors, notes = pg.findings_check(data, findings, strict=True)
+    assert not errors
+
+
+def test_current_validator_findings_are_all_tracked():
+    errors, notes = pg.findings_check(DATA, pg.validator_findings(), strict=True)
+    assert not errors and not [n for n in notes if not n.startswith('tracker references')]
+
+
+def test_handoff_comes_from_records(capsys):
+    assert pg.main(['handoff']) == 0
+    out = capsys.readouterr().out
+    assert 'generated from repository records' in out and 'gaol-report-decline-explicit' in out

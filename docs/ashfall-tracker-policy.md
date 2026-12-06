@@ -54,3 +54,11 @@ python3 tools/qa/pass_gate.py dashboard                      # all 62 assignment
 - The checkpoint names the exact committed HEAD (or HEAD^ when the only later change is the checkpoint itself), states whether native evidence was given, and never reads an empty failure list as "no failures".
 - Every 5th pass record `{"pass": N, "kind": "balance", "notes": ...}` and every 10th `{"pass": N, "kind": "reconciliation", ...}` in the tracker's `reviews`; at a reconciliation every row's `audit.audited_pass` must be within ten passes.
 - Supplementary rows (`group: "Maritime (supplementary)"`, ids `maritime-e1` to `maritime-e7`) carry their own `workstream` and count in allocation; they are not among the 55 original assignments.
+
+### Refinements (Pass 456 follow-up, user direction)
+- The 20-pass block needs substantive work on at least one blocked row, proven by a changed source file in that row's own scenes (the campaign and continuity validators know each row's scene prefixes); work elsewhere in the same pass stays allowed. Dependencies of blocked rows and repairs of open native failures are never blocked.
+- Every development pass makes meaningful vanilla dialogue replacements; a substantive pass with none fails the post gate.
+- A cleared native failure moves to `audit.resolved_native_failures` (with `resolved_by` and `resolved_pass`); clearing without that record fails the gate.
+- Tool findings feed the tracker: `campaign_validator.py` and `continuity_validator.py` findings carry stable ids; critical ones must be listed in a row's `audit.tool_findings` (post gate error), the rest are reported by the pre gate.
+- Story text: run `python3 tools/qa/continuity_validator.py check --base <pass start>` before and after writing; the post gate runs it too. Its items are for human review; it never rewrites text.
+- Handoffs: `python3 tools/qa/pass_gate.py handoff --checkpoint <file>` writes the handoff from the tracker, git, checkpoint and validators, not from conversation memory.
