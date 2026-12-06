@@ -25,6 +25,15 @@
   },
   {
    "walk_to": [
+    312,
+    600
+   ],
+   "tol": 6,
+   "budget": 20,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "walk_to": [
     136,
     600
    ],
