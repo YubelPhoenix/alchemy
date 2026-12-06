@@ -55,3 +55,28 @@ def test_timelines_place_text_invoked_by_number():
     aja = {e['segment'] for e in NARR['timeline']['aja']}
     assert {'bilibin', 'kalay', 'babi', 'gondowan', 'lalivero', 'alderwatch'} <= aja
     assert 'venus' in {e['segment'] for e in NARR['timeline']['mystery']}
+
+
+import connectivity_validator as wv  # noqa: E402
+
+CONN = wv.analyse(use_terrain=False)
+
+
+def test_connectivity_reads_every_scene_table():
+    assert CONN['scenes'] > 250 and CONN['ways'] > 1400 and CONN['reachable'] > 230
+
+
+def test_local_enums_defines_and_shared_tables_resolve():
+    # alderwatch_scene_tables.inc enums, survey_cavern.c #define, AltmillerCave's shared table, world map macro rows.
+    c1 = {f['id'] for f in CONN['findings'] if f['id'].startswith('CONNECT-C1-') and f['severity'] != 'minor'}
+    assert not any(x for x in c1 if 'Alderwatch' in x or 'SurveyCavern' in x or 'Altmiller' in x or 'UmbralFountain' in x)
+
+
+def test_unlinked_original_locations_found():
+    c5 = {f['id'] for f in CONN['findings'] if f['id'].startswith('CONNECT-C5-')}
+    assert {'CONNECT-C5-Veilrest', 'CONNECT-C5-ForsakenParish', 'CONNECT-C5-AqueductGallery'} <= c5
+    assert 'CONNECT-C5-Alderwatch' not in c5
+
+
+def test_naval_gate_reported():
+    assert any(f['id'] == 'CONNECT-C8-FLAG_ASHFALL_NAVAL_TRIAL' for f in CONN['findings'])

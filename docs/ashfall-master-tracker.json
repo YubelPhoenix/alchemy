@@ -259,10 +259,19 @@
         "last_text_pass": null,
         "blocked_by": [],
         "findings": [
-          "Manifest 16 open items: gameplay/narrative fields not yet answered from source."
+          "Manifest 16 open items: gameplay/narrative fields not yet answered from source.",
+          "connectivity_validator (static): no exit or code transition leads into the exterior; interiors only link back to it. Acceptance needs a real entry route."
         ],
         "open_native_failures": [],
-        "next_step": "Answer manifest fields from source; natural hearing route."
+        "next_step": "Answer manifest fields from source; natural hearing route.",
+        "tool_findings": [
+          "CONNECT-C5-ForsakenParish",
+          "CONNECT-C5-ForsakenParishHall",
+          "CONNECT-C5-ParishReaderHome",
+          "CONNECT-C5-ParishShelter",
+          "CONNECT-C5-ParishMenderHome",
+          "CONNECT-C5-ParishPantry"
+        ]
       }
     },
     {
@@ -304,10 +313,19 @@
         "last_text_pass": null,
         "blocked_by": [],
         "findings": [
-          "Two diagnostic tests pending in manifest."
+          "Two diagnostic tests pending in manifest.",
+          "connectivity_validator (static): no exit or code transition leads into the exterior; interiors only link back to it. Acceptance needs a real entry route."
         ],
         "open_native_failures": [],
-        "next_step": "Pending diagnostics, natural relief route."
+        "next_step": "Pending diagnostics, natural relief route.",
+        "tool_findings": [
+          "CONNECT-C5-Veilrest",
+          "CONNECT-C5-VeilrestInfirmary",
+          "CONNECT-C5-VeilrestFamilyHome",
+          "CONNECT-C5-VeilrestProvisioner",
+          "CONNECT-C5-VeilrestKitchen",
+          "CONNECT-C5-VeilrestLodging"
+        ]
       }
     },
     {
@@ -503,7 +521,8 @@
           "79 passes without implementation; the oldest open settlement/dungeon work.",
           "Two Pass 456 native failures (regulator completion inventory, revised regulator walk) unreported by the checkpoint.",
           "Pass 456 continuous-party run passed: evidence is recent even though implementation is not.",
-          "Blocked pending the author's design decision: do not retest the rejected design as if accepted."
+          "Blocked pending the author's design decision: do not retest the rejected design as if accepted.",
+          "connectivity_validator (static): no exit or code transition leads into the exterior; interiors only link back to it. Acceptance needs a real entry route."
         ],
         "open_native_failures": [
           {
@@ -517,7 +536,11 @@
             "pass": 456
           }
         ],
-        "next_step": "Obtain a decision on the Pass 372 player-first redesign, then implement; do not retest the rejected design again."
+        "next_step": "Obtain a decision on the Pass 372 player-first redesign, then implement; do not retest the rejected design again.",
+        "tool_findings": [
+          "CONNECT-C5-AqueductGallery",
+          "CONNECT-C5-AqueductRegulator"
+        ]
       }
     },
     {
@@ -1814,7 +1837,8 @@
         "open_native_failures": [],
         "next_step": "Legitimate acquisition and departure; resolve Lalivero overlap; never hijack the ending wharf.",
         "tool_findings": [
-          "CAMPAIGN-NEVERSET-FLAG_ASHFALL_NAVAL_TRIAL"
+          "CAMPAIGN-NEVERSET-FLAG_ASHFALL_NAVAL_TRIAL",
+          "CONNECT-C8-FLAG_ASHFALL_NAVAL_TRIAL"
         ]
       }
     },

@@ -377,7 +377,7 @@ def checkpoint_check(data, evidence, ws, rev, committed):
     return errors, rec
 
 
-VALIDATORS = ('campaign_validator', 'continuity_validator')
+VALIDATORS = ('campaign_validator', 'continuity_validator', 'connectivity_validator')
 
 
 def validator_findings():
@@ -386,6 +386,9 @@ def validator_findings():
     import continuity_validator
     out = list(campaign_validator.analyse()['findings'])
     out += continuity_validator.analyse()['findings']
+    import connectivity_validator
+    # The gates use the fast table checks; the terrain walk (C7) runs with connectivity_validator.py directly.
+    out += connectivity_validator.analyse(use_terrain=False)['findings']
     return out
 
 
