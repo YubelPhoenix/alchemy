@@ -48,6 +48,42 @@
    "kind": "static",
    "status": "passed",
    "evidence": "Pass397 alderwatch/gate.json; 42/42 required targets, no hard reachability findings, all eight rendered without missing references. Overall gate still unverified."
+  },
+  {
+   "test": "Pass405 seven exterior doors in and out (alderwatch-doors-roundtrip)",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "scenario-batches run 47589551689 on dev/pass-405-scenarios at f0249604 (headless libmgba 0.10.5; result lines in the job log; 14-day artifact evidence-scenario-batches-f0249604...). Each door enters scene 212-218 and returns to its paired exterior entrance. Diagnostic start, not natural progression."
+  },
+  {
+   "test": "Pass405 roads reward, duplicate prevention and native save/reload",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "scenario-batches run 47589551689 on dev/pass-405-scenarios at f0249604 (headless libmgba 0.10.5; result lines in the job log; 14-day artifact evidence-scenario-batches-f0249604...). Diagnostic all-accounts-collected start."
+  },
+  {
+   "test": "Pass405 blanket reward and repeat-talk duplicate prevention (re-run)",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "scenario-batches run 47589551689 on dev/pass-405-scenarios at f0249604 (headless libmgba 0.10.5; result lines in the job log; 14-day artifact evidence-scenario-batches-f0249604...)."
+  },
+  {
+   "test": "Pass405 well keeper talk and voice; established item shop service",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "scenario-batches run 47589551689 on dev/pass-405-scenarios at f0249604 (headless libmgba 0.10.5; result lines in the job log; 14-day artifact evidence-scenario-batches-f0249604...). Inputs fixed in 9cdaf035 (bounded facing loop; walk_to on alderwatch/item_shop); assertions unchanged."
+  },
+  {
+   "test": "Pass405 isolated exterior areas 1,3-10: ordinary input from the nearest walkable cell does not put the leader inside",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "scenario-batches run 47589551689 on dev/pass-405-scenarios at f0249604 (headless libmgba 0.10.5; result lines in the job log; 14-day artifact evidence-scenario-batches-f0249604...). One scenario per area (alderwatch-isolated-region-NN). Only shows these areas are not entered from that cell and direction; not a full sealed-boundary proof and not a visual review."
+  },
+  {
+   "test": "Pass405 isolated exterior area 2 [cells 32-34, 35-37]: pressing RIGHT from cell [31,35] stays outside",
+   "kind": "diagnostic",
+   "status": "failed",
+   "evidence": "scenario-batches run 47589551689 on dev/pass-405-scenarios at f0249604 (headless libmgba 0.10.5; result lines in the job log; 14-day artifact evidence-scenario-batches-f0249604...). The leader ended at (521,567), inside the area. The static collision model calls it isolated but the game lets the party in. Needs a visual check of what the area shows (intended walkable ground or an out-of-bounds pocket) before any map change."
   }
  ],
  "visual_findings": [
@@ -65,6 +101,11 @@
    "finding": "Collision review: 77 probable and 68 heuristic candidates on 8 map rows. Inspect exact art and native movement before editing.",
    "status": "open",
    "evidence": "collision-original.json; Pass397 gate.json: 42/42 targets reachable, 11 isolated open components (10 exterior, 1 inn) require review; all native collision gates remain unverified."
+  },
+  {
+   "finding": "Pass405 isolated area 2 (exterior cells 32-34 x 35-37, east side) is enterable in the game from [31,35] although the collision model marks it unreachable. Decide whether it is intended ground (model wrong) or a gap in the boundary (map wrong).",
+   "status": "open",
+   "evidence": "scenario-batches run 47589551689 on dev/pass-405-scenarios at f0249604 (headless libmgba 0.10.5; result lines in the job log; 14-day artifact evidence-scenario-batches-f0249604...); alderwatch-isolated-region-02 result."
   }
  ],
  "map_inventory": [
