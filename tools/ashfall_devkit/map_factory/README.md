@@ -115,6 +115,31 @@ regenerates one district (townforge's sections are its bands: `north`, `middle`,
 - **Libraries**: `harbor` (composite: Kalay map_093 and Tolbi Docks map_106), `harbor_interior` (Kalay interiors,
   map_094), `gaol` (Ashfall's Gaol Ward and Archive art).
 
+## Natural caves and native set-pieces (`cavern.py`, Hollow Roots)
+
+`cavern` {mask, maps?, pins?, repair?, ring?} draws a natural cave over the section the way Golden Sun builds Goma Cave
+(TBS map_021), read layer by layer: layer 0 one repeating cobble block, layer 1 the walls (black outside, empty over
+floor, native face/rim/corner pieces between), layer 2 shores and orbs. The mask marks `.` floor, `!` floor the repair
+pass must keep (doorways, puzzle spots), `#` rock it must not open, `~` water; anything else is outside. Wall pieces are
+chosen from the inside/outside layout round each cell (three columns, four rows north to two south), the mirrored map
+only as a fallback; a second pass re-picks each piece to make the most joins the game itself makes. Torch, doorway,
+shore and border pieces are never brush pieces. `repair` (default on) nudges the floor toward layouts the game has.
+`pins` copy native rectangles: {from, rect, at}; `only: "water"` brings just water and shores (the brush draws this
+cave's walls round them); `layers: [1, 2]` copies wall/prop layers only (the map keeps its ground and phase);
+`snap: true` slides a face set-piece (a stair doorway) up or down its column to meet the face the brush drew.
+`overlay` {prefab, at, layers? [2]} lays only some layers of a prefab over the map (props a source draws on an upper
+layer by itself: Tret Tree vines on layer 2, Goma Cave rock piles on layer 1, never over a wall piece). Mixing tilesets
+needs `"composite": true` (floor 1 mixes Goma Cave and Tret Tree).
+
+```
+python3 cavern.py check SPEC [--png P]     build in memory; flags torch glow, water on walkable cells, seam holes
+python3 cavern.py selftest MAP              how much of a native cave the model redraws from its own layout
+```
+
+Builds also warn about wall joins the source map never makes and cells drawn from loose matches: a polish measure.
+Hollow Roots: `specs/hollow_roots/hr_f1.json` (cave, built from `hr_f1_mask.py`), `hr_f2.json`/`hr_f3.json` (Tret Tree
+rooms, `hr_f23_build.py`); libraries `hollow_roots` (floor 1, composite) and `hollow_roots_in` (floors 2-3).
+
 ## Limits (now)
 
 Generated ground is flat at height 0 (no cliffs or ledges generated; prefabs keep their own relief). Composite maps

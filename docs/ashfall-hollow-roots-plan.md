@@ -23,3 +23,17 @@ Kolima Forest's roots are painted into the forest grass on the same tiles, so th
 - Floor 1 (Root Hollow): Goma Cave style (TBS map_021 walls, ground, lake and river), with Tret Tree vines creeping in as props.
 - Floors 2 and 3: inside the roots, in the Tret Tree interior style (TBS map_046: wood-grain walls and floor, hanging vines, webs).
 - Fallback, only where no native piece exists: new tiles composited from Kolima's roots, reviewed as new art.
+
+## Status (2026-12-06, Claude)
+
+Maps built (static evidence only; nothing integrated, no scenes, no events):
+
+- Floor 1 `tools/ashfall_devkit/map_factory/specs/hollow_roots/hr_f1.json` (from `hr_f1_mask.py`): Goma Cave cave by the
+  cavern brush, Goma Cave's lake and river as a set-piece, stair doorways up (to Kolima Forest) and down (to floor 2)
+  snapped into rock faces, Tret vines, Goma rock piles. `cavern.py check`: 2 seam cells left.
+- Floors 2 and 3 `hr_f2.json`, `hr_f3.json` (from `hr_f23_build.py`): Tret Tree rooms A-C and E-F with native
+  collision, Hollow Roots vines added. Room D spare.
+
+Not done: waterfall and surveyors' camp on floor 1; scenes, exits, flags (Claude range), the drain, Move knots, Growth
+vines, Frost pillars, Reveal hollow, chests, shortcut ladder (quest_gen); guardian and blight formations (GPT);
+emulator verification (GPT).
