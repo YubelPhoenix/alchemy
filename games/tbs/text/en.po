@@ -70454,3 +70454,23 @@ msgstr "I know which ones are\nempty. I still have to\ncarry them.{end_wait}"
 msgctxt "MsgWeyardBlackmereRationElderThought"
 msgid "12616"
 msgstr "If I leave the line,\nwill they strike my\nname from the list?{end_wait}"
+
+msgctxt "MsgSurveyFloodCacheSign"
+msgid "12617"
+msgstr "Emergency supplies.\nThe latch is under silt.\nLook beyond the surface.{end_wait}"
+
+msgctxt "MsgSurveyFloodCacheHint"
+msgid "12618"
+msgstr "The crate is sealed.\nSilt hides the latch.{end_wait}"
+
+msgctxt "MsgSurveyFloodCacheFull"
+msgid "12619"
+msgstr "A vial lies inside.\nThere is no room to carry\nit.{end_wait}"
+
+msgctxt "MsgSurveyFloodCacheReward"
+msgid "12620"
+msgstr "The latch gives way.\nYou found a Vial!{end_wait}"
+
+msgctxt "MsgSurveyFloodCacheEmpty"
+msgid "12621"
+msgstr "The crate is empty.{end_wait}"

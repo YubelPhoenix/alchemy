@@ -1,0 +1,84 @@
+{
+  "name": "survey-flood-full-bag",
+  "note": "Actual Reveal and reward refusal with full inventory; preserve discovery and leave reward unclaimed.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernFlooded",
+    "entrance": 1,
+    "xz": [
+      440,
+      272
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb1e",
+      "0xb1f"
+    ],
+    "shortcut_l": "0x890",
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "item_count": {
+          "0xb6": 0
+        },
+        "flags": {
+          "0xb1e": 0,
+          "0xb1f": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb1e": 1,
+          "0xb1f": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "full"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb1e": 1,
+          "0xb1f": 0
+        },
+        "item_count": {
+          "0xb6": 0
+        }
+      }
+    }
+  ]
+}

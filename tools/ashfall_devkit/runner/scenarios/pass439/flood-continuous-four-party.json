@@ -1,0 +1,300 @@
+{
+  "name": "survey-flood-continuous-four-party",
+  "note": "Diagnostic start at Survey entrance, ordinary traversal, optional cache and reciprocal excavation exit. Not natural external access. Use the verified Pass345 altin-flood-four-party.sav; baseline three Vials in other units after leader inventory cleared.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernEntrance",
+    "entrance": 1,
+    "xz": [
+      152,
+      328
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa4f",
+      "0xa50",
+      "0xa51",
+      "0xa52",
+      "0xa53",
+      "0xa6b",
+      "0xa76",
+      "0xb1e",
+      "0xb1f"
+    ],
+    "shortcut_l": "0x890",
+    "clear_inventory": true
+  },
+  "steps": [
+    {
+      "walk_to": [
+        168,
+        328
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        168,
+        264
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        184,
+        264
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        184,
+        248
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        200,
+        248
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "walk_to": [
+        200,
+        104
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernEntrance"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernFlooded"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 8
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernFlooded",
+        "entrance": 1
+      }
+    },
+    {
+      "shot": "Flooded-arrival"
+    },
+    {
+      "walk_to": [
+        344,
+        472
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "walk_to": [
+        344,
+        272
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "walk_to": [
+        440,
+        272
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "sealed"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb1e": 0,
+          "0xb1f": 0
+        },
+        "item_count": {
+          "0xb6": 3
+        }
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb1e": 1,
+          "0xb1f": 0
+        },
+        "item_count": {
+          "0xb6": 3
+        }
+      }
+    },
+    {
+      "shot": "reveal"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb1e": 1,
+          "0xb1f": 1
+        },
+        "item_count": {
+          "0xb6": 4
+        }
+      }
+    },
+    {
+      "walk_to": [
+        440,
+        280
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "walk_to": [
+        344,
+        280
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "walk_to": [
+        344,
+        72
+      ],
+      "tol": 4,
+      "budget": 45,
+      "expect_scene": "SceneId_SurveyCavernFlooded"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernExcavation"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 8
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "entrance": 1,
+        "item_count": {
+          "0xb6": 4
+        },
+        "flags": {
+          "0xb1e": 1,
+          "0xb1f": 1
+        }
+      }
+    },
+    {
+      "shot": "excavation-after-cache"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernFlooded"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 8
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernFlooded",
+        "entrance": 2,
+        "item_count": {
+          "0xb6": 4
+        },
+        "flags": {
+          "0xb1e": 1,
+          "0xb1f": 1
+        }
+      }
+    },
+    {
+      "shot": "flood-return"
+    }
+  ]
+}

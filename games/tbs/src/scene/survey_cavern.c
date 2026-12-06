@@ -20,6 +20,46 @@
 #include "survey_port_tables.inc"
 #include "survey_excavation_scene.inc"
 #include "survey_sanctuary_scene.inc"
+/* Flooded chamber: a lost emergency supply crate lies off the main route.
+ * Reveal exposes its buried latch only when cast beside the crate. Neither
+ * discovery nor collection is needed to reach the excavation or sanctuary. */
+enum { SURVEY_FLOOD_SIGN = ACTOR_FIRST_PLACED, SURVEY_FLOOD_CRATE };
+static void SurveyFlooded_RevealLatch(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (!leader || GameFlag_Get(FLAG_SURVEY_FLOOD_CACHE_TAKEN)) return;
+  if (leader->x.part.pixel >= 400 && leader->x.part.pixel <= 456 &&
+      leader->z.part.pixel >= 224 && leader->z.part.pixel <= 272)
+    GameFlag_Set(FLAG_SURVEY_FLOOD_LATCH_REVEALED);
+}
+static void SurveyFlooded_SearchCrate(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_SURVEY_FLOOD_CACHE_TAKEN))
+    FieldMessage_Show(MsgSurveyFloodCacheEmpty, 1);
+  else if (!GameFlag_Get(FLAG_SURVEY_FLOOD_LATCH_REVEALED))
+    FieldMessage_Show(MsgSurveyFloodCacheHint, 1);
+  else if (PartyInventory_Add(ITEM_VIAL) == -1)
+    FieldMessage_Show(MsgSurveyFloodCacheFull, 1);
+  else {
+    GameFlag_Set(FLAG_SURVEY_FLOOD_CACHE_TAKEN);
+    FieldMessage_Show(MsgSurveyFloodCacheReward, 1);
+  }
+  Event_End();
+}
+static const struct ActorTemplate sSurveyFloodedActors[] = {
+  { SPRITE_SIGNPOST, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(392), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SPRITE_CRATE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(440), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SCENE_TABLE_END },
+};
+static const struct Trigger sSurveyFloodedTriggers[] = {
+  { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+  { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+  { TRIGGER_TALK, SURVEY_FLOOD_SIGN, CONDITION_ALWAYS, MSGNO(MsgSurveyFloodCacheSign) },
+  { TRIGGER_TALK, SURVEY_FLOOD_CRATE, CONDITION_ALWAYS, EVENT(SurveyFlooded_SearchCrate) },
+  { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, CONDITION_ALWAYS, EVENT(SurveyFlooded_RevealLatch) },
+  { TRIGGERS_END },
+};
 /* A survey team's warning in the western alcove. Optional: never gates the
  * sanctuary, alters its victory state, or requires Heart's separate search. */
 /* Battle_Run returns defeated enemy count, not a generic victory boolean.
@@ -99,6 +139,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   const struct ActorTemplate *actors;
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernSanctuary) return SurveySanctuary_GetActors();
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernAncient) return sSurveyAncientActors;
+  if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernFlooded) return sSurveyFloodedActors;
   actors = SurveyExcavation_GetActors(gSaveBlock.sceneId);
   return actors ? actors : sSurveyNoActors;
 }
@@ -106,6 +147,7 @@ const struct Trigger *Scene_GetTriggers(void) {
   const struct Trigger *t = SurveyExcavation_GetTriggers(gSaveBlock.sceneId);
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernSanctuary) return SurveySanctuary_GetTriggers();
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernAncient) return sSurveyAncientTriggers;
+  if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernFlooded) return sSurveyFloodedTriggers;
   return t ? t : SurveyCavern_GetPortTriggers(gSaveBlock.sceneId);
 }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

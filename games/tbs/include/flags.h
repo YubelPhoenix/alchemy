@@ -3265,3 +3265,7 @@
 /* GPT: western Venus approach contact and volunteered answer. */
 #define FLAG_WEYARD_MYSTERY_ROAD_MET 0xb1c
 #define FLAG_WEYARD_MYSTERY_ROAD_ANSWERED 0xb1d
+
+/* GPT: optional flooded survey recovery, independent of the winch. */
+#define FLAG_SURVEY_FLOOD_LATCH_REVEALED 0xb1e
+#define FLAG_SURVEY_FLOOD_CACHE_TAKEN 0xb1f
