@@ -44,6 +44,17 @@ def main():
                menu_open=r.flag(0x106))
         if d['scene']!=r.scene_id('SceneId_WorldMap'):
             raise AssertionError('unexpected scene transition')
+        pool=ptr(r.sym['gActors'])
+        hulls=[]
+        for i in range(64):
+            b=g.read(pool+i*0x70,0x70)
+            if int.from_bytes(b[0:4],'little') and int.from_bytes(b[0x4c:0x50],'little')==0x4e41564c:
+                hx,hy,hz=struct.unpack_from('<iii',b,8)
+                hs=ptr(pool+i*0x70+0x50); ha=ptr(hs+0x28)
+                hulls.append((hx/65536,hy/65536,hz/65536,int.from_bytes(g.read(ha,2),'little')))
+        d['parked_hulls']=hulls
+        if d['mode']==3: assert not hulls, (label,hulls)
+        else: assert hulls==[(5376,0,2222,161)], (label,hulls)
         records.append(d)
         if shot:r.s.shot(a.out/(label+'.png'))
         return d

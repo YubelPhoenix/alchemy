@@ -560,6 +560,42 @@ static s32 NavalPilot_Near(struct Actor *actor, s32 x, s32 z, s32 tolerance) {
          dz >= -tolerance * Q16_ONE && dz <= tolerance * Q16_ONE;
 }
 
+/* Scene-local dock prop, not a placed actor or serialized pointer. Scan the
+ * live pool for our marker so reset/reload cannot leave a stale handle. */
+#define NAVAL_PILOT_HULL_TAG 0x4e41564c
+static struct Actor *NavalPilot_ParkedHull(void) {
+  struct Actor *hull = gActors;
+  s32 i;
+  for (i = 0; i < ACTOR_COUNT; i++, hull++) {
+    if (hull->script && hull->riseBaseY == NAVAL_PILOT_HULL_TAG &&
+        hull->x.fixed == NAVAL_PILOT_WATER_X * Q16_ONE &&
+        hull->z.fixed == NAVAL_PILOT_WATER_Z * Q16_ONE)
+      return hull;
+  }
+  return NULL;
+}
+
+static struct Actor *NavalPilot_EnsureHull(void) {
+  struct Actor *hull = NavalPilot_ParkedHull();
+  if (hull != NULL) return hull;
+  hull = Actor_Create(SPRITE_SHIP, NAVAL_PILOT_WATER_X * Q16_ONE, 0,
+                      NAVAL_PILOT_WATER_Z * Q16_ONE);
+  if (hull == NULL) return NULL;
+  if (hull->spriteStorageKind != ACTOR_SPRITE_ONE ||
+      hull->sprite->entries[0] == NULL) {
+    Actor_Release(hull);
+    return NULL;
+  }
+  hull->riseBaseY = NAVAL_PILOT_HULL_TAG;
+  hull->motionFlags = 0;
+  hull->steeringFlags = 0;
+  hull->collisionFlags = 0;
+  hull->facing = FACING_EAST;
+  hull->sprite->flags = 0;
+  Actor_SelectAnimation(hull, 1);
+  return hull;
+}
+
 /* Allocate and fully initialize the replacement before releasing the old
  * sprite. Never persist transient sprite addresses or change the party ID. */
 static s32 NavalPilot_ReplaceSprite(struct Actor *actor, s32 id) {
@@ -616,6 +652,7 @@ static s32 NavalPilot_Transit(struct Actor *actor, s32 boarding) {
       gSaveBlock.movementMode = 0;
     } else {
       gSaveBlock.movementMode = boarding ? NAVAL_PILOT_MODE : 0;
+      if (boarding) Actor_Release(NavalPilot_ParkedHull());
     }
     Actor_SetPositionAndResetMotion(actor, x, 0, NAVAL_PILOT_LAND_Z * Q16_ONE);
     actor->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
@@ -636,6 +673,7 @@ static s32 NavalPilot_Control(struct Actor *actor) {
   struct FieldPosition target;
   u16 heading;
   s32 move = 0;
+  struct Actor *hull;
   if (gSaveBlock.movementMode == NAVAL_PILOT_BOARDING)
     return NavalPilot_Transit(actor, 1);
   if (gSaveBlock.movementMode == NAVAL_PILOT_LANDING)
@@ -645,8 +683,15 @@ static s32 NavalPilot_Control(struct Actor *actor) {
         gSaveBlock.leaderActorId != 0 || gSaveBlock.movementMode != 0 ||
         actor->spriteStorageKind != ACTOR_SPRITE_ONE ||
         actor->sprite->entries[0] == NULL ||
-        actor->sprite->entries[0]->animationId != 0 ||
-        !(gKeysPressed & KEY_A) ||
+        actor->sprite->entries[0]->animationId != 0)
+      return 0;
+    if (NavalPilot_Near(actor, NAVAL_PILOT_LAND_X, NAVAL_PILOT_LAND_Z, 128))
+      hull = NavalPilot_EnsureHull();
+    else {
+      Actor_Release(NavalPilot_ParkedHull());
+      return 0;
+    }
+    if (hull == NULL || !(gKeysPressed & KEY_A) ||
         !NavalPilot_Near(actor, NAVAL_PILOT_LAND_X, NAVAL_PILOT_LAND_Z, 2))
       return 0;
     if (NavalPilot_Clear(NAVAL_PILOT_WATER_X * Q16_ONE,
@@ -663,7 +708,11 @@ static s32 NavalPilot_Control(struct Actor *actor) {
       NavalPilot_Near(actor, NAVAL_PILOT_WATER_X, NAVAL_PILOT_WATER_Z, 4) &&
       NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
                        NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4) &&
-      NavalPilot_ReplaceSprite(actor, 0)) {
+      (hull = NavalPilot_EnsureHull()) != NULL) {
+    if (!NavalPilot_ReplaceSprite(actor, 0)) {
+      Actor_Release(hull);
+      return 1;
+    }
     Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_WATER_X * Q16_ONE,
                                    0, NAVAL_PILOT_WATER_Z * Q16_ONE);
     gSaveBlock.movementMode = NAVAL_PILOT_LANDING;
