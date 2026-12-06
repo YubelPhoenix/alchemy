@@ -242,7 +242,8 @@ class Plan:
             if 'pier_posts' in self.lib.prefabs:
                 sec['ops'].append(dict(op='place', prefab='pier_posts', at=[min(self.W - 3, spots[-1] + dw + 2), self.water_y]))
         # NPCs: a few per band on the streets, never on a doorway
-        rng = self.rng('npcs'); taken = {(d['x'], d['y'] + 1) for d in self.doors}
+        # residents never stand in front of a doorway (two cells out, one either side): nobody blocks a door
+        rng = self.rng('npcs'); taken = {(d['x'] + ox, d['y'] + oy) for d in self.doors for ox in (-1, 0, 1) for oy in (1, 2)}
         for band, y, role in (('north', self.upper_y + 1, 'residential'), ('middle', self.main_y + 1, 'commercial'),
                               ('harbor', self.board_y, 'maritime')):
             for k in range(t.get('npcs', 2)):

@@ -138,25 +138,25 @@
      },
      {
       "sprite": "SPRITE_OLD_MAN_IN_BLUE",
-      "x": 472,
+      "x": 360,
       "z": 584,
       "say": "tf_harbor_commercial_2"
      },
      {
       "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
-      "x": 360,
+      "x": 152,
       "z": 584,
       "say": "tf_harbor_commercial_3"
      },
      {
       "sprite": "SPRITE_OLD_MAN_IN_BLUE",
-      "x": 152,
+      "x": 680,
       "z": 664,
       "say": "tf_harbor_maritime_4"
      },
      {
       "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
-      "x": 680,
+      "x": 456,
       "z": 664,
       "say": "tf_harbor_maritime_5"
      }
