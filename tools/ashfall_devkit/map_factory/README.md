@@ -136,6 +136,12 @@ python3 cavern.py check SPEC [--png P]     build in memory; flags torch glow, wa
 python3 cavern.py selftest MAP              how much of a native cave the model redraws from its own layout
 ```
 
+`cavern` also takes `rooms`, ready-made shapes drawn into the mask first: `arena` {at, r} (round, its centre the
+guardian spot), `treasure` {at, dir} (a necked alcove, its end the chest spot), `hidden` {at, dir, keep_at} (solid rock
+until a `reveal_hollow` or `force_topple` puzzle copies the open alcove drawn at `keep_at` over it; spots `<name>_cells`
+and `<name>_open_from` are that puzzle's fields) and `outcrop` {at, w, h} (rock standing in the floor). Their spots are
+left on the builder (`b.spots`) for events (`specs/forge_demo/cave_rooms_demo.json`).
+
 `bridge` {west, span, east | north, span, south, at, length} lays a bridge of any length from end and span prefabs,
 each with its own collision (library `goma_bridge`: Goma Cave's plank bridge; `specs/forge_demo/bridge_demo.json`).
 
@@ -151,6 +157,14 @@ Hollow Roots: `specs/hollow_roots/hr_f1.json` (cave, built from `hr_f1_mask.py`)
 rooms, `hr_f23_build.py`); libraries `hollow_roots` (floor 1, composite) and `hollow_roots_in` (floors 2-3).
 
 ## Limits (now)
+
+- Caves have one floor level. Raised ledges inside a cave need Goma Cave's plateau pieces (TBS map_022, map_024), which
+  the brush does not read cleanly yet; borrowing the outdoor terrace kit's earth cliff inside a cave was tried and looks
+  wrong (wrong palette and style).
+- The cave brush is configured for one cave map (map_021); another cave style needs its outside words, torch and
+  doorway pieces and wall band set first (`OUT_WORDS`, `DOORS`, `ORB_WORDS`, `BAND` in `cavern.py`). The Tret Tree is
+  read through its collision (`SHIFT`), but its generated rooms are patchy; Hollow Roots uses its native rooms.
+- A hidden alcove's open copy sits in a spare corner of the map: keep it where the camera does not show it.
 
 Generated ground is flat at height 0 (no cliffs or ledges generated; prefabs keep their own relief). Composite maps
 do not run tileset animations. Dungeon puzzles are quest progressions (talk, key flag, battle), not Move/Lift

@@ -46,5 +46,13 @@ class CavernTest(unittest.TestCase):
                 self.assertEqual(b.m.layers[1][k], before.m.layers[1][k])
 
 
+    def test_ready_made_rooms_give_spots_and_seal_hidden_alcoves(self):
+        b = build(mapfab.load_spec(str(HERE / 'specs/forge_demo/cave_rooms_demo.json')))
+        self.assertEqual(set(b.spots) >= {'guardian', 'chest_a', 'chest_b', 'chest_b_cells', 'chest_b_open_from'}, True)
+        x, y, w, h = b.spots['chest_b_cells']; m = b.m
+        self.assertTrue(all(m.solid[(y + j) * m.W + x + i] for i in range(w) for j in range(h)))   # sealed until opened
+        gx, gy = b.spots['guardian']; self.assertFalse(m.solid[gy * m.W + gx])
+
+
 if __name__ == '__main__':
     unittest.main()

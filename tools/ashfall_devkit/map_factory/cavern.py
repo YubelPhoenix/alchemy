@@ -456,6 +456,8 @@ def op_cavern(b, sec, rect, i, op, rng):
     "maps": native caves to learn from (same tileset as the spec's; default Goma Cave's map_022 and map_024).
     "pins": native rectangles copied in ({"from", "rect", "at"}; "only": "water" for water and shores; "layers":
     [1, 2] to copy only the wall/prop layers, e.g. a doorway, keeping this map's ground and its phase).
+    "rooms": ready-made rooms drawn into the mask first (arena, treasure, hidden, outcrop; see shape_rooms); their
+    spots (guardian, chest, hidden neck) are kept on the builder as b.spots for events.
     "mask": rows of characters over the rect: "." floor, "~" water (blocked), "!" floor the repair pass must not move (doorways, puzzle spots), "#" solid rock it must not
     open (the layer engine), "%" a block of
     rock standing in the cave (pillar or cliff face, ringed like native ones), anything else void; the ring of
@@ -869,11 +871,78 @@ def _components(fl):
     return n
 
 
+ROOM_KINDS = ('arena', 'treasure', 'hidden', 'outcrop')
+
+
+def shape_rooms(rows, rooms, w, h):
+    """Ready-made cave rooms drawn into the mask before the brush runs; returns their named spots (cells events use).
+
+    arena    {at, r}: a round open chamber, radius r (default 5); spot `<name>` is its centre (the guardian), kept.
+    treasure {at, dir?}: a small alcove off the floor at `at` (the cell of the floor it opens from) in direction
+             dir (north, south, east, west; default north), three cells deep through a one-cell neck; spot
+             `<name>` is its far end (the chest), kept.
+    hidden   {at, dir?, keep_at}: as treasure, but solid rock until a puzzle opens it: the open alcove is drawn at
+             keep_at (a spare corner), and spots `<name>_cells` and `<name>_open_from` are a reveal_hollow's cells
+             and open_from; `<name>` the chest.
+    outcrop  {at, w?, h?}: a block of rock standing in the floor (the brush wraps it in native faces).
+    Each room takes "name"; cells are in the section's own coordinates."""
+    spots = {}
+    d = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0)}
+
+    def put(x, y, ch):
+        if 0 <= x < w and 0 <= y < h:
+            rows[y][x] = ch
+
+    for r in rooms:
+        kind = r.get('kind'); name = r.get('name', kind)
+        mapfab.need(kind in ROOM_KINDS, f'cavern room kind must be one of {ROOM_KINDS}')
+        x0, y0 = r['at']
+        if kind == 'arena':
+            rad = r.get('r', 5)
+            for y in range(y0 - rad, y0 + rad + 1):
+                for x in range(x0 - rad - 1, x0 + rad + 2):
+                    if ((x - x0) / (rad + 0.6)) ** 2 + ((y - y0) / (rad + 0.2)) ** 2 <= 1:
+                        put(x, y, '.')
+            put(x0, y0, '!'); spots[name] = (x0, y0)
+            for y in range(y0 - rad, y0 + rad + 1):        # keep the arena round: the repair pass leaves it
+                for x in range(x0 - rad - 1, x0 + rad + 2):
+                    if 0 <= x < w and 0 <= y < h and rows[y][x] == '.' and ((x - x0) / (rad + 0.6)) ** 2 + ((y - y0) / (rad + 0.2)) ** 2 <= 1:
+                        rows[y][x] = '!'
+        elif kind in ('treasure', 'hidden'):
+            dx, dy = d[r.get('dir', 'north')]
+            # Neck one cell wide, then a three-by-three alcove; all kept by the repair pass ('!').
+            cells_ = [(x0 + dx, y0 + dy)] + [(x0 + dx * k + s_ * dy, y0 + dy * k + s_ * dx) for k in (2, 3, 4) for s_ in (-1, 0, 1)]
+            end = (x0 + dx * 3, y0 + dy * 3)
+            if kind == 'treasure':
+                for c in cells_:
+                    put(*c, '!')
+                spots[name] = end
+            else:
+                # Hidden: solid rock here; the open alcove is drawn at `keep_at` (a spare corner of the map, the
+                # same shape at the same offset), which a reveal_hollow or force_topple puzzle copies over the rock:
+                # cells = the alcove's box here, open_from = the same box there.
+                kx, ky = r['keep_at']; ox, oy = kx - x0, ky - y0
+                for c in cells_:
+                    put(*c, '#'); put(c[0] + ox, c[1] + oy, '!')
+                xs = [c[0] for c in cells_]; ys = [c[1] for c in cells_]
+                box = (min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1)
+                spots[name] = end; spots[name + '_cells'] = box; spots[name + '_open_from'] = (box[0] + ox, box[1] + oy)
+        else:
+            for y in range(y0, y0 + r.get('h', 2)):
+                for x in range(x0, x0 + r.get('w', 3)):
+                    put(x, y, '#')
+    return spots
+
+
 def op_cave_layers(b, sec, rect, i, op, rng):
     x0, y0, w, h = rect
     refs = tuple(op.get('maps') or ['map_021'])
     wm = wall_model(refs); ref = refs[0]; src = wm.src[ref]
-    rows = op.get('mask') or []
+    rows = [list(r.ljust(w)) for r in (op.get('mask') or [])]
+    rows += [[' '] * w for _ in range(h - len(rows))]
+    spots = shape_rooms(rows, op.get('rooms', []), w, h)
+    b.spots = getattr(b, 'spots', {}); b.spots.update(spots)
+    rows = [''.join(r) for r in rows]
     floor = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '.!'}
     water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '~'}
     pinned = {}
