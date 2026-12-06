@@ -101,6 +101,9 @@ jobs:
     needs: artifact-storage-gate
     if: github.event.repository.private == false
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read   # storage gate reads the artifact total only
     timeout-minutes: 45
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
@@ -290,7 +293,14 @@ jobs:
           python3 tools/ci/memory_report.py out/tbs-en/tbs-en.map | tee "$RUNNER_TEMP/memory-report.txt"
           cp out/tbs-en/tbs-en.map "$RUNNER_TEMP/tbs-en.map"
 
+      - name: Storage gate before the memory report
+        id: report_storage
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/qa/artifact_budget.py gate "$RUNNER_TEMP/memory-report.txt" "$RUNNER_TEMP/tbs-en.map" --name "memory-report-${{ github.sha }}" --no-prune
       - name: Keep the linker map and memory report
+        if: steps.report_storage.outputs.allowed == 'true'
         continue-on-error: true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -372,6 +382,15 @@ jobs:
             echo "dialogue_overlay=tools/dark_story_rewrite.py"
           } > "$RUNNER_TEMP/ashfall-build.txt"
 
+      # The official IPS must be published, so a refused gate fails this build instead of skipping the upload.
+      # Read-only here: deletion stays isolated in prune-old-build-artifacts and the storage fail-safe.
+      - name: Storage gate before publishing the IPS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/qa/artifact_budget.py gate "$RUNNER_TEMP/Golden-Sun-Ashfall.ips" "$RUNNER_TEMP/ashfall-build.txt" \
+            "$RUNNER_TEMP/ashfall-live-dialogue.json" "$RUNNER_TEMP/ashfall-campaign-inventory.json" \
+            --name "Golden-Sun-Ashfall-${{ github.sha }}" --required --no-prune
       - name: Upload versioned Ashfall patch
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

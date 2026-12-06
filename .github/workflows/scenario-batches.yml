@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # artifact_budget.py prunes superseded artifacts before uploading
 
 jobs:
   play:
@@ -73,8 +74,20 @@ jobs:
       # Evidence is an expiring Actions artifact, never a commit: CI evidence branches had grown to about 100 MB of
       # the repository (removed 2026-12-05; archive bundle kept by Pascal). Download with
       # `gh run download <run id> -n evidence-scenario-batches-<sha>`.
-      - name: Upload evidence
+      # Storage budget (tools/qa/artifact_budget.py): trim to 10 MB compressed, then refuse the upload if the
+      # repository total, plus a reservation for every concurrent run, would reach 150 MB after cleanup at 100 MB.
+      # A refused upload leaves the failure details in this run's log, which is never deleted.
+      - name: Trim evidence to the 10 MB diagnostic budget
         if: always()
+        run: python3 tools/qa/artifact_budget.py prepare evidence
+      - name: Storage gate (projected repository total)
+        id: storage
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/qa/artifact_budget.py gate evidence --name "evidence-scenario-batches-${{ github.sha }}"
+      - name: Upload evidence
+        if: always() && steps.storage.outputs.allowed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: evidence-scenario-batches-${{ github.sha }}
@@ -84,5 +97,6 @@ jobs:
             !evidence/**/*.sav
             !evidence/**/*.elf
             !evidence/**/*.ss[0-9]
-          retention-days: 14
+          retention-days: 1
+          compression-level: 9
           if-no-files-found: warn

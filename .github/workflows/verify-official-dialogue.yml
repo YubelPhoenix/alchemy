@@ -42,6 +42,9 @@ jobs:
   official-rom:
     if: startsWith(github.ref, 'refs/heads/dev/pass-')
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read   # the storage gate reads the artifact total; it never deletes here
     timeout-minutes: 60
     steps:
       - name: Check out this branch (tools) and the official commit
@@ -90,11 +93,18 @@ jobs:
       - name: Context crosswalk official (effective) vs this branch
         run: |
           python3 dev/tools/qa/crosswalk_catalogues.py official/games/tbs/text/en.po dev/games/tbs/text/en.po "$RUNNER_TEMP/crosswalk.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Storage gate (projected repository total)
+        id: storage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 dev/tools/qa/artifact_budget.py gate "$RUNNER_TEMP/official-decode.json" "$RUNNER_TEMP/crosswalk.json" --name official-dialogue-verification --no-prune
       - name: Upload reports (no ROM)
+        if: steps.storage.outputs.allowed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: official-dialogue-verification
           path: |
             ${{ runner.temp }}/official-decode.json
             ${{ runner.temp }}/crosswalk.json
-          retention-days: 14
+          retention-days: 1
+          compression-level: 9
