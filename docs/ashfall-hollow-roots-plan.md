@@ -15,3 +15,11 @@ Beneath Kolima Forest, opened by `FLAG_KOLIMA_CURSE_LIFTED`; entered by a root l
 | 3B Heart of the roots | wells run clean in Kolima; shortcut ladder to 1A; reward |
 
 Persistent state: WATER_LOW, VINE_1C, VINE_2B, CHEST_1C, CHEST_2C, GUARDIAN_WON, SHORTCUT_OPEN; Frost pillars per visit (as Alpine Crossing). Art: map_024 (cave, river, bridge, stairs), map_045 (roots, trunks), map_020 (cliffs, ladders, falls), composite.
+
+## Art direction (decided 2026-12-06)
+
+Kolima Forest's roots are painted into the forest grass on the same tiles, so they cannot be lifted onto a cave floor. Pascal chose: native interiors first, composited new tiles only as a fallback.
+
+- Floor 1 (Root Hollow): Goma Cave style (TBS map_021 walls, ground, lake and river), with Tret Tree vines creeping in as props.
+- Floors 2 and 3: inside the roots, in the Tret Tree interior style (TBS map_046: wood-grain walls and floor, hanging vines, webs).
+- Fallback, only where no native piece exists: new tiles composited from Kolima's roots, reviewed as new art.
