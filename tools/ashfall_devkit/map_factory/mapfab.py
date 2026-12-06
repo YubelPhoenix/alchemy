@@ -413,6 +413,11 @@ class Builder:
         first = next(iter(list(self.lib.terrains.values()) + list(self.lib.textures.values()) + list(self.lib.prefabs.values())), None)
         need(first or spec.get('tileset'), f'library {self.lib.name} is empty')
         self.primary = Source.get(spec.get('tileset') or first['source'])
+        if spec.get('composite_blend') == 'primary':
+            need(self.primary.d.get('blendExpected') and self.primary.d.get('blendInventory') is not None
+                 and self.primary.d.get('blendText'), 'composite_blend: primary map has no valid blend script')
+            need(self.primary.asset('BLEND') and (ROOT / self.primary.asset('BLEND')).is_file(),
+                 'composite_blend: primary blend source missing')
         self.comp = None
         if self.composite:
             import composite
@@ -912,7 +917,7 @@ class Builder:
 # --------------------------------------------------------------------------- spec
 
 SPEC_KEYS = {'id', 'label', 'library', 'tileset', 'size', 'seed', 'sections', 'entrances', 'npcs', 'targets',
-             'intended_unreachable', 'note', 'scene', 'full_table', 'composite', 'generator', 'locked'}
+             'intended_unreachable', 'note', 'scene', 'full_table', 'composite', 'generator', 'locked', 'composite_blend'}
 
 
 def validate(spec):
@@ -923,6 +928,9 @@ def validate(spec):
     need(re.fullmatch(r'[a-z][a-z0-9_]{2,40}', spec['id']), 'id: lowercase letters, digits, underscore')
     need(re.fullmatch(r'[A-Z][A-Za-z0-9]{2,40}', spec['label']), 'label: PascalCase, used as Field_Fab<label>')
     need(isinstance(spec['size'], list) and len(spec['size']) == 2, 'size: [width, height] in cells')
+    if 'composite_blend' in spec:
+        need(spec.get('composite') and spec['composite_blend'] == 'primary',
+             'composite_blend must be "primary" on a composite map')
     names = [s.get('name') for s in spec['sections']]
     need(len(set(names)) == len(names) and all(names), 'sections need unique names')
     rects = []
@@ -1050,9 +1058,13 @@ def write_output(spec, b, out, only=None):
     out.mkdir(parents=True, exist_ok=True)
     extra = {}
     for kind, name in (('ANIMATION', 'tileset_anims.tsv'), ('BLEND', 'blend.tsv')):
-        src = None if b.composite else b.primary.asset(kind)   # a composite's tiles are renumbered: no animation
+        # Tile animation is remapped separately. Blend targets background layers, not tile IDs.
+        inherit = not b.composite or (kind == 'BLEND' and spec.get('composite_blend') == 'primary')
+        src = b.primary.asset(kind) if inherit else None
         if src and (ROOT / src).is_file():
             extra[kind] = name; (out / name).write_text((ROOT / src).read_text())
+        elif kind == 'BLEND' and b.composite and (out / name).is_file():
+            (out / name).unlink()  # do not leave a stale script referenced by budget/check
     if b.composite:                                         # its own animation, rewritten from the sources'
         script = b.comp.anim_script()
         if script:
@@ -1086,8 +1098,10 @@ def scene_data(b, layers=None):
              shapes=[list(r) for r in b.tables.shapes], placeholders=0, markers=[], label='Field_Fab' + b.spec['label'], scenes=[])
     if b.composite:
         hd[7:10] = [1, 1, 1]
-        d.update(art=b.comp.art(), palette=b.comp.palette(), animText=None, blendText=None, blendExpected=False,
-                 blendInventory=None, animationInventory=dict(frameCommands=0, sourceTiles=[], destinationTiles=[]))
+        d.update(art=b.comp.art(), palette=b.comp.palette(), animText=None,
+                 animationInventory=dict(frameCommands=0, sourceTiles=[], destinationTiles=[]))
+        if b.spec.get('composite_blend') != 'primary':
+            d.update(blendText=None, blendExpected=False, blendInventory=None)
     return d
 
 

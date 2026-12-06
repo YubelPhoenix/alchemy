@@ -174,3 +174,9 @@ pillar mechanics: those need scene code per puzzle. Chests are not generated (th
 code). The Lost Age's maps are still assembly in recon/, so TLA assets cannot be harvested yet; composite.py takes
 any source that exposes `d['art']`, `d['palette']` and `d['mt']`, which is the hook a TLA reader would fill.
 Scenes go into an existing overlay family through scene_gen.
+
+### Composite maps with native layer blending (experimental)
+
+For a composite map that needs its primary map's original background-layer effect, add `"composite_blend": "primary"` to the map specification. The builder checks that the primary has a valid native blend script and exports it as `blend.tsv`, with the corresponding assembly offset. The static preview uses the same primary script's first-wait state; animation still uses the composite's remapped tiles. The setting is opt-in: removing it disables the composite blend and removes stale `blend.tsv` from the generated output. Non-composite maps continue to inherit their primary blend as before.
+
+**Review the whole map, not just water.** GBA blending affects entire background layers (and can interact with actors), not individual tiles. Mixed-set props on the same layer as a ripple effect may become translucent; for example, the Hollow Roots Floor 1 review shows that the Goma BG1 effect dims imported vines. No automatic relocation of props is performed. Inspect any affected artwork and verify the full blend cycle, animation and actor visibility in native gameplay before accepting the map. This option does not change collision or tile indices and does not integrate a scene. `test_composite_blend.py` covers the static export, default-off behavior and invalid requests.
