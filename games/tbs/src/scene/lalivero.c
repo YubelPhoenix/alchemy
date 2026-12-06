@@ -1148,6 +1148,17 @@ static void Lalivero_SarahReunionReport(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_REUNION_REPORTED);
 }
 
+/* The anonymous archive report is independent of the Mournhollow cargo lead.
+ * No household names, identities or conclusions about Sheba are shared. */
+static void Lalivero_SarahGaolReport(void) {
+  if (!GameFlag_Get(FLAG_GAOL_REPORT_SHARED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_GAOL_SHARED)) return;
+  SARAH_ISAAC_SAYS(MsgWeyardSarahGaolReportIsaac);
+  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahGaolReportSarah);
+  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahGaolReportPlan);
+  GameFlag_Set(FLAG_WEYARD_SARAH_GAOL_SHARED);
+}
+
 static void Lalivero_TalkToSarah(void) {
   Event_Start();
   // Late delivery remains possible if Isaac already sparred in Tolbi.
@@ -1163,6 +1174,7 @@ static void Lalivero_TalkToSarah(void) {
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroHome);
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
   Lalivero_SarahReunionReport();
+  Lalivero_SarahGaolReport();
   if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP)) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapFollowup);

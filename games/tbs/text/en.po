@@ -70326,3 +70326,31 @@ msgstr "We keep the grain under\ncover. No one can afford\nto lose another shipm
 msgctxt "MsgVeylanLodgingThought"
 msgid "12584"
 msgstr "I keep a bed ready\nfor every crew that\nhas not returned.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyMarksTalk"
+msgid "12585"
+msgstr "The witness keeps copies\nof the old family marks.\nI can help him ask around.{page_break}But I will not tell a\nmother what happened\nwithout knowing for sure.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyReportTalk"
+msgid "12586"
+msgstr "The clerk has made a copy\nof the burial location.\nPeople can ask him now.{page_break}My sister offered to\nwatch the children while\nthey go there.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyMarksMind"
+msgid "12587"
+msgstr "If I saw a familiar mark,\nwould I want to know?\nI think I would.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyReportMind"
+msgid "12588"
+msgstr "I can spare a little food\nfor those making the trip.\nThey have enough to bear.{end_wait}"
+
+msgctxt "MsgWeyardSarahGaolReportIsaac"
+msgid "12589"
+msgstr "Blackmere has a copy\nof the burial location.\nNo names were shared.{end_wait}"
+
+msgctxt "MsgWeyardSarahGaolReportSarah"
+msgid "12590"
+msgstr "Then I will send people\nto the clerk, not ask\nfor the register.{end_wait}"
+
+msgctxt "MsgWeyardSarahGaolReportPlan"
+msgid "12591"
+msgstr "I know how it feels\nto follow a name that\nleads nowhere.{page_break}I will not send another\nfamily down a false trail.{end_wait}"

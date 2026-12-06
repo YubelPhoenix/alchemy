@@ -42,6 +42,18 @@
    "kind": "diagnostic",
    "status": "passed",
    "evidence": "blackmere-ossuary-impression-report/report.json; 14 steps, diagnostic start"
+  },
+  {
+   "test": "Pass431 family-home talk and Mind Read in three evidence states",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "family-before, family-report, family-marks: each 12 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
+  },
+  {
+   "test": "Pass431 witness report repeat regression",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "blackmere-ossuary-impression-report: 14 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
   }
  ],
  "visual_findings": [

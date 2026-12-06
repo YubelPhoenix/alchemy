@@ -3254,3 +3254,6 @@
 #define FLAG_VEYLAN_REGISTER_REWARDED                    0xb18
 
 #endif
+
+/* GPT: independent anonymous archive relay to Sarah. */
+#define FLAG_WEYARD_SARAH_GAOL_SHARED 0xb19

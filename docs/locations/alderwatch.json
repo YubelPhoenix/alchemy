@@ -84,6 +84,18 @@
    "kind": "diagnostic",
    "status": "failed",
    "evidence": "scenario-batches run 47589551689 on dev/pass-405-scenarios at f0249604 (headless libmgba 0.10.5; result lines in the job log; 14-day artifact evidence-scenario-batches-f0249604...). The leader ended at (521,567), inside the area. The static collision model calls it isolated but the game lets the party in. Needs a visual check of what the area shows (intended walkable ground or an out-of-bounds pocket) before any map change."
+  },
+  {
+   "test": "Pass431 all seven reciprocal doors",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "alderwatch-doors-roundtrip: 57 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
+  },
+  {
+   "test": "Pass431 road reward repeat and native save/reload",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "alderwatch-road-save-reload: 17 steps, 100→140 coins once, native reload, diagnostic; Ashfall-Pass431-Evidence.zip"
   }
  ],
  "visual_findings": [
