@@ -1,0 +1,63 @@
+"""Hollow Roots floor 1 (Root Hollow) mask -> Dunforge spec. Rooms per docs/ashfall-hollow-roots-plan.md."""
+import json, math, random, sys
+
+W, H = 46, 38
+rng = random.Random(11)
+floor, water, fixed = set(), set(), set()
+
+
+def blob(cx, cy, rx, ry, into, wob=0.18, seed=0):
+    r = random.Random(seed)
+    ph = [r.random() * 6.28 for _ in range(3)]
+    for y in range(int(cy - ry - 2), int(cy + ry + 3)):
+        for x in range(int(cx - rx - 2), int(cx + rx + 3)):
+            a = math.atan2(y - cy, x - cx)
+            k = 1 + wob * (math.sin(3 * a + ph[0]) * .6 + math.sin(5 * a + ph[1]) * .4)
+            if ((x - cx) / (rx * k)) ** 2 + ((y - cy) / (ry * k)) ** 2 <= 1:
+                into.add((x, y))
+
+
+def lane(pts, half, into):
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(abs(bx - ax), abs(by - ay)) * 2
+        for i in range(n + 1):
+            x = ax + (bx - ax) * i / n; y = ay + (by - ay) * i / n
+            for dx in range(-half, half + 1):
+                for dy in range(-half, half + 1):
+                    into.add((round(x + dx), round(y + dy)))
+
+
+# 1A entry shelf, northwest: the ladder from Kolima Forest comes down at its north wall; the surveyors' camp.
+blob(9, 8, 6, 4, floor, seed=1)
+# 1A -> 1B: the way down off the shelf (the waterfall falls beside it in the finished floor).
+lane([(11, 11), (10, 16)], 1, floor)
+# 1B flooded root hall: floor round a native set-piece, Goma Cave's lake and the river leaving it east
+# (map_021 x3..28, y5..17, water and shores only), pinned with its top-left at (6, 13).
+blob(13, 23, 9, 6, floor, seed=2)
+blob(29, 25, 8, 3.5, floor, seed=7)
+lane([(20, 26), (24, 26)], 2, floor)
+PIN = dict(**{'from': 'map_021'}, rect=[3, 5, 26, 13], at=[6, 13], only='water')
+# 1D north passage: a bank across the river (the bridge), then a short flooded cut (water HIGH) to the stairs.
+blob(28, 15, 7, 2.5, floor, seed=4)
+lane([(28, 13), (28, 10)], 1, floor)
+lane([(28, 9), (28, 7)], 1, water)
+blob(28, 4, 4, 2, floor, seed=5)
+# 1C sprout ledge, east (optional): the Growth vine climbs to it from the hall's east end; the chest.
+blob(42, 17, 3, 2.5, floor, seed=6)
+
+floor -= water
+# Cells the repair must keep: ladder foot, stairs, bridge ends, vine foot, chest.
+for c in [(9, 5), (9, 6), (28, 3), (26, 21), (26, 18), (37, 23), (42, 16)]:
+    fixed.add(c); floor.add(c)
+water -= fixed
+rows = []
+for y in range(H):
+    rows.append(''.join('!' if (x, y) in fixed else '.' if (x, y) in floor else '~' if (x, y) in water else ' '
+                        for x in range(W)))
+spec = dict(id='hr_f1', label='HollowRootsF1',
+            note='Hollow Roots floor 1 (Root Hollow), layout preview. Single level for now: the entry shelf (H8) and '
+                 'sprout ledge (H4) are drawn at cave-floor height until the ledges are built. No events yet.',
+            library='goma_cave', tileset='map_021', size=[W, H], seed=11,
+            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN])])])
+json.dump(spec, open(sys.argv[1], 'w'), indent=1)
+print('\n'.join(rows))

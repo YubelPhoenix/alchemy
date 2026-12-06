@@ -125,8 +125,8 @@ def classify(src):
                 g[c] = RING
             elif c in outside:
                 g[c] = WATER if look(src, x, y) == 'water' else VOID
-            elif c in wall:
-                g[c] = WATER
+            elif c in wall or look(src, x, y) == 'water':
+                g[c] = WATER   # blocked, or pictured as water (native pools are ringed like floor and drawn as water)
             else:
                 g[c] = FLOOR   # includes closed gap cells that are not ring: the floor of exits
     return g
@@ -185,8 +185,11 @@ class Model:
         common one fits. Among the best, the one continuing the west or north neighbour's native patch wins, so
         neighbouring cells come from one coherent native patch wherever the layout allows."""
         want = grid[x, y]
-        if want == VOID and set(key(grid, x, y, WINDOWS[0])) == {VOID}:
+        near = set(key(grid, x, y, WINDOWS[0]))
+        if want == VOID and near == {VOID}:
             want = 'black'
+        elif want != WATER and WATER in near:
+            want = want + '~'   # beside water: shore pictures allowed
         common, cands, i = [], Counter(), 0
         for i, win in enumerate(WINDOWS):
             cands = self.pics[i].get(key(grid, x, y, win)) or Counter()
@@ -196,6 +199,9 @@ class Model:
                 break
         else:
             i = len(WINDOWS); cands = self.allowed_with_center(grid[x, y], want); common = list(cands)
+            if i and common:
+                sc = {c: self.score(c, grid, x, y) for c in common}; top = max(sc.values())
+                common = [c for c in common if sc[c] == top]
             if not common:
                 return None, i
         if i > 0:
@@ -236,7 +242,9 @@ class Model:
             k = self.looks[pic] = look(self.sources[pic[0]], pic[1], pic[2])
         if want == 'black':
             return k == 'black'
-        if pic in self.banned or (want != WATER and pic in self.shore):
+        wet = want.endswith('~') and want != WATER
+        want = want.rstrip('~') if wet else want
+        if pic in self.banned or (want != WATER and not wet and pic in self.shore):
             return False
         return k != 'glow' and ((k == 'water') == (want == WATER) or want == VOID and k == 'black')
 
@@ -266,7 +274,8 @@ def grid_from_mask(floor, water=(), W=None, H=None, ring=1, rock=()):
             elif c in water:
                 g[c] = WATER
             elif c in floor:
-                g[c] = FLOOR
+                # Native pools lie below the floor, behind a bank of raised cells: floor beside water is bank.
+                g[c] = RING if any((x + dx, y + dy) in water for dx in (-1, 0, 1) for dy in (-1, 0, 1)) else FLOOR
             elif any((x + dx, y + dy) in inside for dx in range(-ring, ring + 1) for dy in range(-ring, ring + 1)):
                 g[c] = RING
             else:
@@ -323,11 +332,15 @@ def repair(model, floor, water, W, H, ring=1, rock=(), fixed=(), passes=4):
     return floor, weak
 
 
-def synthesize(model, grid, W, H, seed=0):
-    """{(x, y): ((ref, sx, sy), window index)} pictures and {(x, y): shape row} collision for the ring."""
-    rng = random.Random(seed); pics, shapes = {}, {}
+def synthesize(model, grid, W, H, seed=0, pinned=None):
+    """{(x, y): ((ref, sx, sy), window index)} pictures and {(x, y): shape row} collision for the ring. `pinned`
+    {(x, y): (ref, sx, sy)} cells are native set-pieces copied as they are (their classes already in grid)."""
+    rng = random.Random(seed); pics, shapes = {}, {}; pinned = pinned or {}
     for y in range(H):
         for x in range(W):
+            if (x, y) in pinned:
+                pics[x, y] = (pinned[x, y], -1)
+                continue
             west = pics.get((x - 1, y), (None,))[0]; north = pics.get((x, y - 1), (None,))[0]
             pics[x, y] = model.picture(grid, x, y, rng, west, north)
             if grid[x, y] == RING:
@@ -438,7 +451,27 @@ def op_cavern(b, sec, rect, i, op, rng):
         if weak:
             b.warnings.append(f'section {sec["name"]}: cavern has {len(weak)} cells drawn from narrow matches')
     grid, _, _ = grid_from_mask(floor, water, w, h, op.get('ring', 1), rock)
-    pics, shapes = synthesize(m, grid, w, h, rng.randrange(1 << 30))
+    # Set-pieces: native rectangles copied whole (a lake, a doorway), classes and all, so the brush continues
+    # their walls and shores into the generated cave.
+    pinned = {}
+    for pin in op.get('pins', []):
+        ref = pin['from']; mapfab.need(ref in m.sources, f'section {sec["name"]}: pin source {ref} is not one of the cavern maps')
+        px, py, pw, ph = pin['rect']; ax, ay = pin['at']
+        keep_cells = None
+        if pin.get('only') == 'water':   # just the water and its shores, `margin` cells round it (default 1)
+            g0 = m.grids[ref]; mg = pin.get('margin', 1)
+            src0 = m.sources[ref]
+            wet = [(px + dx, py + dy) for dy in range(ph) for dx in range(pw)
+                   if g0.get((px + dx, py + dy)) == WATER or look(src0, px + dx, py + dy) == 'water']
+            keep_cells = {(x + i, y + j) for x, y in wet for i in range(-mg, mg + 1) for j in range(-mg, mg + 1)}
+        for dy in range(ph):
+            for dx in range(pw):
+                if (ref, px + dx, py + dy) in m.banned or keep_cells is not None and (px + dx, py + dy) not in keep_cells:
+                    continue
+                if 0 <= ax + dx < w and 0 <= ay + dy < h:
+                    pinned[ax + dx, ay + dy] = (ref, px + dx, py + dy)
+                    grid[ax + dx, ay + dy] = m.grids[ref][px + dx, py + dy]
+    pics, shapes = synthesize(m, grid, w, h, rng.randrange(1 << 30), pinned)
     missing = 0
     for (x, y), (pic, lvl) in pics.items():
         if (x, y) in keep:
@@ -454,7 +487,7 @@ def op_cavern(b, sec, rect, i, op, rng):
             # can mean something else in this map's character bases).
             # Black: native caves black out the void with an upper-layer overlay over plain ground. Every black cell
             # takes the sources' most common black cell (all layers) so no stray rim piece shows from under it.
-            if m.looks_right(pic, 'black'):
+            if lvl >= 0 and m.looks_right(pic, 'black'):
                 vref, vx, vy = m.void_cell()
                 vs = m.sources[vref]; c = b.tables.adopt(vs, vs.cell(li, vx, vy), li)
                 if li == 0:
@@ -464,7 +497,7 @@ def op_cavern(b, sec, rect, i, op, rng):
             b.m.layers[li][Y * b.m.W + X] = c
         k = Y * b.m.W + X
         p0, b0, z0 = b.m.layers[0][k]
-        if grid[x, y] == RING:
+        if grid[x, y] == RING and (x, y) in shapes:
             b.m.layers[0][k] = (p0, 0, b.tables.shape(shapes[x, y]))
         b.m.solid[k] = grid[x, y] != FLOOR
         b.m.owner[k] = (sec['name'], i, 'cavern')
