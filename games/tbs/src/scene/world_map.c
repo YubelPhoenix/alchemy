@@ -77,6 +77,7 @@
 /// off.
 
 #include "script_operands.h"
+#include "ashfall_naval_pilot.h"
 #include "version.h"
 #include "save_block.h"
 #include "heap.h"
@@ -851,6 +852,10 @@ static void WorldMap_UpdateAreaContacts(void) {
       continue;
     }
     actor->spriteStorageKind = 1;
+#if ASHFALL_NAVAL_PILOT
+    if (gSaveBlock.movementMode == NAVAL_PILOT_MODE)
+      continue;
+#endif
     if (gDebugMode != 0 && GameFlag_Get(FLAG_DEBUG_STEPS_OFF) != 0) {
       continue;
     }

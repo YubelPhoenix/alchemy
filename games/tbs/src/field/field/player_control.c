@@ -3,6 +3,11 @@
 // Part of field.c.
 
 #include "../field_internal.h"
+#include "ashfall_naval_pilot.h"
+#if ASHFALL_NAVAL_PILOT
+#include "sprite_ids.h"
+#include "scene_exits.h"
+#endif
 
 // What differs by edition. On the world map, L and R raise their
 // fixed events while held in the Japanese release, and once for each press
@@ -523,6 +528,129 @@ s32 Actor_UpdatePlayerControl(struct Actor *interpreter) {
   return 1;
 }
 
+#if ASHFALL_NAVAL_PILOT
+/* Fixed diagnostic dock, not a campaign route. Sample all 4-pixel hull
+ * cells in the candidate's 8-pixel radius, including the center. */
+static s32 NavalPilot_Clear(s32 x, s32 z, s32 sailing, s32 radius) {
+  struct WorldPosition p;
+  s32 dx, dz, value;
+  if (sailing && (x < NAVAL_PILOT_MIN_X * Q16_ONE ||
+                  x > NAVAL_PILOT_MAX_X * Q16_ONE ||
+                  z < NAVAL_PILOT_MIN_Z * Q16_ONE ||
+                  z > NAVAL_PILOT_MAX_Z * Q16_ONE))
+    return 0;
+  p.height = 0;
+  for (dz = -radius; dz <= radius; dz += 4) {
+    for (dx = -radius; dx <= radius; dx += 4) {
+      p.x = x + dx * Q16_ONE;
+      p.y = z + dz * Q16_ONE;
+      value = WorldMap_GetCollision(&p);
+      if (sailing ? !((value >= 1 && value <= 4) || value == 6)
+                  : !(value >= 5 && value <= 12))
+        return 0;
+    }
+  }
+  return 1;
+}
+
+static s32 NavalPilot_Near(struct Actor *actor, s32 x, s32 z, s32 tolerance) {
+  s32 dx = actor->x.fixed - x * Q16_ONE;
+  s32 dz = actor->z.fixed - z * Q16_ONE;
+  return dx >= -tolerance * Q16_ONE && dx <= tolerance * Q16_ONE &&
+         dz >= -tolerance * Q16_ONE && dz <= tolerance * Q16_ONE;
+}
+
+/* Allocate and fully initialize the replacement before releasing the old
+ * sprite. Never persist transient sprite addresses or change the party ID. */
+static s32 NavalPilot_ReplaceSprite(struct Actor *actor, s32 id) {
+  struct Sprite *next = Sprite_Create(id);
+  struct Sprite *old;
+  if (next == NULL)
+    return 0;
+  if (next->entries[0] == NULL) {
+    Sprite_Destroy(next);
+    return 0;
+  }
+  if (id == 0) {
+    if (Sprite_AddAnim(next, 23) <= 0) {
+      Sprite_Destroy(next);
+      return 0;
+    }
+    next->entries[1]->colorMode = SPRITE_COLOR_HIDDEN;
+    next->entries[1]->priority = 9;
+  } else {
+    next->flags = 0;
+  }
+  old = actor->sprite;
+  actor->sprite = next;
+  actor->radius = Resource_GetMetadataRecordFar(id)->boxY >> 1;
+  Sprite_Destroy(old);
+  Actor_SelectAnimation(actor, 1);
+  return 1;
+}
+
+/* First controllable hull proof: direct fixed-point movement, no acceleration,
+ * no alternate headings and no menus/save while afloat. The finished system
+ * will replace the snap transitions with native animations and persistence. */
+static s32 NavalPilot_Control(struct Actor *actor) {
+  /* Opposite directions must cancel exactly. Native trig rounds negative
+   * diagonals down by one fixed-point unit; that can put the hull on the
+   * wrong side of a 4-pixel collision boundary on the return to this dock. */
+  static const s32 step[8][2] = {
+      {81920, 0}, {57926, 57926}, {0, 81920}, {-57926, 57926},
+      {-81920, 0}, {-57926, -57926}, {0, -81920}, {57926, -57926}
+  };
+  struct FieldPosition target;
+  u16 heading;
+  s32 move = 0;
+  if (gSaveBlock.movementMode != NAVAL_PILOT_MODE) {
+    if (gSaveBlock.entrance != WORLD_MAP_FROM_KALAY_DOCKS_EAST ||
+        gSaveBlock.leaderActorId != 0 || gSaveBlock.movementMode != 0 ||
+        actor->spriteStorageKind != ACTOR_SPRITE_ONE ||
+        actor->sprite->entries[0] == NULL ||
+        actor->sprite->entries[0]->animationId != 0 ||
+        !(gKeysPressed & KEY_A) ||
+        !NavalPilot_Near(actor, NAVAL_PILOT_LAND_X, NAVAL_PILOT_LAND_Z, 2))
+      return 0;
+    if (NavalPilot_Clear(NAVAL_PILOT_WATER_X * Q16_ONE,
+                         NAVAL_PILOT_WATER_Z * Q16_ONE, 1, 8) &&
+        NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
+                         NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4) &&
+        NavalPilot_ReplaceSprite(actor, SPRITE_SHIP)) {
+      Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_WATER_X * Q16_ONE,
+                                     0, NAVAL_PILOT_WATER_Z * Q16_ONE);
+      gSaveBlock.movementMode = NAVAL_PILOT_MODE;
+    }
+    return 1;
+  }
+  if ((gKeysPressed & KEY_A) &&
+      NavalPilot_Near(actor, NAVAL_PILOT_WATER_X, NAVAL_PILOT_WATER_Z, 4) &&
+      NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
+                       NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4) &&
+      NavalPilot_ReplaceSprite(actor, 0)) {
+    Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_LAND_X * Q16_ONE,
+                                   0, NAVAL_PILOT_LAND_Z * Q16_ONE);
+    gSaveBlock.movementMode = 0;
+    return 1;
+  }
+  heading = gWorldMap_KeyHeadings[(gKeysHeld >> 4) & 15];
+  if (heading != 0xffff) {
+    target.x = actor->x.fixed;
+    target.y = 0;
+    target.z = actor->z.fixed;
+    target.x += step[heading >> 13][0];
+    target.z += step[heading >> 13][1];
+    actor->facing = heading;
+    if (NavalPilot_Clear(target.x, target.z, 1, 8)) {
+      Actor_SetPositionAndResetMotion(actor, target.x, 0, target.z);
+      move = 1;
+    }
+  }
+  Actor_SelectAnimation(actor, move ? 2 : 1);
+  return 1;
+}
+#endif
+
 /// SC_WORLD: moves the player on the world map by the direction pad, as
 /// SC_PLAYER does on the field, and turns the world map camera with the pad.
 /// Shallow water (WORLD_MAP_COLLISION_SHALLOW_WATER) leaves a ripple and a
@@ -561,6 +689,12 @@ s32 Actor_MoveOnWorldMap(struct Actor *interpreter) {
   struct Actor *ripple;
   struct Sprite *rippleSprite;
 
+#if ASHFALL_NAVAL_PILOT
+  if (NavalPilot_Control(actor)) {
+    actor->scriptCursor++;
+    return 1;
+  }
+#endif
   movementAnimation = 2;
   collision = 0;
 #if !TBS_PATCH_1

@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Opt-in experimental pilot: diagnostic start, ordinary keys, read-only bus.
+Never run as a natural campaign acceptance test. Supply the enabled ROM/ELF.
+"""
+import argparse
+import json
+from pathlib import Path
+import struct
+from ashfall_runner import Run
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in ('rom', 'elf', 'base-save', 'out'):
+        p.add_argument('--'+key, required=True, type=Path)
+    a = p.parse_args()
+    if a.out.exists():
+        p.error('new evidence directory required')
+    r = Run({'name':'naval-pilot', 'start':{'mode':'diagnostic',
+             'scene':'SceneId_WorldMap','entrance':21,'xz':[5352,2222],
+             'flags':['0x90a','0x93e']}}, a.rom, a.elf, Path('/tmp'), a.out,
+            a.base_save, 'headless')
+    r.make_save()
+    r.start_session(r.save)
+    records = []
+    ok = False
+    error = None
+
+    def state(label, shot=True):
+        g=r.g; sb=r.sym['gSaveBlock']
+        def ptr(addr):
+            v=int.from_bytes(g.read(addr,4),'little')
+            if not 0x02000000 <= v <= 0x02040000-0x70:
+                raise RuntimeError(f'invalid EWRAM pointer {v:#x}')
+            return v
+        fw=ptr(r.sym['gFieldWork']); actor=ptr(fw+0x14)
+        sprite=ptr(actor+0x50); anim=ptr(sprite+0x28)
+        x,y,z=struct.unpack('<iii',g.read(actor+8,12))
+        d=dict(label=label, mode=g.read(sb+0x1f2,1)[0],
+               sprite=int.from_bytes(g.read(anim,2),'little'),
+               x=x/65536,z=z/65536,y=y/65536,
+               scene=int.from_bytes(g.read(sb+0x1c0,2),'little'),
+               facing=int.from_bytes(g.read(actor+6,2),'little'),
+               menu_open=r.flag(0x106))
+        if d['scene']!=r.scene_id('SceneId_WorldMap'):
+            raise AssertionError('unexpected scene transition')
+        records.append(d)
+        if shot:r.s.shot(a.out/(label+'.png'))
+        return d
+
+    def press(key,n=6):
+        r.s.hold([key],n)
+        r.s.run(4)
+
+    def home_axis(key_pos,key_neg,axis,goal):
+        for _ in range(90):
+            err=goal-r.snap()[axis]
+            if abs(err)<=2:return
+            r.s.hold([key_pos if err>0 else key_neg],max(1,min(6,int(abs(err)/1.25))))
+            r.s.run(1)
+        raise AssertionError('failed home '+axis)
+
+    try:
+        r.boot();r.s.run(60)
+        initial=state('01-land');assert initial['mode']==0 and initial['sprite']==0
+        press('A');board=state('02-board');assert board['mode']==3 and board['sprite']==161 and abs(board['x']-5376)<1 and abs(board['z']-2222)<1
+        press('UP',24);north=state('03-north-block');assert north['mode']==3 and north['z']>=2220
+        press('DOWN',40);south=state('04-south');assert south['z']>north['z']+15 and south['mode']==3
+        press('LEFT',32);west=state('05-west');assert west['x']<south['x']-10
+        press('START');menu=state('06-menu-blocked');assert menu['mode']==3 and menu['x']==west['x'] and menu['z']==west['z'] and menu['menu_open']==0
+        press('A');away=state('07-away-landing-blocked');assert away['mode']==3
+        # Open water: short opposing cardinal and diagonal legs return to center.
+        for name,keys,opposite,sx,sz in [('east',['RIGHT'],['LEFT'],1,0),('south',['DOWN'],['UP'],0,1),('south-east',['DOWN','RIGHT'],['UP','LEFT'],1,1),('south-west',['DOWN','LEFT'],['UP','RIGHT'],-1,1)]:
+            x,z=r.snap()['x'],r.snap()['z']
+            r.s.hold(keys,4);r.s.run(1);m=state('direction-'+name,False)
+            if sx: assert (m['x']-x)*sx>1
+            else: assert abs(m['x']-x)<0.1
+            if sz: assert (m['z']-z)*sz>1
+            else: assert abs(m['z']-z)<0.1
+            r.s.hold(opposite,4);r.s.run(1);m=state('opposite-'+name,False)
+            assert abs(m['x']-x)<0.1 and abs(m['z']-z)<0.1
+        home_axis('RIGHT','LEFT','x',5376);home_axis('DOWN','UP','z',2222)
+        ret=state('08-return');assert abs(ret['x']-5376)<=4 and abs(ret['z']-2222)<=4
+        press('A');landed=state('09-landed');assert landed['mode']==0 and landed['sprite']==0 and abs(landed['x']-5352)<1 and abs(landed['z']-2222)<1
+        # Repeated transitions exercise allocation/release, not save persistence.
+        for i in range(3):
+            press('A');m=state(f'reboard-{i}',False);assert m['mode']==3 and m['sprite']==161
+            press('A');m=state(f'reland-{i}',False);assert m['mode']==0 and m['sprite']==0
+        press('LEFT',20);walk=state('10-walk');assert walk['mode']==0 and walk['x']<landed['x']-2
+        ok=True
+    except Exception as exc:
+        error=repr(exc)
+        print(error,flush=True)
+    finally:
+        result=dict(ok=ok,records=records,error=error,rom_sha256=r.rep['rom_sha256'],
+                    elf_sha256=r.rep['elf_sha256'],evidence='diagnostic patched starting save; ordinary key inputs; read-only bus')
+        (a.out/'report.json').write_text(json.dumps(result,indent=2)+'\n')
+        r.s.stop()
+    print(f'{len(records)} observations; passed={ok}')
+    return int(not ok)
+
+
+if __name__=='__main__': raise SystemExit(main())
