@@ -41,8 +41,10 @@ PIN2 = dict(**{'from': 'map_021'}, rect=[3, 14, 5, 5], at=[7, 22 + TOP])   # its
 PIN = dict(**{'from': 'map_021'}, rect=[3, 5, 26, 13], at=[7, 13 + TOP], only='water')
 # 1D north passage: a bank across the river (the bridge), then a short flooded cut (water HIGH) to the stairs.
 blob(26, 15, 5, 2.5, floor, seed=4)
-for i, (cx, cy) in enumerate([(27, 12), (28.5, 10), (27.5, 8)]):   # the passage winds, as native ones do
-    blob(cx, cy, 2.2, 1.8, floor, wob=.25, seed=20 + i)
+passage = set()
+for i, (cx, cy) in enumerate([(27, 12.5), (29, 10.5), (27, 8.5)]):   # the passage winds, as native ones do
+    blob(cx, cy, 2.0, 1.6, passage, wob=.2, seed=20 + i)
+floor |= passage
 blob(28, 4, 4, 2, floor, seed=5)
 # 1C sprout ledge, east (optional): the Growth vine climbs to it from the hall's east end; the chest.
 blob(44, 18, 3, 2.5, floor, seed=6)
@@ -54,6 +56,7 @@ floor -= water
 for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (44, 17)]:
     fixed.add(c); floor.add(c)
 water -= fixed
+fixed |= passage   # keep the winding: the repair pass would straighten it
 rows = []
 for y in range(-TOP, H - TOP):
     rows.append(''.join('#' if (x, y) in rock else '!' if (x, y) in fixed else '.' if (x, y) in floor else '~' if (x, y) in water else ' '

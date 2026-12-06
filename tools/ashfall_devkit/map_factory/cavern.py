@@ -647,6 +647,34 @@ class WallModel:
         (x0, x1), (y0, y1) = win
         return tuple(out.get((x + dx, y + dy), True) for dy in range(y0, y1 + 1) for dx in range(x0, x1 + 1))
 
+    def wid(self, ref, x, y):
+        """Identity of the piece at a source cell: outside, empty, or (map, layer-1 word)."""
+        o = self.out[ref]
+        if (x, y) not in o or o[x, y]:
+            return ('o',)
+        wd = self.src[ref].cell(1, x, y)[0] & 4095
+        return ('e',) if wd == EMPTY_WORDS.get(ref.split('~')[0], 2) else (ref, wd)
+
+    def learn_pairs(self):
+        """Which pieces Goma Cave puts side by side and one above the other."""
+        self.hp, self.vp = set(), set()
+        for ref, o in self.out.items():
+            for (x, y) in o:
+                a = self.wid(ref, x, y)
+                self.hp.add((a, self.wid(ref, x + 1, y))); self.vp.add((a, self.wid(ref, x, y + 1)))
+
+    def candidates(self, out, x, y, extra=1):
+        """Pieces that fit (x, y) at the widest window any piece fits and at the next `extra` narrower ones."""
+        got, first = [], None
+        for i, win in enumerate(WALL_WINDOWS):
+            c_ = self.pics[i].get(self.okey(out, x, y, win))
+            if c_:
+                first = i if first is None else first
+                got += [c for c in c_ if c not in self.banned]
+            if first is not None and i >= first + extra:
+                break
+        return got
+
     def piece(self, out, x, y, rng, west=None, north=None):
         """(ref, sx, sy) whose layer-1 word to draw at (x, y), and the window level it matched at."""
         k0 = self.okey(out, x, y, WALL_WINDOWS[0])
@@ -690,6 +718,12 @@ class WallModel:
 
 
 _WALL_MODELS = {}
+
+
+def wall_model(refs):
+    if refs not in _WALL_MODELS:
+        m = WallModel(refs); m.learn_pairs(); _WALL_MODELS[refs] = m
+    return _WALL_MODELS[refs]
 
 
 def outside_raster(wm, floor, water, pinned, w, h, forced_out=()):
@@ -806,9 +840,7 @@ def _components(fl):
 def op_cave_layers(b, sec, rect, i, op, rng):
     x0, y0, w, h = rect
     refs = tuple(op.get('maps') or ['map_021'])
-    if refs not in _WALL_MODELS:
-        _WALL_MODELS[refs] = WallModel(refs)
-    wm = _WALL_MODELS[refs]; ref = refs[0]; src = wm.src[ref]
+    wm = wall_model(refs); ref = refs[0]; src = wm.src[ref]
     rows = op.get('mask') or []
     floor = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '.!'}
     water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '~'}
@@ -852,7 +884,7 @@ def op_cave_layers(b, sec, rect, i, op, rng):
         floor -= forced_out
     out = outside_raster(wm, floor, water, pinned, w, h, forced_out)
     seed = rng.randrange(1 << 30); r2 = random.Random(seed)
-    choice = {}; weak = 0
+    choice = {}; weak = 0; levels = {}
     for y in range(h):
         for x in range(w):
             if (x, y) in pinned:
@@ -863,7 +895,68 @@ def op_cave_layers(b, sec, rect, i, op, rng):
             if north in pinned.values():
                 north = None
             choice[x, y], lvl = wm.piece(out, x, y, r2, west, north)
-            weak += lvl >= 3 and choice[x, y] not in ('empty', 'outside')
+            levels[x, y] = lvl
+    # Second pass: every wall piece is checked against all four neighbours, now that they are all known. Goma
+    # Cave only ever puts certain pieces side by side (a diagonal's two halves, a face's left and right ends);
+    # the piece kept is the one, among those that fit the layout, that makes the most of its four joins pairs
+    # the game itself uses, so a corner never stands without its partner.
+    def ident(c, x, y):
+        if c == 'outside':
+            return ('o',)
+        if c == 'empty':
+            return ('e',)
+        return wm.wid(c[0], c[1], c[2])
+
+    def joins(c, x, y):
+        me = ident(c, x, y); k = 0
+        for (dx, dy) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = choice.get((x + dx, y + dy))
+            if n is None:
+                continue
+            if (x + dx, y + dy) in pinned:
+                nid = wm.wid(n[0], n[1], n[2])
+            else:
+                nid = ident(n, x + dx, y + dy)
+            pair = (me, nid) if dx + dy > 0 else (nid, me)
+            k += pair in (wm.hp if dx else wm.vp)
+        return k
+
+    for _ in range(6):
+        changed = 0
+        for (x, y), lvl in sorted(levels.items(), key=lambda t: (t[0][1], t[0][0])):
+            c0 = choice[x, y]
+            if c0 in ('empty', 'outside') or (x, y) in pinned:
+                continue
+            if joins(c0, x, y) == 4:
+                continue
+            pool = set(wm.candidates(out, x, y))
+            for (dx, dy) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                n = choice.get((x + dx, y + dy))
+                if n and n not in ('empty', 'outside'):
+                    c = (n[0], n[1] - dx, n[2] - dy)
+                    if c in wm.out.get(c[0], {}) and not wm.out[c[0]][c[1], c[2]] and c not in wm.banned:
+                        pool.add(c)
+            if not pool:
+                continue
+            k0 = wm.okey(out, x, y, WALL_WINDOWS[0])
+
+            def score(c):
+                fit = sum(p == q for p, q in zip(wm.okey(wm.out[c[0]], c[1], c[2], WALL_WINDOWS[0]), k0))
+                return (joins(c, x, y) * 6 + fit - (6 if c in wm.darkish else 0), c not in wm.mirrors, c == c0)
+            best = max(sorted(pool), key=score)
+            if best != c0:
+                choice[x, y] = best; changed += 1
+        if not changed:
+            break
+    bad = []
+    for (x, y), c in choice.items():
+        if c in ('outside',) or (x, y) in pinned:
+            continue
+        if joins(c, x, y) < sum(1 for d in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + d[0], y + d[1]) in choice):
+            bad.append((x, y))
+    if bad:
+        b.warnings.append(f'section {sec["name"]}: cavern has {len(bad)} wall joins Goma Cave never makes, e.g. {bad[:8]}')
+    weak = sum(1 for c, l in levels.items() if l >= 3 and choice[c] not in ('empty', 'outside'))
     ow, ew = OUT_WORDS.get(ref, (219,))[0], EMPTY_WORDS.get(ref, 2)
     outside_cell = next(c for c in wm.out[ref] if wm.out[ref][c] and (src.cell(1, *c)[0] & 4095) == ow)
     empty_cell = next(c for c in wm.out[ref] if (src.cell(1, *c)[0] & 4095) == ew)
