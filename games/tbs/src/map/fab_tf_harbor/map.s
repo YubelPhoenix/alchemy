@@ -11,7 +11,7 @@ Field_FabTfHarbor:
 	map_offset Field_FabTfHarbor, .LField_FabTfHarbor_METATILES
 	map_offset Field_FabTfHarbor, .LField_FabTfHarbor_SHAPES
 	map_offset Field_FabTfHarbor, .LField_FabTfHarbor_GRID
-	map_offset Field_FabTfHarbor
+	map_offset Field_FabTfHarbor, .LField_FabTfHarbor_ANIMATION
 	map_offset Field_FabTfHarbor
 	map_offset Field_FabTfHarbor, .LField_FabTfHarbor_MARKERS
 .LField_FabTfHarbor_METATILES:
@@ -22,6 +22,9 @@ Field_FabTfHarbor:
 	.balign 4, 0
 .LField_FabTfHarbor_GRID:
 	.incbin "games/tbs/src/map/fab_tf_harbor/map.grid.lz"
+	.balign 4, 0
+.LField_FabTfHarbor_ANIMATION:
+	.incbin "games/tbs/src/map/fab_tf_harbor/tileset_anims.script.lz"
 	.balign 4, 0
 .LField_FabTfHarbor_MARKERS:
 	treasure_spots_end
