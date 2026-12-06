@@ -138,17 +138,17 @@
     },
     {
      "op": "place",
-     "prefab": "grate",
+     "prefab": "crack",
      "at": [
-      5,
-      33
+      4,
+      32
      ]
     },
     {
      "op": "place",
      "prefab": "crack",
      "at": [
-      7,
+      6,
       34
      ]
     },
@@ -164,15 +164,15 @@
      "op": "place",
      "prefab": "crack_b",
      "at": [
-      17,
-      30
+      20,
+      28
      ]
     },
     {
      "op": "place",
      "prefab": "grate",
      "at": [
-      17,
+      16,
       28
      ]
     },
@@ -212,8 +212,8 @@
      "op": "place",
      "prefab": "grate",
      "at": [
-      31,
-      22
+      28,
+      23
      ]
     },
     {
@@ -266,18 +266,18 @@
     },
     {
      "op": "place",
-     "prefab": "crack",
+     "prefab": "grate",
      "at": [
-      8,
-      14
+      12,
+      13
      ]
     },
     {
      "op": "place",
-     "prefab": "crack",
+     "prefab": "crack_b",
      "at": [
       11,
-      14
+      15
      ]
     },
     {
@@ -300,16 +300,16 @@
      "op": "place",
      "prefab": "crack_b",
      "at": [
-      35,
-      10
+      33,
+      13
      ]
     },
     {
      "op": "place",
-     "prefab": "crack",
+     "prefab": "grate",
      "at": [
       32,
-      12
+      13
      ]
     }
    ]
@@ -338,6 +338,7 @@
   "dungeon": "df_gaol",
   "floor": 2,
   "seed": 4,
+  "puzzle": null,
   "rooms": [
    {
     "rect": [

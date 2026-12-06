@@ -13,7 +13,7 @@
    ],
    "links": 5,
    "loops": 1,
-   "reachable_cells": 350,
+   "reachable_cells": 338,
    "warnings": []
   },
   {
@@ -34,6 +34,20 @@
   }
  ],
  "problems": [],
+ "puzzles": [
+  {
+   "floor": 1,
+   "kind": "pillar_plate",
+   "psynergy": "Move",
+   "pushes": 2,
+   "reachable_positions": 338,
+   "gate_blocks_way_down": true,
+   "way_down_after_solving": true,
+   "softlock_positions": 0,
+   "problems": [],
+   "reset": "leaving and re-entering puts an unsolved pillar back where it started (actor templates)"
+  }
+ ],
  "status": "passed",
  "evidence": "STATIC (collision model and room graph); native play is the runner scenario"
 }
