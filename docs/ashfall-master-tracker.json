@@ -1,5 +1,5 @@
 {
-  "checkpoint": 446,
+  "checkpoint": 447,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -590,10 +590,10 @@
       "id": "mogall",
       "group": "Mandatory campaign",
       "name": "Mogall Forest",
-      "last_known_pass": 383,
+      "last_known_pass": 447,
       "evidence_level": "diagnostic",
-      "known": "Sarah trail evidence relay; Kegare material; Pass383: fresh-victory stranded traveler, separate cloth record, branch splint/Herb/Ply alternatives, Sarah relay. Final native post-victory diagnostic verified branch examine and rescue completion flags; HP/PP unchanged. Not natural progression.",
-      "next": "New mandatory progression mechanics, natural route and encounter; verify fresh battle-to-rescue, both medical alternatives, blocked exit/reopening, departure, Sarah relay and save/reload naturally.",
+      "known": "Sarah trail evidence relay; Kegare material; Pass383: fresh-victory stranded traveler, separate cloth record, branch splint/Herb/Ply alternatives, Sarah relay. Final native post-victory diagnostic verified branch examine and rescue completion flags; HP/PP unchanged. Not natural progression. Pass447: treatment now arms a persistent escort, traveler waits at south path; pending record prevents departure, forward exit blocked until escort completes, legacy completed saves unaffected. Native post-victory diagnostics cover splint, combined cloth/escort, exit/reload and legacy departure; Herb/Ply/record ordering host-tested, not natural campaign.",
+      "next": "New mandatory progression mechanics, natural route and encounter; verify fresh battle-to-rescue, both medical alternatives, blocked exit/reopening, departure, Sarah relay and save/reload naturally. Pass447: verify fresh Killer Ape-to-escort natural route, Herb/Ply in native, backtracking and Sarah relay; maintain all earlier requirements.",
       "status": "open"
     },
     {
@@ -770,10 +770,10 @@
       "id": "dialogue",
       "group": "Presentation",
       "name": "Dialogue presentation",
-      "last_known_pass": 446,
+      "last_known_pass": 447,
       "evidence_level": "diagnostic",
-      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.; Pass375: 11 additive messages 12483–12493; 1295 covered messages/1586 pages, max width 27, zero violations; native conversation not tested.; Pass378: Full catalogue presentation inventory (12,494 entries; 7,619 measured plain messages). Corrected 14 width-limit messages by line reflow only, preserving exact words, pages, controls and 280 protected messages. 0 remaining measured plain policy-limit findings; 353 advisory messages remain; 1,521 special-control entries and native presentation need contextual review. Catalogue guard 6,321 rows and five exact overrides passed; compiled.; Pass385 four explicitly opened Yes/No prompts corrected to end_now (12227, 12421, 12432, 12451); eight new Mournhollow messages; 1341 covered messages, 1635 pages, zero layout violations; 6321 tracked rows and five exact overrides unchanged; compiled. Gaol report and new Mournhollow prompts observed natively; other three controls require native verification.; Pass386: 11606 and 12300 explicit Yes/No control corrected; Flood Guard wording now unambiguously asks whether to fight both; one new 12540 prompt. 1342 messages/1636 pages, zero covered layout violations. Native Flood Guard and Remnants menus observed; medicine prompt remains untested natively. Pass432: four append-only town consequences (12592–12595); native text visually reviewed, original branches and all 280 protected messages preserved.; Pass433: two appended caravan messages visually inspected, 7711 contracts and 280 protected messages pass.; Pass443: seven verified original dialogue replacements separately from three appended messages; three revised IDs rendered in native tests, four pending. Contextual revision required every pass.; Pass444: eight verified baseline vanilla replacements in Xian, two separate appended manifest callbacks. Four revised messages and both callbacks visually checked in native diagnostics; remaining four revisions pending. Preserve Pass443 unplayed revisions.; Pass445 seven genuine baseline vanilla replacements, six separately appended puzzle messages. Four Hsu/Feh branches visually checked; three Xian Mind Read revisions still unplayed. Previous unplayed revisions retained.; Pass446 seven original vanilla replacements; five appended relief responses. Three revised IDs 06723–06725 inspected natively, four pending. 280 protected messages preserved.",
-      "next": "Native font, pagination, portraits and voices across campaign; Parish hearing states and Mind Read; Veilrest conversations and reward; Kegare conditional aftermath; Altmiller full sequence.; review 353 advisory messages and special-control/voice/native presentation; no mass edits to approved wording. Continue contextual replacements, native checks for all remaining Pass443–445 unplayed revisions. Pass446 remaining 06727, 06728, 06737, 06738 require playback; preserve previous unplayed list.",
+      "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.; Pass375: 11 additive messages 12483–12493; 1295 covered messages/1586 pages, max width 27, zero violations; native conversation not tested.; Pass378: Full catalogue presentation inventory (12,494 entries; 7,619 measured plain messages). Corrected 14 width-limit messages by line reflow only, preserving exact words, pages, controls and 280 protected messages. 0 remaining measured plain policy-limit findings; 353 advisory messages remain; 1,521 special-control entries and native presentation need contextual review. Catalogue guard 6,321 rows and five exact overrides passed; compiled.; Pass385 four explicitly opened Yes/No prompts corrected to end_now (12227, 12421, 12432, 12451); eight new Mournhollow messages; 1341 covered messages, 1635 pages, zero layout violations; 6321 tracked rows and five exact overrides unchanged; compiled. Gaol report and new Mournhollow prompts observed natively; other three controls require native verification.; Pass386: 11606 and 12300 explicit Yes/No control corrected; Flood Guard wording now unambiguously asks whether to fight both; one new 12540 prompt. 1342 messages/1636 pages, zero covered layout violations. Native Flood Guard and Remnants menus observed; medicine prompt remains untested natively. Pass432: four append-only town consequences (12592–12595); native text visually reviewed, original branches and all 280 protected messages preserved.; Pass433: two appended caravan messages visually inspected, 7711 contracts and 280 protected messages pass.; Pass443: seven verified original dialogue replacements separately from three appended messages; three revised IDs rendered in native tests, four pending. Contextual revision required every pass.; Pass444: eight verified baseline vanilla replacements in Xian, two separate appended manifest callbacks. Four revised messages and both callbacks visually checked in native diagnostics; remaining four revisions pending. Preserve Pass443 unplayed revisions.; Pass445 seven genuine baseline vanilla replacements, six separately appended puzzle messages. Four Hsu/Feh branches visually checked; three Xian Mind Read revisions still unplayed. Previous unplayed revisions retained.; Pass446 seven original vanilla replacements; five appended relief responses. Three revised IDs 06723–06725 inspected natively, four pending. 280 protected messages preserved. Pass447: five genuine vanilla replacements, five appended escort lines; revised 06167–06169 native checked, 06122 and 06146 pending; 280 protected messages preserved.",
+      "next": "Native font, pagination, portraits and voices across campaign; Parish hearing states and Mind Read; Veilrest conversations and reward; Kegare conditional aftermath; Altmiller full sequence.; review 353 advisory messages and special-control/voice/native presentation; no mass edits to approved wording. Continue contextual replacements, native checks for all remaining Pass443–445 unplayed revisions. Pass446 remaining 06727, 06728, 06737, 06738 require playback; preserve previous unplayed list. Pass447 06122 and 06146 require native playback.",
       "status": "open"
     },
     {
@@ -1328,6 +1328,14 @@
       "pass": 446,
       "entries": [
         "veilrest",
+        "dialogue"
+      ],
+      "substantive": true
+    },
+    {
+      "pass": 447,
+      "entries": [
+        "mogall",
         "dialogue"
       ],
       "substantive": true

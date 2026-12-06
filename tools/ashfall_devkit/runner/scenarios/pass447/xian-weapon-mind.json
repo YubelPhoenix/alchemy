@@ -1,0 +1,59 @@
+{
+  "name": "xian-weapon-mind",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LacquerRoomsB",
+    "entrance": 6,
+    "xz": [
+      472,
+      576
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x895"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "press": "DOWN",
+      "hold": 0.2,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.18,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "shot": "second"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 12
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

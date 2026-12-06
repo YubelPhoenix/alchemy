@@ -1431,6 +1431,12 @@ static void MogallForest_UpdateRescue(void) {
     Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_STRANDED_TRAVELER, SPRITE_COLOR_NORMAL);
     MapGrid_SetMetatileBehaviorAt(0, PIXELS(168), PIXELS(456),
         GameFlag_Get(FLAG_WEYARD_MOGALL_SPLINT_FOUND) ? 0 : 56);
+  } else if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_PENDING)) {
+    // Wait just west of the existing clear return path, not on the exit.
+    Actor_SetPosition(ACTOR_THIRD_AREA_STRANDED_TRAVELER, PIXELS(120), PIXELS(472));
+    traveler->collisionFlags = ACTOR_NEAR_TALK | ACTOR_NEAR_PSYNERGY;
+    Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_STRANDED_TRAVELER, SPRITE_COLOR_NORMAL);
+    MapGrid_SetMetatileBehaviorAt(0, PIXELS(168), PIXELS(456), 0);
   } else {
     traveler->collisionFlags = ACTOR_NOT_TARGETED;
     Actor_ConfigureSpriteColor(ACTOR_THIRD_AREA_STRANDED_TRAVELER, SPRITE_COLOR_HIDDEN);
@@ -1446,12 +1452,41 @@ static void MogallForest_RescueSay(s32 message) {
 
 static void MogallForest_CompleteRescue(void) {
   MogallForest_RescueSay(MsgWeyardMogallRescueThanks);
+  MogallForest_RescueSay(MsgWeyardMogallEscortWait);
   GameFlag_Set(FLAG_WEYARD_MOGALL_RESCUE_DONE);
   GameFlag_Clear(FLAG_WEYARD_MOGALL_RESCUE_PENDING);
   Actor_SetSpeed(ACTOR_THIRD_AREA_STRANDED_TRAVELER, PIXELS(1), PIXELS(1)/2);
   Actor_WalkToAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 120, 472);
-  Actor_WalkToAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 136, 488);
+  GameFlag_Set(FLAG_WEYARD_MOGALL_ESCORT_PENDING);
   MogallForest_UpdateRescue();
+}
+
+// Treatment is not the same as safe departure. The traveler waits at the
+// clearing until the party checks the trail and sees him to the road.
+// Previously completed saves never acquire this new pending bit.
+static void MogallForest_EscortTraveler(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_PENDING)) return;
+  Event_Start();
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_PENDING)) {
+    MogallForest_RescueSay(MsgWeyardMogallEscortRecord);
+  } else {
+    MogallForest_RescueSay(MsgWeyardMogallEscortDepart);
+    Actor_SetSpeed(ACTOR_THIRD_AREA_STRANDED_TRAVELER, PIXELS(1), PIXELS(1)/2);
+    Actor_WalkToAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 136, 488);
+    GameFlag_Clear(FLAG_WEYARD_MOGALL_ESCORT_PENDING);
+    GameFlag_Set(FLAG_WEYARD_MOGALL_ESCORT_DONE);
+    MogallForest_UpdateRescue();
+  }
+  Event_End();
+}
+
+static void MogallForest_CheckEscort(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardMogallEscortExit);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 136, 472);
+  Event_End();
 }
 
 static void MogallForest_FindSplint(void) {
@@ -2251,6 +2286,12 @@ struct Trigger gMogallForestKillerApe_Triggers[] = {
      IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING), EVENT(MogallForest_PlyRescue)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_THIRD_AREA_STRANDED_TRAVELER,
      IF_FLAG_SET(FLAG_WEYARD_MOGALL_RESCUE_PENDING), MSGNO(MsgWeyardMogallRescueMind)},
+    {TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_ESCORT_PENDING),
+     EVENT(MogallForest_CheckEscort)},
+    {TRIGGER_TALK, ACTOR_THIRD_AREA_STRANDED_TRAVELER,
+     IF_FLAG_SET(FLAG_WEYARD_MOGALL_ESCORT_PENDING), EVENT(MogallForest_EscortTraveler)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_THIRD_AREA_STRANDED_TRAVELER,
+     IF_FLAG_SET(FLAG_WEYARD_MOGALL_ESCORT_PENDING), MSGNO(MsgWeyardMogallEscortMind)},
     {TRIGGER_EXIT, 13, CONDITION_ALWAYS, MOGALL_FOREST_KILLER_APE_TO_WORLD_MAP},
     {STEP_TRIGGER_WALKING, 20, CONDITION_ALWAYS,
      EVENT(MogallForest_ThirdArea_PushLog)},

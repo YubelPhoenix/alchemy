@@ -3273,3 +3273,7 @@
 /* GPT: optional ancient survey counterweight and inventory-safe claim. */
 #define FLAG_SURVEY_COUNTERWEIGHT_SET 0xb20
 #define FLAG_SURVEY_COUNTERWEIGHT_CLAIMED 0xb21
+
+/* GPT: Mogall treatment-to-safe-departure objective. */
+#define FLAG_WEYARD_MOGALL_ESCORT_PENDING 0xb22
+#define FLAG_WEYARD_MOGALL_ESCORT_DONE 0xb23
