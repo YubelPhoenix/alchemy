@@ -26,9 +26,18 @@ def walk(m, x, z, heading, pixels, step=2, layer=0, ground=None):
         g = ground_at(m, xq // Q, zq // Q, layer, g)
     return dict(final=(xq // Q, zq // Q), moved=moved, results=res, blocked_at=None, result='ok')
 
+MB_CLIMB = 253
+
+
 def edge(m, gx, gz, d, strict=True, layer=0):
-    """Can the actor walk from the centre of cell (gx,gz) one cell in cardinal direction d? strict: every step 'clear' (no slide)."""
+    """Can the actor walk from the centre of cell (gx,gz) one cell in cardinal direction d? strict: every step 'clear' (no slide).
+    Ladders: two climb cells (MB_CLIMB) one above the other connect their heights north-south, as the engine's climb
+    controller does (map_020's ladders); this is the only climbing modelled, and it is static evidence."""
     h, dx, dz = CARD[d]; x, z = gx * 16 + 8, gz * 16 + 8
+    if d in ('N', 'S'):
+        a, b = m.cell(gx, gz), m.cell(gx + dx, gz + dz)
+        if a and b and a['behavior'] == MB_CLIMB and b['behavior'] == MB_CLIMB:
+            return True
     w = walk(m, x, z, h, 16, step=2, layer=layer)
     if w['blocked_at'] is not None: return False
     if strict and any(r != 'clear' for r in w['results']): return False

@@ -47,6 +47,16 @@ Ops: `fill` {terrain, rect?} · `place` {prefab, at, door?, triggers?} · `tile`
 3x3 sample, corners and edges round a centre; pick one with `view` where a dirt plaza, pool or carpet has
 finished edges on all sides).
 
+Elevation (`specs/forge_demo/terrace_goma.json`, tests `test_elevation.py`): a section's `elevation` raises its ground;
+`terrace` {height, base?, side south|north|east|west, edge_y | edge_x, x0/x1 | y0/y1, cliff?, caps?, stairs?,
+treads?, ladders?} closes a raised section on any side, between `height` and a lower `base` (stack sections with
+rising bases for several levels). South faces draw the cliff prefab on the rows the drop shows; north faces are hidden
+in Golden Sun's view and only change collision; east/west faces draw the cliff prefab beside the edge. Stairs ramp
+(SLOPE_Y south/north, SLOPE_X east/west); `ladders` put a climb cell (253) on each side of the edge, upper at
+`height`, lower at `base`, as map_020 does, and the static reach model climbs between two ladder cells.
+`waterfall` {x, top, bottom, falls?, pool?, river?, river_rows?, channel?, crossings?} draws falling water down a face
+into its pool, all impassable except the listed crossings. Library `goma` (map_020) has the faces, ladder and water.
+
 ## Integration plan (see `specs/demo_plan.json`)
 
 `owner`: explicit collaboration flag-range owner (`gpt` or `claude`) when integrating a quest.

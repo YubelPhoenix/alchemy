@@ -36,6 +36,7 @@ import viewer, terrain  # noqa: E402
 
 MAPDIR = 'games/tbs/src/map'
 MB_WALL = 255
+MB_CLIMB = 253   # a ladder cell: the party climbs between heights instead of being stopped by the drop
 GRID = 128
 
 
@@ -402,7 +403,8 @@ def resolve_fill(primary):
 
 
 class Builder:
-    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace')
+    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace',
+           'waterfall')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
@@ -653,51 +655,150 @@ class Builder:
             if (x, y) in band:
                 self.m.solid[y * self.m.W + x] = True
 
-    def op_terrace(self, sec, rect, i, op, rng):
-        """The south edge of a raised section: `edge_y` is its last ground row (height `height`); the cliff prefab is
-        tiled across `x0..x1` on the screen rows that show the drop (its own rows, ending on edge_y), that last
-        ground row becomes wall (a retaining wall the party cannot step off), and at each `stairs` column the stairs
-        prefab is drawn instead and the ground ramps down over the last rows (slopes falling southward, as
-        Kalay's stairs do) to the ground below at height 0."""
-        H = op['height']; ey = op['edge_y']; cliff = op['cliff']; st = op.get('stairs_prefab', 'stairs')
-        cw, ch = self.lib.prefabs[cliff]['rect'][2:]; sw, sh = self.lib.prefabs[st]['rect'][2:]
-        x0, x1 = op.get('x0', 0), op.get('x1', self.m.W)
-        stair_cols = set()
-        for sx in op.get('stairs', []):
-            stair_cols |= set(range(sx, sx + sw))
-
-        def pictures(name, px, py, keep_cols=None):
-            s, cells = self.lib.prefab_cells(name)
-            for dx, dy, li, c in cells:
-                x, y = px + dx, py + dy
-                if not self.m.inside(x, y) or (keep_cols is not None and x not in keep_cols):
-                    continue
-                cc = self.tables.adopt(s, c, li); _, b0, z0 = self.m.layers[li][y * self.m.W + x]
-                self.m.layers[li][y * self.m.W + x] = (cc[0], b0, z0) if li == 0 else cc
-                if li == 0:
-                    self.m.owner[y * self.m.W + x] = (sec['name'], i, name)
-        top = ey - ch + 1
-        for x in range(x0, x1, cw):
-            pictures(cliff, x, top, keep_cols={c for c in range(x, x + cw) if c not in stair_cols and x0 <= c < x1})
-        for x in range(x0, x1):
-            if x in stair_cols:
+    def _pictures(self, sec, i, name, px, py, keep_cols=None, keep_rows=None):
+        """Stamp a prefab's pictures only (collision is the caller's), at screen cell (px, py)."""
+        s, cells = self.lib.prefab_cells(name)
+        for dx, dy, li, c in cells:
+            x, y = px + dx, py + dy
+            if not self.m.inside(x, y) or (keep_cols is not None and x not in keep_cols) \
+                    or (keep_rows is not None and y not in keep_rows):
                 continue
-            k = ey * self.m.W + x; p, _, z = self.m.layers[0][k]
-            self.m.layers[0][k] = (p, MB_WALL, z); self.m.solid[k] = True
+            cc = self.tables.adopt(s, c, li); _, b0, z0 = self.m.layers[li][y * self.m.W + x]
+            self.m.layers[li][y * self.m.W + x] = (cc[0], b0, z0) if li == 0 else cc
+            if li == 0:
+                self.m.owner[y * self.m.W + x] = (sec['name'], i, name)
+
+    def _collide(self, x, y, behavior=None, shape=None, solid=None, reserved=None):
+        if not self.m.inside(x, y):
+            return
+        k = y * self.m.W + x; p, b, z = self.m.layers[0][k]
+        self.m.layers[0][k] = (p, b if behavior is None else behavior, z if shape is None else shape)
+        if solid is not None:
+            self.m.solid[k] = solid
+        if reserved is not None:
+            self.m.reserved[k] = reserved
+
+    def op_terrace(self, sec, rect, i, op, rng):
+        """An edge of a raised section, on any side, between ground at `height` and lower ground at `base` (default 0;
+        several terraces with rising bases make several levels).
+
+        side "south" (default): `edge_y` is the raised section's last ground row; the cliff prefab is tiled across
+        x0..x1 on the screen rows that show the drop, the edge row becomes a retaining wall, and at each `stairs`
+        column the stairs prefab is drawn and the ground ramps down southward over `ramp_rows` rows (as Kalay's
+        stairs do). `caps` {"west": prefab, "east": prefab} closes the face's ends.
+        side "north": `edge_y` is the raised section's first row; the face is hidden behind the ground in Golden
+        Sun's view, so only collision changes (wall row, stairs ramp rising southward from the lower ground north).
+        side "east" / "west": `edge_x` is the raised section's last / first column over rows y0..y1; a wall column,
+        stairs ramping along x (SLOPE_X), and the cliff prefab, when given, drawn on the column outside the edge for
+        the screen rows the side shows.
+        `ladders` (columns for south/north, rows for east/west) place climb cells across the edge, the upper cell
+        at `height` and the lower at `base`, as map_020's ladders do, and draw `ladder_prefab` (default "ladder")."""
+        H = op['height']; base = op.get('base', 0); side = op.get('side', 'south')
+        need(side in ('south', 'north', 'east', 'west'), f'{sec["name"]} op {i}: terrace side must be south, north, east or west')
+        need(H > base >= 0, f'{sec["name"]} op {i}: terrace height must stand above its base')
+        cliff = op.get('cliff'); st = op.get('stairs_prefab', 'stairs'); lad = op.get('ladder_prefab', 'ladder')
         n = op.get('ramp_rows', 2)
-        treads = op.get('treads') or list(range(sw))           # stair columns that ramp (the rest are its side walls)
-        for sx in op.get('stairs', []):
-            pictures(st, sx, ey - sh + 1)
-            for x in range(sx, sx + sw):
-                if x - sx not in treads:
-                    k = ey * self.m.W + x; p, _, z = self.m.layers[0][k]; self.m.layers[0][k] = (p, MB_WALL, z); self.m.solid[k] = True
-            for k in range(n):                       # row ey-n+1 .. ey: heights fall H .. 0 southward
-                hi, lo = H * (n - k) // n, H * (n - k - 1) // n
-                z = self.tables.shape((2, hi, lo, 0))
-                for x in [sx + c for c in treads]:
-                    if self.m.inside(x, ey - n + 1 + k):
-                        kk = (ey - n + 1 + k) * self.m.W + x; p, _, _ = self.m.layers[0][kk]
-                        self.m.layers[0][kk] = (p, 0, z); self.m.solid[kk] = False; self.m.reserved[kk] = True
+        if side in ('south', 'north'):
+            ey = op['edge_y']; x0, x1 = op.get('x0', 0), op.get('x1', self.m.W)
+            sw = self.lib.prefabs[st]['rect'][2] if op.get('stairs') else 0
+            stair_cols = {c for sx in op.get('stairs', []) for c in range(sx, sx + sw)}
+            ladder_cols = set(op.get('ladders', []))
+            # The face shows on the screen rows between the raised row's picture (ey - H/2) and the lower ground's
+            # (ey + 1 - base/2): rows ey - H/2 + 1 .. ey - base/2. With base 0 that is the prefab's own rows ending
+            # on edge_y, as before; a taller drop repeats the prefab upward.
+            face_top, face_bottom = ey - H // 2 + 1, ey - base // 2
+            if side == 'south' and cliff:
+                cw, ch = self.lib.prefabs[cliff]['rect'][2:]
+                rows = set(range(min(face_top, face_bottom - ch + 1), face_bottom + 1))
+                for y in range(face_bottom - ch + 1, min(rows) - ch, -ch):
+                    for x in range(x0, x1, cw):
+                        self._pictures(sec, i, cliff, x, y, keep_rows=rows,
+                                       keep_cols={c for c in range(x, x + cw) if c not in stair_cols and x0 <= c < x1})
+                for end, cx in (('west', x0), ('east', x1)):
+                    cap = (op.get('caps') or {}).get(end)
+                    if cap:
+                        capw, caph = self.lib.prefabs[cap]['rect'][2:]
+                        self._pictures(sec, i, cap, cx - capw if end == 'west' else cx, face_bottom - caph + 1)
+            for x in range(x0, x1):
+                if x not in stair_cols and x not in ladder_cols:
+                    self._collide(x, ey, behavior=MB_WALL, solid=True)
+            treads = op.get('treads') or list(range(sw))
+            for sx in op.get('stairs', []):
+                if side == 'south':
+                    sh = self.lib.prefabs[st]['rect'][3]
+                    self._pictures(sec, i, st, sx, face_bottom - sh + 1)
+                for x in range(sx, sx + sw):
+                    if x - sx not in treads:
+                        self._collide(x, ey, behavior=MB_WALL, solid=True)
+                for k in range(n):
+                    if side == 'south':       # rows ey-n+1 .. ey fall H .. base southward
+                        y = ey - n + 1 + k
+                        hi, lo = base + (H - base) * (n - k) // n, base + (H - base) * (n - k - 1) // n
+                    else:                     # rows ey .. ey+n-1 rise from base (north) to H southward
+                        y = ey + k
+                        hi, lo = base + (H - base) * k // n, base + (H - base) * (k + 1) // n
+                    z = self.tables.shape((2, hi, lo, 0))
+                    for x in [sx + c for c in treads]:
+                        self._collide(x, y, behavior=0, shape=z, solid=False, reserved=True)
+            outside = ey + 1 if side == 'south' else ey - 1
+            for x in ladder_cols:
+                self._collide(x, ey, behavior=MB_CLIMB, shape=self.tables.shape((0, H, 0, 0)), solid=False, reserved=True)
+                self._collide(x, outside, behavior=MB_CLIMB, shape=self.tables.shape((0, base, 0, 0)), solid=False, reserved=True)
+                if side == 'south' and lad in self.lib.prefabs:
+                    self._pictures(sec, i, lad, x, face_top)       # from the top of the face onto the lower ground
+        else:
+            ex = op['edge_x']; y0, y1 = op.get('y0', 0), op.get('y1', self.m.H)
+            out = ex + 1 if side == 'east' else ex - 1
+            stair_rows = {r for sy in op.get('stairs', []) for r in range(sy, sy + op.get('stairs_width', 2))}
+            ladder_rows = set(op.get('ladders', []))
+            for y in range(y0, y1):
+                if y not in stair_rows and y not in ladder_rows:
+                    self._collide(ex, y, behavior=MB_WALL, solid=True)
+            if cliff:
+                # The side shows from the raised top row's picture (y0 - H/2) down to where the lower ground's
+                # picture of the last row begins (y1 - base/2).
+                cw, ch = self.lib.prefabs[cliff]['rect'][2:]
+                cx = out if side == 'east' else out - cw + 1
+                rows = set(range(y0 - H // 2, y1 - base // 2))
+                for y in range(y0 - H // 2, y1 - base // 2, ch):
+                    self._pictures(sec, i, cliff, cx, y, keep_rows=rows)
+            for sy in op.get('stairs', []):
+                for y in range(sy, sy + op.get('stairs_width', 2)):
+                    for k in range(n):     # columns from the edge outward fall H .. base
+                        x = ex + k if side == 'east' else ex - k
+                        hi, lo = base + (H - base) * (n - k) // n, base + (H - base) * (n - k - 1) // n
+                        a, b = (hi, lo) if side == 'east' else (lo, hi)    # SLOPE_X lerps west -> east
+                        self._collide(x, y, behavior=0, shape=self.tables.shape((1, a, b, 0)), solid=False, reserved=True)
+            for y in ladder_rows:
+                self._collide(ex, y, behavior=MB_CLIMB, shape=self.tables.shape((0, H, 0, 0)), solid=False, reserved=True)
+                self._collide(out, y, behavior=MB_CLIMB, shape=self.tables.shape((0, base, 0, 0)), solid=False, reserved=True)
+
+    def op_waterfall(self, sec, rect, i, op, rng):
+        """Falling water down a face: `falls` (default "falls") tiled at column x over screen rows top..bottom-1,
+        `pool` (default "falls_pool") centred under it at row bottom, and optional `river` rows below. All of it is
+        impassable at ground level (the party walks beside the falls and crosses the river only where a bridge or
+        stepping stones are placed). `channel` [x, y, w, h] walls the water above the drop on the raised ground."""
+        fall = op.get('falls', 'falls'); pool = op.get('pool', 'falls_pool'); river = op.get('river', 'pool')
+        x, top, bottom = op['x'], op['top'], op['bottom']
+        fw, fh = self.lib.prefabs[fall]['rect'][2:]
+        need(bottom > top, f'{sec["name"]} op {i}: waterfall bottom must be below its top')
+        for y in range(top, bottom, fh):
+            self._pictures(sec, i, fall, x, y, keep_rows=set(range(top, bottom)))
+        pw, ph = self.lib.prefabs[pool]['rect'][2:]
+        px = x - (pw - fw) // 2
+        self._pictures(sec, i, pool, px, bottom)
+        rw, rh = self.lib.prefabs[river]['rect'][2:]
+        for k in range(op.get('river_rows', 0) // rh):
+            self._pictures(sec, i, river, px, bottom + ph + k * rh)
+        cells = [(cx, cy) for cy in range(top, bottom) for cx in range(x, x + fw)]
+        cells += [(cx, cy) for cy in range(bottom, bottom + ph + op.get('river_rows', 0)) for cx in range(px, px + pw)]
+        if op.get('channel'):
+            cx0, cy0, cw, ch = op['channel']
+            cells += [(cx, cy) for cy in range(cy0, cy0 + ch) for cx in range(cx0, cx0 + cw)]
+        crossings = {tuple(c) for c in op.get('crossings', [])}
+        for cx, cy in cells:
+            if (cx, cy) not in crossings:
+                self._collide(cx, cy, behavior=MB_WALL, solid=True, reserved=True)
 
     def op_clear(self, sec, rect, i, op, rng):
         x0, y0, w, h = op['rect']
