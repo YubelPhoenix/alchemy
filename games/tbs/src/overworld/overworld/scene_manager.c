@@ -5,7 +5,8 @@
 #include "../overworld_internal.h"
 #include "world_state.h"
 #include "ashfall_naval_pilot.h"
-#if ASHFALL_NAVAL_PILOT
+#include "ashfall_extended_world.h"
+#if ASHFALL_NAVAL_PILOT || ASHFALL_EXTENDED_WORLD
 #include "scene_exits.h"
 #endif
 
@@ -41,6 +42,10 @@ s32 SceneManager_Run(s32 entrance) {
   s32 mode;
   s32 result = 0;
   s32 code;
+#if ASHFALL_EXTENDED_WORLD
+  s32 skipWorldSnapshot = 0;
+  s32 i;
+#endif
 #if ASHFALL_NAVAL_PILOT
   s32 restoreNaval = 0;
 #endif
@@ -96,12 +101,46 @@ s32 SceneManager_Run(s32 entrance) {
     }
   }
 #endif
+#if ASHFALL_EXTENDED_WORLD
+  /* Coordinate-only recovery for ordinary walking saves. Scripted entrances,
+   * airborne actors and future ship ownership need separate recovery policy.
+   * For invalid save coordinates use the last ordinary entrance, not a clamp
+   * into arbitrary ocean. A bad party snapshot alone uses the saved position. */
+  if (mode == ACTOR_SYSTEM_WORLD_MAP &&
+      GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
+      gSaveBlock.movementMode == LEADER_MOVEMENT_WALK &&
+      ((gSaveBlock.entrance >= WORLD_MAP_FROM_VAULT_SOUTH &&
+        gSaveBlock.entrance <= WORLD_MAP_FROM_VENUS_LIGHTHOUSE_ENTRY_WEST &&
+        gSaveBlock.entrance != WORLD_MAP_FROM_GATEWAY_CAVE &&
+        gSaveBlock.entrance != WORLD_MAP_FROM_WEST_LUNPA_CAVE) ||
+       (gSaveBlock.entrance >= WORLD_MAP_FROM_ALDERWATCH &&
+        gSaveBlock.entrance <= WORLD_MAP_FROM_MOURNHOLLOW))) {
+    if (!Ashfall_ExtendedPositionInBounds(gSaveBlock.x, gSaveBlock.z)) {
+      GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
+      skipWorldSnapshot = 1;
+    } else {
+      for (i = 0; i < ACTOR_SNAPSHOT_CAPACITY; i++) {
+        if (gActorSnapshot.slots[i] == ACTOR_SNAPSHOT_EMPTY)
+          break;
+        if (gActorSnapshot.slots[i] < 8 &&
+            !Ashfall_ExtendedPositionInBounds(gActorSnapshot.actors[i].x.fixed,
+                                             gActorSnapshot.actors[i].z.fixed)) {
+          skipWorldSnapshot = 1;
+          break;
+        }
+      }
+    }
+  }
+#endif
   Scene_ApplyEntrance();
   Actor_ResetForLeader((struct ActorTemplate *)gOverlayArea.actorTemplates());
 #if ASHFALL_NAVAL_PILOT
   if (restoreNaval == 1)
     gSaveBlock.movementMode = NAVAL_PILOT_MODE;
   if (!restoreNaval)
+#endif
+#if ASHFALL_EXTENDED_WORLD
+  if (!skipWorldSnapshot)
 #endif
   if (GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) != 0)
     Actor_Restore();

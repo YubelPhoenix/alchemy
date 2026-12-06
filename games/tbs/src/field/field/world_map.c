@@ -310,6 +310,13 @@ void WorldMap_SetWindowCellTile(s32 x, s32 y, s32 px, s32 py) {
   y >>= 4;
   px >>= 3;
   py >>= 3;
+#if ASHFALL_EXTENDED_WORLD
+  /* Legacy story swaps address only the original mutable 16x16 table.
+   * Never alias a new quarter back onto an original story location. */
+  if (px < 0 || py < 0 || px >= 32 || py >= 32 ||
+      x < 0 || x >= 16 || y < 0 || y >= 20)
+    return;
+#endif
   tileId = (y << 4) + x;
   perspective->tileIds[(((py / 2) & 15) << 4) + ((px / 2) & 15)] = tileId;
 
