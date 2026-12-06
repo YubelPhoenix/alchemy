@@ -6,11 +6,11 @@
       "id": "aja",
       "name": "Aja",
       "tracker": "aja",
-      "canon_heading": null,
-      "canon_gap": "Not described in docs/ashfall-current-canon.md section 2; needs an author-approved entry (Pass 456 audit).",
+      "canon_heading": "### Aja",
       "protected": [
         "Majesty of Ruin V21 battle theme (approved)"
-      ]
+      ],
+      "approved_change": "Author canon entry 2026-12-06 (Masanari transported to Weyard through the convergence of worlds; calculated conquest)."
     },
     {
       "id": "ash-jenna",
@@ -18,8 +18,9 @@
       "tracker": "ash-jenna",
       "canon_heading": "### Ash Jenna",
       "protected": [
-        "stays in Vale (author decision)"
-      ]
+        "Vale is exclusively her optional superboss battle location, not a restriction on narrative appearances (author decision 2026-12-06)"
+      ],
+      "approved_change": "Clarified 2026-12-06: Vale holds only her superboss battle."
     },
     {
       "id": "mystery",
@@ -178,15 +179,18 @@
   },
   "approved_decisions": [
     "Heart and ??? battle themes approved; Sovereign retired (tracker: music)",
-    "Ash Jenna stays in Vale; ??? belongs at the Venus Lighthouse exterior; the miner is retired (canon section 6)",
+    "Ash Jenna's optional superboss battle is in Vale (not a restriction on her narrative appearances, author 2026-12-06); ??? belongs at the Venus Lighthouse exterior; the miner is retired (canon section 6)",
     "Umbral Rift must represent converging worlds, not a conventional dark dungeon (user direction, Pass 448)",
-    "Aqueduct design rejected by the user (Pass 376); the Pass 372 player-first proposal awaits a decision",
+    "Sunken Aqueduct approved for a substantial architectural redesign (author 2026-12-06): multiple northern water sources, animated waterfalls, coherent stone channels, interconnected reservoirs, water-level puzzles, a regulator chamber and a lower cistern; every room serves an architectural or gameplay purpose; no barren rooms or awkward exposed pipes. Supersedes the Pass 376 rejection.",
     "Observatory, Hollow Roots and Forbidden Sanctum are reserved for genuine Claude recovery (handoffs Pass 445-448)",
     "Every pass: genuine vanilla dialogue replacements recorded separately from additions",
     "No main merge without explicit authorization",
     "Buried Observatory: Suhalla Desert near Heart's battle site; its records name the Apollo Lens and hint at recent use, no full explanation (author, 2026-12-06)",
     "Hollow Roots: beneath Kolima Forest after the curse is lifted; a light trace of Aja's timber campaign, no new Aja scene (author, 2026-12-06)",
-    "Forbidden Sanctum: beyond the Umbral Rift's optional Ritual room; never reveals ???'s identity (author, 2026-12-06)"
+    "Forbidden Sanctum: beyond the Umbral Rift's optional Ritual room; never reveals ???'s identity (author, 2026-12-06)",
+    "Heart betrayed the High Empyror alongside Spade during Dark Dawn; recovered with severe facial disfigurement and a missing horn; ??? meant to execute her and spared her only for her usefulness; her fear reflects a credible threat; ??? is one of the most powerful individuals in Ashfall (author 2026-12-06).",
+    "Aja: following her failure in Yatagarasu, Masanari was transported to Weyard through the convergence of worlds; she intends to conquer Weyard without repeating her mistakes (author 2026-12-06).",
+    "Hollow Roots integration continues with the existing reserved combat formations; GPT handles consolidated native testing; the original map editor has been recovered (author 2026-12-06)."
   ],
   "retired_terms": [
     "Tideglass",

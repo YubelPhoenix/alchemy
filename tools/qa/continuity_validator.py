@@ -18,7 +18,7 @@ already refuses):
   heart-isaac Heart blames Isaac for her disfigurement (canon: her hatred concerns Matthew)
   sarah-kin   Sarah's family relationship to Sheba is asserted (canon: never asserted)
   alex        Alex physically appears in Sol Sanctum or Mercury Lighthouse Aerie (retired)
-  ashjenna-vale  Ash Jenna appears outside Vale while canon says she stays in Vale (needs author clarification)
+  (ashjenna-vale retired 2026-12-06: Vale holds only her optional superboss battle, not a limit on her appearances)
   vanilla-mix a scene mixes rewritten Ashfall dialogue with untouched vanilla lines (tone review)
   gap         an original character is absent for many consecutive mandatory segments
   unread      a character consequence flag is set and never read again (development that never carries forward)
@@ -206,11 +206,8 @@ def analyse():
             find('alex', name, 'sol' if name.startswith('sol') else 'mercury',
                  f'{name} places SPRITE_ALEX: canon retires Alex appearing in Sol Sanctum and Mercury Aerie (check it is not the '
                  f'retired cameo)')
-    vale_ok = {s for s in scenes if s.startswith('vale')}
-    away = [e['scene'] for e in timeline.get('ash-jenna', []) if e['sprite'] and e['scene'] not in vale_ok]
-    if away:
-        find('ashjenna-vale', 'sprites', 'ash-jenna', f'Ash Jenna\'s sprite is placed outside Vale in {", ".join(away[:8])}; '
-                                                     f'canon section 6 says she stays in Vale: author clarification needed')
+    # (Ash Jenna outside Vale is no longer a finding: the author decided, 2026-12-06, that Vale is only where her
+    # optional superboss battle is.)
     # Mixed tone: rewritten and untouched vanilla dialogue in one scene.
     for name, s in scenes.items():
         msgs = [m for m in s['messages'] if m in po and m in vanilla]
