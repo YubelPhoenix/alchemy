@@ -1058,7 +1058,7 @@
   {
    "walk_to": [
     264,
-    40
+    104
    ],
    "map": "fab_df_gaol_f1",
    "avoid": [
@@ -1073,6 +1073,10 @@
     [
      232,
      184
+    ],
+    [
+     264,
+     184
     ]
    ],
    "tol": 4,
@@ -1080,14 +1084,14 @@
   },
   {
    "press": "UP",
-   "hold": 0.8,
+   "hold": 2.7,
    "wait": 2.5
   },
   {
    "expect": {
     "scene": "SceneId_NorthroadDfGaolF2"
    },
-   "label": "the way down leads to the lower floor"
+   "label": "the way down (through the opened bars) leads to the lower floor"
   },
   {
    "shot": "dungeon-f2-arrival"
@@ -1180,6 +1184,11 @@
    "remember_coins": true
   },
   {
+   "press": "DOWN",
+   "hold": 1.8,
+   "wait": 1.0
+  },
+  {
    "walk_to": [
     680,
     488
@@ -1257,7 +1266,7 @@
   {
    "walk_to": [
     264,
-    40
+    104
    ],
    "map": "fab_df_gaol_f1",
    "avoid": [
@@ -1283,7 +1292,7 @@
   },
   {
    "press": "UP",
-   "hold": 0.8,
+   "hold": 2.7,
    "wait": 2.5
   },
   {

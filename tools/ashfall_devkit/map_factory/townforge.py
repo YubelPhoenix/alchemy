@@ -470,9 +470,18 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
         steps += [dict(expect=dict(flags={fl['gate_open']: 1}, dialogue='closed'),
                        label='Move: the stone pillar on the plate opens the bars (native cast, generated event)'),
                   dict(shot='puzzle-solved')]
-    steps += [dict(walk_to=[px(down['x']), px(down['y'])], map=f'fab_{f1["id"]}', avoid=fl_npcs[f'fab_{f1["id"]}'], tol=4, budget=150),
-              dict(press='UP', hold=0.8, wait=2.5),
-              dict(expect=dict(scene=f'SceneId_{n2}'), label='the way down leads to the lower floor'), dict(shot='dungeon-f2-arrival')]
+    def to_way_down(avoid):
+        # The route planner reads the map on disk, where the puzzle's bars are shut: walk to the cell below the
+        # gate, then on up the corridor by hand (the game has opened it) to the exit at the map's north edge.
+        if not pz:
+            return [dict(walk_to=[px(down['x']), px(down['y'])], map=f'fab_{f1["id"]}', avoid=avoid, tol=4, budget=150),
+                    dict(press='UP', hold=0.8, wait=2.5)]
+        gx, gy = pz['gate'][0], pz['gate'][1]
+        return [dict(walk_to=[px(gx), px(gy + 1)], map=f'fab_{f1["id"]}', avoid=avoid, tol=4, budget=150),
+                dict(press='UP', hold=round(0.3 * (gy + 2) + 0.6, 1), wait=2.5)]
+    steps += to_way_down(fl_npcs[f'fab_{f1["id"]}'] + ([[px(pz['target'][0]), px(pz['target'][1])]] if pz else []))
+    steps += [dict(expect=dict(scene=f'SceneId_{n2}'), label='the way down (through the opened bars) leads to the lower floor'),
+              dict(shot='dungeon-f2-arrival')]
     steps += talk(f'fab_{f2["id"]}', warden, 'warden', battle=True)
     steps += [dict(fight=dict(ending='victory')), dict(free=True, max=20),
               dict(expect=dict(scene=f'SceneId_{n2}', flags={fl['warden_won']: 1}), label='the warden is beaten (exact return)'),
@@ -482,6 +491,8 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
               dict(press='DOWN', hold=0.8, wait=2.5),
               dict(expect=dict(scene=f'SceneId_{n1}', near=[px(down['x']), px(down['y']), 16]), label='back up the stairs to the first floor'),
               dict(remember_coins=True)]
+    if pz:                                     # back down the corridor through the opened bars, by hand (as above)
+        steps += [dict(press='DOWN', hold=round(0.3 * (pz['gate'][1] - down['y'] + 2) + 0.3, 1), wait=1.0)]
     steps += talk(f'fab_{f1["id"]}', keeper, 'keeper-reward')
     steps += [dict(expect=dict(flags={fl['rewarded']: 1}, coins_delta=120, dialogue='closed'), label='the keeper pays the reward once'),
               dict(native_save=dict(flags=[fl['rewarded'], fl['warden_won'], fl['has_key']])), dict(reload=True),
@@ -489,8 +500,8 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
                    label='after a native save and power cycle the quest stays done and paid once'),
               dict(shot='after-reload')]
     if pz:
-        steps += [dict(walk_to=[px(down['x']), px(down['y'])], map=f'fab_{f1["id"]}', avoid=fl_npcs[f'fab_{f1["id"]}'] + [[px(pz['target'][0]), px(pz['target'][1])]], tol=4, budget=150),
-                  dict(press='UP', hold=0.8, wait=2.5),
+        steps += to_way_down(fl_npcs[f'fab_{f1["id"]}'] + [[px(pz['target'][0]), px(pz['target'][1])]])
+        steps += [
                   dict(expect=dict(scene=f'SceneId_{n2}'), label='after the power cycle the solved puzzle keeps the bars open (entry event)'),
                   dict(shot='puzzle-persists')]
     sc = dict(name='forge-demo-tour', note='Townforge harbor + Dunforge dungeon demonstration. Diagnostic start (patched save) in the '
