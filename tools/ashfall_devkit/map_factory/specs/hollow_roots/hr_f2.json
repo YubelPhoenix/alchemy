@@ -1,0 +1,75 @@
+{
+ "id": "hr_f2",
+ "label": "HollowRootsF2",
+ "note": "Hollow Roots floor 2: 2A root sluices, 2B ice-pillar crossing, 2C rot behind the roots (hidden). Tret Tree rooms A-C (TBS map_046), each used once; puzzles and exits are events (not yet placed).",
+ "library": "hollow_roots_in",
+ "tileset": "map_046",
+ "size": [
+  64,
+  17
+ ],
+ "seed": 21,
+ "sections": [
+  {
+   "name": "rooms",
+   "ops": [
+    {
+     "op": "place",
+     "prefab": "room_a",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "room_b",
+     "at": [
+      21,
+      0
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "room_c",
+     "at": [
+      42,
+      0
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_hang",
+     "at": [
+      12,
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_creep",
+     "at": [
+      24,
+      10
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_low",
+     "at": [
+      33,
+      11
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_hang",
+     "at": [
+      36,
+      3
+     ]
+    }
+   ]
+  }
+ ]
+}

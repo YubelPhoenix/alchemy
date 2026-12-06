@@ -568,10 +568,17 @@ def op_cavern(b, sec, rect, i, op, rng):
 # own phase, the learned wall pieces on layer 1, nothing on layer 2. Walls never come from anywhere but layer 1 of
 # the native map, so nothing else (torches, water, doorways) can turn up in them.
 
-OUT_WORDS = {'map_021': (219, 216, 343)}      # layer-1 words that mean "outside" (black first; the others are not drawn)
+OUT_WORDS = {'map_021': (219, 216, 343), 'map_046': (1, 6)}
+# Maps whose walls follow their collision rather than a band round the floor: the picture of a cell shows the
+# collision `shift` rows south (raised walls are drawn north of where they stand). The Tret Tree interior draws
+# its round room walls and the beams inside them this way, and its floor is a set of plank pieces on layer 1.
+SHIFT = {'map_046': 2}
+# Open-floor pieces chosen by eye where the map's own open floor is too rare to learn (the Tret Tree's rooms are
+# mostly beams): its plain plank and the plank variants with knots and grain, plain plank most often.
+FILL_WORDS = {'map_046': {53: 12, 85: 2, 89: 2, 86: 2, 84: 2, 83: 1, 88: 1, 130: 1}}
 # Tile numbers the outside is drawn with (any flip): a layer-1 metatile made only of these is outside.
-OUT_TILES = {'map_021': {0x82}}
-EMPTY_WORDS = {'map_021': 2}
+OUT_TILES = {'map_021': {0x82}, 'map_046': {45132 & 0x3ff}}
+EMPTY_WORDS = {'map_021': 2, 'map_046': 53}
 ORB_WORDS = {'map_021': set(range(8, 19))}
 DOORS = {'map_021': [(6, 2, 3, 3), (24, 4, 3, 4)]}  # wall pieces with a doorway cut in them: not brush pieces
 # (FEATURES, the light orbs, are banned too: the wall pieces behind an orb carry its glow.)
@@ -601,13 +608,18 @@ class MirrorSource:
 class WallModel:
     def __init__(self, refs):
         self.refs = list(refs); self.src = {}; self.out = {}; self.pics = [defaultdict(Counter) for _ in WALL_WINDOWS]
-        self.period = {}; self.base = {}; self.banned = set(); self.mirrors = set(); self.darkish = set()
+        self.period = {}; self.base = {}; self.banned = set(); self.mirrors = set(); self.darkish = set(); self.fill = {}
         for ref in self.refs:
             src = mapfab.Source.get(ref); self.src[ref] = src
             ow = OUT_WORDS.get(ref, (219,))
             ot = OUT_TILES.get(ref, set())
             dark = {wd for wd, row in enumerate(src.d['mt']) if ot and {e & 0x3ff for e in row} <= ot}
             out = {(x, y): (src.cell(1, x, y)[0] & 4095) in set(ow) | dark for y in range(src.H) for x in range(src.W)}
+            if ref in SHIFT:
+                sh = SHIFT[ref]
+                for (x, y) in out:
+                    if y + sh >= src.H or src.cell(0, x, y + sh)[1] == mapfab.MB_WALL:
+                        out[x, y] = True
             self.out[ref] = out
             for c in out:
                 row = src.d['mt'][src.cell(1, *c)[0] & 4095]
@@ -640,6 +652,11 @@ class WallModel:
                         continue
                     for i, win in enumerate(WALL_WINDOWS):
                         self.pics[i][self.okey(mout, x, y, win)][mref, x, y] += 1
+            # Open floor: the pieces the map draws where nothing round a cell is wall (Goma Cave: its empty
+            # piece; the Tret Tree: plain planks and their knots), with how often each is used.
+            self.fill[ref] = Counter(FILL_WORDS[ref]) if ref in FILL_WORDS else Counter(src.cell(1, x, y)[0] & 4095 for (x, y) in out
+                                     if not any(out.get((x + a, y + d), True) for a, d in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
+                                     and (x, y) not in banned)
             self.period[ref] = base_period(src); per = self.period[ref]
             ph = defaultdict(Counter)
             for y in range(src.H):
@@ -733,7 +750,17 @@ def wall_model(refs):
 
 def outside_raster(wm, floor, water, pinned, w, h, forced_out=()):
     """The inside/outside picture the wall pieces are chosen from: floor, water and set-pieces widened by the
-    wall band; dents in the top of north faces filled; set-piece cells as their source has them."""
+    wall band; dents in the top of north faces filled; set-piece cells as their source has them. For a map in
+    SHIFT, straight from the collision: a cell is outside when the cell `shift` rows south is not floor."""
+    ref0 = wm.refs[0]
+    if ref0 in SHIFT:
+        sh = SHIFT[ref0]; inside = set(floor) | set(water)
+        out = {(x, y): (x, y + sh) not in inside for y in range(h) for x in range(w)}
+        for c, (pref, sx, sy) in pinned.items():
+            out[c] = wm.out[pref][sx, sy]
+        for c in forced_out:
+            out[c] = True
+        return out
     # Inside = floor and water widened by the wall band; pinned cells count as inside unless their source cell is
     # outside.
     # The band wanders a little along each wall (a slow random walk per row for the side walls, per column for
@@ -984,7 +1011,7 @@ def op_cave_layers(b, sec, rect, i, op, rng):
         if joins(c, x, y) < sum(1 for d in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (x + d[0], y + d[1]) in choice):
             bad.append((x, y))
     if bad:
-        b.warnings.append(f'section {sec["name"]}: cavern has {len(bad)} wall joins Goma Cave never makes, e.g. {bad[:8]}')
+        b.warnings.append(f'section {sec["name"]}: cavern has {len(bad)} wall joins the source map never makes, e.g. {bad[:8]}')
     weak = sum(1 for c, l in levels.items() if l >= 3 and choice[c] not in ('empty', 'outside'))
     ow, ew = OUT_WORDS.get(ref, (219,))[0], EMPTY_WORDS.get(ref, 2)
     outside_cell = next(c for c in wm.out[ref] if wm.out[ref][c] and (src.cell(1, *c)[0] & 4095) == ow)
@@ -1020,13 +1047,21 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                 b.m.layers[0][k] = b.tables.adopt(src, g0, 0)
                 cell1 = outside_cell if c == 'outside' else empty_cell if c == 'empty' else (c[1], c[2])
                 cs = src if c in ('outside', 'empty') else wm.src[c[0]]
-                b.m.layers[1][k] = b.tables.adopt(cs, cs.cell(1, *cell1), 1)
+                c1 = cs.cell(1, *cell1)
+                if c == 'empty' and len(wm.fill.get(ref, ())) > 1:
+                    fl = sorted(wm.fill[ref].items())
+                    wd = r2.choices([f for f, _ in fl], weights=[n for _, n in fl])[0]
+                    c1 = (wd | (c1[0] & 0xf000), c1[1], c1[2])
+                b.m.layers[1][k] = b.tables.adopt(cs, c1, 1)
                 b.m.layers[2][k] = b.tables.adopt(src, src.cell(2, *empty_cell), 2)
                 # Collision: floor flat at 0; a ring of raised rock (height 4) round it, as native caves; the rest
                 # flat and unreachable.
                 ring = (x, y) not in floor and any((x + a, y + d) in floor for a in (-1, 0, 1) for d in (-1, 0, 1))
                 p0 = b.m.layers[0][k][0]
-                b.m.layers[0][k] = (p0, 0, b.tables.shape((0, 4, 0, 0) if ring else (0, 0, 0, 0)))
+                if ref in SHIFT:   # the Tret Tree blocks its walls outright
+                    b.m.layers[0][k] = (p0, 0 if (x, y) in floor else mapfab.MB_WALL, b.tables.shape((0, 0, 0, 0)))
+                else:
+                    b.m.layers[0][k] = (p0, 0, b.tables.shape((0, 4, 0, 0) if ring else (0, 0, 0, 0)))
             b.m.solid[k] = (x, y) not in floor
             b.m.owner[k] = (sec['name'], i, 'cavern')
     if weak:

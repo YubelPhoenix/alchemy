@@ -1,0 +1,67 @@
+{
+ "id": "hr_f3",
+ "label": "HollowRootsF3",
+ "note": "Hollow Roots floor 3: 3A guardian arena, 3B heart of the roots. Tret Tree rooms E-F (TBS map_046), each used once; room D is kept for the hidden chamber if 2C needs a second room.",
+ "library": "hollow_roots_in",
+ "tileset": "map_046",
+ "size": [
+  43,
+  17
+ ],
+ "seed": 31,
+ "sections": [
+  {
+   "name": "rooms",
+   "ops": [
+    {
+     "op": "place",
+     "prefab": "room_e",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "room_f",
+     "at": [
+      21,
+      0
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_hang",
+     "at": [
+      4,
+      3
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_creep",
+     "at": [
+      10,
+      12
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_hang",
+     "at": [
+      30,
+      2
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_low",
+     "at": [
+      24,
+      11
+     ]
+    }
+   ]
+  }
+ ]
+}
