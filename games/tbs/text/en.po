@@ -70370,3 +70370,11 @@ msgstr "The guard says travelers\nbrought him medicine.\nAngarans, of all people
 msgctxt "MsgWeyardSuhallaHerbWitnessThought"
 msgid "12595"
 msgstr "I will not forget Sheba.\nBut I do not want more\nfamilies to lose someone.{end_wait}"
+
+msgctxt "MsgWeyardAjaCaravanAccountAfter"
+msgid "12596"
+msgstr "Hammet sent word about\nthe clerk who lost his\nwork over our records.{page_break}I hope the next clerk\ncan refuse a stranger\nwithout losing his bread.{end_wait}"
+
+msgctxt "MsgWeyardAjaCaravanAccountMind"
+msgid "12597"
+msgstr "The clerk was trying to\nkeep our families safe.\nWho was looking after his?{end_wait}"

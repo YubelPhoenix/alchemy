@@ -1129,6 +1129,19 @@ static void Kalay_ReceiveAjaLetterWarning(void) {
   Event_End();
 }
 
+// The returned signed account changes how caravan families view the records.
+// Keep the separate warning from the watch if it was actually delivered.
+static void Kalay_CaravanAccountAftermath(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardAjaLetterCaravan);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+  Event_SetMessageId(MsgWeyardAjaCaravanAccountAfter);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  Event_End();
+}
+
 // The merchant introduction from Bilibin has a consequence in Kalay.
 // Preserve the original response until the Bilibin story is resolved.
 static void Kalay_AjaAccount(void) {
@@ -3739,6 +3752,7 @@ struct Trigger gKalay_TownTriggers[] = {
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrol) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersProtectPeace) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetGenerousMerchant) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), EVENT(Kalay_CaravanAccountAftermath) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravan) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetOnJourney) },
     { TRIGGER_TALK, ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalayNorthernBridgeRebuilt) },
@@ -3764,6 +3778,7 @@ struct Trigger gKalay_TownTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrolMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalayGuardsJudgeVisitors) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetPeaceAndLiberty) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), MSGNO(MsgWeyardAjaCaravanAccountMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravanMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetCanBeRash) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersWentToVault) },
