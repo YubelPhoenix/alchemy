@@ -454,6 +454,8 @@ def op_cavern(b, sec, rect, i, op, rng):
     """mapfab op "cavern": a natural cave over the section rect.
 
     "maps": native caves to learn from (same tileset as the spec's; default Goma Cave's map_022 and map_024).
+    "pins": native rectangles copied in ({"from", "rect", "at"}; "only": "water" for water and shores; "layers":
+    [1, 2] to copy only the wall/prop layers, e.g. a doorway, keeping this map's ground and its phase).
     "mask": rows of characters over the rect: "." floor, "~" water (blocked), "!" floor the repair pass must not move (doorways, puzzle spots), "#" solid rock it must not
     open (the layer engine), "%" a block of
     rock standing in the cave (pillar or cliff face, ringed like native ones), anything else void; the ring of
@@ -849,10 +851,13 @@ def op_cave_layers(b, sec, rect, i, op, rng):
     water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '~'}
     pinned = {}
     forced_out = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '#'}   # solid rock, always
-    for pin in op.get('pins', []):
+    upper_only = {}; pin_layers = {}   # cells pinned on some layers only (a doorway's wall pieces): ground stays
+    for pin in [p_ for p_ in op.get('pins', []) if not p_.get('snap')]:
         pref = pin['from']; px, py, pw, ph = pin['rect']; ax, ay = pin['at']
         per = wm.period[pref]
-        mapfab.need((ax - px) % per[0] == 0 and (ay - py) % per[1] == 0,
+        if pin.get('layers'):
+            pin_layers[len(pin_layers)] = None
+        mapfab.need(pin.get('layers') and 0 not in pin['layers'] or (ax - px) % per[0] == 0 and (ay - py) % per[1] == 0,
                     f'section {sec["name"]}: pin at {ax},{ay} breaks the {pref} ground pattern (period {per}); move it by one cell')
         ps = wm.src[pref]
         keep_cells = None
@@ -881,6 +886,8 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                         continue
                 if 0 <= ax + dx < w and 0 <= ay + dy < h:
                     pinned[ax + dx, ay + dy] = (pref, sx, sy)
+                    if pin.get('layers'):
+                        upper_only[ax + dx, ay + dy] = set(pin['layers'])
     if op.get('repair', True):
         fixed = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '!'}
         floor = repair_layers(wm, floor, water, pinned, w, h, fixed, forced_out=forced_out)
@@ -899,6 +906,25 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                 north = None
             choice[x, y], lvl = wm.piece(out, x, y, r2, west, north)
             levels[x, y] = lvl
+    # Doorways and other face set-pieces with "snap": slid up or down their columns until the top of their rock
+    # face meets the top of the face the brush drew there, then laid on the wall layers only.
+    for pin in [p_ for p_ in op.get('pins', []) if p_.get('snap')]:
+        pref = pin['from']; px, py, pw, ph = pin['rect']; ax, ay = pin['at']; ps = wm.src[pref]
+        mid = px + pw // 2
+        top_src = next((j for j in range(ph) if not wm.out[pref][mid, py + j]), 0)
+        col = ax + pw // 2
+        tops = [y for y in range(max(0, ay - 4), min(h, ay + 6))
+                if all(not out.get((col + e, y + d), True) for d in range(3) for e in (-1, 0, 1))]
+        if not tops:
+            b.warnings.append(f'section {sec["name"]}: no rock face at column {col} for the set-piece at {ax},{ay}')
+            continue
+        ay2 = tops[0] - top_src
+        for dy in range(ph):
+            for dx in range(pw):
+                c = (ax + dx, ay2 + dy)
+                if 0 <= c[0] < w and 0 <= c[1] < h and not wm.out[pref][px + dx, py + dy]:
+                    pinned[c] = (pref, px + dx, py + dy); choice[c] = pinned[c]
+                    upper_only[c] = set(pin.get('layers', [1, 2]))
     # Second pass: every wall piece is checked against all four neighbours, now that they are all known. Goma
     # Cave only ever puts certain pieces side by side (a diagonal's two halves, a face's left and right ends);
     # the piece kept is the one, among those that fit the layout, that makes the most of its four joins pairs
@@ -972,7 +998,13 @@ def op_cave_layers(b, sec, rect, i, op, rng):
             k = Y * b.m.W + X; c = choice[x, y]
             if (x, y) in pinned:
                 pref, sx, sy = c; ps = wm.src[pref]
+                if (x, y) in upper_only:
+                    b.m.layers[0][k] = b.tables.adopt(src, (wm.base[ref][X % per[0], Y % per[1]], 0, 0), 0)
+                    p0 = b.m.layers[0][k][0]
+                    b.m.layers[0][k] = (p0, 0, b.tables.shape((0, 0, 0, 0) if (x, y) in floor else (0, 4, 0, 0)))
                 for li in range(3):
+                    if (x, y) in upper_only and li not in upper_only[x, y]:
+                        continue
                     pc = ps.cell(li, sx, sy)
                     if li == 2 and (pc[0] & 4095) in ORB_WORDS.get(pref, ()):
                         b.m.layers[2][k] = b.tables.adopt(src, src.cell(2, *empty_cell), 2)   # no stray orb

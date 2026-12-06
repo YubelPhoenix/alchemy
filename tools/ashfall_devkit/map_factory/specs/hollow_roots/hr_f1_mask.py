@@ -38,6 +38,10 @@ blob(13, 23, 9, 6, floor, seed=2)
 blob(28, 27, 7, 3, floor, seed=7)
 lane([(20, 26), (24, 26)], 2, floor)
 PIN2 = dict(**{'from': 'map_021'}, rect=[3, 14, 5, 5], at=[7, 22 + TOP])   # its south-west rock corner, whole
+# Native doorways cut in a rock face, stairs inside (map_021): the way up to Kolima Forest from the entry shelf,
+# and the way down to floor 2 from the stairs room.
+DOOR_UP = dict(**{'from': 'map_021'}, rect=[6, 2, 2, 4], at=[9, 3], snap=True)
+DOOR_DOWN = dict(**{'from': 'map_021'}, rect=[24, 5, 3, 3], at=[28, 1], snap=True)
 PIN = dict(**{'from': 'map_021'}, rect=[3, 5, 26, 13], at=[7, 13 + TOP], only='water')
 # 1D north passage: a bank across the river (the bridge), then a short flooded cut (water HIGH) to the stairs.
 blob(26, 15, 5, 2.5, floor, seed=4)
@@ -69,7 +73,7 @@ spec = dict(id='hr_f1', label='HollowRootsF1',
             note='Hollow Roots floor 1 (Root Hollow), layout preview. Single level for now: the entry shelf (H8) and '
                  'sprout ledge (H4) are drawn at cave-floor height until the ledges are built. No events yet.',
             library='hollow_roots', tileset='map_021', composite=True, size=[W, H], seed=11,
-            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN, PIN2])] + [
+            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN, PIN2, DOOR_UP, DOOR_DOWN])] + [
                 dict(op='overlay', prefab=p, at=[x, y + TOP]) for p, x, y in VINES])])
 json.dump(spec, open(sys.argv[1], 'w'), indent=1)
 print('\n'.join(rows))
