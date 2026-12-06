@@ -6,15 +6,16 @@ name: Ashfall — Battle Motion Capture (mGBA, frame-stepped)
 # that Defends, then steps mGBA 0.10.5 one frame at a time through each enemy
 # action. When the branch changes battle code beyond the diagnostic hooks, a
 # baseline built from origin/main plus the same hooks is captured too.
-# Commits GIFs, numbered contact sheets and frame traces to
-# evidence/<branch>. Never runs on main and never publishes a ROM or patch.
+# Uploads GIFs, numbered contact sheets and frame traces as a one-day artifact
+# (at most 10 MB; see tools/qa/artifact_budget.py). Never runs on main and never publishes a ROM or patch.
 on:
   push:
     branches: ['dev/*-motion*']
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  actions: write   # artifact_budget.py prunes superseded artifacts before uploading
 
 jobs:
   capture:
@@ -73,10 +74,29 @@ jobs:
           if [ "$BASELINE" = 1 ]; then capture "$RUNNER_TEMP/base" aja-baseline-main 392 8; fi
           cat evidence/summary.txt
           find evidence -path '*/session/*' \( -name 'qa.gba' -o -name 'qa.sav' -o -name home \) -prune -exec rm -rf {} +
-      - name: Commit evidence
+      # Evidence is an expiring Actions artifact, never a commit (evidence branches grew the repository and were
+      # force-pushed). tools/qa/artifact_budget.py trims to the 10 MB cap, refuses anything over it, and refuses any
+      # upload that, with every concurrent run's maximum reserved, would reach the 150 MB hard limit.
+      - name: Trim evidence to the 10 MB diagnostic cap
         if: always()
-        run: |
-          branch="evidence/${GITHUB_REF_NAME}"
-          git config user.name "ashfall-ci"; git config user.email "ci@users.noreply.github.com"
-          git checkout --orphan "$branch"; git rm -rq --cached . && git add -f evidence
-          git commit -qm "Battle motion capture for $GITHUB_SHA"; git push -f origin "$branch"
+        run: python3 tools/qa/artifact_budget.py prepare evidence
+      - name: Storage gate (projected repository total)
+        id: storage
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/qa/artifact_budget.py gate evidence --name "evidence-battle-motion-${{ github.sha }}" --max-bytes 10000000
+      - name: Upload evidence
+        if: always() && steps.storage.outputs.allowed == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: evidence-battle-motion-${{ github.sha }}
+          path: |
+            evidence
+            !evidence/**/*.gba
+            !evidence/**/*.sav
+            !evidence/**/*.elf
+            !evidence/**/*.ss[0-9]
+          retention-days: 1
+          compression-level: 9
+          if-no-files-found: warn
