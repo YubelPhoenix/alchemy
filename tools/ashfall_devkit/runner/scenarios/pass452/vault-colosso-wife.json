@@ -1,0 +1,60 @@
+{
+  "name": "vault-colosso-wife",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LogRoomsB",
+    "entrance": 0,
+    "xz": [
+      752,
+      160
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 13
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "second"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}
