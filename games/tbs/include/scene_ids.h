@@ -584,6 +584,17 @@ extern char SceneId_NorthroadWaystation;
 extern char SceneId_NorthroadRefuge;
 extern char SceneId_NorthroadStorehouse;
 extern char SceneId_NorthroadHome;
+extern char SceneId_NorthroadTfHarbor;
+extern char SceneId_NorthroadTfHarborIn01;
+extern char SceneId_NorthroadTfHarborIn02;
+extern char SceneId_NorthroadTfHarborIn03;
+extern char SceneId_NorthroadTfHarborIn04;
+extern char SceneId_NorthroadTfHarborIn05;
+extern char SceneId_NorthroadTfHarborIn06;
+extern char SceneId_NorthroadTfHarborIn07;
+extern char SceneId_NorthroadTfHarborIn08;
+extern char SceneId_NorthroadDfGaolF1;
+extern char SceneId_NorthroadDfGaolF2;
 /// Ashfall: one past the last row of gScenes (field/scenes.s).
 extern char SceneId_Count;
 

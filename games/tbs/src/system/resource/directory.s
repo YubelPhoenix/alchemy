@@ -560,6 +560,22 @@ Resource_DirectoryTable:
 	resource Tileset_VeilrestKitchenPalette, Tileset_VeilrestKitchenPalette
 	resource Field_VeilrestLodging, Field_VeilrestLodging
 	resource Tileset_VeilrestLodgingPalette, Tileset_VeilrestLodgingPalette
+	resource Field_FabTfHarbor, Field_FabTfHarbor
+	resource Field_FabTfHarbor_Palette, Field_FabTfHarbor_Palette
+	resource Field_FabTfHarbor_TilesA, Field_FabTfHarbor_TilesA
+	resource Field_FabTfHarbor_TilesB, Field_FabTfHarbor_TilesB
+	resource Field_FabTfHarbor_TilesC, Field_FabTfHarbor_TilesC
+	resource Field_FabTfHarbor_TilesD, Field_FabTfHarbor_TilesD
+	resource Field_FabTfHarborIn01, Field_FabTfHarborIn01
+	resource Field_FabTfHarborIn02, Field_FabTfHarborIn02
+	resource Field_FabTfHarborIn03, Field_FabTfHarborIn03
+	resource Field_FabTfHarborIn04, Field_FabTfHarborIn04
+	resource Field_FabTfHarborIn05, Field_FabTfHarborIn05
+	resource Field_FabTfHarborIn06, Field_FabTfHarborIn06
+	resource Field_FabTfHarborIn07, Field_FabTfHarborIn07
+	resource Field_FabTfHarborIn08, Field_FabTfHarborIn08
+	resource Field_FabDfGaolF1, Field_FabDfGaolF1
+	resource Field_FabDfGaolF2, Field_FabDfGaolF2
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

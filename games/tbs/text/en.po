@@ -70262,3 +70262,115 @@ msgstr "We left the sketch with\nthe tunnel guard. What\ndid you find?{end_wait}
 msgctxt "MsgWeyardFragmentVenusPrivateReply"
 msgid "12568"
 msgstr "Nothing I care to share.\nYou need not involve\nthat guard again.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborResidential0"
+msgid "12569"
+msgstr "Ash on the wind again.\nClose the shutters.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborResidential1"
+msgid "12570"
+msgstr "My husband mends nets\npast dark most nights.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborCommercial2"
+msgid "12571"
+msgstr "Everything here came\nacross the water.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborCommercial3"
+msgid "12572"
+msgstr "Buy now. Nobody knows\nwhat next week brings.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborMaritime4"
+msgid "12573"
+msgstr "Mind the planks.\nThe salt eats them.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborMaritime5"
+msgid "12574"
+msgstr "The crates on the pier\nare waiting for a ship.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborIn01"
+msgid "12575"
+msgstr "Make yourself at\nhome, traveler.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborIn02"
+msgid "12576"
+msgstr "Make yourself at\nhome, traveler.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborIn03"
+msgid "12577"
+msgstr "Make yourself at\nhome, traveler.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborIn04"
+msgid "12578"
+msgstr "Make yourself at\nhome, traveler.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborIn05"
+msgid "12579"
+msgstr "Fresh stock from\nthe morning boat.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborIn06"
+msgid "12580"
+msgstr "Make yourself at\nhome, traveler.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborIn07"
+msgid "12581"
+msgstr "Rest here. The\nroad will wait.{end_wait}"
+
+msgctxt "MsgForgeDemoTfHarborIn08"
+msgid "12582"
+msgstr "Fresh stock from\nthe morning boat.{end_wait}"
+
+msgctxt "MsgForgeDemoDfGaolEntryIdle"
+msgid "12583"
+msgstr "...{end_wait}"
+
+msgctxt "MsgForgeDemoDfGaolKeyIdle"
+msgid "12584"
+msgstr "...{end_wait}"
+
+msgctxt "MsgForgeDemoDfGaolBossIdle"
+msgid "12585"
+msgstr "...{end_wait}"
+
+msgctxt "MsgDfGaolOffer"
+msgid "12586"
+msgstr "The warden locked the lower\ncells and kept the only\nkey. Will you go down?{end_now}"
+
+msgctxt "MsgDfGaolAccepted"
+msgid "12587"
+msgstr "A prisoner in the\narchive stole a copy\nonce. Ask for it.{end_wait}"
+
+msgctxt "MsgDfGaolDeclined"
+msgid "12588"
+msgstr "Then the cells stay shut.{end_wait}"
+
+msgctxt "MsgDfGaolPrisonerGive"
+msgid "12589"
+msgstr "Take it. The warden\nnever noticed the copy.{end_wait}"
+
+msgctxt "MsgDfGaolPrisonerAfter"
+msgid "12590"
+msgstr "Go. Before he\nnotices it is gone.{end_wait}"
+
+msgctxt "MsgDfGaolWardenLocked"
+msgid "12591"
+msgstr "You have no key. You have\nno business down here.{end_wait}"
+
+msgctxt "MsgDfGaolWardenReady"
+msgid "12592"
+msgstr "So you found the key.\nThen answer for it.{end_wait}"
+
+msgctxt "MsgDfGaolWardenAfter"
+msgid "12593"
+msgstr "The cells are open now.{end_wait}"
+
+msgctxt "MsgDfGaolReward"
+msgid "12594"
+msgstr "The warden is beaten?\nThen the cells are\nopen. Take this.{end_wait}"
+
+msgctxt "MsgDfGaolAfter"
+msgid "12595"
+msgstr "Thank you. The lower\ncells are quiet now.{end_wait}"
+
+msgctxt "MsgDfGaolBagFull"
+msgid "12596"
+msgstr "Your bag is full.{end_wait}"
