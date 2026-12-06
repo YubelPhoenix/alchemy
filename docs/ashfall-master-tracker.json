@@ -1,5 +1,5 @@
 {
-  "checkpoint": 441,
+  "checkpoint": 442,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -140,10 +140,10 @@
       "id": "mournhollow",
       "group": "Settlements",
       "name": "Mournhollow",
-      "last_known_pass": 385,
+      "last_known_pass": 442,
       "evidence_level": "diagnostic",
-      "known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.; Pass385: memorial now asks two evidence-based questions once all four physical clues have been read; wrong conclusions give specific feedback and are retryable, incomplete investigations show missing sources. Existing reconstructed saves skip the new questions. Final native diagnostic correct-answer and repeat test passed with all four clue flags supplied by the initial fixture; long wrong-answer run interrupted after both feedback screenshots. No continuous acquisition or save persistence proved.",
-      "next": "Natural acquisition of all four records in either order; complete wrong-answer retry and successful reconstruction in one run; Blackmere comparison, workshop reward, Sarah relay and persistence; decay/music/polish.",
+      "known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.; Pass385: memorial now asks two evidence-based questions once all four physical clues have been read; wrong conclusions give specific feedback and are retryable, incomplete investigations show missing sources. Existing reconstructed saves skip the new questions. Final native diagnostic correct-answer and repeat test passed with all four clue flags supplied by the initial fixture; long wrong-answer run interrupted after both feedback screenshots. No continuous acquisition or save persistence proved. Pass442: additive abandoned freight point with conditional examination and overgrowth; native four independent clue/door trips, continuous four-clue collection, deductions, repeat and save/reload; wrong-answer retry passed separately. Diagnostic external start only.",
+      "next": "Natural Gaol-to-Mournhollow unlock, Blackmere clerk comparison/workshop reward/Sarah relay, alternate clue ordering, full visual/collision review and music.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -156,7 +156,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Pass385 two-question reconstruction and missing-record hints implemented; exact-source tests for all 16 clue combinations and both wrong answers; final diagnostic correct-answer/repeat passed. No natural acceptance."
+          "evidence": "Pass385 two-question reconstruction and missing-record hints implemented; exact-source tests for all 16 clue combinations and both wrong answers; final diagnostic correct-answer/repeat passed. No natural acceptance. Pass442 continuous diagnostic investigation and separate wrong-answer retry passed."
         },
         "narrative": {
           "status": "review_required",
@@ -164,7 +164,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Pass442 9 final native scenarios / 274 steps including Veilrest regression; no natural unlock."
         }
       }
     },
@@ -206,7 +206,7 @@
       "name": "Veilrest",
       "last_known_pass": 382,
       "evidence_level": "diagnostic",
-      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed; Pass382: eastern communal kitchen and guesthouse connected (maps 242/243, scenes 257/258, door triggers 5/6); all five exterior building entrances have destinations. Independent water request, borrowed bucket, central well, delivery and repeatable six-coin rest service, two residents with Mind Read. New flags 0xafa–0xafd. Corrected source-render metatile indices after visual inspection. Both door roundtrips passed on preceding art-corrected ROM; final 25-step diagnostic well-to-kitchen delivery and repeat passed with accepted/borrowed prerequisites. Full initial request/borrow/rest/save chain not run.; Pass385 corrected existing explicit choice prompt terminator to end_now without changing wording; compiled, native refusal/accept retest pending.",
+      "known": "Exterior/infirmary roundtrip and Herb donation; Pass375: Two west buildings linked: maps 240/241, scenes 255/256, reciprocal door triggers 3/4. Both diagnostic door roundtrips passed. Family/Provisioner dialogue and Mind Read implemented; donation-gated Nut reward compiled and host-tested (full bag retry, no duplication). Native provisioner walk blocked near (151.3,187.1), before interaction.; Pass376: Provisioner native continuous diagnostic quest from exterior with completed donation: alternate central aisle approach (152,168) then (136,168) passed, one Nut, repeat, native save and power-cycle reload on exact Pass375 ROM; no geometry changed; Pass382: eastern communal kitchen and guesthouse connected (maps 242/243, scenes 257/258, door triggers 5/6); all five exterior building entrances have destinations. Independent water request, borrowed bucket, central well, delivery and repeatable six-coin rest service, two residents with Mind Read. New flags 0xafa–0xafd. Corrected source-render metatile indices after visual inspection. Both door roundtrips passed on preceding art-corrected ROM; final 25-step diagnostic well-to-kitchen delivery and repeat passed with accepted/borrowed prerequisites. Full initial request/borrow/rest/save chain not run.; Pass385 corrected existing explicit choice prompt terminator to end_now without changing wording; compiled, native refusal/accept retest pending. Pass442 existing water delivery regression passed after corrected facing; no new Veilrest content or substantive date reset.",
       "next": "Full infirmary donation-to-reward, full bag, family conversation/Mind Read, kitchen refusal/accept, bucket borrow, well and delivery continuous chain, six-coin rest payment/healing and save/reload; complete architecture/collision, all native NPCs, natural arrival/return before concealed public access approval.",
       "status": "open",
       "quality_gate": {

@@ -1,0 +1,143 @@
+{
+  "name": "clue-records",
+  "note": "Diagnostic doorstep; collect actual physical clue, return through native door.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 2,
+    "xz": [
+      88,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowRecords",
+        "near": [
+          88,
+          184,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "entry"
+    },
+    {
+      "walk_to": [
+        88,
+        152
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowRecords"
+    },
+    {
+      "walk_to": [
+        184,
+        152
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowRecords"
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.3
+    },
+    {
+      "shot": "clue"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 18
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowRecords",
+        "flags": {
+          "0xadd": 1,
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "shot": "read"
+    },
+    {
+      "walk_to": [
+        184,
+        184
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowRecords"
+    },
+    {
+      "walk_to": [
+        88,
+        184
+      ],
+      "tol": 4,
+      "budget": 50,
+      "expect_scene": "SceneId_MournhollowRecords"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Mournhollow"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          88,
+          136,
+          16
+        ],
+        "flags": {
+          "0xadd": 1
+        }
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

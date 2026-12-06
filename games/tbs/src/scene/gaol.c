@@ -582,7 +582,14 @@ static const u32 MournhollowProvisionerExits[]={SCENE_EXITS(MournhollowProvision
 static const struct Trigger MournhollowProvisionerTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowProvisioner)},{TRIGGERS_END}};
 static const struct SceneEntrance MournhollowEntrances[]={{1,CONDITION_ALWAYS,232,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,88,0,136,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,248,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,408,0,296,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,408,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowExits[]={SCENE_EXITS(Mournhollow),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_MOURNHOLLOW),SCENE_EXIT(2,MournhollowRecords,1),SCENE_EXIT(3,MournhollowCottage,1),SCENE_EXIT(4,MournhollowHome,1),SCENE_EXIT(5,MournhollowProvisioner,1),SCENE_EXITS_END};
-static const struct Trigger MournhollowTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowMemorial)},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGERS_END}};
+/* The abandoned loading point hints at the provisioner's actual record. */
+static void MournhollowLoadingPoint(void) {
+ Event_Start();
+ FieldMessage_Show(GameFlag_Get(FLAG_MOURNHOLLOW_PROVISIONER_READ) ?
+   MsgWeyardMournhollowLoadingRead : MsgWeyardMournhollowLoadingHint,1);
+ Event_End();
+}
+static const struct Trigger MournhollowTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowMemorial)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowLoadingPoint)},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGERS_END}};
 
 /* Diagnostic settlement pairs: no public world-map route until all other
  * residences have reciprocal doors and collision acceptance. */

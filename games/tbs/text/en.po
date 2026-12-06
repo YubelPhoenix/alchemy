@@ -70498,3 +70498,11 @@ msgstr "A miner in Altin saw\ntwo women with the same\nface. He told us so.{end_
 msgctxt "MsgWeyardLaliveroSearchKegareReply"
 msgid "12627"
 msgstr "Then a familiar face\nis no proof of guilt.\nWe need more than that.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowLoadingHint"
+msgid "12628"
+msgstr "Empty freight boxes.\nThe labels point to the\nprovisioner's house.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowLoadingRead"
+msgid "12629"
+msgstr "The boxes were left here.\nThe ledger says the carts\nwere diverted.{end_wait}"

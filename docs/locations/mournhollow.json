@@ -2,8 +2,8 @@
  "id": "mournhollow",
  "name": "Mournhollow",
  "group": "Settlements",
- "tracker_known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.; Pass385: memorial now asks two evidence-based questions once all four physical clues have been read; wrong conclusions give specific feedback and are retryable, incomplete investigations show missing sources. Existing reconstructed saves skip the new questions. Final native diagnostic correct-answer and repeat test passed with all four clue flags supplied by the initial fixture; long wrong-answer run interrupted after both feedback screenshots. No continuous acquisition or save persistence proved.",
- "tracker_next": "Natural acquisition of all four records in either order; complete wrong-answer retry and successful reconstruction in one run; Blackmere comparison, workshop reward, Sarah relay and persistence; decay/music/polish.",
+ "tracker_known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.; Pass385: memorial now asks two evidence-based questions once all four physical clues have been read; wrong conclusions give specific feedback and are retryable, incomplete investigations show missing sources. Existing reconstructed saves skip the new questions. Final native diagnostic correct-answer and repeat test passed with all four clue flags supplied by the initial fixture; long wrong-answer run interrupted after both feedback screenshots. No continuous acquisition or save persistence proved. Pass442: new freight-label inspection and overgrowth, all four clue rooms traversed in one diagnostic run, reconstruction/save/reload and separate retry pass.",
+ "tracker_next": "Natural world unlock, Blackmere comparison/workshop/Sarah relay, alternate order, full visual/collision and music review.",
  "purpose": "Abandoned settlement and memorial investigation.",
  "player_objective": "Find four clues and reconstruct events, then report evidence to the clerk.",
  "why_the_party_visits": "Optional follow-up to the Forgotten Gaol detention register: discover why deliveries stopped and families left, without assuming their deaths.",
@@ -42,6 +42,24 @@
    "kind": "diagnostic",
    "status": "pending",
    "evidence": "pass385-evidence/mournhollow-reconstruction-retry/report.json interrupted at step 20; both feedback screens captured, no complete assertion"
+  },
+  {
+   "test": "Pass442 continuous four physical clues, reconstruction, repeat, save and power cycle",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "pass442-evidence/continuous/report.json; 117 steps, all clue flags clear at boot; diagnostic settlement start only"
+  },
+  {
+   "test": "Pass442 both wrong deductions then correct retry",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "pass442-evidence/reconstruction-retry-fixed/report.json; 37 steps; clue flags seeded"
+  },
+  {
+   "test": "Pass442 freight inspection both states and collision",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "pass442-evidence/loading-hint-final and loading-read-final; 12 steps each"
   }
  ],
  "visual_findings": [
@@ -59,6 +77,11 @@
    "finding": "Pass379 exterior source visual overlay inspected; roof, tree and map-edge warnings are not sufficient to establish actual collision defects. Confirm routes in mGBA before editing.",
    "status": "open",
    "evidence": "Pass379 evidence/mournhollow-source.png and mournhollow-candidates.png"
+  },
+  {
+   "finding": "Pass442 localized southern freight point, native 16px shape blocks examinable crate; surrounding props and overgrowth reuse local art. Full collision review remains open.",
+   "status": "open",
+   "evidence": "pass442-after.png and loading-hint-final/blocked.png"
   }
  ],
  "map_inventory": [
