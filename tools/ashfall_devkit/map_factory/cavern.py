@@ -454,7 +454,8 @@ def op_cavern(b, sec, rect, i, op, rng):
     """mapfab op "cavern": a natural cave over the section rect.
 
     "maps": native caves to learn from (same tileset as the spec's; default Goma Cave's map_022 and map_024).
-    "mask": rows of characters over the rect: "." floor, "~" water (blocked), "!" floor the repair pass must not move (doorways, puzzle spots), "%" a block of
+    "mask": rows of characters over the rect: "." floor, "~" water (blocked), "!" floor the repair pass must not move (doorways, puzzle spots), "#" solid rock it must not
+    open (the layer engine), "%" a block of
     rock standing in the cave (pillar or cliff face, ringed like native ones), anything else void; the ring of
     raised rock round the floor follows from the mask, as in native caves. Or "blob": {"rooms": n} for a test cave.
     "keep": characters of the mask whose cells the op leaves alone (for a later op's stairs or doorway).
@@ -673,7 +674,7 @@ class WallModel:
 _WALL_MODELS = {}
 
 
-def outside_raster(wm, floor, water, pinned, w, h):
+def outside_raster(wm, floor, water, pinned, w, h, forced_out=()):
     """The inside/outside picture the wall pieces are chosen from: floor, water and set-pieces widened by the
     wall band; dents in the top of north faces filled; set-piece cells as their source has them."""
     # Inside = floor and water widened by the wall band; pinned cells count as inside unless their source cell is
@@ -700,6 +701,8 @@ def outside_raster(wm, floor, water, pinned, w, h):
                     break
     for c, (pref, sx, sy) in pinned.items():
         out[c] = wm.out[pref][sx, sy]
+    for c in forced_out:
+        out[c] = True
     return out
 
 
@@ -719,7 +722,7 @@ def wall_cost(wm, out, cells):
     return t
 
 
-def repair_layers(wm, floor, water, pinned, w, h, fixed, passes=3):
+def repair_layers(wm, floor, water, pinned, w, h, fixed, passes=3, forced_out=()):
     """Smoothing moves on the floor mask (drop a protruding cell, fill a notch) kept when they bring the wall
     pieces round them closer to layouts Goma Cave really has. Floor stays connected; fixed cells stay."""
     floor = set(floor)
@@ -736,8 +739,8 @@ def repair_layers(wm, floor, water, pinned, w, h, fixed, passes=3):
     comps0 = len(floor) and _components(floor)
     for _ in range(passes):
         changed = 0
-        out = outside_raster(wm, floor, water, pinned, w, h)
-        edge = sorted({(x + a, y + d) for x, y in floor for a in (-1, 0, 1) for d in (-1, 0, 1)} - set(pinned) - set(fixed) - set(water))
+        out = outside_raster(wm, floor, water, pinned, w, h, forced_out)
+        edge = sorted({(x + a, y + d) for x, y in floor for a in (-1, 0, 1) for d in (-1, 0, 1)} - set(pinned) - set(fixed) - set(water) - set(forced_out))
         for c in edge:
             if not (2 <= c[0] < w - 2 and 5 <= c[1] < h - 3):
                 continue
@@ -746,7 +749,7 @@ def repair_layers(wm, floor, water, pinned, w, h, fixed, passes=3):
                 continue
             new = floor - {c} if c in floor else floor | {c}
             area = [(c[0] + a, c[1] + d) for a in range(-3, 4) for d in range(-5, 7)]
-            o2 = outside_raster(wm, new, water, pinned, w, h)
+            o2 = outside_raster(wm, new, water, pinned, w, h, forced_out)
             if wall_cost(wm, o2, area) < wall_cost(wm, out, area) and _components(new) == comps0:
                 floor = new; out = o2; changed += 1
         if not changed:
@@ -776,6 +779,7 @@ def op_cave_layers(b, sec, rect, i, op, rng):
     floor = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '.!'}
     water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '~'}
     pinned = {}
+    forced_out = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '#'}   # solid rock, always
     for pin in op.get('pins', []):
         pref = pin['from']; px, py, pw, ph = pin['rect']; ax, ay = pin['at']
         per = wm.period[pref]
@@ -787,16 +791,32 @@ def op_cave_layers(b, sec, rect, i, op, rng):
             mg = pin.get('margin', 1)
             wet = [(px + dx, py + dy) for dy in range(ph) for dx in range(pw) if look(ps, px + dx, py + dy) == 'water']
             keep_cells = {(x + a, y + c) for x, y in wet for a in range(-mg, mg + 1) for c in range(-mg, mg + 1)}
+        ew = EMPTY_WORDS.get(pref, 2)
         for dy in range(ph):
             for dx in range(pw):
-                if keep_cells is not None and (px + dx, py + dy) not in keep_cells:
+                sx, sy = px + dx, py + dy
+                if keep_cells is not None and (sx, sy) not in keep_cells:
                     continue
+                # A water set-piece brings its water and shores only: a source cell that is the outside is left to
+                # the brush, which draws walls to suit this cave instead of Goma Cave's.
+                if keep_cells is not None and look(ps, sx, sy) != 'water':
+                    wall_piece = (ps.cell(1, sx, sy)[0] & 4095) != ew
+                    by_water = any(look(ps, sx + a, sy + d) == 'water' for a, d in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                    on_outline = any(wm.out[pref].get((sx + a, sy + d), True) for a in (-1, 0, 1) for d in (-1, 0, 1))
+                    # Wall pieces of the source cave's own outline (they border its outside) are its walls, not shore.
+                    # The source cave's own outline (outside cells, and wall pieces that border them) stays out:
+                    # the brush draws this cave's walls there, to its own mask.
+                    if wm.out[pref][sx, sy] or wall_piece and on_outline:
+                        continue
+                    if wall_piece and not by_water and pin.get('strict'):
+                        continue
                 if 0 <= ax + dx < w and 0 <= ay + dy < h:
-                    pinned[ax + dx, ay + dy] = (pref, px + dx, py + dy)
+                    pinned[ax + dx, ay + dy] = (pref, sx, sy)
     if op.get('repair', True):
         fixed = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '!'}
-        floor = repair_layers(wm, floor, water, pinned, w, h, fixed)
-    out = outside_raster(wm, floor, water, pinned, w, h)
+        floor = repair_layers(wm, floor, water, pinned, w, h, fixed, forced_out=forced_out)
+        floor -= forced_out
+    out = outside_raster(wm, floor, water, pinned, w, h, forced_out)
     seed = rng.randrange(1 << 30); r2 = random.Random(seed)
     choice = {}; weak = 0
     for y in range(h):

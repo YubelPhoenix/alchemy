@@ -36,6 +36,7 @@ lane([(11, 11), (10, 16)], 1, floor)
 blob(13, 23, 9, 6, floor, seed=2)
 blob(28, 27, 7, 3, floor, seed=7)
 lane([(20, 26), (24, 26)], 2, floor)
+PIN2 = dict(**{'from': 'map_021'}, rect=[3, 14, 5, 5], at=[7, 22])   # its south-west rock corner, whole
 PIN = dict(**{'from': 'map_021'}, rect=[3, 5, 26, 13], at=[7, 13], only='water')
 # 1D north passage: a bank across the river (the bridge), then a short flooded cut (water HIGH) to the stairs.
 blob(26, 15, 5, 2.5, floor, seed=4)
@@ -44,6 +45,8 @@ blob(28, 4, 4, 2, floor, seed=5)
 # 1C sprout ledge, east (optional): the Growth vine climbs to it from the hall's east end; the chest.
 blob(41, 19, 3, 2.5, floor, seed=6)
 
+# Goma Cave's lake meets rock at its south-west corner: the cave wall comes in there.
+rock = {(x, y) for x in range(0, 10) for y in range(22, 30)}   # the rock behind the lake's corner
 floor -= water
 # Cells the repair must keep: ladder foot, stairs, bridge ends, vine foot, chest.
 for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (41, 18)]:
@@ -51,12 +54,12 @@ for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (41, 18)]:
 water -= fixed
 rows = []
 for y in range(H):
-    rows.append(''.join('!' if (x, y) in fixed else '.' if (x, y) in floor else '~' if (x, y) in water else ' '
+    rows.append(''.join('#' if (x, y) in rock else '!' if (x, y) in fixed else '.' if (x, y) in floor else '~' if (x, y) in water else ' '
                         for x in range(W)))
 spec = dict(id='hr_f1', label='HollowRootsF1',
             note='Hollow Roots floor 1 (Root Hollow), layout preview. Single level for now: the entry shelf (H8) and '
                  'sprout ledge (H4) are drawn at cave-floor height until the ledges are built. No events yet.',
             library='goma_cave', tileset='map_021', size=[W, H], seed=11,
-            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN])])])
+            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN, PIN2])])])
 json.dump(spec, open(sys.argv[1], 'w'), indent=1)
 print('\n'.join(rows))
