@@ -3,6 +3,7 @@
 // Part of field.c.
 
 #include "../field_internal.h"
+#include "ashfall_extended_world.h"
 
 // A sample is in eight-pixel units. UB: signed samples may be negative, so
 // their left shift is undefined. Multiplication fits s32 for both s8 and u8.
@@ -577,6 +578,12 @@ s32 WorldMap_GetCollision(struct WorldPosition *position) {
 /// Called by the player control as it probes the steps around the actor it
 /// moves.
 s32 WorldMap_IsWalkable(s32 unused, struct WorldPosition *position) {
+#if ASHFALL_EXTENDED_WORLD
+  if (position->x < 0 || position->y < 0 ||
+      position->x >= (ASHFALL_WORLD_PIXELS << 16) ||
+      position->y >= (ASHFALL_WORLD_PIXELS << 16))
+    return -1;
+#endif
   // One unsigned compare tests the walkable range.
   if ((WorldMap_GetCollision(position) - WORLD_MAP_COLLISION_WALKABLE_FIRST) <=
       (u32)(WORLD_MAP_COLLISION_WALKABLE_LAST -

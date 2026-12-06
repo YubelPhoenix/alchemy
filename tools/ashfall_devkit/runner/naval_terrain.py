@@ -21,10 +21,10 @@ def land(value):
 
 
 class Terrain:
-    def __init__(self, root=ROOT, overrides=None):
+    def __init__(self, root=ROOT, overrides=None, *, block_rows=320):
         base = root / 'games/tbs/src/map'
         self.blocks = [line.split() for line in (base/'world/blocks.tsv').read_text().splitlines()]
-        if len(self.blocks) != 320 or any(len(row) != 512 for row in self.blocks):
+        if len(self.blocks) != block_rows or any(len(row) != 512 for row in self.blocks):
             raise ValueError('unexpected block table dimensions')
         self.metatiles = [tuple(int(v, 0) for v in row.split()) for row in
                           (base/'default/metatiles.tsv').read_text().splitlines()[1:]]
