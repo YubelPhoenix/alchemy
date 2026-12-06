@@ -404,7 +404,7 @@ def resolve_fill(primary):
 
 class Builder:
     OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace',
-           'waterfall', 'stash')
+           'waterfall', 'stash', 'cavern')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
@@ -811,6 +811,11 @@ class Builder:
         for cx, cy in cells:
             if (cx, cy) not in crossings:
                 self._collide(cx, cy, behavior=MB_WALL, solid=True, reserved=True)
+
+    def op_cavern(self, sec, rect, i, op, rng):
+        """A natural cave learned from native cave maps (cavern.py has the parameters)."""
+        import cavern
+        cavern.op_cavern(self, sec, rect, i, op, rng)
 
     def op_clear(self, sec, rect, i, op, rng):
         x0, y0, w, h = op['rect']
