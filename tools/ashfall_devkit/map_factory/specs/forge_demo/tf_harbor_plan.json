@@ -8,9 +8,7 @@
   "tf_harbor_in03.json",
   "tf_harbor_in04.json",
   "tf_harbor_in05.json",
-  "tf_harbor_in06.json",
-  "tf_harbor_in07.json",
-  "tf_harbor_in08.json"
+  "tf_harbor_in06.json"
  ],
  "scenes": {
   "id": "tf_harbor",
@@ -30,11 +28,9 @@
    "tf_harbor_in01": "Make yourself at home, traveler.",
    "tf_harbor_in02": "Make yourself at home, traveler.",
    "tf_harbor_in03": "Make yourself at home, traveler.",
-   "tf_harbor_in04": "Make yourself at home, traveler.",
-   "tf_harbor_in05": "Fresh stock from the morning boat.",
-   "tf_harbor_in06": "Make yourself at home, traveler.",
-   "tf_harbor_in07": "Rest here. The road will wait.",
-   "tf_harbor_in08": "Fresh stock from the morning boat."
+   "tf_harbor_in04": "Look around. The counter is open.",
+   "tf_harbor_in05": "Sit by the window. The harbor light is kind today.",
+   "tf_harbor_in06": "Make yourself at home, traveler."
   },
   "scenes": [
    {
@@ -44,55 +40,43 @@
      {
       "id": 1,
       "x": 24,
-      "z": 408,
+      "z": 568,
       "facing": "EAST"
      },
      {
       "id": 2,
-      "x": 88,
-      "z": 200,
+      "x": 248,
+      "z": 232,
       "facing": "SOUTH"
      },
      {
       "id": 3,
-      "x": 216,
-      "z": 200,
+      "x": 472,
+      "z": 264,
       "facing": "SOUTH"
      },
      {
       "id": 4,
-      "x": 456,
-      "z": 200,
+      "x": 664,
+      "z": 264,
       "facing": "SOUTH"
      },
      {
       "id": 5,
-      "x": 696,
-      "z": 200,
+      "x": 264,
+      "z": 568,
       "facing": "SOUTH"
      },
      {
       "id": 6,
-      "x": 104,
-      "z": 408,
+      "x": 472,
+      "z": 568,
       "facing": "SOUTH"
      },
      {
       "id": 7,
-      "x": 216,
-      "z": 408,
-      "facing": "SOUTH"
-     },
-     {
-      "id": 8,
-      "x": 488,
-      "z": 408,
-      "facing": "SOUTH"
-     },
-     {
-      "id": 9,
       "x": 664,
-      "z": 408,
+      "z": 568,
       "facing": "SOUTH"
      }
     ],
@@ -131,53 +115,43 @@
       "id": 7,
       "to": "NorthroadTfHarborIn06",
       "entrance": 1
-     },
-     {
-      "id": 8,
-      "to": "NorthroadTfHarborIn07",
-      "entrance": 1
-     },
-     {
-      "id": 9,
-      "to": "NorthroadTfHarborIn08",
-      "entrance": 1
      }
     ],
     "actors": [
      {
       "sprite": "SPRITE_OLD_MAN_IN_BLUE",
       "x": 232,
-      "z": 216,
+      "z": 280,
       "say": "tf_harbor_residential_0"
      },
      {
       "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
       "x": 200,
-      "z": 216,
+      "z": 280,
       "say": "tf_harbor_residential_1"
      },
      {
       "sprite": "SPRITE_OLD_MAN_IN_BLUE",
       "x": 472,
-      "z": 424,
+      "z": 584,
       "say": "tf_harbor_commercial_2"
      },
      {
       "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
       "x": 360,
-      "z": 424,
+      "z": 584,
       "say": "tf_harbor_commercial_3"
      },
      {
       "sprite": "SPRITE_OLD_MAN_IN_BLUE",
       "x": 152,
-      "z": 504,
+      "z": 664,
       "say": "tf_harbor_maritime_4"
      },
      {
       "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
       "x": 680,
-      "z": 504,
+      "z": 664,
       "say": "tf_harbor_maritime_5"
      }
     ]
@@ -269,8 +243,8 @@
     "entrances": [
      {
       "id": 1,
-      "x": 136,
-      "z": 152,
+      "x": 152,
+      "z": 216,
       "facing": "NORTH"
      }
     ],
@@ -284,7 +258,7 @@
     "actors": [
      {
       "sprite": "SPRITE_OLD_MAN_IN_BLUE",
-      "x": 88,
+      "x": 136,
       "z": 88,
       "say": "tf_harbor_in04"
      }
@@ -296,8 +270,8 @@
     "entrances": [
      {
       "id": 1,
-      "x": 152,
-      "z": 216,
+      "x": 136,
+      "z": 152,
       "facing": "NORTH"
      }
     ],
@@ -311,7 +285,7 @@
     "actors": [
      {
       "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
-      "x": 136,
+      "x": 88,
       "z": 88,
       "say": "tf_harbor_in05"
      }
@@ -341,60 +315,6 @@
       "x": 120,
       "z": 88,
       "say": "tf_harbor_in06"
-     }
-    ]
-   },
-   {
-    "name": "NorthroadTfHarborIn07",
-    "map": "tf_harbor_in07",
-    "entrances": [
-     {
-      "id": 1,
-      "x": 120,
-      "z": 168,
-      "facing": "NORTH"
-     }
-    ],
-    "exits": [
-     {
-      "id": 1,
-      "to": "NorthroadTfHarbor",
-      "entrance": 8
-     }
-    ],
-    "actors": [
-     {
-      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
-      "x": 72,
-      "z": 88,
-      "say": "tf_harbor_in07"
-     }
-    ]
-   },
-   {
-    "name": "NorthroadTfHarborIn08",
-    "map": "tf_harbor_in08",
-    "entrances": [
-     {
-      "id": 1,
-      "x": 184,
-      "z": 216,
-      "facing": "NORTH"
-     }
-    ],
-    "exits": [
-     {
-      "id": 1,
-      "to": "NorthroadTfHarbor",
-      "entrance": 9
-     }
-    ],
-    "actors": [
-     {
-      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
-      "x": 168,
-      "z": 88,
-      "say": "tf_harbor_in08"
      }
     ]
    }

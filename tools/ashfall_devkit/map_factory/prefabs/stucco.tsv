@@ -3,8 +3,7 @@
 # kind	name	source	x	y	w	h	tags	mask	base	note
 terrain	grass	map_119	7	15	1	1				Tolbi grass (single cells)
 texture	ground	map_119	7	15	4	2				Tolbi grass and sand
-texture	cobble	map_119	17	11	4	2				Tolbi hexagonal paving
-texture	cobble	map_119	17	9	4	2				Tolbi hexagonal paving
+texture	cobble	map_119	17	11	4	2	aligned			Tolbi hexagonal paving
 prefab	tolbi_house	map_119	24	2	5	5	building,house,residential	ground	8	Tolbi house, teal roof
 prefab	tolbi_house_b	map_119	9	2	5	7	building,house,residential	ground	8	Tolbi house with an awning
 prefab	tolbi_inn	map_119	32	2	4	9	building,inn,commercial	ground	8	Tolbi inn (two storeys)

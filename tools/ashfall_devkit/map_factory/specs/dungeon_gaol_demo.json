@@ -1,6 +1,7 @@
 {
  "id": "df_gaol",
  "label": "DfGaol",
+ "owner": "claude",
  "note": "Dunforge demonstration dungeon: an isolated development map reached only from the Townforge harbor demo. Not campaign content.",
  "seed": 4,
  "size": [

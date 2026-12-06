@@ -121,8 +121,9 @@ def stage_quest(stage, plan):
         return
     import quest_gen
     cfg = plan['quest']; quest_gen.validate(cfg)
-    # flag owner (development policy ranges, quest_gen owner_ranges): the plan says whose flags it allocates
-    g = quest_gen.Gen(cfg, ROOT, plan.get('owner', 'claude')); g.files, g.orig = stage.files, stage.orig
+    # flag owner (development policy ranges, quest_gen owner_ranges): the plan must say whose flags it allocates
+    mapfab.need(plan.get('owner') in ('claude', 'gpt'), 'a plan with a quest must say whose flags it allocates: "owner": "claude" or "gpt" (development policy ranges)')
+    g = quest_gen.Gen(cfg, ROOT, plan['owner']); g.files, g.orig = stage.files, stage.orig
 
     def find_table(tbl):                         # staged files first: the scenes above are not on disk yet
         pat = re.compile(r'struct Trigger ' + re.escape(tbl) + r'\[\]')

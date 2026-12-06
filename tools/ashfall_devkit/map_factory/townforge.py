@@ -83,14 +83,24 @@ class Plan:
         self.water_y = H - wh if wh else H
         self.board_y = self.water_y - 2 if wh else H
         self.main_y = self.board_y - 6 if wh else H - 4            # main street rows main_y, main_y + 1
-        tallest = max(self.lib.prefabs[n]['rect'][3] for n in self.lib.with_tag(['building']))
-        self.upper_y = self.main_y - tallest - 3                     # upper street rows upper_y, upper_y + 1
-        need(self.upper_y - tallest >= 1, f'map too short for two rows of buildings (tallest {tallest} rows)')
+        dk = {d['kind']: d for d in self.t['districts']}
+        mid = dk.get('commercial') or dk.get('residential'); north = dk.get('residential') or mid
+        tallest = max(self.lib.prefabs[n]['rect'][3] for n in self.pool(mid))
+        tallest_n = max(self.lib.prefabs[n]['rect'][3] for n in self.pool(north))
+        tr = self.t.get('terrace')
+        self.elev = tr['height'] if tr else 0; self.shift = self.elev // 2
+        self.cliff_rows = self.lib.prefabs[tr.get('cliff', 'cliff')]['rect'][3] if tr else 0
+        # with a terrace the north band stands `height` higher: below its street, two rows of ground and the
+        # cliff (its last ground row is the retaining wall, `edge_y`), then the middle band
+        self.upper_y = self.main_y - tallest - 3 - (self.cliff_rows + 1 if tr else 0) - 2   # upper street rows upper_y, upper_y + 1
+        self.edge_y = self.upper_y + 1 + self.cliff_rows + 1 if tr else None
+        need(self.upper_y - tallest_n - self.shift - 2 >= 0, f'map too short for two rows of buildings (tallest {tallest_n}/{tallest} rows)')
         xs = [W // 2 - 1]
         if W >= 40:
             xs += [W // 5, W - W // 5 - 2]
         self.cross = sorted(xs)                                     # cross streets, 2 cells wide
-        self.bands = dict(north=(0, 0, W, self.upper_y + 2), middle=(0, self.upper_y + 2, W, self.main_y + 2 - self.upper_y - 2),
+        nb = (self.edge_y + 1) if tr else self.upper_y + 2
+        self.bands = dict(north=(0, 0, W, nb), middle=(0, nb, W, self.main_y + 2 - nb),
                           harbor=(0, self.main_y + 2, W, self.water_y - self.main_y - 2))
         if wh:
             self.bands['water'] = (0, self.water_y, W, H - self.water_y)
@@ -105,6 +115,8 @@ class Plan:
             bottom = min(y0 + h - 1, self.board_y if band == 'harbor' else self.main_y + 1)
             if band == 'north':
                 top = max(y0, self.upper_y)
+                if self.elev:
+                    bottom = self.edge_y                    # down to the stairs
             if top <= bottom:
                 ops.append(dict(op='path', terrain=terrain, points=[[cx, top], [cx, bottom]], width=2, wobble=0.0))
         return ops
@@ -112,14 +124,19 @@ class Plan:
     def row_of_buildings(self, name, rect, street_y, district, rng, ops, reserved):
         """Fill a band's row with buildings whose doorways sit on the street's top row."""
         pool = self.pool(district); need(pool, f'district {district["name"]}: no building prefab with a doorway')
-        uses = {n: 0 for n in pool}; x = 1 + rng.randrange(2); prev = None; placed = 0
-        limit = district.get('count', 99)
+        uses = {n: 0 for n in pool}; x = 1 + rng.randrange(3); prev = None; placed = 0
+        limit = district.get('count', 99); gardens = self.t.get('gardens', 0.2)
         while x < self.W - 2 and placed < limit:
+            if placed and rng.random() < gardens and self.garden(x, street_y, rect, rng, ops, reserved):
+                x += 6 + rng.randrange(2); continue
             # Least-used first, never the same prefab twice running: variety without a fixed rotation.
             order = sorted(pool, key=lambda n: (uses[n], rng.random()))
             choice = next((n for n in order if n != prev), order[0])
             pw, ph = self.lib.prefabs[choice]['rect'][2:]; dx, dy = self.prefab_door(choice)
-            bx, by = x, street_y - 1 - dy
+            setback = rng.choice([0, 0, 1, 2])                    # not every front on the street line
+            bx, by = x, street_y - 1 - dy - setback
+            while by - self.shift * (rect[1] == 0 and self.elev > 0) < rect[1] and setback:
+                setback -= 1; by += 1
             span = set(range(bx - 1, bx + pw + 1))
             if any(c in span or c + 1 in span for c in self.cross) or by < rect[1] or not self.free(bx, by, pw, ph):
                 x += 1; continue
@@ -128,9 +145,26 @@ class Plan:
             self.doors.append(dict(district=district['name'], prefab=choice, x=bx + dx, y=by + dy, kind=self.kind_of(choice)))
             door_id = len(self.doors) + 1                      # exit 1 is the town's own way out
             ops.append(dict(op='place', prefab=choice, at=[bx, by], door=door_id))
+            if setback:                                          # a front path from the door to the street
+                ops.append(dict(op='path', terrain='cobble', points=[[bx + dx, by + dy + 1], [bx + dx, street_y - 1]], width=1))
             reserved.append((bx, by, pw, ph)); uses[choice] += 1; prev = choice; placed += 1
-            x = bx + pw + 1 + rng.randrange(3)
+            x = bx + pw + rng.choice([1, 2, 2, 3, 4, 5])
         return placed
+
+    def garden(self, x, street_y, rect, rng, ops, reserved):
+        """An empty lot between houses: a small grove (and a fence where the library has one) set back from
+        the street, so a row of buildings breaks up as a real street does."""
+        if any(c in range(x - 1, x + 7) for c in self.cross) or x + 6 > self.W - 2:
+            return False
+        trees = [n for n in self.lib.with_tag(['tree']) if self.lib.prefabs[n]['rect'][2] <= 5]
+        if not trees:
+            return False
+        h = max(self.lib.prefabs[n]['rect'][3] for n in trees) + 1
+        lot = [x, max(rect[1] + self.shift, street_y - 1 - h), 6, h]
+        ops.append(dict(op='scatter', prefabs=trees, count=2, rect=lot, spacing=0, cluster=0.8))
+        if 'fence_h' in self.lib.prefabs:
+            ops.append(dict(op='place', prefab='fence_h', at=[x + 1, street_y - 1]))
+        reserved.append(tuple(lot)); return True
 
     def kind_of(self, prefab):
         tags = self.lib.prefabs[prefab]['tags']
@@ -188,7 +222,15 @@ class Plan:
             if band != 'harbor':
                 ops += self.scatter_ops(rect, rng, veg, ['tree', 'bush'], 3)
             ops.append(dict(op='exit', id=1, rect=[0, self.main_y, 1, 2])) if band == 'middle' else None
-            self.sections.append(dict(name=band, rect=list(rect), ops=ops))
+            sec = dict(name=band, rect=list(rect), ops=ops)
+            if band == 'north' and self.elev:
+                tr = t['terrace']; sw = self.lib.prefabs[tr.get('stairs', 'stairs')]['rect'][2]
+                treads = tr.get('treads', [1, 2])
+                sec['elevation'] = self.elev
+                ops.append(dict(op='terrace', height=self.elev, edge_y=self.edge_y, cliff=tr.get('cliff', 'cliff'),
+                                stairs_prefab=tr.get('stairs', 'stairs'), treads=treads,
+                                stairs=[c - treads[0] for c in self.cross]))
+            self.sections.append(sec)
         wf = t.get('waterfront', {})
         if wf.get('docks') and 'water' in self.bands:
             rng = self.rng('water'); sec = next(s for s in self.sections if s['name'] == 'water')
@@ -218,7 +260,9 @@ class Plan:
                     entrances=[dict(id=1, x=self.arrival[0], y=self.arrival[1])] +
                               [dict(id=k + 2, x=d['x'], y=d['y'] + 1) for k, d in enumerate(self.doors)],
                     npcs=[dict(x=n['x'], y=n['y']) for n in self.npcs],
-                    generator=dict(tool='townforge', town=t['id'], seed=self.seed))
+                    generator=dict(tool='townforge', town=t['id'], seed=self.seed,
+                                   terrace=dict(height=self.elev, edge_y=self.edge_y,
+                                                stairs=list(self.cross)) if self.elev else None))
         if self.lib.tilesets > 1:
             spec['composite'] = True
         if self.locked:
@@ -329,7 +373,8 @@ def combine(town_path, dungeon_path, out, plan_id='forge_demo'):
     _, ext, ints, tplan = generate(town, out); g, specs, dplan, rep = dunforge.generate(dun, out)
     need(town['family'] == dun['family'], 'town and dungeon must share one scene family')
     msgs = dict(tplan['scenes']['messages']); msgs.update(dplan['scenes']['messages'])
-    plan = dict(id=plan_id, note=f'{town["id"]} and {dun["id"]}: generated, isolated development maps; not campaign content.',
+    need(dun.get('owner') in ('claude', 'gpt'), f'{dungeon_path}: "owner" (claude or gpt) says whose flag range its quest uses')
+    plan = dict(id=plan_id, owner=dun['owner'], note=f'{town["id"]} and {dun["id"]}: generated, isolated development maps; not campaign content.',
                 maps=tplan['maps'] + dplan['maps'],
                 scenes=dict(id=plan_id, family=town['family'], messages=msgs,
                             scenes=tplan['scenes']['scenes'] + dplan['scenes']['scenes']),
@@ -355,6 +400,20 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
     steps = [dict(expect=dict(scene=f'SceneId_{harbor}', near=[px(ents[1]['x']), px(ents[1]['y']), 8], dialogue='closed'),
                   label='arrived in the generated harbor'), dict(shot='harbor-arrival')]
     others = lambda k: [d for d in door_ids if d != k] + [1]                    # noqa: E731
+    gen = town.get('generator', {})
+    if gen.get('terrace'):
+        tr = gen['terrace']; sx = tr['stairs'][0]; ey = tr['edge_y']; H = tr['height']
+        steps += [dict(walk_to=[px(sx), px(ey + 2)], map=tmap, avoid_behaviors=door_ids + [1], tol=4, budget=120),
+                  dict(expect=dict(scene=f'SceneId_{harbor}', height=[0, 3]), label='below the terrace: ground height 0'),
+                  dict(shot='terrace-below'),
+                  dict(walk_to=[px(sx), px(ey - 3)], map=tmap, avoid_behaviors=door_ids + [1], tol=4, budget=60),
+                  dict(expect=dict(scene=f'SceneId_{harbor}', near=[px(sx), px(ey - 3), 8], height=[H * 8 - 3, H * 8 + 3]),
+                       label=f'up the stairs: the leader stands {H * 8} pixels higher on the terrace'),
+                  dict(shot='terrace-above'),
+                  dict(press='LEFT', hold=1.0, wait=0.6), dict(press='DOWN', hold=1.2, wait=0.6),
+                  dict(expect=dict(scene=f'SceneId_{harbor}', height=[H * 8 - 3, H * 8 + 3]),
+                       label='the retaining wall: walking south off the terrace edge (not at the stairs) stays on top'),
+                  dict(shot='terrace-edge')]
     for k in (doors or door_ids):
         e = ents[k]; inner = json.loads((g / f'{town_id}_in{k - 1:02d}.json').read_text())
         ie = inner['entrances'][0]; iname = prefix + inner['label']

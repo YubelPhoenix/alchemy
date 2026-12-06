@@ -290,6 +290,8 @@ class Run:
                 if v[0] <= st['x'] < v[2] and v[1] <= st['z'] < v[3]: bad.append(f'pos ({st["x"]:.0f},{st["z"]:.0f}) inside {v}')
             elif k == 'near':
                 if abs(st['x'] - v[0]) > v[2] or abs(st['z'] - v[1]) > v[2]: bad.append(f'pos ({st["x"]:.0f},{st["z"]:.0f}) not within {v[2]} of ({v[0]},{v[1]})')
+            elif k == 'height':    # [min, max] pixels above ground 0: the leader's own height (raised ground lifts the actor)
+                if not v[0] <= abs(st['y']) <= v[1]: bad.append(f'leader height {st["y"]:.1f} not in {v}')
             else: raise Fail(f'unknown condition {k}')
         return bad
     # ---- steps -------------------------------------------------------------------------------------------------

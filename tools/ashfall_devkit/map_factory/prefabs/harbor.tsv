@@ -2,9 +2,13 @@
 # waterfront (map_106). Rectangles are screen cells; base is the ground height they stand on.
 # kind	name	source	x	y	w	h	tags	mask	base	note
 terrain	grass	map_093	22	18	1	1				Kalay grass (single cells; open ground uses the ground texture)
-texture	cobble	map_093	6	16	4	2				Kalay main road: the bond repeats every 4 x 2 cells
-texture	ground	map_093	21	18	4	2				Kalay grass with sand worn through
-texture	ground	map_093	25	18	4	2				Kalay grass with sand worn through
+texture	cobble	map_093	6	16	4	2	aligned			Kalay main road: the bond repeats every 4 x 2 cells
+texture	ground	map_093	19	28	4	2				Kalay grass with worn sand (patches from harvest.py textures, mixed per block)
+texture	ground	map_093	5	27	4	2				Kalay grass with worn sand
+texture	ground	map_093	28	30	4	2				Kalay grass with worn sand
+texture	ground	map_093	22	18	4	2				Kalay grass with worn sand
+prefab	cliff	map_093	9	6	2	3	cliff,terrace		0	Kalay rock face (a 2-cell repeat)
+prefab	stairs	map_093	12	6	4	3	stairs,terrace		0	Kalay stone stairs; columns 1-2 are the treads, 0 and 3 its side walls
 terrain	planks	map_106	23	15	1	1				Tolbi Docks pier planking
 prefab	house_small	map_093	2	7	4	6	building,house,residential,small		0	Kalay cottage
 prefab	house_east	map_093	24	20	5	6	building,house,residential		0	Kalay house, side window

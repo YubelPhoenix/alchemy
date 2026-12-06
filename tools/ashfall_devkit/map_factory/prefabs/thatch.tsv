@@ -3,6 +3,7 @@
 # kind	name	source	x	y	w	h	tags	mask	base	note
 terrain	grass	map_031	21	27	1	1				Bilibin meadow (single cells)
 texture	ground	map_031	21	27	4	2				Bilibin meadow
+texture	ground	map_031	0	30	4	2				Bilibin meadow with flowers
 texture	cobble	map_031	12	13	2	2				Bilibin trodden earth (2x2 patches mixed: an organic path)
 texture	cobble	map_031	12	6	2	2				Bilibin trodden earth
 texture	cobble	map_031	15	20	2	2				Bilibin trodden earth

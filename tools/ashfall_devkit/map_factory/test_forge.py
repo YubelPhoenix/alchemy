@@ -73,6 +73,21 @@ class Town(unittest.TestCase):
         self.assertNotEqual(a['sections'], b['sections'])
 
 
+class Terrace(unittest.TestCase):
+    def test_raised_district_reached_only_by_stairs(self):
+        import sim
+        p = townforge.Plan(TOWN).build(); spec = p.exterior_spec(); tr = spec['generator']['terrace']
+        self.assertTrue(tr and tr['height'] == 4)
+        b = mapfab.Builder(spec); b.build(); fm = mapfab.FabMap(b); W = b.m.W; ey = tr['edge_y']
+        sh = b.tables.shapes
+        self.assertEqual(sh[b.m.layers[0][(ey - 3) * W + 5][2]][1], 4, 'terrace ground stands 4 higher')
+        self.assertEqual(sh[b.m.layers[0][(ey + 2) * W + 5][2]][1], 0, 'ground below stays at 0')
+        e = spec['entrances'][0]; seen, _ = sim.reach(fm, [(e['x'], e['y'])])
+        self.assertIn((tr['stairs'][0], ey - 3), seen, 'the terrace is reached up the stairs')
+        blocked, _ = sim.reach(fm, [(e['x'], e['y'])], dynamic_blocked=[(c + k, ey - r) for c in tr['stairs'] for k in (0, 1) for r in (0, 1)])
+        self.assertNotIn((tr['stairs'][0], ey - 3), blocked, 'with the stairs closed the terrace is out of reach (retaining wall)')
+
+
 class Styles(unittest.TestCase):
     def test_village_and_stucco_towns_generate_and_pass_qa(self):
         for name in ('town_village_demo.json', 'town_stucco_demo.json'):

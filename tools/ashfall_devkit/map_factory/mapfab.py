@@ -186,6 +186,7 @@ class Library:
                 # under one name are mixed block by block (hand-painted grass and sand that never repeats).
                 need(base in ('', '0'), f'{self.path.name}:{n}: a texture is flat ground at height 0')
                 e = self.textures.setdefault(name_, dict(kind='texture', name=name_, source=src, rect=rect, tags=[], base='0', line=n, blocks=[]))
+                e['tags'] = sorted(set(e['tags']) | {v for v in tags.split(',') if v})
                 e['blocks'].append(dict(source=src, rect=rect, line=n)); continue
             need(name_ not in self.terrains and name_ not in self.prefabs, f'{self.path.name}:{n}: duplicate {name_}')
             need(base in ('', 'auto') or re.fullmatch(r'\d+', base) and int(base) % 2 == 0,
@@ -343,6 +344,13 @@ class Tables:
         return ((p & 0xf000) | i, b, j)
 
 
+    def shape(self, row):
+        """Index of a shape row (appended if new): collision only, no picture."""
+        sh = tuple(row); j = self.shape_index.get(sh)
+        if j is None:
+            j = len(self.shapes); need(j < 256, 'shape table full (256)'); self.shapes.append(sh); self.shape_index[sh] = j
+        return j
+
     def finalize(self, layers):
         """A composite's rows hold placeholder tile words until its colours are packed (composite.py): replace
         them with final words, fold rows that turn out equal to an earlier one (so a rebuild over a table on
@@ -394,13 +402,15 @@ def resolve_fill(primary):
 
 
 class Builder:
-    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice')
+    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
         self.composite = bool(spec.get('composite'))
         self.lib = Library(spec['library'], mixed=self.composite)
-        self.primary = Source.get(spec.get('tileset') or next(iter(self.lib.terrains.values()))['source'])
+        first = next(iter(list(self.lib.terrains.values()) + list(self.lib.textures.values()) + list(self.lib.prefabs.values())), None)
+        need(first or spec.get('tileset'), f'library {self.lib.name} is empty')
+        self.primary = Source.get(spec.get('tileset') or first['source'])
         self.comp = None
         if self.composite:
             import composite
@@ -423,13 +433,45 @@ class Builder:
             rect = tuple(sec.get('rect') or (0, 0, self.m.W, self.m.H))
             need(rect[0] >= 0 and rect[1] >= 0 and rect[0] + rect[2] <= self.m.W and rect[1] + rect[3] <= self.m.H,
                  f'section {sec["name"]}: rect outside the map')
+            elev = sec.get('elevation', 0)
+            need(elev % 2 == 0 and 0 <= elev <= 32, f'section {sec["name"]}: elevation is an even ground height 0..32')
             for i, op in enumerate(sec.get('ops', [])):
+                # An elevated section's ops work in ground (collision) cells: what they draw lands elevation/2 rows
+                # further north on screen, and the ground they set stands `elevation` higher, as the game draws
+                # raised ground. A terrace op draws the cliff and stairs in screen cells itself.
+                self.elev = elev if op['op'] != 'terrace' else 0
                 getattr(self, 'op_' + op['op'])(sec, rect, i, op, self.rng(sec, i))
+            self.elev = 0
         self.tables.finalize(self.m.layers)
         self.fill = [self.tables.adopt(self.primary, f, li) for li, f in enumerate(resolve_fill(self.primary))]
         return self.m
 
     # -- helpers
+    elev = 0
+
+    def raised(self, z, h):
+        """Shape index z of this map's table with its heights raised by h (negative heights, pits, stay)."""
+        r = list(self.tables.shapes[z])
+        for k in ((1,) if (r[0] & 15) in (0, 14, 15) else (1, 2)):
+            if r[k] < 128:
+                r[k] += h
+        return self.tables.shape(r)
+
+    def put(self, li, x, y, cell, owner=None):
+        """Model.put, through the current section's elevation: collision (behavior, shape) at ground cell (x, y)
+        raised by the elevation, picture elevation/2 rows north; each keeps what the other cell already holds."""
+        if not self.elev:
+            return self.m.put(li, x, y, cell, owner)
+        s = self.elev // 2; m = self.m
+        if li == 0 and m.inside(x, y):
+            p0, _, _ = m.layers[0][y * m.W + x]
+            m.layers[0][y * m.W + x] = (p0, cell[1], self.raised(cell[2], self.elev))
+            if owner is not None:
+                m.owner[y * m.W + x] = owner
+        if m.inside(x, y - s):
+            _, b0, z0 = m.layers[li][(y - s) * m.W + x]
+            m.layers[li][(y - s) * m.W + x] = (cell[0], b0, z0) if li == 0 else cell
+
     @staticmethod
     def clip(rect, x, y):
         return rect[0] <= x < rect[0] + rect[2] and rect[1] <= y < rect[1] + rect[3]
@@ -440,9 +482,12 @@ class Builder:
         if tx is None:
             return self.terrain_pick(name, rng)
         bw, bh = tx['blocks'][0]['rect'][2:]
-        k = random.Random(f'{self.seed}:{name}:{x // bw}:{y // bh}').randrange(len(tx['blocks'])) if len(tx['blocks']) > 1 else 0
+        # Rows of blocks are offset by a seeded amount (no visible grid) unless the texture is a bond that must
+        # line up (`aligned`, e.g. cobbles); each block position draws its own patch.
+        xs = x if 'aligned' in tx['tags'] else x + random.Random(f'{self.seed}:{name}:row{y // bh}').randrange(bw)
+        k = random.Random(f'{self.seed}:{name}:{xs // bw}:{y // bh}').randrange(len(tx['blocks'])) if len(tx['blocks']) > 1 else 0
         blk = tx['blocks'][k]; s = Source.get(blk['source']); bx, by, w, h = blk['rect']
-        return s, (s.cell(0, bx + x % w, by + y % h)[0], 0, (0, 0, 0, 0))
+        return s, (s.cell(0, bx + xs % w, by + y % h)[0], 0, (0, 0, 0, 0))
 
     def terrain_pick(self, name, rng):
         s, variants = self.lib.terrain_cells(name)
@@ -469,7 +514,7 @@ class Builder:
                 continue
             if 1 <= c[1] <= 239:
                 c = (c[0], remap.get(c[1], 0), c[2])
-            self.m.put(li, x, y, self.tables.adopt(s, c, li), own)
+            self.put(li, x, y, self.tables.adopt(s, c, li), own)
             if solid and li == 0:
                 self.m.solid[y * self.m.W + x] = True
         self.m.placements.append(dict(section=sec['name'], op=i, prefab=name, x=x0, y=y0, w=w, h=h, door=door))
@@ -481,7 +526,7 @@ class Builder:
             for x in range(r[0], r[0] + r[2]):
                 if self.clip(rect, x, y):
                     s, c = self.terrain_at(op['terrain'], x, y, rng)
-                    self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
+                    self.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
 
     def op_place(self, sec, rect, i, op, rng):
         need(op['prefab'] in self.lib.prefabs, f'{sec["name"]} op {i}: unknown prefab {op["prefab"]}')
@@ -509,9 +554,9 @@ class Builder:
                 for x in range(g[0], g[0] + g[2]):
                     if self.clip(rect, x, y):
                         if op.get('gap_terrain'):
-                            s, c = self.terrain_at(op['gap_terrain'], x, y, rng); self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, 'gap'))
+                            s, c = self.terrain_at(op['gap_terrain'], x, y, rng); self.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, 'gap'))
                         for li in (1, 2):
-                            self.m.put(li, x, y, self.fill[li])
+                            self.put(li, x, y, self.fill[li])
                         self.m.solid[y * self.m.W + x] = False; self.m.reserved[y * self.m.W + x] = True
 
     def op_path(self, sec, rect, i, op, rng):
@@ -531,7 +576,7 @@ class Builder:
         for x, y in sorted(cells):
             if self.clip(rect, x, y) and self.m.inside(x, y) and not self.m.solid[y * self.m.W + x]:
                 s, c = self.terrain_at(op['terrain'], x, y, rng)
-                self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
+                self.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
                 self.m.reserved[y * self.m.W + x] = True
 
     def op_patch(self, sec, rect, i, op, rng):
@@ -549,7 +594,7 @@ class Builder:
             col = 0 if (x - 1, y) not in cells else 2 if (x + 1, y) not in cells else 1
             src, piece = self.lib.autotile_piece(op['autotile'], row, col)
             for li, c in piece:
-                self.m.put(li, x, y, self.tables.adopt(src, c, li), (sec['name'], i, op['autotile']) if li == 0 else None)
+                self.put(li, x, y, self.tables.adopt(src, c, li), (sec['name'], i, op['autotile']) if li == 0 else None)
             if op.get('reserve', True):
                 self.m.reserved[y * self.m.W + x] = True
 
@@ -600,9 +645,55 @@ class Builder:
                     oy = bt - ky if sy > 0 else ah - bt + ky - 1
             src, piece = self.lib.slice_piece(op['autotile'], ox, oy)
             for li, c in piece:
-                self.m.put(li, x, y, self.tables.adopt(src, c, li), (sec['name'], i, op['autotile']) if li == 0 else None)
+                self.put(li, x, y, self.tables.adopt(src, c, li), (sec['name'], i, op['autotile']) if li == 0 else None)
             if (x, y) in band:
                 self.m.solid[y * self.m.W + x] = True
+
+    def op_terrace(self, sec, rect, i, op, rng):
+        """The south edge of a raised section: `edge_y` is its last ground row (height `height`); the cliff prefab is
+        tiled across `x0..x1` on the screen rows that show the drop (its own rows, ending on edge_y), that last
+        ground row becomes wall (a retaining wall the party cannot step off), and at each `stairs` column the stairs
+        prefab is drawn instead and the ground ramps down over the last rows (slopes falling southward, as
+        Kalay's stairs do) to the ground below at height 0."""
+        H = op['height']; ey = op['edge_y']; cliff = op['cliff']; st = op.get('stairs_prefab', 'stairs')
+        cw, ch = self.lib.prefabs[cliff]['rect'][2:]; sw, sh = self.lib.prefabs[st]['rect'][2:]
+        x0, x1 = op.get('x0', 0), op.get('x1', self.m.W)
+        stair_cols = set()
+        for sx in op.get('stairs', []):
+            stair_cols |= set(range(sx, sx + sw))
+
+        def pictures(name, px, py, keep_cols=None):
+            s, cells = self.lib.prefab_cells(name)
+            for dx, dy, li, c in cells:
+                x, y = px + dx, py + dy
+                if not self.m.inside(x, y) or (keep_cols is not None and x not in keep_cols):
+                    continue
+                cc = self.tables.adopt(s, c, li); _, b0, z0 = self.m.layers[li][y * self.m.W + x]
+                self.m.layers[li][y * self.m.W + x] = (cc[0], b0, z0) if li == 0 else cc
+                if li == 0:
+                    self.m.owner[y * self.m.W + x] = (sec['name'], i, name)
+        top = ey - ch + 1
+        for x in range(x0, x1, cw):
+            pictures(cliff, x, top, keep_cols={c for c in range(x, x + cw) if c not in stair_cols and x0 <= c < x1})
+        for x in range(x0, x1):
+            if x in stair_cols:
+                continue
+            k = ey * self.m.W + x; p, _, z = self.m.layers[0][k]
+            self.m.layers[0][k] = (p, MB_WALL, z); self.m.solid[k] = True
+        n = op.get('ramp_rows', 2)
+        treads = op.get('treads') or list(range(sw))           # stair columns that ramp (the rest are its side walls)
+        for sx in op.get('stairs', []):
+            pictures(st, sx, ey - sh + 1)
+            for x in range(sx, sx + sw):
+                if x - sx not in treads:
+                    k = ey * self.m.W + x; p, _, z = self.m.layers[0][k]; self.m.layers[0][k] = (p, MB_WALL, z); self.m.solid[k] = True
+            for k in range(n):                       # row ey-n+1 .. ey: heights fall H .. 0 southward
+                hi, lo = H * (n - k) // n, H * (n - k - 1) // n
+                z = self.tables.shape((2, hi, lo, 0))
+                for x in [sx + c for c in treads]:
+                    if self.m.inside(x, ey - n + 1 + k):
+                        kk = (ey - n + 1 + k) * self.m.W + x; p, _, _ = self.m.layers[0][kk]
+                        self.m.layers[0][kk] = (p, 0, z); self.m.solid[kk] = False; self.m.reserved[kk] = True
 
     def op_clear(self, sec, rect, i, op, rng):
         x0, y0, w, h = op['rect']
@@ -982,12 +1073,17 @@ def budget(out, extra):
         return dict(status='unverified', reason='tools/out/ags-graphics not built (make tools)')
     sizes = {}
     with tempfile.TemporaryDirectory() as t:
+        composite_files = [(f'{n}.png', f) for n, f in (('palette', 'palette.gbapal.lz'), ('tiles_a', 'tiles_a.4bpp.mtf'), ('tiles_b', 'tiles_b.4bpp.mtf'),
+                                                         ('tiles_c', 'tiles_c.4bpp.mtf'), ('tiles_d', 'tiles_d.4bpp.mtf'))] if (out / 'palette.png').is_file() else []
         for src, dst in [('map.txt', 'map.grid.lz'), ('metatiles.tsv', 'metatiles.delta1.lz'), ('shapes.tsv', 'shapes.table.lz')] + \
-                [(n, n.replace('.tsv', '.script.lz')) for n in extra.values()]:
+                [(n, n.replace('.tsv', '.script.lz')) for n in extra.values()] + composite_files:
             r = subprocess.run([str(exe), str(out / src), f'{t}/{dst}'], capture_output=True, text=True)
             if r.returncode:
                 return dict(status='failed', file=src, error=r.stderr.strip()[-400:])
             sizes[dst] = os.path.getsize(f'{t}/{dst}')
+    if composite_files:
+        return dict(status='passed', evidence='encoded with tools/out/ags-graphics', bytes=sizes, total=sum(sizes.values()),
+                    new_resources=6, note='composite: its own palette and four tile sheets (resources counted in total)')
     return dict(status='passed', evidence='encoded with tools/out/ags-graphics', bytes=sizes, total=sum(sizes.values()),
                 new_resources=1, note='borrows the primary palette and tile sheets: no new graphics resources')
 

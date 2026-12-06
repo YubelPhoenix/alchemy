@@ -174,3 +174,33 @@ if __name__ == '__main__':
         rooms_main(sys.argv[2:])
     else:
         main()
+
+
+def textures(src, w=4, h=2, n=8, kind='ground'):
+    """Quiet patches of open ground (flat, walkable, nothing drawn above) to sample as a texture: the lowest colour
+    variance first, never overlapping, so a texture mixes many hand-painted patches instead of repeating one."""
+    s = mapfab.Source.get(src); im, _, _ = mapfab.project().render_detailed(s.row); im = im.convert('RGB')
+
+    def ok(x, y):
+        p, b, z = s.cell(0, x, y); r = s.d['shapes'][z]
+        return b == 0 and (r[0] & 15) in (0, 14, 15) and r[1] < 128 and all(s.transparent(li, s.cell(li, x, y)[0] & 4095) for li in (1, 2))
+    cands = []
+    for y in range(s.H - h + 1):
+        for x in range(s.W - w + 1):
+            if all(ok(x + i, y + j) for i in range(w) for j in range(h)):
+                px = [im.getpixel((x * 16 + i, y * 16 + j)) for i in range(0, w * 16, 3) for j in range(0, h * 16, 3)]
+                mean = [sum(p[k] for p in px) / len(px) for k in range(3)]
+                var = sum(sum((p[k] - mean[k]) ** 2 for k in range(3)) for p in px) / len(px)
+                cands.append((var, x, y, mean))
+    if kind == 'ground':                       # vegetation-coloured ground, not paving, sand or water
+        cands = [c for c in cands if c[3][1] >= c[3][0] - 5 and c[3][1] > c[3][2] + 40]
+    cands.sort(); out = []
+    ref = cands[0][3] if cands else None
+    for var, x, y, mean in cands:
+        if sum(abs(mean[k] - ref[k]) for k in range(3)) > 90:        # another kind of ground (paving, water)
+            continue
+        if all(x + w <= a or a + w <= x or y + h <= b or b + h <= y for _, a, b in out):
+            out.append((var, x, y))
+        if len(out) >= n:
+            break
+    return [dict(source=src, rect=[x, y, w, h], variance=round(v)) for v, x, y in out]

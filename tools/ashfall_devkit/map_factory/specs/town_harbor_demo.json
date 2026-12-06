@@ -5,7 +5,7 @@
  "seed": 7,
  "size": [
   48,
-  40
+  50
  ],
  "library": "harbor",
  "interior_library": "harbor_interior",
@@ -49,5 +49,15 @@
  },
  "vegetation": 0.6,
  "clutter": 0.6,
- "npcs": 2
+ "npcs": 2,
+ "terrace": {
+  "height": 4,
+  "cliff": "cliff",
+  "stairs": "stairs",
+  "treads": [
+   1,
+   2
+  ]
+ },
+ "gardens": 0.25
 }

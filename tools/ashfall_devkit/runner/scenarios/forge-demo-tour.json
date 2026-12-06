@@ -12,7 +12,7 @@
   "entrance": 1,
   "xz": [
    24,
-   408
+   568
   ],
   "flags": [],
   "coins": 100
@@ -23,7 +23,7 @@
     "scene": "SceneId_NorthroadTfHarbor",
     "near": [
      24,
-     408,
+     568,
      8
     ],
     "dialogue": "closed"
@@ -35,8 +35,98 @@
   },
   {
    "walk_to": [
-    88,
-    200
+    152,
+    376
+   ],
+   "map": "fab_tf_harbor",
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 120
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "height": [
+     0,
+     3
+    ]
+   },
+   "label": "below the terrace: ground height 0"
+  },
+  {
+   "shot": "terrace-below"
+  },
+  {
+   "walk_to": [
+    152,
+    296
+   ],
+   "map": "fab_tf_harbor",
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 60
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     152,
+     296,
+     8
+    ],
+    "height": [
+     29,
+     35
+    ]
+   },
+   "label": "up the stairs: the leader stands 32 pixels higher on the terrace"
+  },
+  {
+   "shot": "terrace-above"
+  },
+  {
+   "press": "LEFT",
+   "hold": 1.0,
+   "wait": 0.6
+  },
+  {
+   "press": "DOWN",
+   "hold": 1.2,
+   "wait": 0.6
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "height": [
+     29,
+     35
+    ]
+   },
+   "label": "the retaining wall: walking south off the terrace edge (not at the stairs) stays on top"
+  },
+  {
+   "shot": "terrace-edge"
+  },
+  {
+   "walk_to": [
+    248,
+    232
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -45,8 +135,6 @@
     5,
     6,
     7,
-    8,
-    9,
     1
    ],
    "tol": 4,
@@ -80,8 +168,8 @@
    "expect": {
     "scene": "SceneId_NorthroadTfHarbor",
     "near": [
-     88,
-     200,
+     248,
+     232,
      16
     ]
    },
@@ -89,8 +177,8 @@
   },
   {
    "walk_to": [
-    216,
-    200
+    472,
+    264
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -99,8 +187,6 @@
     5,
     6,
     7,
-    8,
-    9,
     1
    ],
    "tol": 4,
@@ -134,8 +220,8 @@
    "expect": {
     "scene": "SceneId_NorthroadTfHarbor",
     "near": [
-     216,
-     200,
+     472,
+     264,
      16
     ]
    },
@@ -143,8 +229,8 @@
   },
   {
    "walk_to": [
-    456,
-    200
+    664,
+    264
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -153,8 +239,6 @@
     5,
     6,
     7,
-    8,
-    9,
     1
    ],
    "tol": 4,
@@ -188,8 +272,8 @@
    "expect": {
     "scene": "SceneId_NorthroadTfHarbor",
     "near": [
-     456,
-     200,
+     664,
+     264,
      16
     ]
    },
@@ -197,8 +281,8 @@
   },
   {
    "walk_to": [
-    696,
-    200
+    264,
+    568
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -207,8 +291,6 @@
     4,
     6,
     7,
-    8,
-    9,
     1
    ],
    "tol": 4,
@@ -223,8 +305,8 @@
    "expect": {
     "scene": "SceneId_NorthroadTfHarborIn04",
     "near": [
-     136,
      152,
+     216,
      16
     ]
    },
@@ -242,8 +324,8 @@
    "expect": {
     "scene": "SceneId_NorthroadTfHarbor",
     "near": [
-     696,
-     200,
+     264,
+     568,
      16
     ]
    },
@@ -251,8 +333,8 @@
   },
   {
    "walk_to": [
-    104,
-    408
+    472,
+    568
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -261,8 +343,6 @@
     4,
     5,
     7,
-    8,
-    9,
     1
    ],
    "tol": 4,
@@ -277,8 +357,8 @@
    "expect": {
     "scene": "SceneId_NorthroadTfHarborIn05",
     "near": [
+     136,
      152,
-     216,
      16
     ]
    },
@@ -296,8 +376,8 @@
    "expect": {
     "scene": "SceneId_NorthroadTfHarbor",
     "near": [
-     104,
-     408,
+     472,
+     568,
      16
     ]
    },
@@ -305,8 +385,8 @@
   },
   {
    "walk_to": [
-    216,
-    408
+    664,
+    568
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -315,8 +395,6 @@
     4,
     5,
     6,
-    8,
-    9,
     1
    ],
    "tol": 4,
@@ -350,8 +428,8 @@
    "expect": {
     "scene": "SceneId_NorthroadTfHarbor",
     "near": [
-     216,
-     408,
+     664,
+     568,
      16
     ]
    },
@@ -359,116 +437,8 @@
   },
   {
    "walk_to": [
-    488,
-    408
-   ],
-   "map": "fab_tf_harbor",
-   "avoid_behaviors": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    9,
-    1
-   ],
-   "tol": 4,
-   "budget": 90
-  },
-  {
-   "press": "UP",
-   "hold": 0.5,
-   "wait": 2.0
-  },
-  {
-   "expect": {
-    "scene": "SceneId_NorthroadTfHarborIn07",
-    "near": [
-     120,
-     168,
-     16
-    ]
-   },
-   "label": "door 8 leads into its furnished interior"
-  },
-  {
-   "shot": "interior-8"
-  },
-  {
-   "press": "DOWN",
-   "hold": 0.5,
-   "wait": 2.0
-  },
-  {
-   "expect": {
-    "scene": "SceneId_NorthroadTfHarbor",
-    "near": [
-     488,
-     408,
-     16
-    ]
-   },
-   "label": "interior 8 returns to its door"
-  },
-  {
-   "walk_to": [
-    664,
-    408
-   ],
-   "map": "fab_tf_harbor",
-   "avoid_behaviors": [
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    1
-   ],
-   "tol": 4,
-   "budget": 90
-  },
-  {
-   "press": "UP",
-   "hold": 0.5,
-   "wait": 2.0
-  },
-  {
-   "expect": {
-    "scene": "SceneId_NorthroadTfHarborIn08",
-    "near": [
-     184,
-     216,
-     16
-    ]
-   },
-   "label": "door 9 leads into its furnished interior"
-  },
-  {
-   "shot": "interior-9"
-  },
-  {
-   "press": "DOWN",
-   "hold": 0.5,
-   "wait": 2.0
-  },
-  {
-   "expect": {
-    "scene": "SceneId_NorthroadTfHarbor",
-    "near": [
-     664,
-     408,
-     16
-    ]
-   },
-   "label": "interior 9 returns to its door"
-  },
-  {
-   "walk_to": [
     216,
-    216
+    280
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -478,8 +448,6 @@
     5,
     6,
     7,
-    8,
-    9,
     1
    ],
    "tol": 4,
@@ -515,7 +483,7 @@
   {
    "walk_to": [
     24,
-    408
+    568
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -524,9 +492,7 @@
     4,
     5,
     6,
-    7,
-    8,
-    9
+    7
    ],
    "tol": 4,
    "budget": 90
