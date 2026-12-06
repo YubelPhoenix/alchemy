@@ -567,13 +567,13 @@ def op_cavern(b, sec, rect, i, op, rng):
 # the native map, so nothing else (torches, water, doorways) can turn up in them.
 
 OUT_WORDS = {'map_021': (219, 216, 343)}      # layer-1 words that mean "outside" (black first; the others are not drawn)
-# Tiles the outside is made of: any layer-1 metatile drawn only with these is outside (black and its dark speckle).
-OUT_TILES = {'map_021': {6274, 4226}}
+# Tile numbers the outside is drawn with (any flip): a layer-1 metatile made only of these is outside.
+OUT_TILES = {'map_021': {0x82}}
 EMPTY_WORDS = {'map_021': 2}
 ORB_WORDS = {'map_021': set(range(8, 19))}
 DOORS = {'map_021': [(6, 2, 3, 3), (24, 4, 3, 4)]}  # wall pieces with a doorway cut in them: not brush pieces
 # (FEATURES, the light orbs, are banned too: the wall pieces behind an orb carry its glow.)
-WALL_WINDOWS = (((-1, 1), (-4, 1)), ((-1, 1), (-3, 1)), ((-1, 1), (-2, 1)), ((-1, 1), (-1, 1)))
+WALL_WINDOWS = (((-1, 1), (-4, 2)), ((-1, 1), (-4, 1)), ((-1, 1), (-3, 1)), ((-1, 1), (-2, 1)), ((-1, 1), (-1, 1)))
 # Floor -> inside: the wall band each side takes (rows north, south; columns west, east), as Goma Cave draws it.
 BAND = dict(north=3, south=1, west=1, east=1)
 # Maps whose mirror image is also learned (used only where the map itself has no piece for a layout).
@@ -595,14 +595,19 @@ class MirrorSource:
 class WallModel:
     def __init__(self, refs):
         self.refs = list(refs); self.src = {}; self.out = {}; self.pics = [defaultdict(Counter) for _ in WALL_WINDOWS]
-        self.period = {}; self.base = {}; self.banned = set(); self.mirrors = set()
+        self.period = {}; self.base = {}; self.banned = set(); self.mirrors = set(); self.darkish = set()
         for ref in self.refs:
             src = mapfab.Source.get(ref); self.src[ref] = src
             ow = OUT_WORDS.get(ref, (219,))
             ot = OUT_TILES.get(ref, set())
-            dark = {wd for wd, row in enumerate(src.d['mt']) if ot and set(row) <= ot}
+            dark = {wd for wd, row in enumerate(src.d['mt']) if ot and {e & 0x3ff for e in row} <= ot}
             out = {(x, y): (src.cell(1, x, y)[0] & 4095) in set(ow) | dark for y in range(src.H) for x in range(src.W)}
             self.out[ref] = out
+            for c in out:
+                row = src.d['mt'][src.cell(1, *c)[0] & 4095]
+                if not out[c] and ot and sum((t & 0x3ff) in ot for t in row) >= 3:
+                    self.darkish.add((ref,) + c)
+                    self.darkish.add((ref + '~mirror', src.W - 1 - c[0], c[1]))
             banned = {(x, y) for fx, fy, fw, fh in DOORS.get(ref, ())
                       for x in range(fx - 1, fx + fw + 1) for y in range(fy - 1, fy + fh + 1)}
             # Wall torches: the wall piece under each light orb (layer-2 orb words) has the torch flame in it.
@@ -648,19 +653,31 @@ class WallModel:
             return 'empty', 0
         if all(k0):
             return 'outside', 0
+        found = []
         for i, win in enumerate(WALL_WINDOWS):
-            cands = self.pics[i].get(self.okey(out, x, y, win))
-            if cands:
-                own = Counter({c: n for c, n in cands.items() if c[0] not in self.mirrors})
-                cands = own or cands
-                break
+            c_ = self.pics[i].get(self.okey(out, x, y, win)) or Counter()
+            own = Counter({c: n for c, n in c_.items() if c[0] not in self.mirrors})
+            found.append((own, c_))
+        # The map's own pieces win unless the mirror matches a window two or more sizes wider: mixing mirrored
+        # and unmirrored pieces up one wall shows as a change of light.
+        a = next((i for i, (_, c_) in enumerate(found) if c_), None)
+        o = next((i for i, (own, _) in enumerate(found) if own), None)
+        if o is not None and (a is None or o <= a + 1):
+            i = o; cands = found[o][0]
+        elif a is not None:
+            i = a; cands = found[a][1]
         else:
             i = len(WALL_WINDOWS)
-            allc = Counter({(r, sx, sy): 1 for r, o in self.out.items() for (sx, sy) in o
-                            if o[sx, sy] == out.get((x, y), True) and (r, sx, sy) not in self.banned})
+            allc = Counter({(r, sx, sy): 1 for r, om in self.out.items() for (sx, sy) in om
+                            if om[sx, sy] == out.get((x, y), True) and (r, sx, sy) not in self.banned})
             cands = allc
+        if i >= 1:
+            # A loose match must not be a wall tip that is mostly black (the end of a diagonal): out of its own
+            # layout it reads as a hole. Take a solid piece instead when there is one.
+            solid = Counter({c: n for c, n in cands.items() if c not in self.darkish})
+            cands = solid or cands
         if i > 0:   # nearest match over the widest window
-            sc = {c: sum(a == b for a, b in zip(self.okey(self.out[c[0]], c[1], c[2], WALL_WINDOWS[0]), k0)) for c in cands}
+            sc = {c: sum(p == q for p, q in zip(self.okey(self.out[c[0]], c[1], c[2], WALL_WINDOWS[0]), k0)) for c in cands}
             top = max(sc.values()); cands = Counter({c: n for c, n in cands.items() if sc[c] == top})
         for prev, (dx, dy) in ((west, (1, 0)), (north, (0, 1))):
             if prev and prev not in ('empty', 'outside'):
@@ -829,7 +846,7 @@ def op_cave_layers(b, sec, rect, i, op, rng):
             if north in pinned.values():
                 north = None
             choice[x, y], lvl = wm.piece(out, x, y, r2, west, north)
-            weak += lvl >= 2 and choice[x, y] not in ('empty', 'outside')
+            weak += lvl >= 3 and choice[x, y] not in ('empty', 'outside')
     ow, ew = OUT_WORDS.get(ref, (219,))[0], EMPTY_WORDS.get(ref, 2)
     outside_cell = next(c for c in wm.out[ref] if wm.out[ref][c] and (src.cell(1, *c)[0] & 4095) == ow)
     empty_cell = next(c for c in wm.out[ref] if (src.cell(1, *c)[0] & 4095) == ew)
