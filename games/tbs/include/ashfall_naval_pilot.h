@@ -2,7 +2,7 @@
 #define ASHFALL_NAVAL_PILOT_H
 
 /* Experimental fixture only. Never enable in a public/campaign build.
- * No save or menu is permitted afloat; one fixed dock, no acquisition flag. */
+ * Stable sailing permits experimental pause/save; one fixed dock, no acquisition flag. */
 #ifndef ASHFALL_NAVAL_PILOT
 #define ASHFALL_NAVAL_PILOT 0
 #endif

@@ -4,6 +4,10 @@
 
 #include "../overworld_internal.h"
 #include "world_state.h"
+#include "ashfall_naval_pilot.h"
+#if ASHFALL_NAVAL_PILOT
+#include "scene_exits.h"
+#endif
 
 /// The actor system's work (struct ActorSystemWork, gActorSystemWork in
 /// HEAP_SLOT_ACTOR_SYSTEM), seen as the flag that suspends sprite projection
@@ -37,6 +41,9 @@ s32 SceneManager_Run(s32 entrance) {
   s32 mode;
   s32 result = 0;
   s32 code;
+#if ASHFALL_NAVAL_PILOT
+  s32 restoreNaval = 0;
+#endif
 
   // Set up the scene.
   work = AllocHeapSlotEwram(HEAP_SLOT_FIELD, sizeof(struct FieldWork));
@@ -65,8 +72,37 @@ s32 SceneManager_Run(s32 entrance) {
   WindowSystem_InitFieldFar();
   Field_ClearRequests();
   work->triggers = gOverlayArea.triggers();
+#if ASHFALL_NAVAL_PILOT
+  /* Never replay a ship snapshot into a newly spawned Isaac. */
+  if (GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
+      NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode)) {
+    if (mode == ACTOR_SYSTEM_WORLD_MAP &&
+        gSaveBlock.entrance == WORLD_MAP_FROM_KALAY_DOCKS_EAST &&
+        gSaveBlock.leaderActorId == 0) {
+      if (gSaveBlock.movementMode == NAVAL_PILOT_MODE &&
+          gSaveBlock.x >= NAVAL_PILOT_MIN_X * Q16_ONE &&
+          gSaveBlock.x <= NAVAL_PILOT_MAX_X * Q16_ONE &&
+          gSaveBlock.z >= NAVAL_PILOT_MIN_Z * Q16_ONE &&
+          gSaveBlock.z <= NAVAL_PILOT_MAX_Z * Q16_ONE)
+        restoreNaval = 1;
+      else {
+        gSaveBlock.x = NAVAL_PILOT_LAND_X * Q16_ONE;
+        gSaveBlock.z = NAVAL_PILOT_LAND_Z * Q16_ONE;
+        gSaveBlock.y = 0;
+        restoreNaval = 2;
+      }
+    } else {
+      GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
+    }
+  }
+#endif
   Scene_ApplyEntrance();
   Actor_ResetForLeader((struct ActorTemplate *)gOverlayArea.actorTemplates());
+#if ASHFALL_NAVAL_PILOT
+  if (restoreNaval == 1)
+    gSaveBlock.movementMode = NAVAL_PILOT_MODE;
+  if (!restoreNaval)
+#endif
   if (GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) != 0)
     Actor_Restore();
   if (gSaveBlock.pendingDjinni != 0)

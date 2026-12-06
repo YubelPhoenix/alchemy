@@ -14,6 +14,7 @@ def main():
     for key in ('rom', 'elf', 'base-save', 'out'):
         p.add_argument('--'+key, required=True, type=Path)
     p.add_argument('--land-save', action='store_true', help='also test native save/reload at the fixed dock')
+    p.add_argument('--sea-save', action='store_true', help='test stable afloat native menu and reload')
     a = p.parse_args()
     if a.out.exists():
         p.error('new evidence directory required')
@@ -27,6 +28,7 @@ def main():
     ok = False
     error = None
     native_save = None
+    sea_save = None
 
     def state(label, shot=True):
         g=r.g; sb=r.sym['gSaveBlock']
@@ -82,7 +84,20 @@ def main():
         press('UP',24);north=state('03-north-block');assert north['mode']==3 and north['z']>=2220
         press('DOWN',40);south=state('04-south');assert south['z']>north['z']+15 and south['mode']==3
         press('LEFT',32);west=state('05-west');assert west['x']<south['x']-10
-        press('START');menu=state('06-menu-blocked');assert menu['mode']==3 and menu['x']==west['x'] and menu['z']==west['z'] and menu['menu_open']==0
+        if a.sea_save:
+            import save_patch as sp
+            r.s.press('START',1.0); r.s.shot(a.out/'06-sea-menu.png'); assert r.flag(0x106)
+            r.s.press('B',1.0); menu=state('06-menu-cancel'); assert menu['mode']==3 and menu['x']==west['x'] and menu['z']==west['z'] and menu['menu_open']==0
+            r.step(90, {'native_save':{'flags':[]}})
+            b=sp.Sav(r.saved.read_bytes()).buffer(0)
+            assert b[sp.SAVEBLOCK_OFF+0x1f2]==3, 'cartridge mode not ship'
+            x,z=sp.sb_get(b,'x')/65536,sp.sb_get(b,'z')/65536
+            assert x==west['x'] and z==west['z'], (x,z,west)
+            sea_save=dict(mode=3,x=x,z=z,scene=sp.sb_get(b,'sceneId'))
+            r.step(91, {'reload':True}); r.s.run(60)
+            m=state('06b-sea-reload'); assert m['mode']==3 and m['sprite']==161 and m['x']==x and m['z']==z, m
+        else:
+            press('START');menu=state('06-menu-blocked');assert menu['mode']==3 and menu['x']==west['x'] and menu['z']==west['z'] and menu['menu_open']==0
         press('A');away=state('07-away-landing-blocked');assert away['mode']==3
         # Open water: short opposing cardinal and diagonal legs return to center.
         for name,keys,opposite,sx,sz in [('east',['RIGHT'],['LEFT'],1,0),('south',['DOWN'],['UP'],0,1),('south-east',['DOWN','RIGHT'],['UP','LEFT'],1,1),('south-west',['DOWN','LEFT'],['UP','RIGHT'],-1,1)]:
@@ -121,7 +136,7 @@ def main():
         print(error,flush=True)
     finally:
         result=dict(ok=ok,records=records,error=error,rom_sha256=r.rep['rom_sha256'],
-                    elf_sha256=r.rep['elf_sha256'],native_save=native_save,evidence='diagnostic patched starting save; ordinary key inputs; read-only bus')
+                    elf_sha256=r.rep['elf_sha256'],native_save=native_save,sea_save=sea_save,evidence='diagnostic patched starting save; ordinary key inputs; read-only bus')
         (a.out/'report.json').write_text(json.dumps(result,indent=2)+'\n')
         r.s.stop()
     print(f'{len(records)} observations; passed={ok}')

@@ -704,6 +704,23 @@ static s32 NavalPilot_Control(struct Actor *actor) {
     }
     return 1;
   }
+  /* First control frame after Continue: validate the loaded terrain and
+   * reconstruct the hull without serialized sprite pointers. */
+  if (actor->sprite->entries[0]->animationId != SPRITE_SHIP) {
+    if (!NavalPilot_Clear(actor->x.fixed, actor->z.fixed, 1, 8) ||
+        !NavalPilot_ReplaceSprite(actor, SPRITE_SHIP)) {
+      Actor_SetPositionAndResetMotion(actor, NAVAL_PILOT_LAND_X * Q16_ONE,
+                                    0, NAVAL_PILOT_LAND_Z * Q16_ONE);
+      gSaveBlock.movementMode = 0;
+    }
+    return 1;
+  }
+  /* Stable sailing permits only the native pause/save menu. */
+  if ((gKeysPressed & gSaveBlock.startKeys) &&
+      !(gKeysHeld & (KEY_B | KEY_L))) {
+    gFieldWork->pauseMenu = 1;
+    return 1;
+  }
   if ((gKeysPressed & KEY_A) &&
       NavalPilot_Near(actor, NAVAL_PILOT_WATER_X, NAVAL_PILOT_WATER_Z, 4) &&
       NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
