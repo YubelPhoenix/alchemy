@@ -571,6 +571,14 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
     Event_SetMessageId(MsgWeyardGateSearchReply);
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
+  // The desert warning is voluntary and does not identify the attackers.
+  if (GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_DESERT_WARN)) {
+    Event_SetMessageId(MsgWeyardHeartRoadGateReport);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    Event_SetMessageId(MsgWeyardHeartRoadGateReply);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
   if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH) ?
         MsgWeyardGondowanBriefNorth : MsgWeyardGondowanBriefSouth);

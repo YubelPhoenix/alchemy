@@ -70378,3 +70378,35 @@ msgstr "Hammet sent word about\nthe clerk who lost his\nwork over our records.{p
 msgctxt "MsgWeyardAjaCaravanAccountMind"
 msgid "12597"
 msgstr "The clerk was trying to\nkeep our families safe.\nWho was looking after his?{end_wait}"
+
+msgctxt "MsgWeyardHeartRoadContact"
+msgid "12598"
+msgstr "Does that road lead to\nthe lighthouse?{end_wait}"
+
+msgctxt "MsgWeyardHeartRoadIodem"
+msgid "12599"
+msgstr "It does. We are looking\nfor a missing girl.\nHave you seen her?{end_wait}"
+
+msgctxt "MsgWeyardHeartRoadThreat"
+msgid "12600"
+msgstr "No. Keep your men out\nof my way. I have no\ntime for their questions.{end_wait}"
+
+msgctxt "MsgWeyardHeartRoadWarnChoice"
+msgid "12601"
+msgstr "Should I warn the men\nat the gate about her?{end_now}"
+
+msgctxt "MsgWeyardHeartRoadWarnYes"
+msgid "12602"
+msgstr "I will tell them.\nThey have enough trouble\nwithout another fight.{end_wait}"
+
+msgctxt "MsgWeyardHeartRoadWarnNo"
+msgid "12603"
+msgstr "Then I will report only\nwhat we know of Sheba.{end_wait}"
+
+msgctxt "MsgWeyardHeartRoadGateReport"
+msgid "12604"
+msgstr "A woman in the desert\nasked about the road.\nShe warned us away.{end_wait}"
+
+msgctxt "MsgWeyardHeartRoadGateReply"
+msgid "12605"
+msgstr "We cannot spare anyone\nto follow her. We will\nwatch for her here.{end_wait}"

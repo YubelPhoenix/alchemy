@@ -525,6 +525,40 @@ static void SuhallaDesert_FifthStormRises(void) {
 /// head first for the guard gate ahead, Suhalla Gate, and leave Sheba to the
 /// soldiers there, and rejoins the party. Sets
 /// FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA.
+static void SuhallaDesert_HeartSays(void);
+
+/* The original Sheba search remains the reason for crossing the desert.
+ * Heart interrupts Iodem's report from her existing position, then lets the
+ * party pass. The player can warn the soldiers without being forced to duel. */
+static void SuhallaDesert_HeartRoadContact(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+      !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+      GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ||
+      !Actor_GetById(ACTOR_DESERT_HEART))
+    return;
+  Actor_FaceActor(ACTOR_IODEM, ACTOR_DESERT_HEART, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 0);
+  Event_SetMessageId(MsgWeyardHeartRoadContact);
+  SuhallaDesert_HeartSays();
+  Event_SetMessageId(MsgWeyardHeartRoadIodem);
+  Event_ShowMessageThenWait(ACTOR_IODEM, 0, 20);
+  Event_SetMessageId(MsgWeyardHeartRoadThreat);
+  SuhallaDesert_HeartSays();
+  Actor_FaceActor(ACTOR_IODEM, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardHeartRoadWarnChoice);
+  FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Event_SetMessageId(MsgWeyardHeartRoadWarnYes);
+    Event_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+    GameFlag_Set(FLAG_WEYARD_HEART_DESERT_WARN);
+  } else {
+    Event_SetMessageId(MsgWeyardHeartRoadWarnNo);
+    Event_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+  }
+  GameFlag_Set(FLAG_WEYARD_HEART_DESERT_CONTACT);
+}
+
 static void SuhallaDesert_IodemAsksWhetherToPressOn(void) {
   struct Actor *leader;
 
@@ -568,6 +602,7 @@ static void SuhallaDesert_IodemAsksWhetherToPressOn(void) {
     Actor_WalkToAndWait(ACTOR_IODEM, 440, 1256);
     Event_ShowMessage(ACTOR_IODEM, 0);
     Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
+    SuhallaDesert_HeartRoadContact();
     Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
     leader = Actor_Get(ACTOR_PARTY_LEADER);
     if (leader != 0) {

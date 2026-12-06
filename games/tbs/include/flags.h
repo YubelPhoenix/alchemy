@@ -3257,3 +3257,7 @@
 
 /* GPT: independent anonymous archive relay to Sarah. */
 #define FLAG_WEYARD_SARAH_GAOL_SHARED 0xb19
+
+/* GPT: desert encounter and voluntary warning to Iodem. */
+#define FLAG_WEYARD_HEART_DESERT_CONTACT 0xb1a
+#define FLAG_WEYARD_HEART_DESERT_WARN 0xb1b
