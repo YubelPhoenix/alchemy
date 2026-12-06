@@ -559,13 +559,14 @@
         "last_text_pass": null,
         "date_finding": "No implementation recorded; Pass 384 git search found only the manifest. Handoffs Pass 445-448 reserve recovery for Claude.",
         "blocked_by": [
-          "historical-asset-recovery"
+          "author-input:original-design-or-archive"
         ],
         "findings": [
-          "Recovered requirement: reserved for genuine Claude recovery (handoffs Pass 445-448); untouched since Pass 384."
+          "Recovered requirement: reserved for genuine Claude recovery (handoffs Pass 445-448); untouched since Pass 384.",
+          "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement."
         ],
         "open_native_failures": [],
-        "next_step": "Claude: search archived bundles for the original assets; if none exist, report and ask before any new design."
+        "next_step": "Author supplies the original design or the two Library archives; Claude searches them. If nothing exists, the author decides whether to design it anew (then normal development under the player-first gate) or retire the assignment explicitly."
       }
     },
     {
@@ -607,13 +608,14 @@
         "last_text_pass": null,
         "date_finding": "As observatory.",
         "blocked_by": [
-          "historical-asset-recovery"
+          "author-input:original-design-or-archive"
         ],
         "findings": [
-          "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384."
+          "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384.",
+          "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement."
         ],
         "open_native_failures": [],
-        "next_step": "Claude: archived asset recovery, then report."
+        "next_step": "Author supplies the original design or the two Library archives; Claude searches them. If nothing exists, the author decides whether to design it anew (then normal development under the player-first gate) or retire the assignment explicitly."
       }
     },
     {
@@ -655,13 +657,14 @@
         "last_text_pass": null,
         "date_finding": "As observatory.",
         "blocked_by": [
-          "historical-asset-recovery"
+          "author-input:original-design-or-archive"
         ],
         "findings": [
-          "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384."
+          "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384.",
+          "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement."
         ],
         "open_native_failures": [],
-        "next_step": "Claude: archived asset recovery, then report."
+        "next_step": "Author supplies the original design or the two Library archives; Claude searches them. If nothing exists, the author decides whether to design it anew (then normal development under the player-first gate) or retire the assignment explicitly."
       }
     },
     {
