@@ -562,6 +562,7 @@ Resource_DirectoryTable:
 	resource Tileset_VeilrestLodgingPalette, Tileset_VeilrestLodgingPalette
 	resource Field_FabPortVeylan, Field_FabPortVeylan
 	resource Field_FabVeylanStorehouse, Field_FabVeylanStorehouse
+	resource Field_FabVeylanLodging, Field_FabVeylanLodging
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

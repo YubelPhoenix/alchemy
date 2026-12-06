@@ -15,6 +15,14 @@
 #include "item_ids.h"
 #include "text/msg_ids.h"
 #include "quest_veylan_register.inc"
+#include "unit/shop/shop.h"
+static void Northroad_TalkVeylanLodging(void) {
+    Event_Start();
+    Event_SetMessageId(MsgVeylanLodgingKeeper);
+    Event_ShowMessageAndWait(ACTOR_FIRST_PLACED, 0);
+    Inn_CheckIn(INN_VEYLAN_LODGING, ACTOR_FIRST_PLACED);
+    Event_End();
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"
@@ -45,5 +53,6 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     return 0;
 }

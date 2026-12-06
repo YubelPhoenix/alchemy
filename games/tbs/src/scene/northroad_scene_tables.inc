@@ -113,16 +113,19 @@ static struct Trigger sNorthroadHomeTriggers[] = {
 static struct SceneEntrance sNorthroadPortVeylanEntrances[] = {
 { 1, CONDITION_ALWAYS, 152, 0, 424, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { 2, CONDITION_ALWAYS, 136, 0, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 3, CONDITION_ALWAYS, 312, 0, 216, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadPortVeylanExits[] = {
 SCENE_EXITS(NorthroadPortVeylan),
 SCENE_EXIT(1, NorthroadVeylanStorehouse, 1),
+SCENE_EXIT(2, NorthroadVeylanLodging, 1),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadPortVeylanActors[] = {
     { SPRITE_MAN_IN_BLUE_BANDANA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), PIXELS(0), PIXELS(264), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(360), PIXELS(0), PIXELS(360), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(280), PIXELS(0), PIXELS(312), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadPortVeylanTriggers[] = {
@@ -131,6 +134,8 @@ static struct Trigger sNorthroadPortVeylanTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstDockhand) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstResident) },
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgVeylanLodgingWorker) },
     { TRIGGERS_END },
 };
 
@@ -153,5 +158,26 @@ static struct Trigger sNorthroadVeylanStorehouseTriggers[] = {
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_TalkKeeper) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstKeeper) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadVeylanLodging (scene_gen veylan_lodging: Map Factory map row 246) */
+static struct SceneEntrance sNorthroadVeylanLodgingEntrances[] = {
+{ 1, CONDITION_ALWAYS, 88, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadVeylanLodgingExits[] = {
+SCENE_EXITS(NorthroadVeylanLodging),
+SCENE_EXIT(1, NorthroadPortVeylan, 3),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadVeylanLodgingActors[] = {
+    { SPRITE_WOMAN_IN_GREEN_HEADSCARF, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(136), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadVeylanLodgingTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanLodging) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgVeylanLodgingThought) },
     { TRIGGERS_END },
 };

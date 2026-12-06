@@ -22,6 +22,7 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
     if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeEntrances;
     if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) return sNorthroadPortVeylanEntrances;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) return sNorthroadVeylanStorehouseEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) return sNorthroadVeylanLodgingEntrances;
     return sNorthroadFallbackEntrance;
 }
 const u32 *Scene_GetExits(void) {
@@ -31,6 +32,7 @@ const u32 *Scene_GetExits(void) {
     if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeExits;
     if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) return sNorthroadPortVeylanExits;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) return sNorthroadVeylanStorehouseExits;
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) return sNorthroadVeylanLodgingExits;
     return sNorthroadFallbackExits;
 }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
@@ -40,6 +42,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
     if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeActors;
     if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) return sNorthroadPortVeylanActors;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) return sNorthroadVeylanStorehouseActors;
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) return sNorthroadVeylanLodgingActors;
     return sNorthroadNoActors;
 }
 const struct Trigger *Scene_GetTriggers(void) {
@@ -49,6 +52,7 @@ const struct Trigger *Scene_GetTriggers(void) {
     if (NORTHROAD_SCENE_IS(NorthroadHome)) return sNorthroadHomeTriggers;
     if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) return sNorthroadPortVeylanTriggers;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) return sNorthroadVeylanStorehouseTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) return sNorthroadVeylanLodgingTriggers;
     return sNorthroadNoTriggers;
 }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

@@ -70314,3 +70314,15 @@ msgstr "I watched them go. Why\ndid I not warn them\nabout the weather?{end_wait
 msgctxt "MsgVeylanRegisterThoughtKeeper"
 msgid "12581"
 msgstr "I dread the day I have to\ncross another name out.{end_wait}"
+
+msgctxt "MsgVeylanLodgingKeeper"
+msgid "12582"
+msgstr "The crews sleep here\nwhen the weather turns.\nYou are welcome to rest.{end_wait}"
+
+msgctxt "MsgVeylanLodgingWorker"
+msgid "12583"
+msgstr "We keep the grain under\ncover. No one can afford\nto lose another shipment.{end_wait}"
+
+msgctxt "MsgVeylanLodgingThought"
+msgid "12584"
+msgstr "I keep a bed ready\nfor every crew that\nhas not returned.{end_wait}"

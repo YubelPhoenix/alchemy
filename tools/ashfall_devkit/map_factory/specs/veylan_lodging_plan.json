@@ -1,0 +1,50 @@
+{
+  "id": "veylan_lodging",
+  "owner": "gpt",
+  "maps": [
+    "veylan_lodging.json"
+  ],
+  "scenes": {
+    "id": "veylan_lodging",
+    "family": {
+      "prefix": "Northroad",
+      "scene_file": "games/tbs/src/scene/northroad.c",
+      "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+      "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+    },
+    "messages": {
+      "keeper": "The crews sleep here when the weather turns. You are welcome to rest.",
+      "worker": "We keep the grain under cover. No one can afford to lose another shipment.",
+      "thought": "I keep a bed ready for every crew that has not returned."
+    },
+    "scenes": [
+      {
+        "name": "NorthroadVeylanLodging",
+        "map": "veylan_lodging",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 88,
+            "z": 200,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadPortVeylan",
+            "entrance": 3
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_HEADSCARF",
+            "x": 152,
+            "z": 136,
+            "say": "keeper"
+          }
+        ]
+      }
+    ]
+  }
+}

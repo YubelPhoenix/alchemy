@@ -1,0 +1,55 @@
+{
+  "id": "veylan_lodging",
+  "label": "VeylanLodging",
+  "note": "Harbor lodging diagnostic interior; no public entrance.",
+  "library": "vale_interior",
+  "size": [
+    18,
+    16
+  ],
+  "seed": 428,
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        }
+      ]
+    },
+    {
+      "name": "room",
+      "rect": [
+        1,
+        1,
+        16,
+        14
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "room_hearth",
+          "at": [
+            1,
+            1
+          ],
+          "door": 1
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 5,
+      "y": 12
+    }
+  ],
+  "npcs": [
+    {
+      "x": 9,
+      "y": 8
+    }
+  ]
+}
