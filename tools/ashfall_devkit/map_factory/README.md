@@ -136,6 +136,16 @@ python3 cavern.py check SPEC [--png P]     build in memory; flags torch glow, wa
 python3 cavern.py selftest MAP              how much of a native cave the model redraws from its own layout
 ```
 
+`bridge` {west, span, east | north, span, south, at, length} lays a bridge of any length from end and span prefabs,
+each with its own collision (library `goma_bridge`: Goma Cave's plank bridge; `specs/forge_demo/bridge_demo.json`).
+
+Puzzles are quest_gen kinds (`../quest/quest_gen.py`): `pillar_plate` (Move), `growth_vine`, `frost_pillar`,
+`reveal_hollow` (Reveal uncovers a hollow, kept once found), `force_topple` (Force knocks an actor over; the cells it
+spans become passable), `flag_cells` (a state set on another floor shown on entry, such as drained water), and
+`requires` to chain one puzzle to another's flag. `python3 ../quest/solve.py PLAN.json` checks a dungeon can be
+finished: built floors, links between them, cells blocked at the start, puzzles that open or close cells on any floor;
+it lists puzzles never reachable (`specs/hollow_roots/hr_solve.json`).
+
 Builds also warn about wall joins the source map never makes and cells drawn from loose matches: a polish measure.
 Hollow Roots: `specs/hollow_roots/hr_f1.json` (cave, built from `hr_f1_mask.py`), `hr_f2.json`/`hr_f3.json` (Tret Tree
 rooms, `hr_f23_build.py`); libraries `hollow_roots` (floor 1, composite) and `hollow_roots_in` (floors 2-3).
