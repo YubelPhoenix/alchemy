@@ -414,6 +414,21 @@ struct ActorTemplate gLacquerRoomsB_SchoolRoomActorTemplates[] = {
     { SCENE_TABLE_END },
 };
 
+// The orchard manifest distinguishes a claimed name from verified identity.
+// Do not retrospectively present either manifest decision as proof of Mia's identity.
+static void LacquerRoomsB_TalkToReliefWorker(void) {
+  Event_Start();
+  if (!GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
+    Event_SetMessageId(MsgWeyardXianHouseReliefTalk);
+  } else if (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS)) {
+    Event_SetMessageId(MsgWeyardXianHouseAnonymous);
+  } else {
+    Event_SetMessageId(MsgWeyardXianHouseWitness);
+  }
+  Event_ShowMessageAndWait(ACTOR_FARM_WORKER, 0);
+  Event_End();
+}
+
 struct Trigger gLacquerRoomsB_Triggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, LACQUER_ROOMS_B_WEAPON_AND_ARMOR_SHOP_TO_XIAN },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, LACQUER_ROOMS_B_HOUSE_NORTH_TO_XIAN },
@@ -423,7 +438,7 @@ struct Trigger gLacquerRoomsB_Triggers[] = {
     { TRIGGER_EXIT, 6, CONDITION_ALWAYS, LACQUER_ROOMS_B_TO_XIAN_WEST },
     { TRIGGER_EXIT, 7, CONDITION_ALWAYS, LACQUER_ROOMS_B_INN_TO_INN_GUEST_ROOMS },
     // Optional Ashfall event consequences; native story-state rows remain below.
-    { TRIGGER_TALK, ACTOR_FARM_WORKER, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), MSGNO(MsgWeyardXianHouseReliefTalk) },
+    { TRIGGER_TALK, ACTOR_FARM_WORKER, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(LacquerRoomsB_TalkToReliefWorker) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FARM_WORKER, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), MSGNO(MsgWeyardXianHouseReliefMind) },
     { TRIGGER_TALK, ACTOR_COOK, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), MSGNO(MsgWeyardXianCookReliefTalk) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_COOK, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), MSGNO(MsgWeyardXianCookReliefMind) },

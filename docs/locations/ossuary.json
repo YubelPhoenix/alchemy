@@ -1,141 +1,147 @@
 {
- "id": "ossuary",
- "name": "Ossuary",
- "group": "Dungeons",
- "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.; Pass387: optional two-tomb Reveal/copy/register puzzle and Blackmere evidence report implemented; all four native diagnostics passed. Formation 405 battle with strong diagnostic party completed via ROM-bound checkpoint segments; exact result 3, vault entrance 2, one Spirit Armlet and repeat without duplication verified.",
- "tracker_next": "Natural archive-to-Ossuary-to-Blackmere route, save/reload, realistic party balance, memorial/full inventory cases, architecture and full native collision.",
- "purpose": "Burial chambers linked to the forgotten gaol.",
- "player_objective": "Investigate inscriptions/register, defeat guardian and recover the Spirit Armlet.",
- "why_the_party_visits": "The Forgotten Gaol archive identifies an unnamed burial site, supporting Blackmere’s civic account investigation.",
- "entrances": "World map cave becomes available after FLAG_GAOL_ARCHIVE_READ. Gallery entry 1; Gallery exit 1 to Vault entry 1. Vault battle returns to entry 2.",
- "exits": "Vault exit 1 to Gallery entry 2; Gallery exit 2 to WorldMap WORLD_MAP_FROM_OSSUARY.",
- "required_progression": "Read west and east stones in gallery; examine vault register; optional guardian challenge requires both inscriptions plus register. Memorial offering separately requires both inscriptions and player consent. Optional: cast Reveal near both lower tombs, copy marks, compare at vault register; report to Blackmere after existing account.",
- "quest_and_puzzle_dependencies": "Archive read enables site. West/east flags and register flag independently recorded. Guardian clear only exact three defeated with pending flag and entrance 2; rewards independently retryable. Blackmere witness account can incorporate both inscriptions. Six independent mark flags; original inscriptions required for comparison, no guardian or reward dependency.",
- "npc_interactions": "No resident actors in these two rooms; environmental inscriptions, register, memorial and disturbed stone. Blackmere witness provides later account exchange.",
- "encounters": "Formation 405 Ossuary Guardian; three enemies. Decline permitted, exact count victory required; no battle-stat edits.",
- "rewards": "Optional Water of Life from memorial with consent; Spirit Armlet after guardian victory, separate persistent flag and retry on full inventory.",
- "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
- "narrative_connections": "Unrecorded names and checkpoint restrictions in Blackmere/Gaol investigation; do not identify families or invent identities. Distinct family marks, no identification of missing families.",
- "persistence": "OPEN: isolated reward evidence and earlier Claude victory; complete archive-to-visit-to-battle-to-report, save/reload pending. Pass387 reward flags and inventory verified in current session; save/reload remains open.",
- "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
- "native_tests": [
-  {
-   "test": "natural arrival-to-completion playthrough, save and reload",
-   "kind": "natural",
-   "status": "pending",
-   "evidence": ""
-  },
-  {
-   "test": "Pass378 registered map resources and static graphics scan",
-   "kind": "static",
-   "status": "passed",
-   "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
-  },
-  {
-   "test": "Pass380 field guardian-to-armlet attempt, original fixture",
-   "kind": "diagnostic",
-   "status": "failed",
-   "evidence": "field-ossuary-battle-to-armlet/report.json; wrong menu, never entered battle"
-  },
-  {
-   "test": "Pass380 field guardian-to-armlet retry, corrected approach",
-   "kind": "diagnostic",
-   "status": "failed",
-   "evidence": "field-ossuary-approach-retry/report.json; formation 405, HP 56/56/900, battle timed out after 80 s, no return/reward verification"
-  },
-  {
-   "test": "Pass386 ROM gallery inscriptions followed by vault approach",
-   "kind": "diagnostic",
-   "status": "failed",
-   "evidence": "ossuary-gallery-vault-records/report.json; both inscriptions read, walker stopped at (235.9,68) before exit"
-  },
-  {
-   "test": "Pass386 ROM direct vault entry and register",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "ossuary-door-and-register/report.json; separate 13-step diagnostic"
-  },
-  {
-   "test": "Pass387 west tomb Reveal and copy",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "ossuary-west-impression/report.json; 16 steps"
-  },
-  {
-   "test": "Pass387 east tomb Reveal and copy",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "ossuary-east-impression/report.json; 16 steps"
-  },
-  {
-   "test": "Pass387 vault mark comparison",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "ossuary-compare-impressions/report.json; 12 steps"
-  },
-  {
-   "test": "Pass387 guardian interrupted segmented run",
-   "kind": "diagnostic",
-   "status": "failed",
-   "evidence": "ossuary-guardian-finish/report.json; enemies absent but no asserted return; restart GDB error in ossuary-guardian-finish-retry/report.json"
-  },
-  {
-   "test": "Pass387 guardian victory and Armlet repeat (segmented, strong party)",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "ossuary-guardian-entry-strong-party/report.json; ossuary-guardian-round-one/report.json; ossuary-guardian-finish/report.json; ossuary-guardian-finish-final/report.json; result 3, entrance 2, item 0x8c exactly one; no save/reload"
+  "id": "ossuary",
+  "name": "Ossuary",
+  "group": "Dungeons",
+  "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.; Pass387: optional two-tomb Reveal/copy/register puzzle and Blackmere evidence report implemented; all four native diagnostics passed. Formation 405 battle with strong diagnostic party completed via ROM-bound checkpoint segments; exact result 3, vault entrance 2, one Spirit Armlet and repeat without duplication verified.; Pass444 continuous two-mark comparison and persistence passed (diagnostic, not natural).",
+  "tracker_next": "Natural archive-to-Ossuary-to-Blackmere route, save/reload, realistic party balance, memorial/full inventory cases, architecture and full native collision.",
+  "purpose": "Burial chambers linked to the forgotten gaol.",
+  "player_objective": "Investigate inscriptions/register, defeat guardian and recover the Spirit Armlet.",
+  "why_the_party_visits": "The Forgotten Gaol archive identifies an unnamed burial site, supporting Blackmere’s civic account investigation.",
+  "entrances": "World map cave becomes available after FLAG_GAOL_ARCHIVE_READ. Gallery entry 1; Gallery exit 1 to Vault entry 1. Vault battle returns to entry 2.",
+  "exits": "Vault exit 1 to Gallery entry 2; Gallery exit 2 to WorldMap WORLD_MAP_FROM_OSSUARY.",
+  "required_progression": "Read west and east stones in gallery; examine vault register; optional guardian challenge requires both inscriptions plus register. Memorial offering separately requires both inscriptions and player consent. Optional: cast Reveal near both lower tombs, copy marks, compare at vault register; report to Blackmere after existing account.",
+  "quest_and_puzzle_dependencies": "Archive read enables site. West/east flags and register flag independently recorded. Guardian clear only exact three defeated with pending flag and entrance 2; rewards independently retryable. Blackmere witness account can incorporate both inscriptions. Six independent mark flags; original inscriptions required for comparison, no guardian or reward dependency.",
+  "npc_interactions": "No resident actors in these two rooms; environmental inscriptions, register, memorial and disturbed stone. Blackmere witness provides later account exchange.",
+  "encounters": "Formation 405 Ossuary Guardian; three enemies. Decline permitted, exact count victory required; no battle-stat edits.",
+  "rewards": "Optional Water of Life from memorial with consent; Spirit Armlet after guardian victory, separate persistent flag and retry on full inventory.",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "Unrecorded names and checkpoint restrictions in Blackmere/Gaol investigation; do not identify families or invent identities. Distinct family marks, no identification of missing families.",
+  "persistence": "OPEN: isolated reward evidence and earlier Claude victory; complete archive-to-visit-to-battle-to-report, save/reload pending. Pass387 reward flags and inventory verified in current session; save/reload remains open.",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass380 field guardian-to-armlet attempt, original fixture",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "field-ossuary-battle-to-armlet/report.json; wrong menu, never entered battle"
+    },
+    {
+      "test": "Pass380 field guardian-to-armlet retry, corrected approach",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "field-ossuary-approach-retry/report.json; formation 405, HP 56/56/900, battle timed out after 80 s, no return/reward verification"
+    },
+    {
+      "test": "Pass386 ROM gallery inscriptions followed by vault approach",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "ossuary-gallery-vault-records/report.json; both inscriptions read, walker stopped at (235.9,68) before exit"
+    },
+    {
+      "test": "Pass386 ROM direct vault entry and register",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-door-and-register/report.json; separate 13-step diagnostic"
+    },
+    {
+      "test": "Pass387 west tomb Reveal and copy",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-west-impression/report.json; 16 steps"
+    },
+    {
+      "test": "Pass387 east tomb Reveal and copy",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-east-impression/report.json; 16 steps"
+    },
+    {
+      "test": "Pass387 vault mark comparison",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-compare-impressions/report.json; 12 steps"
+    },
+    {
+      "test": "Pass387 guardian interrupted segmented run",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "ossuary-guardian-finish/report.json; enemies absent but no asserted return; restart GDB error in ossuary-guardian-finish-retry/report.json"
+    },
+    {
+      "test": "Pass387 guardian victory and Armlet repeat (segmented, strong party)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-guardian-entry-strong-party/report.json; ossuary-guardian-round-one/report.json; ossuary-guardian-finish/report.json; ossuary-guardian-finish-final/report.json; result 3, entrance 2, item 0x8c exactly one; no save/reload"
+    },
+    {
+      "test": "Pass444 continuous two-mark and inscription gallery-to-vault comparison, save and power cycle",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-continuous/report.json; 76 steps, clear initial impression and inscription flags, native controller input, comparison retained; diagnostic archive enable seeded. No guardian or reward acceptance."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 30 probable and 2 heuristic candidates on 2 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 220,
+      "label": "Field_EditorOssuaryGallery",
+      "scenes": [
+        "OssuaryGallery"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_ossuarygallery/map.s"
+    },
+    {
+      "row": 221,
+      "label": "Field_EditorOssuaryVault",
+      "scenes": [
+        "OssuaryVault"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_ossuaryvault/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 2,
+    "probable_candidates": 30,
+    "heuristic_candidates": 2,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 220,
+        "label": "Field_EditorOssuaryGallery",
+        "probable": 18
+      },
+      {
+        "row": 221,
+        "label": "Field_EditorOssuaryVault",
+        "probable": 12
+      }
+    ]
   }
- ],
- "visual_findings": [
-  {
-   "finding": "location-specific visual review not yet done",
-   "status": "open",
-   "evidence": ""
-  },
-  {
-   "finding": "Collision review: 30 probable and 2 heuristic candidates on 2 map rows. Inspect exact art and native movement before editing.",
-   "status": "open",
-   "evidence": "collision-original.json"
-  }
- ],
- "map_inventory": [
-  {
-   "row": 220,
-   "label": "Field_EditorOssuaryGallery",
-   "scenes": [
-    "OssuaryGallery"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_ossuarygallery/map.s"
-  },
-  {
-   "row": 221,
-   "label": "Field_EditorOssuaryVault",
-   "scenes": [
-    "OssuaryVault"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_ossuaryvault/map.s"
-  }
- ],
- "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
- "collision_audit": {
-  "scope": "Static terrain/art heuristics; no native collision acceptance",
-  "maps_checked": 2,
-  "probable_candidates": 30,
-  "heuristic_candidates": 2,
-  "report": "collision-original.json",
-  "priority_maps": [
-   {
-    "row": 220,
-    "label": "Field_EditorOssuaryGallery",
-    "probable": 18
-   },
-   {
-    "row": 221,
-    "label": "Field_EditorOssuaryVault",
-    "probable": 12
-   }
-  ]
- }
 }

@@ -1,0 +1,64 @@
+{
+  "name": "xian-mind-early",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LacquerRoomsB",
+    "entrance": 1,
+    "xz": [
+      144,
+      122
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa3f",
+      "0x895"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "requires_symbols": [
+    "SceneId_LacquerRoomsB"
+  ],
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 16384
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.22,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "revised-mind-read"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ],
+  "note": "Native Mind Read on the harvest worker, not Talk. Diagnostic early/late Hsu branch."
+}
