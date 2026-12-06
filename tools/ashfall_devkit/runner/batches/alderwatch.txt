@@ -1,7 +1,16 @@
 # Alderwatch (Pass 405). One scenario per line: file under scenarios/, then the ci-fixtures save it patches.
 # The alderwatch_*.json herb-run scenarios test the old quest_gen example, which is not in the campaign; not listed.
 alderwatch-doors-roundtrip.json goma-bridge-early.sav
-alderwatch-isolated-regions.json goma-bridge-early.sav
+alderwatch-isolated-region-01.json goma-bridge-early.sav
+alderwatch-isolated-region-02.json goma-bridge-early.sav
+alderwatch-isolated-region-03.json goma-bridge-early.sav
+alderwatch-isolated-region-04.json goma-bridge-early.sav
+alderwatch-isolated-region-05.json goma-bridge-early.sav
+alderwatch-isolated-region-06.json goma-bridge-early.sav
+alderwatch-isolated-region-07.json goma-bridge-early.sav
+alderwatch-isolated-region-08.json goma-bridge-early.sav
+alderwatch-isolated-region-09.json goma-bridge-early.sav
+alderwatch-isolated-region-10.json goma-bridge-early.sav
 alderwatch-blanket-reward.json goma-bridge-early.sav
 alderwatch-blanket-repeat.json goma-bridge-early.sav
 alderwatch-road-reward.json goma-bridge-early.sav

@@ -1,0 +1,86 @@
+{
+ "name": "Alderwatch exterior isolated area 2: pressing RIGHT from cell [31, 35] does not enter it natively",
+ "note": "Pass 405 collision review. Diagnostic start (patched save), ordinary keys, collision-aware walks. Each step stands on the nearest reachable cell in line with a region the static model reports as unreachable, pushes toward it and checks the leader did not move. A failure means the game lets the party in where the model does not (a model or map defect). Region numbers follow GPT's exterior-reach.json findings.",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_Alderwatch",
+  "entrance": 1,
+  "xz": [
+   312,
+   632
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xa11"
+  ]
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "dialogue": "closed"
+   }
+  },
+  {
+   "walk_to": [
+    504,
+    568
+   ],
+   "map": "alderwatch/exterior",
+   "tol": 6,
+   "budget": 80,
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid": [
+    [
+     168,
+     248
+    ],
+    [
+     280,
+     216
+    ],
+    [
+     456,
+     248
+    ],
+    [
+     104,
+     392
+    ],
+    [
+     248,
+     408
+    ],
+    [
+     472,
+     376
+    ],
+    [
+     200,
+     552
+    ]
+   ]
+  },
+  {
+   "press": "RIGHT",
+   "hold": 0.6,
+   "wait": 0.4
+  },
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     504,
+     568,
+     10
+    ]
+   },
+   "label": "region 2 [32, 35, 34, 37]: pressing RIGHT from cell [31, 35] does not enter it natively"
+  },
+  {
+   "shot": "region02"
+  }
+ ]
+}
