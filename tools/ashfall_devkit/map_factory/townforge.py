@@ -400,13 +400,14 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
     steps = [dict(expect=dict(scene=f'SceneId_{harbor}', near=[px(ents[1]['x']), px(ents[1]['y']), 8], dialogue='closed'),
                   label='arrived in the generated harbor'), dict(shot='harbor-arrival')]
     others = lambda k: [d for d in door_ids if d != k] + [1]                    # noqa: E731
+    npc_px = [[px(n['x']), px(n['y'])] for n in town['npcs']]                  # residents stand in the street: walk round them
     gen = town.get('generator', {})
     if gen.get('terrace'):
         tr = gen['terrace']; sx = tr['stairs'][0]; ey = tr['edge_y']; H = tr['height']
-        steps += [dict(walk_to=[px(sx), px(ey + 2)], map=tmap, avoid_behaviors=door_ids + [1], tol=4, budget=120),
+        steps += [dict(walk_to=[px(sx), px(ey + 2)], map=tmap, avoid=npc_px, avoid_behaviors=door_ids + [1], tol=4, budget=120),
                   dict(expect=dict(scene=f'SceneId_{harbor}', height=[0, 3]), label='below the terrace: ground height 0'),
                   dict(shot='terrace-below'),
-                  dict(walk_to=[px(sx), px(ey - 3)], map=tmap, avoid_behaviors=door_ids + [1], tol=4, budget=60),
+                  dict(walk_to=[px(sx), px(ey - 3)], map=tmap, avoid=npc_px, avoid_behaviors=door_ids + [1], tol=4, budget=60),
                   dict(expect=dict(scene=f'SceneId_{harbor}', near=[px(sx), px(ey - 3), 8], height=[H * 8 - 3, H * 8 + 3]),
                        label=f'up the stairs: the leader stands {H * 8} pixels higher on the terrace'),
                   dict(shot='terrace-above'),
@@ -419,24 +420,26 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
         ie = inner['entrances'][0]; iname = prefix + inner['label']
         # stop two cells short of the doorway (a walk can carry one cell past its target) and route around every
         # doorway, then walk in
-        steps += [dict(walk_to=[px(e['x']), px(e['y'] + 1)], map=tmap, avoid_behaviors=door_ids + [1], tol=4, budget=90),
+        steps += [dict(walk_to=[px(e['x']), px(e['y'] + 1)], map=tmap, avoid=npc_px, avoid_behaviors=door_ids + [1], tol=4, budget=90),
                   dict(press='UP', hold=0.9, wait=2.0),
                   dict(expect=dict(scene=f'SceneId_{iname}', near=[px(ie['x']), px(ie['y']), 16]), label=f'door {k} leads into its furnished interior'),
                   dict(shot=f'interior-{k}'),
                   dict(press='DOWN', hold=0.5, wait=2.0),
                   dict(expect=dict(scene=f'SceneId_{harbor}', near=[px(e['x']), px(e['y']), 16]), label=f'interior {k} returns to its door')]
     n = town['npcs'][0]
-    steps += [dict(walk_to=[px(n['x'] - 1), px(n['y'])], map=tmap, avoid_behaviors=door_ids + [1], tol=4, budget=90),
+    steps += [dict(walk_to=[px(n['x'] - 1), px(n['y'])], map=tmap, avoid=npc_px, avoid_behaviors=door_ids + [1], tol=4, budget=90),
               dict(press='RIGHT', hold=0.05, wait=0.4), dict(press='A', wait=1.0),
               dict(expect=dict(dialogue='open'), label='a harbor resident speaks (generated line)'), dict(shot='harbor-npc'),
               dict(free=True, max=20), dict(expect=dict(dialogue='closed'))]
     f1, f2 = floors[0], floors[-1]; n1, n2 = prefix + f1['label'], prefix + f2['label']
-    steps += [dict(walk_to=[px(ents[1]['x']), px(ents[1]['y'])], map=tmap, avoid_behaviors=door_ids, tol=4, budget=90),
+    steps += [dict(walk_to=[px(ents[1]['x']), px(ents[1]['y'])], map=tmap, avoid=npc_px, avoid_behaviors=door_ids, tol=4, budget=90),
               dict(press='LEFT', hold=0.6, wait=2.5),
               dict(expect=dict(scene=f'SceneId_{n1}', near=[px(f1['entrances'][0]['x']), px(f1['entrances'][0]['y']), 16]),
                    label='the harbor road leads into the generated dungeon'), dict(shot='dungeon-f1-arrival')]
+    fl_npcs = {f'fab_{f["id"]}': [[px(n['x']), px(n['y'])] for n in f['npcs']] for f in floors}
+
     def talk(fmap, npc, label, until=None, battle=False):
-        out = [dict(walk_to=[px(npc['x']), px(npc['y'] + 1)], map=fmap, tol=4, budget=120),
+        out = [dict(walk_to=[px(npc['x']), px(npc['y'] + 1)], map=fmap, avoid=fl_npcs.get(fmap, []), tol=4, budget=120),
                dict(press='UP', hold=0.05, wait=0.4), dict(press='A', wait=1.0), dict(shot=label)]
         if until:
             out.append(dict(until=dict(flags=until), press='A', max=14, wait=0.9))
@@ -448,7 +451,7 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
     steps += talk(f'fab_{f1["id"]}', prisoner, 'prisoner')
     steps += [dict(expect=dict(flags={fl['has_key']: 1}), label='the prisoner hands over the key')]
     down = next(e for e in f1['entrances'] if e['id'] == 2)
-    steps += [dict(walk_to=[px(down['x']), px(down['y'])], map=f'fab_{f1["id"]}', tol=4, budget=150),
+    steps += [dict(walk_to=[px(down['x']), px(down['y'])], map=f'fab_{f1["id"]}', avoid=fl_npcs[f'fab_{f1["id"]}'], tol=4, budget=150),
               dict(press='UP', hold=0.8, wait=2.5),
               dict(expect=dict(scene=f'SceneId_{n2}'), label='the way down leads to the lower floor'), dict(shot='dungeon-f2-arrival')]
     steps += talk(f'fab_{f2["id"]}', warden, 'warden', battle=True)
@@ -456,7 +459,7 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
               dict(expect=dict(scene=f'SceneId_{n2}', flags={fl['warden_won']: 1}), label='the warden is beaten (exact return)'),
               dict(shot='warden-beaten')]
     e1 = f2['entrances'][0]
-    steps += [dict(walk_to=[px(e1['x']), px(e1['y'])], map=f'fab_{f2["id"]}', tol=4, budget=150),
+    steps += [dict(walk_to=[px(e1['x']), px(e1['y'])], map=f'fab_{f2["id"]}', avoid=fl_npcs[f'fab_{f2["id"]}'], tol=4, budget=150),
               dict(press='DOWN', hold=0.8, wait=2.5),
               dict(expect=dict(scene=f'SceneId_{n1}', near=[px(down['x']), px(down['y']), 16]), label='back up the stairs to the first floor'),
               dict(remember_coins=True)]
