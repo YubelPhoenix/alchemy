@@ -409,6 +409,7 @@ class Gen:
                       f'    struct Actor *pillar = Actor_GetById({p["actor"]});',
                       f'    if (pillar && !GameFlag_Get({F}) && pillar->x.fixed >> 20 == {tx} && pillar->z.fixed >> 20 == {ty}) {{',
                       f'        MapGrid_CopyMetatileCellsRect({ox}, {oy}, {gw}, {gh}, {gx}, {gy});',
+                      '        MapGrid_CenterOnFollowedPoint();    /* redraw the room: the bars vanish on screen at once */',
                       f'        GameFlag_Set({F});', '        Sound_PlaySong(SE_STONE_RUMBLE);', '    }', '}']
     def on_enter(s):
         f = [f'/* Called from the scene initializer: only the exact defeated count on the exact return entrance is a victory, never a retreat or a stale result. */',
