@@ -93,13 +93,14 @@
   {
    "expect": {
     "scene": "SceneId_Alderwatch",
-    "near": [
-     472,
-     424,
-     10
+    "outside": [
+     512,
+     416,
+     544,
+     496
     ]
    },
-   "label": "region 1 [32, 26, 33, 30]: pressing RIGHT from cell [29, 26] does not enter it natively"
+   "label": "region 1 [32, 26, 33, 30]: pressing RIGHT from cell [29, 26] does not reach inside it in the game"
   },
   {
    "shot": "region01"

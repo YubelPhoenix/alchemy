@@ -286,6 +286,8 @@ class Run:
                 if st.get('voice_sound') != v: bad.append(f'active field voice {st.get("voice_sound")} != {v}')
             elif k == 'talk_actor':
                 if st.get('talk_actor') != v: bad.append(f'talk actor {st.get("talk_actor")} != {v}')
+            elif k == 'outside':   # pixel rectangle [x0, z0, x1, z1] the leader must not be inside
+                if v[0] <= st['x'] < v[2] and v[1] <= st['z'] < v[3]: bad.append(f'pos ({st["x"]:.0f},{st["z"]:.0f}) inside {v}')
             elif k == 'near':
                 if abs(st['x'] - v[0]) > v[2] or abs(st['z'] - v[1]) > v[2]: bad.append(f'pos ({st["x"]:.0f},{st["z"]:.0f}) not within {v[2]} of ({v[0]},{v[1]})')
             else: raise Fail(f'unknown condition {k}')

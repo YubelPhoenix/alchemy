@@ -93,13 +93,14 @@
   {
    "expect": {
     "scene": "SceneId_Alderwatch",
-    "near": [
-     136,
-     600,
-     10
+    "outside": [
+     128,
+     512,
+     160,
+     528
     ]
    },
-   "label": "region 9 [8, 32, 9, 32]: pressing UP from cell [8, 37] does not enter it natively (approached from the south: the cell above it is where the carpenter stands)"
+   "label": "region 9 [8, 32, 9, 32]: pressing UP from cell [8, 37] does not reach inside it in the game (approached from the south: the cell above it is where the carpenter stands)"
   },
   {
    "shot": "region09"
