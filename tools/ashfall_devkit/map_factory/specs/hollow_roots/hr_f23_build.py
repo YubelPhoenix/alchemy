@@ -1,34 +1,86 @@
-"""Hollow Roots floors 2 and 3: Tret Tree rooms (each once), side by side in one map per floor, their native doors
-renumbered as this floor's exits. Exits between rooms of one floor lead to another entrance of the same scene, as
-the Tret Tree's rooms are joined by its own exits.
+"""Hollow Roots floors 2 and 3, rebuilt with Dunforge's cave brush (Pascal's choice, 2026-12-06: the Tret Tree rooms
+cannot be crossed without the Tret Tree's own cocoon jumps). Goma Cave walls with Tret Tree vines, as floor 1.
 
-Floor 2 (HollowRootsSluices): C (from floor 1), D (its floor hole drops to floor 3), A (dead end: 2C, the rot).
-Floor 3 (HollowRootsHeart): E (arrival from the hole; the guardian's arena), F, B (the heart of the roots).
-Room trigger ids are map_046's; positions in room-local cells are in the comments."""
-import json, sys
+Floor 2 (HollowRootsSluices): arrival from floor 1 (doorway up, exit 1); 2A the root sluices (two Move knots drain
+the water on floors 1 and 2); 2B the crossing (the drained channel, Frost pillars to stand on); 2C a hidden chamber
+behind the roots (Reveal); the way down to floor 3 (doorway down, exit 2).
+Floor 3 (HollowRootsHeart): arrival from floor 2 (doorway up, exit 1); 3A the guardian's arena; 3B the heart of the
+roots (the reward); the shortcut back to floor 1 (doorway, exit 2)."""
+import json, math, random, sys
+
+def blob(cells, cx, cy, rx, ry, seed, wob=.18):
+    r = random.Random(seed); ph = [r.random() * 6.28 for _ in range(3)]
+    for y in range(int(cy - ry - 2), int(cy + ry + 3)):
+        for x in range(int(cx - rx - 2), int(cx + rx + 3)):
+            a = math.atan2(y - cy, x - cx)
+            k = 1 + wob * (math.sin(3 * a + ph[0]) * .6 + math.sin(5 * a + ph[1]) * .4)
+            if ((x - cx) / (rx * k)) ** 2 + ((y - cy) / (ry * k)) ** 2 <= 1:
+                cells.add((x, y))
+
+def lane(cells, pts, half=1):
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        n = max(abs(bx - ax), abs(by - ay)) * 2
+        for i in range(n + 1):
+            x = ax + (bx - ax) * i / n; y = ay + (by - ay) * i / n
+            for dx in range(-half, half + 1):
+                for dy in range(-half, half + 1):
+                    cells.add((round(x + dx), round(y + dy)))
+
+def rows_of(W, H, floor, fixed=(), rock=()):
+    return [''.join('#' if (x, y) in rock else '!' if (x, y) in fixed else '.' if (x, y) in floor else ' '
+                    for x in range(W)) for y in range(H)]
+
+
+def spec(id_, label, note, W, H, floor, fixed, pins, rooms, vines, seed, rocks=(), rock=()):
+    ops = [dict(op='cavern', maps=['map_021'], mask=rows_of(W, H, floor, fixed, rock), pins=pins, rooms=rooms,
+                face_props=[{'prefab': 'vine_hang', 'count': vines}, {'prefab': 'vine_creep', 'count': max(1, vines // 2)}])]
+    ops += [dict(op='overlay', prefab=p, at=[x, y], layers=[1]) for p, x, y in rocks]
+    return dict(id=id_, label=label, note=note, library='hollow_roots', tileset='map_021', composite=True,
+                size=[W, H], seed=seed, sections=[dict(name='cave', ops=ops)])
+
+DOOR_UP = lambda at, door: {'from': 'map_021', 'rect': [6, 2, 2, 4], 'at': at, 'snap': True, 'door': door}
+DOOR_DOWN = lambda at, door: {'from': 'map_021', 'rect': [24, 5, 3, 3], 'at': at, 'snap': True, 'door': door}
+
+# ---------------- floor 2: the sluices
+W, H = 52, 34; f = set(); fx = set(); rk = set()
+blob(f, 9, 8, 5, 3, 1)                   # arrival from floor 1 (doorway up in its north face)
+lane(f, [(10, 11), (11, 15)])
+blob(f, 12, 19, 6, 4, 2)                 # 2A the root sluices: two Move knots on plates
+lane(f, [(18, 20), (25, 21)])
+blob(f, 31, 17, 6, 5, 3)                 # 2B the crossing: the channel cuts it in two (Frost pillars cross it)
+lane(f, [(34, 12), (40, 9)])
+rk |= {(x, y) for x in (22, 23, 38, 39) for y in range(15, 20)}   # the channel runs into rock at both ends
+blob(f, 42, 6, 5, 3, 4)                  # the stairs room: doorway down to floor 3
+lane(f, [(30, 21), (30, 25)])
+blob(f, 29, 28, 5, 2.5, 5)               # south hall, the hidden chamber in its west wall
+for c in [(9, 6), (9, 7), (42, 4), (42, 5)]:
+    fx.add(c); f.add(c)
+F2 = spec('hr_f2', 'HollowRootsF2',
+          'Hollow Roots floor 2 (the sluices), cavern brush: arrival (exit 1 up to floor 1), 2A root sluices, 2B the '
+          'crossing over the pinned channel, 2C hidden chamber (Reveal), stairs room (exit 2 down to floor 3). '
+          'Puzzles are events (quest_gen) at the spots the build reports.',
+          W, H, f, fx, [DOOR_UP([9, 3], 1), DOOR_DOWN([41, 1], 2),
+                        {'from': 'map_021', 'rect': [14, 9, 14, 4], 'at': [24, 15], 'only': 'water'}],
+          [{'kind': 'hidden', 'name': 'rot_chamber', 'at': [25, 28], 'dir': 'west', 'keep_at': [3, 30]},
+           {'kind': 'treasure', 'name': 'sluice_chest', 'at': [12, 23], 'dir': 'south'}],
+          3, 22, rocks=[('rocks', 14, 17), ('pebble', 33, 19), ('pebble', 29, 28)], rock=rk)
+
+# ---------------- floor 3: the heart
+W, H = 52, 36; f = set(); fx = set()
+blob(f, 9, 8, 5, 3, 11)                  # arrival from floor 2 (doorway up)
+lane(f, [(12, 10), (20, 16)], 0)
+lane(f, [(30, 16), (38, 10)], 0)
+blob(f, 42, 8, 5, 3, 13)                 # shortcut room: doorway back to floor 1
+lane(f, [(25, 23), (25, 27)], 0)
+blob(f, 25, 30, 6, 3, 14)                # 3B the heart of the roots (reward)
+for c in [(9, 6), (9, 7), (42, 6), (42, 7)]:
+    fx.add(c); f.add(c)
+F3 = spec('hr_f3', 'HollowRootsF3',
+          'Hollow Roots floor 3 (the heart), cavern brush: arrival (exit 1 up to floor 2), 3A the guardian\'s arena, '
+          '3B the heart of the roots (reward), the shortcut room (exit 2 up to floor 1\'s entry shelf).',
+          W, H, f, fx, [DOOR_UP([9, 3], 1), DOOR_UP([42, 3], 2)],
+          [{'kind': 'arena', 'name': 'guardian', 'at': [25, 18], 'r': 5},
+           {'kind': 'treasure', 'name': 'heart_chest', 'at': [25, 33], 'dir': 'south'}],
+          3, 33, rocks=[('rocks', 20, 29), ('pebble', 29, 31), ('pebble', 8, 10)])
 out = sys.argv[1]
-# floor 2: C at x 0, D at x 20, A at x 41 (room prefabs are 20, 21, 21 wide)
-F2 = dict(id='hr_f2', label='HollowRootsF2',
-          note='Hollow Roots floor 2: Tret Tree rooms C, D, A (TBS map_046), each used once (Pascal\'s choice), '
-               'native doors renumbered: 1 C west (to floor 1), 2 C east (to D), 3 D east (to C), 4 D south (to A), '
-               '5 D floor hole (to floor 3), 6 A top (to D). Puzzles are events (quest_gen).',
-          library='hollow_roots_in', tileset='map_046', size=[62, 17], seed=21,
-          sections=[dict(name='rooms', ops=[
-              dict(op='place', prefab='room_c', at=[0, 0], triggers={'2': 1, '3': 2}),     # 2 (0,9) west, 3 (16,9) east
-              dict(op='place', prefab='room_d', at=[20, 0], triggers={'5': 3, '4': 4, '100': 5}),  # 5 (18,9) east, 4 (10,16) south, 100 (10,7) hole
-              dict(op='place', prefab='room_a', at=[41, 0], triggers={'40': 6})] + [         # 40 (9..11,5) top
-              dict(op='overlay', prefab=p, at=at) for p, at in [
-                  ('vine_hang', [5, 1]), ('vine_creep', [24, 10]), ('vine_low', [32, 11]), ('vine_hang', [53, 2])]])])
-# floor 3: E at x 0, F at x 21, B at x 41
-F3 = dict(id='hr_f3', label='HollowRootsF3',
-          note='Hollow Roots floor 3: Tret Tree rooms E, F, B (TBS map_046), each used once, native doors renumbered: '
-               '1 E west (back up to floor 2), 2 E south (to F), 3 F west (to E), 4 F east (to B), 5 B south (to F). '
-               'Arrival from floor 2\'s hole is entrance 1 in E (the guardian\'s arena).',
-          library='hollow_roots_in', tileset='map_046', size=[62, 17], seed=31,
-          sections=[dict(name='rooms', ops=[
-              dict(op='place', prefab='room_e', at=[0, 0], triggers={'6': 1, '7': 2}),     # 6 (1,9) west, 7 (9,16) south
-              dict(op='place', prefab='room_f', at=[21, 0], triggers={'8': 3, '9': 4}),    # 8 (0,9) west, 9 (16,9) east
-              dict(op='place', prefab='room_b', at=[41, 0], triggers={'1': 5})] + [         # 1 (9,16) south
-              dict(op='overlay', prefab=p, at=at) for p, at in [
-                  ('vine_hang', [4, 3]), ('vine_creep', [10, 12]), ('vine_hang', [30, 2]), ('vine_low', [45, 11])]])])
 json.dump(F2, open(out + '/hr_f2.json', 'w'), indent=1); json.dump(F3, open(out + '/hr_f3.json', 'w'), indent=1)

@@ -1171,6 +1171,22 @@ def op_cave_layers(b, sec, rect, i, op, rng):
     mapfab.need(not missing_doors, f'section {sec["name"]}: doorway set-piece(s) for exit(s) {missing_doors} carry no trigger cell')
     if weak:
         b.warnings.append(f'section {sec["name"]}: cavern has {weak} wall cells drawn from narrow matches')
+    # Props on the rock faces ("face_props": [{"prefab", "count"}]): laid where a north face is three rows tall above
+    # floor across the prop's width, so a hanging vine always hangs on rock, never in the void.
+    if op.get('face_props'):
+        lib = b.lib; taken = set()
+        faces = sorted((x, y) for (x, y) in floor if all((x, y - d) not in floor and not out.get((x, y - d), True)
+                                                         for d in (1, 2, 3)) and (x, y - 4) not in floor)
+        r3 = random.Random(seed + 7)
+        for fp in op['face_props']:
+            psrc, pcells = lib.prefab_cells(fp['prefab']); pw = lib.prefabs[fp['prefab']]['rect'][2]
+            ok = [(x, y) for (x, y) in faces if all((x + d, y) in faces for d in range(pw))]
+            r3.shuffle(ok); placed = 0
+            for (x, y) in ok:
+                if placed >= fp.get('count', 1) or any((x + d, y) in taken for d in range(-2, pw + 2)):
+                    continue
+                b.op_overlay(sec, rect, i, {'prefab': fp['prefab'], 'at': [x0 + x, y0 + y - 3], 'layers': fp.get('layers', [2])}, rng)
+                taken |= {(x + d, y) for d in range(pw)}; placed += 1
 
 
 def audit(b, im):

@@ -1,83 +1,156 @@
 {
  "id": "hr_f3",
  "label": "HollowRootsF3",
- "note": "Hollow Roots floor 3: Tret Tree rooms E, F, B (TBS map_046), each used once, native doors renumbered: 1 E west (back up to floor 2), 2 E south (to F), 3 F west (to E), 4 F east (to B), 5 B south (to F). Arrival from floor 2's hole is entrance 1 in E (the guardian's arena).",
- "library": "hollow_roots_in",
- "tileset": "map_046",
+ "note": "Hollow Roots floor 3 (the heart), cavern brush: arrival (exit 1 up to floor 2), 3A the guardian's arena, 3B the heart of the roots (reward), the shortcut room (exit 2 up to floor 1's entry shelf).",
+ "library": "hollow_roots",
+ "tileset": "map_021",
+ "composite": true,
  "size": [
-  62,
-  17
+  52,
+  36
  ],
- "seed": 31,
+ "seed": 33,
  "sections": [
   {
-   "name": "rooms",
+   "name": "cave",
    "ops": [
     {
-     "op": "place",
-     "prefab": "room_e",
-     "at": [
-      0,
-      0
+     "op": "cavern",
+     "maps": [
+      "map_021"
      ],
-     "triggers": {
-      "6": 1,
-      "7": 2
-     }
-    },
-    {
-     "op": "place",
-     "prefab": "room_f",
-     "at": [
-      21,
-      0
+     "mask": [
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                        ...         ",
+      "     ....!....                         ...!....     ",
+      "    .....!.....                       ....!.....    ",
+      "     ..........                       ..........    ",
+      "      ........                        .........     ",
+      "       ......                         ........      ",
+      "       ...   ..                     ..  ..          ",
+      "              ..                   ..               ",
+      "                .                 .                 ",
+      "                 ..             ..                  ",
+      "                  ..           ..                   ",
+      "                    .         .                     ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                         .                          ",
+      "                         .                          ",
+      "                         .                          ",
+      "                         .                          ",
+      "                        ..                          ",
+      "                      ........                      ",
+      "                    ...........                     ",
+      "                   ............                     ",
+      "                    ...........                     ",
+      "                     ..........                     ",
+      "                       ..                           ",
+      "                                                    ",
+      "                                                    "
      ],
-     "triggers": {
-      "8": 3,
-      "9": 4
-     }
-    },
-    {
-     "op": "place",
-     "prefab": "room_b",
-     "at": [
-      41,
-      0
+     "pins": [
+      {
+       "from": "map_021",
+       "rect": [
+        6,
+        2,
+        2,
+        4
+       ],
+       "at": [
+        9,
+        3
+       ],
+       "snap": true,
+       "door": 1
+      },
+      {
+       "from": "map_021",
+       "rect": [
+        6,
+        2,
+        2,
+        4
+       ],
+       "at": [
+        42,
+        3
+       ],
+       "snap": true,
+       "door": 2
+      }
      ],
-     "triggers": {
-      "1": 5
-     }
-    },
-    {
-     "op": "overlay",
-     "prefab": "vine_hang",
-     "at": [
-      4,
-      3
+     "rooms": [
+      {
+       "kind": "arena",
+       "name": "guardian",
+       "at": [
+        25,
+        18
+       ],
+       "r": 5
+      },
+      {
+       "kind": "treasure",
+       "name": "heart_chest",
+       "at": [
+        25,
+        33
+       ],
+       "dir": "south"
+      }
+     ],
+     "face_props": [
+      {
+       "prefab": "vine_hang",
+       "count": 3
+      },
+      {
+       "prefab": "vine_creep",
+       "count": 1
+      }
      ]
     },
     {
      "op": "overlay",
-     "prefab": "vine_creep",
+     "prefab": "rocks",
      "at": [
-      10,
-      12
+      20,
+      29
+     ],
+     "layers": [
+      1
      ]
     },
     {
      "op": "overlay",
-     "prefab": "vine_hang",
+     "prefab": "pebble",
      "at": [
-      30,
-      2
+      29,
+      31
+     ],
+     "layers": [
+      1
      ]
     },
     {
      "op": "overlay",
-     "prefab": "vine_low",
+     "prefab": "pebble",
      "at": [
-      45,
-      11
+      8,
+      10
+     ],
+     "layers": [
+      1
      ]
     }
    ]
