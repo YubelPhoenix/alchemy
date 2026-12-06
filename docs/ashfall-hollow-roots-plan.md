@@ -1,0 +1,17 @@
+# Hollow Roots floor plan (approved 2026-12-06, at Claude's discretion)
+
+Beneath Kolima Forest, opened by `FLAG_KOLIMA_CURSE_LIFTED`; entered by a root ladder from the existing Kolima Forest map, no world-map icon. Levels: H0 cavern floor, H4 root ledges, H8 entry shelf. Enemies and guardian: GPT. Flags: Claude range.
+
+| room | content |
+|---|---|
+| 1A Entry shelf (H8) | ladder from Kolima Forest; surveyors' abandoned camp, cut stakes, a timber tally (Aja trace, no Aja scene); ladder to H4 |
+| 1B Flooded root hall | root-dammed pool, water HIGH blocks the north passage; bridge over the channel; waterfall from 1A |
+| 1C Sprout ledge (optional) | Growth vine up a face to an H4 ledge; chest |
+| 1D North passage | open only while WATER_LOW; stairs to floor 2 |
+| 2A Root sluices | two root knots (Move) clear the outflow: WATER_LOW for floors 1 and 2 |
+| 2B Ice-pillar crossing | drained channel; Frost pillars up to an H4 walkway; second Growth vine |
+| 2C Rot behind the roots (hidden) | Reveal shows a hollow in the root wall: treasure chamber |
+| 3A Guardian arena | root-bound blight beast; defeat returns to 2B |
+| 3B Heart of the roots | wells run clean in Kolima; shortcut ladder to 1A; reward |
+
+Persistent state: WATER_LOW, VINE_1C, VINE_2B, CHEST_1C, CHEST_2C, GUARDIAN_WON, SHORTCUT_OPEN; Frost pillars per visit (as Alpine Crossing). Art: map_024 (cave, river, bridge, stairs), map_045 (roots, trunks), map_020 (cliffs, ladders, falls), composite.
