@@ -90,12 +90,6 @@
     "actors": [
      {
       "sprite": "SPRITE_OLD_MAN_IN_BLUE",
-      "x": 136,
-      "z": 520,
-      "say": "df_gaol_entry_idle"
-     },
-     {
-      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
       "x": 568,
       "z": 168,
       "say": "df_gaol_boss_idle"
@@ -147,9 +141,8 @@
   "npcs": [
    {
     "name": "keeper",
-    "table": "sNorthroadDfGaolF2Triggers",
+    "table": "sNorthroadDfGaolF1Triggers",
     "actor": 8,
-    "chain_first": true,
     "when": [
      {
       "if": {
@@ -236,7 +229,7 @@
    {
     "name": "warden",
     "table": "sNorthroadDfGaolF2Triggers",
-    "actor": 9,
+    "actor": 8,
     "when": [
      {
       "if": {

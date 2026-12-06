@@ -164,7 +164,7 @@ class Dungeon:
                     ops.append(dict(op='place', prefab=name, at=[px, py]))
             for _ in range(2):                                            # floor details are walkable
                 ops.append(dict(op='place', prefab=rng.choice(DETAIL), at=[rng.randint(x + 1, x + w - 2), rng.randint(y + 2, y + h - 1)]))
-            if role in ('entry', 'key', 'boss'):
+            if role in ('key', 'boss') or (role == 'entry' and k == 0):    # the keeper waits on the first floor only
                 spot = (x + w // 2 + (2 if role == 'entry' else 0), y + 2)
                 npcs.append(dict(x=spot[0], y=spot[1], role=role)); self.npc_rooms[role] = (k, r, spot)
         spec = dict(id=f'{d["id"]}_f{k + 1}', label=f'{d["label"]}F{k + 1}', library=d['library'], size=[self.W, self.H],
@@ -229,7 +229,7 @@ class Dungeon:
                                   after='Thank you. The lower cells are quiet now.',
                                   bag_full='Your bag is full.'),
                     npcs=[
-                        dict(name='keeper', table=floor_tables[self.npc_rooms['entry'][0]], actor=8, chain_first=True,
+                        dict(name='keeper', table=floor_tables[self.npc_rooms['entry'][0]], actor=8 + self.actor_index('entry'),
                              when=[dict({'if': {'flag': 'rewarded'}, 'script': [{'say': 'after'}]}),
                                    dict({'if': {'won': 'warden'}, 'script': [{'say': 'reward'}] + give + [{'stage': 'done'}]}),
                                    dict({'if': {'stage': 'asked'}, 'script': [{'say': 'accepted'}]})],

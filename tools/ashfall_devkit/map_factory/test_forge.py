@@ -84,6 +84,13 @@ class Dungeon(unittest.TestCase):
             self.assertEqual(roles.count('boss'), 1); self.assertEqual(g.floors[-1].roles.count('boss'), 1)
             self.assertTrue(all(f['loops'] >= 1 for f in rep['floors']))
             q = plan['quest']; self.assertIn('warden', q['battles']); self.assertEqual(len(q['npcs']), 3)
+            # each quest NPC's trigger row goes to the table of the floor its actor stands on, at its actor id
+            scenes = {s['name']: s for s in plan['scenes']['scenes']}
+            for npc, role in zip(q['npcs'], ('entry', 'key', 'boss')):
+                floor = g.npc_rooms[role][0]; name = npc['table'][1:-len('Triggers')]
+                self.assertEqual(name, plan['scenes']['scenes'][floor]['name'], npc['name'])
+                actors = scenes[name]['actors']; spot = g.npc_rooms[role][2]
+                self.assertEqual((actors[npc['actor'] - 8]['x'], actors[npc['actor'] - 8]['z']), (spot[0] * 16 + 8, spot[1] * 16 + 8))
 
     def test_many_seeds_stay_solvable(self):
         for seed in range(1, 9):

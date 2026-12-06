@@ -342,6 +342,7 @@ static struct ActorTemplate sNorthroadDfGaolF1Actors[] = {
 };
 static struct Trigger sNorthroadDfGaolF1Triggers[] = {
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestDfGaol_TalkPrisoner) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestDfGaol_TalkKeeper) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgForgeDemoDfGaolEntryIdle) },
@@ -361,15 +362,12 @@ SCENE_EXIT(1, NorthroadDfGaolF1, 2),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadDfGaolF2Actors[] = {
-    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), PIXELS(0), PIXELS(520), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(568), PIXELS(0), PIXELS(168), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadDfGaolF2Triggers[] = {
-    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestDfGaol_TalkWarden) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestDfGaol_TalkKeeper) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestDfGaol_TalkWarden) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgForgeDemoDfGaolEntryIdle) },
-    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgForgeDemoDfGaolBossIdle) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgForgeDemoDfGaolBossIdle) },
     { TRIGGERS_END },
 };

@@ -56,11 +56,6 @@ static void QuestDfGaol_TalkKeeper(s32 actor) {
         Event_End();
         return;
     }
-    {
-        Event_Start();
-        QuestDfGaol_Say(actor, MsgForgeDemoDfGaolEntryIdle);
-        Event_End();
-    }
     Event_Start();
     if (QuestDfGaol_Ask(actor, MsgDfGaolOffer)) {
         GameFlag_Set(FLAG_DF_GAOL_STAGE_ASKED);
