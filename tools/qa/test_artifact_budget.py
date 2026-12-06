@@ -88,7 +88,7 @@ def test_oversized_upload_is_trimmed(tmp_path):
     size = lambda d: sum(p.stat().st_size for p in Path(d).rglob('*') if p.is_file() and p.name != 'TRIMMED.txt')
     final, removed = ab.prepare(tmp_path, max_bytes=250, measure=size)
     assert not (tmp_path / 'rom.gba').exists() and (tmp_path / 'summary.txt').exists()
-    assert final <= 250 + 0 and len(removed) >= 4
+    assert final == ab.conservative(size(tmp_path)) and size(tmp_path) <= 250 and len(removed) >= 4
     assert 'rom.gba' in (tmp_path / 'TRIMMED.txt').read_text()
 
 
@@ -101,12 +101,37 @@ def test_gate_refuses_when_hard_limit_would_be_reached(tmp_path):
 
 def test_concurrent_runs_are_reserved(tmp_path):
     api = FakeApi([art(1, f'evidence-x-{1:040x}', 80, 11, 1)], active=[21, 22, 23, 24, 25, 26])
-    allowed, own, projected = ab.gate(api, tmp_path, current_run=21, measure=lambda *d: 5 * MB, log=lambda *_: None)
-    # 80 live (protected newest) + 5 own + 5 x 10 reserved = 135 MB: under hard, upload allowed.
-    assert allowed and projected == 135 * MB
+    own = ab.conservative(5 * MB)
+    allowed, got, projected = ab.gate(api, tmp_path, current_run=21, measure=lambda *d: 5 * MB, log=lambda *_: None)
+    # 80 live (protected newest) + own + 5 concurrent diagnostic runs x 10 MB.
+    assert allowed and got == own and projected == 80 * MB + own + 50 * MB
     api.active += [27, 28]
     allowed, _, projected = ab.gate(api, tmp_path, current_run=21, measure=lambda *d: 5 * MB, log=lambda *_: None)
-    assert not allowed and projected == 155 * MB
+    assert not allowed and projected == 80 * MB + own + 70 * MB
+
+
+def test_official_build_reserves_more_and_maintenance_nothing():
+    assert ab.reservation_for(dict(name='Golden Sun: Ashfall — Official Build')) == ab.OFFICIAL_MAX
+    assert ab.reservation_for(dict(name='Ashfall free-tier artifact storage fail-safe')) == 0
+    assert ab.reservation_for(dict(name='Ashfall — Battle Motion Capture (mGBA, frame-stepped)')) == ab.DIAGNOSTIC_MAX
+    assert ab.reservation_for(dict(name='something new')) == ab.DIAGNOSTIC_MAX
+
+
+def test_cap_is_enforced_not_a_target(tmp_path):
+    api = FakeApi([])
+    allowed, own, _ = ab.gate(api, tmp_path, measure=lambda *d: 9.8 * MB, log=lambda *_: None, cap=ab.DIAGNOSTIC_MAX)
+    assert not allowed and own > ab.DIAGNOSTIC_MAX      # 9.8 MB measured is over 10 MB once made conservative
+
+
+def test_unverifiable_storage_refuses(monkeypatch, tmp_path, capsys):
+    class Broken:
+        def __init__(self, *a, **k): pass
+        def active_runs(self): raise OSError('proxy down')
+    monkeypatch.setattr(ab, 'Api', Broken)
+    monkeypatch.setenv('GH_TOKEN', 't'); monkeypatch.setenv('GITHUB_REPOSITORY', ab.REPO)
+    out = tmp_path / 'o'; monkeypatch.setenv('GITHUB_OUTPUT', str(out))
+    assert ab.main(['gate', str(tmp_path), '--name', 'x']) == 0 and 'allowed=false' in out.read_text()
+    assert ab.main(['gate', str(tmp_path), '--name', 'ips', '--required']) == 1
 
 
 class _Resp(io.BytesIO):

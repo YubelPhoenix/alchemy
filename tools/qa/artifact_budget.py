@@ -14,8 +14,10 @@ compressed archive would exceed --max-bytes, the largest pictures and binaries g
 their first and last 200 lines. Text reports (summary.txt, verdict.md, report.json) are never removed. Every removal
 is listed in TRIMMED.txt inside the folder, with the file's size and SHA-256, so the record of what existed stays.
 
-gate measures the archive the folder would make, counts the repository's live artifacts plus a reservation of
---reserve-bytes for every other run still in progress (so concurrent workflows cannot jointly pass the limit), prunes
+gate measures the archive conservatively (local level-9 zip x 1.05 + 1 MB), refuses it outright when it exceeds
+--max-bytes (the 10 MB diagnostic cap is enforced, not a target), counts the repository's live artifacts plus the most
+every other queued or running workflow can still upload (10 MB per diagnostic run, 20 MB per official build: every
+upload path is capped, so the sum is a true upper bound and concurrent runs cannot jointly pass the limit), prunes
 superseded artifacts when that projection reaches the soft limit, and writes allowed=true|false to $GITHUB_OUTPUT.
 A diagnostic upload that would still reach the hard limit is skipped (its failure details stay in the run log);
 with --required (the official IPS) the step fails instead.
@@ -46,7 +48,10 @@ from pathlib import Path
 MB = 1_000_000
 HARD = 150 * MB
 SOFT = 100 * MB
-DIAGNOSTIC_MAX = 10 * MB
+DIAGNOSTIC_MAX = 10 * MB    # hard cap per diagnostic archive (enforced, not a target)
+OFFICIAL_MAX = 20 * MB      # reservation for an official build run (IPS about 9.6 MB, memory report 0.1 MB)
+MARGIN = 1.05               # zip measured locally; upload-artifact's archive may differ slightly
+OVERHEAD = 1 * MB
 REPO = 'YubelPhoenix/alchemy'
 FORBIDDEN = re.compile(r'\.(gba|sav|elf|srm|ss\d)$', re.I)
 KEEP_TEXT = {'summary.txt', 'verdict.md', 'report.json', 'TRIMMED.txt', 'diag.sha256'}
@@ -97,7 +102,7 @@ class Api:
 
     def active_runs(self):
         runs = []
-        for status in ('in_progress', 'queued'):
+        for status in ('in_progress', 'queued', 'waiting', 'requested', 'pending'):
             runs += self.pages('/actions/runs', 'workflow_runs', f'&status={status}')
         return runs
 
@@ -250,15 +255,31 @@ def prepare(folder, max_bytes=DIAGNOSTIC_MAX, measure=archive_size):
     if removed:
         with open(folder / 'TRIMMED.txt', 'a') as f:
             f.write('# path\tbytes\tsha256\treason\n' + '\n'.join(removed) + '\n')
-    return measure(folder), removed
+    return conservative(measure(folder)), removed
 
 
-def gate(api, paths, required=False, reserve=DIAGNOSTIC_MAX, current_run=None, measure=archive_size, log=print,
-         may_prune=True):
+def conservative(nbytes):
+    return int(nbytes * MARGIN) + OVERHEAD
+
+
+def reservation_for(run):
+    """The most a concurrent run can still upload: every uploading path is capped, so this bound is exact."""
+    name = (run.get('name') or '').lower()
+    if 'storage fail-safe' in name or 'history maintenance' in name or 'private development validation' in name:
+        return 0
+    return OFFICIAL_MAX if 'official build' in name else DIAGNOSTIC_MAX
+
+
+def gate(api, paths, required=False, reserve=None, current_run=None, measure=archive_size, log=print,
+         may_prune=True, cap=None):
     paths = [paths] if isinstance(paths, (str, Path)) else list(paths)
-    own = measure(*paths)
+    own = conservative(measure(*paths))
+    if cap is not None and own > cap:
+        log(f'::{"error" if required else "warning"}::upload refused: archive {own / MB:.2f} MB (conservative) exceeds '
+            f'its {cap / MB:.0f} MB cap')
+        return False, own, None
     others = [r for r in api.active_runs() if r['id'] != current_run]
-    reservation = reserve * len(others)
+    reservation = sum(reserve if reserve is not None else reservation_for(r) for r in others)
     live = sum(map(size, api.artifacts()))
     projected = live + own + reservation
     log(f'gate: live {live / MB:.2f} MB + this upload {own / MB:.2f} MB + {len(others)} concurrent runs reserved '
@@ -280,12 +301,15 @@ def main(argv=None):
     a = sub.add_parser('prepare'); a.add_argument('dir'); a.add_argument('--max-bytes', type=int, default=DIAGNOSTIC_MAX)
     a = sub.add_parser('gate'); a.add_argument('paths', nargs='+'); a.add_argument('--name', required=True)
     a.add_argument('--no-prune', action='store_true', help='read-only token: measure and refuse, never delete')
-    a.add_argument('--required', action='store_true'); a.add_argument('--reserve-bytes', type=int, default=DIAGNOSTIC_MAX)
+    a.add_argument('--required', action='store_true'); a.add_argument('--reserve-bytes', type=int, default=None)
+    a.add_argument('--max-bytes', type=int, default=None, help='hard cap for this archive (diagnostics: 10000000)')
     a = sub.add_parser('enforce'); a.add_argument('--dry-run', action='store_true')
     args = p.parse_args(argv)
     if args.cmd == 'prepare':
         final, removed = prepare(args.dir, args.max_bytes)
-        print(f'{args.dir}: {final / MB:.2f} MB compressed, {len(removed)} trimmed (TRIMMED.txt)')
+        print(f'{args.dir}: {final / MB:.2f} MB compressed (conservative), {len(removed)} trimmed (TRIMMED.txt)')
+        if final > args.max_bytes:
+            print(f'::warning::{args.dir} still exceeds {args.max_bytes / MB:.0f} MB after trimming: the gate will refuse it')
         return 0
     repo = os.environ.get('GITHUB_REPOSITORY', REPO)
     if repo != REPO:
@@ -296,7 +320,7 @@ def main(argv=None):
     if args.cmd == 'gate':
         try:
             allowed, own, projected = gate(api, args.paths, args.required, args.reserve_bytes, run,
-                                           may_prune=not args.no_prune)
+                                           may_prune=not args.no_prune, cap=args.max_bytes)
             print(f'{args.name}: {own / MB:.2f} MB, upload {"allowed" if allowed else "refused"}')
         except Exception as e:  # the API itself failing: refuse rather than upload blind
             print(f'::warning::storage gate could not read the repository ({e}); upload refused')

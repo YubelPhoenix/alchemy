@@ -114,7 +114,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/qa/artifact_budget.py gate evidence --name "evidence-battle-motion-${{ github.sha }}"
+        run: python3 tools/qa/artifact_budget.py gate evidence --name "evidence-battle-motion-${{ github.sha }}" --max-bytes 10000000
       - name: Upload evidence
         if: always() && steps.storage.outputs.allowed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

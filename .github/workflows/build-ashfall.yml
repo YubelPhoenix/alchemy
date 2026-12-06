@@ -298,7 +298,7 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 tools/qa/artifact_budget.py gate "$RUNNER_TEMP/memory-report.txt" "$RUNNER_TEMP/tbs-en.map" --name "memory-report-${{ github.sha }}" --no-prune
+        run: python3 tools/qa/artifact_budget.py gate "$RUNNER_TEMP/memory-report.txt" "$RUNNER_TEMP/tbs-en.map" --name "memory-report-${{ github.sha }}" --no-prune --max-bytes 5000000
       - name: Keep the linker map and memory report
         if: steps.report_storage.outputs.allowed == 'true'
         continue-on-error: true
@@ -390,7 +390,7 @@ jobs:
         run: |
           python3 tools/qa/artifact_budget.py gate "$RUNNER_TEMP/Golden-Sun-Ashfall.ips" "$RUNNER_TEMP/ashfall-build.txt" \
             "$RUNNER_TEMP/ashfall-live-dialogue.json" "$RUNNER_TEMP/ashfall-campaign-inventory.json" \
-            --name "Golden-Sun-Ashfall-${{ github.sha }}" --required --no-prune
+            --name "Golden-Sun-Ashfall-${{ github.sha }}" --required --no-prune --max-bytes 20000000
       - name: Upload versioned Ashfall patch
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

@@ -97,7 +97,7 @@ jobs:
         id: storage
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 dev/tools/qa/artifact_budget.py gate "$RUNNER_TEMP/official-decode.json" "$RUNNER_TEMP/crosswalk.json" --name official-dialogue-verification --no-prune
+        run: python3 dev/tools/qa/artifact_budget.py gate "$RUNNER_TEMP/official-decode.json" "$RUNNER_TEMP/crosswalk.json" --name official-dialogue-verification --no-prune --max-bytes 5000000
       - name: Upload reports (no ROM)
         if: steps.storage.outputs.allowed == 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
