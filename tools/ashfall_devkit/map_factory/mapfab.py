@@ -404,7 +404,7 @@ def resolve_fill(primary):
 
 class Builder:
     OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace',
-           'waterfall', 'stash', 'cavern')
+           'waterfall', 'stash', 'cavern', 'overlay')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
@@ -811,6 +811,21 @@ class Builder:
         for cx, cy in cells:
             if (cx, cy) not in crossings:
                 self._collide(cx, cy, behavior=MB_WALL, solid=True, reserved=True)
+
+    def op_overlay(self, sec, rect, i, op, rng):
+        """Only some layers of a prefab (default the top one, 2) laid over what is there: props such as vines that
+        the source draws on an upper layer by themselves. Collision is left alone; cells the prefab leaves empty on
+        those layers keep what the map already has."""
+        need(op['prefab'] in self.lib.prefabs, f'{sec["name"]} op {i}: unknown prefab {op["prefab"]}')
+        src, cells = self.lib.prefab_cells(op['prefab']); x0, y0 = op['at']; layers = set(op.get('layers', [2]))
+        for dx, dy, li, c in cells:
+            x, y = x0 + dx, y0 + dy
+            if li not in layers or not self.m.inside(x, y) or src.transparent(li, c[0] & 4095):
+                continue
+            cc = self.tables.adopt(src, c, li); k = y * self.m.W + x
+            if li == 0:
+                _, b0, z0 = self.m.layers[0][k]; cc = (cc[0], b0, z0)
+            self.m.layers[li][k] = cc
 
     def op_cavern(self, sec, rect, i, op, rng):
         """A natural cave learned from native cave maps (cavern.py has the parameters)."""

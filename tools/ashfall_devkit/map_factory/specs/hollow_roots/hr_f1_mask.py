@@ -57,6 +57,10 @@ for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (44, 17)]:
     fixed.add(c); floor.add(c)
 water -= fixed
 fixed |= passage   # keep the winding: the repair pass would straighten it
+# Tret Tree vines creeping in from the roots above: they hang down rock faces and spill along the walls' feet,
+# thickest toward the east, where floor 2's roots begin.
+VINES = [('vine_hang', 5, 2), ('vine_hang', 42, 14), ('vine_creep', 21, 10), ('vine_creep', 34, 21),
+         ('vine_low', 33, 22), ('vine_hang', 27, -1)]
 rows = []
 for y in range(-TOP, H - TOP):
     rows.append(''.join('#' if (x, y) in rock else '!' if (x, y) in fixed else '.' if (x, y) in floor else '~' if (x, y) in water else ' '
@@ -64,7 +68,8 @@ for y in range(-TOP, H - TOP):
 spec = dict(id='hr_f1', label='HollowRootsF1',
             note='Hollow Roots floor 1 (Root Hollow), layout preview. Single level for now: the entry shelf (H8) and '
                  'sprout ledge (H4) are drawn at cave-floor height until the ledges are built. No events yet.',
-            library='goma_cave', tileset='map_021', size=[W, H], seed=11,
-            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN, PIN2])])])
+            library='hollow_roots', tileset='map_021', composite=True, size=[W, H], seed=11,
+            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN, PIN2])] + [
+                dict(op='overlay', prefab=p, at=[x, y + TOP]) for p, x, y in VINES])])
 json.dump(spec, open(sys.argv[1], 'w'), indent=1)
 print('\n'.join(rows))

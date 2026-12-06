@@ -592,6 +592,9 @@ class MirrorSource:
     def cell(self, li, x, y):
         return self.base.cell(li, self.W - 1 - x, y)
 
+    def __getattr__(self, name):          # everything else (directory, art, palette...) is the map's own
+        return getattr(self.base, name)
+
 
 class WallModel:
     def __init__(self, refs):
@@ -970,7 +973,11 @@ def op_cave_layers(b, sec, rect, i, op, rng):
             if (x, y) in pinned:
                 pref, sx, sy = c; ps = wm.src[pref]
                 for li in range(3):
-                    b.m.layers[li][k] = b.tables.adopt(ps, ps.cell(li, sx, sy), li)
+                    pc = ps.cell(li, sx, sy)
+                    if li == 2 and (pc[0] & 4095) in ORB_WORDS.get(pref, ()):
+                        b.m.layers[2][k] = b.tables.adopt(src, src.cell(2, *empty_cell), 2)   # no stray orb
+                        continue
+                    b.m.layers[li][k] = b.tables.adopt(ps, pc, li)
                 if look(ps, sx, sy) == 'water':
                     # Water stays blocked here whatever the source's ring did round it (the drain event clears it).
                     p0, _, z0 = b.m.layers[0][k]; b.m.layers[0][k] = (p0, mapfab.MB_WALL, z0)

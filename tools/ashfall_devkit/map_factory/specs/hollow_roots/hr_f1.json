@@ -2,8 +2,9 @@
  "id": "hr_f1",
  "label": "HollowRootsF1",
  "note": "Hollow Roots floor 1 (Root Hollow), layout preview. Single level for now: the entry shelf (H8) and sprout ledge (H4) are drawn at cave-floor height until the ledges are built. No events yet.",
- "library": "goma_cave",
+ "library": "hollow_roots",
  "tileset": "map_021",
+ "composite": true,
  "size": [
   50,
   40
@@ -88,6 +89,54 @@
         24
        ]
       }
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_hang",
+     "at": [
+      5,
+      4
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_hang",
+     "at": [
+      42,
+      16
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_creep",
+     "at": [
+      21,
+      12
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_creep",
+     "at": [
+      34,
+      23
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_low",
+     "at": [
+      33,
+      24
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "vine_hang",
+     "at": [
+      27,
+      1
      ]
     }
    ]
