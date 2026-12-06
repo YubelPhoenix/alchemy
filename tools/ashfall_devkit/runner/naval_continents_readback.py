@@ -13,8 +13,10 @@ FIXTURES=(('western-interior',3062,1722),('western-coast',3288,1888),('southern-
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('rom','elf','base-save','out'):p.add_argument('--'+key,type=Path,required=True)
+    p.add_argument('--manifest',type=Path,help='Use authored interior fixtures from a terrain manifest')
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=False);t=Terrain();results=[]
-    for name,x,z in FIXTURES:
+    fixtures=FIXTURES if not a.manifest else [(r['name'].lower().replace(' ','-')+'-interior',*r['walking_fixture']) for r in json.loads(a.manifest.read_text())['regions']]
+    for name,x,z in fixtures:
         out=a.out/name
         r=Run({'name':name,'start':{'mode':'diagnostic','scene':'SceneId_WorldMap','entrance':22,'xz':[x,z],'flags':['0x90a','0x93e']}},a.rom,a.elf,Path('/tmp'),out,a.base_save,'headless')
         d={'name':name,'rom_sha256':r.rep['rom_sha256'],'elf_sha256':r.rep['elf_sha256'],'ok':False};results.append(d)

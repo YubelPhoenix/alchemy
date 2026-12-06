@@ -65,11 +65,12 @@ def choose(mask,group,solid,empty):
     scores=((patterns!=mask)*weights).sum(axis=(1,2))
     return int(ids[np.argmin(scores)])
 
-def generate(t):
+def generate(t, regions=REGIONS, require_rectangle=True):
     src=raster(t); candidates=native_candidates(t); edits=[]; reports=[]
-    for i,(name,(x0,z0,x1,z1)) in enumerate(REGIONS):
-        assert np.isin(src[z0//4:z1//4,x0//4:x1//4],[1,2,3,4]).all(),name
-        assert np.isin(src[(z0-128)//4:(z1+128)//4,(x0-128)//4:(x1+128)//4],[1,2,3,4]).all(),name
+    for i,(name,(x0,z0,x1,z1)) in enumerate(regions):
+        if require_rectangle:
+            assert np.isin(src[z0//4:z1//4,x0//4:x1//4],[1,2,3,4]).all(),name
+            assert np.isin(src[(z0-128)//4:(z1+128)//4,(x0-128)//4:(x1+128)//4],[1,2,3,4]).all(),name
         xs=(np.arange(x0,x1,4)+2-(x0+x1)/2)/((x1-x0)/2); zs=(np.arange(z0,z1,4)+2-(z0+z1)/2)/((z1-z0)/2)
         xx,zz=np.meshgrid(xs,zs);f,m,forest=shape(i,xx,zz)
         ground=f>0; inland=distance_transform_edt(ground)*4>96
@@ -78,6 +79,7 @@ def generate(t):
             for ix,x in enumerate(range(x0,x1,32)):
                 sl=np.s_[iz*8:(iz+1)*8,ix*8:(ix+1)*8];g=ground[sl]; mm=mountain[sl]; tt=trees[sl]
                 if not g.any():continue
+                assert np.isin(src[z//4:z//4+8,x//4:x//4+8],[1,2,3,4]).all(),(name,x,z)
                 if not g.all(): tile=choose(g,candidates['coast'],0x1b,0)
                 elif mm.any(): tile=choose(mm,candidates['mountain'],0x3b if (ix+2*iz)%5 else 0xe3,0x1b)
                 elif tt.any():tile=choose(tt,candidates['forest'],0x1d9 if (ix+iz)%7 else 0x2a7,0x1b)
