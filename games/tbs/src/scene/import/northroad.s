@@ -15,6 +15,7 @@
 	.set import.Field_RequestBattleFromEncounterTable, 1
 	.set import.GameFlag_Clear, 1
 	.set import.Import_ActorSetPosition, 1
+	.set import.MapGrid_CenterOnFollowedPoint, 1
 	.set import.MapGrid_CopyMetatileCellsRect, 1
 	.set import.MessageArgument_Push, 1
 	.set import.Party_AdjustCoins, 1

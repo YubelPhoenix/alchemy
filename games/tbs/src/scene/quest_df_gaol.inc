@@ -29,6 +29,7 @@ static void QuestDfGaol_PillarGate1(void) {
     struct Actor *pillar = Actor_GetById(10);
     if (pillar && !GameFlag_Get(FLAG_DF_GAOL_GATE_OPEN) && pillar->x.fixed >> 20 == 16 && pillar->z.fixed >> 20 == 11) {
         MapGrid_CopyMetatileCellsRect(2, 2, 2, 1, 16, 5);
+        MapGrid_CenterOnFollowedPoint();    /* redraw the room: the bars vanish on screen at once */
         GameFlag_Set(FLAG_DF_GAOL_GATE_OPEN);
         Sound_PlaySong(SE_STONE_RUMBLE);
     }
