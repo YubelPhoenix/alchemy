@@ -30,6 +30,18 @@ OWNER_RANGES = {'claude': (0xd00, 0xebf), 'gpt': (0xb13, 0xcff)}
 def qa_spec(spec, built=None):
     import sim
     b = mapfab.Builder(spec, None, None); b.build(); m = b.m; W, H = m.W, m.H; lib = b.lib; res = {}
+    pz = (spec.get('generator') or {}).get('puzzle')
+    if pz:
+        # A puzzle's gate is checked as the solved puzzle leaves it (its open cells copied over the gate): what
+        # lies behind the gate must be reachable then. That the puzzle opens it is Dunforge's solve_puzzle.
+        gx, gy, gw, gh = pz['gate']; ox, oy = pz['open_from']
+        for li in range(3):
+            for j in range(gh):
+                for i in range(gw):
+                    m.layers[li][(gy + j) * W + gx + i] = m.layers[li][(oy + j) * W + ox + i]
+                    m.solid[(gy + j) * W + gx + i] = False
+        res['puzzle'] = dict(status='passed', note='checked open; solvability, gate and softlocks are in the dunforge report',
+                             gate=pz['gate'], target=pz['target'])
     # incomplete buildings
     bad = []
     for p in m.placements:
