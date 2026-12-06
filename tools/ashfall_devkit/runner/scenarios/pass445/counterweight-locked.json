@@ -1,0 +1,73 @@
+{
+  "name": "counterweight-locked",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernAncient",
+    "entrance": 1,
+    "xz": [
+      352,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb21",
+      "0xb20"
+    ],
+    "clear_inventory": true
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        },
+        "item_count": {
+          "0xbc": 1
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12
+      }
+    },
+    {
+      "shot": "crate"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        },
+        "item_count": {
+          "0xbc": 1
+        }
+      }
+    }
+  ]
+}

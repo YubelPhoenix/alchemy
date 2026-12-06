@@ -3269,3 +3269,7 @@
 /* GPT: optional flooded survey recovery, independent of the winch. */
 #define FLAG_SURVEY_FLOOD_LATCH_REVEALED 0xb1e
 #define FLAG_SURVEY_FLOOD_CACHE_TAKEN 0xb1f
+
+/* GPT: optional ancient survey counterweight and inventory-safe claim. */
+#define FLAG_SURVEY_COUNTERWEIGHT_SET 0xb20
+#define FLAG_SURVEY_COUNTERWEIGHT_CLAIMED 0xb21

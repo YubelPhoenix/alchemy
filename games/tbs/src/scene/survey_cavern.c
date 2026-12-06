@@ -119,15 +119,54 @@ static void SurveyAncient_ReadWarning(void) {
   SurveyAncient_Alcove();
   Event_End();
 }
+/* Optional east alcove: the survey team's counterweight operates its own
+ * supply crate, never the main dungeon route. Pattern follows Dunforge's
+ * native Move after-cast event; no live gate tile redraw is needed. */
+enum { SURVEY_ANCIENT_WARNING = ACTOR_FIRST_PLACED, SURVEY_ANCIENT_PILLAR,
+       SURVEY_ANCIENT_PLATE_PILLAR, SURVEY_ANCIENT_SIGN, SURVEY_ANCIENT_CHEST };
+static void SurveyAncient_CounterweightMoved(void) {
+  struct Actor *pillar = Actor_GetById(SURVEY_ANCIENT_PILLAR);
+  if (pillar && !GameFlag_Get(FLAG_SURVEY_COUNTERWEIGHT_SET) &&
+      pillar->x.fixed >> 20 == 23 && pillar->z.fixed >> 20 == 12) {
+    GameFlag_Set(FLAG_SURVEY_COUNTERWEIGHT_SET);
+    Sound_PlaySong(SE_STONE_RUMBLE);
+  }
+}
+static void SurveyAncient_CounterweightChest(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_SURVEY_COUNTERWEIGHT_CLAIMED))
+    FieldMessage_Show(MsgSurveyAncientCounterweightEmpty, 1);
+  else if (!GameFlag_Get(FLAG_SURVEY_COUNTERWEIGHT_SET))
+    FieldMessage_Show(MsgSurveyAncientCounterweightLocked, 1);
+  else if (PartyInventory_Add(ITEM_ELIXIR) == -1)
+    FieldMessage_Show(MsgSurveyAncientCounterweightFull, 1);
+  else {
+    GameFlag_Set(FLAG_SURVEY_COUNTERWEIGHT_CLAIMED);
+    FieldMessage_Show(MsgSurveyAncientCounterweightTaken, 1);
+  }
+  Event_End();
+}
 static const struct ActorTemplate sSurveyAncientActors[] = {
     { SPRITE_SIGNPOST, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
       PIXELS(72), 0, PIXELS(312), FACING_EAST, TALK_FACING_KEEP, 0 },
+    { SPRITE_STONE_PILLAR, FLAG_SURVEY_COUNTERWEIGHT_SET, MOVEMENT_TYPE_STAND,
+      PIXELS(344), 0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_STONE_PILLAR, IF_FLAG_SET(FLAG_SURVEY_COUNTERWEIGHT_SET), MOVEMENT_TYPE_STAND,
+      PIXELS(376), 0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_SIGNPOST, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+      PIXELS(376), 0, PIXELS(264), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_CRATE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+      PIXELS(376), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 static const struct Trigger sSurveyAncientTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
-    { TRIGGER_TALK, ACTOR_FIRST_PLACED, CONDITION_ALWAYS, EVENT(SurveyAncient_ReadWarning) },
+    { TRIGGER_TALK, SURVEY_ANCIENT_WARNING, CONDITION_ALWAYS, EVENT(SurveyAncient_ReadWarning) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), SURVEY_ANCIENT_PILLAR, FLAG_SURVEY_COUNTERWEIGHT_SET, EVENT(SurveyAncient_CounterweightMoved) },
+    { TRIGGER_TALK, SURVEY_ANCIENT_SIGN, IF_FLAG_SET(FLAG_SURVEY_COUNTERWEIGHT_SET), MSGNO(MsgSurveyAncientCounterweightReady) },
+    { TRIGGER_TALK, SURVEY_ANCIENT_SIGN, CONDITION_ALWAYS, MSGNO(MsgSurveyAncientCounterweightHint) },
+    { TRIGGER_TALK, SURVEY_ANCIENT_CHEST, CONDITION_ALWAYS, EVENT(SurveyAncient_CounterweightChest) },
     { TRIGGERS_END },
 };
 const struct SceneEntrance *Scene_GetEntrances(void) { return SurveyCavern_GetEntrances(gSaveBlock.sceneId); }
