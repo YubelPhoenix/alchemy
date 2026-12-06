@@ -1,0 +1,7 @@
+{
+ "id": "bridge_demo", "label": "BridgeDemo",
+ "note": "Generator test piece for the bridge op: Goma Cave's plank bridge stretched across a wide stream. Not campaign content.",
+ "library": "goma_bridge", "tileset": "map_024", "size": [16, 10], "seed": 1,
+ "sections": [{"name": "stream", "ops": [{"op": "fill", "terrain": "water"},
+                                          {"op": "bridge", "west": "bridge_w", "span": "bridge_span", "east": "bridge_e", "at": [2, 2], "length": 4}]}]
+}

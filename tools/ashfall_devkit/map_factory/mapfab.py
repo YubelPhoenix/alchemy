@@ -404,7 +404,7 @@ def resolve_fill(primary):
 
 class Builder:
     OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace',
-           'waterfall', 'stash', 'cavern', 'overlay')
+           'waterfall', 'stash', 'cavern', 'overlay', 'bridge')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
@@ -811,6 +811,24 @@ class Builder:
         for cx, cy in cells:
             if (cx, cy) not in crossings:
                 self._collide(cx, cy, behavior=MB_WALL, solid=True, reserved=True)
+
+    def op_bridge(self, sec, rect, i, op, rng):
+        """A bridge of any length across water or a gap: the `west` end prefab at `at`, the `span` prefab repeated
+        `length` times after it, then the `east` end (north/south/span for a bridge running north-south). Each piece
+        brings its own pictures and collision (the deck walkable, the rails and water beside it as the source has
+        them), so the deck can be walked whatever lies under it."""
+        x, y = op['at']; n = op.get('length', 1)
+        a, mid, b = (op['west'], op['span'], op['east']) if 'west' in op else (op['north'], op['span'], op['south'])
+        for nm in (a, mid, b):
+            need(nm in self.lib.prefabs, f'{sec["name"]} op {i}: unknown prefab {nm}')
+        horizontal = 'west' in op
+        for nm in [a] + [mid] * n + [b]:
+            w, h = self.lib.prefabs[nm]['rect'][2:]
+            self.stamp(sec, rect, i, nm, x, y)
+            if horizontal:
+                x += w
+            else:
+                y += h
 
     def op_overlay(self, sec, rect, i, op, rng):
         """Only some layers of a prefab (default the top one, 2) laid over what is there: props such as vines that

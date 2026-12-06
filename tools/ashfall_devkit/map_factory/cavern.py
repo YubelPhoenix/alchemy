@@ -1048,7 +1048,7 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                 cell1 = outside_cell if c == 'outside' else empty_cell if c == 'empty' else (c[1], c[2])
                 cs = src if c in ('outside', 'empty') else wm.src[c[0]]
                 c1 = cs.cell(1, *cell1)
-                if c == 'empty' and len(wm.fill.get(ref, ())) > 1:
+                if c == 'empty' and ref in FILL_WORDS:
                     fl = sorted(wm.fill[ref].items())
                     wd = r2.choices([f for f, _ in fl], weights=[n for _, n in fl])[0]
                     c1 = (wd | (c1[0] & 0xf000), c1[1], c1[2])

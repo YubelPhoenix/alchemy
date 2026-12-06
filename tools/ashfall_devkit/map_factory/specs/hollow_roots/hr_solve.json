@@ -1,0 +1,11 @@
+{
+ "floors": {"f1": "hr_f1.json"},
+ "start": ["f1", 9, 7],
+ "goal": ["f1", 29, 5],
+ "links": [],
+ "blocked": {},
+ "puzzles": [
+  {"key": "vine_1c", "floor": "f1", "at": [36, 24], "opens": {"f1": [[37, 22, 6, 2]]}}
+ ],
+ "note": "Floor 1 so far: entry doorway foot (9,7) to the stairs room's doorway (29,5). Floors 2-3 join by exits once scenes exist; the sluices will then drain floor 1's flooded cut."
+}
