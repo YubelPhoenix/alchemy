@@ -5,6 +5,7 @@
 #include "scene_tables.h"
 #include "scene_ids.h"
 #include "scene_exits.h"
+#include "ashfall_naval_pilot.h"
 #include "flags.h"
 #include "save_block.h"
 #include "unit/overworld/overworld.h"
@@ -23,6 +24,14 @@ static void Northroad_TalkVeylanLodging(void) {
     Inn_CheckIn(INN_VEYLAN_LODGING, ACTOR_FIRST_PLACED);
     Event_End();
 }
+#if ASHFALL_NAVAL_EASTERN
+static void Northroad_LeavePortVeylan(void) {
+    if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) &&
+        GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED) &&
+        GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK))
+        Event_SetExitRequest(3);
+}
+#endif
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"

@@ -320,7 +320,8 @@ enum WorldMapActorId {
   ACTOR_TO_NORTHROAD,
   ACTOR_TO_BLACKMERE,
   ACTOR_TO_OSSUARY,
-  ACTOR_TO_MOURNHOLLOW
+  ACTOR_TO_MOURNHOLLOW,
+  ACTOR_TO_PORT_VEYLAN
 };
 
 /// Where the Umbral Rift's monolith stands: open meadow east of Vale.
@@ -935,6 +936,23 @@ static void WorldMap_EnterMournhollow(void) {
   Sound_PlaySong(SE_MAP_EXIT);
   Import_EventSetExitRequest(WORLD_MAP_TO_MOURNHOLLOW);
 }
+
+#if ASHFALL_NAVAL_EASTERN
+static void WorldMap_EnterPortVeylan(void) {
+  struct Actor *icon;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
+      !NAVAL_PILOT_VALID_ENTRANCE(gSaveBlock.entrance) ||
+      gSaveBlock.movementMode != 0 || gSaveBlock.leaderActorId != 0 ||
+      !GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) ||
+      !GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED) ||
+      !GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)) return;
+  icon = Actor_Lookup(ACTOR_TO_PORT_VEYLAN);
+  if (icon == NULL || icon->x.fixed != PIXELS(NAVAL_VEYLAN_ICON_X) ||
+      icon->z.fixed != PIXELS(NAVAL_VEYLAN_ICON_Z)) return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_PORT_VEYLAN);
+}
+#endif
 
 static void WorldMap_EnterVault(void) {
   if (GameFlag_Get(FLAG_LUNPA_GUARDS_SUSPECT_KALAY) == 0) {
@@ -3752,6 +3770,9 @@ struct SceneEntrance gWorldSceneEntrances[] = {
     {WORLD_MAP_FROM_BLACKMERE, CONDITION_ALWAYS, 5530, 0, 1902, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_OSSUARY, CONDITION_ALWAYS, 5578, 0, 1940, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_MOURNHOLLOW, CONDITION_ALWAYS, 5482, 0, 1940, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+#if ASHFALL_NAVAL_EASTERN
+    {WORLD_MAP_FROM_PORT_VEYLAN, CONDITION_ALWAYS, 7912, 0, 3928, FACING_WEST, 0, -1, -1, -1, -1, 0},
+#endif
     {SCENE_TABLE_END},
 };
 
@@ -3894,6 +3915,9 @@ u32 gWorldMapExits[] = {
     SCENE_EXIT(WORLD_MAP_TO_BLACKMERE, Blackmere, 1),
     SCENE_EXIT(WORLD_MAP_TO_OSSUARY, OssuaryGallery, 1),
     SCENE_EXIT(WORLD_MAP_TO_MOURNHOLLOW, Mournhollow, 1),
+#if ASHFALL_NAVAL_EASTERN
+    SCENE_EXIT(WORLD_MAP_TO_PORT_VEYLAN, NorthroadPortVeylan, 1),
+#endif
     SCENE_EXITS_END,
 };
 
@@ -4027,6 +4051,10 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
     { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ), (s32)gWorldMapAlignToMapScript,
         PIXELS(5578), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_STUMP_VILLAGE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ), (s32)gWorldMapAlignToMapScript, PIXELS(5482), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+#if ASHFALL_NAVAL_EASTERN
+    { SPRITE_WORLD_MAP_DOCK, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), (s32)gWorldMapAlignToMapScript,
+        PIXELS(NAVAL_VEYLAN_ICON_X), 0, PIXELS(NAVAL_VEYLAN_ICON_Z), FACING_WEST, TALK_FACING_KEEP, 0 },
+#endif
     { SCENE_TABLE_END },
     { ACTOR_GARET, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
@@ -4226,6 +4254,9 @@ struct Trigger gWorldTriggers[] = {
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_BLACKMERE), CONDITION_ALWAYS, EVENT(WorldMap_EnterBlackmere) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_OSSUARY), CONDITION_ALWAYS, EVENT(WorldMap_EnterOssuary) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_MOURNHOLLOW), CONDITION_ALWAYS, EVENT(WorldMap_EnterMournhollow) },
+#if ASHFALL_NAVAL_EASTERN
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_PORT_VEYLAN), CONDITION_ALWAYS, EVENT(WorldMap_EnterPortVeylan) },
+#endif
     { TRIGGERS_END },
 };
 

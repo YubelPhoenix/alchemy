@@ -82,7 +82,7 @@ s32 SceneManager_Run(s32 entrance) {
   if (GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
       NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode)) {
     if (mode == ACTOR_SYSTEM_WORLD_MAP &&
-        gSaveBlock.entrance == NAVAL_PILOT_ENTRANCE &&
+        NAVAL_PILOT_VALID_ENTRANCE(gSaveBlock.entrance) &&
         gSaveBlock.leaderActorId == 0
 #if ASHFALL_NAVAL_EASTERN
         && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL)
@@ -119,7 +119,7 @@ s32 SceneManager_Run(s32 entrance) {
         gSaveBlock.entrance != WORLD_MAP_FROM_GATEWAY_CAVE &&
         gSaveBlock.entrance != WORLD_MAP_FROM_WEST_LUNPA_CAVE) ||
        (gSaveBlock.entrance >= WORLD_MAP_FROM_ALDERWATCH &&
-        gSaveBlock.entrance <= WORLD_MAP_FROM_MOURNHOLLOW))) {
+        gSaveBlock.entrance <= WORLD_MAP_FROM_PORT_VEYLAN))) {
     if (!Ashfall_ExtendedPositionInBounds(gSaveBlock.x, gSaveBlock.z)) {
       GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
       skipWorldSnapshot = 1;

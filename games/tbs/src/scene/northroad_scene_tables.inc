@@ -120,6 +120,9 @@ static u32 sNorthroadPortVeylanExits[] = {
 SCENE_EXITS(NorthroadPortVeylan),
 SCENE_EXIT(1, NorthroadVeylanStorehouse, 1),
 SCENE_EXIT(2, NorthroadVeylanLodging, 1),
+#if ASHFALL_NAVAL_EASTERN
+SCENE_EXIT(3, WorldMap, WORLD_MAP_FROM_PORT_VEYLAN),
+#endif
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadPortVeylanActors[] = {
@@ -136,6 +139,9 @@ static struct Trigger sNorthroadPortVeylanTriggers[] = {
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstResident) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
     { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgVeylanLodgingWorker) },
+#if ASHFALL_NAVAL_EASTERN
+    { TRIGGER_STEP, 3, CONDITION_ALWAYS, EVENT(Northroad_LeavePortVeylan) },
+#endif
     { TRIGGERS_END },
 };
 

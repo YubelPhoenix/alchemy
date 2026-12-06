@@ -1,7 +1,7 @@
 {
   "id": "port_veylan",
   "label": "PortVeylan",
-  "note": "Pass428 diagnostic harbor: two functional doors, cargo yard and landscaping. World entrance not yet active.",
+  "note": "Pass429 diagnostic harbor: native lodging/storehouse and gated south road to Varethia world map.",
   "library": "veylan",
   "size": [
     36,
@@ -1259,6 +1259,31 @@
           "at": [
             1,
             27
+          ]
+        },
+        {
+          "op": "path",
+          "terrain": "path",
+          "points": [
+            [
+              9,
+              26
+            ],
+            [
+              9,
+              28
+            ]
+          ],
+          "width": 2
+        },
+        {
+          "op": "exit",
+          "id": 3,
+          "rect": [
+            9,
+            28,
+            2,
+            1
           ]
         }
       ]

@@ -77,6 +77,16 @@
 #define NAVAL_PILOT_MAX_Z 2304
 #endif
 
+/* Only the two diagnostic entrances can activate this pilot. The Veylan
+ * return entrance remains valid after sailing back to the mainland. */
+#if ASHFALL_NAVAL_EASTERN
+#define NAVAL_PILOT_VALID_ENTRANCE(e) ((e) == NAVAL_PILOT_ENTRANCE || (e) == WORLD_MAP_FROM_PORT_VEYLAN)
+#define NAVAL_VEYLAN_ICON_X 7952
+#define NAVAL_VEYLAN_ICON_Z 3940
+#else
+#define NAVAL_PILOT_VALID_ENTRANCE(e) ((e) == NAVAL_PILOT_ENTRANCE)
+#endif
+
 /* Cardinal 24px dock lanes, validated at compile time. */
 #define NAVAL_PILOT_DX (NAVAL_PILOT_WATER_X - NAVAL_PILOT_LAND_X)
 #define NAVAL_PILOT_DZ (NAVAL_PILOT_WATER_Z - NAVAL_PILOT_LAND_Z)
