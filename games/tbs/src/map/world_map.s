@@ -2,6 +2,7 @@
 	.global Field_PerspectiveDataA
 Field_PerspectiveDataA:
 	.incbin "games/tbs/src/map/world/blocks.blocks"
+	.balign 4, 0
 	.global Field_DefaultGridCells
 Field_DefaultGridCells:
 	.incbin "games/tbs/src/map/default/metatiles.table.lz"

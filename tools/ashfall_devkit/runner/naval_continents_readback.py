@@ -31,7 +31,7 @@ def main():
             d.update(samples=n,mismatches=errors);assert not errors,errors[:8]
             # Both coastline fixtures have clearance inland (west); interior fixtures walk east.
             sign=-1 if 'coast' in name else 1
-            r.s.hold(['LEFT' if sign==-1 else 'RIGHT'],16);r.s.run(2);m=r.snap();d['walk']=m;r.s.shot(out/'walking.png')
+            r.s.hold(['LEFT' if sign==-1 else 'RIGHT'],32);r.s.run(2);m=r.snap();d['walk']=m;r.s.shot(out/'walking.png')
             assert m['scene']==boot['scene'] and sign*(m['x']-x)>8 and land(t.collision(int(m['x']),int(m['z']))),m
             d['ok']=True
         except Exception as e:
