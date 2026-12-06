@@ -97,6 +97,16 @@ jobs:
           code=$?
           python3 -c "import json;r=json.load(open('evidence/forge-demo-tour/report.json'));print('forge-demo-tour', r.get('status'), r.get('error'))" | tee -a evidence/summary.txt
           tail -5 evidence/forge-demo-tour.out
+          # the job log is the only place a reviewer without the artifact sees why a step failed: the last steps' states
+          python3 - <<'PY' || true
+          import json
+          r = json.load(open('evidence/forge-demo-tour/report.json'))
+          for s in r.get('steps', [])[-10:]:
+              st = s.get('state') or {}
+              print({k: s.get(k) for k in ('i', 'kind', 'ok', 'label', 'presses', 'bad')},
+                    {k: st.get(k) for k in ('scene', 'x', 'z', 'facing', 'dialogue', 'talk_actor', 'flags')})
+          print('loop', r.get('loop_progress'))
+          PY
           find evidence -name '*.sav' -delete; find evidence -name 'frame.ppm' -delete
           echo "forge-demo-tour exit $code" | tee -a evidence/summary.txt
           exit $code
