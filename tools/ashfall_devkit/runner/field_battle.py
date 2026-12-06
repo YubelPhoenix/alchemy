@@ -86,7 +86,9 @@ CASES = {
                                       flags={0xa66: 0, 0xa67: 1})),
     'lamakan-guard-victory': dict(
         fixture='lamakan-trail-guard.sav', scene='SceneId_LamakanDesertCave',
-        entry=[('UP', 0.25, 0.6), ('A', 0.25, 1.4)],
+        # A tap only turns the leader north to face the trace one cell ahead at (136,264). The earlier
+        # 0.25 s hold walked onto the trace cell, so A examined the plain floor beyond it and no battle started.
+        entry=[('UP', 0.05, 0.6), ('A', 0.25, 1.4)],
         strategy='fight', expect=dict(sequence_result=2, scene='SceneId_LamakanDesertCave', entrance=97,
                                       flags={0xaa7: 0, 0xaa8: 0, 0xa9a: 0})),
     'survey-alcove-victory': dict(
