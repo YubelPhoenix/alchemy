@@ -13,6 +13,7 @@ def build(spec):
 class CavernTest(unittest.TestCase):
     def test_demo_cave_has_no_artifacts(self):
         b = build(mapfab.load_spec(str(HERE / 'specs/forge_demo/cavern_demo.json')))
+        self.assertGreater(sum(1 for k in range(b.m.W * b.m.H) if not b.m.solid[k]), 100)   # a cave was drawn
         self.assertEqual(cavern.audit(b, mapfab.render(b)), [])
 
     def test_floor1_artifacts_stay_low(self):

@@ -570,7 +570,7 @@ def op_cavern(b, sec, rect, i, op, rng):
 # own phase, the learned wall pieces on layer 1, nothing on layer 2. Walls never come from anywhere but layer 1 of
 # the native map, so nothing else (torches, water, doorways) can turn up in them.
 
-OUT_WORDS = {'map_021': (219, 216, 343), 'map_046': (1, 6)}
+OUT_WORDS = {'map_021': (219, 216, 343), 'map_046': (1, 6), 'map_022': (151,), 'map_024': (157,)}
 # Maps whose walls follow their collision rather than a band round the floor: the picture of a cell shows the
 # collision `shift` rows south (raised walls are drawn north of where they stand). The Tret Tree interior draws
 # its round room walls and the beams inside them this way, and its floor is a set of plank pieces on layer 1.
@@ -579,8 +579,11 @@ SHIFT = {'map_046': 2}
 # mostly beams): its plain plank and the plank variants with knots and grain, plain plank most often.
 FILL_WORDS = {'map_046': {53: 12, 85: 2, 89: 2, 86: 2, 84: 2, 83: 1, 88: 1, 130: 1}}
 # Tile numbers the outside is drawn with (any flip): a layer-1 metatile made only of these is outside.
-OUT_TILES = {'map_021': {0x82}, 'map_046': {45132 & 0x3ff}}
-EMPTY_WORDS = {'map_021': 2, 'map_046': 53}
+OUT_TILES = {'map_021': {0x82}, 'map_046': {45132 & 0x3ff}, 'map_022': {0x82}, 'map_024': {0x82}}
+EMPTY_WORDS = {'map_021': 2, 'map_046': 53, 'map_022': 5, 'map_024': 0}
+# Maps whose FEATURES rectangles (orbs, doorways, the bridge) are banned outright for wall pieces too: Goma Cave's
+# other rooms, whose orbs sit away from the faces (map_021's orbs sit on faces, so it bans only the orb cells).
+BAN_FEATURES = {'map_022', 'map_024'}
 ORB_WORDS = {'map_021': set(range(8, 19))}
 DOORS = {'map_021': [(6, 2, 3, 3), (24, 4, 3, 4)]}  # wall pieces with a doorway cut in them: not brush pieces
 # (FEATURES, the light orbs, are banned too: the wall pieces behind an orb carry its glow.)
@@ -630,6 +633,8 @@ class WallModel:
                     self.darkish.add((ref + '~mirror', src.W - 1 - c[0], c[1]))
             banned = {(x, y) for fx, fy, fw, fh in DOORS.get(ref, ())
                       for x in range(fx - 1, fx + fw + 1) for y in range(fy - 1, fy + fh + 1)}
+            if ref in BAN_FEATURES:
+                banned |= {(x, y) for fx, fy, fw, fh in FEATURES.get(ref, ()) for x in range(fx, fx + fw) for y in range(fy, fy + fh)}
             # Wall torches: the wall piece under each light orb (layer-2 orb words) has the torch flame in it.
             orb = ORB_WORDS.get(ref, ())
             banned |= {c for c in out if (src.cell(2, *c)[0] & 4095) in orb}
@@ -660,10 +665,17 @@ class WallModel:
                                      if not any(out.get((x + a, y + d), True) for a, d in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
                                      and (x, y) not in banned)
             self.period[ref] = base_period(src); per = self.period[ref]
-            ph = defaultdict(Counter)
+            # The ground block: the most common layer-0 word at each phase over open floor (under the black outside
+            # some caves keep another pattern).
+            ph = defaultdict(Counter); ew0 = EMPTY_WORDS.get(ref, 2)
             for y in range(src.H):
                 for x in range(src.W):
-                    ph[x % per[0], y % per[1]][src.cell(0, x, y)[0]] += 1
+                    if not out[x, y] and (src.cell(1, x, y)[0] & 4095) == ew0 and look(src, x, y) == 'other':
+                        ph[x % per[0], y % per[1]][src.cell(0, x, y)[0]] += 1
+            if len(ph) < per[0] * per[1]:
+                for y in range(src.H):
+                    for x in range(src.W):
+                        ph[x % per[0], y % per[1]][src.cell(0, x, y)[0]] += 1
             self.base[ref] = {k: c.most_common(1)[0][0] for k, c in ph.items()}
 
     @staticmethod
@@ -938,6 +950,10 @@ def op_cave_layers(b, sec, rect, i, op, rng):
     x0, y0, w, h = rect
     refs = tuple(op.get('maps') or ['map_021'])
     wm = wall_model(refs); ref = refs[0]; src = wm.src[ref]
+    if not op.get('mask'):
+        # No mask: a test cave of joined blobs (op "blob": {"rooms": n}).
+        fl = blob_mask(w, h, rng.randrange(1 << 30), op.get('blob', {}).get('rooms', 4))
+        op = dict(op, mask=[''.join('.' if (x, y) in fl else ' ' for x in range(w)) for y in range(h)])
     rows = [list(r.ljust(w)) for r in (op.get('mask') or [])]
     rows += [[' '] * w for _ in range(h - len(rows))]
     spots = shape_rooms(rows, op.get('rooms', []), w, h)

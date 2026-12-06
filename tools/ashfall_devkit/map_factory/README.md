@@ -161,8 +161,10 @@ rooms, `hr_f23_build.py`); libraries `hollow_roots` (floor 1, composite) and `ho
 - Caves have one floor level. Raised ledges inside a cave need Goma Cave's plateau pieces (TBS map_022, map_024), which
   the brush does not read cleanly yet; borrowing the outdoor terrace kit's earth cliff inside a cave was tried and looks
   wrong (wrong palette and style).
-- The cave brush is configured for one cave map (map_021); another cave style needs its outside words, torch and
-  doorway pieces and wall band set first (`OUT_WORDS`, `DOORS`, `ORB_WORDS`, `BAND` in `cavern.py`). The Tret Tree is
+- Cave styles: Goma Cave's pond room (map_021, polished) and its other rooms (map_022 with map_024, library
+  `goma_cave2`, rougher: north faces show cuts; `specs/forge_demo/cavern2_demo.json`). Another style needs its outside
+  words, empty piece, torch and doorway pieces and wall band set first (`OUT_WORDS`, `EMPTY_WORDS`, `DOORS`,
+  `ORB_WORDS`, `BAN_FEATURES`, `BAND` in `cavern.py`). The Tret Tree is
   read through its collision (`SHIFT`), but its generated rooms are patchy; Hollow Roots uses its native rooms.
 - A hidden alcove's open copy sits in a spare corner of the map: keep it where the camera does not show it.
 
