@@ -84,7 +84,8 @@ Quest Factory enforces.
 
 - CI evidence (screenshots, GIFs, traces, logs) is uploaded as an Actions artifact kept 14 days. No workflow
   commits or pushes to the repository; generated evidence, saves, save states and ROM/IPS builds are never tracked in
-  development branches. The validation workflow enforces both.
+  development branches, and no single file over 3 MB is added without Pascal's approval. The validation workflow
+  enforces all three.
 - Failed verification stays permanently documented as text: in the tracker and location manifests when recorded, and
   for the removed evidence branches in branch `archive/ci-evidence-index` (every report.json, summary and verdict,
   including the Tret control and Lamakan field failures).

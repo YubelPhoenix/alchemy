@@ -30,6 +30,9 @@ jobs:
           # docs/ashfall-development-policy.md section 7. Evidence is an expiring artifact; saves live on ci-fixtures.
           bad=$(git ls-files | grep -E '^(evidence|runs|out)/|\.(gba|ppm|sav|ips|ss[0-9])$' || true)
           if [ -n "$bad" ]; then echo "generated files tracked in Git:"; echo "$bad"; exit 1; fi
+          # No single file over 3 MB (the largest approved asset is 2.4 MB); a bigger one needs Pascal's approval.
+          big=$(git ls-tree -r -l HEAD | awk '$4 > 3000000 {print $4" "$5}')
+          if [ -n "$big" ]; then echo "files over 3 MB:"; echo "$big"; exit 1; fi
           if grep -nE 'git push|checkout --orphan' .github/workflows/*.yml | grep -v 'validate-ashfall-dev.yml'; then
             echo "a workflow commits or pushes to the repository; upload an artifact instead"; exit 1; fi
       - name: Initialize required compiler submodule
