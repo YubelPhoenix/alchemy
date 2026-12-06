@@ -77,7 +77,7 @@ s32 SceneManager_Run(s32 entrance) {
   if (GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
       NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode)) {
     if (mode == ACTOR_SYSTEM_WORLD_MAP &&
-        gSaveBlock.entrance == WORLD_MAP_FROM_KALAY_DOCKS_EAST &&
+        gSaveBlock.entrance == NAVAL_PILOT_ENTRANCE &&
         gSaveBlock.leaderActorId == 0) {
       if (gSaveBlock.movementMode == NAVAL_PILOT_MODE &&
           gSaveBlock.x >= NAVAL_PILOT_MIN_X * Q16_ONE &&

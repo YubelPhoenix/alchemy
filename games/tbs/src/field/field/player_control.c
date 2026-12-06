@@ -590,7 +590,7 @@ static struct Actor *NavalPilot_EnsureHull(void) {
   hull->motionFlags = 0;
   hull->steeringFlags = 0;
   hull->collisionFlags = 0;
-  hull->facing = FACING_EAST;
+  hull->facing = NAVAL_PILOT_DOCK_HEADING;
   hull->sprite->flags = 0;
   Actor_SelectAnimation(hull, 1);
   return hull;
@@ -628,33 +628,31 @@ static s32 NavalPilot_ReplaceSprite(struct Actor *actor, s32 id) {
 /* Fixed diagnostic dock lane; lock inputs until the transition ends.
  * Allocation failure returns the leader to the stable land endpoint. */
 static s32 NavalPilot_Transit(struct Actor *actor, s32 boarding) {
-  s32 end = (boarding ? NAVAL_PILOT_WATER_X : NAVAL_PILOT_LAND_X) * Q16_ONE;
-  s32 x = actor->x.fixed;
-  s32 height, distance;
-  if (boarding) {
-    x += Q16_ONE;
-    if (x > end) x = end;
-  } else {
-    x -= Q16_ONE;
-    if (x < end) x = end;
-  }
-  distance = (x - NAVAL_PILOT_LAND_X * Q16_ONE) / Q16_ONE;
+  s32 x = actor->x.fixed, z = actor->z.fixed;
+  s32 dx = NAVAL_PILOT_DX / 24, dz = NAVAL_PILOT_DZ / 24;
+  s32 distance = ((x - NAVAL_PILOT_LAND_X * Q16_ONE) * dx +
+                  (z - NAVAL_PILOT_LAND_Z * Q16_ONE) * dz) / Q16_ONE;
+  s32 height;
+  distance += boarding ? 1 : -1;
+  if (distance < 0) distance = 0;
+  if (distance > 24) distance = 24;
+  x = (NAVAL_PILOT_LAND_X + dx * distance) * Q16_ONE;
+  z = (NAVAL_PILOT_LAND_Z + dz * distance) * Q16_ONE;
   height = distance < 12 ? distance : 24 - distance;
-  if (height < 0) height = 0;
-  actor->facing = boarding ? FACING_EAST : FACING_WEST;
+  actor->facing = (u16)(NAVAL_PILOT_DOCK_HEADING + (boarding ? 0 : 0x8000));
   actor->motionFlags = 0;
-  Actor_SetPositionAndResetMotion(actor, x, height * Q16_ONE / 2,
-                                 NAVAL_PILOT_LAND_Z * Q16_ONE);
+  Actor_SetPositionAndResetMotion(actor, x, height * Q16_ONE / 2, z);
   Actor_SelectAnimation(actor, 2);
-  if (x == end) {
+  if (distance == (boarding ? 24 : 0)) {
     if (boarding && !NavalPilot_ReplaceSprite(actor, SPRITE_SHIP)) {
       x = NAVAL_PILOT_LAND_X * Q16_ONE;
+      z = NAVAL_PILOT_LAND_Z * Q16_ONE;
       gSaveBlock.movementMode = 0;
     } else {
       gSaveBlock.movementMode = boarding ? NAVAL_PILOT_MODE : 0;
       if (boarding) Actor_Release(NavalPilot_ParkedHull());
     }
-    Actor_SetPositionAndResetMotion(actor, x, 0, NAVAL_PILOT_LAND_Z * Q16_ONE);
+    Actor_SetPositionAndResetMotion(actor, x, 0, z);
     actor->motionFlags = ACTOR_FOLLOWS_TERRAIN | ACTOR_FALLS;
     Actor_SelectAnimation(actor, 1);
   }
@@ -679,7 +677,7 @@ static s32 NavalPilot_Control(struct Actor *actor) {
   if (gSaveBlock.movementMode == NAVAL_PILOT_LANDING)
     return NavalPilot_Transit(actor, 0);
   if (gSaveBlock.movementMode != NAVAL_PILOT_MODE) {
-    if (gSaveBlock.entrance != WORLD_MAP_FROM_KALAY_DOCKS_EAST ||
+    if (gSaveBlock.entrance != NAVAL_PILOT_ENTRANCE ||
         gSaveBlock.leaderActorId != 0 || gSaveBlock.movementMode != 0 ||
         actor->spriteStorageKind != ACTOR_SPRITE_ONE ||
         actor->sprite->entries[0] == NULL ||
