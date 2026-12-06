@@ -1765,8 +1765,20 @@ static void KalayTolbiDocks_TalkAboutCrossingAfterColosso(void) {
   Event_End();
 }
 
+/* Preserve the merchant's original account, adding a callback only for a witness. */
+static void KalayTolbiDocks_AjaMerchantAfter(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardAjaTolbiMerchantAfter);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED)) {
+    Event_SetMessageId(MsgAjaDockMerchantWitnessRecall);
+    Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, 0);
+  }
+  Event_End();
+}
+
 struct Trigger gKalayTolbiDocks_TolbiTriggersStranded[] = {
-    { TRIGGER_TALK, ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiMerchantAfter) },
+    { TRIGGER_TALK, ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_AjaMerchantAfter) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiMerchantAfterThought) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, TOLBI_DOCKS_TO_WORLD_MAP },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, TOLBI_DOCKS_TO_TOLBI_SHIP_DECK },

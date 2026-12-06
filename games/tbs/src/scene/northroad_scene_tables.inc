@@ -136,9 +136,10 @@ static struct Trigger sNorthroadPortVeylanTriggers[] = {
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_TalkDockhand) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstDockhand) },
-    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstResident) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanResident) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, IF_FLAG_SET(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED), MSGNO(MsgVeylanFamilyNoticeThought) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
-    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgVeylanLodgingWorker) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanWorker) },
 #if ASHFALL_NAVAL_EASTERN
     { TRIGGER_STEP, 3, CONDITION_ALWAYS, EVENT(Northroad_LeavePortVeylan) },
 #endif

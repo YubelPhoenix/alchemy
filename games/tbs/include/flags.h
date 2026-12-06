@@ -3291,3 +3291,7 @@
 /* GPT: Sarah Xian road watch report and later relay. */
 #define FLAG_WEYARD_SARAH_XIAN_WATCH 0xb2a
 #define FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED 0xb2b
+
+/* GPT: optional Veylan register follow-through; independent of public sailing. */
+#define FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED 0xb2c
+#define FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED 0xb2d

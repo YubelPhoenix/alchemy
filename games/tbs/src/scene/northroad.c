@@ -32,6 +32,38 @@ static void Northroad_LeavePortVeylan(void) {
         Event_SetExitRequest(3);
 }
 #endif
+/* Handwritten follow-through to the generated register quest. No reward or travel gate. */
+static void Northroad_TalkVeylanWorker(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED)) {
+        QuestVeylanRegister_Say(10, MsgVeylanLodgingWorker);
+    } else if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
+        QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeThanks);
+    } else if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED)) {
+        QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeWaiting);
+    } else if (QuestVeylanRegister_Ask(10, MsgVeylanFamilyNoticeOffer)) {
+        GameFlag_Set(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED);
+        QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeAccepted);
+    } else {
+        QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeDeclined);
+    }
+    Event_End();
+}
+static void Northroad_TalkVeylanResident(void) {
+    Event_Start();
+    if (GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED) &&
+        GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED)) {
+        if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
+            QuestVeylanRegister_Say(9, MsgVeylanFamilyNoticeRepeat);
+        } else {
+            QuestVeylanRegister_Say(9, MsgVeylanFamilyNoticeDelivered);
+            GameFlag_Set(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED);
+        }
+    } else {
+        QuestVeylanRegister_Say(9, MsgVeylanFirstResident);
+    }
+    Event_End();
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"

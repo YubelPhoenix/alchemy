@@ -1,0 +1,74 @@
+{
+  "name": "aja-witness",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 2,
+    "xz": [
+      136,
+      268
+    ],
+    "flags": [
+      "0x93e",
+      "0x950",
+      "0x8aa",
+      "0xa39"
+    ],
+    "clear": [
+      "0x8ab"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 18
+      }
+    },
+    {
+      "shot": "merchant-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.7
+    },
+    {
+      "shot": "merchant-second"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.7
+    },
+    {
+      "shot": "merchant-third-or-closed"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa39": 1
+        }
+      }
+    }
+  ]
+}
