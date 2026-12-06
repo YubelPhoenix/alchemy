@@ -59,8 +59,52 @@ pixels: cell centre = cell * 16 + 8. `build` prints `triggers` (door cells) to p
 `prefabs <name> --sheet s.png` and look: left is what will be stamped, right its collision (green walk, red block,
 purple trigger, yellow search spot, blue elevation). Terrains are best as several 1x1 samples of plain ground.
 
+## Generators: Townforge and Dunforge
+
+```
+python3 townforge.py preview specs/town_harbor_demo.json --png P [--seed N]       exterior, sections outlined
+python3 townforge.py town    specs/town_harbor_demo.json --out DIR [--seed N]     exterior + interiors + plan
+python3 dunforge.py  preview specs/dungeon_gaol_demo.json --png P --floor N
+python3 dunforge.py  dungeon specs/dungeon_gaol_demo.json --out DIR               floors + plan + quest + report
+python3 townforge.py combine TOWN.json DUNGEON.json --out DIR                    one plan when they lead into each other
+python3 townforge.py tour DIR --town ID --dungeon ID --out SCENARIO.json         runner scenario (after integrate apply)
+python3 forge_qa.py DIR/*.json [--built games/tbs/src/map] [--json F]            quality checks (exit 1 on a failure)
+python3 harvest.py MAP... --tsv F --sheet P      buildings found by their doorways (candidates: look at the sheet)
+python3 harvest.py rooms MAP --tsv F --sheet P   furnished rooms of an interior map
+python3 forge_panel.py   (Windows: forge-panel.bat)   browser panel: preview, generate, QA, rebuild a district, plan diff
+python3 test_forge.py
+```
+
+Both write ordinary specs and plans: everything above stays editable by hand, `mapfab.py build --only <section>`
+regenerates one district (townforge's sections are its bands: `north`, `middle`, `harbor`, `water`), and a spec's
+`locked` rectangles are copied from disk on every rebuild, so hand-made corners survive a new seed.
+
+- **Composite tilesets** (`"composite": true`, composite.py): the map gets its own palette and sheets holding just
+  the 8x8 tiles its cells use, from any native maps (Kalay's houses beside the Tolbi Docks pier). Limits are hard
+  errors with numbers: 1024 tiles (sheets A and B, character base 1 on every layer), 14 palette rows. Each source
+  row contributes only the colours its tiles draw and rows are packed together; if they still overflow, colours one
+  to four GBA steps apart share a slot, and `colour_merge_steps` in the report says how far it went. Animated
+  tiles keep their first frame (the animation does not run); `animated_tiles_frozen` counts them.
+- **Textures** (library kind `texture`): painted ground laid by position, so a cobble bond repeats exactly and
+  several hand-painted patches under one name mix block by block.
+- **Halls** (bordered `autotile` with `border=N,hcol=,vrow=,floor=x:y`; op `slice`): rooms and corridors given as
+  floor rectangles get walls N cells thick cut from a finished native room, by where the nearest floor lies.
+- **Townforge**: bands of buildings facing their streets, cross streets, a plaza feature, waterfront boardwalk,
+  piers and moorings, scattered vegetation and clutter, NPCs on the streets with role lines; every doorway gets a
+  numbered exit, a street entrance and a furnished interior chosen by the building's kind (inn, shop, house).
+  Building choice is least-used-first and never the same design twice running.
+- **Dunforge**: rooms joined along a spanning tree plus `loops` extra links; roles from the graph (entry, key in a
+  dead end off the boss path, boss farthest on the last floor, treasure, furnished archive/cells/storage); floors
+  chain by exits; the progression is a quest_gen config (keeper, prisoner with the key, warden battle with an
+  existing formation, reward) and `report` proves it solvable on the collision model.
+- **Libraries**: `harbor` (composite: Kalay map_093 and Tolbi Docks map_106), `harbor_interior` (Kalay interiors,
+  map_094), `gaol` (Ashfall's Gaol Ward and Archive art).
+
 ## Limits (now)
 
-Generated ground is flat at height 0 (no cliffs or ledges generated; prefabs keep their own relief). Paths are plain
-terrain fills (no edge autotiling yet). Terrains sample one source map. No overworld, no new graphics resources,
-no puzzles beyond shared search spots. Scenes go into an existing overlay family through scene_gen.
+Generated ground is flat at height 0 (no cliffs or ledges generated; prefabs keep their own relief). Composite maps
+do not run tileset animations. Dungeon puzzles are quest progressions (talk, key flag, battle), not Move/Lift
+pillar mechanics: those need scene code per puzzle. Chests are not generated (they need treasure triggers in scene
+code). The Lost Age's maps are still assembly in recon/, so TLA assets cannot be harvested yet; composite.py takes
+any source that exposes `d['art']`, `d['palette']` and `d['mt']`, which is the hook a TLA reader would fill.
+Scenes go into an existing overlay family through scene_gen.

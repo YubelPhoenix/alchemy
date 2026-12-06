@@ -1,0 +1,17 @@
+# Gaol library (map_editor_gaolward and map_editor_gaolarchive share one tileset): Ashfall's own prison art.
+# The hall autotile is the Archive's outline, cut like a nine-slice (walls two cells thick).
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_editor_gaolward	0	0	1	1	wall			black rock outside the halls (impassable)
+autotile	hall	map_editor_gaolarchive	0	1	26	20	border=2,hcol=5,vrow=10,floor=3:3			stone room: walls, corners, floor
+prefab	shelves	map_editor_gaolward	3	5	2	1	furniture,archive		0	bookshelves
+prefab	shelves_b	map_editor_gaolward	6	5	2	1	furniture,archive		0	bookshelves
+prefab	desk	map_editor_gaolward	4	8	2	1	furniture,archive		0	ledger desks
+prefab	crate	map_editor_gaolward	2	15	1	1	crate,clutter		0	crate
+prefab	crate_pair	map_editor_gaolward	2	15	2	1	crate,clutter		0	two crates
+prefab	bed	map_editor_gaolward	20	5	1	2	furniture,cell		0	prisoner's cot
+prefab	bars	map_editor_gaolward	19	7	8	1	bars,cell		0	cell bars
+prefab	grate	map_editor_gaolward	5	11	1	1	floor_detail		0	drain grate
+prefab	crack	map_editor_gaolward	5	10	1	1	floor_detail		0	cracked flagstone
+prefab	crack_b	map_editor_gaolward	7	13	1	1	floor_detail		0	cracked flagstone
+prefab	lever	map_editor_gaolward	16	7	1	1	switch		0	wall lever
+prefab	torch	map_editor_gaolward	7	4	1	1	torch,wall_detail		0	wall torch

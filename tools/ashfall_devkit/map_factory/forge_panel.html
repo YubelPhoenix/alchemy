@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><title>Forge panel</title>
+<style>body{font:14px system-ui;margin:12px;background:#1b1c20;color:#ddd}textarea{width:100%;height:300px;background:#111;color:#ddd;font:12px monospace}
+button,select,input{margin:3px;padding:4px 8px}#out{white-space:pre-wrap;font:12px monospace;background:#111;padding:8px;max-height:300px;overflow:auto}
+.row{display:flex;gap:12px}.col{flex:1;min-width:0}img{max-width:100%;image-rendering:pixelated;border:1px solid #444}</style>
+<h2>Forge panel: Townforge and Dunforge</h2>
+<div class=row><div class=col>
+<select id=ex></select> seed <input id=seed size=6 placeholder="spec"> floor <input id=floor size=2 value=1>
+<br>folder <input id=dir size=48>
+<br><button id=preview>Preview</button><button id=generate>Generate specs</button><button id=qa>QA the folder</button><button id=plan>Show integration diff</button>
+<br>rebuild: spec <input id=rspec size=30> built folder <input id=rbuilt size=30> only <input id=ronly size=8 placeholder="district"><button id=rebuild>Rebuild</button>
+<textarea id=desc spellcheck=false></textarea>
+</div><div class=col><img id=img><div id=out></div></div></div>
+<script>
+const tok=new URLSearchParams(location.search).get('token');
+const post=b=>fetch('/api/act?token='+tok,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
+let ex={};
+fetch('/api/examples?token='+tok).then(r=>r.json()).then(d=>{ex=d.examples;dir.value=d.workdir;
+ for(const k in ex){const o=document.createElement('option');o.textContent=k;exs.appendChild(o)} pick()});
+const exs=document.getElementById('ex'),out=document.getElementById('out'),img=document.getElementById('img');
+function pick(){desc.value=JSON.stringify(ex[exs.value],null,1)} exs.onchange=pick;
+function body(action){const d=JSON.parse(desc.value);return{action,kind:exs.value.startsWith('town')?'town':'dungeon',desc:d,
+ seed:seed.value?+seed.value:null,floor:+floor.value,out:dir.value+'/'+d.id}}
+function show(r){if(r.image){img.src=r.image;delete r.image} out.textContent=JSON.stringify(r,null,1)}
+preview.onclick=()=>{out.textContent='rendering...';post(body('preview')).then(show)};
+generate.onclick=()=>post(body('generate')).then(show);
+qa.onclick=()=>{out.textContent='checking...';post(body('qa')).then(show)};
+plan.onclick=()=>{const b=body('plan');b.plan=b.out+'/'+b.desc.id+'_plan.json';post(b).then(r=>{out.textContent=r.error||r.diff||JSON.stringify(r)})};
+rebuild.onclick=()=>post({action:'rebuild',kind:'',desc:{},spec:rspec.value,built:rbuilt.value,only:ronly.value}).then(show);
+</script>

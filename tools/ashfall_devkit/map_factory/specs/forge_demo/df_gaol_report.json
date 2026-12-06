@@ -1,0 +1,39 @@
+{
+ "floors": [
+  {
+   "floor": 1,
+   "rooms": 5,
+   "reachable_rooms": 5,
+   "roles": [
+    "entry",
+    "key",
+    "storage",
+    "archive",
+    "cells"
+   ],
+   "links": 5,
+   "loops": 1,
+   "reachable_cells": 350,
+   "warnings": []
+  },
+  {
+   "floor": 2,
+   "rooms": 5,
+   "reachable_rooms": 5,
+   "roles": [
+    "entry",
+    "storage",
+    "archive",
+    "cells",
+    "boss"
+   ],
+   "links": 5,
+   "loops": 1,
+   "reachable_cells": 315,
+   "warnings": []
+  }
+ ],
+ "problems": [],
+ "status": "passed",
+ "evidence": "STATIC (collision model and room graph); native play is the runner scenario"
+}

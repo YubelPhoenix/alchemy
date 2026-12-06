@@ -1,0 +1,541 @@
+{
+ "id": "tf_harbor",
+ "label": "TfHarbor",
+ "library": "harbor",
+ "size": [
+  48,
+  50
+ ],
+ "seed": 7,
+ "note": "Townforge demonstration harbor: an isolated development map reached only from a diagnostic save. Not campaign content.",
+ "sections": [
+  {
+   "name": "north",
+   "rect": [
+    0,
+    0,
+    48,
+    22
+   ],
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "ground"
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       0,
+       16
+      ],
+      [
+       47,
+       16
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       9,
+       16
+      ],
+      [
+       9,
+       21
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       23,
+       16
+      ],
+      [
+       23,
+       21
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       37,
+       16
+      ],
+      [
+       37,
+       21
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "place",
+     "prefab": "house_tall",
+     "at": [
+      12,
+      5
+     ],
+     "door": 2
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       15,
+       14
+      ],
+      [
+       15,
+       15
+      ]
+     ],
+     "width": 1
+    },
+    {
+     "op": "place",
+     "prefab": "house_dome",
+     "at": [
+      26,
+      9
+     ],
+     "door": 3
+    },
+    {
+     "op": "place",
+     "prefab": "house_east",
+     "at": [
+      40,
+      10
+     ],
+     "door": 4
+    },
+    {
+     "op": "scatter",
+     "prefabs": [
+      "palm",
+      "palm_grove"
+     ],
+     "count": 19,
+     "rect": [
+      0,
+      0,
+      48,
+      22
+     ],
+     "spacing": 1,
+     "cluster": 0.6
+    },
+    {
+     "op": "terrace",
+     "height": 4,
+     "edge_y": 21,
+     "cliff": "cliff",
+     "stairs_prefab": "stairs",
+     "treads": [
+      1,
+      2
+     ],
+     "stairs": [
+      8,
+      22,
+      36
+     ]
+    }
+   ],
+   "elevation": 4
+  },
+  {
+   "name": "middle",
+   "rect": [
+    0,
+    22,
+    48,
+    15
+   ],
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "ground"
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       0,
+       35
+      ],
+      [
+       47,
+       35
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       9,
+       22
+      ],
+      [
+       9,
+       36
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       23,
+       22
+      ],
+      [
+       23,
+       36
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       37,
+       22
+      ],
+      [
+       37,
+       36
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "fill",
+     "terrain": "cobble",
+     "rect": [
+      21,
+      31,
+      6,
+      4
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "well",
+     "at": [
+      24,
+      31
+     ]
+    },
+    {
+     "op": "clear",
+     "rect": [
+      21,
+      31,
+      6,
+      4
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shop_market",
+     "at": [
+      12,
+      25
+     ],
+     "door": 5
+    },
+    {
+     "op": "place",
+     "prefab": "house_dome",
+     "at": [
+      26,
+      28
+     ],
+     "door": 6
+    },
+    {
+     "op": "place",
+     "prefab": "house_east",
+     "at": [
+      40,
+      29
+     ],
+     "door": 7
+    },
+    {
+     "op": "scatter",
+     "prefabs": [
+      "palm",
+      "palm_grove"
+     ],
+     "count": 13,
+     "rect": [
+      0,
+      22,
+      48,
+      15
+     ],
+     "spacing": 1,
+     "cluster": 0.6
+    },
+    {
+     "op": "exit",
+     "id": 1,
+     "rect": [
+      0,
+      35,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "harbor",
+   "rect": [
+    0,
+    37,
+    48,
+    6
+   ],
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "ground"
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       9,
+       37
+      ],
+      [
+       9,
+       41
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       23,
+       37
+      ],
+      [
+       23,
+       41
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "path",
+     "terrain": "cobble",
+     "points": [
+      [
+       37,
+       37
+      ],
+      [
+       37,
+       41
+      ]
+     ],
+     "width": 2,
+     "wobble": 0.0
+    },
+    {
+     "op": "fill",
+     "terrain": "planks",
+     "rect": [
+      0,
+      41,
+      48,
+      2
+     ]
+    },
+    {
+     "op": "clear",
+     "rect": [
+      0,
+      41,
+      48,
+      2
+     ]
+    },
+    {
+     "op": "scatter",
+     "prefabs": [
+      "crates",
+      "jars"
+     ],
+     "count": 7,
+     "rect": [
+      0,
+      37,
+      48,
+      4
+     ],
+     "spacing": 1,
+     "cluster": 0.6
+    }
+   ]
+  },
+  {
+   "name": "water",
+   "rect": [
+    0,
+    43,
+    48,
+    7
+   ],
+   "ops": [
+    {
+     "op": "tile",
+     "prefab": "water"
+    },
+    {
+     "op": "place",
+     "prefab": "dock_long",
+     "at": [
+      14,
+      43
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "dock_long",
+     "at": [
+      30,
+      43
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "pier_posts",
+     "at": [
+      36,
+      43
+     ]
+    }
+   ]
+  }
+ ],
+ "entrances": [
+  {
+   "id": 1,
+   "x": 1,
+   "y": 35
+  },
+  {
+   "id": 2,
+   "x": 15,
+   "y": 14
+  },
+  {
+   "id": 3,
+   "x": 29,
+   "y": 16
+  },
+  {
+   "id": 4,
+   "x": 41,
+   "y": 16
+  },
+  {
+   "id": 5,
+   "x": 16,
+   "y": 35
+  },
+  {
+   "id": 6,
+   "x": 29,
+   "y": 35
+  },
+  {
+   "id": 7,
+   "x": 41,
+   "y": 35
+  }
+ ],
+ "npcs": [
+  {
+   "x": 14,
+   "y": 17
+  },
+  {
+   "x": 12,
+   "y": 17
+  },
+  {
+   "x": 29,
+   "y": 36
+  },
+  {
+   "x": 22,
+   "y": 36
+  },
+  {
+   "x": 9,
+   "y": 41
+  },
+  {
+   "x": 42,
+   "y": 41
+  }
+ ],
+ "generator": {
+  "tool": "townforge",
+  "town": "tf_harbor",
+  "seed": 7,
+  "terrace": {
+   "height": 4,
+   "edge_y": 21,
+   "stairs": [
+    9,
+    23,
+    37
+   ]
+  }
+ },
+ "composite": true
+}

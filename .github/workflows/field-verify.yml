@@ -73,6 +73,11 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: evidence-field-verify-${{ github.sha }}
-          path: evidence
+          path: |
+            evidence
+            !evidence/**/*.gba
+            !evidence/**/*.sav
+            !evidence/**/*.elf
+            !evidence/**/*.ss[0-9]
           retention-days: 14
           if-no-files-found: warn
