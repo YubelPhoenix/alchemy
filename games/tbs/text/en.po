@@ -70474,3 +70474,27 @@ msgstr "The latch gives way.\nYou found a Vial!{end_wait}"
 msgctxt "MsgSurveyFloodCacheEmpty"
 msgid "12621"
 msgstr "The crate is empty.{end_wait}"
+
+msgctxt "MsgWeyardLaliveroSearchSarah"
+msgid "12622"
+msgstr "A knight warned Tolbi\nabout false lists of\nmissing travelers.{end_wait}"
+
+msgctxt "MsgWeyardLaliveroSearchSarahReply"
+msgid "12623"
+msgstr "Then we must ask those\nwho saw Sheba leave,\nnot those selling news.{end_wait}"
+
+msgctxt "MsgWeyardLaliveroSearchAsh"
+msgid "12624"
+msgstr "The lighthouse workers\nwere warned about false\nmessages on the road.{end_wait}"
+
+msgctxt "MsgWeyardLaliveroSearchAshReply"
+msgid "12625"
+msgstr "Good. Send no soldier\nalone. We cannot afford\nto lose anyone else.{end_wait}"
+
+msgctxt "MsgWeyardLaliveroSearchKegare"
+msgid "12626"
+msgstr "A miner in Altin saw\ntwo women with the same\nface. He told us so.{end_wait}"
+
+msgctxt "MsgWeyardLaliveroSearchKegareReply"
+msgid "12627"
+msgstr "Then a familiar face\nis no proof of guilt.\nWe need more than that.{end_wait}"

@@ -1,5 +1,5 @@
 {
-  "checkpoint": 440,
+  "checkpoint": 441,
   "policy": {
     "allocation": {
       "mandatory_campaign": 30,
@@ -470,9 +470,9 @@
       "id": "ash-jenna",
       "group": "Characters",
       "name": "Ash Jenna",
-      "last_known_pass": 432,
+      "last_known_pass": 441,
       "evidence_level": "diagnostic",
-      "known": "Medicine destruction; Gondowan relief affects Suhalla; Pass373: Lalivero callback now acknowledges completed dressing delivery and actual source; no new identity, recruitment, or superboss change; host/build only Pass432: Suhalla resident reacts to actual herb handover after the gate attack; Sheba grievance remains and original Aja/ending priorities preserved. Native before/after and persistence verified.",
+      "known": "Medicine destruction; Gondowan relief affects Suhalla; Pass373: Lalivero callback now acknowledges completed dressing delivery and actual source; no new identity, recruitment, or superboss change; host/build only Pass432: Suhalla resident reacts to actual herb handover after the gate attack; Sheba grievance remains and original Aja/ending priorities preserved. Native before/after and persistence verified.; Pass441: existing Lalivero mandatory wounded-soldier scene acknowledges separately Sarah public notice, Ash warning delivery and witnessed/cleared Altin impersonation testimony. Six native diagnostic paths and all 16 host flag combinations passed. No new route, reward, flags or fight changes; natural progression open.",
       "next": "Native gate medicine and all relief combinations, actual Lalivero scene, portrait/voice; further consequential scenes; preserve Vale superboss",
       "status": "open"
     },
@@ -480,9 +480,9 @@
       "id": "kegare",
       "group": "Characters",
       "name": "Kegare",
-      "last_known_pass": 432,
+      "last_known_pass": 441,
       "evidence_level": "diagnostic",
-      "known": "Lalivero encounter confirmed in active source; Pass 356 aftermath; Pass375: Two conditional post-battle messages acknowledge Altin medicine restitution if Lalivero trust encounter was not witnessed; original trust branch retained; four flag combinations host-tested. Pass432: Altin witness consequence responds to cleared shop testimony, not a change to Kegare or the confrontation; native pre/post/late and persistence verified.",
+      "known": "Lalivero encounter confirmed in active source; Pass 356 aftermath; Pass375: Two conditional post-battle messages acknowledge Altin medicine restitution if Lalivero trust encounter was not witnessed; original trust branch retained; four flag combinations host-tested. Pass432: Altin witness consequence responds to cleared shop testimony, not a change to Kegare or the confrontation; native pre/post/late and persistence verified.; Pass441: existing Lalivero mandatory wounded-soldier scene acknowledges separately Sarah public notice, Ash warning delivery and witnessed/cleared Altin impersonation testimony. Six native diagnostic paths and all 16 host flag combinations passed. No new route, reward, flags or fight changes; natural progression open.",
       "next": "Native aftermath branches, Mia arc, exact portrait/voice, consequential new scenes; do not resolve sequel arc.",
       "status": "open"
     },
@@ -490,9 +490,9 @@
       "id": "sarah",
       "group": "Characters",
       "name": "Sarah",
-      "last_known_pass": 431,
+      "last_known_pass": 441,
       "evidence_level": "diagnostic",
-      "known": "Mogall report in Kalay/Tolbi/Lalivero; separate dock investigation retained; Pass380: existing Lamakan upper-trace exchange now available at Tolbi before list followup or spar, using shared flag across Kalay/Tolbi. Eight host flag combinations tested; diagnostic native Tolbi encounter set shared flag with spar unset. No new dialogue or later Lalivero playthrough claim.; Pass383: conditional rescued traveler report appended to existing shared relay (source/host only); no substantial character-arc acceptance.; Pass431 adds once-only anonymous Gaol report relay at existing Lalivero encounter, with no identity disclosure or forced spar. Native diagnostic relay, refusal, native save/reload and repeat talk passed; withheld-report control passed.",
+      "known": "Mogall report in Kalay/Tolbi/Lalivero; separate dock investigation retained; Pass380: existing Lamakan upper-trace exchange now available at Tolbi before list followup or spar, using shared flag across Kalay/Tolbi. Eight host flag combinations tested; diagnostic native Tolbi encounter set shared flag with spar unset. No new dialogue or later Lalivero playthrough claim.; Pass383: conditional rescued traveler report appended to existing shared relay (source/host only); no substantial character-arc acceptance.; Pass431 adds once-only anonymous Gaol report relay at existing Lalivero encounter, with no identity disclosure or forced spar. Native diagnostic relay, refusal, native save/reload and repeat talk passed; withheld-report control passed.; Pass441: existing Lalivero mandatory wounded-soldier scene acknowledges separately Sarah public notice, Ash warning delivery and witnessed/cleared Altin impersonation testimony. Six native diagnostic paths and all 16 host flag combinations passed. No new route, reward, flags or fight changes; natural progression open.",
       "next": "Verify natural independent leads, Sheba concern, existing sparring and consequences, full Tolbi-to-Lalivero followup, rescued-traveler report and archive relay natural sequence.",
       "status": "open"
     },
@@ -680,9 +680,9 @@
       "id": "lalivero",
       "group": "Mandatory campaign",
       "name": "Lalivero",
-      "last_known_pass": 373,
-      "evidence_level": "build",
-      "known": "Kegare fight, Sarah leads and late character callbacks; Pass373: New conditional Ash Jenna dressing consequence, actual source and delivery checked by host tests; compiled",
+      "last_known_pass": 441,
+      "evidence_level": "diagnostic",
+      "known": "Kegare fight, Sarah leads and late character callbacks; Pass373: New conditional Ash Jenna dressing consequence, actual source and delivery checked by host tests; compiled; Pass441: existing Lalivero mandatory wounded-soldier scene acknowledges separately Sarah public notice, Ash warning delivery and witnessed/cleared Altin impersonation testimony. Six native diagnostic paths and all 16 host flag combinations passed. No new route, reward, flags or fight changes; natural progression open.",
       "next": "Native speaker/flag order, all relief permutations, substantive scenes, consequence and reveal checks",
       "status": "open"
     },
@@ -1282,6 +1282,16 @@
         "native"
       ],
       "substantive": false
+    },
+    {
+      "pass": 441,
+      "entries": [
+        "lalivero",
+        "sarah",
+        "ash-jenna",
+        "kegare"
+      ],
+      "substantive": true
     }
   ]
 }

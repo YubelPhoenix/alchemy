@@ -708,6 +708,27 @@ static void Lalivero_WatchWoundedSoldiers(void) {
     Event_SetMessageId(MsgWeyardLaliveroGateIodem);
     Event_ShowMessageAndWait(ACTOR_IODEM, 0);
   }
+  // Independent testimony gathered on the journey informs the search.
+  // None of these reports identifies Sheba's abductors or changes the route.
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {
+    Event_SetMessageId(MsgWeyardLaliveroSearchSarah);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardLaliveroSearchSarahReply);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardLaliveroSearchAsh);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardLaliveroSearchAshReply);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED) &&
+      GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)) {
+    Event_SetMessageId(MsgWeyardLaliveroSearchKegare);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardLaliveroSearchKegareReply);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+  }
   // Iodem walks back into the leader.
   Actor_SetSpeed(ACTOR_IODEM, 0x13333, 0x9999);
   Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
