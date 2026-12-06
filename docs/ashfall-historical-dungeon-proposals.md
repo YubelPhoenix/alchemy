@@ -50,3 +50,11 @@ Elevation with cliffs on all four sides, several levels, bridges and waterfalls;
 
 ## What happens on approval
 For each approved dungeon: answer its manifest fields from the approved design (still open until then), reserve scenes and flags, generate the layout, then the same native gates as every location. Until approval nothing is built and the rows' dates do not move.
+
+## Author decisions (2026-12-06)
+All three proposals approved. Open choices settled:
+- Buried Observatory: Suhalla Desert, near the site of Heart's battle, entered after that battle.
+- Forbidden Sanctum: beyond the Umbral Rift's optional Ritual room.
+- Apollo Lens: the Observatory's records name it as one of several instruments and hint that someone used this one recently; no full explanation.
+- Hollow Roots: linked to Aja as a light trace of her timber and supply campaign (her men surveying Kolima's wood); no new Aja scene.
+Still to settle when each is built: guardian art and battle data (GPT owns formations), rewards (from existing items unless the author wants new ones), exact scene and flag allocation (Claude range 0xd00–0xebf).

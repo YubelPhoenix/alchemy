@@ -581,20 +581,24 @@
         "last_evidence_pass": null,
         "last_text_pass": null,
         "date_finding": "No implementation recorded; Pass 384 git search found only the manifest. Handoffs Pass 445-448 reserve recovery for Claude.",
-        "blocked_by": [
-          "author-input:design-approval"
-        ],
+        "blocked_by": [],
         "findings": [
           "Recovered requirement: reserved for genuine Claude recovery (handoffs Pass 445-448); untouched since Pass 384.",
           "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement.",
           "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
-          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md."
+          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md.",
+          "Author approved the design proposal (docs/ashfall-historical-dungeon-proposals.md) on 2026-12-06. Open choices within it are being settled with the author before the manifest is written."
         ],
         "open_native_failures": [],
-        "next_step": "Author approves or revises the proposal in docs/ashfall-historical-dungeon-proposals.md; then answer the manifest from it, reserve scenes and Claude-range flags, generate with Map Factory, and run the location gates.",
+        "next_step": "Settle the proposal's open choices with the author, answer the manifest from the approved design, reserve scenes and Claude-range flags, build with Map Factory (elevation kit, Growth/Frost/Reveal puzzles), then the location gates.",
         "preliminary_concept": {
           "text": "ancient celestial machinery, alignment puzzles, late-game exploration and connections to Heart and ???",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
+        },
+        "approved_design": {
+          "document": "docs/ashfall-historical-dungeon-proposals.md",
+          "approved": "2026-12-06",
+          "by": "author"
         }
       }
     },
@@ -636,20 +640,24 @@
         "last_evidence_pass": null,
         "last_text_pass": null,
         "date_finding": "As observatory.",
-        "blocked_by": [
-          "author-input:design-approval"
-        ],
+        "blocked_by": [],
         "findings": [
           "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384.",
           "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement.",
           "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
-          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md."
+          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md.",
+          "Author approved the design proposal (docs/ashfall-historical-dungeon-proposals.md) on 2026-12-06. Open choices within it are being settled with the author before the manifest is written."
         ],
         "open_native_failures": [],
-        "next_step": "Author approves or revises the proposal in docs/ashfall-historical-dungeon-proposals.md; then answer the manifest from it, reserve scenes and Claude-range flags, generate with Map Factory, and run the location gates.",
+        "next_step": "Settle the proposal's open choices with the author, answer the manifest from the approved design, reserve scenes and Claude-range flags, build with Map Factory (elevation kit, Growth/Frost/Reveal puzzles), then the location gates.",
         "preliminary_concept": {
           "text": "an underground woodland dungeon beneath Kolima Forest, plant-based puzzles and an original guardian",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
+        },
+        "approved_design": {
+          "document": "docs/ashfall-historical-dungeon-proposals.md",
+          "approved": "2026-12-06",
+          "by": "author"
         }
       }
     },
@@ -691,20 +699,24 @@
         "last_evidence_pass": null,
         "last_text_pass": null,
         "date_finding": "As observatory.",
-        "blocked_by": [
-          "author-input:design-approval"
-        ],
+        "blocked_by": [],
         "findings": [
           "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384.",
           "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement.",
           "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
-          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md."
+          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md.",
+          "Author approved the design proposal (docs/ashfall-historical-dungeon-proposals.md) on 2026-12-06. Open choices within it are being settled with the author before the manifest is written."
         ],
         "open_native_failures": [],
-        "next_step": "Author approves or revises the proposal in docs/ashfall-historical-dungeon-proposals.md; then answer the manifest from it, reserve scenes and Claude-range flags, generate with Map Factory, and run the location gates.",
+        "next_step": "Settle the proposal's open choices with the author, answer the manifest from the approved design, reserve scenes and Claude-range flags, build with Map Factory (elevation kit, Growth/Frost/Reveal puzzles), then the location gates.",
         "preliminary_concept": {
           "text": "ritual mechanisms, hidden knowledge and story-driven exploration",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
+        },
+        "approved_design": {
+          "document": "docs/ashfall-historical-dungeon-proposals.md",
+          "approved": "2026-12-06",
+          "by": "author"
         }
       }
     },
