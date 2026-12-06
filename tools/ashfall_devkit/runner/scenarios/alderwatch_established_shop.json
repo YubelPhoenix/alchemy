@@ -1,6 +1,6 @@
 {
  "name": "alderwatch_established_shop",
- "note": "Established Alderwatch content, baseline Pass 245 ROM (no generated quest): the supply keeper's shop opens and closes without changing coins.",
+ "note": "Established Alderwatch content, baseline Pass 245 ROM (no generated quest): the supply keeper's shop opens and closes without changing coins. Pass 405: the counter row (72,126) is a wall in the current map; the keeper at (72,104) is talked to across it from (72,136).",
  "start": {
   "mode": "diagnostic",
   "scene": "SceneId_AlderwatchItemShop",
@@ -21,8 +21,9 @@
   {
    "walk_to": [
     72,
-    126
+    136
    ],
+   "map": "alderwatch/item_shop",
    "tol": 6,
    "budget": 25
   },
