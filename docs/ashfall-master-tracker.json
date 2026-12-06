@@ -514,15 +514,14 @@
         "last_evidence_pass": 456,
         "last_text_pass": null,
         "date_finding": "Pass 456 added scenarios and runs only; no map or code change since Pass 377. The user rejected the overall design (Pass 376) and no redesign has been accepted.",
-        "blocked_by": [
-          "design-decision:aqueduct"
-        ],
+        "blocked_by": [],
         "findings": [
           "79 passes without implementation; the oldest open settlement/dungeon work.",
           "Two Pass 456 native failures (regulator completion inventory, revised regulator walk) unreported by the checkpoint.",
           "Pass 456 continuous-party run passed: evidence is recent even though implementation is not.",
           "Blocked pending the author's design decision: do not retest the rejected design as if accepted.",
-          "connectivity_validator (static): no exit or code transition leads into the exterior; interiors only link back to it. Acceptance needs a real entry route."
+          "connectivity_validator (static): no exit or code transition leads into the exterior; interiors only link back to it. Acceptance needs a real entry route.",
+          "Author decision 2026-12-06: approved for a substantial architectural redesign (multiple northern water sources, animated waterfalls, coherent stone channels, interconnected reservoirs, water-level puzzles, regulator chamber, lower cistern; every room purposeful; no barren rooms or exposed pipes). Supersedes the Pass 376 rejection; the old design is still not to be retested as accepted."
         ],
         "open_native_failures": [
           {
@@ -536,11 +535,12 @@
             "pass": 456
           }
         ],
-        "next_step": "Obtain a decision on the Pass 372 player-first redesign, then implement; do not retest the rejected design again.",
+        "next_step": "Draft the redesign floor plan to the 2026-12-06 brief with an art preview for the author, then build with Map Factory/Dunforge and explicit scene integration; native acceptance afterwards (GPT).",
         "tool_findings": [
           "CONNECT-C5-AqueductGallery",
           "CONNECT-C5-AqueductRegulator"
-        ]
+        ],
+        "approved_design": "Author 2026-12-06 redesign brief (see findings and docs/ashfall-canon-registry.json approved_decisions)."
       }
     },
     {
@@ -647,10 +647,11 @@
           "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
           "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md.",
           "Author approved the design proposal (docs/ashfall-historical-dungeon-proposals.md) on 2026-12-06. Open choices within it are being settled with the author before the manifest is written.",
-          "Floor plan approved at Claude's discretion by the author (2026-12-06): docs/ashfall-hollow-roots-plan.md. Three floors; drain puzzle persists across floors 1-2; Growth, Frost, Move, Reveal; guardian from GPT."
+          "Floor plan approved at Claude's discretion by the author (2026-12-06): docs/ashfall-hollow-roots-plan.md. Three floors; drain puzzle persists across floors 1-2; Growth, Frost, Move, Reveal; guardian from GPT.",
+          "Claude 2026-12-06: floors 1-3 maps built (static; dev/claude-generators): floor 1 cavern brush with Goma lake set-piece and stair doorways; floors 2-3 reuse Tret Tree rooms A-C, E-F (vanilla room reuse, author choice); solvability check passes floor 1. Not integrated."
         ],
         "open_native_failures": [],
-        "next_step": "Build the natural-cavern brush for Dunforge, then floor 1 (Root Hollow) with an art preview before floors 2-3.",
+        "next_step": "Integrate Hollow Roots: scenes, exits, Claude-range flags, puzzles (quest_gen), reserved formations; solvability across floors; then GPT consolidated native testing.",
         "preliminary_concept": {
           "text": "an underground woodland dungeon beneath Kolima Forest, plant-based puzzles and an original guardian",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
@@ -1772,10 +1773,11 @@
         "blocked_by": [],
         "findings": [
           "Completed work not recorded: disposable export/build/play exists.",
-          "Author direction (Pass 456 follow-up): the original map editor remains a recovery assignment; Map Factory complements it and does not supersede it."
+          "Author direction (Pass 456 follow-up): the original map editor remains a recovery assignment; Map Factory complements it and does not supersede it.",
+          "GPT Pass 457: original editor recovered (v1.1.1 Preview Repair, original ZIP sha256 9715e52aee7d35537324ba1928350e83f922e1e87141f17d8b73d302a4fb9a96); current-source grid round trip verified on Ossuary Vault; full editor/Map Factory/Quest Factory interoperability open."
         ],
         "open_native_failures": [],
-        "next_step": "Recover the original editor version (recovery assignment). Claude also owns generator work here: multilevel terrain and elevation, bridges/waterfalls/cliffs, Psynergy puzzles (Force, Frost, Growth, Reveal), irregular settlement layouts, TLA asset integration when available, collision QA and the bar-redraw defect."
+        "next_step": "Editor recovered (GPT Pass 457). Remaining: full editor/Map Factory interoperability; disposable export/build/play acceptance. Claude: cave ledges, second cave style polish."
       }
     },
     {

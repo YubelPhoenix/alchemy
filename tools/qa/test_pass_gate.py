@@ -165,7 +165,9 @@ def test_unaudited_date_mismatch_warns():
 # Neglect tiers.
 def test_neglect_tiers():
     t = pg.tiers(DATA)
-    assert t['tret'] == 'block' and t['aqueduct'] == 'deferred'      # aqueduct waits on a design decision
+    # The Aqueduct waited on a design decision (deferred) until the author approved its redesign on 2026-12-06;
+    # since then its neglect counts like any other row's.
+    assert t['tret'] == 'block' and t['aqueduct'] == 'block'
     assert t['observatory'] == 'review'                              # unknown history
     data = copy.deepcopy(DATA)
     for age, expect in ((5, None), (6, 'warn'), (10, 'escalate'), (15, 'review'), (20, 'block')):
