@@ -56,6 +56,10 @@ in Golden Sun's view and only change collision; east/west faces draw the cliff p
 `height`, lower at `base`, as map_020 does, and the static reach model climbs between two ladder cells.
 `waterfall` {x, top, bottom, falls?, pool?, river?, river_rows?, channel?, crossings?} draws falling water down a face
 into its pool, all impassable except the listed crossings. Library `goma` (map_020) has the faces, ladder and water.
+`stash` {at, cells} keeps collision out of reach (climb, wall, floor or [behavior, height]) for a Psynergy event to
+copy: quest_gen puzzles `growth_vine` (a sprout grows a vine over a face, cells take the stashed climb attributes) and
+`frost_pillar` (a puddle freezes into a pillar, cells open) are written like Alpine Crossing's own events, restored on
+entry, and keyed to the quest's flag; `pillar_plate` (Move) as before.
 
 ## Integration plan (see `specs/demo_plan.json`)
 

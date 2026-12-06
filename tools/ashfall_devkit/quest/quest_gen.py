@@ -130,6 +130,18 @@ def check_block(b, cfg, where):
         if 'if' not in g or 'script' not in g: die(f'{where}: each "when" needs "if" and "script"')
         check_cond(g['if'], cfg, where); check_ops(g['script'], cfg, where)
     check_ops(b.get('script', []), cfg, where)
+# Puzzle kinds and their fields. pillar_plate: Move a stone pillar onto a plate (Goma Cave, Altmiller Cave).
+# growth_vine: Growth turns a sprout (SPRITE_SPROUT) into a vine; the cells it covers take climbable attributes kept
+# at attrs_from (Alpine Crossing, AlpineCrossing_GrowSprout). frost_pillar: Frost turns a puddle (SPRITE_PUDDLE) into
+# an ice pillar; the cells around it take the attributes kept at attrs_from (AlpineCrossing_FreezePuddle).
+PUZZLE_KINDS = {
+    'pillar_plate': ('table', 'actor', 'scene', 'target', 'gate', 'open_from', 'flag'),
+    'growth_vine': ('table', 'actor', 'scene', 'cells', 'attrs_from', 'flag'),
+    'frost_pillar': ('table', 'actor', 'scene', 'cells', 'attrs_from', 'flag'),
+}
+ABILITY = {'pillar_plate': 'ABILITY_MOVE', 'growth_vine': 'ABILITY_GROWTH', 'frost_pillar': 'ABILITY_FROST'}
+
+
 def validate(cfg):
     if not isinstance(cfg, dict): die('config must be an object')
     for k in ('id', 'scene_file', 'include_after', 'messages', 'npcs'):
@@ -159,12 +171,17 @@ def validate(cfg):
     if not isinstance(pz, dict): die('puzzles must be an object')
     for k, p in pz.items():
         if not KEY.match(k): die(f'bad puzzle key "{k}"')
-        if p.get('kind') != 'pillar_plate': die(f'puzzle {k}: kind must be pillar_plate (Move a stone pillar onto a plate to open a way)')
-        for f in ('table', 'actor', 'scene', 'target', 'gate', 'open_from', 'flag'):
+        kind = p.get('kind')
+        if kind not in PUZZLE_KINDS:
+            die(f'puzzle {k}: kind must be one of {", ".join(sorted(PUZZLE_KINDS))}')
+        for f in PUZZLE_KINDS[kind]:
             if f not in p: die(f'puzzle {k} missing "{f}"')
         if p['flag'] not in fl: die(f'puzzle {k}: flag "{p["flag"]}" must be one of the quest\'s flags (it keeps the way open after a save)')
         if not str(p['scene']).startswith('SceneId_'): die(f'puzzle {k}: scene must be a SceneId_* name')
-        if not (len(p['target']) == 2 and len(p['gate']) == 4 and len(p['open_from']) == 2): die(f'puzzle {k}: target [x, y], gate [x, y, w, h], open_from [x, y] in cells')
+        if kind == 'pillar_plate' and not (len(p['target']) == 2 and len(p['gate']) == 4 and len(p['open_from']) == 2):
+            die(f'puzzle {k}: target [x, y], gate [x, y, w, h], open_from [x, y] in cells')
+        if kind in ('growth_vine', 'frost_pillar') and not (len(p['cells']) == 4 and len(p['attrs_from']) == 2):
+            die(f'puzzle {k}: cells [x, y, w, h] and attrs_from [x, y] in cells')
     if bt or pz:
         h = cfg.get('enter_hook')
         if not isinstance(h, dict) or 'file' not in h or 'after' not in h: die('quests with battles or puzzles need "enter_hook": {"file": ..., "after": "<exact line in the scene initializer>"}')
@@ -399,6 +416,36 @@ class Gen:
                 '        Event_SetDefeatDestination(-1, -1);', '        Battle_SetType(BATTLE_TYPE_SCRIPTED);',
                 '    } else {', '        gFieldWork->encounter = 0;', '        gSaveBlock.special = oldSpecial;', '        gSaveBlock.battleMusic = oldMusic;', '    }', '}']
     def puzzle_fn(s, key, p):
+        if p['kind'] == 'growth_vine':
+            return s.growth_fn(key, p)
+        if p['kind'] == 'frost_pillar':
+            return s.frost_fn(key, p)
+        return s.pillar_fn(key, p)
+
+    def growth_fn(s, key, p):
+        """Growth's event, as AlpineCrossing_GrowSprout: the vine's cells take climbable attributes and the sprout stops
+        blocking. Also run on entry when the flag is set, after the sprout is shown grown."""
+        F = s.F(p['flag']); x, y, w, h = p['cells']; ax, ay = p['attrs_from']
+        name = f'{s.fn}_Grow{camel(key)}'
+        return name, [f'/* Puzzle {key}: Growth on the sprout (actor {p["actor"]}) grows a vine over cells {x},{y} {w}x{h}. */',
+                      f'static void {name}(void) {{', '    Event_Start();',
+                      f'    MapGrid_CopyCellAttributes({ax}, {ay}, {w}, {h}, {x}, {y});',
+                      f'    Actor_GetById({p["actor"]})->collisionFlags = (u8)~ACTOR_SOLID;',
+                      f'    GameFlag_Set({F});', '    Event_End();', '}']
+
+    def frost_fn(s, key, p):
+        """Frost's event, as AlpineCrossing_FreezePuddle: the ice pillar stops moving and can no longer be pushed, and
+        the cells it opens take the attributes kept at attrs_from."""
+        F = s.F(p['flag']); x, y, w, h = p['cells']; ax, ay = p['attrs_from']
+        name = f'{s.fn}_Freeze{camel(key)}'
+        return name, [f'/* Puzzle {key}: Frost on the puddle (actor {p["actor"]}) raises an ice pillar; cells {x},{y} {w}x{h} open. */',
+                      f'static void {name}(void) {{', '    Event_Start();',
+                      f'    Actor_GetById({p["actor"]})->collisionFlags &= (u8)~ACTOR_PUSHABLE;',
+                      f'    Actor_GetById({p["actor"]})->motionFlags = 0;',
+                      f'    MapGrid_CopyCellAttributes({ax}, {ay}, {w}, {h}, {x}, {y});',
+                      '    WaitFrames(1);', f'    GameFlag_Set({F});', '    Event_End();', '}']
+
+    def pillar_fn(s, key, p):
         """Move's after-cast event for a pillar_plate puzzle, as the campaign's own pillar events are written (Goma
         Cave, Altmiller Cave): the cast slides the pillar natively; this reads the cell it landed on and, on the plate,
         copies the open cells over the gate and sets the puzzle's flag."""
@@ -415,8 +462,16 @@ class Gen:
         f = [f'/* Called from the scene initializer: only the exact defeated count on the exact return entrance is a victory, never a retreat or a stale result. */',
              f'static void {s.fn}_OnEnter(void) {{']
         for key, p in s.cfg.get('puzzles', {}).items():
+            F = s.F(p['flag'])
+            if p['kind'] in ('growth_vine', 'frost_pillar'):
+                # Shown grown / frozen, then the same event restores the cells (as Alpine Crossing's initializer).
+                anim = f'{upper(s.cfg["id"])}_SPROUT_GROWN' if p['kind'] == 'growth_vine' else f'{upper(s.cfg["id"])}_PUDDLE_FROZEN'
+                name, _ = s.puzzle_fn(key, p)
+                f += [f'    if (gSaveBlock.sceneId == (s32)&{p["scene"]} && GameFlag_Get({F})) {{',
+                      f'        Import_ActorSetAnimation({p["actor"]}, {anim});', f'        {name}();', '    }']
+                continue
             # A solved puzzle stays solved: its way is reopened on every entry and the pillar stands on its plate.
-            F = s.F(p['flag']); tx, ty = p['target']; gx, gy, gw, gh = p['gate']; ox, oy = p['open_from']
+            tx, ty = p['target']; gx, gy, gw, gh = p['gate']; ox, oy = p['open_from']
             f += [f'    if (gSaveBlock.sceneId == (s32)&{p["scene"]} && GameFlag_Get({F})) {{',
                   f'        MapGrid_CopyMetatileCellsRect({ox}, {oy}, {gw}, {gh}, {gx}, {gy});',
                   f'        if (Actor_GetById({p["actor"]})) Import_ActorSetPosition({p["actor"]}, PIXELS({tx * 16 + 8}), PIXELS({ty * 16 + 8}));',
@@ -454,7 +509,14 @@ class Gen:
         rows_to_add = []
         for key, p in s.cfg.get('puzzles', {}).items():
             name, f = s.puzzle_fn(key, p); body += f; rel, _ = s.find_table(p['table'])
-            rows_to_add.append((rel, p['table'], f'{{ PSYNERGY_ON_ACTOR(ABILITY_MOVE), {p["actor"]}, CONDITION_ALWAYS, EVENT({name}) }},'))
+            # Growth and Frost rows carry their flag as the condition, as Alpine Crossing's rows do.
+            cond = 'CONDITION_ALWAYS' if p['kind'] == 'pillar_plate' else s.F(p['flag'])
+            rows_to_add.append((rel, p['table'], f'{{ PSYNERGY_ON_ACTOR({ABILITY[p["kind"]]}), {p["actor"]}, {cond}, EVENT({name}) }},'))
+        kinds = {p['kind'] for p in s.cfg.get('puzzles', {}).values()}
+        if kinds & {'growth_vine', 'frost_pillar'}:
+            # Scene-local in the campaign (alpine_crossing_lama_temple.c): spr_238 frame 4 is the grown vine,
+            # spr_227 frame 5 the still ice pillar. Named per quest so no scene's own enum collides.
+            body.insert(1, f'enum {{ {upper(s.cfg["id"])}_SPROUT_GROWN = 4, {upper(s.cfg["id"])}_PUDDLE_FROZEN = 5 }};')
         if s.cfg.get('battles') or s.cfg.get('puzzles'): body += s.on_enter()
         for n, kind, b in s.blocks():
             rel, txt = s.find_table(n['table']); rows = self_rows(txt, n['table'], n['actor'], kind, s.resolve())

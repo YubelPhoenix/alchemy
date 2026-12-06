@@ -404,7 +404,7 @@ def resolve_fill(primary):
 
 class Builder:
     OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace',
-           'waterfall')
+           'waterfall', 'stash')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
@@ -772,6 +772,18 @@ class Builder:
             for y in ladder_rows:
                 self._collide(ex, y, behavior=MB_CLIMB, shape=self.tables.shape((0, H, 0, 0)), solid=False, reserved=True)
                 self._collide(out, y, behavior=MB_CLIMB, shape=self.tables.shape((0, base, 0, 0)), solid=False, reserved=True)
+
+    def op_stash(self, sec, rect, i, op, rng):
+        """Collision kept out of reach for a Psynergy event to copy (quest_gen growth_vine / frost_pillar
+        `attrs_from`, as Alpine Crossing keeps its vine cells at (14, 6)): `at` [x, y], `cells` rows of
+        [behavior, height] or "climb"/"wall"/"floor". Only collision changes; put it where nobody walks."""
+        x0, y0 = op['at']
+        named = {'climb': (MB_CLIMB, None), 'wall': (MB_WALL, None), 'floor': (0, None)}
+        for dy, row in enumerate(op['cells']):
+            for dx, c in enumerate(row):
+                beh, h = named[c] if isinstance(c, str) else (c[0], c[1])
+                shape = None if h is None else self.tables.shape((0, h, 0, 0))
+                self._collide(x0 + dx, y0 + dy, behavior=beh, shape=shape, solid=beh == MB_WALL, reserved=True)
 
     def op_waterfall(self, sec, rect, i, op, rng):
         """Falling water down a face: `falls` (default "falls") tiled at column x over screen rows top..bottom-1,

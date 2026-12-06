@@ -103,3 +103,42 @@ def test_explicit_orphan_rejected():
 def test_explicit_special_controls_preserved():
     value = r'{actor_name:0}, are you ready?{end_now}'
     assert q.wrap(value) == value
+
+# ---- Growth and Frost puzzles (written like Alpine Crossing's own events) ----
+def _puzzle_gen(kind):
+    cfg = {'id': 'roots_test', 'puzzles': {'vine': dict(kind=kind, table='sT', actor=12, scene='SceneId_Test',
+                                                        cells=[5, 3, 1, 2], attrs_from=[30, 30], flag='grown')}}
+    g = q.Gen(cfg, Path('.'), 'o'); g.fn = 'Q'; g.msgname = {}; g.flags = {'grown': ('FLAG_ROOTS_TEST_GROWN', 0xd10)}
+    return g, cfg['puzzles']['vine']
+
+
+def test_growth_vine_event_copies_climb_attributes():
+    g, p = _puzzle_gen('growth_vine')
+    name, lines = g.puzzle_fn('vine', p); text = '\n'.join(lines)
+    assert name == 'Q_GrowVine'
+    assert 'MapGrid_CopyCellAttributes(30, 30, 1, 2, 5, 3);' in text
+    assert 'collisionFlags = (u8)~ACTOR_SOLID' in text and 'GameFlag_Set(FLAG_ROOTS_TEST_GROWN)' in text
+    assert 'Event_Start();' in text and 'Event_End();' in text
+
+
+def test_frost_pillar_event_stops_the_pillar():
+    g, p = _puzzle_gen('frost_pillar')
+    name, lines = g.puzzle_fn('vine', p); text = '\n'.join(lines)
+    assert name == 'Q_FreezeVine' and '&= (u8)~ACTOR_PUSHABLE' in text and 'motionFlags = 0' in text
+
+
+def test_solved_growth_is_restored_on_entry():
+    g, p = _puzzle_gen('growth_vine')
+    text = '\n'.join(g.on_enter())
+    assert 'Import_ActorSetAnimation(12, ROOTS_TEST_SPROUT_GROWN);' in text and 'Q_GrowVine();' in text
+
+
+def test_puzzle_kinds_validated():
+    with pytest.raises(SystemExit):
+        c = copy.deepcopy(BASE); c['flags'] = c.get('flags', []) + ['g']
+        c['puzzles'] = {'v': dict(kind='lightning', table='t', actor=1, scene='SceneId_X', flag='g')}
+        q.validate(c)
+    with pytest.raises(SystemExit):
+        c = copy.deepcopy(BASE); c['flags'] = c.get('flags', []) + ['g']
+        c['puzzles'] = {'v': dict(kind='growth_vine', table='t', actor=1, scene='SceneId_X', flag='g', cells=[1, 2], attrs_from=[3, 4])}
+        q.validate(c)

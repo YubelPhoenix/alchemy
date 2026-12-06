@@ -88,5 +88,17 @@ class Sides(unittest.TestCase):
             self.one({'op': 'terrace', 'side': 'up', 'height': 4, 'edge_y': 3})
 
 
+
+class Stash(unittest.TestCase):
+    def test_stash_keeps_climb_cells_for_growth(self):
+        s = {'id': 'stash_test', 'label': 'StashTest', 'library': 'goma', 'size': [16, 16], 'seed': 1,
+             'sections': [{'name': 'all', 'ops': [{'op': 'fill', 'terrain': 'grass'},
+                                                  {'op': 'stash', 'at': [14, 0], 'cells': [['climb'], [[253, 4]]]}]}]}
+        b = build(s)
+        self.assertEqual(cell(b, 14, 0)[0], mapfab.MB_CLIMB)
+        self.assertEqual(cell(b, 14, 1), (253, cell(b, 14, 1)[1]))
+        self.assertEqual(cell(b, 14, 1)[1][1], 4)
+
+
 if __name__ == '__main__':
     unittest.main()
