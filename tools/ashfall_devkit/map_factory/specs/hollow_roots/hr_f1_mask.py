@@ -36,7 +36,7 @@ lane([(11, 11), (10, 16)], 1, floor)
 blob(13, 23, 9, 6, floor, seed=2)
 blob(29, 25, 8, 3.5, floor, seed=7)
 lane([(20, 26), (24, 26)], 2, floor)
-PIN = dict(**{'from': 'map_021'}, rect=[3, 5, 26, 13], at=[6, 13], only='water')
+PIN = dict(**{'from': 'map_021'}, rect=[3, 5, 26, 13], at=[7, 13], only='water')
 # 1D north passage: a bank across the river (the bridge), then a short flooded cut (water HIGH) to the stairs.
 blob(28, 15, 7, 2.5, floor, seed=4)
 lane([(28, 13), (28, 10)], 1, floor)

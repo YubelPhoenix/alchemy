@@ -132,6 +132,20 @@ def classify(src):
     return g
 
 
+def base_period(src):
+    """(px, py): the period of the ground layer's repeating pattern, if a large share of cells repeat at 2, 3 or 4."""
+    out = []
+    for dx, dy in ((1, 0), (0, 1)):
+        best = 1
+        for p in (2, 3, 4):
+            pairs = [(x, y) for y in range(src.H - p * dy) for x in range(src.W - p * dx)]
+            same = sum(src.cell(0, x, y)[0] == src.cell(0, x + p * dx, y + p * dy)[0] for x, y in pairs)
+            if same > 0.4 * len(pairs):   # walls and water cover the rest
+                best = p; break
+        out.append(best)
+    return tuple(out)
+
+
 def key(grid, x, y, win):
     (x0, x1), (y0, y1) = win
     return tuple(grid.get((x + dx, y + dy), VOID) for dy in range(y0, y1 + 1) for dx in range(x0, x1 + 1))
@@ -141,9 +155,17 @@ class Model:
     def __init__(self, refs):
         self.refs = list(refs); self.pics = [defaultdict(Counter) for _ in WINDOWS]; self.shapes = defaultdict(Counter)
         self.sources = {}; self.grids = {}; self.freq = Counter(); self.looks = {}
-        self.banned, self.shore = set(), set()
+        self.banned, self.shore = set(), set(); self.period = {}; self.base = {}
         for ref in self.refs:
             src = mapfab.Source.get(ref); self.sources[ref] = src; g = classify(src); self.grids[ref] = g
+            self.period[ref] = base_period(src)
+            per = self.period[ref]
+            if per != (1, 1):   # the ground block: the most common layer-0 word at each phase
+                ph = defaultdict(Counter)
+                for y in range(src.H):
+                    for x in range(src.W):
+                        ph[x % per[0], y % per[1]][src.cell(0, x, y)[0]] += 1
+                self.base[ref] = {k: c.most_common(1)[0][0] for k, c in ph.items()}
             for fx, fy, fw, fh in FEATURES.get(ref, ()):
                 self.banned |= {(ref, x, y) for x in range(fx, fx + fw) for y in range(fy, fy + fh)}
             wet = {(x, y) for x in range(src.W) for y in range(src.H) if look(src, x, y) == 'water'}
@@ -198,7 +220,8 @@ class Model:
             if common:
                 break
         else:
-            i = len(WINDOWS); cands = self.allowed_with_center(grid[x, y], want); common = list(cands)
+            i = len(WINDOWS); cands = self.allowed_with_center(grid[x, y], want)
+            common = list(cands)
             if i and common:
                 sc = {c: self.score(c, grid, x, y) for c in common}; top = max(sc.values())
                 common = [c for c in common if sc[c] == top]
@@ -215,6 +238,11 @@ class Model:
                     return cand, i
         common.sort()
         return rng.choices(common, weights=[cands[c] for c in common])[0], i
+
+    def in_phase(self, pic, x, y):
+        """Whether a source cell has the same phase of the ground pattern as target cell (x, y)."""
+        px, py = self.period.get(pic[0], (1, 1))
+        return (pic[1] - x) % px == 0 and (pic[2] - y) % py == 0
 
     def allowed_with_center(self, cls, want):
         """Every source cell of class cls whose picture is allowed for want (the last fallback; scored by caller)."""
@@ -457,6 +485,9 @@ def op_cavern(b, sec, rect, i, op, rng):
     for pin in op.get('pins', []):
         ref = pin['from']; mapfab.need(ref in m.sources, f'section {sec["name"]}: pin source {ref} is not one of the cavern maps')
         px, py, pw, ph = pin['rect']; ax, ay = pin['at']
+        per = m.period.get(ref, (1, 1))
+        mapfab.need((ax - px) % per[0] == 0 and (ay - py) % per[1] == 0,
+                    f'section {sec["name"]}: pin at {ax},{ay} breaks the {ref} ground pattern (period {per}); move it by one cell')
         keep_cells = None
         if pin.get('only') == 'water':   # just the water and its shores, `margin` cells round it (default 1)
             g0 = m.grids[ref]; mg = pin.get('margin', 1)
@@ -481,8 +512,16 @@ def op_cavern(b, sec, rect, i, op, rng):
             missing += pic is None
             continue
         src = m.sources[pic[0]]
+        open_floor = lvl >= 0 and set(key(grid, x, y, ((-1, 1), (-1, 3)))) == {FLOOR}
         for li in range(3):
             sc = src.cell(li, pic[1], pic[2])
+            if open_floor:
+                # Open floor away from any wall: the plain ground block, nothing above (no stray wall shadow).
+                per = m.period.get(pic[0], (1, 1))
+                if pic[0] in m.base:
+                    sc = (m.base[pic[0]][X % per[0], Y % per[1]], sc[1], sc[2]) if li == 0 else sc
+                b.m.layers[li][Y * b.m.W + X] = b.tables.adopt(src, sc, 0) if li == 0 else b.fill[li]
+                continue
             # Upper layers: a metatile that draws nothing in the source keeps the map's own empty cell (its tiles
             # can mean something else in this map's character bases).
             # Black: native caves black out the void with an upper-layer overlay over plain ground. Every black cell
@@ -493,6 +532,11 @@ def op_cavern(b, sec, rect, i, op, rng):
                 if li == 0:
                     c = (c[0], sc[1], b.tables.adopt(src, sc, 0)[2])
             else:
+                if li == 0 and lvl >= 0 and pic[0] in m.base and sc[0] in m.base[pic[0]].values():
+                    # Plain ground: the ground block's word for this cell's own phase, so the cobbles run on
+                    # unbroken whichever native cell the walls above came from.
+                    per = m.period[pic[0]]
+                    sc = (m.base[pic[0]][X % per[0], Y % per[1]], sc[1], sc[2])
                 c = b.fill[li] if li and src.transparent(li, sc[0] & 4095) else b.tables.adopt(src, sc, li)
             b.m.layers[li][Y * b.m.W + X] = c
         k = Y * b.m.W + X
