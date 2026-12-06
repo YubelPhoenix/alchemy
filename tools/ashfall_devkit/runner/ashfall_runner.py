@@ -162,7 +162,8 @@ class Run:
             # at 0x236 (between pendingDjinni and encounterSteps).
             scene, entrance = struct.unpack('<Hh', g.read(sb + 0x1c0, 4))
             sequence_result = struct.unpack('<h', g.read(sb + 0x236, 2))[0]
-            return dict(flags=flags, scene=scene, entrance=entrance, sequence_result=sequence_result, frame=int.from_bytes(g.read(s.sym['gFrameCount'], 4), 'little') if 'gFrameCount' in s.sym else None, x=x / 65536, y=y / 65536, z=z / 65536, facing=facing, coins=int.from_bytes(g.read(sb + 16, 4), 'little'), hpMax=hpm, ppMax=ppm, hp=hp, pp=pp, talk_actor=talk & 0xfff if talk & 0x1000 else None, voice_sound=active_field_voice(g, s.sym, fw) if s.voice_layout_en and talk & 0x1000 else None, _flag=lambda n: s.flag(n))
+            message_voice = active_field_voice(g, s.sym, fw) if s.voice_layout_en else None
+            return dict(flags=flags, scene=scene, entrance=entrance, sequence_result=sequence_result, frame=int.from_bytes(g.read(s.sym['gFrameCount'], 4), 'little') if 'gFrameCount' in s.sym else None, x=x / 65536, y=y / 65536, z=z / 65536, facing=facing, coins=int.from_bytes(g.read(sb + 16, 4), 'little'), hpMax=hpm, ppMax=ppm, hp=hp, pp=pp, talk_actor=talk & 0xfff if talk & 0x1000 else None, voice_sound=message_voice if talk & 0x1000 else None, scripted_voice_sound=message_voice if not talk & 0x1000 and scene != 510 else None, _flag=lambda n: s.flag(n))
         finally: g.resume()
     def altmiller_rock_state(s):
         """Three read-only puzzle bytes, valid only in Draught scene."""
@@ -284,6 +285,8 @@ class Run:
                 if st.get('facing') != v: bad.append(f'leader facing {st.get("facing")} != {v}')
             elif k == 'voice_sound':
                 if st.get('voice_sound') != v: bad.append(f'active field voice {st.get("voice_sound")} != {v}')
+            elif k == 'scripted_voice_sound':
+                if st.get('scripted_voice_sound') != v: bad.append(f'active scripted field voice {st.get("scripted_voice_sound")} != {v}')
             elif k == 'talk_actor':
                 if st.get('talk_actor') != v: bad.append(f'talk actor {st.get("talk_actor")} != {v}')
             elif k == 'outside':   # pixel rectangle [x0, z0, x1, z1] the leader must not be inside

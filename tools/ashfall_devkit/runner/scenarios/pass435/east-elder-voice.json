@@ -1,0 +1,65 @@
+{
+  "name": "alderwatch-east-elder-voice",
+  "note": "Diagnostic fixture; exact actor and native message voice ID; not audible verification.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AlderwatchEastHome",
+    "entrance": 1,
+    "xz": [
+      104,
+      208
+    ],
+    "flags": [
+      "0xa11"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AlderwatchEastHome",
+        "near": [
+          104,
+          208,
+          5
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "talk_actor": 9,
+        "voice_sound": 280,
+        "dialogue": "open",
+        "scene": "SceneId_AlderwatchEastHome"
+      }
+    },
+    {
+      "shot": "east-elder-dialogue"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "talk_actor": null
+      }
+    }
+  ]
+}

@@ -16,6 +16,14 @@ class VoiceCondition(unittest.TestCase):
         self.assertTrue(run.check({'voice_sound': 268}, {'voice_sound': 272}))
         self.assertTrue(run.check({'voice_sound': 268}, {'voice_sound': None}))
 
+    def test_scripted_voice_is_distinct_from_talk_voice(self):
+        run = object.__new__(Run)
+        state = {'voice_sound': None, 'scripted_voice_sound': 276, 'talk_actor': None}
+        self.assertEqual(run.check({'scripted_voice_sound': 276, 'talk_actor': None}, state), [])
+        self.assertTrue(run.check({'scripted_voice_sound': 272}, state))
+        self.assertTrue(run.check({'voice_sound': 276}, state))
+        self.assertTrue(run.check({'scripted_voice_sound': 276}, {'voice_sound': 276}))
+
     def test_live_window_only(self):
         class Memory:
             def __init__(self): self.data = {}
