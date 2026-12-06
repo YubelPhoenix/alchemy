@@ -16,8 +16,8 @@
   "rewards": "OPEN: not yet recorded; fill from the location source and design review",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
   "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
-  "persistence": "Pass449 two old-layout saves were stuck; one-time migration flag 0xb29 relocates to valid entrance while preserving discoveries; native new-layout save reload exact position passed. Full natural campaign save compatibility remains open.",
-  "architecture_review": "Pass448: all eight active source maps rendered; Maze and Throne long narrow circulation, Causeway and Beacon narrow linear approaches, Memory and Ritual preserve narrative landmarks. Separate five-chamber Crossbone prototype (38x34); 535 reachable cells in static model, no walkable cells outside floor plan; not integrated or native tested. Existing map source unchanged. Pass449 isolated installed 38x34 candidate with five connected areas, unchanged scene IDs/exit triggers; native tests passed. Flat repetitive appearance remains a candidate only.",
+  "persistence": "Pass449 two old-layout saves were stuck; one-time migration flag 0xb29 relocates to valid entrance while preserving discoveries; native new-layout save reload exact position passed. Full natural campaign save compatibility remains open. Pass450 lower circuit native save/reload passes; old Maze cartridge compatibility not tested.",
+  "architecture_review": "Pass448: all eight active source maps rendered; Maze and Throne long narrow circulation, Causeway and Beacon narrow linear approaches, Memory and Ritual preserve narrative landmarks. Separate five-chamber Crossbone prototype (38x34); 535 reachable cells in static model, no walkable cells outside floor plan; not integrated or native tested. Existing map source unchanged. Pass449 isolated installed 38x34 candidate with five connected areas, unchanged scene IDs/exit triggers; native tests passed. Flat repetitive appearance remains a candidate only. Pass450 Maze candidate: two chambers and north bypass, 223 original traversable cells preserved, 392 total connected in static model. Five doorways retained; unwanted Harmel transition persists on continuous north traversal.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -60,6 +60,18 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "Pass449 final portrait-* report.json and native captures; final ROM b89d9b531b; not natural acceptance."
+    },
+    {
+      "test": "Pass450 five individual reciprocal Maze exits, echo, lower circuit and native save/reload, rubble collision",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass450 final reports, eight passing Maze scenarios."
+    },
+    {
+      "test": "Pass450 continuous both chambers to Memory via north bypass",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "final-maze-circuits-bypass/report.json: unexpected scene 510 at step 18; earlier two failures retained."
     }
   ],
   "visual_findings": [
@@ -82,6 +94,11 @@
       "finding": "Pass449 Heart dialogue missing dedicated portrait flag in Throne helper; scoped flag restored; full aftermath and all other scenes not audited.",
       "status": "open",
       "evidence": "portrait-throne-contact.png, portrait-throne-both and portrait-throne-one captures"
+    },
+    {
+      "finding": "Pass450 candidate flat; north bypass unintended Harmel transition, full route not accepted. Investigate actual grid behavior before further enlargement.",
+      "status": "open",
+      "evidence": "maze-candidate.png; final-maze-circuits-bypass/report.json"
     }
   ],
   "map_inventory": [
