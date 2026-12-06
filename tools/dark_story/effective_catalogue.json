@@ -59,6 +59,36 @@
       "context": "MsgBilibinThesePersimmonsAreJustLikeMy",
       "tsv": "These persimmons are\\njust like my memories...\\nSo{pause_20_skippable} bitter...{end_wait}",
       "effective": "Even these persimmons\\ntaste bitter now. I wish\\nwe had stayed at home.{end_wait}"
+    },
+    "07800": {
+      "context": "MsgTolbiShipNoooooNotGoing",
+      "tsv": "{text_effect:4}Nooooo!{pause_20_skippable}{reset_text_style} You're not going\\nto make me row, are you?{end_now}",
+      "effective": "{text_effect:4}Nooooo!{pause_20_skippable}{reset_text_style} You're not asking\\nme to row after that,\\nare you?{end_now}"
+    },
+    "07809": {
+      "context": "MsgTolbiShipOhhhhNooooGoingMakeMe",
+      "tsv": "What? {text_effect:4}Ohhhh, noooo...{pause_20_skippable}\\n{reset_text_style}Are you going to\\nmake me row?{end_now}",
+      "effective": "What? {text_effect:4}Ohhhh, no...{pause_20_skippable}\\n{reset_text_style}You're not leaving me\\nat the oars, are you?{end_now}"
+    },
+    "06022": {
+      "context": "MsgKolimaGoingCrossBridge",
+      "tsv": "Are you going to cross\\nthe bridge?{end_wait}",
+      "effective": "Are you crossing\\nthe bridge now?{end_wait}"
+    },
+    "09774": {
+      "context": "MsgSuhallaSandstorm",
+      "tsv": "A sandstorm!{end_wait}",
+      "effective": "A sandstorm ahead!{end_wait}"
+    },
+    "07957": {
+      "context": "MsgKalayTouristsLookUpset",
+      "tsv": "The tourists look a\\nlittle upset. Did they\\nget seasick?{end_now}",
+      "effective": "The tourists look shaken.\\nDid the voyage make\\nthem ill?{end_now}"
+    },
+    "08041": {
+      "context": "MsgTolbiShipHowWasIsaacDidExplore",
+      "tsv": "How was it, {actor_name:1}?{pause_20_skippable}\\nDid you explore the\\nisland thoroughly?{end_now}",
+      "effective": "Did you find anything,\\n{actor_name:1}?{pause_20_skippable}\\nDid you search the island?{end_now}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

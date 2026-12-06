@@ -1,0 +1,68 @@
+{
+  "name": "Pass456 Truth Door witness prior to first opening",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiLighthouseStoneDoor",
+    "entrance": 2,
+    "xz": [
+      280,
+      316
+    ],
+    "flags": [
+      "0x8e2",
+      "0x89f"
+    ],
+    "clear": [
+      "0x989",
+      "0xac7"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BabiLighthouseStoneDoor",
+        "flags": {
+          "0x989": 0,
+          "0xac7": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "witness-clue"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xac7": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 12,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BabiLighthouseStoneDoor",
+        "flags": {
+          "0x989": 0,
+          "0xac7": 1
+        }
+      }
+    },
+    {
+      "shot": "witness-recorded"
+    }
+  ]
+}

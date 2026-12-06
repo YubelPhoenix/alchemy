@@ -130,8 +130,9 @@ class Run:
                 val=int(str(st[key]),0)
                 if not 0 <= val < 0x4000: raise ValueError('invalid diagnostic Psynergy shortcut')
                 struct.pack_into('<H', b, sb+off, val)
-        if st.get('clear_inventory'):             # diagnostic: empty the leader's inventory
-            for k in range(15): struct.pack_into('<H', b, sb + 0x2c0 + 0xd8 + 2 * k, 0)
+        if st.get('clear_inventory'):             # diagnostic only; True retains legacy leader-only semantics
+            for u in range(8 if st['clear_inventory'] == 'party' else 1):
+                for k in range(15): struct.pack_into('<H', b, sb + 0x2c0 + 0x14c * u + 0xd8 + 2 * k, 0)
         if st.get('fill_inventory'):              # diagnostic: fill the leader's 15 inventory slots (struct Unit.inventory at +0xd8) so the bag is full
             # "party": all eight characters (struct Unit, 0x14c bytes each), so PartyInventory_HasSpace is 0 for any party.
             for u in range(8 if st['fill_inventory'] == 'party' else 1):
