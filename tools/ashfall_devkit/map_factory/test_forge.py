@@ -73,6 +73,20 @@ class Town(unittest.TestCase):
         self.assertNotEqual(a['sections'], b['sections'])
 
 
+class Styles(unittest.TestCase):
+    def test_village_and_stucco_towns_generate_and_pass_qa(self):
+        for name in ('town_village_demo.json', 'town_stucco_demo.json'):
+            town = json.loads((HERE / 'specs' / name).read_text())
+            with tempfile.TemporaryDirectory() as t:
+                p, ext, ints, plan = townforge.generate(town, t)
+                self.assertGreaterEqual(len(p.doors), 5, name); self.assertEqual(len(ints), len(p.doors))
+                r = forge_qa.qa_spec(ext)
+                self.assertEqual(r['status'], 'passed', (name, {k: v for k, v in r['checks'].items() if v.get('status') == 'failed'}))
+                self.assertGreaterEqual(len(r['checks']['repetition']['building_use']), 4, name)
+                for s in ints:
+                    b = mapfab.Builder(s); b.build(); self.assertEqual(mapfab.reachability(b)['status'], 'passed', s['id'])
+
+
 class Dungeon(unittest.TestCase):
     def test_roles_and_solvable(self):
         with tempfile.TemporaryDirectory() as t:

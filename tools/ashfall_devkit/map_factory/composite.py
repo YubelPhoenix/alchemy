@@ -129,7 +129,10 @@ class Composite:
             vk = (src.dir, e >> 12); v = self.vrows.get(vk)
             if v is None:
                 v = self.vrows[vk] = len(self.vrow_rgb)
-                self.vrow_rgb.append([tuple(c) for c in src.d['palette'][(e >> 12) * 16:((e >> 12) + 1) * 16]]); self.vrow_used.append(set())
+                row = [tuple(c) for c in src.d['palette'][(e >> 12) * 16:((e >> 12) + 1) * 16]]
+                if len(row) < 16:                      # a row past the map's 14 (the game fills it elsewhere)
+                    self.short_rows = getattr(self, 'short_rows', 0) + 1; row += [(0, 0, 0)] * (16 - len(row))
+                self.vrow_rgb.append(row); self.vrow_used.append(set())
             self.vrow_used[v] |= {i for i in pix if i}
             tk = (v, pix); ti = self.vtile_index.get(tk)
             if ti is None:
@@ -236,7 +239,7 @@ class Composite:
         self.finalize()
         return dict(tiles=len(self.tiles), tile_limit=TILE_LIMIT, palette_rows=len(self.rows), palette_limit=PALETTE_ROWS,
                     source_rows=len(self.vrow_rgb), colour_merge_steps=getattr(self, 'tolerance', 0) // 8, sources=sorted(self.sources), animated_tiles_frozen=len(self.frozen),
-                    unresolved_tile_words=self.unresolved)
+                    unresolved_tile_words=self.unresolved, rows_beyond_map_palette=getattr(self, 'short_rows', 0))
 
 
 if __name__ == '__main__':

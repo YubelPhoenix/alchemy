@@ -177,7 +177,10 @@ class Plan:
                     ops.append(dict(op='clear', rect=[px, py, 6, 4]))
                 if d:
                     self.row_of_buildings(band, rect, self.main_y, d, rng, ops, reserved)
-            if band == 'harbor':
+            if band == 'harbor' and not self.t.get('waterfront', {}).get('width'):
+                # an inland town: the south band is a green edge (gardens, trees) instead of a harbor yard
+                ops += self.scatter_ops(rect, rng, veg, ['tree', 'bush'], 4)
+            elif band == 'harbor':
                 ops.append(dict(op='fill', terrain='planks', rect=[0, self.board_y, self.W, 2]))
                 ops.append(dict(op='clear', rect=[0, self.board_y, self.W, 2]))
                 yard = [0, self.main_y + 2, self.W, self.board_y - self.main_y - 2]
@@ -227,6 +230,8 @@ class Plan:
         if not self.ilib:
             return out
         rooms = {k: [n for n in self.ilib.with_tag([k])] for k in ('house', 'shop', 'inn')}
+        if not rooms['house']:
+            rooms['house'] = self.ilib.with_tag(['room'])           # a library that does not sort its rooms by use
         uses = {}
         for k, d in enumerate(self.doors):
             pool = rooms.get(d['kind']) or rooms['house']
