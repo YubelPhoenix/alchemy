@@ -822,6 +822,8 @@ class Builder:
             x, y = x0 + dx, y0 + dy
             if li not in layers or not self.m.inside(x, y) or src.transparent(li, c[0] & 4095):
                 continue
+            if li == 1 and op.get('floor_only', True) and self.m.solid[y * self.m.W + x]:
+                continue        # a floor prop never covers a wall piece
             cc = self.tables.adopt(src, c, li); k = y * self.m.W + x
             if li == 0:
                 _, b0, z0 = self.m.layers[0][k]; cc = (cc[0], b0, z0)

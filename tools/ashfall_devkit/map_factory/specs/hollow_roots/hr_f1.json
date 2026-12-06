@@ -166,6 +166,105 @@
       27,
       1
      ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "rocks",
+     "at": [
+      12,
+      27
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "rocks",
+     "at": [
+      30,
+      29
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "rocks",
+     "at": [
+      16,
+      10
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      22,
+      30
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      35,
+      27
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      8,
+      12
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      27,
+      16
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "rocks",
+     "at": [
+      43,
+      21
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      26,
+      4
+     ],
+     "layers": [
+      1
+     ]
     }
    ]
   }

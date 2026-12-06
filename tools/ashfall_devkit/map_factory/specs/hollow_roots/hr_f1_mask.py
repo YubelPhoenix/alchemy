@@ -65,6 +65,9 @@ fixed |= passage   # keep the winding: the repair pass would straighten it
 # thickest toward the east, where floor 2's roots begin.
 VINES = [('vine_hang', 5, 2), ('vine_hang', 42, 14), ('vine_creep', 21, 10), ('vine_creep', 34, 21),
          ('vine_low', 33, 22), ('vine_hang', 27, -1)]
+# Goma Cave's own rock piles and pebbles, where the floor is open (layer 1 props).
+ROCKS = [('rocks', 12, 25), ('rocks', 30, 27), ('rocks', 16, 8), ('pebble', 22, 28), ('pebble', 35, 25),
+         ('pebble', 8, 10), ('pebble', 27, 14), ('rocks', 43, 19), ('pebble', 26, 2)]
 rows = []
 for y in range(-TOP, H - TOP):
     rows.append(''.join('#' if (x, y) in rock else '!' if (x, y) in fixed else '.' if (x, y) in floor else '~' if (x, y) in water else ' '
@@ -74,6 +77,7 @@ spec = dict(id='hr_f1', label='HollowRootsF1',
                  'sprout ledge (H4) are drawn at cave-floor height until the ledges are built. No events yet.',
             library='hollow_roots', tileset='map_021', composite=True, size=[W, H], seed=11,
             sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN, PIN2, DOOR_UP, DOOR_DOWN])] + [
-                dict(op='overlay', prefab=p, at=[x, y + TOP]) for p, x, y in VINES])])
+                dict(op='overlay', prefab=p, at=[x, y + TOP]) for p, x, y in VINES] + [
+                dict(op='overlay', prefab=p, at=[x, y + TOP], layers=[1]) for p, x, y in ROCKS])])
 json.dump(spec, open(sys.argv[1], 'w'), indent=1)
 print('\n'.join(rows))
