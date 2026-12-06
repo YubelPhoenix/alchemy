@@ -70438,3 +70438,19 @@ msgstr "You spoke of Vale.\nBut that does not explain\nwhat I sense in you.{end_
 msgctxt "MsgWeyardMysteryRoadRecallRefusal"
 msgid "12612"
 msgstr "You withheld your answer.\nYour power may tell me\nwhat you would not.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereRationPorter"
+msgid "12613"
+msgstr "The crates are counted\nbefore they reach us.\nWe cannot open them.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereRationElder"
+msgid "12614"
+msgstr "I come before dawn.\nIt is easier than telling\nmy family to wait.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereRationPorterThought"
+msgid "12615"
+msgstr "I know which ones are\nempty. I still have to\ncarry them.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereRationElderThought"
+msgid "12616"
+msgstr "If I leave the line,\nwill they strike my\nname from the list?{end_wait}"

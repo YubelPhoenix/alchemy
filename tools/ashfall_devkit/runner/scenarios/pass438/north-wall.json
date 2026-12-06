@@ -1,0 +1,70 @@
+{
+  "name": "blackmere-north-wall",
+  "note": "Diagnostic walk up the existing north lane toward repaired visible wall, then return; no new world exit.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      232,
+      72
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 1.2,
+      "wait": 0.2
+    },
+    {
+      "shot": "north-wall"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          232,
+          20,
+          10
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          232,
+          20,
+          10
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        232,
+        136
+      ],
+      "tol": 5,
+      "budget": 12,
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "shot": "return-lane"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
  "id": "blackmere",
  "name": "Blackmere",
  "group": "Settlements",
- "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370; Pass385 corrected choice terminators for Herb donation and anonymous Gaol report; native refusal of report and separate escort passed on final candidate. Herb decline still needs native verification.; Pass387: optional Ossuary family-mark comparison report added after existing account; native diagnostic report and repeat passed.",
+ "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370; Pass385 corrected choice terminators for Herb donation and anonymous Gaol report; native refusal of report and separate escort passed on final candidate. Herb decline still needs native verification.; Pass387: optional Ossuary family-mark comparison report added after existing account; native diagnostic report and repeat passed.; Pass438: northern ration courtyard and two new exterior residents implemented; independent native wall, talk/Mind Read, five door roundtrips and witness report regressions pass.",
  "tracker_next": "Services, inhabitants, investigation persistence and full collision; verify decline, Mind Read, full archive-to-report route and persistence.",
  "purpose": "Oppressive ration-control settlement and archive investigation hub.",
  "player_objective": "Investigate the ration system, compare evidence and report the Gaol findings.",
@@ -54,6 +54,18 @@
    "kind": "diagnostic",
    "status": "passed",
    "evidence": "blackmere-ossuary-impression-report: 14 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
+  },
+  {
+   "test": "Pass438 north wall and new courtyard residents (talk and Mind Read)",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "Ashfall-Pass438-Evidence.zip; porter, elder, north-wall reports (34 steps)"
+  },
+  {
+   "test": "Pass438 all five reciprocal interior doorways and witness report/repeat",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "Ashfall-Pass438-Evidence.zip; independent doorstep diagnostic starts (49 steps)"
   }
  ],
  "visual_findings": [
@@ -66,6 +78,11 @@
    "finding": "Collision review: 110 probable and 64 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
    "status": "open",
    "evidence": "collision-original.json"
+  },
+  {
+   "finding": "Pass438 closes north road against visible stone wall, adds supply crates, bench and lantern and two residents; existing settlement still needs wider architectural review and full collision sweep.",
+   "status": "open",
+   "evidence": "Ashfall-Pass438-Native-Evidence.png; static before/after map renders"
   }
  ],
  "map_inventory": [
