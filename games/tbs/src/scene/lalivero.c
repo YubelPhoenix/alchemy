@@ -1195,6 +1195,13 @@ static void Lalivero_TalkToSarah(void) {
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroHome);
   SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
   Lalivero_SarahReunionReport();
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED)) {
+    SARAH_ISAAC_SAYS(MsgSarahXianRelayIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgSarahXianRelayAnswer);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgSarahXianRelayPlan);
+    GameFlag_Set(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED);
+  }
   Lalivero_SarahGaolReport();
   if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP)) {

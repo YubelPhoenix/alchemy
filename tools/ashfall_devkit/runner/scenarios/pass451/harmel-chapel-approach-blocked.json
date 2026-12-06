@@ -1,0 +1,45 @@
+{
+  "name": "harmel-chapel-approach-blocked",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_EditorExportTrial",
+    "entrance": 2,
+    "xz": [
+      88,
+      120
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.65,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_EditorExportTrial",
+        "x": {
+          "min": 88,
+          "max": 100
+        }
+      }
+    },
+    {
+      "shot": "blocked"
+    }
+  ]
+}

@@ -34,5 +34,17 @@
     ],
     "description": "Blocked path cells immediately east of the central house; art and elevation unchanged by repair.",
     "evidence": "Pass 277 native baseline blocked; Pass 278 diagnostic mGBA 8/8 crossing and adjacent wall controls passed; not continuous natural traversal."
+  },
+  {
+    "id": "HRM-001-chapel-stair-invisible-barrier",
+    "map": "Field_EditorExportTrial",
+    "cells": [
+      [
+        6,
+        7
+      ]
+    ],
+    "description": "User reports Harmel collision issues. Confirmed exact repeated stair artwork marked solid; restored identical neighboring walkable word. Other user-reported obstructions unspecified and remain open.",
+    "evidence": "Pass451 baseline native east walk stopped x88.96; corrected bidirectional route and adjacent wall/chapel entry controls pass on final ROM; not full natural/collision sweep."
   }
 ]

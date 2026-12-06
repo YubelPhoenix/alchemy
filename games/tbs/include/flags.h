@@ -3287,3 +3287,7 @@
 
 /* GPT: one-time migration from the original Crossbone layout. */
 #define FLAG_RIFT_CROSSBONE_LAYOUT_V2 0xb29
+
+/* GPT: Sarah Xian road watch report and later relay. */
+#define FLAG_WEYARD_SARAH_XIAN_WATCH 0xb2a
+#define FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED 0xb2b

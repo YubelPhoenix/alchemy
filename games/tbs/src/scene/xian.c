@@ -1222,6 +1222,26 @@ struct ActorTemplate gXian_ActorTemplates[] = {
     { SCENE_TABLE_END },
 };
 
+/* Sarah independently follows the lead given in Kalay. Do not skip the
+ * original resident greeting, even when the new report is available. */
+static void Xian_TalkRoadWatch(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) ?
+      MsgXianXianIsAPeacefulVillageBut : MsgXianThisIsXianTravelersAreWelcome);
+  Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH)) {
+    Event_SetMessageId(MsgSarahXianWitnessRepeat);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, 0);
+  } else {
+    Event_SetMessageId(MsgSarahXianWitnessFirst);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, 0);
+    Event_SetMessageId(MsgSarahXianWitnessDetail);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, 0);
+    GameFlag_Set(FLAG_WEYARD_SARAH_XIAN_WATCH);
+  }
+  Event_End();
+}
+
 struct Trigger gXian_Triggers[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 1, CONDITION_ALWAYS, EVENT(Xian_OpenDoorAndLeave) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 2, CONDITION_ALWAYS, EVENT(Xian_OpenDoorAndLeave) },
@@ -1238,6 +1258,7 @@ struct Trigger gXian_Triggers[] = {
     { TRIGGER_TALK, ACTOR_WEYARD_KEGARE, CONDITION_ALWAYS, EVENT(Xian_TalkToReliefKegare) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_WEYARD_RELIEF_CRATES, FLAG_WEYARD_KEGARE_XIAN_RELIEF, 0 },
     { TRIGGER_TALK, ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(Xian_TalkToReliefWorker) },
+    { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, IF_FLAG_SET(FLAG_WEYARD_SARAH_ESCORT_SHARED), EVENT(Xian_TalkRoadWatch) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianThisIsXianTravelersAreWelcome) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_YOUNG_WARRIORS, FLAG_XIAN_HEARD_HSU_TRAPPED, EVENT(Xian_AskAboutYoungWarriors) },
     { TRIGGER_TALK, ACTOR_MAN_ON_KINU, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(Xian_TalkToReliefSilkWorker) },

@@ -72,6 +72,12 @@
       "kind": "diagnostic",
       "status": "failed",
       "evidence": "final-maze-circuits-bypass/report.json: unexpected scene 510 at step 18; earlier two failures retained."
+    },
+    {
+      "test": "Pass451 Harmel chapel approach exact single-cell repair, both bridges, chapel roundtrip and interior aisle travel",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass451 final-harmel-* reports; pre-fix blocked native probe retained; not full collision sweep."
     }
   ],
   "visual_findings": [
@@ -99,6 +105,11 @@
       "finding": "Pass450 candidate flat; north bypass unintended Harmel transition, full route not accepted. Investigate actual grid behavior before further enlargement.",
       "status": "open",
       "evidence": "maze-candidate.png; final-maze-circuits-bypass/report.json"
+    },
+    {
+      "finding": "User reports Harmel collision issues; exact stair cell (6,7) corrected and native tested, broader report unresolved. Separate Maze unintended Harmel transition still open.",
+      "status": "open",
+      "evidence": "Pass451 Harmel collision source overlays and before/after native reports."
     }
   ],
   "map_inventory": [
