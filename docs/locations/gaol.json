@@ -36,6 +36,18 @@
    "kind": "diagnostic",
    "status": "passed",
    "evidence": "pass385-evidence/gaol-report-decline-explicit-retry/report.json; 19 steps, exact final ROM, report flag clear and stayed in depot"
+  },
+  {
+   "test": "Pass456 gaol-report-decline-explicit",
+   "kind": "diagnostic",
+   "status": "failed",
+   "evidence": "Ashfall-Pass456-Evidence.zip gaol-report-decline-explicit/report.json: leader facing 53248 != 49152 (recorded by the Pass 456 tracker audit)"
+  },
+  {
+   "test": "Pass456 revised-gaol-report-decline-explicit",
+   "kind": "diagnostic",
+   "status": "failed",
+   "evidence": "Ashfall-Pass456-Evidence.zip revised-gaol-report-decline-explicit/report.json: dialogue still open after max presses (recorded by the Pass 456 tracker audit)"
   }
  ],
  "visual_findings": [

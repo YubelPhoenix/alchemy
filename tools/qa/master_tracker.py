@@ -2,7 +2,8 @@
 """Validate permanent coverage and list overdue or unconfirmed work. Never upgrades acceptance.
 
     master_tracker.py [--against REV] [--release] [--github]
-    master_tracker.py checkpoint [--against REV] [--evidence DIR ...] [--out DIR]
+    master_tracker.py checkpoint [--against REV] [--evidence DIR ...] [--out DIR] [--require-clean]
+    master_tracker.py roadmap [--evidence DIR ...] [--limit N]
 
 ERROR lines are release-blocking (a broken tracker, a lost assignment or
 requirement, an acceptance that is not supported or that regressed); WARN
@@ -10,6 +11,19 @@ lines are work-in-progress signals that never fail a development build.
 --release turns every open assignment into an error. --against compares
 with the tracker, worklist and continuity review at a git revision (the
 previous checkpoint; default the last earlier commit that changed the tracker).
+
+Neglect detection (Pass 456 audit). One date cannot say three things, so each row's
+`audit` block keeps them apart: last_implementation_pass (source or content changed
+for this assignment), last_evidence_pass (latest native or host test of it, reruns
+included) and last_text_pass (dialogue-only revisions). Staleness is judged on the
+implementation date; a row worked only by retests or text edits is reported as such.
+The pass log is reconciled against the rows: missing pass numbers, a logged
+substantive pass newer than the row's date, and rows that never appear in the log
+are all warned, unless the row's audit records why. Native runner failures (report.json
+ok/status/error and the runner's exit code, read by native_results.py) are attributed
+to rows and must stay listed in audit.open_native_failures until a passing rerun on a
+later build is recorded; an empty "failed tests" section never means "no failures"
+unless native evidence was actually given.
 """
 import argparse
 import json
@@ -49,6 +63,143 @@ def audit(data):
             if last is None: warnings.append(f'{ident}: last substantive pass unknown; inspect history')
             elif current-last>=data['policy']['stale_after_passes']: warnings.append(f'{ident}: {current-last} passes since last known work')
     return errors,warnings
+
+CLASSES = {'complete', 'experimentally_verified', 'partial', 'implemented_unverified', 'not_started',
+           'requires_historical_reconciliation'}
+SUPPLEMENTARY = 'Maritime (supplementary)'
+# Run names that do not contain their row id.
+RUN_ALIASES = {'nyunpa': 'fuchin', 'kolima': 'tret', 'crossbone': 'rift', 'harmel': 'rift', 'umbral': 'rift',
+               'maze': 'rift', 'tolbi-docks': 'tolbi', 'veylan': 'maritime-e3', 'xian': 'kegare', 'suhalla': 'gondowan'}
+
+
+def run_owner(name, ids):
+    """The tracker row a native run belongs to, from its name; None when unclear."""
+    base = name.split('/')[-1].lower()
+    base = re.sub(r'^(revised|final|retry|v\d+)-', '', base)
+    hits = [i for i in sorted(ids, key=len, reverse=True) if re.search(rf'(^|-){re.escape(i)}(-|$)', base)]
+    if hits:
+        return hits[0]
+    for alias, ident in RUN_ALIASES.items():
+        if alias in base and ident in ids:
+            return ident
+    return None
+
+
+def neglect_audit(data):
+    """Audit blocks, date reconciliation against the pass log, and unresolved native failures."""
+    errors, warnings = [], []
+    cur = data['checkpoint']
+    log = data.get('passes', [])
+    logged = {p['pass'] for p in log}
+    reconciled = {g['pass'] for g in data.get('pass_log_gaps', [])}
+    if log:
+        missing = [n for n in range(min(logged), cur + 1) if n not in logged and n not in reconciled]
+        if missing:
+            warnings.append(f'pass log has no record for passes {compress(missing)}; record them or explain in pass_log_gaps')
+    last_logged = {}
+    for p in log:
+        if p.get('substantive', True):
+            for i in p['entries']:
+                last_logged[i] = max(last_logged.get(i, 0), p['pass'])
+    for row in data['entries']:
+        ident, a = row['id'], row.get('audit')
+        if row['group'] == SUPPLEMENTARY and not row.get('workstream'):
+            errors.append(f'{ident}: supplementary row needs a workstream')
+        if not a:
+            warnings.append(f'{ident}: no audit block (classification and separate dates); see docs/ashfall-tracker-policy.md')
+            continue
+        if a.get('classification') not in CLASSES:
+            errors.append(f'{ident}: audit classification must be one of {sorted(CLASSES)}')
+        if a.get('classification') == 'complete' and row['status'] != 'accepted':
+            errors.append(f'{ident}: audit says complete but the row is not accepted with natural evidence')
+        for key in ('last_implementation_pass', 'last_evidence_pass', 'last_text_pass'):
+            v = a.get(key)
+            if v is not None and (not isinstance(v, int) or v < 1 or v > cur):
+                errors.append(f'{ident}: audit {key} invalid')
+        impl, known = a.get('last_implementation_pass'), row['last_known_pass']
+        if impl != known and not a.get('date_finding'):
+            warnings.append(f'{ident}: last_known_pass {known} disagrees with audited implementation pass {impl}')
+        # audit() already warns on last_known_pass; add only what the separate dates change.
+        if row['status'] == 'open' and impl != known:
+            if impl is None:
+                warnings.append(f'{ident}: no implementation pass established; historical reconciliation required')
+            elif cur - impl >= data['policy']['stale_after_passes']:
+                ev = a.get('last_evidence_pass')
+                extra = f'; only tests since (last evidence pass {ev})' if ev and ev > impl else ''
+                warnings.append(f'{ident}: {cur - impl} passes since last implementation (tracker date {known}){extra}')
+        lg = last_logged.get(ident)
+        if lg and isinstance(impl, int) and lg > impl and not a.get('date_finding'):
+            warnings.append(f'{ident}: pass log records substantive work in {lg}, after the audited implementation pass {impl}')
+        if row['status'] == 'open' and ident not in last_logged and not a.get('date_finding'):
+            warnings.append(f'{ident}: never appears as substantive work in the pass log')
+        for f in a.get('open_native_failures', []):
+            warnings.append(f'{ident}: unresolved native failure from pass {f.get("pass")}: {f.get("run")}: {f.get("error", "")[:90]}')
+    return errors, warnings
+
+
+def compress(nums):
+    out, start = [], None
+    for n in sorted(nums) + [None]:
+        if start is None:
+            start = prev = n
+        elif n is not None and n == prev + 1:
+            prev = n
+        else:
+            out.append(str(start) if start == prev else f'{start}-{prev}')
+            start = prev = n
+    return ', '.join(out)
+
+
+def native_attribution(data, evidence_dirs):
+    """Native runs from the evidence given, attributed to rows: (runs, by_row, unattributed)."""
+    import native_results
+    runs, legacy = native_results.collect(evidence_dirs) if evidence_dirs else ({}, [])
+    ids = {r['id'] for r in data['entries']}
+    by_row, unattributed = {}, []
+    for name, run in sorted(runs.items()):
+        owner = run_owner(name, ids)
+        (by_row.setdefault(owner, []) if owner else unattributed).append(run)
+    return runs, legacy, by_row, unattributed
+
+
+SEVERITY = {'failed_gate': 40, 'native_failure': 30, 'no_implementation': 25, 'mandatory': 15, 'no_native': 10}
+
+
+def roadmap(data, evidence_dirs=()):
+    """Open rows ranked by severity, then dependencies (rows other rows wait on first), then age."""
+    cur = data['checkpoint']
+    _, _, by_row, _ = native_attribution(data, list(evidence_dirs))
+    blocks = Counter(d for r in data['entries'] for d in r.get('audit', {}).get('blocked_by', []))
+    ranked = []
+    for row in data['entries']:
+        if row['status'] == 'accepted':
+            continue
+        a = row.get('audit', {})
+        impl = a.get('last_implementation_pass')
+        reasons, score = [], 0
+        if any(i.get('status') == 'failed' for i in row.get('quality_gate', {}).values()):
+            score += SEVERITY['failed_gate']; reasons.append('failed quality gate')
+        fails = a.get('open_native_failures', []) + [dict(run=r['name']) for r in by_row.get(row['id'], []) if r['outcome'] == 'failed']
+        if fails:
+            score += SEVERITY['native_failure']; reasons.append(f'{len(fails)} native failure(s)')
+        if impl is None:
+            score += SEVERITY['no_implementation']; reasons.append('no established implementation pass')
+        if workstream(row) == 'mandatory_campaign':
+            score += SEVERITY['mandatory']; reasons.append('mandatory campaign')
+        if LEVEL_RANK.index(row['evidence_level']) < LEVEL_RANK.index('diagnostic'):
+            score += SEVERITY['no_native']; reasons.append(f'evidence only {row["evidence_level"]}')
+        if blocks[row['id']]:
+            score += 5 * blocks[row['id']]; reasons.append(f'blocks {blocks[row["id"]]} other row(s)')
+        if a.get('blocked_by'):
+            score -= 30; reasons.append('waits on ' + ', '.join(a['blocked_by']))
+        age = cur - impl if isinstance(impl, int) else cur - 359
+        score += min(age, 100) // 5
+        reasons.append(f'{age} passes since implementation' if isinstance(impl, int) else 'age unknown')
+        ranked.append(dict(id=row['id'], workstream=workstream(row), score=score, reasons=reasons,
+                           blocked_by=a.get('blocked_by', []), next=a.get('next_step') or row['next']))
+    ranked.sort(key=lambda r: (-r['score'], r['id']))
+    return ranked
+
 
 # The six permanent workstreams, from each row's group (a row may name its own).
 GROUP_WORKSTREAM = {
@@ -152,7 +303,7 @@ def evidence_audit(data, release):
         gate = row.get('quality_gate', {})
         if gate.get('native_verification', {}).get('status') == 'accepted' and row['evidence_level'] != 'natural':
             errors.append(f'{row["id"]}: native verification accepted without natural evidence')
-        if row['status'] == 'open' and row['group'] in {'Settlements', 'Dungeons', 'Mandatory campaign'} \
+        if row['status'] == 'open' and row['group'] in {'Settlements', 'Dungeons', 'Mandatory campaign', SUPPLEMENTARY} \
                 and LEVEL_RANK.index(row['evidence_level']) < LEVEL_RANK.index('diagnostic'):
             warnings.append(f'{row["id"]}: no native gameplay evidence yet ({row["evidence_level"]})')
         if release and row['status'] != 'accepted':
@@ -183,7 +334,8 @@ def manifest_audit(data):
 def full_audit(data, rev=None, release=False):
     errors, warnings = audit(data)
     e, w = manifest_audit(data); errors += e; warnings += w
-    for e, w in (rotation_audit(data), evidence_audit(data, release), history_audit(data, rev) if rev else ([], [])):
+    for e, w in (neglect_audit(data), rotation_audit(data), evidence_audit(data, release),
+                 history_audit(data, rev) if rev else ([], [])):
         errors += e; warnings += w
     return errors, warnings
 
@@ -195,17 +347,29 @@ def checkpoint(data, rev, evidence_dirs, out):
     rows = data['entries']; cur = data['checkpoint']
     open_rows = [r for r in rows if r['status'] != 'accepted']
     alloc = Counter(workstream(r) for r in open_rows)
-    tests = []
-    for d in evidence_dirs:
-        for f in sorted(Path(d).rglob('summary.txt')) + sorted(Path(d).rglob('verdict.md')):
-            tests.append(dict(file=str(f), failed=[l for l in f.read_text().splitlines()
-                                                    if re.search(r'exit [1-9]|\bFAIL\b|failed', l)]))
+    # Native runner reports and exit codes, plus the older summary.txt/verdict.md lines.
+    import native_results
+    runs, legacy, by_row, unattributed = native_attribution(data, evidence_dirs)
+    native = native_results.summary(runs, legacy)
+    tests = legacy
+    native_failed = [dict(run=n, row=run_owner(n, {r['id'] for r in rows}), detail=native_results.describe(runs[n]))
+                     for n in native['failed']]
+    native_incomplete = [dict(run=n, detail=native_results.describe(runs[n])) for n in native['incomplete']]
+    dirty = [l for l in (git('status', '--porcelain', '--untracked-files=no') or '').splitlines() if l.strip()]
+    tracker_committed = subprocess.run(['git', '-C', str(ROOT), 'diff', '--quiet', 'HEAD', '--',
+                                        'docs/ashfall-master-tracker.json']).returncode == 0
     blockers = [dict(id=r['id'], gate=g, evidence=i['evidence']) for r in rows
                 for g, i in r.get('quality_gate', {}).items() if i.get('status') == 'failed']
     stale = sorted(open_rows, key=lambda r: (r['last_known_pass'] is not None, r['last_known_pass'] or 0))
     deficit = sorted(data['policy']['allocation'], key=lambda w: -data['policy']['allocation'][w])
     record = dict(
         commit=head, tree=tree, pass_=cur, compared_with=rev,
+        worktree=dict(clean=not dirty, tracker_committed=tracker_committed, uncommitted=dirty[:50],
+                      note='commit and tree describe HEAD; with uncommitted changes this checkpoint describes the '
+                           'working tree on top of HEAD and must be regenerated after committing' if dirty else ''),
+        native=dict(evidence_given=bool(evidence_dirs), runs=native['total'], passed=native['passed'],
+                    failed=native_failed, incomplete=native_incomplete, natural_passes=native['natural_passes'],
+                    unattributed=[r['name'] for r in unattributed]),
         audit=dict(errors=errors, warnings=warnings),
         outstanding=[dict(id=r['id'], workstream=workstream(r), last_substantive_pass=r['last_known_pass'],
                           evidence=r['evidence_level'], known=r['known'], next=r['next']) for r in open_rows],
@@ -222,6 +386,9 @@ def checkpoint(data, rev, evidence_dirs, out):
     out.mkdir(parents=True, exist_ok=True)
     (out / 'checkpoint.json').write_text(json.dumps(record, indent=1) + '\n')
     md = [f'# Ashfall checkpoint, pass {cur}', '', f'- commit `{head}`, tree `{tree}`, compared with `{rev}`',
+          *([f'- **UNCOMMITTED**: {len(dirty)} tracked files differ from HEAD (tracker committed: {tracker_committed}); '
+             'this describes the working tree on top of that commit. Regenerate after committing.'] if dirty else
+            ['- working tree clean: commit and tree are exactly what this checkpoint describes']),
           f'- tracker: {len(rows)} assignments, {len(open_rows)} open; {len(errors)} errors, {len(warnings)} warnings', '',
           '## Release-blocking errors', *([f'- {e}' for e in errors] or ['- none']), '',
           '## Open assignments by workstream (target share)']
@@ -229,8 +396,7 @@ def checkpoint(data, rev, evidence_dirs, out):
         md.append(f'- {w} ({t}%): {", ".join(r["id"] for r in open_rows if workstream(r) == w)}')
     md += ['', '## Next actions (least recently worked first)', *[f'- **{a["id"]}** ({a["workstream"]}): {a["next"]}'
                                                                   for a in record['next_actions']],
-           '', '## Failed tests in the evidence given', *([f'- {t["file"]}: {"; ".join(t["failed"])}' for t in tests if t['failed']]
-                                                           or ['- none given or none failed']),
+           '', '## Failed tests in the evidence given', *failed_lines(record, tests),
            '', '## Blockers (failed quality gates)', *([f'- {b["id"]} {b["gate"]}: {b["evidence"]}' for b in blockers] or ['- none recorded']),
            '', '## Warnings', *[f'- {w}' for w in warnings],
            '', '## Permanent and historical requirements',
@@ -241,9 +407,26 @@ def checkpoint(data, rev, evidence_dirs, out):
     return errors
 
 
+def failed_lines(record, tests):
+    n = record['native']
+    if not n['evidence_given']:
+        return ['- **no evidence directory was given to this checkpoint**: failures are UNKNOWN, not absent. '
+                'Pass --evidence with the pass\'s native evidence.']
+    lines = [f'- native runs: {n["runs"]} ({n["passed"]} passed, {len(n["failed"])} failed, {len(n["incomplete"])} '
+             f'without a complete pass record, {len(n["natural_passes"])} natural); all others diagnostic only']
+    lines += [f'- FAILED {f["run"]} ({f["row"] or "no tracker row"}): {f["detail"]}' for f in n['failed']]
+    lines += [f'- incomplete {f["run"]}: {f["detail"]}' for f in n['incomplete']]
+    lines += [f'- {t["file"]}: {"; ".join(t["failed"])}' for t in tests if t['failed']]
+    if not n['runs'] and not tests:
+        lines.append('- the evidence given held no native report, exit code, summary.txt or verdict.md: failures UNKNOWN')
+    return lines
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument('command', nargs='?', default='audit', choices=['audit', 'checkpoint'])
+    p.add_argument('command', nargs='?', default='audit', choices=['audit', 'checkpoint', 'roadmap'])
+    p.add_argument('--require-clean', action='store_true', help='checkpoint: refuse uncommitted tracked changes')
+    p.add_argument('--limit', type=int, default=20)
     p.add_argument('--path', type=Path, default=ROOT / 'docs/ashfall-master-tracker.json')
     p.add_argument('--against', default=None, help='git revision of the previous checkpoint')
     p.add_argument('--release', action='store_true')
@@ -253,7 +436,16 @@ def main(argv=None):
     args = p.parse_args(argv)
     data = json.loads(args.path.read_text())
     rev = args.against or default_rev()
+    if args.command == 'roadmap':
+        for i, r in enumerate(roadmap(data, args.evidence)[:args.limit], 1):
+            print(f'{i:2}. {r["id"]} ({r["workstream"]}, score {r["score"]}): {"; ".join(r["reasons"])}'
+                  + (f' [after: {", ".join(r["blocked_by"])}]' if r['blocked_by'] else ''))
+            print(f'    next: {r["next"][:200]}')
+        return 0
     if args.command == 'checkpoint':
+        if args.require_clean and (git('status', '--porcelain', '--untracked-files=no') or '').strip():
+            print('refusing: tracked files differ from HEAD; commit first so the checkpoint names the exact commit')
+            return 1
         errors = checkpoint(data, rev, args.evidence, args.out)
         print(f'wrote {args.out}/CHECKPOINT.md and checkpoint.json; {len(errors)} errors')
         return bool(errors)

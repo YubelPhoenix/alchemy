@@ -1,0 +1,199 @@
+{
+  "about": "Authoritative record of what must not silently disappear or change. pass_gate.py checks every anchor every pass and reports any removal, rewording or contradiction for HUMAN REVIEW; it never rewrites canon. Narrative wording lives in docs/ashfall-current-canon.md; this file only points at it. Change an entry only with the author's approval, recorded in approved_change.",
+  "canon_document": "docs/ashfall-current-canon.md",
+  "original_characters": [
+    {
+      "id": "aja",
+      "name": "Aja",
+      "tracker": "aja",
+      "canon_heading": null,
+      "canon_gap": "Not described in docs/ashfall-current-canon.md section 2; needs an author-approved entry (Pass 456 audit).",
+      "protected": [
+        "Majesty of Ruin V21 battle theme (approved)"
+      ]
+    },
+    {
+      "id": "ash-jenna",
+      "name": "Ash Jenna",
+      "tracker": "ash-jenna",
+      "canon_heading": "### Ash Jenna",
+      "protected": [
+        "stays in Vale (author decision)"
+      ]
+    },
+    {
+      "id": "mystery",
+      "name": "???",
+      "tracker": "mystery",
+      "canon_heading": "### ???",
+      "protected": [
+        "tools/dark_story/approved_mystery_prebattle.txt",
+        "tools/dark_story/phase118_mystery_leader.tsv",
+        "solo encounter at the western approach outside Venus Lighthouse",
+        "identity never revealed"
+      ]
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "tracker": "heart",
+      "canon_heading": "### Heart",
+      "protected": [
+        "tools/dark_story/phase38_heart.tsv",
+        "hatred concerns Matthew, not Isaac"
+      ]
+    },
+    {
+      "id": "kegare",
+      "name": "Kegare",
+      "tracker": "kegare",
+      "canon_heading": "### Kegare",
+      "protected": [
+        "tools/dark_story/phase33_kegare.tsv"
+      ]
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "tracker": "sarah",
+      "canon_heading": "### Sarah",
+      "protected": [
+        "tools/dark_story/phase80_sarah.tsv",
+        "family relationship never asserted"
+      ]
+    }
+  ],
+  "separate_assignments": [
+    {
+      "id": "wraith",
+      "name": "Vengeful Wraith",
+      "tracker": "wraith",
+      "canon_heading": "### Vengeful Wraith",
+      "protected": [
+        "tools/dark_story/phase_karis.tsv",
+        "final revelation \"Dad...\"",
+        "separate from the six lead arcs"
+      ]
+    }
+  ],
+  "sequel_continuity": "All six original character arcs stay open for The Lost Age; ending row must not resolve them (tracker: ending).",
+  "locations": "Every tracker row in groups Settlements and Dungeons has a manifest docs/locations/<id>.json (checked).",
+  "geography": [
+    {
+      "id": "varethia",
+      "name": "Varethia",
+      "status": "experimental continent (established; not an unimplemented concept: tracker policy, Pass 456)",
+      "source": [
+        "games/tbs/include/ashfall_extended_world.h",
+        "games/tbs/include/ashfall_naval_pilot.h",
+        "tools/ashfall_devkit/runner/naval_extended_ports.py",
+        "games/tbs/src/map/fab_port_veylan/map.s"
+      ],
+      "landing": {
+        "water": [
+          7888,
+          3928
+        ],
+        "land": [
+          7912,
+          3928
+        ]
+      },
+      "sites": {
+        "Port Veylan": [
+          7928,
+          3940
+        ],
+        "Caer Vareth": [
+          9372,
+          4820
+        ],
+        "Eldermere": [
+          9156,
+          3520
+        ],
+        "The Hollow Crown": [
+          8192,
+          5132
+        ],
+        "Dunrath Citadel": [
+          8744,
+          4256
+        ],
+        "The Sepulcher of Kings": [
+          8508,
+          3632
+        ]
+      },
+      "notes": "Coordinates from the Pass 425 survey. Sites other than Port Veylan are provisional icons; names Dunrath and Sareth are provisional (Pass 455). Never hijack the ending-related Lalivero wharf."
+    },
+    {
+      "id": "namaris",
+      "name": "Namaris",
+      "status": "experimental continent (established)",
+      "source": [
+        "games/tbs/include/ashfall_extended_world.h",
+        "tools/ashfall_devkit/runner/naval_extended_ports.py"
+      ],
+      "landing": {
+        "water": [
+          10068,
+          9868
+        ],
+        "land": [
+          10068,
+          9892
+        ]
+      },
+      "sites": {
+        "Sareth": [
+          10084,
+          9908
+        ],
+        "Temple of Aion": [
+          11524,
+          11612
+        ],
+        "The Erebian Depths": [
+          10184,
+          11284
+        ],
+        "Sanctum of the First Silence": [
+          11524,
+          10152
+        ]
+      },
+      "notes": "No dock connected to Lalivero (0/28, Pass 425). Provisional sites, not scenes."
+    }
+  ],
+  "flag_ownership": {
+    "gpt": [
+      "0xb13",
+      "0xcff"
+    ],
+    "claude": [
+      "0xd00",
+      "0xebf"
+    ]
+  },
+  "approved_decisions": [
+    "Heart and ??? battle themes approved; Sovereign retired (tracker: music)",
+    "Ash Jenna stays in Vale; ??? belongs at the Venus Lighthouse exterior; the miner is retired (canon section 6)",
+    "Umbral Rift must represent converging worlds, not a conventional dark dungeon (user direction, Pass 448)",
+    "Aqueduct design rejected by the user (Pass 376); the Pass 372 player-first proposal awaits a decision",
+    "Observatory, Hollow Roots and Forbidden Sanctum are reserved for genuine Claude recovery (handoffs Pass 445-448)",
+    "Every pass: genuine vanilla dialogue replacements recorded separately from additions",
+    "No main merge without explicit authorization"
+  ],
+  "retired_terms": [
+    "Tideglass",
+    "Tide Shard",
+    "shared-tide",
+    "harbor child",
+    "sentient blade",
+    "phantom Ivan",
+    "trapped miner",
+    "Bloom"
+  ],
+  "retired_terms_note": "From canon section 4. A new or revised message containing one is flagged for human review, never rewritten automatically; ordinary words like awakening are not retired."
+}

@@ -60,6 +60,18 @@
    "kind": "static",
    "status": "passed",
    "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+  },
+  {
+   "test": "Pass456 aqueduct-regulator-completion",
+   "kind": "diagnostic",
+   "status": "failed",
+   "evidence": "Ashfall-Pass456-Evidence.zip aqueduct-regulator-completion/report.json: item 0xb6 quantity 3 != 0 (recorded by the Pass 456 tracker audit)"
+  },
+  {
+   "test": "Pass456 revised-aqueduct-regulator-party",
+   "kind": "diagnostic",
+   "status": "failed",
+   "evidence": "Ashfall-Pass456-Evidence.zip revised-aqueduct-regulator-party/report.json: walk_to did not reach (312,104) (recorded by the Pass 456 tracker audit)"
   }
  ],
  "visual_findings": [

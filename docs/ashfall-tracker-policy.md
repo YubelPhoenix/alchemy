@@ -33,3 +33,24 @@ Every development pass must make meaningful replacements of existing vanilla dia
 
 ## Continuity and backlog gate (Pass 456, user direction)
 Verify the pinned source, full continuation, canonical decisions, 55 original rows, maritime supplements and applicable location manifests before selecting work. Existing Varethia/Namaris are experimental continents, not unimplemented concepts. Distinguish evidence refresh from substantive source development and do not reset stale dates for reruns alone. User directs completion of the outstanding tracker work before further expansion; prioritize actual closure and historical reconciliation, preserve unresolved requirements and failed evidence, and do not invent replacement content for unrecovered work. No main integration without explicit authorization.
+
+## Development control system (Pass 456 audit, user direction)
+Two commands bracket every pass; both run locally in seconds with git and the standard library (no CI, no network, no artifacts; reports go to the ignored `out/pass-gate/`).
+
+```
+python3 tools/qa/pass_gate.py pre --expect <commit>          # before choosing work: must pass
+# ... develop, commit (tracker included), run native scenarios into an evidence folder ...
+python3 tools/qa/master_tracker.py checkpoint --require-clean --evidence <evidence dirs> --out <checkpoint dir>
+python3 tools/qa/pass_gate.py post --evidence <evidence dirs> --checkpoint <checkpoint dir>/checkpoint.json
+python3 tools/qa/pass_gate.py dashboard                      # all 62 assignments; optional every pass
+```
+
+- Rows keep three dates in their `audit` block: `last_implementation_pass` (source or content for that assignment), `last_evidence_pass` (native or host tests, reruns included) and `last_text_pass` (dialogue only). Staleness uses the implementation date. `last_known_pass` follows the implementation date; a difference needs `date_finding`. Dialogue, documentation, scenarios, tests, the effective catalogue and reruns never advance it (post gate error).
+- Native failures: every failed, interrupted or incomplete run (report.json `ok`/`status`/`error`, the `.exit` code, `native-report-index.json`) is listed in its row's `audit.open_native_failures` until a passing run of the same scenario on a later build is in the evidence. Unattributed runs fail the gate until named (`RUN_ALIASES` in `master_tracker.py`). Runs from patched saves are diagnostic; acceptance, `natural` evidence, an accepted quality gate or the `complete` classification need a natural pass.
+- Classification (`audit.classification`): `complete` (natural acceptance only), `experimentally_verified` (implemented, core loop passes diagnostically), `partial`, `implemented_unverified`, `not_started`, `requires_historical_reconciliation`.
+- Neglect tiers on passes since implementation (unknown history counts as review): 6 warn, 10 escalate, 15 mandatory review, 20 block. While any row is at block without `audit.blocked_by` (a real dependency) or `audit.deferral` (`{"reason", "approved_by"}`), a pass may not advance other rows or add assignments.
+- Dialogue: en.po replacements and additions must equal `docs/ashfall-pass<N>-vanilla-revisions.json`; a replacement counts as genuine vanilla only when the text before the pass equals the official baseline.
+- Canon: `docs/ashfall-canon-registry.json` records the six original characters, the Vengeful Wraith, Varethia and Namaris, flag ownership, approved decisions and retired terms. A removed or changed record fails the gate unless it carries `approved_change`; gaps, missing headings and retired terms in new text are listed for human review and never rewritten.
+- The checkpoint names the exact committed HEAD (or HEAD^ when the only later change is the checkpoint itself), states whether native evidence was given, and never reads an empty failure list as "no failures".
+- Every 5th pass record `{"pass": N, "kind": "balance", "notes": ...}` and every 10th `{"pass": N, "kind": "reconciliation", ...}` in the tracker's `reviews`; at a reconciliation every row's `audit.audited_pass` must be within ten passes.
+- Supplementary rows (`group: "Maritime (supplementary)"`, ids `maritime-e1` to `maritime-e7`) carry their own `workstream` and count in allocation; they are not among the 55 original assignments.

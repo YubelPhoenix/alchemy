@@ -70,6 +70,19 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 435,
+        "last_evidence_pass": 435,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Diagnostic native coverage broad (9 passed, 1 failed retained in manifest); 4 open visual findings; natural arrival untested."
+        ],
+        "open_native_failures": [],
+        "next_step": "Natural arrival route and visual findings review."
       }
     },
     {
@@ -102,6 +115,19 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 438,
+        "last_evidence_pass": 438,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Manifest still has 16 open items incl. 6 gameplay fields; natural route untested."
+        ],
+        "open_native_failures": [],
+        "next_step": "Close manifest gameplay fields from source, then natural route."
       }
     },
     {
@@ -134,6 +160,19 @@
           "status": "review_required",
           "evidence": "Pass396 diagnostic wood native save/reload and reserve separately restarted cartridge passed. Initial diagnostic starts, not continuous campaign; road-packs persistence, full native sweep and natural route outstanding.; Pass425 exact baseline using integrated Claude runner: continuous diagnostic storehouse crate inspections, reserve decision, repeat dialogue, native cartridge save and power-cycle reload passed; no natural arrival/collision acceptance."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 425,
+        "last_evidence_pass": 425,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Closest settlement to acceptance (5 open manifest items: visual and natural only)."
+        ],
+        "open_native_failures": [],
+        "next_step": "Natural arrival and full natural playthrough; resolve 2 visual findings."
       }
     },
     {
@@ -166,6 +205,19 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next. Pass442 9 final native scenarios / 274 steps including Veilrest regression; no natural unlock."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 442,
+        "last_evidence_pass": 442,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "One diagnostic test still pending in manifest."
+        ],
+        "open_native_failures": [],
+        "next_step": "Run the pending diagnostic, then natural route and visual review."
       }
     },
     {
@@ -198,6 +250,19 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 452,
+        "last_evidence_pass": 452,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Manifest 16 open items: gameplay/narrative fields not yet answered from source."
+        ],
+        "open_native_failures": [],
+        "next_step": "Answer manifest fields from source; natural hearing route."
       }
     },
     {
@@ -230,6 +295,19 @@
           "status": "review_required",
           "evidence": "Pass376: earlier blocked route bypassed with legitimate central aisle; one Nut, repeat and save/reload native diagnostic passed. Full location and other branches remain.; Pass382: Two earlier-candidate diagnostic door roundtrips, final 25-step diagnostic from borrowed bucket to delivery/repeat passed. Full quest, rest, persistence and natural route pending. Pass446: Final 12 scenario diagnostics / 193 steps including three vanilla messages, four doorway roundtrips and complete water/rest chain."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 446,
+        "last_evidence_pass": 446,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Two diagnostic tests pending in manifest."
+        ],
+        "open_native_failures": [],
+        "next_step": "Pending diagnostics, natural relief route."
       }
     },
     {
@@ -262,6 +340,19 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next. Pass394 same-ROM segmented diagnostics from copied Altin party; no natural completion. Pass401 96+49 ordinary-input diagnostic-start route including a real cartridge save and return; natural acceptance remains open. Pass402 linked native saves and two passing scenarios, diagnostic origin. Pass445 13 final native diagnostics, 143 steps including four vanilla branch messages; eight preliminary failures retained."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 445,
+        "last_evidence_pass": 445,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "18 diagnostic passes; plate visibility, free-slot retry and arbitrary pillar softlock remain (Pass445)."
+        ],
+        "open_native_failures": [],
+        "next_step": "Plate visibility and softlock checks, natural route."
       }
     },
     {
@@ -294,6 +385,32 @@
           "status": "review_required",
           "evidence": "Pass373 diagnostic register reward and repeat passed, save failed at open message assertion; reload not performed."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 385,
+        "last_evidence_pass": 456,
+        "last_text_pass": 456,
+        "date_finding": "Pass 456 reran diagnostics on revised text only (en.po); no gameplay source change since Pass 385, so the implementation date stays 385.",
+        "blocked_by": [],
+        "findings": [
+          "Two Pass 456 native failures were not reported by the Pass 456 checkpoint (checkpoint defect, fixed in this audit).",
+          "Manifest native_tests lacked the Pass 456 failures; added."
+        ],
+        "open_native_failures": [
+          {
+            "run": "gaol-report-decline-explicit",
+            "error": "expect: leader facing 53248 != 49152",
+            "pass": 456
+          },
+          {
+            "run": "revised-gaol-report-decline-explicit",
+            "error": "dialogue still open after max presses",
+            "pass": 456
+          }
+        ],
+        "next_step": "Fix decline facing/dialogue timing in the scenario or source, then full intake-register-report route and one-slot/full-bag tests."
       }
     },
     {
@@ -326,6 +443,19 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 443,
+        "last_evidence_pass": 444,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Manifest lists 4 failed diagnostic tests (retained)."
+        ],
+        "open_native_failures": [],
+        "next_step": "Re-run the 4 failed diagnostics on current build; natural route."
       }
     },
     {
@@ -358,6 +488,35 @@
           "status": "review_required",
           "evidence": "Corrected continuous diagnostic route passed through return and seven flags and one Vial, then failed save message assertion; actual cartridge save power-cycle reload passed separately. Claude static checker 6 states, zero errors and reviewed 33 warnings. Natural progression and broader native acceptance pending. Pass399 exact retail ROM/ELF (rebuilt byte-identically at 11fe2f6d): refined 80-step puzzle, reward, repeat, return and actual save/reload passed; independent cartridge reload confirmed all seven flags. Earlier save-menu failure retained as history. Natural access, visual acceptance and narrative purpose still open."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 377,
+        "last_evidence_pass": 456,
+        "last_text_pass": null,
+        "date_finding": "Pass 456 added scenarios and runs only; no map or code change since Pass 377. The user rejected the overall design (Pass 376) and no redesign has been accepted.",
+        "blocked_by": [
+          "design-decision:aqueduct"
+        ],
+        "findings": [
+          "79 passes without implementation; the oldest open settlement/dungeon work.",
+          "Two Pass 456 native failures (regulator completion inventory, revised regulator walk) unreported by the checkpoint.",
+          "Pass 456 continuous-party run passed: evidence is recent even though implementation is not."
+        ],
+        "open_native_failures": [
+          {
+            "run": "aqueduct-regulator-completion",
+            "error": "expect: item 0xb6 quantity 3 != 0",
+            "pass": 456
+          },
+          {
+            "run": "revised-aqueduct-regulator-party",
+            "error": "walk_to did not reach (312,104) within 4: (314.7,167.3)",
+            "pass": 456
+          }
+        ],
+        "next_step": "Obtain a decision on the Pass 372 player-first redesign, then implement; do not retest the rejected design again."
       }
     },
     {
@@ -390,6 +549,22 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "requires_historical_reconciliation",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "No implementation recorded; Pass 384 git search found only the manifest. Handoffs Pass 445-448 reserve recovery for Claude.",
+        "blocked_by": [
+          "historical-asset-recovery"
+        ],
+        "findings": [
+          "Recovered requirement: reserved for genuine Claude recovery (handoffs Pass 445-448); untouched since Pass 384."
+        ],
+        "open_native_failures": [],
+        "next_step": "Claude: search archived bundles for the original assets; if none exist, report and ask before any new design."
       }
     },
     {
@@ -422,6 +597,22 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "requires_historical_reconciliation",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "As observatory.",
+        "blocked_by": [
+          "historical-asset-recovery"
+        ],
+        "findings": [
+          "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384."
+        ],
+        "open_native_failures": [],
+        "next_step": "Claude: archived asset recovery, then report."
       }
     },
     {
@@ -454,6 +645,22 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "requires_historical_reconciliation",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "As observatory.",
+        "blocked_by": [
+          "historical-asset-recovery"
+        ],
+        "findings": [
+          "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384."
+        ],
+        "open_native_failures": [],
+        "next_step": "Claude: archived asset recovery, then report."
       }
     },
     {
@@ -464,7 +671,20 @@
       "evidence_level": "diagnostic",
       "known": "Alderwatch departure shortened; recurring political/economic arc; Claude motion on remote main Pass398 battle-motion capture (evidence/dev/pass-398-integration, source 0aeee47c): 38 of 38 checks pass on the diagnostic ROM: Attack approach 17 frames and 0.75 of the way, matching Heart's reference exactly; all seven moving techniques stop short of the target, return to her spot in idle, keep party sprites, show the rear frame only as the back of the strike; Stand Ready stays in place. The earlier frozen-strike result was the capture's input (never answering the damage message), not her motion; her battle code is unchanged. Victory/defeat/retry routing, save/reload, voice and four-member checks remain open.; Pass433: Kalay caravan family reacts to the returned account; independent warning preserved, four states and save/reload native diagnostic. Battle obligations unchanged.; Pass434: exact native formation 392 entry; solo level-one defeat, gate return with 1 HP and both flags clear, ordinary traversal and retry. Overleveled historical four-party victory, 11-message aftermath cleared, departure/control restoration and native save/reload passed. Mia visible at entry only; attack-frame integrity, voice, representative balance and natural access open.; Pass435: native scripted first introduction line selects woman voice 276, screenshot confirms actual speaker; audible and remainder of dialogue, battle motion and representative party balance still open.; Pass440: native fixture victories at levels 7/7 and 7/7/5 each with one KO, levels 21/21/21/26 with only 2 HP lost in attack-only trial; four-party 12 defend rounds (47 commands and one stun skip) then victory. All eight move slots evidenced by native action text/defensive behavior; no natural-access or balance certification. Stats unchanged.; Pass453: after Colosso, the dock merchant retains his existing account and recalls Isaac witnessing Aja only if flag 0xa39 is set. Both native states passed; no new flag or arc resolution.",
       "next": "Verify departure timing; reconcile motion/eyes and verify 8 techniques; continue political arc; Natural witness-to-late return and other campaign encounters remain open.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 453,
+        "last_evidence_pass": 454,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Not described in docs/ashfall-current-canon.md section 2 although one of the six original characters: canon record gap for human review."
+        ],
+        "open_native_failures": [],
+        "next_step": "Representative balance, four-party Mia integrity; canon entry for Aja (human-approved wording)."
+      }
     },
     {
       "id": "ash-jenna",
@@ -474,7 +694,18 @@
       "evidence_level": "diagnostic",
       "known": "Medicine destruction; Gondowan relief affects Suhalla; Pass373: Lalivero callback now acknowledges completed dressing delivery and actual source; no new identity, recruitment, or superboss change; host/build only Pass432: Suhalla resident reacts to actual herb handover after the gate attack; Sheba grievance remains and original Aja/ending priorities preserved. Native before/after and persistence verified.; Pass441: existing Lalivero mandatory wounded-soldier scene acknowledges separately Sarah public notice, Ash warning delivery and witnessed/cleared Altin impersonation testimony. Six native diagnostic paths and all 16 host flag combinations passed. No new route, reward, flags or fight changes; natural progression open.",
       "next": "Native gate medicine and all relief combinations, actual Lalivero scene, portrait/voice; further consequential scenes; preserve Vale superboss",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 441,
+        "last_evidence_pass": 441,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Next consequential scene; native callbacks."
+      }
     },
     {
       "id": "kegare",
@@ -484,7 +715,18 @@
       "evidence_level": "diagnostic",
       "known": "Lalivero encounter confirmed in active source; Pass 356 aftermath; Pass375: Two conditional post-battle messages acknowledge Altin medicine restitution if Lalivero trust encounter was not witnessed; original trust branch retained; four flag combinations host-tested. Pass432: Altin witness consequence responds to cleared shop testimony, not a change to Kegare or the confrontation; native pre/post/late and persistence verified.; Pass441: existing Lalivero mandatory wounded-soldier scene acknowledges separately Sarah public notice, Ash warning delivery and witnessed/cleared Altin impersonation testimony. Six native diagnostic paths and all 16 host flag combinations passed. No new route, reward, flags or fight changes; natural progression open.; Pass444: Xian relief worker recognizes the two existing manifest decisions, retaining the undecided fallback and unchanged Mind Read; native three-state and late anonymous diagnostics pass. No new flags or identity disclosure.",
       "next": "Native aftermath branches, Mia arc, exact portrait/voice, consequential new scenes; do not resolve sequel arc.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 444,
+        "last_evidence_pass": 444,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Remaining Mia continuity checks."
+      }
     },
     {
       "id": "sarah",
@@ -494,17 +736,43 @@
       "evidence_level": "diagnostic",
       "known": "Mogall report in Kalay/Tolbi/Lalivero; separate dock investigation retained; Pass380: existing Lamakan upper-trace exchange now available at Tolbi before list followup or spar, using shared flag across Kalay/Tolbi. Eight host flag combinations tested; diagnostic native Tolbi encounter set shared flag with spar unset. No new dialogue or later Lalivero playthrough claim.; Pass383: conditional rescued traveler report appended to existing shared relay (source/host only); no substantial character-arc acceptance.; Pass431 adds once-only anonymous Gaol report relay at existing Lalivero encounter, with no identity disclosure or forced spar. Native diagnostic relay, refusal, native save/reload and repeat talk passed; withheld-report control passed.; Pass441: existing Lalivero mandatory wounded-soldier scene acknowledges separately Sarah public notice, Ash warning delivery and witnessed/cleared Altin impersonation testimony. Six native diagnostic paths and all 16 host flag combinations passed. No new route, reward, flags or fight changes; natural progression open.; Pass448: Kalay responds to actual Mogall escort completion via independent once flag; native seeded callback with original Mogall report still independent.; Pass451: Xian road watch follows Sarah's Kalay Mogall rescue lead, later one-time Lalivero relay; six new messages and two allocated flags. Native first, late, control and later relay diagnostics pass; no natural full relay.",
       "next": "Verify natural independent leads, Sheba concern, existing sparring and consequences, full Tolbi-to-Lalivero followup, rescued-traveler report and archive relay natural sequence.; Native no-escort and repeated callback controls, natural escort-to-Kalay relay and Sarah independent initiative; preserve existing art/canon.; Test full natural Kalay-to-Xian-to-Lalivero report acquisition, repeat relay and native save/reload; continue independent playable encounters.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 451,
+        "last_evidence_pass": 451,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Natural relay route, repeat/negative branches."
+      }
     },
     {
       "id": "heart",
       "group": "Characters",
       "name": "??? Heart",
-      "last_known_pass": 436,
+      "last_known_pass": 449,
       "evidence_level": "diagnostic",
       "known": "Protected dialogue baseline; Matthew motive; commander relationship; Pass384: field evidence callback in Suhalla requires witnessed private return and actual comparison; no disclosure of private visit to commander, no motive or protected dialogue changes. Exact-source host branch tests passed.; Pass392: Suhalla campaign row 169 now has its own ordered four-pair attack cycle; single-target attacks/debuffs prefer Isaac when eligible. Protected superboss/Rift variants untouched. Native four-party diagnostic field entry and segmented first two enemy actions confirmed Heartrender lowered Isaac attack by 44 and Dark Blessing followed. Not a complete battle or natural route.; Pass433: independent written report tunnel and palace delivery diagnostic controls pass with Heart return unset; protected canon unchanged. No new encounter acceptance.; Pass436: additive one-time Heart/Iodem roadside contact during the original Sheba-search sequence; choice to warn checkpoint, both branches native diagnostic pass and affirmative save/reload; original optional duel unchanged in source, not retested this pass.; Pass449 native both-trace/one-trace throne callback and restored existing dark mugshot during Heart speech; preserve hidden face and silhouette. No new character narrative or battle this pass.; Pass453 native diagnostic re-entry formation393/enemy177 and two nine-track song13 wraps pass; no combat commands, victory/defeat or substantive date reset.; Pass454: actual formation393 battle with injured levels21/21/21/26 fixture, ordinary basic attack inputs, defeat at restart scene88 entrance5, flags0xa00/0xa01 clear, 45 sampled enemy action states. No victory, optimized party balance, or combat source change.",
       "next": "New compatible scenes, campaign variant progression, music and choreography verification; Verify native callbacks, campaign fight and aftermath, further consequential scenes, music and choreography.; Verify remaining move cycle, PP/seal retries, Isaac down/absent, realistic level/gear and actual victory/defeat/aftermath; no new narrative milestone claimed.; Verify remaining throne lines and post-battle portraits, other campaign portraits and voice; continue substantive character encounters.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 449,
+        "last_evidence_pass": 454,
+        "last_text_pass": null,
+        "date_finding": "last_known_pass 436 counts only character narrative; Pass 449 restored the original Heart mugshot in source (commit a51e57000c), Passes 453-454 are native traces only.",
+        "blocked_by": [],
+        "findings": [
+          "Pass log records heart in 449; date corrected 436 -> 449 with commit evidence.",
+          "No victory with a balanced party; audible music unverified."
+        ],
+        "open_native_failures": [],
+        "next_step": "Balanced-party victory and aftermath; audible mix."
+      }
     },
     {
       "id": "mystery",
@@ -514,7 +782,19 @@
       "evidence_level": "diagnostic",
       "known": "Female concealed identity; future knowledge and control of Heart; Pass384: player can disclose or withhold neutral comparative survey findings at Venus; only affirmative choice sets shared flag and enables later Rift callback. Host tests passed; protected exchange and combat unchanged.; Pass404: Venus optional encounter acknowledges both outcomes of the Kalay fragment sketch choice (public copy or original left with guard), without assuming the palace copy was read or revealing identity, origin or objective. Exact-source host branch tests and native compile passed; no new native dialogue test.; Pass437: additive western approach contact during wounded soldier event, choice of telling Vale or refusing, both remembered in existing optional duel. Both branches and prior-duel control passed in native mGBA; affirmative continuous contact, save/power cycle, cleared route walk, optional formation 395 entry passed. No protected dialogue or battle edits; route elsewhere and full natural campaign unverified.; Pass449 both-trace conditional callback native verified; existing mugshot and concealed identity retained. No new narrative source.",
       "next": "Preserve reveal, authority and Rift research; new compatible scenes and music QA; Verify native choice both outcomes, battle and later Rift consequence; continue research storyline without revealing identity. Verify both callback branches on exact ROM, complete duel and subsequent Rift route; earlier survey disclosure verification and music remain.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 437,
+        "last_evidence_pass": 449,
+        "last_text_pass": null,
+        "date_finding": "Pass 449 pass-log entry is a native check of the Pass 448 Throne callback; no ??? source change after 437.",
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Duel and later Rift consequence; natural route."
+      }
     },
     {
       "id": "vale",
@@ -524,7 +804,20 @@
       "evidence_level": "diagnostic",
       "known": "Earlier narrative revisions; Pass391: returning after both broken-fence battles now reopens a stranded-villager rescue, exact-count result gating in source, adult gratitude gear via existing child. Native diagnostic Padded Gloves reward verified quantity 1 to 2 and persistent reward flag. Native return interaction reached, but escape flag test interrupted; no complete prologue-to-adult chain.",
       "next": "Review prologue, family bonds, storm and revised arcs; native check; Natural childhood route and both original choices, actual two single-enemy victories/flight/defeat retry, delayed escape/camera/control, adult reward decline/full/repeat/save/reload, remote flag collision review. Preserve all prior prologue and family-bond requirements.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 391,
+        "last_evidence_pass": 391,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Escape flag test interrupted (Pass391); no prologue-to-adult chain."
+        ],
+        "open_native_failures": [],
+        "next_step": "Complete the interrupted escape test; natural prologue."
+      }
     },
     {
       "id": "sol",
@@ -534,7 +827,21 @@
       "evidence_level": "diagnostic",
       "known": "Elemental Star negotiations checked against actual event and promise; corrected Garet line to friends safety, Felix remains grounded; no Alex/watchers restored.; Pass393: mandatory Menardi duel revised ordered physical/Flare/Defend/Fire pattern and HP/defense, pending + exact victory guard. Native diagnostic field-to-battle-to-exact return (result 1), aftermath closed, done flag set and passage ascent started through same-ROM checkpoints. Goma party not canonical. Pass394 evidence follow-up: recovered completed same-ROM checkpoint report; scene 17 entrance 10, exact result 1, 0x888 and 0x819 set, pending 0xb12 clear; Star Room arrival assertion passed. No natural or canonical-party acceptance.; Pass443: two baseline-identical dialogue replacements, restricted access and hostage coercion; native playback unverified.",
       "next": "Natural scene test, rest of early campaign and Mia/Mercury continuity audit; Verify canonical party balance, loss/flee/retry, native save/reload, natural full Sanctum route.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 393,
+        "last_evidence_pass": 394,
+        "last_text_pass": 443,
+        "date_finding": "Pass 443 changed two dialogue lines only; last gameplay change Pass 393.",
+        "blocked_by": [],
+        "findings": [
+          "Date showed 443 from a dialogue-only revision (superficial reset)."
+        ],
+        "open_native_failures": [],
+        "next_step": "Canonical party balance, loss/flee/retry, natural Sanctum route."
+      }
     },
     {
       "id": "vault",
@@ -544,7 +851,21 @@
       "evidence_level": "diagnostic",
       "known": "Sarah introduction; early campaign; Pass390: optional supply confiscation after Move or re-examining shifted crate, one Smoke Bomb and persistent 0xb0d; leader loses his bomb at battle construction when secured. Rebalanced mandatory three-thief battle with distinct leader/accomplice roles. Native shifted-crate reward and exact inventory passed on final ROM; actual Move and live combat not verified.; Pass400 exact retail ROM/ELF, later rebuilt identically at 11fe2f6d: 11-step Smoke Bomb acquisition/persistence passed, exact one bomb and flag 0xb0d set; retry attempt failed. Actual Move and complete thieves fight still open.; Pass443: baseline-identical welcome dialogue revised to reflect theft crisis; native diagnostic talk screenshot passed.; Pass452: five baseline-identical revisit dialogue replacements; three visually verified in native LogRoomsB; two wandering boy lines pending.",
       "next": "Review Ivan and rumors; verify native progression; Natural Move-to-choice-to-battle route, decline/full/repeat/save/reload, prepared versus unprepared combat and defeat retry; remote flag collision check.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 390,
+        "last_evidence_pass": 452,
+        "last_text_pass": 452,
+        "date_finding": "Passes 443, 450-452 were dialogue replacements; last gameplay change Pass 390. last_known_pass 452 came from dialogue work.",
+        "blocked_by": [],
+        "findings": [
+          "Smoke Bomb retry failed (Pass400) retained; actual Move and thieves fight unverified."
+        ],
+        "open_native_failures": [],
+        "next_step": "Actual Move and complete thieves fight natively."
+      }
     },
     {
       "id": "goma",
@@ -554,7 +875,20 @@
       "evidence_level": "diagnostic",
       "known": "Bridge fight verified by Claude; Pass382: mandatory bridge battle now has explicit prepare/retreat choice; No uses existing safe walkback to (552,312), keeps pending and clears no completion flags. Initial diagnostic dialogue timeout corrected by using end_now before native choice. Final 12-step diagnostic retreat passed; encounter and formation unchanged.; Pass399 historical diagnostic fixture: actual bridge battle defeated exactly three, entrance 97, pending cleared, flag 0xaad set. Retail ROM/ELF rebuilt identically at 11fe2f6d. Natural start and retreat/re-entry still open.; Pass456 native retreat diagnostic passed again; natural re-entry open.",
       "next": "Move sequence, accept/battle/retry and natural progression on merged candidate; verify retreat/re-entry in continuous play.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 382,
+        "last_evidence_pass": 456,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "74 passes without implementation; Pass 456 retreat diagnostic passed again (evidence only)."
+        ],
+        "open_native_failures": [],
+        "next_step": "Natural retreat/re-entry in continuous play."
+      }
     },
     {
       "id": "bilibin",
@@ -564,7 +898,21 @@
       "evidence_level": "diagnostic",
       "known": "Aja/Lady McCoy and Ash Jenna material; ambush assignment; Pass388 native west road step begins existing Ash Jenna confrontation; victory source opens physical cache search, existing testimony and letter report converge on one-time shield/gloves choice; guard diagnostic verified report and shield inventory, repeat/persistence and complete route pending.; Pass389 partial follow-up: witness testimony hands directly to existing letter/gear report if letter held; native diagnostic reached all three report/reward flags but final inventory/control/persistence checks interrupted; baseline shield exact inventory confirmed again before repeat timeout. Not a complete milestone.; Pass400 exact retail ROM/ELF, later rebuilt identically at 11fe2f6d: 12-step witness-to-reward, 23-step shield repeat/save/reload, 11-step gloves choice/save/reload passed. Separate diagnostic starts; full battle-to-cache-to-testimony route remains open.; Pass443: four baseline-identical Kolima/Bilibin dialogue revisions; healer Mind Read and child talk passed natively, riverbank pair unverified.",
       "next": "Complete actual normal-level battle, victory hint, Move/cache discovery, testimony and gear in one route; native decline/retry, both rewards, full bag, repeat talk and save/reload; continue mandatory Bilibin progression, Vale/Vault and McCoy arc. Retain all prior narrative and QA requirements.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 388,
+        "last_evidence_pass": 443,
+        "last_text_pass": 443,
+        "date_finding": "Pass 443 changed four dialogue lines only; last gameplay change Pass 388.",
+        "blocked_by": [],
+        "findings": [
+          "Date showed 443 from a dialogue-only revision."
+        ],
+        "open_native_failures": [],
+        "next_step": "One-route battle, cache, testimony and gear."
+      }
     },
     {
       "id": "tret",
@@ -574,7 +922,21 @@
       "evidence_level": "diagnostic",
       "known": "Exact three defeats with strong party; ordinary attack control lost; Pass399 historical diagnostic starts: weaker party lost; strong party defeated exactly three, entrance 3, 0xabc/0xabf cleared and 0x845 still clear. Retail ROM/ELF rebuilt identically at 11fe2f6d; normal-level balance unresolved.; Kolima bridge agreement native diagnostic passed on exact Pass456 ROM; revised Tret recovery line and bridge question compiled. Root strategy and natural route not tested.",
       "next": "Normal-level strategy/balance and root route; keep curse separate",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 359,
+        "last_evidence_pass": 456,
+        "last_text_pass": 456,
+        "date_finding": "No implementation since Pass 359 (before the pass log began); Pass 399 and 456 are diagnostic only, Pass 456 revised one line.",
+        "blocked_by": [],
+        "findings": [
+          "97 passes without implementation; normal-level balance unresolved."
+        ],
+        "open_native_failures": [],
+        "next_step": "Normal-level strategy and root route."
+      }
     },
     {
       "id": "mercury",
@@ -584,7 +946,20 @@
       "evidence_level": "diagnostic",
       "known": "Water state revisit tested; Mia/Menardi story; Pass381: restore each flagged pipe independently on room resume; preserve the unjoined actor positions and do not mark partial completion. Native diagnostic first-only fixture passed with exact coordinates 672/128, 704/272 and 744/240, completion unset. All eight partial flag combinations passed host restoration tests.; Pass456 native partial pipe-state diagnostic passed again; natural sequence open.",
       "next": "Full natural channel order, wrong pushes, partial save through actual game menu, re-entry and transport still required; review solo prologue and Mia/Menardi continuity.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 381,
+        "last_evidence_pass": 456,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Pass 456 partial pipe-state diagnostic passed again (evidence only)."
+        ],
+        "open_native_failures": [],
+        "next_step": "Full natural channel order, wrong pushes, menu save."
+      }
     },
     {
       "id": "mogall",
@@ -594,7 +969,18 @@
       "evidence_level": "diagnostic",
       "known": "Sarah trail evidence relay; Kegare material; Pass383: fresh-victory stranded traveler, separate cloth record, branch splint/Herb/Ply alternatives, Sarah relay. Final native post-victory diagnostic verified branch examine and rescue completion flags; HP/PP unchanged. Not natural progression. Pass447: treatment now arms a persistent escort, traveler waits at south path; pending record prevents departure, forward exit blocked until escort completes, legacy completed saves unaffected. Native post-victory diagnostics cover splint, combined cloth/escort, exit/reload and legacy departure; Herb/Ply/record ordering host-tested, not natural campaign.",
       "next": "New mandatory progression mechanics, natural route and encounter; verify fresh battle-to-rescue, both medical alternatives, blocked exit/reopening, departure, Sarah relay and save/reload naturally. Pass447: verify fresh Killer Ape-to-escort natural route, Herb/Ply in native, backtracking and Sarah relay; maintain all earlier requirements.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 447,
+        "last_evidence_pass": 447,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Natural escort route."
+      }
     },
     {
       "id": "fuchin",
@@ -604,7 +990,27 @@
       "evidence_level": "diagnostic",
       "known": "One-enemy Ape return corrected and Claude passed; Pass399 historical diagnostic fixture: exact one Ape defeated, entrance 6, 0xa66 clear and 0xa67 set. Retail ROM/ELF rebuilt identically at 11fe2f6d; natural progression unresolved.; Pass456 native Ape decline and strong-party victory (10 steps, +160 coins, exact formation 138 and flags) pass. Nyunpa acceptance failed to reach trial flag; retained. No balance or natural acceptance.",
       "next": "Natural encounter on integrated candidate",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 359,
+        "last_evidence_pass": 456,
+        "last_text_pass": null,
+        "date_finding": "No implementation since Pass 359; Pass 456 Ape decline/victory diagnostics passed, Nyunpa acceptance failed.",
+        "blocked_by": [],
+        "findings": [
+          "97 passes without implementation."
+        ],
+        "open_native_failures": [
+          {
+            "run": "nyunpa-trial-accept",
+            "error": "trial flag 0x891 not reached in 40 presses",
+            "pass": 456
+          }
+        ],
+        "next_step": "Fix or explain the Nyunpa trial flag failure; natural encounter."
+      }
     },
     {
       "id": "altin",
@@ -614,7 +1020,18 @@
       "evidence_level": "diagnostic",
       "known": "Remnants victory; flood guard correct return 96; miner reward implemented; Pass372 detached Claude harness corrected expected victory return from 99 to 96 (source checked, Python compile only; no new native battle); Pass386: clarified Flood Guard affirmative battle prompt and corrected its terminator; added safe Remnants refusal/retry choice and cleared the native generic empty-chest flag in the guarded chest callback. Native final-ROM refusal and separate formation 398 entry verified (two enemies, pending/fight flags set, gem unclaimed); overleveled diagnostic party. Flood Guard native menu observed, battle-to-reward attempt interrupted before result. No balance changes.; Pass403 shared-head field report: exact two defeats, drain flag set and actual return 96, but case was marked failed because of stale 99 expectation. Pass404 corrected that expectation to match the unfrozen route and added a host source-contract check. Exact Pass404 native rerun remains outstanding; no combat/stat change. Pass432: recovered-town witness corrects her judgment after miner testimony, with pre-testimony and late-return talk/Mind Read native controls and native save/reload.",
       "next": "Normal-level combat, reward, flood path and persistence; Complete both Flood Guard paths, actual Remnants victory-to-gem with count 2/entrance 97, medicine/food/merchant native branches, full-bag handling and persistence. Rerun the corrected unfrozen case on exact candidate and retain the prior failed report.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 432,
+        "last_evidence_pass": 432,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Natural route."
+      }
     },
     {
       "id": "lamakan",
@@ -624,7 +1041,21 @@
       "evidence_level": "diagnostic",
       "known": "Reveal evidence and guard; runner missed interaction; Pass379: optional northern clue remains discoverable after first survey is recorded and pending flag cleared; first clue directs player north. Native diagnostic return fixture passed Reveal and recording (0xa98=0, 0xa9a/0xacb/0xacc=1). Initial coordinate assertion failed because step interaction opened the intended dialogue; corrected retry passed. Guard and preview flags unchanged.; Pass426 re-ran optional return-visit upper trace using Claude integrated runner on exact default ROM: Reveal, trace recorded, correct flags, no natural first guard/battle acceptance.",
       "next": "Native first guard battle route and victory, actual first-clue hint, natural arrival/return/save persistence; check later Sarah reporting.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 379,
+        "last_evidence_pass": 426,
+        "last_text_pass": null,
+        "date_finding": "Pass 426 reran the Pass 379 trace with the integrated runner; no source change. last_known_pass 426 came from a rerun.",
+        "blocked_by": [],
+        "findings": [
+          "Date reset by a rerun (426); implementation is 379."
+        ],
+        "open_native_failures": [],
+        "next_step": "First guard and battle natively."
+      }
     },
     {
       "id": "kalay",
@@ -634,7 +1065,18 @@
       "evidence_level": "diagnostic",
       "known": "Cargo records and Sarah relay; Pass372 early worker/Mind Read/sister discovery accepted before ticket purchase, purchase retains clues, report cannot be accepted with missing inventory ticket; host and compiled.; Pass376: Unpaid ticket office offers existing cargo ledger choice before purchase. Diagnostic office fixture with 100 coins passed; evidence flag set, no ticket bought or handed over, coins unchanged. Host test covers eligible/ineligible and decline branches.; Pass404: the independent written collapse report is available after the two physical record/winch prerequisites and prior pair/tunnel survey, without requiring Heart’s private return. Native diagnostic acceptance at the tunnel watch and separate palace delivery/repeat passed, both saved and reloaded with Heart-return flag clear. Earlier ticket and cargo evidence retained.; Pass433: caravan aftermath four branches and combined save/reload pass; warning delivery and independent pre-Heart-return tunnel/palace report cases rerun successfully.",
       "next": "Native decline to ticket purchase, both witness orders, boarding and actual ticket reissue, save/reload; continue mandatory gameplay. Native continuous tunnel-to-palace route from actual record discovery, native decline then retry, plus earlier cargo/boarding obligations remain.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 433,
+        "last_evidence_pass": 433,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Natural route."
+      }
     },
     {
       "id": "tolbi",
@@ -644,7 +1086,26 @@
       "evidence_level": "diagnostic",
       "known": "Two witness rumor resolution tested after Colosso; Pass380: northern Lamakan evidence report available at existing Sarah meeting before any list followup early-return; diagnostic native report verified.; Pass453: six genuine untouched vanilla lookout messages revised and verified in native diagnostic ship-mast states. Existing mandatory crossing logic unchanged.; Pass455: pre-Colosso tourist dialogue native check passed; post-Colosso actor selection is distinct, retained negative and control results.",
       "next": "Pre-Colosso, reverse order, Ash Jenna false lead, Sarah separation, persistence; Natural complete crossing, original character callbacks and mandatory playable changes still open.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 455,
+        "last_evidence_pass": 455,
+        "last_text_pass": 453,
+        "blocked_by": [],
+        "findings": [
+          "Pass 455 seasick failure retained; its retry asserted on the wrong actor."
+        ],
+        "open_native_failures": [
+          {
+            "run": "final-v4/tolbi-docks-seasick",
+            "error": "expect: talk actor None != 10 (retry asserted on the wrong post-Colosso actor; pre-Colosso control passed)",
+            "pass": 455
+          }
+        ],
+        "next_step": "Correct seasick scenario actor selection."
+      }
     },
     {
       "id": "altmiller",
@@ -654,7 +1115,27 @@
       "evidence_level": "diagnostic",
       "known": "Open/closed wall and old-save restore tested; Pass374: activation clue after blue rock, wrong activation feedback, solved state cannot be rotated again. Existing match-reflection-match and wall persistence preserved. Native diagnostic blue interaction reached phase 1; red approach succeeded but dialogue handling timed out, so full puzzle remains unverified. Pass379: wrong initial activation reuses existing retry hint; failed round resets counter immediately; compiled and host tested. Native wrong-initial-rock diagnostic scenario showed the rotation message and returned to phase=0, rounds=0, wall flag clear, dialogue closed. Exact retry hint not separately captured; full puzzle still pending.; Pass456 wrong-initial-rock diagnostic passed on original fixture, earlier timing failure retained; full ordered puzzle unresolved.",
       "next": "Finish full native match/reflection/match, wrong response/reset, solved reinteraction, Babi rescue and save/reload.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 379,
+        "last_evidence_pass": 456,
+        "last_text_pass": null,
+        "date_finding": "Pass 456 diagnostic only; implementation 379.",
+        "blocked_by": [],
+        "findings": [
+          "Full puzzle never verified natively; Pass 456 failure unreported by checkpoint."
+        ],
+        "open_native_failures": [
+          {
+            "run": "altmiller-activation-retry",
+            "error": "dialogue still open after max presses",
+            "pass": 456
+          }
+        ],
+        "next_step": "Resolve dialogue timing in retry scenario; full puzzle natively."
+      }
     },
     {
       "id": "babi",
@@ -664,7 +1145,27 @@
       "evidence_level": "build",
       "known": "Truth Door work; message 09992 foreshadows flash clue in first witness scene, compiled; Pass456 native witness clue/flag passed. Reveal activated in first-door attempt, but switch route missed the opening flag; failed report retained.",
       "next": "Native first-opening dialogue, witness clue, switch and return; continue meaningful mandatory gameplay",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 370,
+        "last_evidence_pass": 456,
+        "last_text_pass": null,
+        "date_finding": "Pass 456 diagnostics only (witness clue passed, first opening failed); implementation 370.",
+        "blocked_by": [],
+        "findings": [
+          "86 passes without implementation; first opening failed natively."
+        ],
+        "open_native_failures": [
+          {
+            "run": "babi-first-opening",
+            "error": "opening flag 0x989 not reached in 30 presses",
+            "pass": 456
+          }
+        ],
+        "next_step": "Fix first-opening switch route; continue mandatory gameplay."
+      }
     },
     {
       "id": "gondowan",
@@ -674,7 +1175,18 @@
       "evidence_level": "diagnostic",
       "known": "Both dispatch routes tested; relief preparation; Pass373: Late southern dispatch can fulfill pending uncollected dressing request, correct courier-specific thanks; exact-source branch tests and compilation passed Pass432: native conditional Suhalla civilian talk and Mind Read after gate medicine donation; natural handover-to-return not tested.; Pass436: native diagnostic original Iodem desert conversation, optional warning decision and later checkpoint callback both outcomes pass; independent seeded checkpoint fixtures, not continuous natural progression. Existing wounded soldier warning arms normally in both cases. First cliff approach failure retained.; Pass454: eight genuine vanilla Suhalla warning/search lines revised; original destination, choice and event code retained. Both native diagnostic sequences finish. Natural route open.",
       "next": "Native both dispatch choices, actual handover and repeat, Ash Jenna medicine scene and persistence; more mandatory gameplay",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 454,
+        "last_evidence_pass": 454,
+        "last_text_pass": 454,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Natural relief route."
+      }
     },
     {
       "id": "lalivero",
@@ -684,7 +1196,18 @@
       "evidence_level": "diagnostic",
       "known": "Kegare fight, Sarah leads and late character callbacks; Pass373: New conditional Ash Jenna dressing consequence, actual source and delivery checked by host tests; compiled; Pass441: existing Lalivero mandatory wounded-soldier scene acknowledges separately Sarah public notice, Ash warning delivery and witnessed/cleared Altin impersonation testimony. Six native diagnostic paths and all 16 host flag combinations passed. No new route, reward, flags or fight changes; natural progression open.",
       "next": "Native speaker/flag order, all relief permutations, substantive scenes, consequence and reveal checks",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 441,
+        "last_evidence_pass": 441,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Natural route."
+      }
     },
     {
       "id": "venus",
@@ -694,7 +1217,18 @@
       "evidence_level": "diagnostic",
       "known": "Both reversible path choices independently passed; Pass381: repeated statue switch keeps first-time cinematic but shortens palette effect and camera movement. Exact map-copy test proves both routes overwrite previous graphics/collision state correctly. Native diagnostic first-to-second-to-first switching passed without leaving room.; Pass404: additive fragment-choice exchange before optional duel; four appended symbolic messages, no existing dialogue, flag, route or battle change. Exact-source host tests and build passed; native callback untested.; Pass437: additive western approach contact during wounded soldier event, choice of telling Vale or refusing, both remembered in existing optional duel. Both branches and prior-duel control passed in native mGBA; affirmative continuous contact, save/power cycle, cleared route walk, optional formation 395 entry passed. No protected dialogue or battle edits; route elsewhere and full natural campaign unverified.",
       "next": "Full route walking, both route exit connections, native save and natural ending still pending. Check both sketch outcomes natively and preserve route and ending tests.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "experimentally_verified",
+        "last_implementation_pass": 437,
+        "last_evidence_pass": 437,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Natural route."
+      }
     },
     {
       "id": "ending",
@@ -704,7 +1238,22 @@
       "evidence_level": "source",
       "known": "Sequel arcs must remain open",
       "next": "Review final dialogue and sequel continuity; no premature resolution",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "not_started",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "Review-only assignment; no implementation expected until campaign rows converge.",
+        "blocked_by": [
+          "continuity",
+          "wraith"
+        ],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Final dialogue and sequel continuity review."
+      }
     },
     {
       "id": "formations",
@@ -714,7 +1263,20 @@
       "evidence_level": "diagnostic",
       "known": "406 formations locally; 404 Dune Sentinel, 405 Ossuary; exact-count restrictions; Pass384 read-only compiled combat export and separate exact-source commander survival/action-count regression; no balance changes or native fights; last substantive pass unchanged. Pass390: Vault formation 29 preserved at three enemies; leader/accomplice stats, targeting, recovery and Sleep weakness retuned; scoped item-formula decoding fix. Compiled combat export and exact-source tests passed, live encounter unverified.; Pass392: campaign Heart ordered direct/area attacks and Isaac-specific target priority; exact-source host tests and compiled export matched, first two enemy moves observed in diagnostic native battle. No stat/formation count changes. Initial more elaborate AI overflowed battle bank by 360 bytes; compact alternative fits with 116 bytes remaining.; Pass393: formation 6 and single Menardi remain, row118 HP145 DEF13 native ordered list. Native segmented diagnostic victory confirmed exact result 1; other rows unchanged.; Pass403 shared-head field suite 7/10: Altin victory count/flag correct but entrance expectation stale; Tret control party defeated; Lamakan battle did not start. Pass404 corrected Altin test expectation only; Tret and Lamakan unchanged and unresolved.",
       "next": "Reconcile main, rerun failures and assess normal-level strategies; Validate Vault at normal levels and inspect actual enemy item actions and inventory in both preparation branches.; Test complete Heart fight and repeat/counterplay; retain original row 101 and 165 behavior. Battle bank margin requires caution for future combat features.; Test Menardi with canonical early party, native defeat/retry and complete move cycle.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 393,
+        "last_evidence_pass": 393,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Battle bank margin limited; live encounters for Vault/Heart unverified."
+        ],
+        "open_native_failures": [],
+        "next_step": "Normal-level live fights."
+      }
     },
     {
       "id": "gear",
@@ -724,7 +1286,18 @@
       "evidence_level": "diagnostic",
       "known": "Spirit Armlet isolated reward; other equipment candidates; Pass373: Gaol vest reward access no longer depends on consumable reward; one-slot host coverage; no stat changes; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: native reload confirmed one Warded Vest and one Vial and both reward flags persisted from Pass373 cartridge save. No equipment stat changes.; Pass380: Survey Silt Boots offered before Psy Crystal; no stat changes, one-slot native test verified priority, separate rewards/legacy claims preserved.; Pass394: Silt Boots isolated item 0x104 Venus resist 10 -> 20, Mercury 10, other properties unchanged; candidate compiled and existing allocation assertion intentionally revised and narrowed to this item. Actual equipped effects unverified.",
       "next": "Audit placement, stat curves and access; verify Gaol one-slot/full-bag natively; new meaningful rewards.; survey full battle-to-reward and persistence. Verify native equip menu/resistance readback and damage difference; preserve prior award and persistence tests.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 394,
+        "last_evidence_pass": 394,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Placement and stat audit; full-bag natively."
+      }
     },
     {
       "id": "abilities",
@@ -734,7 +1307,21 @@
       "evidence_level": "unverified",
       "known": "Claude frameworks exist; acceptance varies",
       "next": "Inspect verified tools; isolated implementation and native effects tests",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "requires_historical_reconciliation",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "Only \"Claude frameworks exist\" is recorded; which frameworks and their state is unknown.",
+        "blocked_by": [],
+        "findings": [
+          "No evidence of what exists."
+        ],
+        "open_native_failures": [],
+        "next_step": "Inventory existing ability frameworks from source before any new work."
+      }
     },
     {
       "id": "architecture",
@@ -744,7 +1331,20 @@
       "evidence_level": "diagnostic",
       "known": "Aqueduct visual corrections, native asset animation and explicit shape row; all original locations subject to 5-category quality gate; Pass374: Parish remaining two houses use distinct furnished native room crops with original light/blend and animation data; both native entrance/exit roundtrips passed.; Pass378: Global graphics scan and review of three original map candidate regions (Alderwatch shop lamp, Survey Excavation boundary, Aqueduct Regulator cascade edge); no confirmed missing object, no automatic edits. 616 candidates and full manual location review still pending. Source-linked manifests retain all 54 map collision results; Mournhollow exterior 69 probable, Veilrest exterior 43, Umbral Beacon 40, Gaol archive 38. Prioritize review, no blind tile changes.; Pass455: actual Crossbone composite installed; isolated Sareth Townforge and Dunrath Dunforge layout candidates statically passed; no new world access.",
       "next": "Review every location against all five quality gates, full collision, visual acceptance and access; no location accepted.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 455,
+        "last_evidence_pass": 455,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "616 graphics candidates and 54-row collision review pending."
+        ],
+        "open_native_failures": [],
+        "next_step": "Manual location review; no blind tile changes."
+      }
     },
     {
       "id": "music",
@@ -754,17 +1354,45 @@
       "evidence_level": "diagnostic",
       "known": "Aja Majesty of Ruin V21; Heart and ??? approved themes; Sovereign retired; Pass440: actual Aja BGM slot 15, linked header, eight active tracks, volume 256; all eight cursors wrapped at observed ticks 3081 and 6153. Native sequencer verification only, not audible mix or waveform verification. No audio source change.; Pass453 native Heart formation 393 sequencer QA: song13, nine active tracks, volume256, 12 PCM, two synchronized cursor wraps. No audible or source acceptance.; Pass454: native song13 on Heart battle, song5 after defeat and song12 after Maze flee; no audible verification or music source change.",
       "next": "Native sequence, start, volume and loop audit; settlement tracks; Heart actual audible mix, restoration on victory/defeat and SFX balance; all other songs remain open.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": null,
+        "last_evidence_pass": 454,
+        "last_text_pass": null,
+        "date_finding": "No audio source change recorded; Passes 440, 453, 454 are sequencer traces (evidence only).",
+        "blocked_by": [],
+        "findings": [
+          "Never had an implementation pass in the tracker."
+        ],
+        "open_native_failures": [],
+        "next_step": "Audible verification and settlement tracks."
+      }
     },
     {
       "id": "sprites",
       "group": "Presentation",
       "name": "Sprites and voices",
-      "last_known_pass": null,
+      "last_known_pass": 449,
       "evidence_level": "diagnostic",
       "known": "Aja 64px native; Kegare exact Mia portrait; Claude eyes/motion on main; Pass440: native four-member samples at six-frame intervals cover multiple Aja techniques and Mia attack sequence; no obvious persistent corruption in reviewed frames, not exhaustive. HD path remains disabled; no sprite change.",
       "next": "Four-member Mia integrity, female voices, animations, portrait review",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 449,
+        "last_evidence_pass": 440,
+        "last_text_pass": null,
+        "date_finding": "Pass 449 restored Heart's original mugshot (portrait source, commit a51e57000c); previously unknown.",
+        "blocked_by": [],
+        "findings": [
+          "Date corrected unknown -> 449."
+        ],
+        "open_native_failures": [],
+        "next_step": "Four-member Mia integrity, female voices."
+      }
     },
     {
       "id": "dialogue",
@@ -774,7 +1402,20 @@
       "evidence_level": "diagnostic",
       "known": "Pass370 Gaol report and Truth Door witness messages compiled; zero covered layout violations; Pass373: Five additive route-specific messages fit covered 27-column/three-row checks; no protected edits; Pass374: nine new messages 12474–12482 for Parish and Altmiller; 1284 covered messages, 1575 pages, max width 27, zero violations; both Parish NPC conversations passed diagnostic checks.; Pass375: 11 additive messages 12483–12493; 1295 covered messages/1586 pages, max width 27, zero violations; native conversation not tested.; Pass378: Full catalogue presentation inventory (12,494 entries; 7,619 measured plain messages). Corrected 14 width-limit messages by line reflow only, preserving exact words, pages, controls and 280 protected messages. 0 remaining measured plain policy-limit findings; 353 advisory messages remain; 1,521 special-control entries and native presentation need contextual review. Catalogue guard 6,321 rows and five exact overrides passed; compiled.; Pass385 four explicitly opened Yes/No prompts corrected to end_now (12227, 12421, 12432, 12451); eight new Mournhollow messages; 1341 covered messages, 1635 pages, zero layout violations; 6321 tracked rows and five exact overrides unchanged; compiled. Gaol report and new Mournhollow prompts observed natively; other three controls require native verification.; Pass386: 11606 and 12300 explicit Yes/No control corrected; Flood Guard wording now unambiguously asks whether to fight both; one new 12540 prompt. 1342 messages/1636 pages, zero covered layout violations. Native Flood Guard and Remnants menus observed; medicine prompt remains untested natively. Pass432: four append-only town consequences (12592–12595); native text visually reviewed, original branches and all 280 protected messages preserved.; Pass433: two appended caravan messages visually inspected, 7711 contracts and 280 protected messages pass.; Pass443: seven verified original dialogue replacements separately from three appended messages; three revised IDs rendered in native tests, four pending. Contextual revision required every pass.; Pass444: eight verified baseline vanilla replacements in Xian, two separate appended manifest callbacks. Four revised messages and both callbacks visually checked in native diagnostics; remaining four revisions pending. Preserve Pass443 unplayed revisions.; Pass445 seven genuine baseline vanilla replacements, six separately appended puzzle messages. Four Hsu/Feh branches visually checked; three Xian Mind Read revisions still unplayed. Previous unplayed revisions retained.; Pass446 seven original vanilla replacements; five appended relief responses. Three revised IDs 06723–06725 inspected natively, four pending. 280 protected messages preserved. Pass447: five genuine vanilla replacements, five appended escort lines; revised 06167–06169 native checked, 06122 and 06146 pending; 280 protected messages preserved.; Pass448: four original vanilla messages replaced, ten new original messages appended separately; source comparison and catalogue fit pass, new trace and Sarah dialogue visually reviewed; vanilla playback pending.; Pass449 five genuine vanilla replacements, zero appended messages, fit/source checks only; Heart original mugshot restored for Throne dialogue, visually verified in both callback branches.; Pass450 five genuine baseline Vault replacements (07394, 07395, 07397, 07398, 07399), zero additions; all five visually checked in native gameplay, catalogue and fit passed.; Pass451 five original Vault replacements verified against original Git baseline and previous pass, separate six additions. Native Sarah dialogue captures pass; all five new Vault replacements still require native playback.; Pass452: five genuine vanilla replacements, six new Parish messages. Catalogue and page fit pass; three replacements and new resident states visually checked.; Pass453: six genuine vanilla replacements, nine append-only messages, text-fit and catalogue checks pass. All six replacement texts observed in native diagnostic captures; some new branch messages not separately captured.; Pass454: eight original baseline replacements (09774–09778, 09781, 09784, 09786), zero additions. Source fit and native diagnostic sequences tested; visual review scoped.; Pass455: six genuine baseline maritime replacements, zero additions; 07957 confirmed in native pre-Colosso conversation; five pending individual native captures.; Pass456 five genuine vanilla replacements, zero additions, verified controls and 280 protected messages; 6321 materialized rows, 17 overrides. Individual native render checks remain outstanding.",
       "next": "Native font, pagination, portraits and voices across campaign; Parish hearing states and Mind Read; Veilrest conversations and reward; Kegare conditional aftermath; Altmiller full sequence.; review 353 advisory messages and special-control/voice/native presentation; no mass edits to approved wording. Continue contextual replacements, native checks for all remaining Pass443–445 unplayed revisions. Pass446 remaining 06727, 06728, 06737, 06738 require playback; preserve previous unplayed list. Pass447 06122 and 06146 require native playback.; Native playback of four Pass448 and earlier unplayed replacements; continue meaningful contextual replacements every pass, separate additions.; Native playback of five Pass449 replacements and later/pre-existing unplayed lines; full post-battle portrait audit remains.; Continue contextual vanilla replacements and native review of previously unplayed IDs.; Native playback of Pass451 five Vault replacements, preserve prior failures.; Continue meaningful contextual replacements; natural branch, full voice and portrait sweep remain open.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 456,
+        "last_evidence_pass": 456,
+        "last_text_pass": 456,
+        "blocked_by": [],
+        "findings": [
+          "Unplayed revised IDs accumulate each pass (Passes 443-456 list pending native captures)."
+        ],
+        "open_native_failures": [],
+        "next_step": "Native capture of every pending revised ID before adding more."
+      }
     },
     {
       "id": "native",
@@ -784,37 +1425,93 @@
       "evidence_level": "diagnostic",
       "known": "Pass370 native Gaol report and repeat escort; new Waystation continuous route scenario; 275 host tests and 4 subtests; Pass372 baseline exact SHA rebuild; Waystation acceptance/delivery and isolated exit observed, continuous reward/persistence not established. Candidate compiles; 414 host tests passed, eight skipped and four subtests passed; final focused host additions passed.; separate Waystation post-delivery diagnostic run passed native return/reward/repeat/save/reload; continuous route still unproven; Pass373: 58-step continuous Waystation diagnostic quest including native save and reload; exact baseline ROM; candidate build, 416 host tests/8 skipped/4 subtests; Gaol candidate diagnostic reward/repeat passed; save step failed, no reload.; Pass374: candidate build, 381 host tests passed, eight skipped, four subtests; 7710 story contracts and 280 protected messages passed. Both Parish native door roundtrips and NPC approaches passed; prior Gaol cartridge save reloaded with exact rewards. Altmiller first rock passed, second interaction dialogue timeout.; Pass375: Native build passed; 341 selected host tests and 4 subtests; 7710 story contracts, 280 protected messages. Veilrest west-door roundtrips passed, provisioner approach failed before reward.; Pass376: Veilrest provisioner reward continuous diagnostic verified on Pass375 ROM; unpaid Kalay ledger and early Survey tools passed native diagnostic on Pass376. Separate Survey tool handover and repeat also passed.; Pass378: Evidence summary collated 28 earlier native scenario reports (17 passed, 11 failed; mixed ROMs, not new playthroughs); preserve failures.; Pass380: two native diagnostics passed, Ossuary entry failure retained; corrected approach entered formation 405 but battle timed out. No balance or victory claim.; Pass381: added read-only actor-position assertion based on FieldWork.actors with pointer/ID validation. Venus two-way switching and Mercury partial boot verified in native diagnostic scenes.; Pass382: genuine Pass381 source and portable build restored; baseline ROM/ELF reproduced byte-for-byte; 437 host tests passed, eight skipped, four subtests. Native choice terminator regression exposed and corrected; final Goma retreat and Veilrest focused delivery passed, two earlier-candidate door roundtrips passed; failure preserved. All 244 linked map rows passed, 1464 refs, 509 unique assets. New rooms have unresolved collision heuristic candidates. Five scenario definitions added, full water/lodging not run.; Pass383: compiled candidate, 429 selected host tests passed, eight skipped, four subtests; 7710 story contracts, 280 protected messages. Corrected Mogall actor/search conflict, final 15-step splint diagnostic passed; previous Mogall and all Survey approach failures retained. No full-route acceptance.; Pass384: three passing diagnostics across two exact candidates; winch prior ROM, two comparison interactions current ROM. New source builds; host test extraction fixes verified.; Pass386: restored genuine Pass385 tree, native compiler, mGBA, both fixture packs (checksums passed), collision/tool and editor archives retained. Runner now records native entrance and sequence_result under halted CPU and supports exact checks. Host tests passed; diagnostic Remnants refusal and formation 398 entry confirmed on final build using previous runner; new fields observed in interrupted run (scene 510, entrance 398, result 0), no victory assertion completed.; Pass387: candidate built, 395 selected host tests and 21 subtests passed after exact two-marker art-contract update. Four new diagnostics passed; prior ROM inscription/door split tests; strong-party segmented Ossuary guardian exact victory and nonduplicate reward passed. Initial walker timeout, host expectation failure, battle interruption and GDB restart failure retained.; Pass404 local native compile succeeded after first interrupted build was resumed. Two separate Kalay written-report diagnostics passed; 61 focused host tests passed after correcting the Pass298 exact-source extraction boundary (initial broad host run interrupted and first failure reproduced; full suite not revalidated). Preserve exact ROM/ELF hashes and reports. No remote CI initiated.; Pass425 added reproducible expanded-world port survey and exact cardinal path host checks; both coastal walking diagnostic starts passed on exact expanded candidate (6144 live collision samples, zero mismatches). Northroad reserve scenario passed on exact baseline using integrated runner. No native voyage or new natural acceptance.; Pass426 first two-port diagnostic voyage: explicit trial acquisition, 26 exact outbound/reverse legs, two native landings, four cartridge save/reloads, one hull, unload/recreate and reboard; unauthorized acquisition and three damaged sea-save recoveries passed. 76 observations across six native naval scenarios. Default checksum unchanged; no natural unlock or scene arrival. Lamakan optional return trace passed integrated runner; guard remains failed.; Pass427 final isolated Port Veylan candidate: 84-step diagnostic register quest (pre-accept talk, refuse/accept/report, 20 coins once, native cartridge reload, repeat, reciprocal warehouse entrances), 11-step pier walk and west water-edge stationary check. Map Factory/scene/quest integration build passed. No natural access, full campaign regression or hardware acceptance.; Pass429 gated Veylan world link: native diagnostic acquisition, full 26-leg voyage to Varethia, walking icon contact into town, reciprocal lodging/paid rest, native town save and power cycle, return to world entrance 105, parked hull recreation, native parked/sea/mainland save and reload, reboard and full reverse voyage. 64 observations plus 41 runner steps; three separate negative world-gate cases passed. All switches default off; six default-candidate controls passed (register, pier, Waystation, Sarah Vault aftermath, Lamakan optional trace, disabled road). No natural campaign unlock or general port network accepted.; Pass431 restored compiler/emulator; local ROM compiled after three interrupted build attempts. Nine diagnostic scenarios passed, including Sarah and Alderwatch native saves; two focused host tests, 7711 story contracts, 280 protected messages and 1376-message layout audit passed. Pass432: 13/18 native diagnostics passed, 146 successful steps; five initial failures retained, revised inputs pass. Two native cartridge save/reloads. No natural acceptance.; Pass433: eight diagnostic scenarios pass (92 steps); no natural acceptance.; Pass434: 10 successful native diagnostic reports / 12 attempts, 134 steps; one interrupted stale-result battle controller and one malformed range assertion retained. Reused exact Pass433 compiled ROM; no new game-source change or build. New scenarios and evidence only.; Pass435: corrected Alderwatch NPC voice, added distinct scripted message voice readback; six diagnostic cases, 49 successful steps. Genuine Claude Townforge tools commit 2f6755bf20 integrated on isolated local candidate; demo bf0900a9 preserved separately. Existing quest owner policy retained, tools-only CI guards corrected. Broad host run interrupted; focused tests passed. No native demo test on combined branch, no main merge/push. Merged runner Aja and well keeper repeat controls passed on same ROM (8 successful reports, 66 steps total); 37 core host tests and 6 focused forge/voice tests passed with overlap; no broad suite or remote CI claim.; Pass436: five native reports, 42 successful steps, one failed gate approach retained; exact candidate compiled, diagnostic only. Native save/power cycle on affirmative road choice.; Pass437: seven passing native diagnostic reports / 78 steps, including continuous contact, native save and power cycle, walking cleared route and optional battle entry; no victory or balance certification.; Pass438: ten passing diagnostic reports/103 steps, six focused host tests, 7711 story contracts and 280 protected messages pass. Blackmere two talk/Mind Read cases, north wall, all five doors, witness report and Survey winch cross/return. No natural acceptance.; Pass439: six passing native diagnostic reports / 106 steps, three focused host tests; three unsuccessful continuous attempts retained (two solo-fixture Reveal failures and one wrong initial four-party Vial count). No natural acceptance.; Pass440: corrected battle enemy ID offset 0x128 (native ID 176), reusable ordinary-input combat trace and synchronized track cursor capture. Four final diagnostic victories, 1748 sampled battle snapshots; failed guard controller at stun skip retained, revised controller passed. No natural acceptance or new ROM build.; Pass453: eight native field scenarios/236 steps and one native Heart entry/sequencer trace/8 steps, 463 samples; no natural acceptance. Port Veylan native register plus optional family-notice decline/accept/delivery/repeat/Mind Read/save/reload on one 138-step route, existing +20 exactly once; no new travel or ownership access.; Pass454: reproduced old Maze interruption, independently proved encounter-suppressed and encounter-enabled return routes; native Heart defeat routing and two Suhalla dialogue scenes. Failed old test preserved. No natural acceptance.; Pass456 runner explicit party-wide diagnostic inventory clear implemented without changing existing boolean leader-only behavior; exact revised ROM reports include 9 passes and 4 failures; baseline 3 passes and 3 failures retained.",
       "next": "Complete remaining natural routes, realistic battle tests, persistence, full integration and hardware checks; preserve prior evidence.; Port Veylan legitimate unlock, full voyage, real maritime architecture and further campaign access remain open.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 456,
+        "last_evidence_pass": 456,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Pass 456 checkpoint listed no failures while 7 of 19 native runs failed."
+        ],
+        "open_native_failures": [],
+        "next_step": "Natural routes, hardware."
+      }
     },
     {
       "id": "integration",
       "group": "Engineering and QA",
       "name": "Genuine Git integration",
-      "last_known_pass": null,
+      "last_known_pass": 445,
       "evidence_level": "unverified",
       "known": "Local history diverges; last reported main 5508cb3c; remote main reverified 5508cb3c1c23a34a50cf2d2029034721611e309d; object absent locally, direct Git DNS unavailable; no fabricated merge or remote writes; Claude integration branch verified 7a9e6ef3 with failed graphics guard and motion capture. Pass378 local resource-ownership correction addresses graphics guard; genuine branch objects still unavailable locally; no remote writes. Pass394: remote Claude Pass373 head 07d41a665125d490805bed46d961094d0675a5c8 confirmed via connector, private validation run 47550100766 success, battle motion run 47550100768 failure. Headless backend and map/checkpoint tools exist remotely; genuine objects absent locally and direct Git DNS unavailable. Need genuine incremental bundle and offline headless dependency payload; no copied history or merge.",
       "next": "Reconcile real Git histories on private branch, preserve both developers, 406 formations and 812-byte margin",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 445,
+        "last_evidence_pass": 445,
+        "last_text_pass": null,
+        "date_finding": "Claude toolkit round 3 integrated on an isolated branch (commit a5fec6ee15, between Passes 444 and 445); Townforge/Dunforge tools Pass 435 (b444ea5063).",
+        "blocked_by": [],
+        "findings": [
+          "Date corrected unknown -> 445."
+        ],
+        "open_native_failures": [],
+        "next_step": "Reconcile histories on a combined branch; no main merge without approval."
+      }
     },
     {
       "id": "continuity",
       "group": "Engineering and QA",
       "name": "Narrative continuity audit",
-      "last_known_pass": 373,
+      "last_known_pass": 404,
       "evidence_level": "source",
       "known": "Sol Sanctum Star negotiation promise reviewed and corrected; previous findings retained; Kalay cargo witness/catalog consistency reviewed against real triggers; missing-ticket acknowledgement order corrected; Pass373: Actual Suhalla relief and Lalivero callback inspected, corrected missing source-dependent consequence; prior findings preserved",
       "next": "Review Vale/Mia/Mercury and remaining campaign by actual event and text",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 404,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "docs/ashfall-continuity-review.md has genuine findings through Pass 404 (Kalay prerequisite corrected from review). Nothing reviewed since.",
+        "blocked_by": [],
+        "findings": [
+          "Date corrected 373 -> 404.",
+          "52 passes of new narrative content (Passes 405-456) never reviewed."
+        ],
+        "open_native_failures": [],
+        "next_step": "Review Passes 405-456 narrative additions against canon; Vale/Mia/Mercury."
+      }
     },
     {
       "id": "tracker",
       "group": "Engineering and QA",
       "name": "Master tracker",
-      "last_known_pass": 378,
+      "last_known_pass": 456,
       "evidence_level": "host",
       "known": "Versioned master tracker and location-specific five-category completion gate; Pass378: Claude master tracker, location manifest, mechanism checker, map quality and evidence-summary source recovered via verified Git blob hashes; local extensions explicitly recorded. 15 source-linked location inventories; acceptance remains open. CI steps prepared locally, not remote-run.",
       "next": "Retrospective review of all locations; retain unresolved visual findings, no acceptance without evidence; use upgraded audit and location manifests at every pass, reconcile true Claude history and verify CI on combined branch.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 456,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "Pass 456 audit: neglect detection, separate dates, native failure ingestion and checkpoint commit verification (this branch).",
+        "blocked_by": [],
+        "findings": [
+          "Pass log entries 398/403/405 were administrative."
+        ],
+        "open_native_failures": [],
+        "next_step": "Run the pre/post pass gates every pass."
+      }
     },
     {
       "id": "rift",
@@ -846,6 +1543,19 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next. Pass448 paired trace and original Crossbone reciprocal native diagnostics; no natural completion. Pass449 13 native diagnostics on final portrait-corrected ROM; no natural completion. Pass450 8/9 Maze diagnostic scenarios pass, one failed continuous route retained; no natural completion.; Pass451 targeted Harmel correction and four passing diagnostic scenarios; full collision sweep and Maze route still open."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 455,
+        "last_evidence_pass": 455,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Crossbone Isle work (an existing optional area) is logged here; see side-areas."
+        ],
+        "open_native_failures": [],
+        "next_step": "Convergence across other maps; Harmel sweep."
       }
     },
     {
@@ -856,7 +1566,21 @@
       "evidence_level": "source",
       "known": "Existing alternate Karis encounter; final revelation protected",
       "next": "Review Ivan continuity, encounter and protected final words; preserve separation from six lead arcs",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "implemented_unverified",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "Existing alternate Karis encounter; no recorded pass.",
+        "blocked_by": [],
+        "findings": [
+          "Separate assignment preserved."
+        ],
+        "open_native_failures": [],
+        "next_step": "Ivan continuity and protected final words review."
+      }
     },
     {
       "id": "side-areas",
@@ -888,17 +1612,47 @@
           "status": "review_required",
           "evidence": "Full location-specific retrospective review not completed; see known and next."
         }
+      },
+      "audit": {
+        "audited_pass": 456,
+        "classification": "requires_historical_reconciliation",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "Crossbone Isle reconstruction (Passes 448-455) is recorded under rift; no inventory of the other optional areas exists.",
+        "blocked_by": [
+          "rift"
+        ],
+        "findings": [
+          "Overlap with rift: Crossbone Isle."
+        ],
+        "open_native_failures": [],
+        "next_step": "Inventory Vault Cave, Lunpa, Crossbone Isle and other optional routes from source."
       }
     },
     {
       "id": "map-editor",
       "group": "Engineering and QA",
       "name": "Map editor and export acceptance",
-      "last_known_pass": null,
+      "last_known_pass": 445,
       "evidence_level": "unverified",
       "known": "Prior static preflight and editor assets",
       "next": "Recover exact version, disposable map export/build/play, preserve editor work",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 445,
+        "last_evidence_pass": 445,
+        "last_text_pass": null,
+        "date_finding": "Claude Map Factory/Townforge/Dunforge export-build-headless-play pipeline integrated Passes 435 and 445 (CI map-factory-verify tours natively). Exact earlier editor version still unrecovered.",
+        "blocked_by": [],
+        "findings": [
+          "Completed work not recorded: disposable export/build/play exists."
+        ],
+        "open_native_failures": [],
+        "next_step": "Recover the original editor version or record that Map Factory supersedes it (human decision)."
+      }
     },
     {
       "id": "legacy-audit",
@@ -908,7 +1662,21 @@
       "evidence_level": "host",
       "known": "Earlier master task list recovered; completion of each item not rechecked; Pass378: Corrected hybrid map local asset ownership check; 46 local directories, 242 compiled map rows/1,452 resource links, 507 regenerated graphics assets all passed on Pass377 ROM. Claude map quality scan 241 field rows, 0 structural errors, 616 advisory candidates across 56 rows. World renderer not covered by that tool. Source flag, actor and scene audits run; no new native acceptance. Final Pass378 ROM linked audit also passed. Static collision audit of 54 authored and Umbral rows: 854 probable and 611 heuristic candidates; no known-defect hits/misses; not native evidence.; Pass456 reconciled five missing documented prior vanilla exact overrides and one newly revised tracked line in catalogue registry; exact guard passes, no broad historical reconciliation claimed.",
       "next": "Reconcile all older items against source: flag registry, null tables, unresolved message mapping, Djinn discrepancy, budget and graphics audit; resolve remaining heuristic candidates by visual/native evidence; verify all static/runtime guards on genuine integrated candidate.",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 378,
+        "last_evidence_pass": 456,
+        "last_text_pass": null,
+        "date_finding": "Pass 456 added catalogue override entries (registry reconciliation); last broad audit Pass 378.",
+        "blocked_by": [],
+        "findings": [
+          "Date moved 378 -> 456 by a catalogue registry edit."
+        ],
+        "open_native_failures": [],
+        "next_step": "Flag registry, null tables, Djinn discrepancy, budgets."
+      }
     },
     {
       "id": "release",
@@ -918,7 +1686,209 @@
       "evidence_level": "unverified",
       "known": "Existing recovery and build process",
       "next": "Official integration, reproducible release artifact and compatible saves; Lost Age portability",
-      "status": "open"
+      "status": "open",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "not_started",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "Release work deliberately deferred until integration.",
+        "blocked_by": [
+          "integration",
+          "native",
+          "legacy-audit"
+        ],
+        "findings": [],
+        "open_native_failures": [],
+        "next_step": "Official integration and reproducible release artifact."
+      }
+    },
+    {
+      "id": "maritime-e1",
+      "group": "Maritime (supplementary)",
+      "name": "Maritime E1: ship acquisition and voyage",
+      "workstream": "mandatory_campaign",
+      "last_known_pass": 429,
+      "evidence_level": "diagnostic",
+      "known": "Diagnostic acquisition, 26-leg outbound/return voyages and town access proven (Passes 426, 429).; Natural acquisition, story-safe start, Lalivero Babi Lighthouse overlap and Namaris route unresolved (0/28 docks connected).",
+      "next": "Legitimate acquisition and departure; resolve Lalivero overlap; never hijack the ending wharf.",
+      "status": "open",
+      "source": "Supplementary maritime gates E1-E7 from Pass 419; status from the Pass 429 handoff and Passes 453/455 reports. Not one of the 55 original assignments.",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 429,
+        "last_evidence_pass": 429,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit."
+        ],
+        "open_native_failures": [],
+        "next_step": "Legitimate acquisition and departure; resolve Lalivero overlap; never hijack the ending wharf."
+      }
+    },
+    {
+      "id": "maritime-e2",
+      "group": "Maritime (supplementary)",
+      "name": "Maritime E2: ownership and save persistence",
+      "workstream": "engineering_qa",
+      "last_known_pass": 429,
+      "evidence_level": "diagnostic",
+      "known": "0xb13-0xb15 verified across town save, parked hull, sea save and four power cycles (Pass 429).",
+      "next": "Broader entrance network, arbitrary save recovery, migration, full party, hardware.",
+      "status": "open",
+      "source": "Supplementary maritime gates E1-E7 from Pass 419; status from the Pass 429 handoff and Passes 453/455 reports. Not one of the 55 original assignments.",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 429,
+        "last_evidence_pass": 429,
+        "last_text_pass": null,
+        "blocked_by": [
+          "maritime-e1"
+        ],
+        "findings": [
+          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit."
+        ],
+        "open_native_failures": [],
+        "next_step": "Broader entrance network, arbitrary save recovery, migration, full party, hardware."
+      }
+    },
+    {
+      "id": "maritime-e3",
+      "group": "Maritime (supplementary)",
+      "name": "Maritime E3: Port Veylan harbor",
+      "workstream": "original_world_expansion",
+      "last_known_pass": 453,
+      "evidence_level": "diagnostic",
+      "known": "Gated native dock, lodging, rest, save and register quest (Passes 427-429); family notice request 0xb2c/0xb2d (Pass 453).; Needs proper western coastline, distinct architecture, shop/residents/Mind Read, collision sweep and natural access; default road closed.",
+      "next": "Architecture and collision sweep; natural access after E1.",
+      "status": "open",
+      "source": "Supplementary maritime gates E1-E7 from Pass 419; status from the Pass 429 handoff and Passes 453/455 reports. Not one of the 55 original assignments.",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 453,
+        "last_evidence_pass": 453,
+        "last_text_pass": null,
+        "blocked_by": [
+          "maritime-e1"
+        ],
+        "findings": [
+          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit."
+        ],
+        "open_native_failures": [],
+        "next_step": "Architecture and collision sweep; natural access after E1."
+      }
+    },
+    {
+      "id": "maritime-e4",
+      "group": "Maritime (supplementary)",
+      "name": "Maritime E4: northern Varethia campaign",
+      "workstream": "original_world_expansion",
+      "last_known_pass": 455,
+      "evidence_level": "source",
+      "known": "Ten provisional sites (Pass 425 survey); Dunrath prison candidate generated statically and uninstalled (Pass 455). No scenes.",
+      "next": "First northern investigation with audited scene/flag allocation.",
+      "status": "open",
+      "source": "Supplementary maritime gates E1-E7 from Pass 419; status from the Pass 429 handoff and Passes 453/455 reports. Not one of the 55 original assignments.",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "not_started",
+        "last_implementation_pass": 455,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "blocked_by": [
+          "maritime-e1",
+          "map-editor"
+        ],
+        "findings": [
+          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit."
+        ],
+        "open_native_failures": [],
+        "next_step": "First northern investigation with audited scene/flag allocation."
+      }
+    },
+    {
+      "id": "maritime-e5",
+      "group": "Maritime (supplementary)",
+      "name": "Maritime E5: southern Namaris campaign",
+      "workstream": "original_world_expansion",
+      "last_known_pass": 455,
+      "evidence_level": "source",
+      "known": "Namaris 28 dock candidates, none connected; Sareth harbor candidate static only, uninstalled (Pass 455).",
+      "next": "Connected Namaris route, then first harbor.",
+      "status": "open",
+      "source": "Supplementary maritime gates E1-E7 from Pass 419; status from the Pass 429 handoff and Passes 453/455 reports. Not one of the 55 original assignments.",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "not_started",
+        "last_implementation_pass": 455,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "blocked_by": [
+          "maritime-e1"
+        ],
+        "findings": [
+          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit."
+        ],
+        "open_native_failures": [],
+        "next_step": "Connected Namaris route, then first harbor."
+      }
+    },
+    {
+      "id": "maritime-e6",
+      "group": "Maritime (supplementary)",
+      "name": "Maritime E6: TLA terrain import and overview",
+      "workstream": "existing_content_completion",
+      "last_known_pass": 424,
+      "evidence_level": "diagnostic",
+      "known": "Reversible TLA grass donor conversion and native resource proof (Pass 424); expanded overview (Pass 422).",
+      "next": "Coastal artifact cleanup, regional art and story-swapped map safety.",
+      "status": "open",
+      "source": "Supplementary maritime gates E1-E7 from Pass 419; status from the Pass 429 handoff and Passes 453/455 reports. Not one of the 55 original assignments.",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 424,
+        "last_evidence_pass": 424,
+        "last_text_pass": null,
+        "blocked_by": [],
+        "findings": [
+          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit."
+        ],
+        "open_native_failures": [],
+        "next_step": "Coastal artifact cleanup, regional art and story-swapped map safety."
+      }
+    },
+    {
+      "id": "maritime-e7",
+      "group": "Maritime (supplementary)",
+      "name": "Maritime E7: maritime side content and balance",
+      "workstream": "mandatory_campaign",
+      "last_known_pass": 453,
+      "evidence_level": "diagnostic",
+      "known": "Veylan register (Pass 427) and family notice (Pass 453) side requests; representative balance and natural start-to-return open.",
+      "next": "Representative party balance, natural campaign on both regions, character arcs reviewed.",
+      "status": "open",
+      "source": "Supplementary maritime gates E1-E7 from Pass 419; status from the Pass 429 handoff and Passes 453/455 reports. Not one of the 55 original assignments.",
+      "audit": {
+        "audited_pass": 456,
+        "classification": "partial",
+        "last_implementation_pass": 453,
+        "last_evidence_pass": 453,
+        "last_text_pass": null,
+        "blocked_by": [
+          "maritime-e1"
+        ],
+        "findings": [
+          "Previously tracked only in handoff prose; added as rows by the Pass 456 audit."
+        ],
+        "open_native_failures": [],
+        "next_step": "Representative party balance, natural campaign on both regions, character arcs reviewed."
+      }
     }
   ],
   "passes": [
@@ -1114,6 +2084,27 @@
       "substantive": true
     },
     {
+      "entries": [
+        "goma",
+        "tret",
+        "fuchin",
+        "bilibin",
+        "vault"
+      ],
+      "substantive": false,
+      "reconstructed": "Pass 456 audit from commit historical diagnostic fixtures (cited in rows as Pass399/400)",
+      "pass": 399
+    },
+    {
+      "entries": [
+        "bilibin",
+        "vault"
+      ],
+      "substantive": false,
+      "reconstructed": "Pass 456 audit from commit historical diagnostic fixtures",
+      "pass": 400
+    },
+    {
       "pass": 401,
       "entries": [
         "survey",
@@ -1161,34 +2152,209 @@
       "substantive": false
     },
     {
+      "entries": [
+        "maritime-e1"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 23064ed518",
+      "pass": 406
+    },
+    {
+      "entries": [
+        "maritime-e1"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 3e444fc04b",
+      "pass": 407
+    },
+    {
+      "entries": [
+        "maritime-e2"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 938518472b",
+      "pass": 408
+    },
+    {
+      "entries": [
+        "maritime-e2"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 6c7a355e1b",
+      "pass": 409
+    },
+    {
+      "entries": [
+        "maritime-e2"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit b78f1254f2",
+      "pass": 410
+    },
+    {
+      "entries": [
+        "maritime-e1"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 19b194b910",
+      "pass": 411
+    },
+    {
+      "entries": [
+        "maritime-e1"
+      ],
+      "substantive": false,
+      "reconstructed": "Pass 456 audit from commit 8bb1eb8ab3",
+      "pass": 412
+    },
+    {
+      "entries": [
+        "maritime-e1"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 3e01aa9f36",
+      "pass": 413
+    },
+    {
+      "entries": [
+        "maritime-e1"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit fba1caf05c",
+      "pass": 414
+    },
+    {
+      "entries": [
+        "maritime-e6"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit c466522407",
+      "pass": 415
+    },
+    {
+      "entries": [
+        "maritime-e6"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 81a3f59cae (Pass 416-417)",
+      "pass": 416
+    },
+    {
+      "entries": [
+        "maritime-e6"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 81a3f59cae (Pass 416-417)",
+      "pass": 417
+    },
+    {
+      "entries": [
+        "maritime-e4",
+        "maritime-e5"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit ccab0a1347",
+      "pass": 418
+    },
+    {
+      "entries": [
+        "maritime-e4",
+        "maritime-e5"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 906aa23afd",
+      "pass": 419
+    },
+    {
+      "entries": [
+        "maritime-e6"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit f2cfb747e8",
+      "pass": 420
+    },
+    {
+      "entries": [
+        "maritime-e6"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 2d7cb72d2c",
+      "pass": 421
+    },
+    {
+      "entries": [
+        "maritime-e6"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 72b7920951",
+      "pass": 422
+    },
+    {
+      "entries": [
+        "maritime-e2"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit cffa2006a2",
+      "pass": 423
+    },
+    {
+      "entries": [
+        "maritime-e6",
+        "integration"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit 36d5d9510e, e14644b475",
+      "pass": 424
+    },
+    {
       "pass": 425,
       "entries": [
         "native",
-        "waystation"
+        "waystation",
+        "maritime-e1"
       ],
-      "substantive": true
+      "substantive": true,
+      "amended": "Pass 456 audit: maritime rows added from the pass report"
     },
     {
       "pass": 426,
       "entries": [
         "native",
-        "lamakan"
+        "lamakan",
+        "maritime-e1",
+        "maritime-e2"
       ],
-      "substantive": true
+      "substantive": true,
+      "amended": "Pass 456 audit: maritime rows added from the pass report"
     },
     {
       "pass": 427,
       "entries": [
-        "native"
+        "native",
+        "maritime-e3",
+        "maritime-e7"
       ],
-      "substantive": true
+      "substantive": true,
+      "amended": "Pass 456 audit: maritime rows added from the pass report"
+    },
+    {
+      "entries": [
+        "maritime-e3"
+      ],
+      "substantive": true,
+      "reconstructed": "Pass 456 audit from commit d89830dbd6",
+      "pass": 428
     },
     {
       "pass": 429,
       "entries": [
-        "native"
+        "native",
+        "maritime-e1",
+        "maritime-e2",
+        "maritime-e3"
       ],
-      "substantive": true
+      "substantive": true,
+      "amended": "Pass 456 audit: maritime rows added from the pass report"
     },
     {
       "pass": 431,
@@ -1420,6 +2586,50 @@
         "legacy-audit"
       ],
       "substantive": true
+    }
+  ],
+  "pass_log_gaps": [
+    {
+      "note": "No Pass 430 commit exists in the Pass 456 history; numbering skipped from 429 to 431.",
+      "pass": 430
+    }
+  ],
+  "date_corrections": [
+    {
+      "id": "heart",
+      "to": 449,
+      "evidence": "last_known_pass 436 counts only character narrative; Pass 449 restored the original Heart mugshot in source (commit a51e57000c), Passes 453-454 are native traces only.",
+      "from": 436
+    },
+    {
+      "id": "sprites",
+      "to": 449,
+      "evidence": "Pass 449 restored Heart's original mugshot (portrait source, commit a51e57000c); previously unknown.",
+      "from": null
+    },
+    {
+      "id": "integration",
+      "to": 445,
+      "evidence": "Claude toolkit round 3 integrated on an isolated branch (commit a5fec6ee15, between Passes 444 and 445); Townforge/Dunforge tools Pass 435 (b444ea5063).",
+      "from": null
+    },
+    {
+      "id": "continuity",
+      "to": 404,
+      "evidence": "docs/ashfall-continuity-review.md has genuine findings through Pass 404 (Kalay prerequisite corrected from review). Nothing reviewed since.",
+      "from": 373
+    },
+    {
+      "id": "map-editor",
+      "to": 445,
+      "evidence": "Claude Map Factory/Townforge/Dunforge export-build-headless-play pipeline integrated Passes 435 and 445 (CI map-factory-verify tours natively). Exact earlier editor version still unrecovered.",
+      "from": null
+    },
+    {
+      "id": "tracker",
+      "to": 456,
+      "evidence": "Pass 456 audit: neglect detection, separate dates, native failure ingestion and checkpoint commit verification (this branch).",
+      "from": 378
     }
   ]
 }
