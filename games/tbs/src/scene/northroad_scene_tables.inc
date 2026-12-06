@@ -111,15 +111,13 @@ static struct Trigger sNorthroadHomeTriggers[] = {
 
 /* NorthroadTfHarbor (scene_gen forge_demo: Map Factory map row 244) */
 static struct SceneEntrance sNorthroadTfHarborEntrances[] = {
-{ 1, CONDITION_ALWAYS, 24, 0, 408, FACING_EAST, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 88, 0, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 3, CONDITION_ALWAYS, 216, 0, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 4, CONDITION_ALWAYS, 456, 0, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 5, CONDITION_ALWAYS, 696, 0, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 6, CONDITION_ALWAYS, 104, 0, 408, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 7, CONDITION_ALWAYS, 216, 0, 408, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 8, CONDITION_ALWAYS, 488, 0, 408, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 9, CONDITION_ALWAYS, 664, 0, 408, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 24, 0, 568, FACING_EAST, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 248, 0, 232, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 3, CONDITION_ALWAYS, 472, 0, 264, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 4, CONDITION_ALWAYS, 664, 0, 264, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 5, CONDITION_ALWAYS, 264, 0, 568, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 6, CONDITION_ALWAYS, 472, 0, 568, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 7, CONDITION_ALWAYS, 664, 0, 568, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadTfHarborExits[] = {
@@ -131,17 +129,15 @@ SCENE_EXIT(4, NorthroadTfHarborIn03, 1),
 SCENE_EXIT(5, NorthroadTfHarborIn04, 1),
 SCENE_EXIT(6, NorthroadTfHarborIn05, 1),
 SCENE_EXIT(7, NorthroadTfHarborIn06, 1),
-SCENE_EXIT(8, NorthroadTfHarborIn07, 1),
-SCENE_EXIT(9, NorthroadTfHarborIn08, 1),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadTfHarborActors[] = {
-    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(232), PIXELS(0), PIXELS(216), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), PIXELS(0), PIXELS(216), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(472), PIXELS(0), PIXELS(424), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(360), PIXELS(0), PIXELS(424), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(504), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(680), PIXELS(0), PIXELS(504), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(232), PIXELS(0), PIXELS(280), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), PIXELS(0), PIXELS(280), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(472), PIXELS(0), PIXELS(584), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(360), PIXELS(0), PIXELS(584), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(664), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(680), PIXELS(0), PIXELS(664), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadTfHarborTriggers[] = {
@@ -152,8 +148,6 @@ static struct Trigger sNorthroadTfHarborTriggers[] = {
     { TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5 },
     { TRIGGER_EXIT, 6, CONDITION_ALWAYS, 6 },
     { TRIGGER_EXIT, 7, CONDITION_ALWAYS, 7 },
-    { TRIGGER_EXIT, 8, CONDITION_ALWAYS, 8 },
-    { TRIGGER_EXIT, 9, CONDITION_ALWAYS, 9 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgForgeDemoTfHarborResidential0) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgForgeDemoTfHarborResidential1) },
     { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgForgeDemoTfHarborCommercial2) },
@@ -225,7 +219,7 @@ static struct Trigger sNorthroadTfHarborIn03Triggers[] = {
 
 /* NorthroadTfHarborIn04 (scene_gen forge_demo: Map Factory map row 248) */
 static struct SceneEntrance sNorthroadTfHarborIn04Entrances[] = {
-{ 1, CONDITION_ALWAYS, 136, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 152, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadTfHarborIn04Exits[] = {
@@ -234,7 +228,7 @@ SCENE_EXIT(1, NorthroadTfHarbor, 5),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadTfHarborIn04Actors[] = {
-    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadTfHarborIn04Triggers[] = {
@@ -245,7 +239,7 @@ static struct Trigger sNorthroadTfHarborIn04Triggers[] = {
 
 /* NorthroadTfHarborIn05 (scene_gen forge_demo: Map Factory map row 249) */
 static struct SceneEntrance sNorthroadTfHarborIn05Entrances[] = {
-{ 1, CONDITION_ALWAYS, 152, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 1, CONDITION_ALWAYS, 136, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadTfHarborIn05Exits[] = {
@@ -254,7 +248,7 @@ SCENE_EXIT(1, NorthroadTfHarbor, 6),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadTfHarborIn05Actors[] = {
-    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(136), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadTfHarborIn05Triggers[] = {
@@ -283,47 +277,7 @@ static struct Trigger sNorthroadTfHarborIn06Triggers[] = {
     { TRIGGERS_END },
 };
 
-/* NorthroadTfHarborIn07 (scene_gen forge_demo: Map Factory map row 251) */
-static struct SceneEntrance sNorthroadTfHarborIn07Entrances[] = {
-{ 1, CONDITION_ALWAYS, 120, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ SCENE_TABLE_END },
-};
-static u32 sNorthroadTfHarborIn07Exits[] = {
-SCENE_EXITS(NorthroadTfHarborIn07),
-SCENE_EXIT(1, NorthroadTfHarbor, 8),
-SCENE_EXITS_END,
-};
-static struct ActorTemplate sNorthroadTfHarborIn07Actors[] = {
-    { SPRITE_WOMAN_IN_GREEN_DRESS, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(72), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
-static struct Trigger sNorthroadTfHarborIn07Triggers[] = {
-    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgForgeDemoTfHarborIn07) },
-    { TRIGGERS_END },
-};
-
-/* NorthroadTfHarborIn08 (scene_gen forge_demo: Map Factory map row 252) */
-static struct SceneEntrance sNorthroadTfHarborIn08Entrances[] = {
-{ 1, CONDITION_ALWAYS, 184, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ SCENE_TABLE_END },
-};
-static u32 sNorthroadTfHarborIn08Exits[] = {
-SCENE_EXITS(NorthroadTfHarborIn08),
-SCENE_EXIT(1, NorthroadTfHarbor, 9),
-SCENE_EXITS_END,
-};
-static struct ActorTemplate sNorthroadTfHarborIn08Actors[] = {
-    { SPRITE_OLD_MAN_IN_BLUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
-};
-static struct Trigger sNorthroadTfHarborIn08Triggers[] = {
-    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgForgeDemoTfHarborIn08) },
-    { TRIGGERS_END },
-};
-
-/* NorthroadDfGaolF1 (scene_gen forge_demo: Map Factory map row 253) */
+/* NorthroadDfGaolF1 (scene_gen forge_demo: Map Factory map row 251) */
 static struct SceneEntrance sNorthroadDfGaolF1Entrances[] = {
 { 1, CONDITION_ALWAYS, 648, 0, 600, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { 2, CONDITION_ALWAYS, 264, 0, 40, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
@@ -350,7 +304,7 @@ static struct Trigger sNorthroadDfGaolF1Triggers[] = {
     { TRIGGERS_END },
 };
 
-/* NorthroadDfGaolF2 (scene_gen forge_demo: Map Factory map row 254) */
+/* NorthroadDfGaolF2 (scene_gen forge_demo: Map Factory map row 252) */
 static struct SceneEntrance sNorthroadDfGaolF2Entrances[] = {
 { 1, CONDITION_ALWAYS, 104, 0, 600, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { 2, CONDITION_ALWAYS, 568, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },

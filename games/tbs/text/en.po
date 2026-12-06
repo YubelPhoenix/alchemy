@@ -70301,76 +70301,68 @@ msgstr "Make yourself at\nhome, traveler.{end_wait}"
 
 msgctxt "MsgForgeDemoTfHarborIn04"
 msgid "12578"
-msgstr "Make yourself at\nhome, traveler.{end_wait}"
+msgstr "Look around. The\ncounter is open.{end_wait}"
 
 msgctxt "MsgForgeDemoTfHarborIn05"
 msgid "12579"
-msgstr "Fresh stock from\nthe morning boat.{end_wait}"
+msgstr "Sit by the window. The\nharbor light is kind today.{end_wait}"
 
 msgctxt "MsgForgeDemoTfHarborIn06"
 msgid "12580"
 msgstr "Make yourself at\nhome, traveler.{end_wait}"
 
-msgctxt "MsgForgeDemoTfHarborIn07"
-msgid "12581"
-msgstr "Rest here. The\nroad will wait.{end_wait}"
-
-msgctxt "MsgForgeDemoTfHarborIn08"
-msgid "12582"
-msgstr "Fresh stock from\nthe morning boat.{end_wait}"
-
 msgctxt "MsgForgeDemoDfGaolEntryIdle"
-msgid "12583"
+msgid "12581"
 msgstr "...{end_wait}"
 
 msgctxt "MsgForgeDemoDfGaolKeyIdle"
-msgid "12584"
+msgid "12582"
 msgstr "...{end_wait}"
 
 msgctxt "MsgForgeDemoDfGaolBossIdle"
-msgid "12585"
+msgid "12583"
 msgstr "...{end_wait}"
 
 msgctxt "MsgDfGaolOffer"
-msgid "12586"
+msgid "12584"
 msgstr "The warden locked the lower\ncells and kept the only\nkey. Will you go down?{end_now}"
 
 msgctxt "MsgDfGaolAccepted"
-msgid "12587"
+msgid "12585"
 msgstr "A prisoner in the\narchive stole a copy\nonce. Ask for it.{end_wait}"
 
 msgctxt "MsgDfGaolDeclined"
-msgid "12588"
+msgid "12586"
 msgstr "Then the cells stay shut.{end_wait}"
 
 msgctxt "MsgDfGaolPrisonerGive"
-msgid "12589"
+msgid "12587"
 msgstr "Take it. The warden\nnever noticed the copy.{end_wait}"
 
 msgctxt "MsgDfGaolPrisonerAfter"
-msgid "12590"
+msgid "12588"
 msgstr "Go. Before he\nnotices it is gone.{end_wait}"
 
 msgctxt "MsgDfGaolWardenLocked"
-msgid "12591"
+msgid "12589"
 msgstr "You have no key. You have\nno business down here.{end_wait}"
 
 msgctxt "MsgDfGaolWardenReady"
-msgid "12592"
+msgid "12590"
 msgstr "So you found the key.\nThen answer for it.{end_wait}"
 
 msgctxt "MsgDfGaolWardenAfter"
-msgid "12593"
+msgid "12591"
 msgstr "The cells are open now.{end_wait}"
 
 msgctxt "MsgDfGaolReward"
-msgid "12594"
+msgid "12592"
 msgstr "The warden is beaten?\nThen the cells are\nopen. Take this.{end_wait}"
 
 msgctxt "MsgDfGaolAfter"
-msgid "12595"
+msgid "12593"
 msgstr "Thank you. The lower\ncells are quiet now.{end_wait}"
 
 msgctxt "MsgDfGaolBagFull"
-msgid "12596"
+msgid "12594"
 msgstr "Your bag is full.{end_wait}"

@@ -51,8 +51,6 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadTfHarborIn04)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadTfHarborIn05)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadTfHarborIn06)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
-    if (NORTHROAD_SCENE_IS(NorthroadTfHarborIn07)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
-    if (NORTHROAD_SCENE_IS(NorthroadTfHarborIn08)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadDfGaolF1)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadDfGaolF2)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     return 0;

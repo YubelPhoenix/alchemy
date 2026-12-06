@@ -572,8 +572,6 @@ Resource_DirectoryTable:
 	resource Field_FabTfHarborIn04, Field_FabTfHarborIn04
 	resource Field_FabTfHarborIn05, Field_FabTfHarborIn05
 	resource Field_FabTfHarborIn06, Field_FabTfHarborIn06
-	resource Field_FabTfHarborIn07, Field_FabTfHarborIn07
-	resource Field_FabTfHarborIn08, Field_FabTfHarborIn08
 	resource Field_FabDfGaolF1, Field_FabDfGaolF1
 	resource Field_FabDfGaolF2, Field_FabDfGaolF2
 @ Build timestamp: year, month, day, hour, minute and second, two digits each

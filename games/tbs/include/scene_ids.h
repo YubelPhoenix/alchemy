@@ -591,8 +591,6 @@ extern char SceneId_NorthroadTfHarborIn03;
 extern char SceneId_NorthroadTfHarborIn04;
 extern char SceneId_NorthroadTfHarborIn05;
 extern char SceneId_NorthroadTfHarborIn06;
-extern char SceneId_NorthroadTfHarborIn07;
-extern char SceneId_NorthroadTfHarborIn08;
 extern char SceneId_NorthroadDfGaolF1;
 extern char SceneId_NorthroadDfGaolF2;
 /// Ashfall: one past the last row of gScenes (field/scenes.s).

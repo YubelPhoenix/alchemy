@@ -289,10 +289,8 @@ gScenes:
 	scene NorthroadTfHarborIn04, 0x44f, 0x11, 2, 0xf8
 	scene NorthroadTfHarborIn05, 0x44f, 0x11, 2, 0xf9
 	scene NorthroadTfHarborIn06, 0x44f, 0x11, 2, 0xfa
-	scene NorthroadTfHarborIn07, 0x44f, 0x11, 2, 0xfb
-	scene NorthroadTfHarborIn08, 0x44f, 0x11, 2, 0xfc
-	scene NorthroadDfGaolF1, 0x44f, 0x11, 2, 0xfd
-	scene NorthroadDfGaolF2, 0x44f, 0x11, 2, 0xfe
+	scene NorthroadDfGaolF1, 0x44f, 0x11, 2, 0xfb
+	scene NorthroadDfGaolF2, 0x44f, 0x11, 2, 0xfc
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.
