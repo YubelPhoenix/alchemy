@@ -17,7 +17,8 @@ PLAN.json:
 
 The search tries puzzles in every order the map allows (breadth first over the set solved so far), so it finds a
 way if there is one and lists, when there is none, which puzzles were never reachable. Heights and slopes are not
-modelled (walkable means the built map's own collision is not solid); the emulator has the last word.
+modelled (walkable: not a blocked cell, and for the cave brush not its raised ring or void); the emulator has the
+last word.
 """
 import argparse, json, sys
 from collections import deque
@@ -30,8 +31,14 @@ sys.path.insert(0, str(HERE.parent / 'map_factory'))
 def load_grid(spec_path):
     import mapfab
     b = mapfab.Builder(mapfab.load_spec(str(spec_path))); m = b.build()
-    return {(x, y) for y in range(m.H) for x in range(m.W)
-            if not m.solid[y * m.W + x] and m.layers[0][y * m.W + x][1] != mapfab.MB_WALL}
+    def walkable(k):
+        if m.layers[0][k][1] == mapfab.MB_WALL:
+            return False
+        own = m.owner[k]
+        # The cave brush marks its raised ring and void solid; a placed native room keeps its own collision, so
+        # there only a blocked cell is not walkable.
+        return not m.solid[k] or (own is not None and own[2] != 'cavern')
+    return {(x, y) for y in range(m.H) for x in range(m.W) if walkable(y * m.W + x)}
 
 
 def cells(rects):

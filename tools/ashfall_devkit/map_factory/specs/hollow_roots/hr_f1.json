@@ -88,7 +88,8 @@
         9,
         3
        ],
-       "snap": true
+       "snap": true,
+       "door": 1
       },
       {
        "from": "map_021",
@@ -102,7 +103,8 @@
         28,
         1
        ],
-       "snap": true
+       "snap": true,
+       "door": 2
       }
      ]
     },

@@ -1,11 +1,11 @@
 {
  "id": "hr_f2",
  "label": "HollowRootsF2",
- "note": "Hollow Roots floor 2: 2A root sluices, 2B ice-pillar crossing, 2C rot behind the roots (hidden). Tret Tree rooms A-C (TBS map_046), each used once; puzzles and exits are events (not yet placed).",
+ "note": "Hollow Roots floor 2: Tret Tree rooms C, D, A (TBS map_046), each used once (Pascal's choice), native doors renumbered: 1 C west (to floor 1), 2 C east (to D), 3 D east (to C), 4 D south (to A), 5 D floor hole (to floor 3), 6 A top (to D). Puzzles are events (quest_gen).",
  "library": "hollow_roots_in",
  "tileset": "map_046",
  "size": [
-  64,
+  62,
   17
  ],
  "seed": 21,
@@ -15,33 +15,45 @@
    "ops": [
     {
      "op": "place",
-     "prefab": "room_a",
+     "prefab": "room_c",
      "at": [
       0,
       0
-     ]
+     ],
+     "triggers": {
+      "2": 1,
+      "3": 2
+     }
     },
     {
      "op": "place",
-     "prefab": "room_b",
+     "prefab": "room_d",
      "at": [
-      21,
+      20,
       0
-     ]
+     ],
+     "triggers": {
+      "5": 3,
+      "4": 4,
+      "100": 5
+     }
     },
     {
      "op": "place",
-     "prefab": "room_c",
+     "prefab": "room_a",
      "at": [
-      42,
+      41,
       0
-     ]
+     ],
+     "triggers": {
+      "40": 6
+     }
     },
     {
      "op": "overlay",
      "prefab": "vine_hang",
      "at": [
-      12,
+      5,
       1
      ]
     },
@@ -57,7 +69,7 @@
      "op": "overlay",
      "prefab": "vine_low",
      "at": [
-      33,
+      32,
       11
      ]
     },
@@ -65,8 +77,8 @@
      "op": "overlay",
      "prefab": "vine_hang",
      "at": [
-      36,
-      3
+      53,
+      2
      ]
     }
    ]

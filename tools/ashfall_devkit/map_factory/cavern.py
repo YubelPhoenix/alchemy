@@ -964,6 +964,7 @@ def op_cave_layers(b, sec, rect, i, op, rng):
     pinned = {}
     forced_out = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '#'}   # solid rock, always
     upper_only = {}; pin_layers = {}   # cells pinned on some layers only (a doorway's wall pieces): ground stays
+    doors = {}                         # cell -> exit id (doorway set-pieces with "door")
     for pin in [p_ for p_ in op.get('pins', []) if not p_.get('snap')]:
         pref = pin['from']; px, py, pw, ph = pin['rect']; ax, ay = pin['at']
         per = wm.period[pref]
@@ -1037,6 +1038,10 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                 if 0 <= c[0] < w and 0 <= c[1] < h and not wm.out[pref][px + dx, py + dy]:
                     pinned[c] = (pref, px + dx, py + dy); choice[c] = pinned[c]
                     upper_only[c] = set(pin.get('layers', [1, 2]))
+                    # "door": this scene's exit id goes on the cell where the source map has its own doorway
+                    # trigger (Goma Cave puts it on the doorway's lower cell); the cell becomes walkable floor.
+                    if 'door' in pin and 1 <= wm.src[pref].cell(0, px + dx, py + dy)[1] <= 239:
+                        doors[c] = pin['door']
     # Second pass: every wall piece is checked against all four neighbours, now that they are all known. Goma
     # Cave only ever puts certain pieces side by side (a diagonal's two halves, a face's left and right ends);
     # the piece kept is the one, among those that fit the layout, that makes the most of its four joins pairs
@@ -1148,7 +1153,22 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                 else:
                     b.m.layers[0][k] = (p0, 0, b.tables.shape((0, 4, 0, 0) if ring else (0, 0, 0, 0)))
             b.m.solid[k] = (x, y) not in floor
+            if (x, y) in doors:
+                p0 = b.m.layers[0][k][0]
+                b.m.layers[0][k] = (p0, doors[x, y], b.tables.shape((0, 0, 0, 0))); b.m.solid[k] = False
             b.m.owner[k] = (sec['name'], i, 'cavern')
+    # A doorway snapped to a deeper face can sit a row above the floor: the cells between it and the floor are
+    # its threshold, walkable flat ground.
+    for (dx_, dy_), _ in doors.items():
+        for step in (1, 2):
+            c = (dx_, dy_ + step)
+            if c in floor or not b.m.inside(x0 + c[0], y0 + c[1]):
+                break
+            k = (y0 + c[1]) * b.m.W + x0 + c[0]
+            p0 = b.m.layers[0][k][0]
+            b.m.layers[0][k] = (p0, 0, b.tables.shape((0, 0, 0, 0))); b.m.solid[k] = False
+    missing_doors = [p_['door'] for p_ in op.get('pins', []) if 'door' in p_ and p_['door'] not in doors.values()]
+    mapfab.need(not missing_doors, f'section {sec["name"]}: doorway set-piece(s) for exit(s) {missing_doors} carry no trigger cell')
     if weak:
         b.warnings.append(f'section {sec["name"]}: cavern has {weak} wall cells drawn from narrow matches')
 

@@ -40,8 +40,8 @@ lane([(20, 26), (24, 26)], 2, floor)
 PIN2 = dict(**{'from': 'map_021'}, rect=[3, 14, 5, 5], at=[7, 22 + TOP])   # its south-west rock corner, whole
 # Native doorways cut in a rock face, stairs inside (map_021): the way up to Kolima Forest from the entry shelf,
 # and the way down to floor 2 from the stairs room.
-DOOR_UP = dict(**{'from': 'map_021'}, rect=[6, 2, 2, 4], at=[9, 3], snap=True)
-DOOR_DOWN = dict(**{'from': 'map_021'}, rect=[24, 5, 3, 3], at=[28, 1], snap=True)
+DOOR_UP = dict(**{'from': 'map_021'}, rect=[6, 2, 2, 4], at=[9, 3], snap=True, door=1)
+DOOR_DOWN = dict(**{'from': 'map_021'}, rect=[24, 5, 3, 3], at=[28, 1], snap=True, door=2)
 # The river's south bank and the cliff under it, whole (map_021 x19..27, y11..13): the river runs along the top of a
 # low cliff, and the hall lies below it, as in Goma Cave.
 BANK = dict(**{'from': 'map_021'}, rect=[19, 11, 9, 3], at=[23, 21])
