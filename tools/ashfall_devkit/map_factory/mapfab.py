@@ -168,19 +168,25 @@ class Library:
                   which leaves out every flat walkable layer-0 cell (trees: keep trunk and canopy only);
                   transparent overhead cells are always left out."""
 
-    def __init__(self, name):
+    def __init__(self, name, mixed=False):
         self.name = name; self.path = library_path(name); need(self.path.is_file(), f'library {name}: {self.path} not found')
-        self.terrains, self.prefabs, self.autotiles = {}, {}, {}
+        self.terrains, self.prefabs, self.autotiles, self.textures = {}, {}, {}, {}
         for n, line in enumerate(self.path.read_text().splitlines(), 1):
             if not line.strip() or line.startswith('#'):
                 continue
             f = line.split('\t'); f += [''] * (11 - len(f))
             kind, name_, src, x, y, w, h, tags, mask, base, note = f[:11]
-            need(kind in ('terrain', 'prefab', 'autotile'), f'{self.path.name}:{n}: kind must be terrain, prefab or autotile')
+            need(kind in ('terrain', 'prefab', 'autotile', 'texture'), f'{self.path.name}:{n}: kind must be terrain, prefab, autotile or texture')
             need(re.fullmatch(r'[a-z][a-z0-9_]*', name_), f'{self.path.name}:{n}: bad name {name_!r}')
             rect = tuple(int(v) for v in (x, y, w, h))
             if kind == 'terrain' and name_ in self.terrains:     # a terrain may sample several rectangles
                 self.terrains[name_]['extra'].append(dict(source=src, rect=rect, base=base or '0', line=n)); continue
+            if kind == 'texture':
+                # A seamless block of painted ground, laid by position (cobbles keep their bond); several blocks
+                # under one name are mixed block by block (hand-painted grass and sand that never repeats).
+                need(base in ('', '0'), f'{self.path.name}:{n}: a texture is flat ground at height 0')
+                e = self.textures.setdefault(name_, dict(kind='texture', name=name_, source=src, rect=rect, tags=[], base='0', line=n, blocks=[]))
+                e['blocks'].append(dict(source=src, rect=rect, line=n)); continue
             need(name_ not in self.terrains and name_ not in self.prefabs, f'{self.path.name}:{n}: duplicate {name_}')
             need(base in ('', 'auto') or re.fullmatch(r'\d+', base) and int(base) % 2 == 0,
                  f'{self.path.name}:{n}: base must be empty, auto or an even height')
@@ -190,12 +196,17 @@ class Library:
                 need(rect[2:] == (3, 3), f'{self.path.name}:{n}: an autotile samples exactly 3x3 cells (corners, edges, centre)')
             {'terrain': self.terrains, 'prefab': self.prefabs, 'autotile': self.autotiles}[kind][name_] = entry
         keys = {}
-        for e in list(self.terrains.values()) + [x for t in self.terrains.values() for x in t['extra']] + list(self.prefabs.values()) + list(self.autotiles.values()):
+        for e in list(self.terrains.values()) + [x for t in self.terrains.values() for x in t['extra']] + list(self.prefabs.values()) + \
+                list(self.autotiles.values()) + [b for t in self.textures.values() for b in t['blocks']]:
             s = Source.get(e['source']); x, y, w, h = e['rect']
             need(w > 0 and h > 0 and x >= 0 and y >= 0 and x + w <= s.W and y + h <= s.H,
                  f'{self.path.name}:{e["line"]}: rect outside {e["source"]} ({s.W}x{s.H})')
             keys.setdefault(s.key, []).append(e.get('name', f'line {e["line"]}'))
-        need(len(keys) <= 1, f'library {name} mixes tilesets: {list(keys.values())}')
+        for nm in self.textures:
+            need(nm not in self.terrains and nm not in self.prefabs, f'{self.path.name}: {nm} is both a texture and a terrain or prefab')
+        # A composite map (composite.py) builds its own tileset, so its library may draw on several.
+        self.tilesets = len(keys)
+        need(mixed or len(keys) <= 1, f'library {name} mixes tilesets: {list(keys.values())} (a spec with "composite": true may)')
         for p in self.prefabs.values():
             need(p['mask'] in (None, 'ground') or p['mask'] in self.terrains, f'{p["name"]}: mask must be a terrain or "ground"')
 
@@ -248,8 +259,8 @@ class Library:
                     continue
                 for li in range(3):
                     c = s.grounded(li, x + dx, y + dy, base)
-                    if li == 0 and tuple(s.d['mt'][c[0] & 4095]) in masked:
-                        continue
+                    if li == 0 and tuple(s.d['mt'][c[0] & 4095]) in masked and not 1 <= c[1] <= 239:
+                        continue                              # a doorway drawn as void is still the doorway
                     if li == 0 and p['mask'] == 'ground' and c[1] == 0 and (c[2][0] & 15) in (0, 14, 15) and (
                             c[2][1] == 0 or all(s.transparent(k, s.cell(k, x + dx, y + dy)[0] & 4095) for k in (1, 2))):
                         continue                              # flat walkable ground with nothing above: target's ground shows
@@ -284,7 +295,8 @@ class Tables:
     whole table first with "full_table"), deduplicated by content, appended in build order and never
     reordered once on disk, so a selective rebuild keeps every other cell's numbers."""
 
-    def __init__(self, primary, existing=None, full=False):
+    def __init__(self, primary, existing=None, full=False, comp=None):
+        self.comp = comp
         if existing:
             self.mt, self.shapes = [tuple(r) for r in existing[0]], [tuple(r) for r in existing[1]]
         elif full:
@@ -299,16 +311,42 @@ class Tables:
             self.shape_index.setdefault(r, i)
         self.primary = primary
 
-    def adopt(self, src, cell):
-        """Map a source cell into this map's tables. cell = (word, behavior, shape index or shape row)."""
+    def adopt(self, src, cell, li=0):
+        """Map a source cell into this map's tables. cell = (word, behavior, shape index or shape row); li is the
+        layer it is drawn on (a composite renumbers tiles by the source layer's character base)."""
         p, b, z = cell
-        row = tuple(src.d['mt'][p & 4095]); i = self.mt_index.get(row)
+        row = tuple(src.d['mt'][p & 4095])
+        if self.comp is not None:
+            row = self.comp.translate(src, li, row)
+        i = self.mt_index.get(row)
         if i is None:
             i = len(self.mt); need(i < 4095, 'metatile table full (4095)'); self.mt.append(row); self.mt_index[row] = i
         sh = tuple(src.d['shapes'][z]) if isinstance(z, int) else tuple(z); j = self.shape_index.get(sh)
         if j is None:
             j = len(self.shapes); need(j < 256, 'shape table full (256)'); self.shapes.append(sh); self.shape_index[sh] = j
         return ((p & 0xf000) | i, b, j)
+
+
+    def finalize(self, layers):
+        """A composite's rows hold placeholder tile words until its colours are packed (composite.py): replace
+        them with final words, fold rows that turn out equal to an earlier one (so a rebuild over a table on
+        disk appends nothing it already has), and renumber the cells in `layers` to match."""
+        if self.comp is None:
+            return
+        self.comp.finalize(); fw = self.comp.final_word
+        final, remap, index = [], {}, {}
+        for i, r in enumerate(self.mt):
+            f = tuple(fw(w) for w in r)
+            if f in index:
+                remap[i] = index[f]
+            else:
+                index[f] = remap[i] = len(final); final.append(f)
+        placeholder = {r: remap[i] for i, r in enumerate(self.mt)}
+        self.mt = final; self.mt_index = dict(index); self.mt_index.update(placeholder)
+        for layer in layers:
+            for k, (p, b, z) in enumerate(layer):
+                layer[k] = ((p & 0xf000) | remap.get(p & 4095, p & 4095), b, z)
+        self.fill_remap = remap
 
 
 class Model:
@@ -342,15 +380,22 @@ def resolve_fill(primary):
 class Builder:
     OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch')
 
-    def __init__(self, spec, existing_tables=None):
+    def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
-        self.lib = Library(spec['library'])
+        self.composite = bool(spec.get('composite'))
+        self.lib = Library(spec['library'], mixed=self.composite)
         self.primary = Source.get(spec.get('tileset') or next(iter(self.lib.terrains.values()))['source'])
-        lk = next(iter(Source.get(e['source']).key for e in list(self.lib.terrains.values()) + list(self.lib.prefabs.values())))
-        need(lk == self.primary.key, f'tileset {self.primary.ref} does not match library {self.lib.name}')
-        self.tables = Tables(self.primary, existing_tables, spec.get('full_table', False))
+        self.comp = None
+        if self.composite:
+            import composite
+            need(not spec.get('full_table'), 'full_table copies one source table; a composite builds its own')
+            self.comp = composite.Composite(existing_dir if existing_tables else None)
+        else:
+            lk = next(iter(Source.get(e['source']).key for e in list(self.lib.terrains.values()) + list(self.lib.prefabs.values())))
+            need(lk == self.primary.key, f'tileset {self.primary.ref} does not match library {self.lib.name}')
+        self.tables = Tables(self.primary, existing_tables, spec.get('full_table', False), self.comp)
         W, H = spec['size']; fill = resolve_fill(self.primary)
-        fill = [self.tables.adopt(self.primary, f) for f in fill]
+        fill = [self.tables.adopt(self.primary, f, li) for li, f in enumerate(fill)]
         self.m = Model(W, H, self.tables, fill); self.fill = fill
         self.seed = spec.get('seed', 0); self.warnings = []
 
@@ -364,12 +409,24 @@ class Builder:
                  f'section {sec["name"]}: rect outside the map')
             for i, op in enumerate(sec.get('ops', [])):
                 getattr(self, 'op_' + op['op'])(sec, rect, i, op, self.rng(sec, i))
+        self.tables.finalize(self.m.layers)
+        self.fill = [self.tables.adopt(self.primary, f, li) for li, f in enumerate(resolve_fill(self.primary))]
         return self.m
 
     # -- helpers
     @staticmethod
     def clip(rect, x, y):
         return rect[0] <= x < rect[0] + rect[2] and rect[1] <= y < rect[1] + rect[3]
+
+    def terrain_at(self, name, x, y, rng):
+        """Ground for cell (x, y): a texture by position, else a weighted terrain variant."""
+        tx = self.lib.textures.get(name)
+        if tx is None:
+            return self.terrain_pick(name, rng)
+        bw, bh = tx['blocks'][0]['rect'][2:]
+        k = random.Random(f'{self.seed}:{name}:{x // bw}:{y // bh}').randrange(len(tx['blocks'])) if len(tx['blocks']) > 1 else 0
+        blk = tx['blocks'][k]; s = Source.get(blk['source']); bx, by, w, h = blk['rect']
+        return s, (s.cell(0, bx + x % w, by + y % h)[0], 0, (0, 0, 0, 0))
 
     def terrain_pick(self, name, rng):
         s, variants = self.lib.terrain_cells(name)
@@ -396,7 +453,7 @@ class Builder:
                 continue
             if 1 <= c[1] <= 239:
                 c = (c[0], remap.get(c[1], 0), c[2])
-            self.m.put(li, x, y, self.tables.adopt(s, c), own)
+            self.m.put(li, x, y, self.tables.adopt(s, c, li), own)
             if solid and li == 0:
                 self.m.solid[y * self.m.W + x] = True
         self.m.placements.append(dict(section=sec['name'], op=i, prefab=name, x=x0, y=y0, w=w, h=h, door=door))
@@ -407,7 +464,7 @@ class Builder:
         for y in range(r[1], r[1] + r[3]):
             for x in range(r[0], r[0] + r[2]):
                 if self.clip(rect, x, y):
-                    s, c = self.terrain_pick(op['terrain'], rng)
+                    s, c = self.terrain_at(op['terrain'], x, y, rng)
                     self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
 
     def op_place(self, sec, rect, i, op, rng):
@@ -436,7 +493,7 @@ class Builder:
                 for x in range(g[0], g[0] + g[2]):
                     if self.clip(rect, x, y):
                         if op.get('gap_terrain'):
-                            s, c = self.terrain_pick(op['gap_terrain'], rng); self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, 'gap'))
+                            s, c = self.terrain_at(op['gap_terrain'], x, y, rng); self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, 'gap'))
                         for li in (1, 2):
                             self.m.put(li, x, y, self.fill[li])
                         self.m.solid[y * self.m.W + x] = False; self.m.reserved[y * self.m.W + x] = True
@@ -457,7 +514,7 @@ class Builder:
                         cells.add((x + k, y) if px == qx else (x, y + k))
         for x, y in sorted(cells):
             if self.clip(rect, x, y) and self.m.inside(x, y) and not self.m.solid[y * self.m.W + x]:
-                s, c = self.terrain_pick(op['terrain'], rng)
+                s, c = self.terrain_at(op['terrain'], x, y, rng)
                 self.m.put(0, x, y, self.tables.adopt(s, c), (sec['name'], i, op['terrain']))
                 self.m.reserved[y * self.m.W + x] = True
 
@@ -476,7 +533,7 @@ class Builder:
             col = 0 if (x - 1, y) not in cells else 2 if (x + 1, y) not in cells else 1
             src, piece = self.lib.autotile_piece(op['autotile'], row, col)
             for li, c in piece:
-                self.m.put(li, x, y, self.tables.adopt(src, c), (sec['name'], i, op['autotile']) if li == 0 else None)
+                self.m.put(li, x, y, self.tables.adopt(src, c, li), (sec['name'], i, op['autotile']) if li == 0 else None)
             if op.get('reserve', True):
                 self.m.reserved[y * self.m.W + x] = True
 
@@ -540,7 +597,7 @@ class Builder:
 # --------------------------------------------------------------------------- spec
 
 SPEC_KEYS = {'id', 'label', 'library', 'tileset', 'size', 'seed', 'sections', 'entrances', 'npcs', 'targets',
-             'intended_unreachable', 'note', 'scene', 'full_table'}
+             'intended_unreachable', 'note', 'scene', 'full_table', 'composite', 'generator'}
 
 
 def validate(spec):
@@ -621,8 +678,14 @@ def read_tables(out):
     return mt, sh
 
 
+COMPOSITE_SHEETS = [('Palette', 'palette.gbapal.lz'), ('TilesA', 'tiles_a.4bpp.mtf'), ('TilesB', 'tiles_b.4bpp.mtf'),
+                    ('TilesC', 'tiles_c.4bpp.mtf'), ('TilesD', 'tiles_d.4bpp.mtf')]
+
+
 def map_asm(spec, primary, extra):
-    L = 'Field_Fab' + spec['label']; d = f'{MAPDIR}/{dirname(spec)}'; hd = primary.d['header']; W, H = spec['size']
+    L = 'Field_Fab' + spec['label']; d = f'{MAPDIR}/{dirname(spec)}'; hd = list(primary.d['header']); W, H = spec['size']
+    if spec.get('composite'):
+        hd[7:10] = [1, 1, 1]                       # every layer reads sheets A and B (composite.py)
     lay = [l[2:8] for l in primary.d['layers']]
     def layer(x, y, l): return f'\tmap_layer {x}, {y}, ' + ', '.join(str(v) for v in l)
     parts = [('METATILES', 'metatiles.delta1.lz'), ('SHAPES', 'shapes.table.lz'), ('GRID', 'map.grid.lz')]
@@ -640,13 +703,16 @@ def map_asm(spec, primary, extra):
     for k, f in parts + [o for o in opt if o[0] in extra]:
         lines += [f'.L{L}_{k}:', f'\t.incbin "{d}/{f}"', '\t.balign 4, 0']
     lines += [f'.L{L}_MARKERS:', '\ttreasure_spots_end', '\t.balign 4, 0']
+    if spec.get('composite'):
+        for k, f in COMPOSITE_SHEETS:
+            lines += [f'\t.global {L}_{k}', f'{L}_{k}:', f'\t.incbin "{d}/{f}"', '\t.balign 4, 0']
     return '\n'.join(lines) + '\n'
 
 
 def write_output(spec, b, out, only=None):
     """Write the map folder. With only=SECTION, keep every cell outside that section's rect as it is on disk."""
     m = b.m; fill = (resolve_fill(b.primary)[0])
-    fill = b.tables.adopt(b.primary, fill)
+    fill = b.tables.adopt(b.primary, fill, 0)
     if only:
         sec = next((s for s in spec['sections'] if s['name'] == only), None); need(sec, f'--only: no section {only!r}')
         need((out / 'map.txt').is_file(), '--only needs an existing build in --out')
@@ -659,7 +725,7 @@ def write_output(spec, b, out, only=None):
     out.mkdir(parents=True, exist_ok=True)
     extra = {}
     for kind, name in (('ANIMATION', 'tileset_anims.tsv'), ('BLEND', 'blend.tsv')):
-        src = b.primary.asset(kind)
+        src = None if b.composite else b.primary.asset(kind)   # a composite's tiles are renumbered: no animation
         if src and (ROOT / src).is_file():
             extra[kind] = name; (out / name).write_text((ROOT / src).read_text())
     hdr_mt = (ROOT / project().headers[b.primary.labels[0]][0]).with_name('metatiles.tsv').read_text().splitlines()[0]
@@ -668,13 +734,15 @@ def write_output(spec, b, out, only=None):
     (out / 'shapes.tsv').write_text(table_text(hdr_sh, b.tables.shapes, False))
     (out / 'map.txt').write_text(grid_text(m, fill))
     (out / 'map.s').write_text(map_asm(spec, b.primary, extra))
+    if b.composite:
+        b.comp.write(out)
     return extra
 
 
 def scene_data(b, layers=None):
     """A viewer.Project.load-shaped dict for the generated map, so the native renderer and terrain model apply."""
     m = b.m; layers = layers or m.layers; d = dict(b.primary.d); W, H = m.W, m.H
-    fill = b.tables.adopt(b.primary, resolve_fill(b.primary)[0])
+    fill = b.tables.adopt(b.primary, resolve_fill(b.primary)[0], 0)
     cells = [fill] * (GRID * GRID)
     for y in range(H):
         for x in range(W):
@@ -685,6 +753,10 @@ def scene_data(b, layers=None):
     lays = [[0, 0] + b.primary.d['layers'][0][2:], [2 * W, 0] + b.primary.d['layers'][1][2:], [0, 2 * H] + b.primary.d['layers'][2][2:]]
     d.update(header=hd, layers=lays, cells=cells, original=cells, mt=[list(r) for r in b.tables.mt],
              shapes=[list(r) for r in b.tables.shapes], placeholders=0, markers=[], label='Field_Fab' + b.spec['label'], scenes=[])
+    if b.composite:
+        hd[7:10] = [1, 1, 1]
+        d.update(art=b.comp.art(), palette=b.comp.palette(), animText=None, blendText=None, blendExpected=False,
+                 blendInventory=None, animationInventory=dict(frameCommands=0, sourceTiles=[], destinationTiles=[]))
     return d
 
 
@@ -770,11 +842,12 @@ def reachability(b, layers=None):
     # Exits grouped by behavior: one reachable cell of an exit region is enough.
     by = {}
     for t in targets:
-        if t['kind'] == 'trigger':
+        if t['kind'] == 'trigger' and tuple(t['cell']) not in intended:
             by.setdefault(t['behavior'], []).append(t['reachable'])
     exits_bad = sorted(k for k, v in by.items() if not any(v))
     others_bad = [t for t in bad if t['kind'] != 'trigger']
     return dict(status='failed' if exits_bad or others_bad else 'passed', evidence='STATIC', reachable_cells=len(seen),
+                intended_unreachable=sorted(intended),
                 unreachable_triggers=exits_bad, unreachable_targets=others_bad, targets=len(targets))
 
 
@@ -842,6 +915,11 @@ def budget(out, extra):
                 new_resources=1, note='borrows the primary palette and tile sheets: no new graphics resources')
 
 
+def composite_budget(b):
+    """Tile and palette use of a composite against the GBA limits (composite.py), or None."""
+    return b.comp.report() if b.composite else None
+
+
 def diff_layers(a, b, W, H):
     out = []
     for li in range(3):
@@ -854,7 +932,7 @@ def diff_layers(a, b, W, H):
 def check(spec, out):
     b = None
     disk_tables = read_tables(out) if (out / 'metatiles.tsv').is_file() else None
-    b = Builder(spec, disk_tables)
+    b = Builder(spec, disk_tables, out)
     b.build(); W, H = b.m.W, b.m.H
     res = dict(spec=spec['id'], out=str(out), evidence='STATIC')
     if not (out / 'map.txt').is_file():
@@ -900,7 +978,7 @@ def repair(spec, out, apply):
         jdir = ROOT / 'out/mapfab_journal' / spec['id']; jdir.mkdir(parents=True, exist_ok=True)
         stamp = hashlib.sha1((out / 'map.txt').read_bytes()).hexdigest()[:12]
         (jdir / f'map.txt.{stamp}.before').write_bytes((out / 'map.txt').read_bytes())
-        fill = b.tables.adopt(b.primary, resolve_fill(b.primary)[0])
+        fill = b.tables.adopt(b.primary, resolve_fill(b.primary)[0], 0)
         b2 = copy.copy(b); b2.m = copy.copy(b.m); b2.m.layers = fixed
         (out / 'map.txt').write_text(grid_text(b2.m, fill))
         report.update(applied=True, undo=str(jdir / f'map.txt.{stamp}.before'))
@@ -975,6 +1053,8 @@ def prefab_sheet(lib, path, names=None):
         w, h = lib.prefabs[n]['rect'][2:]
         spec = dict(id='sheet_preview', label='SheetPreview', library=lib.name, size=[w + 2, h + 2], seed=0,
                     sections=[dict(name='s', ops=[dict(op='fill', terrain=ground), dict(op='place', prefab=n, at=[1, 1])])])
+        if lib.tilesets > 1:
+            spec['composite'] = True
         b = Builder(spec); b.build()
         art = render(b); col = core.overlay(FabMap(b), scale=1, grid=False).convert('RGB')
         both = Image.new('RGB', (art.width * 2 + 4, art.height), (24, 24, 28)); both.paste(art, (0, 0)); both.paste(col, (art.width + 4, 0))
@@ -1028,7 +1108,7 @@ def main(argv=None):
         elif a.cmd == 'view':
             r = view(a.source, [int(v) for v in a.rect.split(',')] if a.rect else None, a.png, a.scale)
         elif a.cmd == 'prefabs':
-            lib = Library(a.library)
+            lib = Library(a.library, mixed=True)   # a listing or sheet only; Builder enforces one tileset
             names = lib.with_tag([a.tag]) if a.tag else sorted(lib.prefabs)
             r = dict(library=lib.name, terrains={n: dict(source=t['source'], rect=t['rect']) for n, t in lib.terrains.items()},
                      prefabs={n: dict(source=lib.prefabs[n]['source'], rect=lib.prefabs[n]['rect'], tags=lib.prefabs[n]['tags'], mask=lib.prefabs[n]['mask']) for n in names})
@@ -1038,7 +1118,7 @@ def main(argv=None):
             spec = load_spec(a.spec); out = Path(a.out) if a.out else ROOT / 'out/mapfab' / dirname(spec)
             if a.cmd == 'build':
                 existing = read_tables(out) if (a.only and (out / 'metatiles.tsv').is_file()) else None
-                b = Builder(spec, existing); b.build(); extra = write_output(spec, b, out, a.only)
+                b = Builder(spec, existing, out); b.build(); extra = write_output(spec, b, out, a.only)
                 r = dict(spec=spec['id'], out=str(out), size=spec['size'], metatiles=len(b.tables.mt), shapes=len(b.tables.shapes),
                          placements=len(b.m.placements), only=a.only, files=sorted(os.listdir(out)), warnings=b.warnings,
                          triggers=trigger_cells(b))

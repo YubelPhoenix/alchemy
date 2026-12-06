@@ -1,0 +1,21 @@
+{
+ "id": "tf_harbor",
+ "label": "TfHarbor",
+ "note": "Townforge demonstration harbor: an isolated development map reached only from a diagnostic save. Not campaign content.",
+ "seed": 7,
+ "size": [48, 40],
+ "library": "harbor",
+ "interior_library": "harbor_interior",
+ "family": {"prefix": "Northroad", "scene_file": "games/tbs/src/scene/northroad.c",
+            "tables": "games/tbs/src/scene/northroad_scene_tables.inc", "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"},
+ "waterfront": {"width": 7, "docks": 2},
+ "districts": [
+  {"name": "lanes", "kind": "residential"},
+  {"name": "market", "kind": "commercial", "buildings": ["inn", "shop_market", "shop_arch", "house_east", "house_dome"]},
+  {"name": "harbor", "kind": "maritime"}
+ ],
+ "plaza": {"feature": "well"},
+ "vegetation": 0.6,
+ "clutter": 0.6,
+ "npcs": 2
+}

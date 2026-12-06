@@ -1,0 +1,10 @@
+# Kalay interiors (map_094, StuccoRoomsA): whole furnished rooms, harvested with harvest.py rooms and reviewed.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_094	0	0	1	1	wall			void outside the rooms (impassable)
+prefab	room_00	map_094	2	3	12	11	room,interior,house	void	0	harvested room; doorway triggers [1, 1, 200, 200]
+prefab	room_01	map_094	17	3	13	11	room,interior,house	void	0	harvested room; doorway triggers [2, 2, 201, 201]
+prefab	room_02	map_094	31	3	15	14	room,interior,shop	void	0	harvested room; doorway triggers [3, 3, 101, 101]
+prefab	room_03	map_094	19	16	17	15	room,interior,shop	void	0	harvested room; doorway triggers [6, 6, 5, 5]
+prefab	room_04	map_094	2	18	15	11	room,interior,inn	void	0	harvested room; doorway triggers [4, 4, 100, 100, 203, 203]
+prefab	room_05	map_094	38	19	17	14	room,interior,house,large	void	0	harvested room; doorway triggers [7, 7, 8, 8, 204, 204]
+prefab	room_09	map_094	20	46	11	10	room,interior,house	void	0	harvested room; doorway triggers [17]
