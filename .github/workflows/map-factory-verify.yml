@@ -3,10 +3,10 @@ name: Ashfall — Map Factory verification (build + mGBA)
 # Builds the branch's ROM from a clean clone, runs the Map Factory tests, plays the
 # disposable demonstration (generated yard <-> cottage, NPCs, once-only reward, native
 # save + power cycle) in mGBA 0.10.5 with ordinary key input from a diagnostic start,
-# and commits the reports to evidence/<branch>. Never main; never publishes a ROM.
+# and uploads diagnostic reports as expiring evidence artifacts. Never main; never publishes a ROM.
 on:
   push:
-    branches: ['dev/*map-factory*']
+    branches: ['dev/*map-factory*', 'dev/*townforge*']
   workflow_dispatch:
 
 permissions:
@@ -47,6 +47,7 @@ jobs:
           arm-none-eabi-size -A out/tbs-en/tbs-en.elf | grep -E 'rom_tail|overlay' > evidence/sections.txt || true
       - name: Map Factory tests and previews
         run: |
+          set -o pipefail
           python3 tools/ashfall_devkit/map_factory/test_mapfab.py 2>&1 | tee evidence/mapfab-tests.txt
           # the yard/cottage demonstration is integrated only on branches that applied specs/demo_plan.json
           for m in $([ -d games/tbs/src/map/fab_demo_yard ] && echo demo_yard demo_cottage); do
@@ -98,6 +99,8 @@ jobs:
           echo "generated-map validation failures: $fails" | tee -a evidence/summary.txt
           test "$fails" -eq 0
       - name: Play the Townforge harbor and Dunforge dungeon (headless, diagnostic start, ordinary key input)
+        # The tools-only branch intentionally does not contain these scenes.
+        if: hashFiles('games/tbs/src/map/fab_tf_harbor/map.s', 'games/tbs/src/map/fab_df_gaol_f1/map.s') != ''
         run: |
           set +e
           python3 tools/ashfall_devkit/runner/ashfall_runner.py tools/ashfall_devkit/runner/scenarios/forge-demo-tour.json \
