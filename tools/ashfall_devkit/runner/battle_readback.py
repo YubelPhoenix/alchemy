@@ -29,8 +29,10 @@ def _unit(g,address,unit_id):
     if not _ewram(address,UNIT_SIZE):raise ValueError('Battle unit outside EWRAM')
     b=g.read(address,UNIT_SIZE)
     maxhp,maxpp,hp,pp,atk,defense,agi=struct.unpack_from('<hhhhHHH',b,0x34)
+    # TBS uses Unit.id at 0x128. The trailing 0x14a halfword is unused
+    # in TBS (a TLA field), so it cannot identify the actual enemy.
     return dict(unit=unit_id,level=b[0xf],hp=hp,hp_max=maxhp,pp=pp,pp_max=maxpp,attack=atk,defense=defense,agility=agi,
-                enemy_id=struct.unpack_from('<H',b,0x14a)[0] if unit_id>=0x80 else None)
+                enemy_id=b[0x128] if unit_id>=0x80 else None)
 
 def read_battle_snapshot(g,symbols):
     g.halt()
