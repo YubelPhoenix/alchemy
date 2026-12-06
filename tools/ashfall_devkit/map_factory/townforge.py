@@ -3,6 +3,8 @@
 
     python3 townforge.py town TOWN.json [--out DIR] [--seed N]       exterior + interior specs, integration plan
     python3 townforge.py preview TOWN.json --png P [--seed N]        render the exterior (no files written)
+    python3 townforge.py combine TOWN.json DUNGEON.json --out DIR    both, linked, in one integration plan
+    python3 townforge.py tour GEN --town ID --dungeon ID --out S.json the runner scenario that plays it (after integrate)
 
 Everything it writes is a normal Map Factory spec (`mapfab.py build/check/repair`) and a normal integration
 plan (`integrate.py plan/apply`), so a generated town stays fully editable: change a section's ops by hand,
@@ -314,13 +316,119 @@ def generate(town, out, seed=None):
     return p, ext, ints, plan
 
 
+def combine(town_path, dungeon_path, out, plan_id='forge_demo'):
+    """One integration plan for a town and a dungeon that lead into each other (scene_gen checks exits in both
+    directions, so linked scenes must arrive in one transaction)."""
+    import dunforge
+    town = json.loads(Path(town_path).read_text()); dun = json.loads(Path(dungeon_path).read_text())
+    _, ext, ints, tplan = generate(town, out); g, specs, dplan, rep = dunforge.generate(dun, out)
+    need(town['family'] == dun['family'], 'town and dungeon must share one scene family')
+    msgs = dict(tplan['scenes']['messages']); msgs.update(dplan['scenes']['messages'])
+    plan = dict(id=plan_id, note=f'{town["id"]} and {dun["id"]}: generated, isolated development maps; not campaign content.',
+                maps=tplan['maps'] + dplan['maps'],
+                scenes=dict(id=plan_id, family=town['family'], messages=msgs,
+                            scenes=tplan['scenes']['scenes'] + dplan['scenes']['scenes']),
+                quest=dplan['quest'])
+    (Path(out) / f'{plan_id}_plan.json').write_text(json.dumps(plan, indent=1) + '\n')
+    return plan, rep
+
+
+def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
+    """A runner scenario that plays the integrated demo with ordinary keys from one diagnostic start: every
+    door in and out, a street conversation, the walk into the dungeon, the whole quest (offer, key, warden
+    battle, reward), a native save and a power cycle. Flags are read from flags.h as the integration
+    allocated them."""
+    import re
+    g = Path(gen_dir); town = json.loads((g / f'{town_id}.json').read_text())
+    floors = sorted(g.glob(f'{dungeon_id}_f*.json')); floors = [json.loads(f.read_text()) for f in floors]
+    flags_h = (mapfab.ROOT / 'games/tbs/include/flags.h').read_text(); q = dungeon_id.upper()
+    fl = {m[1].lower(): m[2] for m in re.finditer(r'#define FLAG_' + q + r'_(\w+)\s+(0x[0-9a-f]+)', flags_h)}
+    need({'has_key', 'rewarded', 'stage_asked', 'warden_won'} <= set(fl), f'flags for {dungeon_id} not in flags.h: integrate first')
+    px = lambda c: c * 16 + 8                                                    # noqa: E731
+    harbor = prefix + town['label']; tmap = f'fab_{town_id}'
+    ents = {e['id']: e for e in town['entrances']}; door_ids = sorted(k for k in ents if k > 1)
+    steps = [dict(expect=dict(scene=f'SceneId_{harbor}', near=[px(ents[1]['x']), px(ents[1]['y']), 8], dialogue='closed'),
+                  label='arrived in the generated harbor'), dict(shot='harbor-arrival')]
+    others = lambda k: [d for d in door_ids if d != k] + [1]                    # noqa: E731
+    for k in (doors or door_ids):
+        e = ents[k]; inner = json.loads((g / f'{town_id}_in{k - 1:02d}.json').read_text())
+        ie = inner['entrances'][0]; iname = prefix + inner['label']
+        steps += [dict(walk_to=[px(e['x']), px(e['y'])], map=tmap, avoid_behaviors=others(k), tol=4, budget=90),
+                  dict(press='UP', hold=0.5, wait=2.0),
+                  dict(expect=dict(scene=f'SceneId_{iname}', near=[px(ie['x']), px(ie['y']), 16]), label=f'door {k} leads into its furnished interior'),
+                  dict(shot=f'interior-{k}'),
+                  dict(press='DOWN', hold=0.5, wait=2.0),
+                  dict(expect=dict(scene=f'SceneId_{harbor}', near=[px(e['x']), px(e['y']), 16]), label=f'interior {k} returns to its door')]
+    n = town['npcs'][0]
+    steps += [dict(walk_to=[px(n['x'] - 1), px(n['y'])], map=tmap, avoid_behaviors=door_ids + [1], tol=4, budget=90),
+              dict(press='RIGHT', hold=0.05, wait=0.4), dict(press='A', wait=1.0),
+              dict(expect=dict(dialogue='open'), label='a harbor resident speaks (generated line)'), dict(shot='harbor-npc'),
+              dict(free=True, max=20), dict(expect=dict(dialogue='closed'))]
+    f1, f2 = floors[0], floors[-1]; n1, n2 = prefix + f1['label'], prefix + f2['label']
+    steps += [dict(walk_to=[px(ents[1]['x']), px(ents[1]['y'])], map=tmap, avoid_behaviors=door_ids, tol=4, budget=90),
+              dict(press='LEFT', hold=0.6, wait=2.5),
+              dict(expect=dict(scene=f'SceneId_{n1}', near=[px(f1['entrances'][0]['x']), px(f1['entrances'][0]['y']), 16]),
+                   label='the harbor road leads into the generated dungeon'), dict(shot='dungeon-f1-arrival')]
+    def talk(fmap, npc, label, until=None, battle=False):
+        out = [dict(walk_to=[px(npc['x']), px(npc['y'] + 1)], map=fmap, tol=4, budget=120),
+               dict(press='UP', hold=0.05, wait=0.4), dict(press='A', wait=1.0), dict(shot=label)]
+        if until:
+            out.append(dict(until=dict(flags=until), press='A', max=14, wait=0.9))
+        out.append(dict(free=True, max=24, or_battle=True) if battle else dict(free=True, max=24))
+        return out
+    keeper, prisoner = f1['npcs'][0], f1['npcs'][1]; warden = f2['npcs'][-1]
+    steps += talk(f'fab_{f1["id"]}', keeper, 'keeper-offer', {fl['stage_asked']: 1})
+    steps += [dict(expect=dict(flags={fl['stage_asked']: 1, fl['has_key']: 0}), label='the keeper asks for help (stage asked)')]
+    steps += talk(f'fab_{f1["id"]}', prisoner, 'prisoner')
+    steps += [dict(expect=dict(flags={fl['has_key']: 1}), label='the prisoner hands over the key')]
+    down = next(e for e in f1['entrances'] if e['id'] == 2)
+    steps += [dict(walk_to=[px(down['x']), px(down['y'])], map=f'fab_{f1["id"]}', tol=4, budget=150),
+              dict(press='UP', hold=0.8, wait=2.5),
+              dict(expect=dict(scene=f'SceneId_{n2}'), label='the way down leads to the lower floor'), dict(shot='dungeon-f2-arrival')]
+    steps += talk(f'fab_{f2["id"]}', warden, 'warden', battle=True)
+    steps += [dict(fight=dict(ending='victory')), dict(free=True, max=20),
+              dict(expect=dict(scene=f'SceneId_{n2}', flags={fl['warden_won']: 1}), label='the warden is beaten (exact return)'),
+              dict(shot='warden-beaten')]
+    e1 = f2['entrances'][0]
+    steps += [dict(walk_to=[px(e1['x']), px(e1['y'])], map=f'fab_{f2["id"]}', tol=4, budget=150),
+              dict(press='DOWN', hold=0.8, wait=2.5),
+              dict(expect=dict(scene=f'SceneId_{n1}', near=[px(down['x']), px(down['y']), 16]), label='back up the stairs to the first floor'),
+              dict(remember_coins=True)]
+    steps += talk(f'fab_{f1["id"]}', keeper, 'keeper-reward')
+    steps += [dict(expect=dict(flags={fl['rewarded']: 1}, coins_delta=120, dialogue='closed'), label='the keeper pays the reward once'),
+              dict(native_save=dict(flags=[fl['rewarded'], fl['warden_won'], fl['has_key']])), dict(reload=True),
+              dict(expect=dict(scene=f'SceneId_{n1}', flags={fl['rewarded']: 1, fl['warden_won']: 1}, coins_delta=120),
+                   label='after a native save and power cycle the quest stays done and paid once'),
+              dict(shot='after-reload')]
+    sc = dict(name='forge-demo-tour', note='Townforge harbor + Dunforge dungeon demonstration. Diagnostic start (patched save) in the '
+                                           'isolated harbor, then ordinary keys only. Not campaign content; not natural progression.',
+              requires_symbols=[f'SceneId_{harbor}', f'SceneId_{n1}', f'SceneId_{n2}'],
+              start=dict(mode='diagnostic', scene=f'SceneId_{harbor}', entrance=1, xz=[px(ents[1]['x']), px(ents[1]['y'])], flags=[],
+                         coins=100),
+              steps=steps)
+    Path(out).write_text(json.dumps(sc, indent=1) + '\n')
+    return sc
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     g = sub.add_parser('town'); g.add_argument('town'); g.add_argument('--out'); g.add_argument('--seed', type=int)
     v = sub.add_parser('preview'); v.add_argument('town'); v.add_argument('--png', required=True); v.add_argument('--seed', type=int)
     v.add_argument('--scale', type=int, default=1)
+    tr = sub.add_parser('tour'); tr.add_argument('gen'); tr.add_argument('--town', required=True); tr.add_argument('--dungeon', required=True)
+    tr.add_argument('--prefix', default='Northroad'); tr.add_argument('--out', required=True)
+    c = sub.add_parser('combine'); c.add_argument('town'); c.add_argument('dungeon'); c.add_argument('--out', required=True)
+    c.add_argument('--id', default='forge_demo')
     a = ap.parse_args(argv)
+    if a.cmd == 'tour':
+        sc = tour(a.gen, a.town, a.dungeon, a.prefix, a.out)
+        print(json.dumps(dict(scenario=a.out, steps=len(sc['steps'])), indent=1)); return 0
+    if a.cmd == 'combine':
+        plan, rep = combine(a.town, a.dungeon, a.out, a.id)
+        print(json.dumps(dict(plan=f'{a.out}/{a.id}_plan.json', maps=plan['maps'], scenes=len(plan['scenes']['scenes']),
+                              dungeon_report=rep['status'], problems=rep['problems']), indent=1))
+        return 0 if rep['status'] == 'passed' else 1
     town = json.loads(Path(a.town).read_text())
     try:
         if a.cmd == 'town':

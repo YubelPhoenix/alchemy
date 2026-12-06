@@ -193,7 +193,12 @@ class Library:
             entry = dict(kind=kind, name=name_, source=src, rect=rect, tags=[t for t in tags.split(',') if t],
                          mask=mask or None, base=base or '0', note=note, line=n, extra=[])
             if kind == 'autotile':
-                need(rect[2:] == (3, 3), f'{self.path.name}:{n}: an autotile samples exactly 3x3 cells (corners, edges, centre)')
+                # 3x3 (one-cell border) or a larger finished room with `border=N` (its walls N cells thick):
+                # corners, edges and floor are cut from it like a nine-slice.
+                bt = next((int(v[7:]) for v in entry['tags'] if v.startswith('border=')), 1)
+                need(rect[2] >= 2 * bt + 1 and rect[3] >= 2 * bt + 1 and (bt > 1 or rect[2:] == (3, 3)),
+                     f'{self.path.name}:{n}: an autotile samples 3x3 cells, or at least (2N+1) square with border=N')
+                entry['border'] = bt
             {'terrain': self.terrains, 'prefab': self.prefabs, 'autotile': self.autotiles}[kind][name_] = entry
         keys = {}
         for e in list(self.terrains.values()) + [x for t in self.terrains.values() for x in t['extra']] + list(self.prefabs.values()) + \
@@ -275,6 +280,17 @@ class Library:
         s = Source.get(a['source']); x, y = a['rect'][:2]; base = self.base_of(a); out = []
         for li in range(3):
             c = s.grounded(li, x + col, y + row, base)
+            if li > 0 and s.transparent(li, c[0] & 4095) and c[1] == 0:
+                continue
+            out.append((li, (c[0], 0 if 1 <= c[1] <= 239 else c[1], c[2])))
+        return s, out
+
+    def slice_piece(self, name, ox, oy):
+        """[(layer, cell)] at offset (ox, oy) of a bordered autotile (any size, `border=N`)."""
+        a = self.autotiles.get(name); need(a, f'unknown autotile {name!r}')
+        s = Source.get(a['source']); x, y = a['rect'][:2]; base = self.base_of(a); out = []
+        for li in range(3):
+            c = s.grounded(li, x + ox, y + oy, base)
             if li > 0 and s.transparent(li, c[0] & 4095) and c[1] == 0:
                 continue
             out.append((li, (c[0], 0 if 1 <= c[1] <= 239 else c[1], c[2])))
@@ -378,7 +394,7 @@ def resolve_fill(primary):
 
 
 class Builder:
-    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch')
+    OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
@@ -537,6 +553,57 @@ class Builder:
             if op.get('reserve', True):
                 self.m.reserved[y * self.m.W + x] = True
 
+    def op_slice(self, sec, rect, i, op, rng):
+        """Build walled rooms and corridors: `rects` are floors; every cell within the autotile's border of a floor
+        and on none becomes wall, cut from the sample by where the nearest floor lies (below: a north wall, above:
+        a south wall, beside: a side wall, only diagonally: a corner), so rooms joined by corridors keep their
+        walls up to the doorway. Wall cells are solid."""
+        a = self.lib.autotiles.get(op['autotile']); need(a, f'unknown autotile {op["autotile"]!r}')
+        bt = a.get('border', 1); aw, ah = a['rect'][2:]
+        tg = {k: v for k, _, v in (s.partition('=') for s in a['tags'])}
+        hcol = int(tg.get('hcol', aw // 2)); vrow = int(tg.get('vrow', ah // 2))
+        fx, fy = (int(v) for v in tg.get('floor', f'{aw // 2}:{ah // 2}').split(':'))
+        floor = set()
+        for x0, y0, w, h in op['rects']:
+            floor |= {(x, y) for x in range(x0, x0 + w) for y in range(y0, y0 + h)}
+        band = {(x + dx, y + dy) for x, y in floor for dx in range(-bt, bt + 1) for dy in range(-bt, bt + 1)} - floor
+
+        def near(x, y, dx, dy):
+            for k in range(1, bt + 1):
+                if (x + dx * k, y + dy * k) in floor:
+                    return k
+            return None
+        for x, y in sorted(floor | band):
+            if not (self.clip(rect, x, y) and self.m.inside(x, y)):
+                continue
+            if (x, y) in floor:
+                ox, oy = fx, fy
+            else:
+                d, u, r, l = near(x, y, 0, 1), near(x, y, 0, -1), near(x, y, 1, 0), near(x, y, -1, 0)
+                if d:
+                    ox, oy = hcol, bt - d
+                elif u:
+                    ox, oy = hcol, ah - bt + u - 1
+                elif r:
+                    ox, oy = bt - r, vrow
+                elif l:
+                    ox, oy = aw - bt + l - 1, vrow
+                else:                                     # corner: nearest floor lies diagonally
+                    best = None
+                    for kx in range(1, bt + 1):
+                        for ky in range(1, bt + 1):
+                            for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+                                if (x + sx * kx, y + sy * ky) in floor and (best is None or kx + ky < best[0]):
+                                    best = (kx + ky, kx, ky, sx, sy)
+                    _, kx, ky, sx, sy = best
+                    ox = bt - kx if sx > 0 else aw - bt + kx - 1
+                    oy = bt - ky if sy > 0 else ah - bt + ky - 1
+            src, piece = self.lib.slice_piece(op['autotile'], ox, oy)
+            for li, c in piece:
+                self.m.put(li, x, y, self.tables.adopt(src, c, li), (sec['name'], i, op['autotile']) if li == 0 else None)
+            if (x, y) in band:
+                self.m.solid[y * self.m.W + x] = True
+
     def op_clear(self, sec, rect, i, op, rng):
         x0, y0, w, h = op['rect']
         for y in range(y0, y0 + h):
@@ -597,7 +664,7 @@ class Builder:
 # --------------------------------------------------------------------------- spec
 
 SPEC_KEYS = {'id', 'label', 'library', 'tileset', 'size', 'seed', 'sections', 'entrances', 'npcs', 'targets',
-             'intended_unreachable', 'note', 'scene', 'full_table', 'composite', 'generator'}
+             'intended_unreachable', 'note', 'scene', 'full_table', 'composite', 'generator', 'locked'}
 
 
 def validate(spec):
@@ -722,6 +789,16 @@ def write_output(spec, b, out, only=None):
                 for x in range(m.W):
                     if not Builder.clip(r, x, y):
                         m.layers[li][y * m.W + x] = old[li][y * m.W + x]
+    if spec.get('locked') and (out / 'map.txt').is_file():
+        # Hand-made areas: every rebuild copies these rectangles from disk untouched (their cells keep their
+        # metatile numbers because a locked spec always rebuilds over the tables on disk).
+        old = parse_grid((out / 'map.txt').read_text(), m.W, m.H)
+        for x0, y0, w, h in spec['locked']:
+            for li in range(3):
+                for y in range(y0, y0 + h):
+                    for x in range(x0, x0 + w):
+                        if m.inside(x, y):
+                            m.layers[li][y * m.W + x] = old[li][y * m.W + x]
     out.mkdir(parents=True, exist_ok=True)
     extra = {}
     for kind, name in (('ANIMATION', 'tileset_anims.tsv'), ('BLEND', 'blend.tsv')):
@@ -945,7 +1022,10 @@ def check(spec, out):
             if (c[0] & 4095) >= nmt or c[2] >= nsh:
                 problems.append(dict(kind='invalid-cell-reference', layer=li, cell=[k % W, k // W]))
     damage, edits = [], []
+    locked = {(x, y) for x0, y0, w, h in spec.get('locked', []) for x in range(x0, x0 + w) for y in range(y0, y0 + h)}
     for li, x, y, want, got in diff_layers(b.m.layers, disk, W, H):
+        if (x, y) in locked:
+            continue                                  # hand-made: the generator does not own these cells
         own = b.m.owner[y * W + x]
         rec = dict(layer=li, cell=[x, y], expected=hexcell(want), found=hexcell(got), owner=list(own) if own else None)
         # A cell a prefab placed, changed on disk, is damage only when its picture changed and the found
@@ -1117,7 +1197,7 @@ def main(argv=None):
         else:
             spec = load_spec(a.spec); out = Path(a.out) if a.out else ROOT / 'out/mapfab' / dirname(spec)
             if a.cmd == 'build':
-                existing = read_tables(out) if (a.only and (out / 'metatiles.tsv').is_file()) else None
+                existing = read_tables(out) if ((a.only or spec.get('locked')) and (out / 'metatiles.tsv').is_file()) else None
                 b = Builder(spec, existing, out); b.build(); extra = write_output(spec, b, out, a.only)
                 r = dict(spec=spec['id'], out=str(out), size=spec['size'], metatiles=len(b.tables.mt), shapes=len(b.tables.shapes),
                          placements=len(b.m.placements), only=a.only, files=sorted(os.listdir(out)), warnings=b.warnings,

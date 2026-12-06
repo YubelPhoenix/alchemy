@@ -77,16 +77,23 @@ def stage_maps(stage, plan, base):
         with tempfile.TemporaryDirectory() as t:
             mapfab.write_output(spec, b, Path(t))
             for f in sorted(os.listdir(t)):
-                stage.write(f'{d}/{f}', Path(t, f).read_text())
+                if f.endswith('.png'):                     # a composite's palette and sheets (binary)
+                    stage.binary = getattr(stage, 'binary', {}); stage.binary[f'{d}/{f}'] = Path(t, f).read_bytes()
+                else:
+                    stage.write(f'{d}/{f}', Path(t, f).read_text())
         # resource directory: one entry after the last table line, before the build stamp
         text = stage.read(DIRECTORY); anchor = '@ Build timestamp'
         mapfab.need(anchor in text, 'resource directory: build timestamp anchor not found')
-        stage.write(DIRECTORY, text.replace(anchor, f'\tresource {label}, {label}\n{anchor}', 1))
-        entries.append(label); new_offset = len(entries) - 1 - first
-        # gMaps: header is ours; palette and sheets are the primary row's
+        own = [label] + ([f'{label}_{k}' for k, _ in mapfab.COMPOSITE_SHEETS] if b.composite else [])
+        stage.write(DIRECTORY, text.replace(anchor, ''.join(f'\tresource {r}, {r}\n' for r in own) + anchor, 1))
+        offsets = []
+        for r in own:
+            mapfab.need(r not in entries, f'{r} already in the resource directory')
+            entries.append(r); offsets.append(len(entries) - 1 - first)
+        # gMaps: header is ours; palette and sheets are the primary row's, or the composite's own
         src = numeric_rows(stage.read(MAPS_C))[b.primary.row]
         text = stage.read(MAPS_C); m = re.search(r'(\bgMaps\s*\[\s*\]\s*=\s*\{.*?)(\n\};)', text, re.S)
-        row = '{{' + ', '.join(str(v) for v in [new_offset] + src[1:]) + '}},'
+        row = '{{' + ', '.join(str(v) for v in (offsets if b.composite else [offsets[0]] + src[1:])) + '}},'
         stage.write(MAPS_C, text[:m.end(1)] + f'\n    {row}' + text[m.end(1):])
         rows[spec['id']] = nmaps + i
         # object list: after the last map object in rom_tail_02
@@ -114,7 +121,8 @@ def stage_quest(stage, plan):
         return
     import quest_gen
     cfg = plan['quest']; quest_gen.validate(cfg)
-    g = quest_gen.Gen(cfg, ROOT, 'MAP_FACTORY'); g.files, g.orig = stage.files, stage.orig
+    # flag owner (development policy ranges, quest_gen owner_ranges): the plan says whose flags it allocates
+    g = quest_gen.Gen(cfg, ROOT, plan.get('owner', 'claude')); g.files, g.orig = stage.files, stage.orig
 
     def find_table(tbl):                         # staged files first: the scenes above are not on disk yet
         pat = re.compile(r'struct Trigger ' + re.escape(tbl) + r'\[\]')
@@ -178,6 +186,9 @@ def apply(plan_path):
         p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_name(p.name + '.mapfab-tmp'); tmp.write_text(new, encoding='utf-8'); os.replace(tmp, p)
         journal['after'][rel] = sha(p)
+    for rel, data in getattr(stage, 'binary', {}).items():            # new files only (a new map folder)
+        p = ROOT / rel; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(data)
+        journal['created'].append(rel); journal['after'][rel] = sha(p)
     jpath = backup.with_suffix('.json'); jpath.write_text(json.dumps(journal, indent=1))
     try:
         report = validate_tree(plan, rows)

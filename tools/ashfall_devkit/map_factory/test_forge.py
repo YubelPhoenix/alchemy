@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Tests for composite tilesets, textures, sliced rooms, locked regions, Townforge, Dunforge and forge_qa."""
+import json, sys, tempfile, unittest  # noqa: E401
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import mapfab, townforge, dunforge, forge_qa, composite  # noqa: E402,F401
+
+TOWN = json.loads((HERE / 'specs/town_harbor_demo.json').read_text())
+DUN = json.loads((HERE / 'specs/dungeon_gaol_demo.json').read_text())
+
+
+class Composite(unittest.TestCase):
+    def test_mixed_tileset_needs_composite(self):
+        with self.assertRaises(mapfab.FabError):
+            mapfab.Library('harbor')
+        self.assertEqual(mapfab.Library('harbor', mixed=True).tilesets, 2)
+
+    def test_harbor_fits_gba_limits_and_is_deterministic(self):
+        spec = townforge.Plan(TOWN).build().exterior_spec()
+        a = mapfab.Builder(spec); a.build(); b = mapfab.Builder(spec); b.build()
+        r = a.comp.report()
+        self.assertLessEqual(r['tiles'], composite.TILE_LIMIT); self.assertLessEqual(r['palette_rows'], composite.PALETTE_ROWS)
+        self.assertEqual(r['unresolved_tile_words'], 0)
+        self.assertEqual(a.m.layers, b.m.layers); self.assertEqual(a.tables.mt, b.tables.mt)
+        self.assertFalse(any(w & composite.PLACEHOLDER for row in a.tables.mt for w in row))
+
+    def test_rebuild_over_disk_is_append_only(self):
+        spec = townforge.Plan(TOWN).build().exterior_spec()
+        with tempfile.TemporaryDirectory() as t:
+            out = Path(t); b = mapfab.Builder(spec); b.build(); mapfab.write_output(spec, b, out)
+            mt1 = (out / 'metatiles.tsv').read_text(); pal1 = (out / 'palette.png').read_bytes()
+            b2 = mapfab.Builder(spec, mapfab.read_tables(out), out); b2.build(); mapfab.write_output(spec, b2, out, only='north')
+            self.assertEqual((out / 'metatiles.tsv').read_text(), mt1)
+            self.assertEqual((out / 'palette.png').read_bytes(), pal1)
+            r, _ = mapfab.check(spec, out); self.assertEqual(r['status'], 'passed', r['summary'])
+
+
+class Locked(unittest.TestCase):
+    def test_locked_rect_survives_rebuild_with_another_seed(self):
+        spec = townforge.Plan(TOWN).build().exterior_spec(); spec['locked'] = [[2, 2, 6, 5]]
+        with tempfile.TemporaryDirectory() as t:
+            out = Path(t); b = mapfab.Builder(spec); b.build(); mapfab.write_output(spec, b, out)
+            before = mapfab.parse_grid((out / 'map.txt').read_text(), b.m.W, b.m.H)
+            spec2 = dict(spec, seed=spec['seed'] + 99)
+            b2 = mapfab.Builder(spec2, mapfab.read_tables(out), out); b2.build(); mapfab.write_output(spec2, b2, out)
+            after = mapfab.parse_grid((out / 'map.txt').read_text(), b.m.W, b.m.H)
+            for li in range(3):
+                for y in range(2, 7):
+                    for x in range(2, 8):
+                        self.assertEqual(before[li][y * b.m.W + x], after[li][y * b.m.W + x])
+
+
+class Town(unittest.TestCase):
+    def test_every_door_linked_both_ways(self):
+        with tempfile.TemporaryDirectory() as t:
+            p, ext, ints, plan = townforge.generate(TOWN, t)
+            sc = {s['name']: s for s in plan['scenes']['scenes']}; town = sc['Northroad' + TOWN['label']]
+            self.assertEqual(len(ints), len(p.doors)); self.assertGreaterEqual(len(p.doors), 6)
+            for e in town['exits'][1:]:
+                inner = sc[e['to']]
+                self.assertTrue(any(x['to'] == town['name'] and x['entrance'] == e['id'] for x in inner['exits']))
+                self.assertTrue(any(en['id'] == e['id'] for en in town['entrances']))
+
+    def test_variety_and_qa(self):
+        spec = townforge.Plan(TOWN).build().exterior_spec(); r = forge_qa.qa_spec(spec)
+        self.assertEqual(r['status'], 'passed', {k: v for k, v in r['checks'].items() if v.get('status') == 'failed'})
+        self.assertGreaterEqual(len(r['checks']['repetition']['building_use']), 4)
+
+    def test_seed_changes_layout(self):
+        a = townforge.Plan(TOWN, 1).build().exterior_spec(); b = townforge.Plan(TOWN, 2).build().exterior_spec()
+        self.assertNotEqual(a['sections'], b['sections'])
+
+
+class Dungeon(unittest.TestCase):
+    def test_roles_and_solvable(self):
+        with tempfile.TemporaryDirectory() as t:
+            g, specs, plan, rep = dunforge.generate(DUN, t)
+            self.assertEqual(rep['status'], 'passed', rep['problems'])
+            roles = [r for f in g.floors for r in f.roles]
+            for need in ('entry', 'key', 'boss'):
+                self.assertIn(need, roles)
+            self.assertEqual(roles.count('boss'), 1); self.assertEqual(g.floors[-1].roles.count('boss'), 1)
+            self.assertTrue(all(f['loops'] >= 1 for f in rep['floors']))
+            q = plan['quest']; self.assertIn('warden', q['battles']); self.assertEqual(len(q['npcs']), 3)
+
+    def test_many_seeds_stay_solvable(self):
+        for seed in range(1, 9):
+            g = dunforge.Dungeon(DUN, seed); g.floor_npcs = [g.floor_spec(k)[1] for k in range(len(g.floors))]
+            specs = [g.floor_spec(k)[0] for k in range(len(g.floors))]
+            self.assertEqual(g.report(specs)['status'], 'passed', (seed, g.report(specs)['problems']))
+
+    def test_slice_walls_are_solid_and_floors_walkable(self):
+        spec = dict(id='slice_unit', label='SliceUnit', library='gaol', size=[24, 20], seed=1,
+                    sections=[dict(name='s', ops=[dict(op='fill', terrain='void'),
+                                                  dict(op='slice', autotile='hall', rects=[[3, 3, 6, 5], [9, 5, 8, 2], [14, 7, 4, 8]])])],
+                    entrances=[dict(id=1, x=5, y=5)])
+        b = mapfab.Builder(spec); b.build(); W = b.m.W
+        self.assertTrue(b.m.solid[2 * W + 5]); self.assertFalse(b.m.solid[5 * W + 5]); self.assertFalse(b.m.solid[6 * W + 12])
+        self.assertEqual(mapfab.reachability(b)['status'], 'passed')
+
+
+if __name__ == '__main__':
+    unittest.main()
