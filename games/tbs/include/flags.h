@@ -3261,3 +3261,7 @@
 /* GPT: desert encounter and voluntary warning to Iodem. */
 #define FLAG_WEYARD_HEART_DESERT_CONTACT 0xb1a
 #define FLAG_WEYARD_HEART_DESERT_WARN 0xb1b
+
+/* GPT: western Venus approach contact and volunteered answer. */
+#define FLAG_WEYARD_MYSTERY_ROAD_MET 0xb1c
+#define FLAG_WEYARD_MYSTERY_ROAD_ANSWERED 0xb1d

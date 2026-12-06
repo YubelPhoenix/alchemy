@@ -1,0 +1,178 @@
+{
+  "name": "mystery-road-to-duel",
+  "note": "Continuous diagnostic soldier report, answer, native save and power cycle, walk to separate optional duel.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VenusLighthouseEntry",
+    "entrance": 0,
+    "xz": [
+      128,
+      288
+    ],
+    "flags": [
+      "0x950",
+      "0x96f",
+      "0x9b7"
+    ],
+    "clear": [
+      "0x981",
+      "0xa0b",
+      "0xb1c",
+      "0xb1d",
+      "0x8db"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_VenusLighthouseEntry",
+        "dialogue": "closed",
+        "flags": {
+          "0x981": 0,
+          "0xb1c": 0,
+          "0xb1d": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "soldier-report"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x981": 1
+        }
+      },
+      "max": 24,
+      "wait": 1,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 8,
+      "wait": 1,
+      "hold": 0.15
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VenusLighthouseEntry",
+        "dialogue": "closed",
+        "flags": {
+          "0x981": 1,
+          "0xb1c": 1,
+          "0xb1d": 1,
+          "0x8db": 0,
+          "0xa0b": 0
+        }
+      }
+    },
+    {
+      "shot": "road-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb1c",
+          "0xb1d",
+          "0x981"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_VenusLighthouseEntry",
+        "flags": {
+          "0xb1c": 1,
+          "0xb1d": 1,
+          "0x981": 1,
+          "0xa0b": 0,
+          "0x8db": 0
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    },
+    {
+      "press": "UP",
+      "hold": 0.75,
+      "wait": 0.2
+    },
+    {
+      "shot": "cleared-route"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_VenusLighthouseEntry",
+        "z": {
+          "min": 240,
+          "max": 265
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.84,
+      "wait": 0.2
+    },
+    {
+      "shot": "duel-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "max": 65,
+      "wait": 1.1,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 395,
+        "flags": {
+          "0xa0b": 1,
+          "0x8db": 0,
+          "0xb1c": 1,
+          "0xb1d": 1,
+          "0x981": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "continuous-mystery-entry"
+    }
+  ]
+}

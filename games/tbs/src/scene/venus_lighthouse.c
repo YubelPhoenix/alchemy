@@ -1177,6 +1177,35 @@ static void VenusLighthouse_SearchLockedDoor(void) {
   Event_End();
 }
 
+/* A separate contact on the western approach, not the optional duel.
+ * She hears the player's answer herself; never infer it from a private report. */
+static void VenusLighthouse_MysteryRoadContact(void) {
+  if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_MYSTERY_DONE) ||
+      GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) ||
+      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET) ||
+      !Actor_GetById(ACTOR_VENUS_MYSTERY_LEADER))
+    return;
+  Actor_FaceActor(ACTOR_VENUS_MYSTERY_LEADER, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VENUS_MYSTERY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardMysteryRoadQuestion);
+  Event_ShowMessageThenWait(ACTOR_VENUS_MYSTERY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardMysteryRoadChoice);
+  FieldMessage_ShowAtActor(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Event_SetMessageId(MsgWeyardMysteryRoadAnswer);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 10);
+    GameFlag_Set(FLAG_WEYARD_MYSTERY_ROAD_ANSWERED);
+  } else {
+    Event_SetMessageId(MsgWeyardMysteryRoadRefuse);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 10);
+  }
+  Event_SetMessageId(MsgWeyardMysteryRoadReply);
+  Event_ShowMessageThenWait(ACTOR_VENUS_MYSTERY_LEADER, 0, 20);
+  GameFlag_Set(FLAG_WEYARD_MYSTERY_ROAD_MET);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_SOLDIER_TELLING_OF_THE_ATTACK, 0);
+}
+
 /// At Venus Lighthouse Entry, talking to the soldier by the entrance (or
 /// reading his mind): "Venus Lighthouse was attacked by strange wanderers..."
 /// He flickers ten times and is gone (FLAG_VENUS_LIGHTHOUSE_ATTACK_TOLD), and
@@ -1191,6 +1220,7 @@ static void VenusLighthouse_HearOfTheAttack(void) {
   flickersLeft = 10;
   flickerDelay = 8;
   Event_ShowMessageThenWait(ACTOR_SOLDIER_TELLING_OF_THE_ATTACK, 0, 20);
+  VenusLighthouse_MysteryRoadContact();
   do {
     Actor_ConfigureSpriteColor(ACTOR_SOLDIER_TELLING_OF_THE_ATTACK,
                                SPRITE_COLOR_HIDDEN);
@@ -2824,6 +2854,11 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
     Event_SetMessageId(MsgWeyardMysteryGateWarningIsaac);
     VenusLighthouse_IsaacAnswers();
     Event_SetMessageId(MsgWeyardMysteryGateWarningReply);
+    VenusLighthouse_MysterySays();
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_ANSWERED) ?
+        MsgWeyardMysteryRoadRecallAnswer : MsgWeyardMysteryRoadRecallRefusal);
     VenusLighthouse_MysterySays();
   }
   // Both of us witnessed the fragment inquiry. Respect the player's choice

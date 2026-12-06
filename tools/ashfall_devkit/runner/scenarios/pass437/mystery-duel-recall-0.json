@@ -1,0 +1,81 @@
+{
+  "name": "mystery-duel-recall-0",
+  "note": "Independent diagnostic choice seeded; optional battle entry not victory or balance. Inspect recall dialogue captures.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VenusLighthouseEntry",
+    "entrance": 0,
+    "xz": [
+      88,
+      248
+    ],
+    "flags": [
+      "0x950",
+      "0x96f",
+      "0x9b7",
+      "0x981",
+      "0xb1c"
+    ],
+    "clear": [
+      "0x8db",
+      "0xa0b",
+      "0xb1d"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_VenusLighthouseEntry",
+        "dialogue": "closed",
+        "flags": {
+          "0xb1c": 1,
+          "0xb1d": 0,
+          "0x8db": 0,
+          "0xa0b": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.05,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "max": 65,
+      "wait": 1.1,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 395,
+        "flags": {
+          "0xa0b": 1,
+          "0x8db": 0,
+          "0xb1c": 1,
+          "0xb1d": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "mystery-entry"
+    }
+  ]
+}

@@ -70410,3 +70410,31 @@ msgstr "A woman in the desert\nasked about the road.\nShe warned us away.{end_wa
 msgctxt "MsgWeyardHeartRoadGateReply"
 msgid "12605"
 msgstr "We cannot spare anyone\nto follow her. We will\nwatch for her here.{end_wait}"
+
+msgctxt "MsgWeyardMysteryRoadQuestion"
+msgid "12606"
+msgstr "Where did you learn to\nuse your Psynergy?{end_wait}"
+
+msgctxt "MsgWeyardMysteryRoadChoice"
+msgid "12607"
+msgstr "Tell her about Vale?{end_now}"
+
+msgctxt "MsgWeyardMysteryRoadAnswer"
+msgid "12608"
+msgstr "I learned it in Vale.{end_wait}"
+
+msgctxt "MsgWeyardMysteryRoadRefuse"
+msgid "12609"
+msgstr "That is none of your\nconcern.{end_wait}"
+
+msgctxt "MsgWeyardMysteryRoadReply"
+msgid "12610"
+msgstr "Very well. I have more\ninterest in what you can\ndo than where you began.{end_wait}"
+
+msgctxt "MsgWeyardMysteryRoadRecallAnswer"
+msgid "12611"
+msgstr "You spoke of Vale.\nBut that does not explain\nwhat I sense in you.{end_wait}"
+
+msgctxt "MsgWeyardMysteryRoadRecallRefusal"
+msgid "12612"
+msgstr "You withheld your answer.\nYour power may tell me\nwhat you would not.{end_wait}"
