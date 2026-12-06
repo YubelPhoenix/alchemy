@@ -535,6 +535,13 @@ s32 WorldMap_GetCollision(struct WorldPosition *position) {
   u8 packedCollisions;
   u32 result;
 
+#if ASHFALL_EXTENDED_WORLD
+  /* Never expose a wrapped collision cell as valid land or navigable sea.
+   * 15 is outside both native walking and diagnostic sailing ranges. */
+  if (!Ashfall_ExtendedPositionInBounds(position->x, position->y))
+    return 15;
+#endif
+
   // Coordinates in 2-pixel units. A collision tile covers 16x16 pixels as
   // 4x4 values of 4 bits, two to a byte, 8 bytes a tile; the maps of tile
   // numbers are 64 tiles square and wrap.
@@ -579,9 +586,7 @@ s32 WorldMap_GetCollision(struct WorldPosition *position) {
 /// moves.
 s32 WorldMap_IsWalkable(s32 unused, struct WorldPosition *position) {
 #if ASHFALL_EXTENDED_WORLD
-  if (position->x < 0 || position->y < 0 ||
-      position->x >= (ASHFALL_WORLD_PIXELS << 16) ||
-      position->y >= (ASHFALL_WORLD_PIXELS << 16))
+  if (!Ashfall_ExtendedPositionInBounds(position->x, position->y))
     return -1;
 #endif
   // One unsigned compare tests the walkable range.
@@ -607,6 +612,14 @@ s32 WorldMap_GetBattleEnvironment(struct WorldPosition *position,
   u32 metatileX;
   u32 index;
   u32 *metatileWord;
+
+#if ASHFALL_EXTENDED_WORLD
+  /* Region -1 cannot match an encounter rule; no wrapped region or backdrop. */
+  if (!Ashfall_ExtendedPositionInBounds(position->x, position->y)) {
+    *terrainKind = -1;
+    return BATTLE_ENVIRONMENT_NONE;
+  }
+#endif
 
   // Blocks are 32 pixels, 32 to a row; the bias rounds a negative coordinate
   // towards zero, as division would.

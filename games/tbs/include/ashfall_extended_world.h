@@ -13,6 +13,13 @@
 #define ASHFALL_EXT_FIRST_BLOCK 640
 #define ASHFALL_EXT_SENTINEL 1280
 
+/* Q16 coordinates must not alias the circular render/collision buffers.
+ * In particular, off-grid space is not navigable water for a future ship. */
+static __inline__ int Ashfall_ExtendedPositionInBounds(int x, int z) {
+  return x >= 0 && z >= 0 && x < (ASHFALL_WORLD_PIXELS << 16) &&
+         z < (ASHFALL_WORLD_PIXELS << 16);
+}
+
 static __inline__ int Ashfall_ExtendedBlockId(int x, int z, int layer,
                                               const unsigned short *original) {
   int offset;

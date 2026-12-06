@@ -7,6 +7,7 @@
 /// frame (the protocol is in this folder's README).
 
 #include "../field_internal.h"
+#include "ashfall_extended_world.h"
 
 enum {
   SCRIPT_LABEL_SEARCH_WORDS = 1024, ///< script words a jump searches
@@ -436,6 +437,16 @@ s32 FieldCamera_FollowLeaderInBounds(struct Actor *interpreter) {
   maxX = bounds->maxX - FIELD_VIEW_FOCUS_X;
   maxZ =
       bounds->maxY + leader->y.fixed - (FIELD_VIEW_HEIGHT - FIELD_VIEW_FOCUS_Y);
+#if ASHFALL_EXTENDED_WORLD
+  /* Perspective terrain has explicit off-grid render sentinels. Do not apply
+   * flat-map viewport margins to its camera: they leave the leader off-screen
+   * near the expanded edge. The native walking guard still bounds movement. */
+  if (gFieldWork != NULL &&
+      gFieldWork->mode == ACTOR_SYSTEM_WORLD_MAP) {
+    minX = minZ = 0;
+    maxX = maxZ = (ASHFALL_WORLD_PIXELS << 16) - 1;
+  }
+#endif
   cameraActor->motionFlags = 0;
   if (leader != NULL && leader->script != NULL) {
     x = leader->x.fixed;
