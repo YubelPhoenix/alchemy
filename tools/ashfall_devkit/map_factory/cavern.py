@@ -4,6 +4,7 @@
     python3 cavern.py learn MAP [MAP...] [--json OUT]          what the model learned (pattern counts, coverage)
     python3 cavern.py selftest MAP                             resynthesize MAP from its own layout; % cells identical
     python3 cavern.py demo MAP [MAP...] --png OUT [--seed N]   a new cave from those maps' art (static preview)
+    python3 cavern.py check SPEC [--png OUT]                   build a spec; flag torch glow, water on floor, seam holes
 
 Golden Sun's caves are built the same way everywhere (Goma Cave, map_021/022/024): flat floor at height 0, a one-cell
 ring of raised rock at height 4 round it (diagonal shapes at the corners), blocked cells for water and rock inside, and
@@ -26,8 +27,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import mapfab  # noqa: E402
 
-FLOOR, RING, WATER, VOID = '.', '^', '~', ' '
+FLOOR, RING, WATER, VOID, ROCK = '.', '^', '~', ' ', '%'
 # Windows (dx range, dy range) from widest to narrowest: the projection reaches south, so they extend further south.
+# Features in the source caves, never used as brush pictures: light orbs (torches) and doorways, in screen cells
+# (x, y, w, h). Water and the cells next to it are kept out too, except where the brush is asked for water.
+FEATURES = {
+    'map_021': [(9, 0, 5, 5), (20, 3, 4, 5), (1, 9, 4, 5), (23, 17, 4, 5), (6, 2, 3, 3), (24, 4, 3, 4)],
+    'map_022': [(15, 0, 5, 5), (22, 0, 5, 5), (7, 10, 5, 5), (18, 9, 5, 5), (33, 12, 5, 5), (22, 15, 5, 5),
+                (26, 23, 5, 5), (32, 21, 5, 5), (2, 11, 3, 4), (4, 6, 3, 4), (13, 6, 3, 4), (34, 6, 3, 4),
+                (19, 2, 6, 9)],
+    'map_024': [(32, 9, 5, 5), (32, 20, 5, 4), (27, 10, 6, 4), (34, 14, 4, 4)],
+}
 WINDOWS = (((-2, 2), (-2, 4)), ((-1, 1), (-1, 3)), ((-1, 1), (0, 2)), ((0, 0), (0, 2)), ((0, 0), (0, 0)))
 
 
@@ -46,6 +56,8 @@ def look(src, x, y):
     r, g, b = (sum(p[i] for p in px) / len(px) for i in range(3))
     if r + g + b < 40:
         return 'black'
+    if sum(1 for p in px if p[0] > 230 and p[1] > 200) > len(px) // 8:
+        return 'glow'   # a torch or light: a feature, never a brush picture
     return 'water' if b > r + 25 and b >= g - 10 else 'other'
 
 
@@ -80,11 +92,36 @@ def classify(src):
             continue
         outside.add(c)
         todo += [(c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)]
+    # Enclosed regions are walkable floor, except small ones (16 cells or fewer) whose pictures are mostly not the
+    # big regions' floor pictures: those are blocks of rock (a cliff face or pillar the ring runs round).
+    comps, seen = [], set()
+    for c0 in [(x, y) for y in range(H) for x in range(W)]:
+        if c0 in seen or c0 in ring or c0 in outside or c0 in wall:
+            continue
+        comp, todo = [], [c0]
+        while todo:
+            c = todo.pop()
+            if c in seen or c in ring or c in outside or c in wall or not (0 <= c[0] < W and 0 <= c[1] < H):
+                continue
+            seen.add(c); comp.append(c)
+            todo += [(c[0] + 1, c[1]), (c[0] - 1, c[1]), (c[0], c[1] + 1), (c[0], c[1] - 1)]
+        comps.append(comp)
+    comps.sort(key=len, reverse=True)
+    rock = set()
+    if comps:
+        big = [c for comp in comps if len(comp) > 16 for c in comp] or comps[0]
+        words = Counter(src.cell(0, *c)[0] for c in big)
+        main_words = {w for w, n in words.items() if n >= 2}
+        for comp in comps:
+            if len(comp) <= 16 and sum(src.cell(0, *c)[0] in main_words for c in comp) * 2 < len(comp):
+                rock.update(comp)
     g = {}
     for y in range(H):
         for x in range(W):
             c = (x, y)
-            if c in ring:
+            if c in rock:
+                g[c] = ROCK
+            elif c in ring:
                 g[c] = RING
             elif c in outside:
                 g[c] = WATER if look(src, x, y) == 'water' else VOID
@@ -103,9 +140,17 @@ def key(grid, x, y, win):
 class Model:
     def __init__(self, refs):
         self.refs = list(refs); self.pics = [defaultdict(Counter) for _ in WINDOWS]; self.shapes = defaultdict(Counter)
-        self.sources = {}; self.grids = {}
+        self.sources = {}; self.grids = {}; self.freq = Counter(); self.looks = {}
+        self.banned, self.shore = set(), set()
         for ref in self.refs:
             src = mapfab.Source.get(ref); self.sources[ref] = src; g = classify(src); self.grids[ref] = g
+            for fx, fy, fw, fh in FEATURES.get(ref, ()):
+                self.banned |= {(ref, x, y) for x in range(fx, fx + fw) for y in range(fy, fy + fh)}
+            wet = {(x, y) for x in range(src.W) for y in range(src.H) if look(src, x, y) == 'water'}
+            self.shore |= {(ref, x + dx, y + dy) for x, y in wet for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+            for y in range(src.H):
+                for x in range(src.W):
+                    self.freq[tuple(src.cell(li, x, y)[0] for li in range(3))] += 1
             for y in range(src.H):
                 for x in range(src.W):
                     cells = tuple(src.cell(li, x, y) for li in range(3))
@@ -128,44 +173,154 @@ class Model:
         g = self.grids.get(ref)
         return g is not None and (sx, sy) in g and i < len(WINDOWS) and key(g, sx, sy, WINDOWS[i]) == key(grid, x, y, WINDOWS[i])
 
+    def score(self, pic, grid, x, y):
+        """How many cells of the widest window agree between the source cell's layout and the target's."""
+        g = self.grids[pic[0]]; w = WINDOWS[0]
+        return sum(p == q for p, q in zip(key(g, pic[1], pic[2], w), key(grid, x, y, w)))
+
     def picture(self, grid, x, y, rng, west=None, north=None):
-        """A native picture for screen cell (x, y): the widest window the sources know decides which pictures fit;
-        among them the one continuing the west or north neighbour's source (the next cell of the same native
-        picture) wins, so neighbouring cells come from one coherent native patch wherever the layout allows."""
-        i = self.level(grid, x, y)
-        if i == len(WINDOWS):
-            return None, i
+        """A native picture for screen cell (x, y). The widest window the sources know gives the candidates; when
+        that is a narrower window, the candidates closest to the target over the widest window win (nearest match).
+        Rare pictures (features such as torches, stairs or doorways, seen once in the sources) are skipped while a
+        common one fits. Among the best, the one continuing the west or north neighbour's native patch wins, so
+        neighbouring cells come from one coherent native patch wherever the layout allows."""
+        want = grid[x, y]
+        if want == VOID and set(key(grid, x, y, WINDOWS[0])) == {VOID}:
+            want = 'black'
+        common, cands, i = [], Counter(), 0
+        for i, win in enumerate(WINDOWS):
+            cands = self.pics[i].get(key(grid, x, y, win)) or Counter()
+            ok = [c for c in cands if self.looks_right(c, want)]
+            common = [c for c in ok if self.common(c)] or ok
+            if common:
+                break
+        else:
+            i = len(WINDOWS); cands = self.allowed_with_center(grid[x, y], want); common = list(cands)
+            if not common:
+                return None, i
+        if i > 0:
+            sc = {c: self.score(c, grid, x, y) for c in common}; top = max(sc.values())
+            common = [c for c in common if sc[c] == top]
+        best = set(common)
         for prev, (dx, dy) in ((west, (1, 0)), (north, (0, 1))):
             if prev:
                 cand = (prev[0], prev[1] + dx, prev[2] + dy)
-                if self.fits(cand, grid, x, y, i):
+                if cand in best:
                     return cand, i
-        got = sorted(self.pics[i][key(grid, x, y, WINDOWS[i])].items())
-        return rng.choices([c for c, _ in got], weights=[n for _, n in got])[0], i
+        common.sort()
+        return rng.choices(common, weights=[cands[c] for c in common])[0], i
+
+    def allowed_with_center(self, cls, want):
+        """Every source cell of class cls whose picture is allowed for want (the last fallback; scored by caller)."""
+        return Counter({(ref, x, y): 1 for ref, g in self.grids.items() for (x, y), v in g.items()
+                        if v == cls and self.looks_right((ref, x, y), want)}) or Counter({(ref, x, y): 1
+                        for ref, g in self.grids.items() for (x, y), v in g.items() if v == cls})
+
+    def void_cell(self):
+        if getattr(self, '_void', None) is None:
+            c = Counter()
+            for ref, g in self.grids.items():
+                s = self.sources[ref]
+                for (x, y) in g:
+                    if self.looks_right((ref, x, y), 'black'):
+                        c[tuple(s.cell(li, x, y)[0] for li in range(3)), ref] += 1
+            (words, ref), _ = c.most_common(1)[0]
+            s = self.sources[ref]
+            self._void = next((ref, x, y) for (x, y) in self.grids[ref] if tuple(s.cell(li, x, y)[0] for li in range(3)) == words)
+        return self._void
+
+    def looks_right(self, pic, want):
+        """Water pictures only for water; no torch glow anywhere."""
+        k = self.looks.get(pic)
+        if k is None:
+            k = self.looks[pic] = look(self.sources[pic[0]], pic[1], pic[2])
+        if want == 'black':
+            return k == 'black'
+        if pic in self.banned or (want != WATER and pic in self.shore):
+            return False
+        return k != 'glow' and ((k == 'water') == (want == WATER) or want == VOID and k == 'black')
+
+    def common(self, pic):
+        src = self.sources[pic[0]]
+        return self.freq[tuple(src.cell(li, pic[1], pic[2])[0] for li in range(3))] >= 2 \
+            and src.cell(0, pic[1], pic[2])[1] in (0, mapfab.MB_WALL)
 
     def ring_shape(self, grid, x, y):
         got = self.shapes.get(key(grid, x, y, ((-1, 1), (-1, 1))))
         return got.most_common(1)[0][0] if got else (0, 4, 0, 0)
 
 
-def grid_from_mask(floor, water=(), W=None, H=None):
-    """Floor cells (and blocked water cells inside) -> full class grid: ring round them, void beyond."""
-    floor, water = set(map(tuple, floor)), set(map(tuple, water))
+def grid_from_mask(floor, water=(), W=None, H=None, ring=1, rock=()):
+    """Floor cells (and blocked water cells inside) -> full class grid: ring round them, void beyond. Native Goma
+    caves mostly put two ring cells between floor and void (measured per side over map_021/022/024), so that is
+    the default thickness."""
+    floor, water, rock = set(map(tuple, floor)), set(map(tuple, water)), set(map(tuple, rock))
     inside = floor | water
     g = {}
     W = W or max(x for x, _ in inside) + 3; H = H or max(y for _, y in inside) + 3
     for y in range(H):
         for x in range(W):
             c = (x, y)
-            if c in water:
+            if c in rock and c not in floor:
+                g[c] = ROCK if not any((x + dx, y + dy) in floor for dx in (-1, 0, 1) for dy in (-1, 0, 1)) else RING
+            elif c in water:
                 g[c] = WATER
             elif c in floor:
                 g[c] = FLOOR
-            elif any((x + dx, y + dy) in inside for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+            elif any((x + dx, y + dy) in inside for dx in range(-ring, ring + 1) for dy in range(-ring, ring + 1)):
                 g[c] = RING
             else:
                 g[c] = VOID
     return g, W, H
+
+
+def repair(model, floor, water, W, H, ring=1, rock=(), fixed=(), passes=4):
+    """Nudge a floor mask toward layouts the native caves actually show. Golden Sun's cave walls have a vocabulary
+    (their diagonals step in particular ways); a mask that asks for a layout no native cave has can only be drawn
+    from a poor match, which shows as a seam. Each pass tries adding or removing single floor cells on the boundary
+    and keeps a change when it lowers the total backoff over the cells it affects (keeping the floor connected and
+    every `fixed` cell as given). Returns the new floor set and the cells still drawn from narrow windows."""
+    floor = set(floor); fixed = set(fixed)
+
+    def levels(fl, cells):
+        g, _, _ = grid_from_mask(fl, water, W, H, ring, rock)
+        return sum(model.level(g, x, y) ** 2 for x, y in cells if 0 <= x < W and 0 <= y < H)
+
+    def area(c):
+        x, y = c
+        return [(x + dx, y + dy) for dx in range(-3, 4) for dy in range(-5, 4)]
+
+    def connected(fl):
+        if not fl:
+            return True
+        start = next(iter(fl)); seen = {start}; todo = [start]
+        while todo:
+            x, y = todo.pop()
+            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if n in fl and n not in seen:
+                    seen.add(n); todo.append(n)
+        return len(seen) == len(fl)
+
+    for _ in range(passes):
+        changed = 0
+        edge = {(x + dx, y + dy) for x, y in floor for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+        for c in sorted(edge):
+            if c in fixed or c in water or not (2 <= c[0] < W - 2 and 3 <= c[1] < H - 2):
+                continue
+            nb = sum((c[0] + dx, c[1] + dy) in floor for dx in (-1, 0, 1) for dy in (-1, 0, 1)) - (c in floor)
+            # Only smoothing moves: remove a protruding cell (few floor neighbours), fill a notch (many); never bite
+            # into a straight wall or grow a spur.
+            if c in floor and nb > 4 or c not in floor and nb < 4:
+                continue
+            new = floor - {c} if c in floor else floor | {c}
+            cells = area(c)
+            if levels(new, cells) < levels(floor, cells) and (c not in floor or connected(new)):
+                floor = new; changed += 1
+        if not changed:
+            break
+    g, _, _ = grid_from_mask(floor, water, W, H, ring, rock)
+    weak = [(x, y) for y in range(H) for x in range(W) if model.level(g, x, y) >= 3]
+    return floor, weak
 
 
 def synthesize(model, grid, W, H, seed=0):
@@ -258,7 +413,8 @@ def op_cavern(b, sec, rect, i, op, rng):
     """mapfab op "cavern": a natural cave over the section rect.
 
     "maps": native caves to learn from (same tileset as the spec's; default Goma Cave's map_022 and map_024).
-    "mask": rows of characters over the rect: "." floor, "~" water (blocked), anything else rock/void; the ring of
+    "mask": rows of characters over the rect: "." floor, "~" water (blocked), "!" floor the repair pass must not move (doorways, puzzle spots), "%" a block of
+    rock standing in the cave (pillar or cliff face, ringed like native ones), anything else void; the ring of
     raised rock round the floor follows from the mask, as in native caves. Or "blob": {"rooms": n} for a test cave.
     "keep": characters of the mask whose cells the op leaves alone (for a later op's stairs or doorway).
     Pictures (all three layers) are native cells chosen per layout (cavern.Model); collision comes from the chosen
@@ -272,10 +428,16 @@ def op_cavern(b, sec, rect, i, op, rng):
         mapfab.need(len(rows) <= h and all(len(r) <= w for r in rows), f'section {sec["name"]}: cavern mask larger than the rect')
         floor = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '.'}
         water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '~'}
+        rock = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '%'}
         keep = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in op.get('keep', '')}
     else:
-        floor = blob_mask(w, h, rng.randrange(1 << 30), op.get('blob', {}).get('rooms', 4)); water = set(); keep = set()
-    grid, _, _ = grid_from_mask(floor, water, w, h)
+        floor = blob_mask(w, h, rng.randrange(1 << 30), op.get('blob', {}).get('rooms', 4)); water = rock = keep = set()
+    if op.get('repair', True):
+        fixed = {(x, y) for y, r in enumerate(op.get('mask') or []) for x, ch in enumerate(r) if ch == '!'}
+        floor, weak = repair(m, floor | fixed, water, w, h, op.get('ring', 1), rock, fixed)
+        if weak:
+            b.warnings.append(f'section {sec["name"]}: cavern has {len(weak)} cells drawn from narrow matches')
+    grid, _, _ = grid_from_mask(floor, water, w, h, op.get('ring', 1), rock)
     pics, shapes = synthesize(m, grid, w, h, rng.randrange(1 << 30))
     missing = 0
     for (x, y), (pic, lvl) in pics.items():
@@ -287,7 +449,18 @@ def op_cavern(b, sec, rect, i, op, rng):
             continue
         src = m.sources[pic[0]]
         for li in range(3):
-            c = b.tables.adopt(src, src.cell(li, pic[1], pic[2]), li)
+            sc = src.cell(li, pic[1], pic[2])
+            # Upper layers: a metatile that draws nothing in the source keeps the map's own empty cell (its tiles
+            # can mean something else in this map's character bases).
+            # Black: native caves black out the void with an upper-layer overlay over plain ground. Every black cell
+            # takes the sources' most common black cell (all layers) so no stray rim piece shows from under it.
+            if m.looks_right(pic, 'black'):
+                vref, vx, vy = m.void_cell()
+                vs = m.sources[vref]; c = b.tables.adopt(vs, vs.cell(li, vx, vy), li)
+                if li == 0:
+                    c = (c[0], sc[1], b.tables.adopt(src, sc, 0)[2])
+            else:
+                c = b.fill[li] if li and src.transparent(li, sc[0] & 4095) else b.tables.adopt(src, sc, li)
             b.m.layers[li][Y * b.m.W + X] = c
         k = Y * b.m.W + X
         p0, b0, z0 = b.m.layers[0][k]
@@ -299,11 +472,43 @@ def op_cavern(b, sec, rect, i, op, rng):
         b.warnings.append(f'section {sec["name"]}: cavern left {missing} cells unpictured (layouts no source shows)')
 
 
+def audit(b, im):
+    """Artifact check of a built map's render, independent of how the brush chose its pictures: torch glow anywhere
+    the brush drew, water pictures on cells whose collision is walkable, and black holes (a black cell with three or
+    four drawn 4-neighbours: a seam). Returns [(kind, x, y)]."""
+    W, H = b.m.W, b.m.H
+
+    def kind(x, y):
+        px = im.crop((x * 16, y * 16, x * 16 + 16, y * 16 + 16)).getdata()
+        px = list(px); r, g, bl = (sum(p[i] for p in px) / len(px) for i in range(3))
+        if r + g + bl < 40:
+            return 'black'
+        if sum(1 for p in px if p[0] > 230 and p[1] > 200) > len(px) // 8:
+            return 'glow'
+        return 'water' if bl > r + 25 and bl >= g - 10 else 'other'
+
+    looks = {(x, y): kind(x, y) for y in range(H) for x in range(W)}
+    out = []
+    for (x, y), k in looks.items():
+        own = b.m.owner[y * W + x]
+        if not (own and own[2] == 'cavern'):
+            continue
+        if k == 'glow':
+            out.append(('glow', x, y))
+        _, beh, z = b.m.layers[0][y * W + x]
+        if k == 'water' and beh != mapfab.MB_WALL and not b.m.solid[y * W + x]:
+            out.append(('water_on_floor', x, y))
+        if k == 'black' and sum(looks.get(n) not in (None, 'black') for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))) >= 3:
+            out.append(('hole', x, y))
+    return out
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
     a = sub.add_parser('learn'); a.add_argument('maps', nargs='+'); a.add_argument('--json')
     a = sub.add_parser('selftest'); a.add_argument('map')
+    a = sub.add_parser('check'); a.add_argument('spec'); a.add_argument('--png')
     a = sub.add_parser('demo'); a.add_argument('maps', nargs='+'); a.add_argument('--png', required=True)
     a.add_argument('--seed', type=int, default=1); a.add_argument('--size', default='40,32')
     args = p.parse_args(argv)
@@ -311,6 +516,12 @@ def main(argv=None):
         m = Model(args.maps)
         r = dict(maps=args.maps, patterns=[len(t) for t in m.pics], ring_patterns=len(m.shapes))
         print(json.dumps(r, indent=1)); return 0
+    if args.cmd == 'check':
+        b = mapfab.Builder(mapfab.load_spec(args.spec)); b.build()
+        im = mapfab.render(b, path=args.png)
+        found = audit(b, im)
+        print(json.dumps(dict(spec=args.spec, warnings=b.warnings, artifacts=len(found), cells=found[:40]), indent=1))
+        return 1 if found else 0
     if args.cmd == 'selftest':
         print(json.dumps(selftest(args.map), indent=1)); return 0
     W, H = (int(v) for v in args.size.split(','))

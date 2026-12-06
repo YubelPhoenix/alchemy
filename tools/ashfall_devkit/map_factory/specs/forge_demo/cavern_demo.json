@@ -1,0 +1,12 @@
+{
+ "id": "cavern_demo",
+ "label": "CavernDemo",
+ "note": "Generator test piece for the cavern brush. Not campaign content.",
+ "library": "goma_cave",
+ "tileset": "map_021",
+ "size": [40, 32],
+ "seed": 3,
+ "sections": [
+  {"name": "cave", "ops": [{"op": "cavern", "maps": ["map_021"], "blob": {"rooms": 4}}]}
+ ]
+}
