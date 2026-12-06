@@ -23,8 +23,19 @@
 #define FORMATION_ALTIN_FLOOD_GUARD 403
 /* Experimental desert guardian: no random encounters. */
 #define ENEMY_ROW_DUNE_SENTINEL 173
-#define ENEMY_ROW_LAST ENEMY_ROW_DUNE_SENTINEL
 #define FORMATION_DUNE_SENTINEL 404
 /* Optional Ossuary guardian: preserve all prior formation indices. */
 #define FORMATION_OSSUARY_GUARDIAN 405
+/* Pass 457: approved dungeon concepts; combat balance and art provisional. */
+#define ENEMY_ROW_BLIGHTCAP 174
+#define ENEMY_ROW_ROT_CREEPER 175
+#define ENEMY_ROW_ROOT_WARDEN 176
+#define ENEMY_ROW_LENS_SENTINEL 177
+#define ENEMY_ROW_RITE_WARDEN 178
+#define FORMATION_HOLLOW_ROOTS_BLIGHT_A 406
+#define FORMATION_HOLLOW_ROOTS_BLIGHT_B 407
+#define FORMATION_HOLLOW_ROOTS_GUARDIAN 408
+#define FORMATION_OBSERVATORY_GUARDIAN 409
+#define FORMATION_FORBIDDEN_SANCTUM_GUARDIAN 410
+#define ENEMY_ROW_LAST ENEMY_ROW_RITE_WARDEN
 #endif

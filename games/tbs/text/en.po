@@ -70448,3 +70448,35 @@ msgstr "Three nights. I keep\ncounting the hours.{end_wait}"
 msgctxt "MsgAjaDockMerchantWitnessRecall"
 msgid "12681"
 msgstr "You saw her take what\nI had left. If anyone\nasks, tell them that.{end_wait}"
+
+msgctxt "MsgWeyardBabiFaranWitnessHint"
+msgid "12682"
+msgstr "Ask the man who saw\nthem pass. He may know\nhow the door opens.{end_wait}"
+
+msgctxt "MsgWeyardBabiFaranRevealHint"
+msgid "12683"
+msgstr "He saw a flash by the\nwall. Look to the left\nof the sealed door.{end_wait}"
+
+msgctxt "MsgVeilrestXianRoute"
+msgid "12684"
+msgstr "There is a refuge in\nthe hills northwest of\nXian, called Veilrest.{page_break}Follow the eastern road\nnorth, then turn west.\nKeep their refuge safe.{end_wait}"
+
+msgctxt "MsgEnemyBlightcap"
+msgid "12685"
+msgstr "Blightcap"
+
+msgctxt "MsgEnemyRotCreeper"
+msgid "12686"
+msgstr "Rot Creeper"
+
+msgctxt "MsgEnemyRootWarden"
+msgid "12687"
+msgstr "Root Warden"
+
+msgctxt "MsgEnemyLensSentinel"
+msgid "12688"
+msgstr "Lens Sentinel"
+
+msgctxt "MsgEnemyRiteWarden"
+msgid "12689"
+msgstr "Rite Warden"

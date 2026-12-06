@@ -141,6 +141,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_AJA ? MsgEnemyAja
                            : index == ENEMY_ROW_SURVEY_GOLEM ? MsgSurveyRiftGolem
                            : index == ENEMY_ROW_DUNE_SENTINEL ? MsgEnemyDuneSentinel
+                           : index >= ENEMY_ROW_BLIGHTCAP && index <= ENEMY_ROW_RITE_WARDEN
+                               ? MsgEnemyBlightcap + index - ENEMY_ROW_BLIGHTCAP
                                           : index + MsgEnemyName,
                        name, 15);
   for (i = 0; i < 14 && name[i] != 0; i++)
