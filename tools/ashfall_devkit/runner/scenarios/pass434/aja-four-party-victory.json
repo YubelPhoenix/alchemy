@@ -1,0 +1,150 @@
+{
+  "name": "aja-four-party-victory",
+  "note": "Use SHA-verified historical Altin four-party diagnostic fixture. Not representative of Alderwatch natural party level. Verify genuine victory, aftermath, departure, save and power-cycle. Ordinary input after patched save.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 10,
+    "xz": [
+      344,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa11",
+      "0xa4d"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "flags": {
+          "0xa11": 0,
+          "0xa4d": 0
+        }
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 3
+    },
+    {
+      "shot": "intro"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 50
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 392,
+        "flags": {
+          "0xa11": 0,
+          "0xa4d": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "aja-entry"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Alderwatch",
+        "entrance": 9,
+        "sequence_result": 1,
+        "flags": {
+          "0xa11": 1,
+          "0xa4d": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 160
+    },
+    {
+      "shot": "aftermath"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.8
+    },
+    {
+      "wait": 5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "entrance": 9,
+        "sequence_result": 1,
+        "flags": {
+          "0xa11": 1,
+          "0xa4d": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "departure"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.3,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "flags": {
+          "0xa11": 1,
+          "0xa4d": 0
+        },
+        "dialogue": "closed",
+        "z": {
+          "min": 290,
+          "max": 320
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa11",
+          "0xa4d"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Alderwatch",
+        "flags": {
+          "0xa11": 1,
+          "0xa4d": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ]
+}
