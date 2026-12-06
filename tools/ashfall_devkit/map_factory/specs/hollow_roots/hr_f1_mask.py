@@ -34,20 +34,19 @@ lane([(11, 11), (10, 16)], 1, floor)
 # 1B flooded root hall: floor round a native set-piece, Goma Cave's lake and the river leaving it east
 # (map_021 x3..28, y5..17, water and shores only), pinned with its top-left at (6, 13).
 blob(13, 23, 9, 6, floor, seed=2)
-blob(29, 25, 8, 3.5, floor, seed=7)
+blob(28, 27, 7, 3, floor, seed=7)
 lane([(20, 26), (24, 26)], 2, floor)
 PIN = dict(**{'from': 'map_021'}, rect=[3, 5, 26, 13], at=[7, 13], only='water')
 # 1D north passage: a bank across the river (the bridge), then a short flooded cut (water HIGH) to the stairs.
-blob(28, 15, 7, 2.5, floor, seed=4)
-lane([(28, 13), (28, 10)], 1, floor)
-lane([(28, 9), (28, 7)], 1, water)
+blob(26, 15, 5, 2.5, floor, seed=4)
+lane([(27, 13), (28, 7)], 1, floor)
 blob(28, 4, 4, 2, floor, seed=5)
 # 1C sprout ledge, east (optional): the Growth vine climbs to it from the hall's east end; the chest.
-blob(42, 17, 3, 2.5, floor, seed=6)
+blob(41, 19, 3, 2.5, floor, seed=6)
 
 floor -= water
 # Cells the repair must keep: ladder foot, stairs, bridge ends, vine foot, chest.
-for c in [(9, 5), (9, 6), (28, 3), (26, 21), (26, 18), (37, 23), (42, 16)]:
+for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (41, 18)]:
     fixed.add(c); floor.add(c)
 water -= fixed
 rows = []

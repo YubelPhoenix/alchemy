@@ -461,6 +461,8 @@ def op_cavern(b, sec, rect, i, op, rng):
     Pictures (all three layers) are native cells chosen per layout (cavern.Model); collision comes from the chosen
     native cell (floor, water, void as the source has them) except the ring, which takes the shape native caves give
     that neighbourhood of the ring."""
+    if op.get('engine', 'layers') == 'layers':
+        return op_cave_layers(b, sec, rect, i, op, rng)
     x0, y0, w, h = rect
     refs = op.get('maps') or ['map_022', 'map_024']
     m = model_for(refs)
@@ -547,6 +549,302 @@ def op_cavern(b, sec, rect, i, op, rng):
         b.m.owner[k] = (sec['name'], i, 'cavern')
     if missing:
         b.warnings.append(f'section {sec["name"]}: cavern left {missing} cells unpictured (layouts no source shows)')
+
+
+# --------------------------------------------------------------------------- layer engine (default)
+#
+# How Goma Cave is actually built (map_021, read layer by layer):
+#   layer 0  one 2 x 2 cobble block repeated over the whole map (water bodies are drawn on this layer too);
+#   layer 1  the walls: black (219) outside the cave, empty (2) over open floor, and between them a fixed set of
+#            wall pieces: a three-to-four-row rock face on the north side, a one-row rim on the south, one column
+#            on the west and east, and their corner and diagonal pieces;
+#   layer 2  water shores and light orbs.
+# So the walls are an autotile over one binary picture, inside versus outside. The layer engine learns, for each
+# layout of outside cells round a cell (three columns, four rows north to one south: the north face is tall), the
+# wall piece the game draws there, and draws a new cave the same way: the plain ground block on layer 0 in its
+# own phase, the learned wall pieces on layer 1, nothing on layer 2. Walls never come from anywhere but layer 1 of
+# the native map, so nothing else (torches, water, doorways) can turn up in them.
+
+OUT_WORDS = {'map_021': (219, 216, 343)}      # layer-1 words that mean "outside" (black first; the others are not drawn)
+# Tiles the outside is made of: any layer-1 metatile drawn only with these is outside (black and its dark speckle).
+OUT_TILES = {'map_021': {6274, 4226}}
+EMPTY_WORDS = {'map_021': 2}
+ORB_WORDS = {'map_021': set(range(8, 19))}
+DOORS = {'map_021': [(6, 2, 3, 3), (24, 4, 3, 4)]}  # wall pieces with a doorway cut in them: not brush pieces
+# (FEATURES, the light orbs, are banned too: the wall pieces behind an orb carry its glow.)
+WALL_WINDOWS = (((-1, 1), (-4, 1)), ((-1, 1), (-3, 1)), ((-1, 1), (-2, 1)), ((-1, 1), (-1, 1)))
+# Floor -> inside: the wall band each side takes (rows north, south; columns west, east), as Goma Cave draws it.
+BAND = dict(north=3, south=1, west=1, east=1)
+# Maps whose mirror image is also learned (used only where the map itself has no piece for a layout).
+MIRROR = {'map_021': True}
+
+
+class MirrorSource:
+    """A native map seen in a mirror (west <-> east): its metatiles with their four tiles swapped left-right and
+    each tile flipped (the GBA's own horizontal-flip bit), so its east-wall pieces serve as west-wall pieces."""
+    def __init__(self, src):
+        self.base = src; self.ref = src.ref + '~mirror'; self.W, self.H = src.W, src.H
+        self.d = dict(src.d); self.d['mt'] = [[r[1] ^ 0x400, r[0] ^ 0x400, r[3] ^ 0x400, r[2] ^ 0x400] if len(r) == 4 else r
+                                              for r in src.d['mt']]
+
+    def cell(self, li, x, y):
+        return self.base.cell(li, self.W - 1 - x, y)
+
+
+class WallModel:
+    def __init__(self, refs):
+        self.refs = list(refs); self.src = {}; self.out = {}; self.pics = [defaultdict(Counter) for _ in WALL_WINDOWS]
+        self.period = {}; self.base = {}; self.banned = set(); self.mirrors = set()
+        for ref in self.refs:
+            src = mapfab.Source.get(ref); self.src[ref] = src
+            ow = OUT_WORDS.get(ref, (219,))
+            ot = OUT_TILES.get(ref, set())
+            dark = {wd for wd, row in enumerate(src.d['mt']) if ot and set(row) <= ot}
+            out = {(x, y): (src.cell(1, x, y)[0] & 4095) in set(ow) | dark for y in range(src.H) for x in range(src.W)}
+            self.out[ref] = out
+            banned = {(x, y) for fx, fy, fw, fh in DOORS.get(ref, ())
+                      for x in range(fx - 1, fx + fw + 1) for y in range(fy - 1, fy + fh + 1)}
+            # Wall torches: the wall piece under each light orb (layer-2 orb words) has the torch flame in it.
+            orb = ORB_WORDS.get(ref, ())
+            banned |= {c for c in out if (src.cell(2, *c)[0] & 4095) in orb}
+            # Map-border bands (the top and bottom rows' own words) are outside but are not drawn as walls.
+            banned |= {c for c in out if (src.cell(1, *c)[0] & 4095) in (set(ow[1:]) | dark) - {ow[0]}}
+            # Wall pieces beside water carry bits of its shore: not brush pieces either.
+            wet = {(x, y) for (x, y) in out if look(src, x, y) == 'water'}
+            banned |= {(x + a, y + d) for x, y in wet for a in (-1, 0, 1) for d in (-1, 0, 1)}
+            self.banned |= {(ref, x, y) for x, y in banned}
+            for (x, y) in out:
+                if (x, y) in banned:
+                    continue
+                for i, win in enumerate(WALL_WINDOWS):
+                    self.pics[i][self.okey(out, x, y, win)][ref, x, y] += 1
+            if MIRROR.get(ref):
+                ms = MirrorSource(src); mref = ms.ref; self.src[mref] = ms; self.mirrors.add(mref)
+                mout = {(src.W - 1 - x, y): o for (x, y), o in out.items()}; self.out[mref] = mout
+                mban = {(src.W - 1 - x, y) for x, y in banned}
+                self.banned |= {(mref, x, y) for x, y in mban}
+                for (x, y) in mout:
+                    if (x, y) in mban:
+                        continue
+                    for i, win in enumerate(WALL_WINDOWS):
+                        self.pics[i][self.okey(mout, x, y, win)][mref, x, y] += 1
+            self.period[ref] = base_period(src); per = self.period[ref]
+            ph = defaultdict(Counter)
+            for y in range(src.H):
+                for x in range(src.W):
+                    ph[x % per[0], y % per[1]][src.cell(0, x, y)[0]] += 1
+            self.base[ref] = {k: c.most_common(1)[0][0] for k, c in ph.items()}
+
+    @staticmethod
+    def okey(out, x, y, win):
+        (x0, x1), (y0, y1) = win
+        return tuple(out.get((x + dx, y + dy), True) for dy in range(y0, y1 + 1) for dx in range(x0, x1 + 1))
+
+    def piece(self, out, x, y, rng, west=None, north=None):
+        """(ref, sx, sy) whose layer-1 word to draw at (x, y), and the window level it matched at."""
+        k0 = self.okey(out, x, y, WALL_WINDOWS[0])
+        if not any(k0):
+            return 'empty', 0
+        if all(k0):
+            return 'outside', 0
+        for i, win in enumerate(WALL_WINDOWS):
+            cands = self.pics[i].get(self.okey(out, x, y, win))
+            if cands:
+                own = Counter({c: n for c, n in cands.items() if c[0] not in self.mirrors})
+                cands = own or cands
+                break
+        else:
+            i = len(WALL_WINDOWS)
+            allc = Counter({(r, sx, sy): 1 for r, o in self.out.items() for (sx, sy) in o
+                            if o[sx, sy] == out.get((x, y), True) and (r, sx, sy) not in self.banned})
+            cands = allc
+        if i > 0:   # nearest match over the widest window
+            sc = {c: sum(a == b for a, b in zip(self.okey(self.out[c[0]], c[1], c[2], WALL_WINDOWS[0]), k0)) for c in cands}
+            top = max(sc.values()); cands = Counter({c: n for c, n in cands.items() if sc[c] == top})
+        for prev, (dx, dy) in ((west, (1, 0)), (north, (0, 1))):
+            if prev and prev not in ('empty', 'outside'):
+                c = (prev[0], prev[1] + dx, prev[2] + dy)
+                if c in cands:
+                    return c, i
+        best = sorted(cands)
+        return rng.choices(best, weights=[cands[c] for c in best])[0], i
+
+
+_WALL_MODELS = {}
+
+
+def outside_raster(wm, floor, water, pinned, w, h):
+    """The inside/outside picture the wall pieces are chosen from: floor, water and set-pieces widened by the
+    wall band; dents in the top of north faces filled; set-piece cells as their source has them."""
+    # Inside = floor and water widened by the wall band; pinned cells count as inside unless their source cell is
+    # outside.
+    inside = set()
+    for (x, y) in floor | water | set(pinned):
+        for dy in range(-BAND['north'], BAND['south'] + 1):
+            for dx in range(-BAND['west'], BAND['east'] + 1):
+                inside.add((x + dx, y + dy))
+    out = {(x, y): (x, y) not in inside for y in range(h) for x in range(w)}
+    # Native north faces have no notches: an outside cell (or two side by side) with inside on both sides and
+    # inside below is a dent in the top of a face, which no face piece can draw: fill it. A gap that runs down
+    # between two rooms has outside below, so it stays.
+    for _ in range(4):
+        for (x, y), o in sorted(out.items(), key=lambda t: (-t[0][1], t[0][0])):
+            if not o or out.get((x, y + 1), True):
+                continue
+            for gap in (1, 2):
+                run = [(x + j, y) for j in range(gap)]
+                if all(out.get(c, True) for c in run) and not out.get((x - 1, y), True) and not out.get((x + gap, y), True) \
+                        and all(not out.get((c[0], y + 1), True) for c in run):
+                    for c in run:
+                        out[c] = False
+                    break
+    for c, (pref, sx, sy) in pinned.items():
+        out[c] = wm.out[pref][sx, sy]
+    return out
+
+
+def wall_cost(wm, out, cells):
+    """How far wall pieces at these cells fall from native layouts: 0 exact, more for each narrower window."""
+    t = 0
+    for (x, y) in cells:
+        k0 = wm.okey(out, x, y, WALL_WINDOWS[0])
+        if not any(k0) or all(k0):
+            continue
+        for i, win in enumerate(WALL_WINDOWS):
+            if wm.okey(out, x, y, win) in wm.pics[i]:
+                break
+        else:
+            i = len(WALL_WINDOWS) + 1
+        t += i * i
+    return t
+
+
+def repair_layers(wm, floor, water, pinned, w, h, fixed, passes=3):
+    """Smoothing moves on the floor mask (drop a protruding cell, fill a notch) kept when they bring the wall
+    pieces round them closer to layouts Goma Cave really has. Floor stays connected; fixed cells stay."""
+    floor = set(floor)
+
+    def connected(fl):
+        start = next(iter(fl)); seen = {start}; todo = [start]
+        while todo:
+            x, y = todo.pop()
+            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if n in fl and n not in seen:
+                    seen.add(n); todo.append(n)
+        return seen
+
+    comps0 = len(floor) and _components(floor)
+    for _ in range(passes):
+        changed = 0
+        out = outside_raster(wm, floor, water, pinned, w, h)
+        edge = sorted({(x + a, y + d) for x, y in floor for a in (-1, 0, 1) for d in (-1, 0, 1)} - set(pinned) - set(fixed) - set(water))
+        for c in edge:
+            if not (2 <= c[0] < w - 2 and 5 <= c[1] < h - 3):
+                continue
+            nb = sum((c[0] + a, c[1] + d) in floor for a in (-1, 0, 1) for d in (-1, 0, 1)) - (c in floor)
+            if c in floor and nb > 4 or c not in floor and nb < 4:
+                continue
+            new = floor - {c} if c in floor else floor | {c}
+            area = [(c[0] + a, c[1] + d) for a in range(-3, 4) for d in range(-5, 7)]
+            o2 = outside_raster(wm, new, water, pinned, w, h)
+            if wall_cost(wm, o2, area) < wall_cost(wm, out, area) and _components(new) == comps0:
+                floor = new; out = o2; changed += 1
+        if not changed:
+            break
+    return floor
+
+
+def _components(fl):
+    fl = set(fl); n = 0
+    while fl:
+        n += 1; todo = [fl.pop()]
+        while todo:
+            x, y = todo.pop()
+            for c in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if c in fl:
+                    fl.discard(c); todo.append(c)
+    return n
+
+
+def op_cave_layers(b, sec, rect, i, op, rng):
+    x0, y0, w, h = rect
+    refs = tuple(op.get('maps') or ['map_021'])
+    if refs not in _WALL_MODELS:
+        _WALL_MODELS[refs] = WallModel(refs)
+    wm = _WALL_MODELS[refs]; ref = refs[0]; src = wm.src[ref]
+    rows = op.get('mask') or []
+    floor = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '.!'}
+    water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '~'}
+    pinned = {}
+    for pin in op.get('pins', []):
+        pref = pin['from']; px, py, pw, ph = pin['rect']; ax, ay = pin['at']
+        per = wm.period[pref]
+        mapfab.need((ax - px) % per[0] == 0 and (ay - py) % per[1] == 0,
+                    f'section {sec["name"]}: pin at {ax},{ay} breaks the {pref} ground pattern (period {per}); move it by one cell')
+        ps = wm.src[pref]
+        keep_cells = None
+        if pin.get('only') == 'water':
+            mg = pin.get('margin', 1)
+            wet = [(px + dx, py + dy) for dy in range(ph) for dx in range(pw) if look(ps, px + dx, py + dy) == 'water']
+            keep_cells = {(x + a, y + c) for x, y in wet for a in range(-mg, mg + 1) for c in range(-mg, mg + 1)}
+        for dy in range(ph):
+            for dx in range(pw):
+                if keep_cells is not None and (px + dx, py + dy) not in keep_cells:
+                    continue
+                if 0 <= ax + dx < w and 0 <= ay + dy < h:
+                    pinned[ax + dx, ay + dy] = (pref, px + dx, py + dy)
+    if op.get('repair', True):
+        fixed = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '!'}
+        floor = repair_layers(wm, floor, water, pinned, w, h, fixed)
+    out = outside_raster(wm, floor, water, pinned, w, h)
+    seed = rng.randrange(1 << 30); r2 = random.Random(seed)
+    choice = {}; weak = 0
+    for y in range(h):
+        for x in range(w):
+            if (x, y) in pinned:
+                choice[x, y] = pinned[x, y]; continue
+            west = choice.get((x - 1, y)); north = choice.get((x, y - 1))
+            if west in pinned.values():
+                west = None
+            if north in pinned.values():
+                north = None
+            choice[x, y], lvl = wm.piece(out, x, y, r2, west, north)
+            weak += lvl >= 2 and choice[x, y] not in ('empty', 'outside')
+    ow, ew = OUT_WORDS.get(ref, (219,))[0], EMPTY_WORDS.get(ref, 2)
+    outside_cell = next(c for c in wm.out[ref] if wm.out[ref][c] and (src.cell(1, *c)[0] & 4095) == ow)
+    empty_cell = next(c for c in wm.out[ref] if (src.cell(1, *c)[0] & 4095) == ew)
+    per = wm.period[ref]
+    for y in range(h):
+        for x in range(w):
+            X, Y = x0 + x, y0 + y
+            if not b.m.inside(X, Y):
+                continue
+            k = Y * b.m.W + X; c = choice[x, y]
+            if (x, y) in pinned:
+                pref, sx, sy = c; ps = wm.src[pref]
+                for li in range(3):
+                    b.m.layers[li][k] = b.tables.adopt(ps, ps.cell(li, sx, sy), li)
+                if look(ps, sx, sy) == 'water':
+                    # Water stays blocked here whatever the source's ring did round it (the drain event clears it).
+                    p0, _, z0 = b.m.layers[0][k]; b.m.layers[0][k] = (p0, mapfab.MB_WALL, z0)
+                    b.m.solid[k] = True; b.m.owner[k] = (sec['name'], i, 'cavern')
+                    continue
+            else:
+                g0 = (wm.base[ref][X % per[0], Y % per[1]], 0, 0)
+                b.m.layers[0][k] = b.tables.adopt(src, g0, 0)
+                cell1 = outside_cell if c == 'outside' else empty_cell if c == 'empty' else (c[1], c[2])
+                cs = src if c in ('outside', 'empty') else wm.src[c[0]]
+                b.m.layers[1][k] = b.tables.adopt(cs, cs.cell(1, *cell1), 1)
+                b.m.layers[2][k] = b.tables.adopt(src, src.cell(2, *empty_cell), 2)
+                # Collision: floor flat at 0; a ring of raised rock (height 4) round it, as native caves; the rest
+                # flat and unreachable.
+                ring = (x, y) not in floor and any((x + a, y + d) in floor for a in (-1, 0, 1) for d in (-1, 0, 1))
+                p0 = b.m.layers[0][k][0]
+                b.m.layers[0][k] = (p0, 0, b.tables.shape((0, 4, 0, 0) if ring else (0, 0, 0, 0)))
+            b.m.solid[k] = (x, y) not in floor
+            b.m.owner[k] = (sec['name'], i, 'cavern')
+    if weak:
+        b.warnings.append(f'section {sec["name"]}: cavern has {weak} wall cells drawn from narrow matches')
 
 
 def audit(b, im):
