@@ -1,7 +1,7 @@
 """Hollow Roots floor 1 (Root Hollow) mask -> Dunforge spec. Rooms per docs/ashfall-hollow-roots-plan.md."""
 import json, math, random, sys
 
-W, H = 46, 40
+W, H = 50, 40
 TOP = 2   # rows kept clear above everything for the north faces
 rng = random.Random(11)
 floor, water, fixed = set(), set(), set()
@@ -45,13 +45,13 @@ for i, (cx, cy) in enumerate([(27, 12), (28.5, 10), (27.5, 8)]):   # the passage
     blob(cx, cy, 2.2, 1.8, floor, wob=.25, seed=20 + i)
 blob(28, 4, 4, 2, floor, seed=5)
 # 1C sprout ledge, east (optional): the Growth vine climbs to it from the hall's east end; the chest.
-blob(41, 19, 3, 2.5, floor, seed=6)
+blob(44, 18, 3, 2.5, floor, seed=6)
 
 # Goma Cave's lake meets rock at its south-west corner: the cave wall comes in there.
 rock = {(x, y) for x in range(0, 10) for y in range(22, 30)}   # the rock behind the lake's corner
 floor -= water
 # Cells the repair must keep: ladder foot, stairs, bridge ends, vine foot, chest.
-for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (41, 18)]:
+for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (44, 17)]:
     fixed.add(c); floor.add(c)
 water -= fixed
 rows = []

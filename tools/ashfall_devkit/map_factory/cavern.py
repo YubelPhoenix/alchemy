@@ -575,9 +575,10 @@ DOORS = {'map_021': [(6, 2, 3, 3), (24, 4, 3, 4)]}  # wall pieces with a doorway
 # (FEATURES, the light orbs, are banned too: the wall pieces behind an orb carry its glow.)
 WALL_WINDOWS = (((-1, 1), (-4, 2)), ((-1, 1), (-4, 1)), ((-1, 1), (-3, 1)), ((-1, 1), (-2, 1)), ((-1, 1), (-1, 1)))
 # Floor -> inside: the wall band each side takes (rows north, south; columns west, east), as Goma Cave draws it.
-BAND = dict(north=3, south=1, west=1, east=1)
+BAND = dict(north=3, south=1, west=2, east=2)
 # Maps whose mirror image is also learned (used only where the map itself has no piece for a layout).
 MIRROR = {'map_021': True}
+WANDER = False   # let the band wander along walls (tried on floor 1: it fights the repair pass; off for now)
 
 
 class MirrorSource:
@@ -696,10 +697,26 @@ def outside_raster(wm, floor, water, pinned, w, h, forced_out=()):
     wall band; dents in the top of north faces filled; set-piece cells as their source has them."""
     # Inside = floor and water widened by the wall band; pinned cells count as inside unless their source cell is
     # outside.
+    # The band wanders a little along each wall (a slow random walk per row for the side walls, per column for
+    # the north and south ones), so long walls come out with the irregular line native caves have rather than
+    # ruler-straight, which Goma Cave never draws.
+    def walk(n, lo, hi, seed):
+        r = random.Random(seed); v = (lo + hi) // 2; out_ = []
+        for _ in range(n):
+            if r.random() < 0.35:
+                v = min(hi, max(lo, v + r.choice((-1, 1))))
+            out_.append(v)
+        return out_
+    if WANDER:
+        jw = walk(h + 8, BAND['west'] - 1, BAND['west'] + 1, 'w'); je = walk(h + 8, BAND['east'] - 1, BAND['east'] + 1, 'e')
+        jn = walk(w + 8, BAND['north'], BAND['north'] + 1, 'n'); js = walk(w + 8, BAND['south'], BAND['south'] + 1, 's')
+    else:
+        jw, je, jn, js = [BAND['west']], [BAND['east']], [BAND['north']], [BAND['south']]
     inside = set()
     for (x, y) in floor | water | set(pinned):
-        for dy in range(-BAND['north'], BAND['south'] + 1):
-            for dx in range(-BAND['west'], BAND['east'] + 1):
+        n_, s_ = jn[x % len(jn)], js[x % len(js)]; w_, e_ = jw[y % len(jw)], je[y % len(je)]
+        for dy in range(-n_, s_ + 1):
+            for dx in range(-w_, e_ + 1):
                 inside.add((x + dx, y + dy))
     out = {(x, y): (x, y) not in inside for y in range(h) for x in range(w)}
     # Native north faces have no notches: an outside cell (or two side by side) with inside on both sides and
