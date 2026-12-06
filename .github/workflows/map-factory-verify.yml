@@ -116,6 +116,20 @@ jobs:
                     {k: st.get(k) for k in ('scene', 'x', 'z', 'facing', 'dialogue', 'talk_actor', 'flags')})
           print('loop', r.get('loop_progress'))
           PY
+          # native evidence a reviewer can read from the job log alone: does the water move, and milestone frames
+          python3 - <<'PY' || true
+          import base64, os
+          from PIL import Image, ImageChops
+          d = 'evidence/forge-demo-tour'
+          if os.path.exists(f'{d}/water-a.png') and os.path.exists(f'{d}/water-b.png'):
+              a, b = Image.open(f'{d}/water-a.png').convert('RGB'), Image.open(f'{d}/water-b.png').convert('RGB')
+              n = sum(1 for p in ImageChops.difference(a, b).getdata() if p != (0, 0, 0))
+              print(f'water animation: {n} pixels differ between two frames 0.3 s apart')
+          for name in ('water-a', 'terrace-above', 'interior-2', 'puzzle-start', 'puzzle-solved', 'dungeon-f2-arrival', 'warden-beaten', 'puzzle-persists'):
+              f = f'{d}/{name}.png'
+              if os.path.exists(f):
+                  print(f'SHOT-BEGIN {name}'); print(base64.b64encode(open(f, 'rb').read()).decode()); print(f'SHOT-END {name}')
+          PY
           find evidence -name '*.sav' -delete; find evidence -name 'frame.ppm' -delete
           echo "forge-demo-tour exit $code" | tee -a evidence/summary.txt
           exit $code

@@ -896,6 +896,12 @@ def write_output(spec, b, out, only=None):
         src = None if b.composite else b.primary.asset(kind)   # a composite's tiles are renumbered: no animation
         if src and (ROOT / src).is_file():
             extra[kind] = name; (out / name).write_text((ROOT / src).read_text())
+    if b.composite:                                         # its own animation, rewritten from the sources'
+        script = b.comp.anim_script()
+        if script:
+            extra['ANIMATION'] = 'tileset_anims.tsv'
+        elif (out / 'tileset_anims.tsv').is_file():
+            (out / 'tileset_anims.tsv').unlink()
     hdr_mt = (ROOT / project().headers[b.primary.labels[0]][0]).with_name('metatiles.tsv').read_text().splitlines()[0]
     hdr_sh = (ROOT / project().headers[b.primary.labels[0]][0]).with_name('shapes.tsv').read_text().splitlines()[0]
     (out / 'metatiles.tsv').write_text(table_text(hdr_mt, b.tables.mt, True))

@@ -121,7 +121,29 @@
        0,
        2,
        8
+      ],
+      [
+       2,
+       2,
+       2,
+       1
       ]
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      16,
+      11
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "bars2",
+     "at": [
+      16,
+      5
      ]
     },
     {
@@ -156,16 +178,16 @@
      "op": "place",
      "prefab": "crack",
      "at": [
-      39,
-      31
+      40,
+      30
      ]
     },
     {
      "op": "place",
      "prefab": "crack",
      "at": [
-      39,
-      32
+      40,
+      30
      ]
     },
     {
@@ -178,7 +200,7 @@
     },
     {
      "op": "place",
-     "prefab": "crack_b",
+     "prefab": "crack",
      "at": [
       28,
       27
@@ -186,7 +208,7 @@
     },
     {
      "op": "place",
-     "prefab": "crack",
+     "prefab": "crack_b",
      "at": [
       28,
       29
@@ -226,17 +248,17 @@
     },
     {
      "op": "place",
-     "prefab": "grate",
+     "prefab": "crack_b",
      "at": [
       9,
-      29
+      26
      ]
     },
     {
      "op": "place",
-     "prefab": "grate",
+     "prefab": "crack_b",
      "at": [
-      14,
+      12,
       27
      ]
     },
@@ -260,7 +282,7 @@
      "op": "place",
      "prefab": "shelves",
      "at": [
-      29,
+      27,
       9
      ]
     },
@@ -268,7 +290,7 @@
      "op": "place",
      "prefab": "shelves_b",
      "at": [
-      25,
+      29,
       9
      ]
     },
@@ -282,15 +304,15 @@
     },
     {
      "op": "place",
-     "prefab": "crack_b",
+     "prefab": "grate",
      "at": [
-      28,
-      11
+      26,
+      12
      ]
     },
     {
      "op": "place",
-     "prefab": "crack_b",
+     "prefab": "crack",
      "at": [
       27,
       11
@@ -302,22 +324,6 @@
      "at": [
       14,
       7
-     ]
-    },
-    {
-     "op": "place",
-     "prefab": "crack",
-     "at": [
-      17,
-      12
-     ]
-    },
-    {
-     "op": "place",
-     "prefab": "grate",
-     "at": [
-      15,
-      11
      ]
     }
    ]
@@ -350,6 +356,28 @@
   "dungeon": "df_gaol",
   "floor": 1,
   "seed": 4,
+  "puzzle": {
+   "target": [
+    16,
+    11
+   ],
+   "pillar": [
+    14,
+    11
+   ],
+   "gate": [
+    16,
+    5,
+    2,
+    1
+   ],
+   "open_from": [
+    2,
+    2
+   ],
+   "room": 4,
+   "actor": 10
+  },
   "rooms": [
    {
     "rect": [

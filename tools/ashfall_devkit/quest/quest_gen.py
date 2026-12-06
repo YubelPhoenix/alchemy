@@ -31,6 +31,8 @@ LO, HI = 0xa0d, 0xee1; RETIRED = {0xa03, 0xa06, 0xa08, 0xa09}
 class Err(SystemExit): pass
 def die(m): raise Err('quest_gen: ' + m)
 def pascal(s): return ''.join(w.capitalize() for w in re.split(r'[^A-Za-z0-9]+', s) if w)
+def camel(k):
+    return ''.join(w.capitalize() for w in k.split('_'))
 def upper(s): return re.sub(r'[^A-Za-z0-9]+', '_', s).strip('_').upper()
 def flag_module(repo):
     """The target tree's own allocator is authoritative; fail closed when it is missing."""
@@ -153,9 +155,19 @@ def validate(cfg):
         if not (isinstance(b['return_entrance'], int) or SYM.match(str(b['return_entrance']))): die(f'battle {k}: bad return_entrance')
         if not isinstance(b.get('slot', 0), int) or b.get('slot', 0) < 0: die(f'battle {k}: slot must be a non-negative integer')
     if len(generated) != len(fl) + len(st) + 2 * len(bt): die('a flag key collides with a generated stage/battle flag (stage_<s>, <battle>_pending, <battle>_won)')
-    if bt:
+    pz = cfg.get('puzzles', {})
+    if not isinstance(pz, dict): die('puzzles must be an object')
+    for k, p in pz.items():
+        if not KEY.match(k): die(f'bad puzzle key "{k}"')
+        if p.get('kind') != 'pillar_plate': die(f'puzzle {k}: kind must be pillar_plate (Move a stone pillar onto a plate to open a way)')
+        for f in ('table', 'actor', 'scene', 'target', 'gate', 'open_from', 'flag'):
+            if f not in p: die(f'puzzle {k} missing "{f}"')
+        if p['flag'] not in fl: die(f'puzzle {k}: flag "{p["flag"]}" must be one of the quest\'s flags (it keeps the way open after a save)')
+        if not str(p['scene']).startswith('SceneId_'): die(f'puzzle {k}: scene must be a SceneId_* name')
+        if not (len(p['target']) == 2 and len(p['gate']) == 4 and len(p['open_from']) == 2): die(f'puzzle {k}: target [x, y], gate [x, y, w, h], open_from [x, y] in cells')
+    if bt or pz:
         h = cfg.get('enter_hook')
-        if not isinstance(h, dict) or 'file' not in h or 'after' not in h: die('quests with battles need "enter_hook": {"file": ..., "after": "<exact line in the scene initializer>"}')
+        if not isinstance(h, dict) or 'file' not in h or 'after' not in h: die('quests with battles or puzzles need "enter_hook": {"file": ..., "after": "<exact line in the scene initializer>"}')
     if not isinstance(cfg['npcs'], list) or not cfg['npcs']: die('npcs must be a non-empty list')
     seen = set()
     for n in cfg['npcs']:
@@ -386,10 +398,29 @@ class Gen:
                 f'        GameFlag_Set({pend});', f'        Event_SetAfterBattleDestination((s32)&{scene}, {b["return_entrance"]});',
                 '        Event_SetDefeatDestination(-1, -1);', '        Battle_SetType(BATTLE_TYPE_SCRIPTED);',
                 '    } else {', '        gFieldWork->encounter = 0;', '        gSaveBlock.special = oldSpecial;', '        gSaveBlock.battleMusic = oldMusic;', '    }', '}']
+    def puzzle_fn(s, key, p):
+        """Move's after-cast event for a pillar_plate puzzle, as the campaign's own pillar events are written (Goma
+        Cave, Altmiller Cave): the cast slides the pillar natively; this reads the cell it landed on and, on the plate,
+        copies the open cells over the gate and sets the puzzle's flag."""
+        F = s.F(p['flag']); tx, ty = p['target']; gx, gy, gw, gh = p['gate']; ox, oy = p['open_from']
+        name = f'{s.fn}_Pillar{camel(key)}'
+        return name, [f'/* Puzzle {key}: Move the stone pillar (actor {p["actor"]}) onto the plate at cell {tx},{ty} to open cells {gx},{gy} {gw}x{gh}. */',
+                      f'static void {name}(void) {{',
+                      f'    struct Actor *pillar = Actor_GetById({p["actor"]});',
+                      f'    if (pillar && !GameFlag_Get({F}) && pillar->x.fixed >> 20 == {tx} && pillar->z.fixed >> 20 == {ty}) {{',
+                      f'        MapGrid_CopyMetatileCellsRect({ox}, {oy}, {gw}, {gh}, {gx}, {gy});',
+                      f'        GameFlag_Set({F});', '        Sound_PlaySong(SE_STONE_RUMBLE);', '    }', '}']
     def on_enter(s):
         f = [f'/* Called from the scene initializer: only the exact defeated count on the exact return entrance is a victory, never a retreat or a stale result. */',
              f'static void {s.fn}_OnEnter(void) {{']
-        for key, b in s.cfg['battles'].items():
+        for key, p in s.cfg.get('puzzles', {}).items():
+            # A solved puzzle stays solved: its way is reopened on every entry and the pillar stands on its plate.
+            F = s.F(p['flag']); tx, ty = p['target']; gx, gy, gw, gh = p['gate']; ox, oy = p['open_from']
+            f += [f'    if (gSaveBlock.sceneId == (s32)&{p["scene"]} && GameFlag_Get({F})) {{',
+                  f'        MapGrid_CopyMetatileCellsRect({ox}, {oy}, {gw}, {gh}, {gx}, {gy});',
+                  f'        if (Actor_GetById({p["actor"]})) Import_ActorSetPosition({p["actor"]}, PIXELS({tx * 16 + 8}), PIXELS({ty * 16 + 8}));',
+                  '    }']
+        for key, b in s.cfg.get('battles', {}).items():
             pend, won = s.F(key + '_pending'), s.F(key + '_won')
             f += [f'    if (gSaveBlock.sceneId == (s32)&{b["return_scene"]}) {{',
                   f'        if (GameFlag_Get({pend}) && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&',
@@ -419,14 +450,17 @@ class Gen:
         if any('take_item' in op and op.get('count', 1) > 1 for op in ops):
             body.append(f'static void {fn}_Take(s32 item, s32 count) {{ while (count-- > 0) PartyInventory_Remove(item); }}')
         for key, b in s.cfg.get('battles', {}).items(): body += s.battle_fn(key, b)
-        if s.cfg.get('battles'): body += s.on_enter()
         rows_to_add = []
+        for key, p in s.cfg.get('puzzles', {}).items():
+            name, f = s.puzzle_fn(key, p); body += f; rel, _ = s.find_table(p['table'])
+            rows_to_add.append((rel, p['table'], f'{{ PSYNERGY_ON_ACTOR(ABILITY_MOVE), {p["actor"]}, CONDITION_ALWAYS, EVENT({name}) }},'))
+        if s.cfg.get('battles') or s.cfg.get('puzzles'): body += s.on_enter()
         for n, kind, b in s.blocks():
             rel, txt = s.find_table(n['table']); rows = self_rows(txt, n['table'], n['actor'], kind, s.resolve())
             name, f = s.handler(n, kind, b, rows); body += f
             rows_to_add.append((rel, n['table'], f'{{ {KINDS[kind]}, {n["actor"]}, CONDITION_ALWAYS, EVENT({name}) }},'))
         text = '\n'.join(body) + '\n'
-        heads = [h for h, need in (('item_ids.h', 'ITEM_' in text), ('heart_campaign.h', 'FORMATION_' in text)) if need and not re.search(r'#include\s+"' + h, '\n'.join(s.scene_sources()))]
+        heads = [h for h, need in (('item_ids.h', 'ITEM_' in text), ('heart_campaign.h', 'FORMATION_' in text), ('songs.h', 'SE_' in text)) if need and not re.search(r'#include\s+"' + h, '\n'.join(s.scene_sources()))]
         text = ''.join(f'#include "{h}"\n' for h in heads) + text
         s.write(f'games/tbs/src/scene/quest_{s.cfg["id"]}.inc', text)
         s.add_imports(text)
@@ -434,8 +468,8 @@ class Gen:
         if f'#include "{anchor}"' not in sc: die(f'include anchor {anchor} not found in {scene}')
         if line in sc: die(f'{scene} already includes quest_{s.cfg["id"]}.inc')
         sc = sc.replace(f'#include "{anchor}"', f'#include "{anchor}"\n{line}', 1); s.write(scene, sc)
-        if 'ABILITY_MIND_READ' in ''.join(r for _, _, r in rows_to_add) and 'ability_ids.h' not in sc: die(f'{scene} does not include ability_ids.h (needed for the Mind Read row)')
-        if s.cfg.get('battles'): s.add_hook(line)
+        if ('ABILITY_MIND_READ' in ''.join(r for _, _, r in rows_to_add) or 'ABILITY_MOVE' in ''.join(r for _, _, r in rows_to_add)) and 'ability_ids.h' not in sc: die(f'{scene} does not include ability_ids.h (needed for the Mind Read row)')
+        if s.cfg.get('battles') or s.cfg.get('puzzles'): s.add_hook(line)
         for rel, tbl, row in rows_to_add:
             txt = s.read(rel)
             # Top of the table: first match for this actor whatever rows follow.
