@@ -159,9 +159,13 @@ def analyse():
     for row, prefixes in SEGMENTS:
         for p in segment_files(prefixes):
             owner_of[p] = row
-    for p in sorted(list(SRC.rglob('*.c')) + list(SRC.rglob('*.inc')) + list(SRC.rglob('*.h')) + list(SRC.rglob('*.s'))):
+    # Headers too: setters inside macros (SARAH_START_BATTLE in include/sarah_fight.h) count where they are written.
+    INCLUDE = ROOT / 'games/tbs/include'
+    files = list(SRC.rglob('*.c')) + list(SRC.rglob('*.inc')) + list(SRC.rglob('*.h')) + list(SRC.rglob('*.s'))
+    files += [p for p in INCLUDE.rglob('*.h') if p.name != 'flags.h']
+    for p in sorted(files):
         text = strip_comments(p.read_text(errors='replace'))
-        where = owner_of.get(p, 'elsewhere:' + str(p.relative_to(SRC)))
+        where = owner_of.get(p, 'elsewhere:' + str(p.relative_to(SRC if SRC in p.parents else ROOT)))
         sets, clears = set(SET.findall(text)), set(CLEAR.findall(text))
         for f in sets: uses[f]['set'].add(where)
         for f in clears: uses[f]['clear'].add(where)
@@ -173,6 +177,8 @@ def analyse():
             uses[f]['passed'].add(where)
     po_now, po_vanilla = parse_po((ROOT / PO).read_text()), parse_po(git('show', f'{VANILLA}:{PO}'))
     rows = {r['id']: r for r in json.loads(TRACKER.read_text())['entries']}
+    # Flags a row records as intentionally disabled experiments (audit.experimental_flags): reported, never as defects.
+    experimental = {f: r['id'] for r in rows.values() for f in (r.get('audit') or {}).get('experimental_flags', [])}
     order = {row: i for i, (row, _) in enumerate(SEGMENTS)}
     findings, segments = [], []
 
@@ -229,7 +235,10 @@ def analyse():
             continue
         segs = sorted({w for k in ('set', 'clear', 'read') for w in u[k] if w in order}, key=order.get)
         row = flag_owner(f, segs[0] if segs else None)
-        if u['read'] and not u['set'] and u['passed']:
+        if f in experimental and u['read'] and not u['set']:
+            find('EXPERIMENTAL', f, experimental[f], 'minor', f'{f} is never set: an intentionally disabled experiment recorded '
+                                                             f'on {experimental[f]} (unfinished feature, not a progression defect)')
+        elif u['read'] and not u['set'] and u['passed']:
             find('HELPERSET', f, row, 'minor', f'{f} is never set directly; it is passed to a helper in '
                                               f'{", ".join(sorted(u["passed"])[:3])} that may set it: confirm by reading the helper')
         elif u['read'] and not u['set']:

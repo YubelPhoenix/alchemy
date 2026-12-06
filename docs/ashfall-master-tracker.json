@@ -582,15 +582,16 @@
         "last_text_pass": null,
         "date_finding": "No implementation recorded; Pass 384 git search found only the manifest. Handoffs Pass 445-448 reserve recovery for Claude.",
         "blocked_by": [
-          "author-input:library-archives"
+          "author-input:design-approval"
         ],
         "findings": [
           "Recovered requirement: reserved for genuine Claude recovery (handoffs Pass 445-448); untouched since Pass 384.",
           "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement.",
-          "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval."
+          "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
+          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md."
         ],
         "open_native_failures": [],
-        "next_step": "Inspect the two Library archives when uploaded; if no implementation survives, draft a design proposal from preliminary_concept for author approval (player-first gate).",
+        "next_step": "Author approves or revises the proposal in docs/ashfall-historical-dungeon-proposals.md; then answer the manifest from it, reserve scenes and Claude-range flags, generate with Map Factory, and run the location gates.",
         "preliminary_concept": {
           "text": "ancient celestial machinery, alignment puzzles, late-game exploration and connections to Heart and ???",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
@@ -636,15 +637,16 @@
         "last_text_pass": null,
         "date_finding": "As observatory.",
         "blocked_by": [
-          "author-input:library-archives"
+          "author-input:design-approval"
         ],
         "findings": [
           "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384.",
           "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement.",
-          "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval."
+          "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
+          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md."
         ],
         "open_native_failures": [],
-        "next_step": "Inspect the two Library archives when uploaded; if no implementation survives, draft a design proposal from preliminary_concept for author approval (player-first gate).",
+        "next_step": "Author approves or revises the proposal in docs/ashfall-historical-dungeon-proposals.md; then answer the manifest from it, reserve scenes and Claude-range flags, generate with Map Factory, and run the location gates.",
         "preliminary_concept": {
           "text": "an underground woodland dungeon beneath Kolima Forest, plant-based puzzles and an original guardian",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
@@ -690,15 +692,16 @@
         "last_text_pass": null,
         "date_finding": "As observatory.",
         "blocked_by": [
-          "author-input:library-archives"
+          "author-input:design-approval"
         ],
         "findings": [
           "Recovered requirement: reserved for genuine Claude recovery; untouched since Pass 384.",
           "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement.",
-          "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval."
+          "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
+          "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md."
         ],
         "open_native_failures": [],
-        "next_step": "Inspect the two Library archives when uploaded; if no implementation survives, draft a design proposal from preliminary_concept for author approval (player-first gate).",
+        "next_step": "Author approves or revises the proposal in docs/ashfall-historical-dungeon-proposals.md; then answer the manifest from it, reserve scenes and Claude-range flags, generate with Map Factory, and run the location gates.",
         "preliminary_concept": {
           "text": "ritual mechanisms, hidden knowledge and story-driven exploration",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
@@ -799,12 +802,11 @@
         "last_text_pass": null,
         "blocked_by": [],
         "findings": [
-          "FLAG_DARK_SARAH_STAGE_BIT1 is cleared and read but never set: Sarah stage 2 and 3 entries in gSarahStages look unreachable (static; confirm natively)."
+          "FLAG_DARK_SARAH_STAGE_BIT1 is cleared and read but never set: Sarah stage 2 and 3 entries in gSarahStages look unreachable (static; confirm natively). WITHDRAWN (GPT, Pass 457): the setter is in SARAH_START_BATTLE (include/sarah_fight.h), which the validator did not scan; native Tolbi stage 2 and Lalivero stage 3 entries passed. Validator corrected to scan headers."
         ],
         "open_native_failures": [],
         "next_step": "Natural relay route, repeat/negative branches.",
         "tool_findings": [
-          "CAMPAIGN-NEVERSET-FLAG_DARK_SARAH_STAGE_BIT1",
           "NARRATIVE-gap-sarah-mercury-kalay"
         ]
       }
@@ -1132,13 +1134,14 @@
         "blocked_by": [],
         "findings": [
           "Date reset by a rerun (426); implementation is 379.",
-          "FLAG_LAMAKAN_SENTINEL_PREVIEW and FLAG_LAMAKAN_SURVEY_PREVIEW are read but never set (static): the preview branches are dead."
+          "FLAG_LAMAKAN_SENTINEL_PREVIEW and FLAG_LAMAKAN_SURVEY_PREVIEW are read but never set (static): the preview branches are dead. RECLASSIFIED (GPT, Pass 457): intentionally disabled experimental mechanics; tools/qa/test_pass339_survey.py requires them unset. Unfinished feature, not a defect."
         ],
         "open_native_failures": [],
         "next_step": "First guard and battle natively.",
-        "tool_findings": [
-          "CAMPAIGN-NEVERSET-FLAG_LAMAKAN_SENTINEL_PREVIEW",
-          "CAMPAIGN-NEVERSET-FLAG_LAMAKAN_SURVEY_PREVIEW"
+        "tool_findings": [],
+        "experimental_flags": [
+          "FLAG_LAMAKAN_SENTINEL_PREVIEW",
+          "FLAG_LAMAKAN_SURVEY_PREVIEW"
         ]
       }
     },

@@ -27,10 +27,19 @@ def test_helpers_and_chests_count_as_setters():
     assert 'CAMPAIGN-NEVERSET-FLAG_WEYARD_VALE_FIRST_PENDING' not in never
 
 
-def test_real_never_set_flags_found():
-    never = ids(CAMP, 'CAMPAIGN-NEVERSET')
-    assert 'CAMPAIGN-NEVERSET-FLAG_DARK_SARAH_STAGE_BIT1' in never
-    assert 'CAMPAIGN-NEVERSET-FLAG_LAMAKAN_SENTINEL_PREVIEW' in never
+def test_macro_setters_in_headers_count():
+    # Pass 457 correction: SARAH_START_BATTLE in include/sarah_fight.h sets stage bit 1.
+    assert 'CAMPAIGN-NEVERSET-FLAG_DARK_SARAH_STAGE_BIT1' not in ids(CAMP, 'CAMPAIGN-NEVERSET')
+
+
+def test_recorded_experiments_are_not_defects():
+    # Pass 457: Lamakan's preview flags are intentionally disabled; the tracker records them as experiments.
+    assert 'CAMPAIGN-NEVERSET-FLAG_LAMAKAN_SENTINEL_PREVIEW' not in ids(CAMP, 'CAMPAIGN-NEVERSET')
+    assert 'CAMPAIGN-EXPERIMENTAL-FLAG_LAMAKAN_SENTINEL_PREVIEW' in ids(CAMP, 'CAMPAIGN-EXPERIMENTAL')
+
+
+def test_genuine_never_set_flag_still_found():
+    assert 'CAMPAIGN-NEVERSET-FLAG_ASHFALL_NAVAL_TRIAL' in ids(CAMP, 'CAMPAIGN-NEVERSET')
 
 
 def test_far_clears_are_seen():

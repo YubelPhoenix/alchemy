@@ -15,15 +15,15 @@ Ashfall currently reads as a heavily rewritten script over a largely unchanged g
 ### Static defects (confirm natively before changing anything)
 | finding | row | evidence |
 |---|---|---|
-| `FLAG_DARK_SARAH_STAGE_BIT1` is cleared and read (party.c, enemy_ai.c, spoils.c, kalay.c) but never set | sarah | `gSarahStages` is indexed by bit0 + 2·bit1, so stages 2 and 3 look unreachable: Sarah's later encounters may use her first-stage data |
-| `FLAG_LAMAKAN_SENTINEL_PREVIEW`, `FLAG_LAMAKAN_SURVEY_PREVIEW` read, never set | lamakan | lamakan_desert.c branches on them; the preview branches are dead |
+| **Withdrawn (Pass 457):** `FLAG_DARK_SARAH_STAGE_BIT1` looked never set; the setter is in `SARAH_START_BATTLE` (include/sarah_fight.h), which the validator did not scan, and native stage 2/3 entries passed. Validator now scans headers | sarah | `gSarahStages` is indexed by bit0 + 2·bit1, so stages 2 and 3 look unreachable: Sarah's later encounters may use her first-stage data |
+| **Reclassified (Pass 457):** `FLAG_LAMAKAN_SENTINEL_PREVIEW`, `FLAG_LAMAKAN_SURVEY_PREVIEW` are intentionally disabled experiments (test_pass339_survey.py requires them unset); recorded as `audit.experimental_flags` | lamakan | unfinished feature, not a defect |
 | `FLAG_ASHFALL_NAVAL_TRIAL` read, never set | maritime-e1 | matches E1: no natural ship acquisition exists |
 
 All findings are attached to their rows (`audit.tool_findings`); the pre/post gates fail if a new critical finding is not recorded.
 
 ### Campaign improvement roadmap (ranked by the validator; candidates, not decisions)
 1. **Babi** and **Altmiller**: vanilla mechanics, open native failures (first opening; activation retry), no original character, between segments where Ash Jenna, Kegare, ??? and Sarah are all established. Fix the failures first; then they are the strongest places to let existing threads touch play (Aja's palace route records already sit in Babi's court, `babi_palace.c`).
-2. **Lamakan**: two dead preview branches; Ash Jenna's climb scene is already there.
+2. **Lamakan**: two preview mechanics are disabled experiments (Pass 457 reclassification); Ash Jenna's climb scene is already there.
 3. **Fuchin**: vanilla mechanics and the Nyunpa failure; ??? already appears (`fuchin_temple.c`).
 4. **Tret/Kolima**: vanilla mechanics, normal-level balance unresolved, no original character (only one Aja report line in kolima.c).
 5. **Sol Sanctum**, **Tolbi**, **Vault**: light mechanical divergence; Tolbi's games and Colosso rooms are almost entirely vanilla text (39 of 44 and 23 of 24 messages untouched).
@@ -39,7 +39,7 @@ Placement: by the scene code that names a message, else by the area in its conte
   Gap: absent from five mandatory segments between Tret and Kalay.
 - **Ash Jenna** (Vale; Bilibin, Lamakan, Tolbi, Suhalla gate, Lalivero; one Rift line). Cruel, dispossessed, afraid of abandonment (as ??? describes her, 10944). **Author**: canon section 6 says "Ash Jenna stays in Vale", but her sprite is placed in bilibin.c, bilibin_cave.c, lamakan_desert.c, tolbi.c, suhalla_gate.c and lalivero.c, and the canon sources list her Tolbi and Lalivero TSVs. Clarify what "stays in Vale" means; no change was made.
 - **Kegare** (Mogall, Altin, Kalay, Lalivero; Xian). Lalivero holds her main arc (55 messages). Gap Kalay → Lalivero.
-- **Sarah** (Vault, Imil, Kalay, Tolbi, Lalivero; Xian witness). Her four encounters (Vault, Kalay, Tolbi, Lalivero) are tracked by `FLAG_DARK_SARAH_*` flags. See the stage defect above. Gap Mercury → Kalay. No message asserts her relationship to Sheba (the rule found none).
+- **Sarah** (Vault, Imil, Kalay, Tolbi, Lalivero; Xian witness). Her four encounters (Vault, Kalay, Tolbi, Lalivero) are tracked by `FLAG_DARK_SARAH_*` flags; the stage finding was withdrawn (see section 1). Gap Mercury → Kalay. No message asserts her relationship to Sheba (the rule found none).
 - **Heart** (Kalay reports, Suhalla desert battle, Venus, Umbral Rift). Text keeps her hatred on Matthew and Isaac's denial (10835, 10838); ??? explains Matthew ruined her face (10939, 11257). In the Rift ??? holds her back and rebukes her failure at the Apollo Lens (11064–11085). No line says Heart fears ???; one says "she was afraid to tell you what happened" (11633). **Author**: is fear of ??? meant to be explicit? It is not in shipped text.
 - **???** (Fuchin, Altin, Kalay, Venus, Umbral Rift, Survey). Commands Heart ("one of my commanders", 11255), curious about Isaac as "the original" (10944) and "worth the trouble" (10952). Her identity is never stated: the only Empyror line (11898, approved, fight-together TSV) does not reveal it. Gap Kalay → Venus.
 - **Vengeful Wraith** (Umbral Rift, 18 messages). Internal contexts say Karis; no player text names her Karis.
