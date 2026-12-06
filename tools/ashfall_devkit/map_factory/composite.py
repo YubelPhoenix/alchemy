@@ -9,8 +9,8 @@ the 8x8 tiles and 16-colour palette rows its cells use, from any native maps.
 Rules (GBA limits the build cannot exceed; each is a hard error with the numbers):
   - tiles: 1024 unique 8x8 tiles (sheets A and B; every layer uses character base 1). Tile 0 stays blank.
   - palette: 14 rows of 16 colours (the 16x14 palette image every map uses). Rows are deduplicated by colour.
-  - animated tiles: a cell whose picture is a tileset animation's destination keeps the frame the source
-    sheet holds; the animation itself does not run (reported as `animated_tiles_frozen`).
+  - animated tiles: each animation destination a cell uses gets its own tile; the source's animation script
+    is rewritten for the composite (frames re-indexed into its palette, stored in sheet D), so water moves.
 Append-only: an existing composite on disk is loaded first and only grows, so selective rebuilds keep every
 other cell's tile and palette numbers.
 """
@@ -53,6 +53,7 @@ class Composite:
         self.vrows = {}; self.vrow_rgb = []; self.vrow_used = []; self.vrow_home = {}
         self.vtiles = []; self.vtile_index = {}; self.vtile_final = {}
         self.cache = {}; self.frozen = set(); self.unresolved = 0; self.sources = set()
+        self.anim_use = {}; self._anim = {}; self.d_tiles = []; self.d_index = {}
         if existing and (Path(existing) / 'palette.png').is_file() and (Path(existing) / 'tiles_a.png').is_file():
             self._load(Path(existing))
 
@@ -71,6 +72,13 @@ class Composite:
                 tiles += _sheet_tiles([v & 15 for v in im.getdata()], im.width)
         last = max((i for i, t in enumerate(tiles) if t != BLANK), default=0)
         self.tiles = tiles[:last + 1] or [BLANK]
+        # tiles an existing animation writes: a rebuild gives the same animated cells the same slots
+        self.loaded_anim = {}
+        if (d / 'tileset_anims.tsv').is_file():
+            for line in (d / 'tileset_anims.tsv').read_text().splitlines():
+                f = line.split('\t')
+                if f[0] == 'frame' and int(f[3], 0) < len(self.tiles):
+                    self.loaded_anim.setdefault(self.tiles[int(f[3], 0)], set()).add(int(f[3], 0))
         self.tile_index = {}
         for i, t in enumerate(self.tiles):
             self.tile_index.setdefault(t, i)
@@ -82,10 +90,13 @@ class Composite:
         im.putdata(list(range(16 * PALETTE_ROWS))); im.save(out / 'palette.png')
         first = list(self._filled()[0]) if self.rows else [(0, 0, 0)] * 16
         flat = [v for c in first for v in c] + [0] * (768 - 48)
-        tiles = self.tiles + [BLANK] * (4 * 512 - len(self.tiles))
+        script = self.anim_script()
+        if script:
+            (out / 'tileset_anims.tsv').write_text(script)
+        tiles = self.tiles + [BLANK] * (3 * 512 - len(self.tiles)) + self.d_tiles + [BLANK] * (512 - len(self.d_tiles))
         for k, name in enumerate(('tiles_a.png', 'tiles_b.png', 'tiles_c.png', 'tiles_d.png')):
             sheet = Image.new('P', (SHEET_W, SHEET_H)); sheet.putpalette(flat); px = [0] * (SHEET_W * SHEET_H)
-            if k < 2:
+            if k != 2:
                 for t in range(512):
                     tile = tiles[k * 512 + t]; sx, sy = t % 32 * 8, t // 32 * 8
                     for y in range(8):
@@ -118,10 +129,10 @@ class Composite:
             a = base * 512 + (e & 1023); block = a // 512
             if not 1 <= block <= len(art):
                 self.unresolved += 1; out.append(0); continue
-            overrides = None
-            if a - 512 in anim:
-                # The sheet holds no picture for an animation's destination tile: take the animation's first
-                # frame (what the game shows at tick 0); the composite does not run the animation.
+            overrides = None; animated = a - 512 in anim
+            if animated:
+                # An animation's destination tile shows its first frame in the sheet; it gets its own slot (never
+                # shared with a still tile) and the source's animation is rewritten for it (anim_script()).
                 self.frozen.add((src.dir, a)); overrides = self._first_frames(src)
             pix = tuple(viewer.tile_pixels(art, a, 0, overrides))
             if pix == BLANK:
@@ -134,12 +145,110 @@ class Composite:
                     self.short_rows = getattr(self, 'short_rows', 0) + 1; row += [(0, 0, 0)] * (16 - len(row))
                 self.vrow_rgb.append(row); self.vrow_used.append(set())
             self.vrow_used[v] |= {i for i in pix if i}
-            tk = (v, pix); ti = self.vtile_index.get(tk)
+            if animated:
+                for f in self._anim_info(src)['frames'].get(a - 512, []):
+                    self.vrow_used[v] |= {i for i in f if i}
+            tk = (v, pix) if not animated else (v, ('anim', src.ref, a - 512, pix)); ti = self.vtile_index.get(tk)
             if ti is None:
                 ti = self.vtile_index[tk] = len(self.vtiles); self.vtiles.append(tk)
+                if animated:
+                    self.anim_use[(src.ref, a - 512, v)] = ti
             out.append(PLACEHOLDER | ti << 2 | (e >> 10) & 3)
         self.cache[key] = tuple(out)
         return self.cache[key]
+
+    def _anim_info(self, src):
+        """A source's tileset animation as channels of commands, and every frame's pixels per destination tile
+        (from the RAM sheet D for sources 1536 and up, else from the sheets), in source indices."""
+        if src.ref in self._anim:
+            return self._anim[src.ref]
+        import viewer
+        info = dict(channels=[], frames={}, sources={}, ok=True); self._anim[src.ref] = info
+        text = src.d.get('animText')
+        if not text:
+            return info
+        ram = None
+        if src.d.get('ramPath'):
+            import mapfab
+            with Image.open(mapfab.ROOT / src.d['ramPath']) as im:
+                ram = _sheet_tiles([v & 15 for v in im.getdata()], im.width)
+        cur = None
+        for line in text.splitlines():
+            op, *f = line.split('\t'); v = [int(x, 0) for x in f]
+            if op == 'channel':
+                cur = []; info['channels'].append((v[0], cur))
+            elif op == 'frame':
+                cur.append(('frame',) + tuple(v))
+                a, n, b, _ = v
+                for k in range(n):
+                    if a + k >= 1536:
+                        pix = ram[a + k - 1536] if ram else BLANK
+                    else:
+                        pix = viewer.tile_pixels(src.d['art'], a + k + 512, 0)
+                    pix = tuple(pix); info['sources'][a + k] = pix
+                    info['frames'].setdefault(b + k, []).append(pix)
+            elif op == 'jump':
+                cur.append(('jump', v[0]))
+                if v[0] not in (0, 255):
+                    info['ok'] = False                     # a jump into the middle of a channel: not rewritten
+            elif op == 'stop':
+                cur.append(('stop',))
+        return info
+
+    def anim_script(self):
+        """The composite's own tileset animation (tileset_anims.tsv text) or None: every source channel that
+        writes a tile this map uses, its copies redirected to the composite's slots, frames re-indexed into the
+        composite palette and stored in sheet D (tiles 1536 and up). A copy of n tiles becomes n one-tile copies
+        with the original wait on the last, so the timing is the source's."""
+        self.finalize()
+        if not self.anim_use:
+            return None
+        lines = []; chan = 0; tol = getattr(self, 'tolerance', 0)
+        for sref, info in self._anim.items():
+            if not info['ok']:
+                continue
+            for _, cmds in info['channels']:
+                out = []; used = False
+                for c in cmds:
+                    if c[0] == 'frame':
+                        _, a, n, b, w = c; emitted = []
+                        for k in range(n):
+                            for (sr, vi, v), ti in self.anim_use.items():
+                                if sr != sref or vi != b + k:
+                                    continue
+                                r, dest = self.vtile_final[ti]; row = self.rows[r]; src_rgb = self.vrow_rgb[v]
+                                f = info['sources'][a + k]
+                                pix = tuple(self._near(row, src_rgb[i], tol) or 0 if i else 0 for i in f)
+                                d = self.d_index.get(pix)
+                                if d is None:
+                                    d = len(self.d_tiles)
+                                    if d >= 512:
+                                        raise LimitError('composite animation frames need more than 512 tiles of sheet D')
+                                    self.d_tiles.append(pix); self.d_index[pix] = d
+                                emitted.append(['frame', 1536 + d, 1, dest, 0])
+                        if emitted:
+                            used = True; emitted[-1][4] = w; out += emitted
+                        else:
+                            out.append(['frame', 0, 1, 0, w])      # keeps the channel's timing: tile 0 onto itself
+                    elif c[0] == 'jump':
+                        out.append(['jump', c[1]])
+                    else:
+                        out.append(['stop'])
+                if used:
+                    if chan >= 16:
+                        raise LimitError('composite animation needs more than 16 channels')
+                    lines.append(f'channel\t0x{chan:x}')
+                    for o in out:
+                        if o[0] == 'frame':
+                            lines.append(f'frame\t0x{o[1]:x}\t{o[2]}\t0x{o[3]:x}\t{o[4]}')
+                        elif o[0] == 'jump':
+                            lines.append(f'jump\t{o[1]}')
+                        else:
+                            lines.append('stop')
+                    chan += 1
+        if not lines:
+            return None
+        return '\n'.join(lines + ['end']) + '\n'
 
     def _first_frames(self, src):
         if not hasattr(self, '_frames'):
@@ -204,9 +313,22 @@ class Composite:
         for ti, (v, pix) in enumerate(self.vtiles):
             if ti in self.vtile_final:
                 continue
+            animated = len(pix) == 4 and pix[0] == 'anim'
+            if animated:
+                pix = pix[3]
             r = self.vrow_home[v]; row = self.rows[r]; src = self.vrow_rgb[v]; tol = getattr(self, 'tolerance', 0)
             slot = {i: self._near(row, src[i], tol) for i in set(pix) if i}
-            self.vtile_final[ti] = (r, self._tile(tuple(slot[i] if i else 0 for i in pix)))
+            mapped = tuple(slot[i] if i else 0 for i in pix)
+            reuse = getattr(self, 'loaded_anim', {}).get(mapped)
+            if animated and reuse:
+                self.vtile_final[ti] = (r, reuse.pop()); continue
+            if animated:                                   # its own tile: the animation overwrites it in VRAM
+                t = len(self.tiles)
+                if t >= TILE_LIMIT:
+                    raise LimitError(f'composite tiles full: more than {TILE_LIMIT} unique 8x8 tiles')
+                self.tiles.append(mapped); self.vtile_final[ti] = (r, t)
+            else:
+                self.vtile_final[ti] = (r, self._tile(mapped))
         return self
 
     def _filled(self):
@@ -238,7 +360,7 @@ class Composite:
     def report(self):
         self.finalize()
         return dict(tiles=len(self.tiles), tile_limit=TILE_LIMIT, palette_rows=len(self.rows), palette_limit=PALETTE_ROWS,
-                    source_rows=len(self.vrow_rgb), colour_merge_steps=getattr(self, 'tolerance', 0) // 8, sources=sorted(self.sources), animated_tiles_frozen=len(self.frozen),
+                    source_rows=len(self.vrow_rgb), colour_merge_steps=getattr(self, 'tolerance', 0) // 8, sources=sorted(self.sources), animated_tiles=len(self.anim_use), animation_frames_in_sheet_d=len(self.d_tiles),
                     unresolved_tile_words=self.unresolved, rows_beyond_map_palette=getattr(self, 'short_rows', 0))
 
 

@@ -15,7 +15,8 @@
    568
   ],
   "flags": [],
-  "coins": 100
+  "coins": 100,
+  "shortcut_l": "0x8c"
  },
  "steps": [
   {
@@ -32,6 +33,62 @@
   },
   {
    "shot": "harbor-arrival"
+  },
+  {
+   "walk_to": [
+    104,
+    680
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 6,
+   "budget": 120
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "shot": "water-a"
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "shot": "water-b"
   },
   {
    "walk_to": [
@@ -796,6 +853,10 @@
     [
      472,
      440
+    ],
+    [
+     232,
+     184
     ]
    ],
    "tol": 4,
@@ -816,7 +877,7 @@
   {
    "until": {
     "flags": {
-     "0xd02": 1
+     "0xd03": 1
     }
    },
    "press": "A",
@@ -830,7 +891,7 @@
   {
    "expect": {
     "flags": {
-     "0xd02": 1,
+     "0xd03": 1,
      "0xd00": 0
     }
    },
@@ -850,6 +911,10 @@
     [
      472,
      440
+    ],
+    [
+     232,
+     184
     ]
    ],
    "tol": 4,
@@ -880,9 +945,20 @@
    "label": "the prisoner hands over the key"
   },
   {
+   "expect": {
+    "flags": {
+     "0xd02": 0
+    }
+   },
+   "label": "the bars close the way down"
+  },
+  {
+   "shot": "puzzle-start"
+  },
+  {
    "walk_to": [
-    264,
-    40
+    216,
+    184
    ],
    "map": "fab_df_gaol_f1",
    "avoid": [
@@ -893,6 +969,114 @@
     [
      472,
      440
+    ],
+    [
+     232,
+     184
+    ],
+    [
+     232,
+     184
+    ]
+   ],
+   "tol": 4,
+   "budget": 120
+  },
+  {
+   "press": "RIGHT",
+   "hold": 0.05,
+   "wait": 0.4
+  },
+  {
+   "press": "L",
+   "wait": 2.5
+  },
+  {
+   "press": "RIGHT",
+   "hold": 0.1,
+   "wait": 2.5
+  },
+  {
+   "shot": "puzzle-push-1"
+  },
+  {
+   "walk_to": [
+    232,
+    184
+   ],
+   "map": "fab_df_gaol_f1",
+   "avoid": [
+    [
+     680,
+     472
+    ],
+    [
+     472,
+     440
+    ],
+    [
+     232,
+     184
+    ],
+    [
+     248,
+     184
+    ]
+   ],
+   "tol": 4,
+   "budget": 120
+  },
+  {
+   "press": "RIGHT",
+   "hold": 0.05,
+   "wait": 0.4
+  },
+  {
+   "press": "L",
+   "wait": 2.5
+  },
+  {
+   "press": "RIGHT",
+   "hold": 0.1,
+   "wait": 2.5
+  },
+  {
+   "shot": "puzzle-push-2"
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xd02": 1
+    },
+    "dialogue": "closed"
+   },
+   "label": "Move: the stone pillar on the plate opens the bars (native cast, generated event)"
+  },
+  {
+   "shot": "puzzle-solved"
+  },
+  {
+   "walk_to": [
+    264,
+    104
+   ],
+   "map": "fab_df_gaol_f1",
+   "avoid": [
+    [
+     680,
+     472
+    ],
+    [
+     472,
+     440
+    ],
+    [
+     232,
+     184
+    ],
+    [
+     264,
+     184
     ]
    ],
    "tol": 4,
@@ -900,14 +1084,14 @@
   },
   {
    "press": "UP",
-   "hold": 0.8,
+   "hold": 2.7,
    "wait": 2.5
   },
   {
    "expect": {
     "scene": "SceneId_NorthroadDfGaolF2"
    },
-   "label": "the way down leads to the lower floor"
+   "label": "the way down (through the opened bars) leads to the lower floor"
   },
   {
    "shot": "dungeon-f2-arrival"
@@ -957,7 +1141,7 @@
    "expect": {
     "scene": "SceneId_NorthroadDfGaolF2",
     "flags": {
-     "0xd05": 1
+     "0xd06": 1
     }
    },
    "label": "the warden is beaten (exact return)"
@@ -1000,6 +1184,11 @@
    "remember_coins": true
   },
   {
+   "press": "DOWN",
+   "hold": 1.8,
+   "wait": 1.0
+  },
+  {
    "walk_to": [
     680,
     488
@@ -1013,6 +1202,10 @@
     [
      472,
      440
+    ],
+    [
+     232,
+     184
     ]
    ],
    "tol": 4,
@@ -1048,7 +1241,7 @@
    "native_save": {
     "flags": [
      "0xd01",
-     "0xd05",
+     "0xd06",
      "0xd00"
     ]
    }
@@ -1061,7 +1254,7 @@
     "scene": "SceneId_NorthroadDfGaolF1",
     "flags": {
      "0xd01": 1,
-     "0xd05": 1
+     "0xd06": 1
     },
     "coins_delta": 120
    },
@@ -1069,6 +1262,47 @@
   },
   {
    "shot": "after-reload"
+  },
+  {
+   "walk_to": [
+    264,
+    104
+   ],
+   "map": "fab_df_gaol_f1",
+   "avoid": [
+    [
+     680,
+     472
+    ],
+    [
+     472,
+     440
+    ],
+    [
+     232,
+     184
+    ],
+    [
+     264,
+     184
+    ]
+   ],
+   "tol": 4,
+   "budget": 150
+  },
+  {
+   "press": "UP",
+   "hold": 2.7,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadDfGaolF2"
+   },
+   "label": "after the power cycle the solved puzzle keeps the bars open (entry event)"
+  },
+  {
+   "shot": "puzzle-persists"
   }
  ]
 }

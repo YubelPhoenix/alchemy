@@ -36,6 +36,7 @@
    "tf_harbor_in06": "Make yourself at home, traveler.",
    "df_gaol_entry_idle": "...",
    "df_gaol_key_idle": "...",
+   "df_gaol_pillar": "A heavy stone pillar.",
    "df_gaol_boss_idle": "..."
   },
   "scenes": [
@@ -365,6 +366,12 @@
       "x": 472,
       "z": 440,
       "say": "df_gaol_key_idle"
+     },
+     {
+      "sprite": "SPRITE_STONE_PILLAR",
+      "x": 232,
+      "z": 184,
+      "say": "df_gaol_pillar"
      }
     ]
    },
@@ -418,8 +425,32 @@
   ],
   "flags": [
    "has_key",
-   "rewarded"
+   "rewarded",
+   "gate_open"
   ],
+  "puzzles": {
+   "gate1": {
+    "kind": "pillar_plate",
+    "table": "sNorthroadDfGaolF1Triggers",
+    "actor": 10,
+    "scene": "SceneId_NorthroadDfGaolF1",
+    "target": [
+     16,
+     11
+    ],
+    "gate": [
+     16,
+     5,
+     2,
+     1
+    ],
+    "open_from": [
+     2,
+     2
+    ],
+    "flag": "gate_open"
+   }
+  },
   "battles": {
    "warden": {
     "zone": "ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD",

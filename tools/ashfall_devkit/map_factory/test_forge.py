@@ -6,6 +6,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import mapfab, townforge, dunforge, forge_qa, composite  # noqa: E402,F401
+sys.path.insert(0, str(HERE.parents[1] / 'qa/map_graphics'))
 
 TOWN = json.loads((HERE / 'specs/town_harbor_demo.json').read_text())
 DUN = json.loads((HERE / 'specs/dungeon_gaol_demo.json').read_text())
@@ -121,11 +122,31 @@ class Dungeon(unittest.TestCase):
                 actors = scenes[name]['actors']; spot = g.npc_rooms[role][2]
                 self.assertEqual((actors[npc['actor'] - 8]['x'], actors[npc['actor'] - 8]['z']), (spot[0] * 16 + 8, spot[1] * 16 + 8))
 
+    def test_move_puzzle_native_shape(self):
+        with tempfile.TemporaryDirectory() as t:
+            g, specs, plan, rep = dunforge.generate(DUN, t)
+            pz = rep['puzzles'][0]
+            self.assertIsNotNone(pz['pushes']); self.assertTrue(pz['gate_blocks_way_down']); self.assertTrue(pz['way_down_after_solving'])
+            self.assertEqual(pz['softlock_positions'], 0)
+            q = plan['quest']['puzzles']['gate1']; self.assertEqual(q['kind'], 'pillar_plate'); self.assertIn('gate_open', plan['quest']['flags'])
+            actors = [a for s in plan['scenes']['scenes'] for a in s['actors'] if a['sprite'] == 'SPRITE_STONE_PILLAR']
+            self.assertEqual(len(actors), 1)
+
+    def test_composite_animation_rewritten(self):
+        import animation
+        spec = townforge.Plan(TOWN).build().exterior_spec(); b = mapfab.Builder(spec); b.build()
+        script = b.comp.anim_script(); self.assertTrue(script)
+        cmds, chans, end, n = animation.program(script)
+        self.assertGreaterEqual(len(chans), 1)
+        for op, v in cmds.values():
+            if op == 'frame':
+                self.assertLess(v[2], 1024); self.assertGreaterEqual(v[0], 1536) if v[1] == 1 and v[0] else None
+
     def test_many_seeds_stay_solvable(self):
         for seed in range(1, 9):
             g = dunforge.Dungeon(DUN, seed); g.floor_npcs = [g.floor_spec(k)[1] for k in range(len(g.floors))]
             specs = [g.floor_spec(k)[0] for k in range(len(g.floors))]
-            self.assertEqual(g.report(specs)['status'], 'passed', (seed, g.report(specs)['problems']))
+            r = g.report(specs); self.assertEqual(r['status'], 'passed', (seed, r['problems']))
 
     def test_slice_walls_are_solid_and_floors_walkable(self):
         spec = dict(id='slice_unit', label='SliceUnit', library='gaol', size=[24, 20], seed=1,

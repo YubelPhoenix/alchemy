@@ -15,3 +15,4 @@ prefab	crack	map_editor_gaolward	5	10	1	1	floor_detail		0	cracked flagstone
 prefab	crack_b	map_editor_gaolward	7	13	1	1	floor_detail		0	cracked flagstone
 prefab	lever	map_editor_gaolward	16	7	1	1	switch		0	wall lever
 prefab	torch	map_editor_gaolward	7	4	1	1	torch,wall_detail		0	wall torch
+prefab	bars2	map_editor_gaolward	19	7	2	1	bars,gate		0	cell bars across a two-cell corridor (the puzzle gate)
