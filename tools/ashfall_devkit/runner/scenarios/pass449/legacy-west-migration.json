@@ -1,0 +1,108 @@
+{
+  "name": "legacy-crossbone-west-save-migration",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_UmbralCrossbone",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCrossbone",
+        "flags": {
+          "0xb26": 1,
+          "0xb29": 1
+        },
+        "near": [
+          456,
+          504,
+          6
+        ]
+      }
+    },
+    {
+      "shot": "safe-entrance"
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCrossbone",
+        "z": {
+          "min": 390,
+          "max": 487
+        }
+      }
+    },
+    {
+      "shot": "moved"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb26",
+          "0xb29"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_UmbralCrossbone",
+        "flags": {
+          "0xb26": 1,
+          "0xb29": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "z": {
+          "min": 390,
+          "max": 487
+        }
+      }
+    },
+    {
+      "shot": "persistent-new-position"
+    }
+  ]
+}

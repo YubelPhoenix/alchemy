@@ -1,0 +1,63 @@
+{
+  "name": "crossbone-first-fountain-entry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralFountain",
+    "entrance": 0,
+    "xz": [
+      56,
+      88
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8de"
+    ],
+    "clear": [
+      "0xb29"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.9,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCrossbone",
+        "flags": {
+          "0xb29": 1
+        },
+        "near": [
+          152,
+          504,
+          15
+        ]
+      }
+    },
+    {
+      "shot": "new-arrival"
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "z": {
+          "min": 390,
+          "max": 487
+        }
+      }
+    },
+    {
+      "shot": "first-walk"
+    }
+  ]
+}

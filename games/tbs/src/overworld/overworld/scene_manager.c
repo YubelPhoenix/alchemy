@@ -137,6 +137,16 @@ s32 SceneManager_Run(s32 entrance) {
     }
   }
 #endif
+  /* Crossbone layout v2 moved both doorways and trace chambers. A cartridge
+   * saved inside the old layout can retain a position inside a new wall.
+   * Apply the saved entrance instead of restoring the obsolete snapshot on
+   * the first visit only. All story/trace flags and inventory are untouched.
+   * New-layout saves use the normal exact-position restore path. */
+  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralCrossbone &&
+      !GameFlag_GetFar(FLAG_RIFT_CROSSBONE_LAYOUT_V2)) {
+    GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
+    GameFlag_SetFar(FLAG_RIFT_CROSSBONE_LAYOUT_V2);
+  }
   Scene_ApplyEntrance();
   Actor_ResetForLeader((struct ActorTemplate *)gOverlayArea.actorTemplates());
 #if ASHFALL_NAVAL_PILOT

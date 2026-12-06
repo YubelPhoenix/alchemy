@@ -1,0 +1,48 @@
+{
+  "name": "expanded-distant-v2",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCrossbone",
+    "entrance": 1,
+    "xz": [
+      328,
+      280
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29"
+    ],
+    "clear": [
+      "0xb24",
+      "0xb25",
+      "0xb26",
+      "0xb27"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb24": 0,
+          "0xb25": 0,
+          "0xb26": 0,
+          "0xb27": 0
+        }
+      }
+    },
+    {
+      "shot": "distant"
+    }
+  ]
+}

@@ -188,12 +188,16 @@ enum { UMBRAL_ECHO_STEP = 0x20 };
 /// on screen into the field and the menu), and the next line by the same
 /// speaker opened an empty frame beside it.
 static void UmbralRift_Say(s32 message, s32 actor) {
+  s32 heartSpeaking = UMBRAL_SCENE_IS(UmbralThrone) && actor == ACTOR_RIFT_HEART;
   // Keep the throne pair silhouetted across facing and message transitions.
   if (UMBRAL_SCENE_IS(UmbralThrone) &&
       GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0) {
     Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
     Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
   }
+  // The silhouette uses a generic sprite; select Heart's existing mugshot.
+  if (heartSpeaking)
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_SetMessageId(message);
   Event_ShowMessageThenWait(actor, 0, 20);
   if (UMBRAL_SCENE_IS(UmbralThrone) &&
@@ -201,7 +205,10 @@ static void UmbralRift_Say(s32 message, s32 actor) {
     Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
     Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
   }
-  if (GameFlag_Get(FLAG_DARK_WRAITH_SPEAKING) != 0) {
+  if (heartSpeaking) {
+    Portrait_CloseWindow(actor);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  } else if (GameFlag_Get(FLAG_DARK_WRAITH_SPEAKING) != 0) {
     Portrait_CloseWindow(actor);
   } else {
     Portrait_CloseWindow(ACTOR_PARTY_LEADER);
@@ -1101,10 +1108,10 @@ static struct Trigger sUmbralRitualRewardTriggers[] = {
 
 static struct SceneEntrance sUmbralCrossboneEntrances[] = {
     // Through the Fountain Hall's left arch, at the left door.
-    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 72, 0, 344, FACING_NORTH, 0, -1, -1,
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 152, 0, 504, FACING_NORTH, 0, -1, -1,
      -1, -1, 0},
     // Back from the maze, at the right door.
-    {UMBRAL_CROSSBONE_FROM_MAZE, CONDITION_ALWAYS, 184, 0, 344, FACING_NORTH, 0,
+    {UMBRAL_CROSSBONE_FROM_MAZE, CONDITION_ALWAYS, 456, 0, 504, FACING_NORTH, 0,
      -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
@@ -1118,9 +1125,9 @@ static void UmbralRift_RevealTraces(void) {
   s32 x,z;
   if (!leader) return;
   x=leader->x.part.pixel; z=leader->z.part.pixel;
-  if (x>=64 && x<=112 && z>=256 && z<=312)
+  if (x>=144 && x<=192 && z>=112 && z<=160)
     GameFlag_Set(FLAG_RIFT_WEST_TRACE_REVEALED);
-  else if (x>=184 && x<=240 && z>=272 && z<=320)
+  else if (x>=448 && x<=496 && z>=96 && z<=144)
     GameFlag_Set(FLAG_RIFT_EAST_TRACE_REVEALED);
 }
 static void UmbralRift_ReadTrace(s32 revealed, s32 read, s32 other, s32 message) {
@@ -1144,9 +1151,9 @@ static void UmbralRift_ReadEastTrace(void) {
 }
 static struct ActorTemplate sUmbralCrossboneActorTemplates[] = {
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-     PIXELS(88), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0},
+     PIXELS(168), 0, PIXELS(136), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-     PIXELS(216), 0, PIXELS(296), FACING_SOUTH, TALK_FACING_KEEP, 0},
+     PIXELS(472), 0, PIXELS(120), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 

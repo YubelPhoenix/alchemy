@@ -3284,3 +3284,6 @@
 #define FLAG_RIFT_WEST_TRACE_READ 0xb26
 #define FLAG_RIFT_EAST_TRACE_READ 0xb27
 #define FLAG_WEYARD_SARAH_ESCORT_SHARED 0xb28
+
+/* GPT: one-time migration from the original Crossbone layout. */
+#define FLAG_RIFT_CROSSBONE_LAYOUT_V2 0xb29
