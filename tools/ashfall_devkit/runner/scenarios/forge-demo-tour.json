@@ -126,10 +126,11 @@
   {
    "walk_to": [
     248,
-    232
+    248
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
+    2,
     3,
     4,
     5,
@@ -142,7 +143,7 @@
   },
   {
    "press": "UP",
-   "hold": 0.5,
+   "hold": 0.9,
    "wait": 2.0
   },
   {
@@ -178,11 +179,12 @@
   {
    "walk_to": [
     472,
-    264
+    280
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
     2,
+    3,
     4,
     5,
     6,
@@ -194,7 +196,7 @@
   },
   {
    "press": "UP",
-   "hold": 0.5,
+   "hold": 0.9,
    "wait": 2.0
   },
   {
@@ -230,12 +232,13 @@
   {
    "walk_to": [
     664,
-    264
+    280
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
     2,
     3,
+    4,
     5,
     6,
     7,
@@ -246,7 +249,7 @@
   },
   {
    "press": "UP",
-   "hold": 0.5,
+   "hold": 0.9,
    "wait": 2.0
   },
   {
@@ -282,13 +285,14 @@
   {
    "walk_to": [
     264,
-    568
+    584
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
     2,
     3,
     4,
+    5,
     6,
     7,
     1
@@ -298,7 +302,7 @@
   },
   {
    "press": "UP",
-   "hold": 0.5,
+   "hold": 0.9,
    "wait": 2.0
   },
   {
@@ -334,7 +338,7 @@
   {
    "walk_to": [
     472,
-    568
+    584
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -342,6 +346,7 @@
     3,
     4,
     5,
+    6,
     7,
     1
    ],
@@ -350,7 +355,7 @@
   },
   {
    "press": "UP",
-   "hold": 0.5,
+   "hold": 0.9,
    "wait": 2.0
   },
   {
@@ -386,7 +391,7 @@
   {
    "walk_to": [
     664,
-    568
+    584
    ],
    "map": "fab_tf_harbor",
    "avoid_behaviors": [
@@ -395,6 +400,7 @@
     4,
     5,
     6,
+    7,
     1
    ],
    "tol": 4,
@@ -402,7 +408,7 @@
   },
   {
    "press": "UP",
-   "hold": 0.5,
+   "hold": 0.9,
    "wait": 2.0
   },
   {

@@ -417,8 +417,10 @@ def tour(gen_dir, town_id, dungeon_id, prefix, out, doors=None):
     for k in (doors or door_ids):
         e = ents[k]; inner = json.loads((g / f'{town_id}_in{k - 1:02d}.json').read_text())
         ie = inner['entrances'][0]; iname = prefix + inner['label']
-        steps += [dict(walk_to=[px(e['x']), px(e['y'])], map=tmap, avoid_behaviors=others(k), tol=4, budget=90),
-                  dict(press='UP', hold=0.5, wait=2.0),
+        # stop two cells short of the doorway (a walk can carry one cell past its target) and route around every
+        # doorway, then walk in
+        steps += [dict(walk_to=[px(e['x']), px(e['y'] + 1)], map=tmap, avoid_behaviors=door_ids + [1], tol=4, budget=90),
+                  dict(press='UP', hold=0.9, wait=2.0),
                   dict(expect=dict(scene=f'SceneId_{iname}', near=[px(ie['x']), px(ie['y']), 16]), label=f'door {k} leads into its furnished interior'),
                   dict(shot=f'interior-{k}'),
                   dict(press='DOWN', hold=0.5, wait=2.0),
