@@ -1,0 +1,781 @@
+{
+ "name": "Alderwatch: all seven doors in and out",
+ "note": "Pass 405. Diagnostic start (patched save), ordinary keys, collision-aware walks avoiding NPC spots. Not natural campaign acceptance.",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_Alderwatch",
+  "entrance": 1,
+  "xz": [
+   312,
+   632
+  ],
+  "flags": [
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xa11"
+  ]
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     312,
+     632,
+     8
+    ],
+    "dialogue": "closed"
+   }
+  },
+  {
+   "walk_to": [
+    168,
+    264
+   ],
+   "map": "alderwatch/exterior",
+   "avoid": [
+    [
+     360,
+     568
+    ],
+    [
+     376,
+     360
+    ],
+    [
+     120,
+     408
+    ],
+    [
+     392,
+     264
+    ],
+    [
+     280,
+     568
+    ],
+    [
+     456,
+     568
+    ],
+    [
+     488,
+     280
+    ],
+    [
+     360,
+     408
+    ],
+    [
+     152,
+     456
+    ],
+    [
+     312,
+     488
+    ]
+   ],
+   "tol": 5,
+   "budget": 80,
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchInn",
+    "near": [
+     296,
+     184,
+     10
+    ]
+   },
+   "label": "Inn door leads in at the interior entrance"
+  },
+  {
+   "shot": "inn-inside"
+  },
+  {
+   "walk_to": [
+    296,
+    232
+   ],
+   "tol": 5,
+   "budget": 40,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     168,
+     264,
+     12
+    ]
+   },
+   "label": "Inn exit returns outside its door"
+  },
+  {
+   "shot": "inn-back"
+  },
+  {
+   "walk_to": [
+    280,
+    232
+   ],
+   "map": "alderwatch/exterior",
+   "avoid": [
+    [
+     360,
+     568
+    ],
+    [
+     376,
+     360
+    ],
+    [
+     120,
+     408
+    ],
+    [
+     392,
+     264
+    ],
+    [
+     280,
+     568
+    ],
+    [
+     456,
+     568
+    ],
+    [
+     488,
+     280
+    ],
+    [
+     360,
+     408
+    ],
+    [
+     152,
+     456
+    ],
+    [
+     312,
+     488
+    ]
+   ],
+   "tol": 5,
+   "budget": 80,
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchItemShop",
+    "near": [
+     72,
+     184,
+     10
+    ]
+   },
+   "label": "ItemShop door leads in at the interior entrance"
+  },
+  {
+   "shot": "item_shop-inside"
+  },
+  {
+   "walk_to": [
+    72,
+    232
+   ],
+   "tol": 5,
+   "budget": 40,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     280,
+     232,
+     12
+    ]
+   },
+   "label": "ItemShop exit returns outside its door"
+  },
+  {
+   "shot": "item_shop-back"
+  },
+  {
+   "walk_to": [
+    456,
+    264
+   ],
+   "map": "alderwatch/exterior",
+   "avoid": [
+    [
+     360,
+     568
+    ],
+    [
+     376,
+     360
+    ],
+    [
+     120,
+     408
+    ],
+    [
+     392,
+     264
+    ],
+    [
+     280,
+     568
+    ],
+    [
+     456,
+     568
+    ],
+    [
+     488,
+     280
+    ],
+    [
+     360,
+     408
+    ],
+    [
+     152,
+     456
+    ],
+    [
+     312,
+     488
+    ]
+   ],
+   "tol": 5,
+   "budget": 80,
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchHall",
+    "near": [
+     168,
+     200,
+     10
+    ]
+   },
+   "label": "Hall door leads in at the interior entrance"
+  },
+  {
+   "shot": "hall-inside"
+  },
+  {
+   "walk_to": [
+    168,
+    248
+   ],
+   "tol": 5,
+   "budget": 40,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     456,
+     264,
+     12
+    ]
+   },
+   "label": "Hall exit returns outside its door"
+  },
+  {
+   "shot": "hall-back"
+  },
+  {
+   "walk_to": [
+    104,
+    408
+   ],
+   "map": "alderwatch/exterior",
+   "avoid": [
+    [
+     360,
+     568
+    ],
+    [
+     376,
+     360
+    ],
+    [
+     120,
+     408
+    ],
+    [
+     392,
+     264
+    ],
+    [
+     280,
+     568
+    ],
+    [
+     456,
+     568
+    ],
+    [
+     488,
+     280
+    ],
+    [
+     360,
+     408
+    ],
+    [
+     152,
+     456
+    ],
+    [
+     312,
+     488
+    ]
+   ],
+   "tol": 5,
+   "budget": 80,
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchWestHome",
+    "near": [
+     152,
+     232,
+     10
+    ]
+   },
+   "label": "WestHome door leads in at the interior entrance"
+  },
+  {
+   "shot": "west_home-inside"
+  },
+  {
+   "walk_to": [
+    152,
+    280
+   ],
+   "tol": 5,
+   "budget": 40,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     104,
+     408,
+     12
+    ]
+   },
+   "label": "WestHome exit returns outside its door"
+  },
+  {
+   "shot": "west_home-back"
+  },
+  {
+   "walk_to": [
+    248,
+    424
+   ],
+   "map": "alderwatch/exterior",
+   "avoid": [
+    [
+     360,
+     568
+    ],
+    [
+     376,
+     360
+    ],
+    [
+     120,
+     408
+    ],
+    [
+     392,
+     264
+    ],
+    [
+     280,
+     568
+    ],
+    [
+     456,
+     568
+    ],
+    [
+     488,
+     280
+    ],
+    [
+     360,
+     408
+    ],
+    [
+     152,
+     456
+    ],
+    [
+     312,
+     488
+    ]
+   ],
+   "tol": 5,
+   "budget": 80,
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchWeaponShop",
+    "near": [
+     136,
+     184,
+     10
+    ]
+   },
+   "label": "WeaponShop door leads in at the interior entrance"
+  },
+  {
+   "shot": "weapon_shop-inside"
+  },
+  {
+   "walk_to": [
+    136,
+    232
+   ],
+   "tol": 5,
+   "budget": 40,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     248,
+     424,
+     12
+    ]
+   },
+   "label": "WeaponShop exit returns outside its door"
+  },
+  {
+   "shot": "weapon_shop-back"
+  },
+  {
+   "walk_to": [
+    472,
+    392
+   ],
+   "map": "alderwatch/exterior",
+   "avoid": [
+    [
+     360,
+     568
+    ],
+    [
+     376,
+     360
+    ],
+    [
+     120,
+     408
+    ],
+    [
+     392,
+     264
+    ],
+    [
+     280,
+     568
+    ],
+    [
+     456,
+     568
+    ],
+    [
+     488,
+     280
+    ],
+    [
+     360,
+     408
+    ],
+    [
+     152,
+     456
+    ],
+    [
+     312,
+     488
+    ]
+   ],
+   "tol": 5,
+   "budget": 80,
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchEastHome",
+    "near": [
+     104,
+     216,
+     10
+    ]
+   },
+   "label": "EastHome door leads in at the interior entrance"
+  },
+  {
+   "shot": "east_home-inside"
+  },
+  {
+   "walk_to": [
+    104,
+    264
+   ],
+   "tol": 5,
+   "budget": 40,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     472,
+     392,
+     12
+    ]
+   },
+   "label": "EastHome exit returns outside its door"
+  },
+  {
+   "shot": "east_home-back"
+  },
+  {
+   "walk_to": [
+    200,
+    568
+   ],
+   "map": "alderwatch/exterior",
+   "avoid": [
+    [
+     360,
+     568
+    ],
+    [
+     376,
+     360
+    ],
+    [
+     120,
+     408
+    ],
+    [
+     392,
+     264
+    ],
+    [
+     280,
+     568
+    ],
+    [
+     456,
+     568
+    ],
+    [
+     488,
+     280
+    ],
+    [
+     360,
+     408
+    ],
+    [
+     152,
+     456
+    ],
+    [
+     312,
+     488
+    ]
+   ],
+   "tol": 5,
+   "budget": 80,
+   "expect_scene": "SceneId_Alderwatch",
+   "avoid_behaviors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_AlderwatchSouthHome",
+    "near": [
+     104,
+     200,
+     10
+    ]
+   },
+   "label": "SouthHome door leads in at the interior entrance"
+  },
+  {
+   "shot": "south_home-inside"
+  },
+  {
+   "walk_to": [
+    104,
+    248
+   ],
+   "tol": 5,
+   "budget": 40,
+   "expect_scene": "SceneId_Alderwatch"
+  },
+  {
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_Alderwatch",
+    "near": [
+     200,
+     568,
+     12
+    ]
+   },
+   "label": "SouthHome exit returns outside its door"
+  },
+  {
+   "shot": "south_home-back"
+  }
+ ]
+}
