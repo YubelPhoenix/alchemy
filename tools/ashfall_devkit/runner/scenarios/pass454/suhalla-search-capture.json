@@ -1,0 +1,60 @@
+{
+  "name": "suhalla-search-capture",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 0,
+    "xz": [
+      440,
+      1288
+    ],
+    "flags": [
+      "0x96f",
+      "0x8e2",
+      "0x9a0",
+      "0x160",
+      "0x9b0"
+    ],
+    "clear": [
+      "0x9b5",
+      "0x1b7"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x9b5": 1
+        }
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 35,
+      "wait": 3.5,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0x9b5": 1
+        }
+      }
+    }
+  ]
+}
