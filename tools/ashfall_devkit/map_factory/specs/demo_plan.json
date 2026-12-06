@@ -1,5 +1,6 @@
 {
  "id": "fab_demo",
+  "owner": "gpt",
  "note": "Disposable Map Factory demonstration. Two scenes in the Northroad overlay on generated maps; not campaign content and reached only from a diagnostic save.",
  "maps": ["demo_yard.json", "demo_cottage.json"],
  "scenes": {

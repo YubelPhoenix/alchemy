@@ -70262,3 +70262,55 @@ msgstr "We left the sketch with\nthe tunnel guard. What\ndid you find?{end_wait}
 msgctxt "MsgWeyardFragmentVenusPrivateReply"
 msgid "12568"
 msgstr "Nothing I care to share.\nYou need not involve\nthat guard again.{end_wait}"
+
+msgctxt "MsgVeylanFirstDockhand"
+msgid "12569"
+msgstr "The missing boats have\nleft empty berths.{page_break}Ask the storekeeper\nabout the register.{end_wait}"
+
+msgctxt "MsgVeylanFirstResident"
+msgid "12570"
+msgstr "The ships bring grain.{page_break}When one fails to return,\nthe price rises before\nanyone learns why.{end_wait}"
+
+msgctxt "MsgVeylanFirstKeeper"
+msgid "12571"
+msgstr "We keep the harbor\nrecords here.{end_wait}"
+
+msgctxt "MsgVeylanRegisterOffer"
+msgid "12572"
+msgstr "One boat is overdue.\nWould you ask the dockhand\nwhen it last sailed?{end_now}"
+
+msgctxt "MsgVeylanRegisterAccepted"
+msgid "12573"
+msgstr "Thank you. He works near\nthe road to the pier.{end_wait}"
+
+msgctxt "MsgVeylanRegisterDeclined"
+msgid "12574"
+msgstr "Very well. I must stay\nwith the register.{end_wait}"
+
+msgctxt "MsgVeylanRegisterWaiting"
+msgid "12575"
+msgstr "Has the dockhand told\nyou when the boat sailed?{end_wait}"
+
+msgctxt "MsgVeylanRegisterReport"
+msgid "12576"
+msgstr "Three nights ago.{page_break}They left before dawn,\ncarrying grain. No one\nhas seen them since.{end_wait}"
+
+msgctxt "MsgVeylanRegisterRepeatReport"
+msgid "12577"
+msgstr "Three nights ago. I wish\nI had more to tell you.{end_wait}"
+
+msgctxt "MsgVeylanRegisterReward"
+msgid "12578"
+msgstr "Three nights.{page_break}I will tell their families\nwhat we know. Please\ntake this for your help.{end_wait}"
+
+msgctxt "MsgVeylanRegisterAfter"
+msgid "12579"
+msgstr "The families\ndeserve answers, not\nrumors. Thank you.{end_wait}"
+
+msgctxt "MsgVeylanRegisterThoughtDock"
+msgid "12580"
+msgstr "I watched them go. Why\ndid I not warn them\nabout the weather?{end_wait}"
+
+msgctxt "MsgVeylanRegisterThoughtKeeper"
+msgid "12581"
+msgstr "I dread the day I have to\ncross another name out.{end_wait}"

@@ -49,6 +49,7 @@ finished edges on all sides).
 
 ## Integration plan (see `specs/demo_plan.json`)
 
+`owner`: explicit collaboration flag-range owner (`gpt` or `claude`) when integrating a quest.
 `maps`: spec paths; `scenes`: a scene_gen config whose scenes may say `"map": "<spec id>"`; `quest`: a quest_gen
 config (may name the new scenes' trigger tables, `s<Scene>Triggers`, actor 8 = the first actor). Scene coordinates are
 pixels: cell centre = cell * 16 + 8. `build` prints `triggers` (door cells) to place entrances and paths.

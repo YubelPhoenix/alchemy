@@ -8,4 +8,7 @@
 	.set import.Inn_CheckIn, 1
 	.set import.FieldMessage_ShowAtActor, 1
 	.set import.Event_AskYesNoWithActorAnimation, 1
+	.set import.FieldMessage_Show, 1
+	.set import.MessageArgument_Push, 1
+	.set import.Party_AdjustCoins, 1
 	.include "games/tbs/src/system/overlay.inc"

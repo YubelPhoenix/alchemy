@@ -114,7 +114,9 @@ def stage_quest(stage, plan):
         return
     import quest_gen
     cfg = plan['quest']; quest_gen.validate(cfg)
-    g = quest_gen.Gen(cfg, ROOT, 'MAP_FACTORY'); g.files, g.orig = stage.files, stage.orig
+    owner = plan.get('owner')
+    mapfab.need(owner in quest_gen.owner_ranges(ROOT), 'quest integration requires an explicit collaboration owner (gpt or claude)')
+    g = quest_gen.Gen(cfg, ROOT, owner); g.files, g.orig = stage.files, stage.orig
 
     def find_table(tbl):                         # staged files first: the scenes above are not on disk yet
         pat = re.compile(r'struct Trigger ' + re.escape(tbl) + r'\[\]')
