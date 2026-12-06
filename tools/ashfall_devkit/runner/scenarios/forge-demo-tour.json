@@ -1,0 +1,1074 @@
+{
+ "name": "forge-demo-tour",
+ "note": "Townforge harbor + Dunforge dungeon demonstration. Diagnostic start (patched save) in the isolated harbor, then ordinary keys only. Not campaign content; not natural progression.",
+ "requires_symbols": [
+  "SceneId_NorthroadTfHarbor",
+  "SceneId_NorthroadDfGaolF1",
+  "SceneId_NorthroadDfGaolF2"
+ ],
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadTfHarbor",
+  "entrance": 1,
+  "xz": [
+   24,
+   568
+  ],
+  "flags": [],
+  "coins": 100
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     24,
+     568,
+     8
+    ],
+    "dialogue": "closed"
+   },
+   "label": "arrived in the generated harbor"
+  },
+  {
+   "shot": "harbor-arrival"
+  },
+  {
+   "walk_to": [
+    152,
+    376
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 120
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "height": [
+     0,
+     3
+    ]
+   },
+   "label": "below the terrace: ground height 0"
+  },
+  {
+   "shot": "terrace-below"
+  },
+  {
+   "walk_to": [
+    152,
+    296
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 60
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     152,
+     296,
+     8
+    ],
+    "height": [
+     29,
+     35
+    ]
+   },
+   "label": "up the stairs: the leader stands 32 pixels higher on the terrace"
+  },
+  {
+   "shot": "terrace-above"
+  },
+  {
+   "press": "LEFT",
+   "hold": 1.0,
+   "wait": 0.6
+  },
+  {
+   "press": "DOWN",
+   "hold": 1.2,
+   "wait": 0.6
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "height": [
+     29,
+     35
+    ]
+   },
+   "label": "the retaining wall: walking south off the terrace edge (not at the stairs) stays on top"
+  },
+  {
+   "shot": "terrace-edge"
+  },
+  {
+   "walk_to": [
+    248,
+    248
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 90
+  },
+  {
+   "press": "UP",
+   "hold": 0.9,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarborIn01",
+    "near": [
+     136,
+     168,
+     16
+    ]
+   },
+   "label": "door 2 leads into its furnished interior"
+  },
+  {
+   "shot": "interior-2"
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     248,
+     232,
+     16
+    ]
+   },
+   "label": "interior 2 returns to its door"
+  },
+  {
+   "walk_to": [
+    472,
+    280
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 90
+  },
+  {
+   "press": "UP",
+   "hold": 0.9,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarborIn02",
+    "near": [
+     152,
+     168,
+     16
+    ]
+   },
+   "label": "door 3 leads into its furnished interior"
+  },
+  {
+   "shot": "interior-3"
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     472,
+     264,
+     16
+    ]
+   },
+   "label": "interior 3 returns to its door"
+  },
+  {
+   "walk_to": [
+    664,
+    280
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 90
+  },
+  {
+   "press": "UP",
+   "hold": 0.9,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarborIn03",
+    "near": [
+     136,
+     216,
+     16
+    ]
+   },
+   "label": "door 4 leads into its furnished interior"
+  },
+  {
+   "shot": "interior-4"
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     664,
+     264,
+     16
+    ]
+   },
+   "label": "interior 4 returns to its door"
+  },
+  {
+   "walk_to": [
+    264,
+    584
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 90
+  },
+  {
+   "press": "UP",
+   "hold": 0.9,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarborIn04",
+    "near": [
+     152,
+     216,
+     16
+    ]
+   },
+   "label": "door 5 leads into its furnished interior"
+  },
+  {
+   "shot": "interior-5"
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     264,
+     568,
+     16
+    ]
+   },
+   "label": "interior 5 returns to its door"
+  },
+  {
+   "walk_to": [
+    472,
+    584
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 90
+  },
+  {
+   "press": "UP",
+   "hold": 0.9,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarborIn05",
+    "near": [
+     136,
+     152,
+     16
+    ]
+   },
+   "label": "door 6 leads into its furnished interior"
+  },
+  {
+   "shot": "interior-6"
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     472,
+     568,
+     16
+    ]
+   },
+   "label": "interior 6 returns to its door"
+  },
+  {
+   "walk_to": [
+    664,
+    584
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 90
+  },
+  {
+   "press": "UP",
+   "hold": 0.9,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarborIn06",
+    "near": [
+     136,
+     168,
+     16
+    ]
+   },
+   "label": "door 7 leads into its furnished interior"
+  },
+  {
+   "shot": "interior-7"
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 2.0
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadTfHarbor",
+    "near": [
+     664,
+     568,
+     16
+    ]
+   },
+   "label": "interior 7 returns to its door"
+  },
+  {
+   "walk_to": [
+    216,
+    280
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    1
+   ],
+   "tol": 4,
+   "budget": 90
+  },
+  {
+   "press": "RIGHT",
+   "hold": 0.05,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "expect": {
+    "dialogue": "open"
+   },
+   "label": "a harbor resident speaks (generated line)"
+  },
+  {
+   "shot": "harbor-npc"
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "dialogue": "closed"
+   }
+  },
+  {
+   "walk_to": [
+    24,
+    568
+   ],
+   "map": "fab_tf_harbor",
+   "avoid": [
+    [
+     232,
+     280
+    ],
+    [
+     200,
+     280
+    ],
+    [
+     360,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     680,
+     664
+    ],
+    [
+     456,
+     664
+    ]
+   ],
+   "avoid_behaviors": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "tol": 4,
+   "budget": 90
+  },
+  {
+   "press": "LEFT",
+   "hold": 0.6,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadDfGaolF1",
+    "near": [
+     648,
+     600,
+     16
+    ]
+   },
+   "label": "the harbor road leads into the generated dungeon"
+  },
+  {
+   "shot": "dungeon-f1-arrival"
+  },
+  {
+   "walk_to": [
+    680,
+    488
+   ],
+   "map": "fab_df_gaol_f1",
+   "avoid": [
+    [
+     680,
+     472
+    ],
+    [
+     472,
+     440
+    ]
+   ],
+   "tol": 4,
+   "budget": 120
+  },
+  {
+   "press": "UP",
+   "hold": 0.05,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "shot": "keeper-offer"
+  },
+  {
+   "until": {
+    "flags": {
+     "0xd02": 1
+    }
+   },
+   "press": "A",
+   "max": 14,
+   "wait": 0.9
+  },
+  {
+   "free": true,
+   "max": 24
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xd02": 1,
+     "0xd00": 0
+    }
+   },
+   "label": "the keeper asks for help (stage asked)"
+  },
+  {
+   "walk_to": [
+    472,
+    456
+   ],
+   "map": "fab_df_gaol_f1",
+   "avoid": [
+    [
+     680,
+     472
+    ],
+    [
+     472,
+     440
+    ]
+   ],
+   "tol": 4,
+   "budget": 120
+  },
+  {
+   "press": "UP",
+   "hold": 0.05,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "shot": "prisoner"
+  },
+  {
+   "free": true,
+   "max": 24
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xd00": 1
+    }
+   },
+   "label": "the prisoner hands over the key"
+  },
+  {
+   "walk_to": [
+    264,
+    40
+   ],
+   "map": "fab_df_gaol_f1",
+   "avoid": [
+    [
+     680,
+     472
+    ],
+    [
+     472,
+     440
+    ]
+   ],
+   "tol": 4,
+   "budget": 150
+  },
+  {
+   "press": "UP",
+   "hold": 0.8,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadDfGaolF2"
+   },
+   "label": "the way down leads to the lower floor"
+  },
+  {
+   "shot": "dungeon-f2-arrival"
+  },
+  {
+   "walk_to": [
+    568,
+    184
+   ],
+   "map": "fab_df_gaol_f2",
+   "avoid": [
+    [
+     568,
+     168
+    ]
+   ],
+   "tol": 4,
+   "budget": 120
+  },
+  {
+   "press": "UP",
+   "hold": 0.05,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "shot": "warden"
+  },
+  {
+   "free": true,
+   "max": 24,
+   "or_battle": true
+  },
+  {
+   "fight": {
+    "ending": "victory"
+   }
+  },
+  {
+   "free": true,
+   "max": 20
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadDfGaolF2",
+    "flags": {
+     "0xd05": 1
+    }
+   },
+   "label": "the warden is beaten (exact return)"
+  },
+  {
+   "shot": "warden-beaten"
+  },
+  {
+   "walk_to": [
+    104,
+    600
+   ],
+   "map": "fab_df_gaol_f2",
+   "avoid": [
+    [
+     568,
+     168
+    ]
+   ],
+   "tol": 4,
+   "budget": 150
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.8,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadDfGaolF1",
+    "near": [
+     264,
+     40,
+     16
+    ]
+   },
+   "label": "back up the stairs to the first floor"
+  },
+  {
+   "remember_coins": true
+  },
+  {
+   "walk_to": [
+    680,
+    488
+   ],
+   "map": "fab_df_gaol_f1",
+   "avoid": [
+    [
+     680,
+     472
+    ],
+    [
+     472,
+     440
+    ]
+   ],
+   "tol": 4,
+   "budget": 120
+  },
+  {
+   "press": "UP",
+   "hold": 0.05,
+   "wait": 0.4
+  },
+  {
+   "press": "A",
+   "wait": 1.0
+  },
+  {
+   "shot": "keeper-reward"
+  },
+  {
+   "free": true,
+   "max": 24
+  },
+  {
+   "expect": {
+    "flags": {
+     "0xd01": 1
+    },
+    "coins_delta": 120,
+    "dialogue": "closed"
+   },
+   "label": "the keeper pays the reward once"
+  },
+  {
+   "native_save": {
+    "flags": [
+     "0xd01",
+     "0xd05",
+     "0xd00"
+    ]
+   }
+  },
+  {
+   "reload": true
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadDfGaolF1",
+    "flags": {
+     "0xd01": 1,
+     "0xd05": 1
+    },
+    "coins_delta": 120
+   },
+   "label": "after a native save and power cycle the quest stays done and paid once"
+  },
+  {
+   "shot": "after-reload"
+  }
+ ]
+}

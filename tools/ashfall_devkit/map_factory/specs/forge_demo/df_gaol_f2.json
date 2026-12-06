@@ -1,0 +1,411 @@
+{
+ "id": "df_gaol_f2",
+ "label": "DfGaolF2",
+ "library": "gaol",
+ "size": [
+  48,
+  40
+ ],
+ "seed": 4,
+ "note": "Dunforge demonstration dungeon: an isolated development map reached only from the Townforge harbor demo. Not campaign content.",
+ "sections": [
+  {
+   "name": "floor",
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "void"
+    },
+    {
+     "op": "slice",
+     "autotile": "hall",
+     "rects": [
+      [
+       3,
+       30,
+       7,
+       5
+      ],
+      [
+       15,
+       26,
+       7,
+       5
+      ],
+      [
+       27,
+       20,
+       6,
+       5
+      ],
+      [
+       6,
+       11,
+       11,
+       6
+      ],
+      [
+       31,
+       8,
+       8,
+       6
+      ],
+      [
+       6,
+       32,
+       14,
+       2
+      ],
+      [
+       18,
+       28,
+       2,
+       6
+      ],
+      [
+       18,
+       28,
+       14,
+       2
+      ],
+      [
+       30,
+       22,
+       2,
+       8
+      ],
+      [
+       30,
+       22,
+       7,
+       2
+      ],
+      [
+       35,
+       11,
+       2,
+       13
+      ],
+      [
+       11,
+       28,
+       9,
+       2
+      ],
+      [
+       11,
+       14,
+       2,
+       16
+      ],
+      [
+       6,
+       32,
+       7,
+       2
+      ],
+      [
+       11,
+       14,
+       2,
+       20
+      ],
+      [
+       6,
+       35,
+       2,
+       5
+      ]
+     ]
+    },
+    {
+     "op": "exit",
+     "id": 1,
+     "rect": [
+      6,
+      39,
+      2,
+      1
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      4,
+      29
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      5,
+      33
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      7,
+      34
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      16,
+      25
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      17,
+      30
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      17,
+      28
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      28,
+      19
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shelves",
+     "at": [
+      30,
+      20
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "shelves_b",
+     "at": [
+      29,
+      20
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "desk",
+     "at": [
+      29,
+      21
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "grate",
+     "at": [
+      31,
+      22
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      29,
+      22
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      7,
+      10
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      12,
+      10
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "bars",
+     "at": [
+      8,
+      11
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "bed",
+     "at": [
+      8,
+      11
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "bed",
+     "at": [
+      9,
+      11
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      8,
+      14
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      11,
+      14
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      32,
+      7
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "torch",
+     "at": [
+      37,
+      7
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack_b",
+     "at": [
+      35,
+      10
+     ]
+    },
+    {
+     "op": "place",
+     "prefab": "crack",
+     "at": [
+      32,
+      12
+     ]
+    }
+   ]
+  }
+ ],
+ "entrances": [
+  {
+   "id": 1,
+   "x": 6,
+   "y": 37
+  },
+  {
+   "id": 2,
+   "x": 35,
+   "y": 12
+  }
+ ],
+ "npcs": [
+  {
+   "x": 35,
+   "y": 10
+  }
+ ],
+ "generator": {
+  "tool": "dunforge",
+  "dungeon": "df_gaol",
+  "floor": 2,
+  "seed": 4,
+  "rooms": [
+   {
+    "rect": [
+     3,
+     30,
+     7,
+     5
+    ],
+    "role": "entry"
+   },
+   {
+    "rect": [
+     15,
+     26,
+     7,
+     5
+    ],
+    "role": "storage"
+   },
+   {
+    "rect": [
+     27,
+     20,
+     6,
+     5
+    ],
+    "role": "archive"
+   },
+   {
+    "rect": [
+     6,
+     11,
+     11,
+     6
+    ],
+    "role": "cells"
+   },
+   {
+    "rect": [
+     31,
+     8,
+     8,
+     6
+    ],
+    "role": "boss"
+   }
+  ],
+  "links": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    3
+   ]
+  ]
+ }
+}

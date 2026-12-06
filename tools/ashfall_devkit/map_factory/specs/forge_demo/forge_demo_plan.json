@@ -1,0 +1,571 @@
+{
+ "id": "forge_demo",
+ "owner": "claude",
+ "note": "tf_harbor and df_gaol: generated, isolated development maps; not campaign content.",
+ "maps": [
+  "tf_harbor.json",
+  "tf_harbor_in01.json",
+  "tf_harbor_in02.json",
+  "tf_harbor_in03.json",
+  "tf_harbor_in04.json",
+  "tf_harbor_in05.json",
+  "tf_harbor_in06.json",
+  "df_gaol_f1.json",
+  "df_gaol_f2.json"
+ ],
+ "scenes": {
+  "id": "forge_demo",
+  "family": {
+   "prefix": "Northroad",
+   "scene_file": "games/tbs/src/scene/northroad.c",
+   "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+   "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+  },
+  "messages": {
+   "tf_harbor_residential_0": "Ash on the wind again. Close the shutters.",
+   "tf_harbor_residential_1": "My husband mends nets past dark most nights.",
+   "tf_harbor_commercial_2": "Everything here came across the water.",
+   "tf_harbor_commercial_3": "Buy now. Nobody knows what next week brings.",
+   "tf_harbor_maritime_4": "Mind the planks. The salt eats them.",
+   "tf_harbor_maritime_5": "The crates on the pier are waiting for a ship.",
+   "tf_harbor_in01": "Make yourself at home, traveler.",
+   "tf_harbor_in02": "Make yourself at home, traveler.",
+   "tf_harbor_in03": "Make yourself at home, traveler.",
+   "tf_harbor_in04": "Look around. The counter is open.",
+   "tf_harbor_in05": "Sit by the window. The harbor light is kind today.",
+   "tf_harbor_in06": "Make yourself at home, traveler.",
+   "df_gaol_entry_idle": "...",
+   "df_gaol_key_idle": "...",
+   "df_gaol_boss_idle": "..."
+  },
+  "scenes": [
+   {
+    "name": "NorthroadTfHarbor",
+    "map": "tf_harbor",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 24,
+      "z": 568,
+      "facing": "EAST"
+     },
+     {
+      "id": 2,
+      "x": 248,
+      "z": 232,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 3,
+      "x": 472,
+      "z": 264,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 4,
+      "x": 664,
+      "z": 264,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 5,
+      "x": 264,
+      "z": 568,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 6,
+      "x": 472,
+      "z": 568,
+      "facing": "SOUTH"
+     },
+     {
+      "id": 7,
+      "x": 664,
+      "z": 568,
+      "facing": "SOUTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadDfGaolF1",
+      "entrance": 1
+     },
+     {
+      "id": 2,
+      "to": "NorthroadTfHarborIn01",
+      "entrance": 1
+     },
+     {
+      "id": 3,
+      "to": "NorthroadTfHarborIn02",
+      "entrance": 1
+     },
+     {
+      "id": 4,
+      "to": "NorthroadTfHarborIn03",
+      "entrance": 1
+     },
+     {
+      "id": 5,
+      "to": "NorthroadTfHarborIn04",
+      "entrance": 1
+     },
+     {
+      "id": 6,
+      "to": "NorthroadTfHarborIn05",
+      "entrance": 1
+     },
+     {
+      "id": 7,
+      "to": "NorthroadTfHarborIn06",
+      "entrance": 1
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 232,
+      "z": 280,
+      "say": "tf_harbor_residential_0"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 200,
+      "z": 280,
+      "say": "tf_harbor_residential_1"
+     },
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 360,
+      "z": 584,
+      "say": "tf_harbor_commercial_2"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 152,
+      "z": 584,
+      "say": "tf_harbor_commercial_3"
+     },
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 680,
+      "z": 664,
+      "say": "tf_harbor_maritime_4"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 456,
+      "z": 664,
+      "say": "tf_harbor_maritime_5"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadTfHarborIn01",
+    "map": "tf_harbor_in01",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 168,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadTfHarbor",
+      "entrance": 2
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 120,
+      "z": 88,
+      "say": "tf_harbor_in01"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadTfHarborIn02",
+    "map": "tf_harbor_in02",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 152,
+      "z": 168,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadTfHarbor",
+      "entrance": 3
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 120,
+      "z": 88,
+      "say": "tf_harbor_in02"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadTfHarborIn03",
+    "map": "tf_harbor_in03",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 216,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadTfHarbor",
+      "entrance": 4
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 104,
+      "z": 104,
+      "say": "tf_harbor_in03"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadTfHarborIn04",
+    "map": "tf_harbor_in04",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 152,
+      "z": 216,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadTfHarbor",
+      "entrance": 5
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 136,
+      "z": 88,
+      "say": "tf_harbor_in04"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadTfHarborIn05",
+    "map": "tf_harbor_in05",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 152,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadTfHarbor",
+      "entrance": 6
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 88,
+      "z": 88,
+      "say": "tf_harbor_in05"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadTfHarborIn06",
+    "map": "tf_harbor_in06",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 136,
+      "z": 168,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadTfHarbor",
+      "entrance": 7
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 120,
+      "z": 88,
+      "say": "tf_harbor_in06"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadDfGaolF1",
+    "map": "df_gaol_f1",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 648,
+      "z": 600,
+      "facing": "NORTH"
+     },
+     {
+      "id": 2,
+      "x": 264,
+      "z": 40,
+      "facing": "SOUTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadTfHarbor",
+      "entrance": 1
+     },
+     {
+      "id": 2,
+      "to": "NorthroadDfGaolF2",
+      "entrance": 1
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 680,
+      "z": 472,
+      "say": "df_gaol_entry_idle"
+     },
+     {
+      "sprite": "SPRITE_WOMAN_IN_GREEN_DRESS",
+      "x": 472,
+      "z": 440,
+      "say": "df_gaol_key_idle"
+     }
+    ]
+   },
+   {
+    "name": "NorthroadDfGaolF2",
+    "map": "df_gaol_f2",
+    "entrances": [
+     {
+      "id": 1,
+      "x": 104,
+      "z": 600,
+      "facing": "NORTH"
+     },
+     {
+      "id": 2,
+      "x": 568,
+      "z": 200,
+      "facing": "NORTH"
+     }
+    ],
+    "exits": [
+     {
+      "id": 1,
+      "to": "NorthroadDfGaolF1",
+      "entrance": 2
+     }
+    ],
+    "actors": [
+     {
+      "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+      "x": 568,
+      "z": 168,
+      "say": "df_gaol_boss_idle"
+     }
+    ]
+   }
+  ]
+ },
+ "quest": {
+  "id": "df_gaol",
+  "note": "Dunforge progression for an isolated development dungeon; not campaign content.",
+  "scene_file": "games/tbs/src/scene/northroad.c",
+  "include_after": "text/msg_ids.h",
+  "enter_hook": {
+   "file": "games/tbs/src/scene/northroad.c",
+   "after": "if (NORTHROAD_SCENE_IS(NorthroadHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }"
+  },
+  "stages": [
+   "asked",
+   "done"
+  ],
+  "flags": [
+   "has_key",
+   "rewarded"
+  ],
+  "battles": {
+   "warden": {
+    "zone": "ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD",
+    "slot": 0,
+    "formation": "FORMATION_GOMA_BRIDGE_GUARD",
+    "enemies": 3,
+    "return_scene": "SceneId_NorthroadDfGaolF2",
+    "return_entrance": 2
+   }
+  },
+  "messages": {
+   "offer": "The warden locked the lower cells and kept the only key. Will you go down?",
+   "accepted": "A prisoner in the archive stole a copy once. Ask for it.",
+   "declined": "Then the cells stay shut.",
+   "prisoner_give": "Take it. The warden never noticed the copy.",
+   "prisoner_after": "Go. Before he notices it is gone.",
+   "warden_locked": "You have no key. You have no business down here.",
+   "warden_ready": "So you found the key. Then answer for it.",
+   "warden_after": "The cells are open now.",
+   "reward": "The warden is beaten? Then the cells are open. Take this.",
+   "after": "Thank you. The lower cells are quiet now.",
+   "bag_full": "Your bag is full."
+  },
+  "npcs": [
+   {
+    "name": "keeper",
+    "table": "sNorthroadDfGaolF1Triggers",
+    "actor": 8,
+    "when": [
+     {
+      "if": {
+       "flag": "rewarded"
+      },
+      "script": [
+       {
+        "say": "after"
+       }
+      ]
+     },
+     {
+      "if": {
+       "won": "warden"
+      },
+      "script": [
+       {
+        "say": "reward"
+       },
+       {
+        "give_coins": 120,
+        "once_flag": "rewarded"
+       },
+       {
+        "stage": "done"
+       }
+      ]
+     },
+     {
+      "if": {
+       "stage": "asked"
+      },
+      "script": [
+       {
+        "say": "accepted"
+       }
+      ]
+     }
+    ],
+    "script": [
+     {
+      "ask": "offer",
+      "yes": [
+       {
+        "stage": "asked"
+       },
+       {
+        "say": "accepted"
+       }
+      ],
+      "no": [
+       {
+        "say": "declined"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "prisoner",
+    "table": "sNorthroadDfGaolF1Triggers",
+    "actor": 9,
+    "when": [
+     {
+      "if": {
+       "flag": "has_key"
+      },
+      "script": [
+       {
+        "say": "prisoner_after"
+       }
+      ]
+     }
+    ],
+    "script": [
+     {
+      "say": "prisoner_give"
+     },
+     {
+      "set": "has_key"
+     }
+    ]
+   },
+   {
+    "name": "warden",
+    "table": "sNorthroadDfGaolF2Triggers",
+    "actor": 8,
+    "when": [
+     {
+      "if": {
+       "won": "warden"
+      },
+      "script": [
+       {
+        "say": "warden_after"
+       }
+      ]
+     },
+     {
+      "if": {
+       "flag": "has_key"
+      },
+      "script": [
+       {
+        "say": "warden_ready"
+       },
+       {
+        "battle": "warden"
+       }
+      ]
+     }
+    ],
+    "script": [
+     {
+      "say": "warden_locked"
+     }
+    ]
+   }
+  ]
+ }
+}

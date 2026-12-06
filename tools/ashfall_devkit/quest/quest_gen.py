@@ -398,7 +398,9 @@ class Gen:
         return f + ['}']
     def check_symbols(s):
         """Names a battle uses must already exist: combat data is not generated here."""
-        inc = '\n'.join(p.read_text(errors='replace') for p in (s.repo / 'games/tbs/include').rglob('*.h')); src = '\n'.join(s.scene_sources())
+        # staged copies first: a scene generated in the same transaction (Map Factory integrate) is declared there
+        inc = '\n'.join(s.files.get(str(p.relative_to(s.repo))) or p.read_text(errors='replace')
+                        for p in (s.repo / 'games/tbs/include').rglob('*.h')); src = '\n'.join(s.scene_sources())
         for key, b in s.cfg.get('battles', {}).items():
             for nm in (b['zone'], b['formation'], b.get('music'), b['return_entrance']):
                 if isinstance(nm, str) and not re.search(r'\b' + nm + r'\b', inc + src): die(f'battle {key}: {nm} is not defined in include/ or the scene sources')

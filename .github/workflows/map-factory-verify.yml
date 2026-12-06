@@ -48,7 +48,8 @@ jobs:
       - name: Map Factory tests and previews
         run: |
           python3 tools/ashfall_devkit/map_factory/test_mapfab.py 2>&1 | tee evidence/mapfab-tests.txt
-          for m in demo_yard demo_cottage; do
+          # the yard/cottage demonstration is integrated only on branches that applied specs/demo_plan.json
+          for m in $([ -d games/tbs/src/map/fab_demo_yard ] && echo demo_yard demo_cottage); do
             python3 tools/ashfall_devkit/map_factory/mapfab.py check tools/ashfall_devkit/map_factory/specs/$m.json \
               --out games/tbs/src/map/fab_$m --json evidence/check-$m.json > /dev/null
             python3 tools/ashfall_devkit/map_factory/mapfab.py build tools/ashfall_devkit/map_factory/specs/$m.json \
@@ -66,6 +67,7 @@ jobs:
           make -C tools/ashfall_devkit/runner/headless
           python3 tools/ashfall_devkit/runner/headless/test_headless.py 2>&1 | grep -v ResourceWarning | tee evidence/headless-tests.txt
       - name: Play the demonstration headless, three sessions in parallel (same scenario, game time)
+        if: hashFiles('games/tbs/src/map/fab_demo_yard/map.s') != ''
         run: |
           set +e; start=$(date +%s)
           for k in 1 2 3; do
@@ -77,7 +79,48 @@ jobs:
           echo "headless x3 parallel: $(( $(date +%s) - start ))s, failures $fails" | tee -a evidence/timing.txt
           find evidence -name '*.sav' -delete; find evidence -name 'frame.ppm' -delete
           exit 0
+      - name: Townforge and Dunforge tests, generated-map checks
+        run: |
+          set -o pipefail; fails=0
+          python3 tools/ashfall_devkit/map_factory/test_forge.py 2>&1 | tee evidence/forge-tests.txt || fails=$((fails+1))
+          for s in tools/ashfall_devkit/map_factory/specs/forge_demo/tf_harbor*.json tools/ashfall_devkit/map_factory/specs/forge_demo/df_gaol_f*.json; do
+            id=$(basename "$s" .json); case "$id" in *_plan|*_report) continue;; esac
+            [ -d "games/tbs/src/map/fab_$id" ] || continue
+            python3 tools/ashfall_devkit/map_factory/mapfab.py check "$s" --out "games/tbs/src/map/fab_$id" --json "evidence/check-$id.json" > /dev/null \
+              || { echo "check failed: $id" | tee -a evidence/forge-checks.txt; fails=$((fails+1)); }
+            python3 tools/ashfall_devkit/map_factory/mapfab.py build "$s" --out "$RUNNER_TEMP/fab_$id" --preview "evidence/preview-$id.png" --scale 1 > /dev/null
+          done
+          # forge_qa over the integrated demo: any failed check fails this step (validation is a gate, not a report)
+          if ls games/tbs/src/map/fab_tf_harbor >/dev/null 2>&1; then
+            python3 tools/ashfall_devkit/map_factory/forge_qa.py tools/ashfall_devkit/map_factory/specs/forge_demo/*.json \
+              --built games/tbs/src/map --json evidence/forge-qa.json | tee evidence/forge-qa.txt || fails=$((fails+1))
+          fi
+          echo "generated-map validation failures: $fails" | tee -a evidence/summary.txt
+          test "$fails" -eq 0
+      - name: Play the Townforge harbor and Dunforge dungeon (headless, diagnostic start, ordinary key input)
+        run: |
+          set +e
+          python3 tools/ashfall_devkit/runner/ashfall_runner.py tools/ashfall_devkit/runner/scenarios/forge-demo-tour.json \
+            --backend headless --rom out/tbs-en/tbs-en.gba --elf out/tbs-en/tbs-en.elf \
+            --base-save "$RUNNER_TEMP/fx/field/goma-bridge-early.sav" --out evidence/forge-demo-tour > evidence/forge-demo-tour.out 2>&1
+          code=$?
+          python3 -c "import json;r=json.load(open('evidence/forge-demo-tour/report.json'));print('forge-demo-tour', r.get('status'), r.get('error'))" | tee -a evidence/summary.txt
+          tail -5 evidence/forge-demo-tour.out
+          # the job log is the only place a reviewer without the artifact sees why a step failed: the last steps' states
+          python3 - <<'PY' || true
+          import json
+          r = json.load(open('evidence/forge-demo-tour/report.json'))
+          for s in r.get('steps', [])[-10:]:
+              st = s.get('state') or {}
+              print({k: s.get(k) for k in ('i', 'kind', 'ok', 'label', 'presses', 'bad')},
+                    {k: st.get(k) for k in ('scene', 'x', 'z', 'facing', 'dialogue', 'talk_actor', 'flags')})
+          print('loop', r.get('loop_progress'))
+          PY
+          find evidence -name '*.sav' -delete; find evidence -name 'frame.ppm' -delete
+          echo "forge-demo-tour exit $code" | tee -a evidence/summary.txt
+          exit $code
       - name: Play the demonstration (Qt AppImage, diagnostic start, ordinary key input)
+        if: hashFiles('games/tbs/src/map/fab_demo_yard/map.s') != ''
         env:
           ASHFALL_SINGLE_SESSION: '1'
         run: |
@@ -100,6 +143,11 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: evidence-map-factory-verify-${{ github.sha }}
-          path: evidence
+          path: |
+            evidence
+            !evidence/**/*.gba
+            !evidence/**/*.sav
+            !evidence/**/*.elf
+            !evidence/**/*.ss[0-9]
           retention-days: 14
           if-no-files-found: warn
