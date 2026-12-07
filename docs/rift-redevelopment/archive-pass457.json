@@ -1,0 +1,281 @@
+{
+  "id": "rift_archive",
+  "label": "RiftArchive",
+  "library": "rift_archive",
+  "composite": true,
+  "size": [
+    38,
+    38
+  ],
+  "seed": 457,
+  "sections": [
+    {
+      "name": "archive",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              15,
+              30,
+              8,
+              5
+            ],
+            [
+              17,
+              35,
+              4,
+              3
+            ],
+            [
+              16,
+              8,
+              6,
+              22
+            ],
+            [
+              3,
+              12,
+              13,
+              12
+            ],
+            [
+              13,
+              17,
+              5,
+              4
+            ],
+            [
+              22,
+              7,
+              13,
+              13
+            ],
+            [
+              20,
+              12,
+              5,
+              4
+            ],
+            [
+              13,
+              2,
+              12,
+              7
+            ],
+            [
+              16,
+              24,
+              12,
+              6
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "books",
+          "at": [
+            5,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "books",
+          "at": [
+            9,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "books",
+          "at": [
+            5,
+            18
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "books",
+          "at": [
+            24,
+            9
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "books",
+          "at": [
+            28,
+            9
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "books",
+          "at": [
+            31,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "books",
+          "at": [
+            23,
+            26
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            6,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            12,
+            21
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            25,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            33,
+            17
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            16,
+            31
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            21,
+            31
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            15,
+            4
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            22,
+            4
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            17,
+            26
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            20,
+            26
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            11,
+            18
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            32,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            25,
+            27
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "seal",
+          "at": [
+            17,
+            3
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            17,
+            37,
+            4,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 19,
+      "y": 35
+    }
+  ],
+  "targets": [
+    {
+      "x": 8,
+      "y": 17
+    },
+    {
+      "x": 27,
+      "y": 13
+    },
+    {
+      "x": 19,
+      "y": 7
+    }
+  ]
+}

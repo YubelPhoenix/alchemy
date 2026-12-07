@@ -109,10 +109,12 @@ enum { ACTOR_RITUAL_KARIS = ACTOR_FIRST_PLACED };
 /// left comes out at the Fountain Hall's right arch: the shortcut back.
 enum {
   UMBRAL_MEMORY_FROM_STAIR = 1,
+  UMBRAL_MEMORY_FROM_ARCHIVE = 2,
 };
 enum {
   UMBRAL_MEMORY_TO_MAZE = 1,
   UMBRAL_MEMORY_TO_STAIR = 2,
+  UMBRAL_MEMORY_TO_ARCHIVE = 3,
 };
 
 /// The Causeway (map row 0xbe): Mercury Lighthouse's long hall in obsidian, a
@@ -162,6 +164,9 @@ enum { UMBRAL_FRACTURED_TO_CROSSBONE = 1, UMBRAL_FRACTURED_TO_MAZE = 2,
        UMBRAL_FRACTURED_VALE_STEP = 38, UMBRAL_FRACTURED_KALAY_STEP = 39,
        UMBRAL_FRACTURED_GATE_STEP = 40 };
 enum { ACTOR_FRACTURED_VALE = ACTOR_FIRST_PLACED, ACTOR_FRACTURED_KALAY };
+
+enum { UMBRAL_ARCHIVE_TO_MEMORY = 1 };
+enum { ACTOR_ARCHIVE_WEST = ACTOR_FIRST_PLACED, ACTOR_ARCHIVE_EAST, ACTOR_ARCHIVE_REWARD };
 
 // The Nexus is appended rather than renumbering old scenes and saved positions.
 enum { UMBRAL_NEXUS_FROM_BEACON = 1 };
@@ -809,6 +814,9 @@ static u32 sUmbralThroneExits[] = {
     SCENE_EXITS(UmbralMemory),
     SCENE_EXIT(UMBRAL_MEMORY_TO_MAZE, UmbralMaze, UMBRAL_MAZE_FROM_TOP_DOOR),
     SCENE_EXIT(UMBRAL_MEMORY_TO_STAIR, UmbralFountain, UMBRAL_FOUNTAIN_FROM_RIGHT_ARCH),
+    SCENE_EXIT(UMBRAL_MEMORY_TO_ARCHIVE, UmbralArchive, ENTRANCE_DEFAULT),
+    SCENE_EXITS(UmbralArchive),
+    SCENE_EXIT(UMBRAL_ARCHIVE_TO_MEMORY, UmbralMemory, UMBRAL_MEMORY_FROM_ARCHIVE),
     SCENE_EXITS(UmbralCauseway),
     SCENE_EXIT(UMBRAL_CAUSEWAY_TO_FOUNTAIN, UmbralFountain, UMBRAL_FOUNTAIN_FROM_CAUSEWAY),
     SCENE_EXIT(UMBRAL_CAUSEWAY_TO_THRONE, UmbralNexus, ENTRANCE_DEFAULT),
@@ -1033,7 +1041,20 @@ static struct Trigger sUmbralMazeTriggers[] = {
     {TRIGGERS_END},
 };
 
+static void UmbralRift_EnterArchive(void) {
+  Event_Start();
+  Event_SetMessageId(MsgRiftArchiveOffer);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Sound_PlaySong(SE_WARP);
+    Import_EventSetExitRequest(UMBRAL_MEMORY_TO_ARCHIVE);
+  }
+  Event_End();
+}
+
 static struct SceneEntrance sUmbralMemoryEntrances[] = {
+    // Distinct entrance: does not grant the Maze shortcut on return.
+    {UMBRAL_MEMORY_FROM_ARCHIVE, CONDITION_ALWAYS, 80, 0, 256, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 80, 0, 256, FACING_NORTH, 0, -1, -1,
      -1, -1, 0},
     {UMBRAL_MEMORY_FROM_STAIR, CONDITION_ALWAYS, 72, 0, 104, FACING_SOUTH, 0,
@@ -1048,6 +1069,8 @@ static struct Trigger sUmbralMemoryTriggers[] = {
      UMBRAL_MEMORY_TO_STAIR},
     {TRIGGER_TALK, ACTOR_RIFT_FEATURE, FLAG_DARK_RIFT_SEAL_LIT,
      EVENT(UmbralRift_LightOrb)},
+    {TRIGGER_TALK, ACTOR_RIFT_FEATURE, IF_FLAG_SET(FLAG_DARK_RIFT_SEAL_LIT),
+     EVENT(UmbralRift_EnterArchive)},
     {TRIGGER_STEP, UMBRAL_ECHO_STEP, FLAG_DARK_RIFT_PAIR_MEMORY,
      EVENT(UmbralRift_ApproachMemoryEcho)},
     {TRIGGERS_END},
@@ -1427,6 +1450,55 @@ static struct Trigger sUmbralFracturedTriggers[] = {
     {TRIGGERS_END},
 };
 
+// Optional archive: two records can be read in either order. The return is never gated.
+static void UmbralRift_ArchiveRecord(s32 flag, s32 msg) {
+  Event_Start();
+  FieldMessage_Show(msg, 1);
+  GameFlag_Set(flag);
+  Event_End();
+}
+static void UmbralRift_ArchiveWest(void) {
+  UmbralRift_ArchiveRecord(FLAG_RIFT_ARCHIVE_WEST, MsgRiftArchiveWest);
+}
+static void UmbralRift_ArchiveEast(void) {
+  UmbralRift_ArchiveRecord(FLAG_RIFT_ARCHIVE_EAST, MsgRiftArchiveEast);
+}
+static void UmbralRift_ArchiveReward(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_RIFT_ARCHIVE_CLAIMED)) {
+    FieldMessage_Show(MsgRiftArchiveEmpty, 1);
+  } else if (!GameFlag_Get(FLAG_RIFT_ARCHIVE_WEST) || !GameFlag_Get(FLAG_RIFT_ARCHIVE_EAST)) {
+    FieldMessage_Show(MsgRiftArchiveHint, 1);
+  } else if (PartyInventory_Add(ITEM_WATER_OF_LIFE) == -1) {
+    FieldMessage_Show(MsgRiftArchiveFull, 1);
+  } else {
+    GameFlag_Set(FLAG_RIFT_ARCHIVE_CLAIMED);
+    FieldMessage_Show(MsgRiftArchiveReward, 1);
+    ItemDisplay_ShowItem(ITEM_WATER_OF_LIFE, 3);
+  }
+  Event_End();
+}
+static struct SceneEntrance sUmbralArchiveEntrances[] = {
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 312, 0, 568, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {SCENE_TABLE_END},
+};
+static struct ActorTemplate sUmbralArchiveActors[] = {
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(136), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(440), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(312), 0, PIXELS(120), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+static struct Trigger sUmbralArchiveTriggers[] = {
+    {TRIGGER_EXIT, UMBRAL_ARCHIVE_TO_MEMORY, CONDITION_ALWAYS, UMBRAL_ARCHIVE_TO_MEMORY},
+    {TRIGGER_TALK, ACTOR_ARCHIVE_WEST, CONDITION_ALWAYS, EVENT(UmbralRift_ArchiveWest)},
+    {TRIGGER_TALK, ACTOR_ARCHIVE_EAST, CONDITION_ALWAYS, EVENT(UmbralRift_ArchiveEast)},
+    {TRIGGER_TALK, ACTOR_ARCHIVE_REWARD, CONDITION_ALWAYS, EVENT(UmbralRift_ArchiveReward)},
+    {TRIGGERS_END},
+};
+
 #define UMBRAL_IN_NEXUS() ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralNexus)
 #define UMBRAL_IN_BEACON() ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralBeacon)
 
@@ -1445,6 +1517,7 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialEntrances;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualEntrances
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneEntrances
+         : UMBRAL_SCENE_IS(UmbralArchive) ? sUmbralArchiveEntrances
          : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedEntrances
          : UMBRAL_IN_NEXUS()    ? sUmbralNexusEntrances
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconEntrances
@@ -1463,6 +1536,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialActors;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualActorTemplates
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneActorTemplates
+         : UMBRAL_SCENE_IS(UmbralArchive) ? sUmbralArchiveActors
          : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedActors
          : UMBRAL_IN_NEXUS()    ? sUmbralNexusActorTemplates
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconActorTemplates
@@ -1478,6 +1552,7 @@ const struct Trigger *Scene_GetTriggers(void) {
   return UMBRAL_IN_RITUAL()      ? (UmbralRift_KarisRewardAvailable() ?
                                       sUmbralRitualRewardTriggers : sUmbralRitualTriggers)
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneTriggers
+         : UMBRAL_SCENE_IS(UmbralArchive) ? sUmbralArchiveTriggers
          : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedTriggers
          : UMBRAL_IN_NEXUS()    ? sUmbralNexusTriggers
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconTriggers

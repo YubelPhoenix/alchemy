@@ -17,6 +17,7 @@
 .set import.Import_EventSetExitRequest, 1
 .set import.Party_RestoreHpPp, 1
 .set import.Event_SetMessageId, 1
+.set import.Event_AskYesNoWithActorAnimation, 1
 .set import.Event_ShowMessageThenWait, 1
 .set import.Sound_PlaySong, 1
 .set import.PaletteFade_SetTarget, 1

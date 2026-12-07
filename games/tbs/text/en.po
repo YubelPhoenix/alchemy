@@ -53130,10 +53130,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "09619"
-msgstr ""
-"It's already done.\n"
-"There is nothing\n"
-"more to be said.{end_wait}"
+msgstr "What's done is done.\nReproach will not\nrestore the lost time.{end_wait}"
 
 msgctxt "message"
 msgid "09620"
@@ -53158,9 +53155,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "09623"
-msgstr ""
-"Yes. That would be best.\n"
-"Leave immediately.{end_wait}"
+msgstr "Yes. Do not lose\nany more time here.\nLeave immediately.{end_wait}"
 
 msgctxt "message"
 msgid "09624"
@@ -70448,3 +70443,31 @@ msgstr "The light holds steady.\nThe silence remains.{end_wait}"
 msgctxt "MsgRiftFracturedGate"
 msgid "12853"
 msgstr "Two rooms hang in the\ndark. Approach the\nlight in each.{end_wait}"
+
+msgctxt "MsgRiftArchiveOffer"
+msgid "12854"
+msgstr "A second reflection\nforms in the orb.\nFollow it?{end_now}"
+
+msgctxt "MsgRiftArchiveWest"
+msgid "12855"
+msgstr "A list of names. The\nink runs where the\nplace should be written.{end_wait}"
+
+msgctxt "MsgRiftArchiveEast"
+msgid "12856"
+msgstr "The same names, but\na different ending.\nOne account is torn.{end_wait}"
+
+msgctxt "MsgRiftArchiveHint"
+msgid "12857"
+msgstr "Two records remain.\nRead them both to\nsteady the reflection.{end_wait}"
+
+msgctxt "MsgRiftArchiveFull"
+msgid "12858"
+msgstr "A vial takes shape.\nThere is no room in\nthe pack.{end_wait}"
+
+msgctxt "MsgRiftArchiveReward"
+msgid "12859"
+msgstr "A vial lies between\nthe pages. The ink\nfalls still.{end_wait}"
+
+msgctxt "MsgRiftArchiveEmpty"
+msgid "12860"
+msgstr "The pages are blank.\nThe vial is gone.{end_wait}"

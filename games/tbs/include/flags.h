@@ -3359,3 +3359,6 @@
 /* GPT: independent Hall of Fractured Worlds discoveries. */
 #define FLAG_RIFT_FRACTURED_VALE 0xb70
 #define FLAG_RIFT_FRACTURED_KALAY 0xb71
+#define FLAG_RIFT_ARCHIVE_WEST 0xb72
+#define FLAG_RIFT_ARCHIVE_EAST 0xb73
+#define FLAG_RIFT_ARCHIVE_CLAIMED 0xb74

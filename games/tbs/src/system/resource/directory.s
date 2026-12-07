@@ -585,6 +585,12 @@ Resource_DirectoryTable:
 	resource Field_FabRiftFractured_TilesB, Field_FabRiftFractured_TilesB
 	resource Field_FabRiftFractured_TilesC, Field_FabRiftFractured_TilesC
 	resource Field_FabRiftFractured_TilesD, Field_FabRiftFractured_TilesD
+	resource Field_FabRiftArchive, Field_FabRiftArchive
+	resource Field_FabRiftArchive_Palette, Field_FabRiftArchive_Palette
+	resource Field_FabRiftArchive_TilesA, Field_FabRiftArchive_TilesA
+	resource Field_FabRiftArchive_TilesB, Field_FabRiftArchive_TilesB
+	resource Field_FabRiftArchive_TilesC, Field_FabRiftArchive_TilesC
+	resource Field_FabRiftArchive_TilesD, Field_FabRiftArchive_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

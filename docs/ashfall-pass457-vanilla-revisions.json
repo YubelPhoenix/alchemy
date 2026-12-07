@@ -1790,6 +1790,20 @@
       "original": "Layana,{pause_20_skippable} you shouldn't...{end_wait}",
       "revised": "Layana,{pause_20_skippable} not in\nfront of them...{end_wait}",
       "reason": "Preserve the reunion and strained exchange at Kalay; retain pause and original event order."
+    },
+    {
+      "id": "09619",
+      "context": "message",
+      "original": "It's already done.\nThere is nothing\nmore to be said.{end_wait}",
+      "revised": "What's done is done.\nReproach will not\nrestore the lost time.{end_wait}",
+      "reason": "Kalay reunion: Layana and Hammet emphasize the cost of the delay without changing Ivan’s duty or next destination."
+    },
+    {
+      "id": "09623",
+      "context": "message",
+      "original": "Yes. That would be best.\nLeave immediately.{end_wait}",
+      "revised": "Yes. Do not lose\nany more time here.\nLeave immediately.{end_wait}",
+      "reason": "Kalay reunion: Layana and Hammet emphasize the cost of the delay without changing Ivan’s duty or next destination."
     }
   ],
   "additions": [
@@ -2614,6 +2628,41 @@
       "id": "12853",
       "context": "MsgRiftFracturedGate",
       "reason": "Fractured Worlds exploration and gate; no new identity or origin claim."
+    },
+    {
+      "id": "12854",
+      "context": "MsgRiftArchiveOffer",
+      "reason": "Optional Archive reflection, record and single-claim reward; no identity or destination claim."
+    },
+    {
+      "id": "12855",
+      "context": "MsgRiftArchiveWest",
+      "reason": "Optional Archive reflection, record and single-claim reward; no identity or destination claim."
+    },
+    {
+      "id": "12856",
+      "context": "MsgRiftArchiveEast",
+      "reason": "Optional Archive reflection, record and single-claim reward; no identity or destination claim."
+    },
+    {
+      "id": "12857",
+      "context": "MsgRiftArchiveHint",
+      "reason": "Optional Archive reflection, record and single-claim reward; no identity or destination claim."
+    },
+    {
+      "id": "12858",
+      "context": "MsgRiftArchiveFull",
+      "reason": "Optional Archive reflection, record and single-claim reward; no identity or destination claim."
+    },
+    {
+      "id": "12859",
+      "context": "MsgRiftArchiveReward",
+      "reason": "Optional Archive reflection, record and single-claim reward; no identity or destination claim."
+    },
+    {
+      "id": "12860",
+      "context": "MsgRiftArchiveEmpty",
+      "reason": "Optional Archive reflection, record and single-claim reward; no identity or destination claim."
     }
   ],
   "item_slot_allocations": [

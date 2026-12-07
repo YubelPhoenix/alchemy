@@ -1,0 +1,240 @@
+{
+  "name": "rift-archive-reward",
+  "note": "Diagnostic Archive start; no preseeded discoveries. Not natural progression.",
+  "requires_symbols": [
+    "SceneId_UmbralArchive",
+    "MsgRiftArchiveOffer"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralArchive",
+    "entrance": 0,
+    "xz": [
+      136,
+      312
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8dd"
+    ],
+    "clear": [
+      "0xb72",
+      "0xb73",
+      "0xb74"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "flags": {
+          "0xb72": 0,
+          "0xb73": 0,
+          "0xb74": 0
+        },
+        "item_count": {
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        296
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "west-record"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 0,
+          "0xb74": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        440,
+        232
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "east-record"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 1,
+          "0xb74": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        312,
+        136
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 35,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb72": 1,
+          "0xb73": 1,
+          "0xb74": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "item-award"
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "repeat-reward"
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xbd": 1
+        }
+      }
+    }
+  ]
+}

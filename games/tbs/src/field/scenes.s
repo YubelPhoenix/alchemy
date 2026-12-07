@@ -291,6 +291,7 @@ gScenes:
 	scene NorthroadVeylanPilotHome, 0x44f, 0x11, 2, 0xfa
 	scene UmbralNexus, 0x3d5, 0x47, 1, 0xfb
 	scene UmbralFractured, 0x3d5, 0x47, 1, 0xfc
+	scene UmbralArchive, 0x3d5, 0x47, 1, 0xfd
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

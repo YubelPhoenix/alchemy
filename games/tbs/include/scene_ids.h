@@ -564,6 +564,7 @@ extern char SceneId_UmbralCauseway;
 extern char SceneId_UmbralBeacon;
 extern char SceneId_UmbralNexus;
 extern char SceneId_UmbralFractured;
+extern char SceneId_UmbralArchive;
 extern char SceneId_UmbralCrossbone;
 extern char SceneId_UmbralRitual;
 extern char SceneId_EditorExportTrial;
