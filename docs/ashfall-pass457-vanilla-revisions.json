@@ -1111,6 +1111,132 @@
       "original": "It is impossible to go\\nout on the ocean now. Be\\ncareful when you do.{page_break}The Champa who rule the\\nseas are frightful\\npeople. Beware.{end_wait}",
       "revised": "The open sea is rough.\nOnly relief crews dare\nthe sheltered routes.{page_break}The Champa who rule\nthose waters are not\npeople to trust.{end_wait}",
       "reason": "Preserve dangerous open waters while explaining the optional coastal relief vessel before Venus."
+    },
+    {
+      "id": "04713",
+      "context": "message",
+      "original": "I guessed that I could\\nhelp you read minds if\\nwe shared our Psynergy.{end_wait}",
+      "revised": "I thought we could share\\nour Psynergy. Now you've\\nheard what I can hear.{end_wait}",
+      "reason": "Ivan explains the shared Mind Read demonstration without inventing a power."
+    },
+    {
+      "id": "04714",
+      "context": "message",
+      "original": "Hey, that's not fair!\\nWhy do you get\\nto read my mind?{end_wait}",
+      "revised": "Hey, you heard my thoughts\\nand I heard nothing!\\nHow is that fair?{end_wait}",
+      "reason": "Garet objects to the unequal access, consistent with his anger animation."
+    },
+    {
+      "id": "04715",
+      "context": "message",
+      "original": "You're right... It's not\\nfair to read one-way.{end_wait}",
+      "revised": "You're right. You should\\nknow what it feels like\\nto hear another mind.{end_wait}",
+      "reason": "Ivan recognizes the objection before Garet's demonstration."
+    },
+    {
+      "id": "04719",
+      "context": "message",
+      "original": "Wait a second...\\nWon't people know that\\nwe're using Mind Read?{end_wait}",
+      "revised": "What if people notice us\\nreading their minds?\\nThey'll suspect us.{end_wait}",
+      "reason": "Garet raises the risk of misusing Mind Read during the inquiry."
+    },
+    {
+      "id": "04720",
+      "context": "message",
+      "original": "Oh, I see... You two can\\ntell when I am using\\nPsynergy?{end_wait}",
+      "revised": "You two can feel it\\nwhen I use Psynergy?{end_wait}",
+      "reason": "Ivan asks about the party's ability to detect it."
+    },
+    {
+      "id": "04721",
+      "context": "message",
+      "original": "{actor_name:1}, both you and\\n{actor_name:2} are Adepts...{page_break}Maybe that's why you\\ncan tell when I'm\\nreading your minds.{end_wait}",
+      "revised": "{actor_name:1}, you and\\n{actor_name:2} are Adepts.{page_break}Perhaps only you can\\nsense my Psynergy when\\nI read your minds.{end_wait}",
+      "reason": "Preserve Ivan's hypothesis, not a confirmed universal rule."
+    },
+    {
+      "id": "04725",
+      "context": "message",
+      "original": "Let me read the minds\\nof the townspeople to\\nfind the rod.{end_wait}",
+      "revised": "Let's find the rod.\\nI'll listen for clues\\nin the townspeople's minds.{end_wait}",
+      "reason": "Mind Read remains the explicit investigation mechanic."
+    },
+    {
+      "id": "04847",
+      "context": "message",
+      "original": "He's reading our minds\\nagain! Shouldn't we\\nstop him?{end_now}",
+      "revised": "He's reading our minds\\nagain! He promised not to.\\nShouldn't we stop him?{end_now}",
+      "reason": "Garet acknowledges Ivan's earlier promise; preserve the choice."
+    },
+    {
+      "id": "04880",
+      "context": "message",
+      "original": "Calm down, {actor_name:3}. Master\\nHammet is probably\\nstill alive and unharmed.{end_wait}",
+      "revised": "Listen, {actor_name:3}.\\nHammet may still be alive.\\nDon't give up on him.{end_wait}",
+      "reason": "Mayor offers cautious reassurance, not an assurance of safety."
+    },
+    {
+      "id": "04881",
+      "context": "message",
+      "original": "Dodonpa knows that he\\ncan use Hammet to extort\\na ransom from Kalay.{end_wait}",
+      "revised": "Dodonpa can demand\\na ransom from Kalay\\nwhile Hammet lives.{end_wait}",
+      "reason": "Mayor explains the incentive for keeping Hammet alive."
+    },
+    {
+      "id": "04889",
+      "context": "message",
+      "original": "What a mess...\\nWe finally get the rod\\nback, and now this.{end_wait}",
+      "revised": "We got the rod back,\\nbut that won't bring\\nHammet home.{end_wait}",
+      "reason": "Garet recognizes the cost of the successful theft investigation."
+    },
+    {
+      "id": "04891",
+      "context": "message",
+      "original": "I just want to rescue\\nMaster Hammet...\\nThat's all...{end_wait}",
+      "revised": "I have to find Hammet.\\nHe took me in. I can't\\nleave him to Dodonpa.{end_wait}",
+      "reason": "Ivan expresses established loyalty without promising a rescue outcome."
+    },
+    {
+      "id": "04892",
+      "context": "message",
+      "original": "But I couldn't ask you\\ntwo to help me.{end_wait}",
+      "revised": "But I know I can't ask\\nyou to abandon your\\nown journey.{end_wait}",
+      "reason": "Ivan distinguishes the party's quest from his own."
+    },
+    {
+      "id": "04893",
+      "context": "message",
+      "original": "You have a very...\\nimportant mission,\\nright?{end_wait}",
+      "revised": "You've been looking for\\nsomeone too, haven't you?{end_wait}",
+      "reason": "Ivan acknowledges the party's existing pursuit without new knowledge."
+    },
+    {
+      "id": "04894",
+      "context": "message",
+      "original": "That's right. I saw it\\nin your minds.{end_wait}",
+      "revised": "I saw it in your minds.\\nI know I promised not to.\\nI'm sorry.{end_wait}",
+      "reason": "Explicitly acknowledge Ivan's earlier breached promise; no mechanical change."
+    },
+    {
+      "id": "04895",
+      "context": "message",
+      "original": "I had no idea that\\nthe volcano's eruption\\nheld such a secret!{end_wait}",
+      "revised": "I had no idea what the\\neruption meant.\\nNow I understand.{end_wait}",
+      "reason": "Retain Ivan's recognition of the eruption's significance."
+    },
+    {
+      "id": "04896",
+      "context": "message",
+      "original": "Yes, we have to find\\n{actor_name:5} and his gang,\\nor we'll all be in trouble.{end_wait}",
+      "revised": "We have to find\\n{actor_name:5} and his group.\\nWe can't let them go.{end_wait}",
+      "reason": "Garet restates the pursuit, preserving the runtime name."
+    },
+    {
+      "id": "04899",
+      "context": "message",
+      "original": "No, you've already done\\nso much for me. I couldn't\\nimpose on you any further.{end_wait}",
+      "revised": "No. You've done enough.\\nI won't ask you to risk\\nyour lives for my sake.{end_wait}",
+      "reason": "Ivan declines the optional offer, as in the original branch."
     }
   ],
   "additions": [
