@@ -18,14 +18,25 @@
    "note": "TODO(author/GPT): name the flag of Sarah's first introduction (Vault)."
   },
   "Heart": {
-   "learned": [],
+   "learned": [
+    "FLAG_DARK_HEART_MET"
+   ],
    "introduced_by": [],
-   "note": "TODO: first Heart introduction flag."
+   "note": "Draft: Heart's first named meeting. TODO confirm the introducing line."
   },
   "Aja": {
    "learned": [],
    "introduced_by": [],
    "note": "TODO: first Aja introduction flag."
+  },
+  "Ash Jenna": {
+   "learned": [
+    "FLAG_DARK_FINALE_DONE"
+   ],
+   "introduced_by": [
+    "MsgDarkFinaleJenna2"
+   ],
+   "note": "She names herself in the second Lamakan meeting (lamakan_desert.c, sets FLAG_DARK_FINALE_DONE)."
   }
  },
  "facts": [

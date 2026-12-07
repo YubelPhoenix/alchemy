@@ -24,8 +24,15 @@ def _absorb(terms):
     for t in terms:
         if not any(o <= t for o in out):
             out.append(t)
-    # Past CAP terms the longest are dropped: a narrower reach can only hide a finding, never invent one.
-    return frozenset(out[:CAP])
+    if len(out) > CAP:
+        # Past CAP terms the rest merge into one term holding only the literals they share: the reach widens
+        # (sound for implications and proofs that a line is earned) instead of losing paths.
+        rest = out[CAP - 1:]
+        shared = frozenset.intersection(*rest)
+        out = out[:CAP - 1]
+        if not any(o <= shared for o in out):
+            out = [o for o in out if not shared <= o] + [shared]
+    return frozenset(out)
 
 
 def AND(a, b):
@@ -531,6 +538,29 @@ class Unit:
             return self._env[s[0]] if val else NOT(self._env[s[0]])
         return lit('?' + ' '.join(s)[:120], val)
 
+    def find_cursor_helpers(self):
+        """Helpers that show lines without choosing them (no Event_SetMessageId): the caller's cursor runs through them.
+        Straight-line helpers give their speakers in order; any other helper that shows a line leaves the caller's
+        cursor unknown afterwards, so nothing after it is misattributed."""
+        self.cursor_helpers = {}
+        for name, f in self.functions.items():
+            s = [x[0] for x in f.toks]
+            shows = []
+            for i, tk in enumerate(s):
+                if i + 1 < len(s) and s[i + 1] == '(' and (tk in SHOW or tk in ASK3):
+                    j = i + 2
+                    spk = []
+                    while j < len(s) and s[j] not in (',', ')'):
+                        spk.append(s[j])
+                        j += 1
+                    shows.append((' '.join(spk), 'ask' if tk in ASK3 else 'line'))
+            if not shows:
+                continue
+            branchy = any(k in s for k in ('if', 'switch', 'while', 'for', '?')) or 'Event_SkipMessages' in s
+            if 'Event_SetMessageId' in s:
+                continue
+            self.cursor_helpers[name] = None if branchy else shows
+
     def find_predicates(self):
         for _ in range(3):   # predicates may call earlier predicates
             for name, f in self.functions.items():
@@ -714,6 +744,17 @@ class Unit:
             eq = s.index('=')
             if eq >= 1 and re.match(r'[A-Za-z_]\w*$', s[eq - 1]) and any(x in READ for x in s[eq + 1:]) and '?' not in s:
                 self.env[s[eq - 1]] = self.parse_cond(e[eq + 1:], self.env)
+        # The message cursor saved to a local and restored later (gFieldWork->message).
+        if 'message' in s and '=' in s:
+            eq = s.index('=')
+            lhs, rhs = s[:eq], s[eq + 1:]
+            if rhs[-3:] == ['->', 'message'][-2:] + [] or rhs[-2:] == ['->', 'message']:
+                self.saved = getattr(self, 'saved', {})
+                self.saved[lhs[-1]] = list(st.cursor)
+                return
+            if lhs[-2:] == ['->', 'message']:
+                st.cursor = list(getattr(self, 'saved', {}).get(rhs[0], [])) if len(rhs) == 1 else []
+                return
         n = len(e)
         idx = 0
         while idx < n:
@@ -746,6 +787,12 @@ class Unit:
                         fn.reads.append((self.fkey(a[0]), st.reach, line))
                 elif tk in self.functions or tk.startswith(fn.name.split('_')[0] + '_'):
                     fn.calls.append((tk, st.reach, line))
+                    helper = getattr(self, 'cursor_helpers', {}).get(tk, False)
+                    if helper is None:
+                        st.cursor = []
+                    elif helper:
+                        for spk, kind in helper:
+                            self._show([[(spk, line)]], st, line, kind)
                     # A helper handed a message: record it as a direct reference under this path.
                     for a in args:
                         for x in a:
@@ -833,6 +880,7 @@ class SceneModel:
                 self.flags.name_of.setdefault(v, n)
                 self.flags.value.setdefault(n, v)
             u.find_predicates()
+            u.find_cursor_helpers()
             for f in u.functions.values():
                 u.analyse(f)
             self.units[u.name] = u

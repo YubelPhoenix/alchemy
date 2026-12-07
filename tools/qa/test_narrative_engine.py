@@ -251,3 +251,68 @@ def test_live_kegare_callbacks_are_earned():
     eng = Engine()
     eng.knowledge()
     assert not [f for f in eng.findings if f['rule'] == 'unearned'], eng.findings
+
+
+# --- reader regressions found during the 2026-12-07 audit ---------------------------------------------------------
+HELPERS = SCENE.replace('''static void Test_NameTooEarly(void) {''', '''static void Test_LeaderSays(void) {
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+}
+
+// A helper that shows a line advances the caller's cursor (Venus aftermath, Heart's defeat).
+static void Test_HelperCursor(void) {
+  Event_SetMessageId(MsgTestRecall);
+  Test_LeaderSays();
+  Event_ShowMessage(ACTOR_ELDER, 0);
+}
+
+// A cursor saved and restored around inserted lines (Babi's audience).
+static void Test_SavedCursor(void) {
+  Event_SetMessageId(MsgTestMeet);
+  {
+    s32 next = gFieldWork->message;
+    Event_SetMessageId(MsgTestReveal);
+    Event_ShowMessage(ACTOR_ELDER, 0);
+    gFieldWork->message = next;
+  }
+  Event_ShowMessage(ACTOR_DOUBLE, 0);
+}
+
+static void Test_NameTooEarly(void) {''').replace('''  { -1 }
+};
+''', '''  { TRIGGER_STEP, 3, IF_FLAG_SET(FLAG_TEST_MEDICINE), EVENT(Test_HelperCursor) },
+  { TRIGGER_STEP, 4, CONDITION_ALWAYS, EVENT(Test_SavedCursor) },
+  { -1 }
+};
+''', 1)
+
+
+def test_helper_advances_cursor_with_its_speaker(tmp_path):
+    eng = make(tmp_path, scene=HELPERS)
+    got = {(ctx, d.speaker) for ctx, d, _, _ in eng.shown if d.func == 'Test_HelperCursor'}
+    assert got == {('MsgTestRecall', 'ACTOR_PARTY_LEADER'), ('MsgTestRecallNext', 'ACTOR_ELDER')}
+
+
+def test_saved_cursor_is_restored(tmp_path):
+    eng = make(tmp_path, scene=HELPERS)
+    got = {(ctx, d.speaker) for ctx, d, _, _ in eng.shown if d.func == 'Test_SavedCursor'}
+    assert got == {('MsgTestReveal', 'ACTOR_ELDER'), ('MsgTestMeet', 'ACTOR_DOUBLE')}
+
+
+def test_many_branches_never_invent_an_implication():
+    """Umbral Rift: more paths than CAP once dropped the branch without ???'s duel and implied an order that
+    does not exist (Rift beaten => ??? done). Overflow must widen the reach, not narrow it."""
+    from narrative import cflow
+    reach = TRUE
+    for i in range(10):
+        reach = AND(reach, OR(lit(f'x{i}'), lit(f'y{i}')))
+    reach = AND(reach, OR(lit('done'), lit('early')))
+    assert len(reach) <= cflow.CAP
+    assert not implies(reach, 'done')
+    assert not implies(reach, 'early')
+
+
+def test_live_rift_does_not_imply_mystery_duel():
+    from narrative.cflow import SceneModel
+    m = SceneModel(ROOT)
+    imp = m.implications()
+    assert m.flags.key('FLAG_DARK_MYSTERY_DONE') not in imp.get(m.flags.key('FLAG_DARK_RIFT_BEATEN'), set())
