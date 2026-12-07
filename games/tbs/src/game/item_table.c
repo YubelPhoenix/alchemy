@@ -147,8 +147,19 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = 218,
         .element = ELEMENT_MERCURY,
     },
-    // ?
-    {0},
+    // Regulator Ring: former unused slot 0x0d, Aqueduct completion reward.
+    {
+        .price = 2200,
+        .type = ITEM_TYPE_RING,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 162,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP, .amount = 12},
+            {.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 15},
+        },
+    },
     // ?
     {0},
     // Machete

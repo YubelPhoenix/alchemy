@@ -1,7 +1,7 @@
 {
   "id": "port_veylan",
   "label": "PortVeylan",
-  "note": "Pass429 diagnostic harbor: native lodging/storehouse and gated south road to Varethia world map.",
+  "note": "Pass457 provisional port composite: Kalay inn and civic paving, native Tolbi wharf and new secondary berth; original quests retained.",
   "library": "veylan",
   "size": [
     36,
@@ -1131,10 +1131,10 @@
         },
         {
           "op": "place",
-          "prefab": "warehouse",
+          "prefab": "inn",
           "at": [
-            16,
-            5
+            15,
+            6
           ],
           "door": 2
         },
@@ -1183,18 +1183,18 @@
         },
         {
           "op": "place",
-          "prefab": "red_tree",
+          "prefab": "palm",
           "at": [
-            0,
-            0
+            2,
+            2
           ]
         },
         {
           "op": "place",
-          "prefab": "red_tree",
+          "prefab": "palm",
           "at": [
             12,
-            0
+            2
           ]
         },
         {
@@ -1287,6 +1287,237 @@
           ]
         }
       ]
+    },
+    {
+      "name": "freight_yard",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            8,
+            14,
+            16,
+            3
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            14,
+            17,
+            10,
+            6
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            10,
+            18,
+            4,
+            4
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            8,
+            12,
+            2,
+            2
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            18,
+            13,
+            3,
+            1
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            8,
+            23,
+            2,
+            5
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            8,
+            17,
+            2,
+            6
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "cobble",
+          "rect": [
+            3,
+            14,
+            5,
+            3
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "well",
+          "at": [
+            3,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "palm",
+          "at": [
+            23,
+            2
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "timber_cross",
+          "rect": [
+            21,
+            21,
+            3,
+            2
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "cargo_pair",
+          "at": [
+            15,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "cargo_pair",
+          "at": [
+            16,
+            14
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "cargo_pair",
+          "at": [
+            21,
+            18
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "cargo_pair",
+          "at": [
+            22,
+            18
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "timber",
+          "rect": [
+            30,
+            6,
+            4,
+            4
+          ]
+        },
+        {
+          "op": "fill",
+          "terrain": "timber",
+          "rect": [
+            32,
+            10,
+            2,
+            4
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "cargo_pair",
+          "at": [
+            30,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "cargo_pair",
+          "at": [
+            31,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "pier_foot",
+          "at": [
+            30,
+            10
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            30,
+            10
+          ],
+          "cells": [
+            [
+              "wall",
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "pier_foot",
+          "at": [
+            32,
+            14
+          ]
+        },
+        {
+          "op": "stash",
+          "at": [
+            32,
+            14
+          ],
+          "cells": [
+            [
+              "wall",
+              "wall"
+            ]
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 2,
+          "rect": [
+            18,
+            12,
+            2,
+            1
+          ]
+        }
+      ]
     }
   ],
   "entrances": [
@@ -1320,5 +1551,6 @@
       "y": 19
     }
   ],
-  "full_table": true
+  "composite": true,
+  "tileset": "map_106"
 }

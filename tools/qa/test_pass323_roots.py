@@ -34,7 +34,9 @@ memset(f,0,sizeof(f));choice=1;KolimaForestTree_DefendRoots();assert(!requests&&
   self.assertLess(code.index('KolimaForestTree_RootsPending()'),code.index('KolimaForestTree_RestoreTret()'))
   self.assertNotIn('KolimaForestTree_ReplaceInventoryItem',code)
   code=section('kolima_forest_tree.c','static void KolimaForestTree_ReadTretThoughts(void) {','/// Kolima Forest')
-  self.assertLess(code.index('FLAG_WEYARD_TRET_LAUREL_HEARD'),code.index('GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_HEARD)'))
+  self.assertIn('else if (KolimaForestTree_RootsPending())',code)
+  self.assertNotIn('FLAG_WEYARD_TRET_LAUREL_HEARD',code)
+  self.assertIn('GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_HEARD)',code)
   self.assertIn('GameFlag_Set(FLAG_WEYARD_TRET_LAUREL_HEARD)',(SC/'kolima_forest_tree.c').read_text())
   code=(SC/'tree_rooms.c').read_text();self.assertEqual(code.count('GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_PENDING)'),1)
  def test_pair_callback(self):

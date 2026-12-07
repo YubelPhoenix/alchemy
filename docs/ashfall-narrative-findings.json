@@ -1,0 +1,18 @@
+{
+ "about": "Narrative Continuity Engine findings baseline: open findings are known and awaiting author reconciliation; resolved ones are kept as history.",
+ "findings": {
+  "NCE-revelation-approved-Empyror-MsgMysteryEnragedContinuation": {
+   "cls": "mystery",
+   "first_seen": "2026-12-06",
+   "status": "resolved",
+   "title": "approved use of \"Empyror\" kept ambiguous (???'s identity)",
+   "resolution": "Classification superseded at integration by pending-author-review; protected text unchanged. Not approval of the draft canon."
+  },
+  "NCE-revelation-pending-Empyror-MsgMysteryEnragedContinuation": {
+   "cls": "review",
+   "status": "open",
+   "first_seen": "2026-12-06",
+   "title": "Protected Empyror phrase awaiting explicit author confirmation"
+  }
+ }
+}

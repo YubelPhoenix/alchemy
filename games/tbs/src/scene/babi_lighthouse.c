@@ -1133,6 +1133,20 @@ static void BabiLighthouse_DoorWitnessMind(void) {
   BabiLighthouse_RecordDoorWitness(MsgWeyardTruthDoorWitnessMind);
 }
 
+// Faran can orient the party after the introductory scene, but cannot
+// substitute his hearsay for the eyewitness's testimony. No flag changes.
+static void BabiLighthouse_FaranBeforeDoor(void) {
+  Event_Start();
+  if (!GameFlag_Get(FLAG_BABI_LIGHTHOUSE_ASKED_TO_FOLLOW)) {
+    Event_SetMessageId(MsgBabiLighthouseIfYouCanOpenThisDoor);
+  } else {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRUTH_DOOR_WITNESS) ?
+        MsgWeyardBabiFaranRevealHint : MsgWeyardBabiFaranWitnessHint);
+  }
+  Event_ShowMessageAndWait(ACTOR_FARAN, 0);
+  Event_End();
+}
+
 static void BabiLighthouse_InspectTruthDoorSwitch(void) {
   struct FieldWork *work = gFieldWork;
 
@@ -1910,7 +1924,7 @@ struct Trigger gBabiLighthouse_StoneDoorTriggers[] = {
     {TRIGGER_TALK, ACTOR_WITNESS, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, EVENT(BabiLighthouse_DoorWitnessTalk)},
     {TRIGGER_TALK, ACTOR_DOUBTING_THE_DOOR, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIAmSorryButNotEven)},
     {TRIGGER_TALK, ACTOR_WORRIED_FOR_SHEBA, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseThisAllStartedWhenActorWas)},
-    {TRIGGER_TALK, ACTOR_FARAN, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIfYouCanOpenThisDoor)},
+    {TRIGGER_TALK, ACTOR_FARAN, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, EVENT(BabiLighthouse_FaranBeforeDoor)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_IODEM, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIDoNotMeanToDoubt)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WITNESS, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN,
         EVENT(BabiLighthouse_DoorWitnessMind)},

@@ -1,0 +1,61 @@
+{
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 0,
+    "xz": [
+      164,
+      448
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa28"
+    ],
+    "clear": [
+      "0xa64",
+      "0xa7c",
+      "0xa33"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa28": 1
+        }
+      }
+    }
+  ],
+  "name": "gate-rift-guard-11-1"
+}

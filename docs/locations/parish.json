@@ -1,166 +1,213 @@
 {
- "id": "parish",
- "name": "Forsaken Parish",
- "group": "Settlements",
- "tracker_known": "Hall, two homes, orchard, memorial; three roundtrips and hearing tested; Pass374: both remaining southern residences connected, scenes 253/254, map rows 238/239; furnished native room layouts, hearing-dependent ordinary dialogue and Mind Read scripts; both diagnostic roundtrips and NPC approaches/talk passed (mender pre-hearing, pantry post-hearing).; Pass385 corrected existing explicit choice prompt terminator to end_now without changing wording; compiled, native refusal/accept retest pending.; Pass452: two gathering areas and residents, four talk states/Mind Read native; 54-step diagnostic hearing refusal/accept with acquired testimony, repeat and save/reload; two southern door and conversation regressions passed.",
- "tracker_next": "Full natural access and hearing, actual reward quantity and full-bag retry, other resident and doorway checks, complete visual/collision review. Public access disabled.",
- "purpose": "Displaced community with religious conflict and a hearing.",
- "player_objective": "Investigate testimony and resolve the hearing.",
- "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
- "entrances": "OPEN: not yet recorded; fill from the location source and design review",
- "exits": "OPEN: not yet recorded; fill from the location source and design review",
- "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
- "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
- "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
- "encounters": "OPEN: not yet recorded; fill from the location source and design review",
- "rewards": "OPEN: not yet recorded; fill from the location source and design review",
- "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
- "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
- "persistence": "OPEN: not yet recorded; fill from the location source and design review",
- "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
- "native_tests": [
-  {
-   "test": "natural arrival-to-completion playthrough, save and reload",
-   "kind": "natural",
-   "status": "pending",
-   "evidence": ""
-  },
-  {
-   "test": "Pass378 registered map resources and static graphics scan",
-   "kind": "static",
-   "status": "passed",
-   "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
-  },
-  {
-   "test": "Pass385 corrected anonymous hearing choice explicit decline and accept",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass452 hearing-continuous-retry/report.json, 54 steps diagnostic, both choices and save/reload; previous blocked bench approach retained."
-  },
-  {
-   "test": "Pass452 two new residents before/after hearing plus Mind Read",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "court-before, court-after, assembly-before, assembly-after, 64 steps; Ashfall-Pass452-Evidence.zip"
-  },
-  {
-   "test": "Pass452 southern mender/pantry reciprocal doors and conversations",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "four existing scenarios, 49 steps; Ashfall-Pass452-Evidence.zip"
+  "id": "parish",
+  "name": "Forsaken Parish",
+  "group": "Settlements",
+  "tracker_known": "Hall, two homes, orchard, memorial; three roundtrips and hearing tested; Pass374: both remaining southern residences connected, scenes 253/254, map rows 238/239; furnished native room layouts, hearing-dependent ordinary dialogue and Mind Read scripts; both diagnostic roundtrips and NPC approaches/talk passed (mender pre-hearing, pantry post-hearing).; Pass385 corrected existing explicit choice prompt terminator to end_now without changing wording; compiled, native refusal/accept retest pending.; Pass452: two gathering areas and residents, four talk states/Mind Read native; 54-step diagnostic hearing refusal/accept with acquired testimony, repeat and save/reload; two southern door and conversation regressions passed.; Pass457 north/east grove: five existing 3x3 blocked tree footprints restamped with two complete native tree styles through Map Factory; 107 art words changed, all 16,384 behavior/shape fields, roof/door/other area art unchanged. North path, terrace/hall, mender/pantry and existing overworld roundtrip native diagnostics passed. Remaining clipped boundary fragments and author visual review open. Existing world-map route now directly verified after Kolima curse lifted; before-curse control does not enter. Hearing continuous refusal/accept, exact +1 Vial, no duplicate and native Continue passed.; Pass457 native full-party inventory hearing: refusal, acceptance, repeated full-bag dialogue, no Vial or reward flag, hearing flag persists through native Continue (report 531). Space-clearing retry not yet verified.",
+  "tracker_next": "Complete naturally chained post-Kolima arrival and hearing, all resident/door checks, full-bag retry, visual/collision review and author acceptance. Existing gated world-map icon candidate verified diagnostically, not release-approved.",
+  "purpose": "Displaced community with religious conflict and a hearing.",
+  "player_objective": "Investigate testimony and resolve the hearing.",
+  "why_the_party_visits": "Existing post-Kolima gated settlement candidate; inspect witness and petition before the hearing. Natural campaign discovery and final narrative motivation remain open.",
+  "entrances": "Existing world-map temple icon at (7530,1098), gated by FLAG_KOLIMA_CURSE_LIFTED and ordinary world-map state, enters Forsaken Parish 1 at (280,472); five reciprocal interior doors. Gate and world roundtrip diagnostic passed.",
+  "exits": "South road exit 1 to WorldMap entrance 106 at (7530,1146); exits 2–6 connect hall, reader home, shelter, mender home and pantry. World roundtrip, hall, mender and pantry native diagnostics passed in current build.",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "Witness and petition flags 0xae7/0xae8; hearing acceptance 0xae9; successful Vial award 0xaea; refusal preserves open hearing. Full-bag retry open.",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "One Vial after acceptance, successful give sets 0xaea; continuous native test confirmed exact +1, repeat no duplicate and native Continue. Full bag retry not verified.",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review; Current Pass457 hearing native save/Continue and exact Vial delta passed.",
+  "architecture_review": "OPEN: Existing raised temple court, orchard and southern homes retained. Pass457 southern tree belt: seven complete native 3x3 compositions, 183 visual cells changed across three layers; all 16384 packed behavior and shape values unchanged. Targeted map quality scan 0 definite errors; south traversal and mender round trip native diagnostics passed. Remaining boundary edges, visual density, narrow collision gaps and broader architecture review remain open. Pantry reciprocal door also passes natively. Pass457 north/east grove: five existing 3x3 blocked tree footprints restamped with two complete native tree styles through Map Factory; 107 art words changed, all 16,384 behavior/shape fields, roof/door/other area art unchanged. North path, terrace/hall, mender/pantry and existing overworld roundtrip native diagnostics passed. Remaining clipped boundary fragments and author visual review open.",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass385 corrected anonymous hearing choice explicit decline and accept",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass452 hearing-continuous-retry/report.json, 54 steps diagnostic, both choices and save/reload; previous blocked bench approach retained."
+    },
+    {
+      "test": "Pass452 two new residents before/after hearing plus Mind Read",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "court-before, court-after, assembly-before, assembly-after, 64 steps; Ashfall-Pass452-Evidence.zip"
+    },
+    {
+      "test": "Pass452 southern mender/pantry reciprocal doors and conversations",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "four existing scenarios, 49 steps; Ashfall-Pass452-Evidence.zip"
+    },
+    {
+      "test": "Pass457 southern road and west/east tree belt traversal",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Parish-Colosso supplement: native-evidence/native-south-belt/report.json; exact candidate; ordinary inputs; patched starting save"
+    },
+    {
+      "test": "Pass457 southern mender door round trip",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Parish-Colosso supplement: native-evidence/native-mender/report.json"
+    },
+    {
+      "test": "Pass457 southern pantry door round trip",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Parish-Colosso supplement: native-evidence/native-pantry/report.json"
+    },
+    {
+      "test": "Pass457 north grove and upper terrace native hall traversal",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Parish Completion recovery reports 520/528; source geometry unchanged."
+    },
+    {
+      "test": "Pass457 existing post-Kolima world-map roundtrip and pre-Kolima negative control",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Parish Completion reports 519/527; diagnostic flags only."
+    },
+    {
+      "test": "Pass457 complete hearing refusal/accept, exact Vial +1, repeat and native Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Parish Completion report 523; full bag retry open."
+    },
+    {
+      "test": "Pass457 native full-party inventory hearing: refusal, acceptance, repeated full-bag dialogue, no Vial or reward flag, hearing flag persists through native Continue (report 531). Space-clearing retry not yet verified.",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Beacon-Court checkpoint indexed reports; diagnostic fixture only."
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 56 probable and 116 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    },
+    {
+      "finding": "Pass452 public court and southern apron retain old tile collision and scenery layers; local path edging remains patchy near original lantern/flower art. Full architecture and collision review remains open.",
+      "status": "open",
+      "evidence": "parish-before.png; parish-after.png; Ashfall-Pass452-Native-Evidence.png"
+    },
+    {
+      "finding": "Pass457 complete seven tree stamps repair fragmented southern belt; remaining side/corner art and grass/blocked boundaries need native review. Two historical exact-art tests fail even on pre-change Sarah/Xian baseline.",
+      "status": "open",
+      "evidence": "Parish-Colosso supplement: before.png, after.png, art-audit.json, legacy-*-baseline.log"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 230,
+      "label": "Field_EditorParishExterior",
+      "scenes": [
+        "ForsakenParish"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishexterior/map.s"
+    },
+    {
+      "row": 231,
+      "label": "Field_EditorParishHall",
+      "scenes": [
+        "ForsakenParishHall"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishhall/map.s"
+    },
+    {
+      "row": 234,
+      "label": "Field_ParishReaderHome",
+      "scenes": [
+        "ParishReaderHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishreaderhome/map.s"
+    },
+    {
+      "row": 235,
+      "label": "Field_ParishShelter",
+      "scenes": [
+        "ParishShelter"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishshelter/map.s"
+    },
+    {
+      "row": 238,
+      "label": "Field_ParishMenderHome",
+      "scenes": [
+        "ParishMenderHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishmenderhome/map.s"
+    },
+    {
+      "row": 239,
+      "label": "Field_ParishPantry",
+      "scenes": [
+        "ParishPantry"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_parishpantry/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 6,
+    "probable_candidates": 56,
+    "heuristic_candidates": 116,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 230,
+        "label": "Field_EditorParishExterior",
+        "probable": 23
+      },
+      {
+        "row": 235,
+        "label": "Field_ParishShelter",
+        "probable": 14
+      },
+      {
+        "row": 238,
+        "label": "Field_ParishMenderHome",
+        "probable": 8
+      },
+      {
+        "row": 234,
+        "label": "Field_ParishReaderHome",
+        "probable": 6
+      },
+      {
+        "row": 239,
+        "label": "Field_ParishPantry",
+        "probable": 5
+      },
+      {
+        "row": 231,
+        "label": "Field_EditorParishHall",
+        "probable": 0
+      }
+    ]
   }
- ],
- "visual_findings": [
-  {
-   "finding": "location-specific visual review not yet done",
-   "status": "open",
-   "evidence": ""
-  },
-  {
-   "finding": "Collision review: 56 probable and 116 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
-   "status": "open",
-   "evidence": "collision-original.json"
-  },
-  {
-   "finding": "Pass452 public court and southern apron retain old tile collision and scenery layers; local path edging remains patchy near original lantern/flower art. Full architecture and collision review remains open.",
-   "status": "open",
-   "evidence": "parish-before.png; parish-after.png; Ashfall-Pass452-Native-Evidence.png"
-  }
- ],
- "map_inventory": [
-  {
-   "row": 230,
-   "label": "Field_EditorParishExterior",
-   "scenes": [
-    "ForsakenParish"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_parishexterior/map.s"
-  },
-  {
-   "row": 231,
-   "label": "Field_EditorParishHall",
-   "scenes": [
-    "ForsakenParishHall"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_parishhall/map.s"
-  },
-  {
-   "row": 234,
-   "label": "Field_ParishReaderHome",
-   "scenes": [
-    "ParishReaderHome"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_parishreaderhome/map.s"
-  },
-  {
-   "row": 235,
-   "label": "Field_ParishShelter",
-   "scenes": [
-    "ParishShelter"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_parishshelter/map.s"
-  },
-  {
-   "row": 238,
-   "label": "Field_ParishMenderHome",
-   "scenes": [
-    "ParishMenderHome"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_parishmenderhome/map.s"
-  },
-  {
-   "row": 239,
-   "label": "Field_ParishPantry",
-   "scenes": [
-    "ParishPantry"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_parishpantry/map.s"
-  }
- ],
- "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
- "collision_audit": {
-  "scope": "Static terrain/art heuristics; no native collision acceptance",
-  "maps_checked": 6,
-  "probable_candidates": 56,
-  "heuristic_candidates": 116,
-  "report": "collision-original.json",
-  "priority_maps": [
-   {
-    "row": 230,
-    "label": "Field_EditorParishExterior",
-    "probable": 23
-   },
-   {
-    "row": 235,
-    "label": "Field_ParishShelter",
-    "probable": 14
-   },
-   {
-    "row": 238,
-    "label": "Field_ParishMenderHome",
-    "probable": 8
-   },
-   {
-    "row": 234,
-    "label": "Field_ParishReaderHome",
-    "probable": 6
-   },
-   {
-    "row": 239,
-    "label": "Field_ParishPantry",
-    "probable": 5
-   },
-   {
-    "row": 231,
-    "label": "Field_EditorParishHall",
-    "probable": 0
-   }
-  ]
- }
 }

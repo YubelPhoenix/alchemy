@@ -60,9 +60,9 @@
 04109	message	To keep intruders out.\nOr keep something in.{end_wait}
 04110	message	We need to understand\nit before we go on.{end_wait}
 04111	message	Shall I tell you more?{end_now}
-04112	MsgSolSanctumHonestlyDoubtUnderstand	Watch the beams. They\nmay tell us how to\ndisarm the trap.{end_wait}
+04112	MsgSolSanctumHonestlyDoubtUnderstand	Watch the two beams.\nTry to make them meet\nbefore opening the seals.{end_wait}
 04113	MsgSolSanctumHmphWellTold	Hmm.{pause_20_skippable} Then try it\nwithout me. Watch what\nthe light does.{end_wait}
-04114	MsgSolSanctumTryFindSolution	We should solve this\nbefore moving forward.{end_wait}
+04114	MsgSolSanctumTryFindSolution	I brought you here.\nWe must solve this\nsafely before we go on.{end_wait}
 04115	message	More puzzles. Of course.{end_wait}
 04116	message	I'll watch the lights\nin the Luna room.\nTry the other statues.{end_wait}
 04117	message	I think I've worked\nsomething out.{end_wait}

@@ -3,7 +3,7 @@
 	.balign 4
 	.global Field_EditorMournhollow
 Field_EditorMournhollow:
-	map_header 0, 0, 60, 48, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 76, 48, 3, 2, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 80, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 80, 16, 16, 0, 0, 255, 255

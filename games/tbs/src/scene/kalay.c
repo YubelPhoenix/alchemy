@@ -589,11 +589,22 @@ static void Kalay_SarahSays(void) {
 /// Sarah in Kalay, her second fight (stage 1, level 15): a battle Isaac can
 /// pick or leave; a defeat comes back here and she waits to be fought again.
 static void Kalay_TalkToSarah(void) {
+  s32 returning;
   Event_Start();
-  Event_SetMessageId(MsgDarkSarahGreet);
-  Kalay_SarahSays();
-  Event_SetMessageId(MsgWeyardSarahKalayChecked);
-  Kalay_SarahSays();
+  /* Legacy notice holders have already heard the lead. Independent
+   * evidence exchanges below remain available after a refusal. */
+  returning = GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_MET) ||
+              GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE);
+  if (returning) {
+    Event_SetMessageId(MsgWeyardSarahKalayReturn);
+    Kalay_SarahSays();
+  } else {
+    Event_SetMessageId(MsgDarkSarahGreet);
+    Kalay_SarahSays();
+    Event_SetMessageId(MsgWeyardSarahKalayChecked);
+    Kalay_SarahSays();
+  }
+  GameFlag_Set(FLAG_WEYARD_SARAH_KALAY_MET);
   if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
     Event_SetMessageId(MsgWeyardSarahTracksIsaac);
@@ -619,13 +630,17 @@ static void Kalay_TalkToSarah(void) {
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
     Event_SetMessageId(MsgWeyardMogallRecordSarahReply);
     Kalay_SarahSays();
-    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE)) {
-      Event_SetMessageId(MsgWeyardMogallRescueSarahIsaac);
-      Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
-      Event_SetMessageId(MsgWeyardMogallRescueSarahReply);
-      Kalay_SarahSays();
-    }
     GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
+  }
+  /* Rescue may be earned after the record was reported. */
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
+    Event_SetMessageId(MsgWeyardMogallRescueSarahIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardMogallRescueSarahReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
   }
   if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
@@ -658,10 +673,12 @@ static void Kalay_TalkToSarah(void) {
     Actor_FaceDirection(ACTOR_ITEM_MERCHANT, FACING_WEST, 0);
     Actor_FaceActor(ACTOR_SARAH, ACTOR_PARTY_LEADER, 0);
   }
-  Event_SetMessageId(MsgDarkSarahIsaac);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
-  Event_SetMessageId(MsgDarkSarahChallenge);
-  Kalay_SarahSays();
+  if (!returning) {
+    Event_SetMessageId(MsgDarkSarahIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgDarkSarahChallenge);
+    Kalay_SarahSays();
+  }
   // The merchant's missing-person list is independent of Isaac's duel.
   Event_SetMessageId(MsgWeyardSarahSparChoice);
   FieldMessage_ShowAtActor(ACTOR_SARAH, 0);
@@ -671,46 +688,15 @@ static void Kalay_TalkToSarah(void) {
     Event_End();
     return;
   }
-  GameFlag_Set(FLAG_DARK_SARAH_PENDING);
-  // Her second fight: stage 1 (level 16).
-  GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT0);
-  GameFlag_Clear(FLAG_DARK_SARAH_STAGE_BIT1);
-  gFieldWork->transition =
-      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
-  Event_SetAfterBattleDestination((s32)&SceneId_Kalay, 0);
-  // A defeat goes to the restart point (the last Sanctum).
-  Event_SetDefeatDestination(-1, -1);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
-  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 1);
+  SARAH_START_BATTLE(1, SceneId_Kalay);
   Event_End();
 }
 
 /// Back from Sarah's battle: after a win she says her last words and goes;
 /// after a defeat she waits.
 static void Kalay_SarahAftermath(void) {
-  GameFlag_Clear(FLAG_DARK_SARAH_PENDING);
-  Event_Start();
-  // The party comes back where it stood to face her, not at the door it
-  // entered by.
-  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(300), PIXELS(342));
-  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
-  MapGrid_CenterOnFollowedPoint();
-  WaitFrames(1);
-  Event_StartScreenTransition();
-  Event_WaitTransitionFrames();
-  if (gSaveBlock.sequenceResult == -1) {
-    // Release the fixed camera before player control returns.
-    FieldCamera_MoveTo(-1, -1, -1, 0);
-    Event_End();
-    return;
-  }
-  Event_SetMessageId(MsgDarkSarahBeaten);
-  Kalay_SarahSays();
-  SARAH_WALK_AWAY(ACTOR_SARAH);
-  Actor_SetPosition(ACTOR_SARAH, PIXELS(0), PIXELS(0));
-  GameFlag_Set(FLAG_DARK_SARAH_FOUGHT);
-  FieldCamera_MoveTo(-1, -1, -1, 0);
-  Event_End();
+  SARAH_AFTERMATH_BY(ACTOR_SARAH, 300, 342, MsgDarkSarahBeaten,
+                     FLAG_DARK_SARAH_FOUGHT, SARAH_WALK_AWAY(ACTOR_SARAH));
 }
 
 // A witness mistakes Mia for someone who has been asking about her party.
@@ -1155,7 +1141,13 @@ static void Kalay_CaravanAccountAftermath(void) {
 static void Kalay_AjaAccount(void) {
   if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) return;
   if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
-    Event_SetMessageId(MsgWeyardAjaAccountWorkerRepeat);
+    if (GameFlag_Get(FLAG_WEYARD_AJA_SUHALLA_RELAY)) {
+      Event_SetMessageId(MsgWeyardAjaKalayRelayIsaac);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardAjaKalayRelayWorker);
+    } else {
+      Event_SetMessageId(MsgWeyardAjaAccountWorkerRepeat);
+    }
   } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RESOLVED)) {
     Event_SetMessageId(MsgWeyardAjaAccountIsaacReturn);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
@@ -3469,6 +3461,8 @@ struct SceneEntrance gKalay_TownEntrances[] = {
      0, -1, -1, -1, -1, 0},
     {KALAY_FROM_KALAY_TUNNEL_TREASURE_ROOM, CONDITION_ALWAYS, 440, 0, 88,
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {SARAH_RETURN_ENTRANCE, CONDITION_ALWAYS, 224, 0, 280, FACING_SOUTH, 0,
+     -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 

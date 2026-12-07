@@ -32,25 +32,40 @@
    (((GameFlag_Get(FLAG_DARK_SARAH_STAGE_BIT0) != 0) |                         \
      ((GameFlag_Get(FLAG_DARK_SARAH_STAGE_BIT1) != 0) << 1)) == (stage)))
 
-/// Starts her battle at `stage` (0 to 3); the party returns to `sceneId`.
-#define SARAH_START_BATTLE(stage, sceneId)                                     \
-  do {                                                                         \
-    GameFlag_Set(FLAG_DARK_SARAH_PENDING);                                     \
-    if ((stage) & 1)                                                           \
-      GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT0);                                \
-    else                                                                       \
-      GameFlag_Clear(FLAG_DARK_SARAH_STAGE_BIT0);                              \
-    if ((stage) & 2)                                                           \
-      GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT1);                                \
-    else                                                                       \
-      GameFlag_Clear(FLAG_DARK_SARAH_STAGE_BIT1);                              \
-    gFieldWork->transition =                                                   \
-        SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);           \
-    Event_SetAfterBattleDestination((s32)&(sceneId), 0);                       \
-    Event_SetDefeatDestination(-1, -1);                                        \
-    Battle_SetType(BATTLE_TYPE_SCRIPTED);                                      \
-    Field_RequestBattleFromEncounterTable(                                     \
-        ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 1);                               \
+/// Dedicated return entrance, local to each of Sarah's four town scenes.
+#define SARAH_RETURN_ENTRANCE 93
+#define SARAH_FORMATION 383
+#define SARAH_WON_RETURN() \
+  (gSaveBlock.entrance == SARAH_RETURN_ENTRANCE && \
+   gSaveBlock.sequenceResult == 1 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+
+/// Start only after the correct formation is queued. A refused request
+/// must not leave a pending flag or change a pre-existing encounter.
+#define SARAH_START_BATTLE(stage, sceneId) \
+  do { \
+    if (gFieldWork->encounter == 0 && gFieldWork->mode == ACTOR_SYSTEM_MAP && \
+        !GameFlag_Get(FLAG_LINK_BATTLE)) { \
+      s16 oldSpecial = gSaveBlock.special; \
+      s16 oldMusic = gSaveBlock.battleMusic; \
+      GameFlag_Clear(FLAG_DARK_SARAH_PENDING); \
+      Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 1); \
+      if (gFieldWork->encounter == SARAH_FORMATION) { \
+        gSaveBlock.sequenceResult = 0; \
+        GameFlag_Set(FLAG_DARK_SARAH_PENDING); \
+        if ((stage) & 1) GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT0); \
+        else GameFlag_Clear(FLAG_DARK_SARAH_STAGE_BIT0); \
+        if ((stage) & 2) GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT1); \
+        else GameFlag_Clear(FLAG_DARK_SARAH_STAGE_BIT1); \
+        gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS); \
+        Event_SetAfterBattleDestination((s32)&(sceneId), SARAH_RETURN_ENTRANCE); \
+        Event_SetDefeatDestination(-1, -1); \
+        Battle_SetType(BATTLE_TYPE_SCRIPTED); \
+      } else { \
+        gFieldWork->encounter = 0; \
+        gSaveBlock.special = oldSpecial; \
+        gSaveBlock.battleMusic = oldMusic; \
+      } \
+    } \
   } while (0)
 
 /// She turns and walks `dx` pixels east, then is gone (her place is parked
@@ -84,24 +99,21 @@
                            foughtFlag, leave)                                  \
   do {                                                                         \
     GameFlag_Clear(FLAG_DARK_SARAH_PENDING);                                   \
-    Event_Start();                                                             \
-    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(leaderX), PIXELS(leaderY));   \
-    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);                  \
-    MapGrid_CenterOnFollowedPoint();                                           \
-    WaitFrames(1);                                                             \
-    Event_StartScreenTransition();                                             \
-    Event_WaitTransitionFrames();                                              \
-    if (gSaveBlock.sequenceResult == -1) {                                     \
-      FieldCamera_MoveTo(-1, -1, -1, 0);                                       \
-      Event_End();                                                             \
-    } else {                                                                   \
-      SARAH_SAYS((actorId), (beatenMessage));                                  \
-      leave;                                                                   \
-      Actor_SetPosition((actorId), PIXELS(0), PIXELS(0));                      \
-      GameFlag_Set(foughtFlag);                                                \
-      FieldCamera_MoveTo(-1, -1, -1, 0);                                       \
-      Event_End();                                                             \
-    }                                                                          \
+    if (SARAH_WON_RETURN()) { \
+      Event_Start(); \
+      Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(leaderX), PIXELS(leaderY)); \
+      Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0); \
+      MapGrid_CenterOnFollowedPoint(); \
+      WaitFrames(1); \
+      Event_StartScreenTransition(); \
+      Event_WaitTransitionFrames(); \
+      SARAH_SAYS((actorId), (beatenMessage)); \
+      leave; \
+      Actor_SetPosition((actorId), PIXELS(0), PIXELS(0)); \
+      GameFlag_Set(foughtFlag); \
+      FieldCamera_MoveTo(-1, -1, -1, 0); \
+      Event_End(); \
+    } \
   } while (0)
 
 #endif

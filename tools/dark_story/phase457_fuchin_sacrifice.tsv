@@ -1,0 +1,4 @@
+# Existing monk choice branch, before Nyunpa enlightenment.
+06038	message	Do you understand\nthe cost of his choice?{end_now}
+06039	message	Well,{pause_20_skippable} we may disagree\nabout his sacrifice,{pause_20_skippable}\nbut please hear me.{page_break}I want you to understand\nwhy he chose this path.{end_wait}
+06040	message	We fast to cleanse\nbody and mind.{page_break}Free of worldly concerns,\nwe train the mind, even\nas the body weakens.{end_wait}

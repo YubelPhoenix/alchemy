@@ -45,6 +45,7 @@ gScene_MusicRules:
 	scene_music MournhollowCottage, -1, -1, 22
 	scene_music MournhollowHome, -1, -1, 22
 	scene_music MournhollowProvisioner, -1, -1, 22
+	scene_music MournhollowEastHome, -1, -1, 22
 	scene_music ForsakenParish, -1, -1, 22
 	scene_music ForsakenParishHall, -1, -1, 22
 	scene_music ParishReaderHome, -1, -1, 22
@@ -201,6 +202,7 @@ gArea_NameRules:
 	scene_name MournhollowCottage, -1, 9921
 	scene_name MournhollowHome, -1, 9921
 	scene_name MournhollowProvisioner, -1, 9921
+	scene_name MournhollowEastHome, -1, 9921
 	scene_name ForsakenParish, -1, 9952
 	scene_name ForsakenParishHall, -1, 9952
 	scene_name ParishReaderHome, -1, 9952
@@ -213,8 +215,8 @@ gArea_NameRules:
 	scene_name VeilrestKitchen, -1, 9953
 	scene_name VeilrestLodging, -1, 9953
 	scene_name VeilrestInfirmary, -1, 9953
-	scene_name AqueductGallery, -1, 12468
-	scene_name AqueductRegulator, -1, 12468
+	scene_name AqueductGallery, -1, 10009
+	scene_name AqueductRegulator, -1, 10009
 	@ Original location names precede inherited vanilla area matches.
 	@ MsgForgottenGaolAreaLabel (12335) minus MsgDebugEntryName (2459).
 	scene_name GaolIntake, -1, 9876

@@ -63,3 +63,12 @@ python3 tools/qa/pass_gate.py dashboard                      # all 62 assignment
 - Story text: run `python3 tools/qa/continuity_validator.py check --base <pass start>` before and after writing; the post gate runs it too. Its items are for human review; it never rewrites text.
 - Handoffs: `python3 tools/qa/pass_gate.py handoff --checkpoint <file>` writes the handoff from the tracker, git, checkpoint and validators, not from conversation memory.
 - World connectivity: `python3 tools/qa/connectivity_validator.py` (about 3 minutes with the terrain walk; `--no-terrain` in seconds, `--ashfall` for Ashfall's own scenes, `--scenes A B` for specific ones). The gates run the table checks; run the terrain walk whenever a pass changes maps, entrances, exits or triggers.
+
+## Release narrative consistency gate (Pass 457, author direction)
+Ashfall must not contradict itself. For every narrative change, compare the effective shipped dialogue, actual scene order, speaker knowledge, prerequisite flags, optional outcomes and subsequent callbacks against the current canon and historical decisions. Superseded historical wording is retained as history, never an active constraint. Contradictions that remain unresolved block release; static warnings require a reasoned disposition, not automatic rewriting or arbitrary suppression. Preserve approved lines and concealed identities; do not infer new lore. Before acceptance, test the natural mandatory route and earned/unearned or alternate optional outcomes. Do not equate catalogue guard success with story consistency.
+
+### Open development pass reconciliation
+An explicit integer `open_pass` must equal `checkpoint + 1`. It allows actual dated implementation, text and evidence records from that unfinished pass without changing the last official checkpoint. The audit warns that the pass remains open. Release and the closing post gate reject an open pass; remove the marker and advance the checkpoint only after full reconciliation. Later dates remain invalid. Existing natural-evidence, history, assignment and quality gates are unchanged.
+
+## Dedicated location music gate (Pass 457, author direction)
+Every original settlement, dungeon and major region must have its own dedicated song, with narrative fit, seamless looping, native GBA playback and mixing, and author approval. Preserve approved tracks. A generic placeholder cue or a silent diagnostic is not music acceptance. See `ashfall-location-music-requirements.md`; maintain this inside the existing music assignment and location quality gates.

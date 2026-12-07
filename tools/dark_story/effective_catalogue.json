@@ -89,6 +89,31 @@
       "context": "MsgTolbiShipHowWasIsaacDidExplore",
       "tsv": "How was it, {actor_name:1}?{pause_20_skippable}\\nDid you explore the\\nisland thoroughly?{end_now}",
       "effective": "Did you find anything,\\n{actor_name:1}?{pause_20_skippable}\\nDid you search the island?{end_now}"
+    },
+    "09988": {
+      "context": "message",
+      "tsv": "Well? Does the door open?{end_wait}",
+      "effective": "Has the stone moved?{end_wait}"
+    },
+    "09999": {
+      "context": "message",
+      "tsv": "Yes. Beyond the door\\nthat no normal man\\ncan open...{end_wait}",
+      "effective": "Beyond that door.\\nNo ordinary man has\\nbeen able to open it.{end_wait}"
+    },
+    "10000": {
+      "context": "message",
+      "tsv": "If they got through, then\\nwe can, too. Right?{end_now}",
+      "effective": "They found a way in.\\nWe must find it too.\\nWill you try?{end_now}"
+    },
+    "10001": {
+      "context": "message",
+      "tsv": "Will you go for us?{end_wait}",
+      "effective": "Will you go after them?{end_wait}"
+    },
+    "04522": {
+      "context": "MsgValeTheMaskedManWasFelix",
+      "tsv": "That masked man...\\nHe was {actor_name:5}, right?{end_now}",
+      "effective": "I thought he was dead.\\nThe masked man was\\n{actor_name:5}, wasn't he?{end_now}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

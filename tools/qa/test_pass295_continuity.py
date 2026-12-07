@@ -64,8 +64,8 @@ for(int same=0;same<2;same++)for(int ent=0;ent<2;ent++)for(int r=0;r<4;r++)for(i
  gSaveBlock.sceneId=same?(s32)&SceneId_UmbralRitual:0;gSaveBlock.entrance=ent;gSaveBlock.sequenceResult=results[r];flags[FLAG_KEEP_PARTY_POSITION]=keep;flags[FLAG_DARK_RIFT_KARIS_FOUGHT]=fought;flags[FLAG_DARK_RIFT_KARIS_BEATEN]=beaten;
  int v=same&&ent==1&&results[r]==1&&!keep&&fought&&!beaten;assert(!!UmbralRift_KarisVictoryReturn()==v);assert(!!UmbralRift_KarisRewardAvailable()==(same&&(beaten||v)));}
 memset(flags,0,sizeof(flags));field.mode=ACTOR_SYSTEM_MAP;field.encounter=0;gSaveBlock.special=12;gSaveBlock.battleMusic=15;
-request_ok=0;UmbralRift_SeeRitual();assert(!flags[FLAG_DARK_RIFT_KARIS_FOUGHT]&&!field.encounter&&gSaveBlock.special==12&&gSaveBlock.battleMusic==15&&!after&&!defeat&&!btype);
-request_ok=1;UmbralRift_SeeRitual();assert(flags[FLAG_DARK_RIFT_KARIS_FOUGHT]&&field.encounter==390&&after==1&&defeat==1&&btype==1&&requests==2);UmbralRift_SeeRitual();assert(requests==2&&starts==ends);
+gSaveBlock.sequenceResult=999;request_ok=0;UmbralRift_SeeRitual();assert(gSaveBlock.sequenceResult==999&&!flags[FLAG_DARK_RIFT_KARIS_FOUGHT]&&!field.encounter&&gSaveBlock.special==12&&gSaveBlock.battleMusic==15&&!after&&!defeat&&!btype);
+request_ok=1;UmbralRift_SeeRitual();assert(gSaveBlock.sequenceResult==0&&flags[FLAG_DARK_RIFT_KARIS_FOUGHT]&&field.encounter==390&&after==1&&defeat==1&&btype==1&&requests==2);UmbralRift_SeeRitual();assert(requests==2&&starts==ends);
 return 0;}
 ''')
         pre=section('umbral_rift.c','static struct Trigger sUmbralRitualTriggers[]','static struct Trigger sUmbralRitualRewardTriggers[]')

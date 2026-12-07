@@ -998,6 +998,8 @@ static void SuhallaDesert_TalkToHeart(void) {
     Event_End();
     return;
   }
+  // Only the confirmed encounter may consume a new sequence result.
+  gSaveBlock.sequenceResult = 0;
   GameFlag_Set(FLAG_DARK_HEART_FOUGHT);
   gFieldWork->transition =
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);

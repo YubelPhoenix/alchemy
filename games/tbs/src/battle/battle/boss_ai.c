@@ -902,6 +902,23 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
 /// BattleAI_ChooseAction at an enemy's turn; firstPick is 0 on a re-pick after
 /// a refused move.
 s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
+  // Suhalla Heart pursues Isaac personally. Later Dark Blessing slots
+  // become a normal strike if Isaac is alive and at or below one third HP.
+  // Keep the opening debuff pair and all retry picks unchanged; never
+  // pressure a downed or absent Isaac. No extra actions or new abilities.
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN &&
+      firstPick && (slot == 5 || slot == 7)) {
+    s32 index;
+    for (index = 0; gBattleWork->partyUnits[index] != BATTLE_UNIT_LIST_END;
+         index++) {
+      if (gBattleWork->partyUnits[index] == ISAAC) {
+        struct Unit *isaac = Unit_GetFar(ISAAC);
+        if (isaac->hp > 0 && isaac->hp * 3 <= isaac->hpMax)
+          return 2;  // Campaign list: ABILITY_ATTACK.
+        break;
+      }
+    }
+  }
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE)
     return BossAI_KegareChooseSlot(unit, slot, firstPick);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
@@ -937,6 +954,38 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
       if (unitIds[i] == ISAAC)
         return i;
     }
+  }
+
+  // The campaign double follows a successful seal with a direct blow at
+  // Mia. Restoring her Psynergy removes this priority. Other party members,
+  // area attacks and the optional superboss keep their original targeting.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
+      userId > ALLY_MAX && action->range == 1 &&
+      (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK &&
+      action->effect != ABILITY_EFFECT_DRAIN_PP &&
+      action->effect != ABILITY_EFFECT_SEAL) {
+    for (i = 0; i < count; i++) {
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+      if (unitIds[i] == MIA && member->hp > 0 && member->psySeal)
+        return i;
+    }
+  }
+
+  // Lalivero Kegare tries to silence the healer whose identity she stole.
+  // Only prefer Mia for single-target Psynergy denial, never force a dead,
+  // empty-PP or already sealed target. Other attacks retain stock aim.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
+      userId > ALLY_MAX && action->range == 1 &&
+      (action->effect == ABILITY_EFFECT_DRAIN_PP ||
+       action->effect == ABILITY_EFFECT_SEAL)) {
+    for (i = 0; i < count; i++) {
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+      if (unitIds[i] == MIA && member->hp > 0 && member->pp > 0 &&
+          (action->effect != ABILITY_EFFECT_SEAL || !member->psySeal))
+        return i;
+    }
+    return BossAI_AimAtPp(unitIds, count,
+                          action->effect == ABILITY_EFFECT_SEAL);
   }
 
   if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE) {

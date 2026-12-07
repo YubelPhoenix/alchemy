@@ -1,0 +1,108 @@
+{
+  "name": "Pass457 Truth Door isolated post-introduction and witness switch control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiLighthouseStoneDoor",
+    "entrance": 2,
+    "xz": [
+      280,
+      280
+    ],
+    "flags": [
+      "0x8e2",
+      "0x89f",
+      "0x988",
+      "0xac7"
+    ],
+    "clear": [
+      "0x989",
+      "0x985"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x988": 1,
+          "0xac7": 1,
+          "0x989": 0,
+          "0x985": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          280,
+          272,
+          6
+        ]
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 1.5
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          280,
+          264,
+          6
+        ]
+      }
+    },
+    {
+      "shot": "switch-revealed"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "until": {
+        "flags": {
+          "0x989": 1
+        }
+      },
+      "max": 30,
+      "hold": 0.15,
+      "wait": 1.1,
+      "shots": true
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 160,
+      "wait": 1.0,
+      "hold": 0.2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x989": 1,
+          "0xac7": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "door-cutscene-complete"
+    }
+  ]
+}

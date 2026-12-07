@@ -13,7 +13,12 @@ class Pass452(unittest.TestCase):
  def setUpClass(cls):
   cls.m=mapfab.Source.get('map_editor_parishexterior');cls.rel='games/tbs/src/map/map_editor_parishexterior/map.txt';cls.old=mapfab.viewer.grid(before(cls.rel))[1];cls.c=(ROOT/'games/tbs/src/scene/gaol.c').read_text()
  def test_exact_collision_and_existing_art_preserved(self):
-  now=self.m.d['cells'];self.assertEqual(len(now),len(self.old));changes=[i for i,(a,b) in enumerate(zip(self.old,now)) if a!=b];self.assertEqual(len(changes),79)
+  now=list(self.m.d['cells']);self.assertEqual(len(now),len(self.old))
+  # Pass457 adds two reciprocal overworld exit triggers to the existing road.
+  # Keep the Pass452 art/collision contract intact everywhere else.
+  for x in (17,18):
+   i=30*128+x;self.assertEqual(now[i],(0x419e,1,0));now[i]=(0x419e,0,0)
+  changes=[i for i,(a,b) in enumerate(zip(self.old,now)) if a!=b];self.assertEqual(len(changes),79)
   for i in changes:
    x,y=i%128,i//128;self.assertTrue(x<36 and y<32);self.assertEqual(now[i][1:],self.old[i][1:]);self.assertIn(now[i][0],(0x419e,0x4337,0x833a,0x831b,0x8359))
   for f in ('map.s','metatiles.tsv'):

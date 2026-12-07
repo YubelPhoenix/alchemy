@@ -102,3 +102,30 @@ def test_checkpoint_generator(tmp_path):
     assert set(record['allocation']['target']) == set(load()['policy']['allocation'])
     assert (tmp_path / 'CHECKPOINT.md').read_text().startswith('# Ashfall checkpoint')
     assert not errors
+
+
+def test_open_pass_preserves_official_checkpoint():
+    data = load()
+    current = data['checkpoint']
+    data['open_pass'] = current + 1
+    row = data['entries'][0]
+    row['last_known_pass'] = current + 1
+    row['audit']['last_implementation_pass'] = current + 1
+    assert not mt.audit(data)[0]
+    assert not mt.neglect_audit(data)[0]
+    assert data['checkpoint'] == current
+    assert any('remains open' in w for w in mt.audit(data)[1])
+    assert any('open development pass' in e for e in mt.evidence_audit(data, True)[0])
+
+
+def test_open_pass_rejects_future_dates_and_skipped_pass():
+    data = load()
+    current = data['checkpoint']
+    data['open_pass'] = current + 2
+    assert any('open_pass must' in e for e in mt.audit(data)[0])
+    data['open_pass'] = current + 1
+    row = data['entries'][0]
+    row['last_known_pass'] = current + 2
+    row['audit']['last_evidence_pass'] = current + 2
+    assert any('invalid pass' in e for e in mt.audit(data)[0])
+    assert any('last_evidence_pass invalid' in e for e in mt.neglect_audit(data)[0])

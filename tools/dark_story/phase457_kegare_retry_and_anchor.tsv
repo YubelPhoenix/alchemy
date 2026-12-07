@@ -1,0 +1,4 @@
+# Existing Kegare retry and original Karagol anchor refusal.
+07614	message	It's an old trinket.\nLosing it won't make\nthe sea any worse.{end_wait}
+07618	message	Warriors or no warriors,\nI won't risk my crew\nwithout that anchor.{page_break}We're not leaving!{end_wait}
+N9939	MsgWeyardKegareChallengeReturn	You still stand\nbetween me and Mia.{end_wait}

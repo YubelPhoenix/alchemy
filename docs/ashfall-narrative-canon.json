@@ -1,0 +1,173 @@
+{
+ "about": "Narrative Continuity Engine canon database (tools/qa/narrative). Extends docs/ashfall-canon-registry.json (characters, protected material, retired terms, approved decisions), which stays the authority and is not copied here. This file holds what the engine needs to prove: when the party learns things, which revelations are prohibited, and which canon rules were superseded. Change only with the author's approval. DRAFT 2026-12-06: seeded by Claude for reconciliation, not author-approved.",
+ "status": "draft-for-reconciliation",
+ "names": {
+  "about": "When the party may know a character's name. A party member (speaker 0-7) saying the name on a path where none of `learned` holds is a finding. NPCs may say it: they are how the party learns.",
+  "Kegare": {
+   "learned": [
+    "FLAG_DARK_KEGARE_MET"
+   ],
+   "introduced_by": [
+    "MsgDarkKegareName"
+   ],
+   "note": "Kegare names herself in Lalivero_TalkToKegare (MsgDarkKegareName). Mogall (FLAG_WEYARD_KEGARE_EARLY) and Xian meetings do not give her name."
+  },
+  "Sarah": {
+   "learned": [],
+   "introduced_by": [],
+   "note": "TODO(author/GPT): name the flag of Sarah's first introduction (Vault)."
+  },
+  "Heart": {
+   "learned": [
+    "FLAG_DARK_HEART_MET"
+   ],
+   "introduced_by": [],
+   "note": "Draft: Heart's first named meeting. TODO confirm the introducing line."
+  },
+  "Aja": {
+   "learned": [],
+   "introduced_by": [],
+   "note": "TODO: first Aja introduction flag."
+  },
+  "Ash Jenna": {
+   "learned": [
+    "FLAG_DARK_FINALE_DONE"
+   ],
+   "introduced_by": [
+    "MsgDarkFinaleJenna2"
+   ],
+   "note": "She names herself in the second Lamakan meeting (lamakan_desert.c, sets FLAG_DARK_FINALE_DONE)."
+  }
+ },
+ "facts": [
+  {
+   "id": "kegare-altin-medicine",
+   "summary": "Kegare, wearing Mia's face, took the Altin man's last medicine (Altin_KegareSupplies).",
+   "learned": [
+    "FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES"
+   ],
+   "references": [
+    "MsgWeyardKegareMedicineMia",
+    "MsgWeyardKegareMedicineAnswer"
+   ]
+  },
+  {
+   "id": "kegare-altin-separation",
+   "summary": "Kegare told an Altin woman to send Mia's friends on without her.",
+   "learned": [
+    "FLAG_WEYARD_KEGARE_ALTIN_WITNESSED"
+   ],
+   "references": [
+    "MsgWeyardKegareAltinMia",
+    "MsgWeyardKegareAltinAnswer"
+   ]
+  },
+  {
+   "id": "kegare-mogall",
+   "summary": "The party met Mia's double in Mogall Forest.",
+   "learned": [
+    "FLAG_WEYARD_KEGARE_EARLY"
+   ],
+   "references": [
+    "MsgWeyardEarlyKegareRecall",
+    "MsgWeyardEarlyKegareRecallMia",
+    "MsgWeyardCampaignSearchKegare"
+   ]
+  },
+  {
+   "id": "kegare-kalay-witness",
+   "summary": "A Kalay woman mistook Mia for her double.",
+   "learned": [
+    "FLAG_WEYARD_MIA_DOUBLE_WITNESSED"
+   ],
+   "references": [
+    "MsgWeyardKegareLaliveroRecall"
+   ]
+  },
+  {
+   "id": "kegare-medicine-restored",
+   "summary": "The party replaced the Altin medicine.",
+   "learned": [
+    "FLAG_WEYARD_ALTIN_MEDICINE_REPLACED"
+   ],
+   "references": [
+    "MsgWeyardKegareRestitutionMia",
+    "MsgWeyardKegareRestitutionAnswer",
+    "MsgWeyardKegareRestoredAfterIsaac",
+    "MsgWeyardKegareRestoredAfterMia"
+   ]
+  }
+ ],
+ "revelations": {
+  "about": "Prohibited disclosures (Revelation Guard). A shown line containing a term is a finding unless its context is in `allowed` (protected, approved text). Proper nouns only, never ordinary words.",
+  "terms": [
+   {
+    "term": "Empyror",
+    "protects": "???'s identity",
+    "allowed": [],
+    "allowed_note": "Protected fight-together battle line; Claude proposed approved ambiguity. Preserve unchanged; classification pending explicit author confirmation.",
+    "pending_author_review": [
+     "MsgMysteryEnragedContinuation"
+    ]
+   },
+   {
+    "term": "Chalice",
+    "protects": "Heart is never called Chalice to the player",
+    "allowed": []
+   },
+   {
+    "term": "Chalis",
+    "protects": "Heart is never called Chalis to the player",
+    "allowed": []
+   },
+   {
+    "term": "Karis",
+    "protects": "the Vengeful Wraith is never named Karis",
+    "allowed": []
+   },
+   {
+    "term": "Tuaparang",
+    "protects": "???'s origin stays undisclosed",
+    "allowed": []
+   },
+   {
+    "term": "Masanari",
+    "protects": "Aja's past is canon background; check it is not over-explained",
+    "allowed": [],
+    "severity": "review"
+   }
+  ]
+ },
+ "revisions": [
+  {
+   "id": "ash-jenna-vale-only",
+   "superseded": "Ash Jenna may appear only in Vale",
+   "by": "Vale is exclusively her optional superboss location, not a limit on her narrative appearances (author 2026-12-06)",
+   "rule_must_stay_retired": "ashjenna-vale"
+  },
+  {
+   "id": "kegare-vault",
+   "superseded": "Kegare's optional confrontation is in the Vault",
+   "by": "Active confrontation is Lalivero_TalkToKegare (Pass 369)"
+  },
+  {
+   "id": "mystery-vale",
+   "superseded": "??? solo encounter in Vale",
+   "by": "Western approach outside Venus Lighthouse; Vale was temporary testing"
+  },
+  {
+   "id": "sarah-sheba-note",
+   "superseded": "Nov 24 writer notes: Sheba is Sarah's relative",
+   "by": "Player text keeps the relationship unconfirmed"
+  },
+  {
+   "id": "watcher-glimpses",
+   "superseded": "Cloaked watcher in Sol Sanctum corridor, statue room and Vault",
+   "by": "Retired 2026-11-28; flags 0x884-0x886 reserved"
+  }
+ ],
+ "story_implies": {
+  "about": "Mandatory progression implications the code cannot derive (later story flag implies earlier). Add as verified. The engine already derives implications from where flags are set (cflow.SceneModel.implications).",
+  "FLAG_COLOSSO_OVER": []
+ }
+}

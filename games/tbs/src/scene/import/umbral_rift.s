@@ -12,6 +12,7 @@
 .set import.Event_StartScreenTransition, 1
 .set import.Event_WaitTransitionFrames, 1
 .set import.Actor_ConfigureSpriteColor, 1
+.set import.Actor_Respawn, 1
 .set import.Import_ActorSetPosition, 1
 .set import.Import_EventSetExitRequest, 1
 .set import.Party_RestoreHpPp, 1

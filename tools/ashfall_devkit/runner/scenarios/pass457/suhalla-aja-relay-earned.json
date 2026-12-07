@@ -1,0 +1,146 @@
+{
+  "name": "suhalla-aja-relay-earned",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 0,
+    "xz": [
+      296,
+      352
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x9a7",
+      "0xa42",
+      "0xa43",
+      "0xa44",
+      "0xa45"
+    ],
+    "clear": [
+      "0xb2f"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "first-page"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb2f": 1
+        }
+      },
+      "max": 14,
+      "wait": 1.2,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Suhalla",
+        "dialogue": "closed",
+        "flags": {
+          "0xb2f": 1,
+          "0xa45": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "private-thought"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb2f",
+          "0xa45",
+          "0xa42",
+          "0xa43",
+          "0xa44"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Suhalla",
+        "flags": {
+          "0xb2f": 1,
+          "0xa45": 1
+        }
+      }
+    },
+    {
+      "shot": "after-continue"
+    }
+  ]
+}

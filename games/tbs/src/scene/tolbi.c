@@ -588,17 +588,6 @@ static s32 Tolbi_SarahListFollowup(void) {
       SARAH_ISAAC_SAYS(MsgWeyardSarahMissingManifest);
       SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahMissingDecision);
     }
-    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {
-      if (!GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
-        SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
-        SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRecordSarahReply);
-        if (GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE)) {
-          SARAH_ISAAC_SAYS(MsgWeyardMogallRescueSarahIsaac);
-          SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRescueSarahReply);
-        }
-        GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
-      }
-    }
     GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);
     return 1;
   }
@@ -640,10 +629,28 @@ static void Tolbi_SarahUpperTrace(void) {
 
 /// Sarah in Tolbi, her third fight (stage 2, level 21): a battle Isaac can
 /// pick or leave. A defeat comes back here and she waits.
+/* Independent discoveries must remain reportable after the list closes. */
+static void Tolbi_SarahMogallReports(void) {
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRecordSarahReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardMogallRescueSarahIsaac);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRescueSarahReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
+  }
+}
+
 static void Tolbi_TalkToSarah(void) {
   Event_Start();
   Tolbi_SarahRouteRelay();
   Tolbi_SarahUpperTrace();
+  Tolbi_SarahMogallReports();
   if (Tolbi_SarahListFollowup()) {
     Event_End();
     return;
@@ -1033,6 +1040,8 @@ struct SceneEntrance gTolbiEntrances[] = {
     {TOLBI_FROM_TOLBI_SPRING, CONDITION_ALWAYS, 304, 0, 304, FACING_SOUTH, 0,
      -1, -1, -1, -1, 0},
     {30, CONDITION_ALWAYS, 568, 0, 296, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {SARAH_RETURN_ENTRANCE, CONDITION_ALWAYS, 296, 0, 232, FACING_SOUTH, 0,
+     -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 

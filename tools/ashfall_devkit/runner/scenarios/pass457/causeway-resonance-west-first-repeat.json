@@ -1,0 +1,285 @@
+{
+  "name": "causeway-resonance-west-first-repeat",
+  "note": "Diagnostic entry. Both flags and crystal earned through ordinary input in reverse order. Native Save/Continue followed by repeated rest; no second crystal.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCauseway",
+    "entrance": 0,
+    "xz": [
+      120,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8f3",
+      "0x8f5",
+      "0x160"
+    ],
+    "clear": [
+      "0xb30",
+      "0xb31",
+      "0xb32"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "remember_items": [
+        "0xba"
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "flags": {
+          "0xb30": 0,
+          "0xb31": 0,
+          "0xb32": 0
+        },
+        "item_delta": {
+          "0xba": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        56,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        56,
+        200
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "flags": {
+          "0xb30": 1,
+          "0xb31": 0,
+          "0xb32": 0
+        },
+        "item_delta": {
+          "0xba": 0
+        }
+      }
+    },
+    {
+      "shot": "west-first"
+    },
+    {
+      "walk_to": [
+        56,
+        120
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        120,
+        120
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        184,
+        120
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        184,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "flags": {
+          "0xb30": 1,
+          "0xb31": 1,
+          "0xb32": 0
+        },
+        "item_delta": {
+          "0xba": 0
+        }
+      }
+    },
+    {
+      "shot": "east-second"
+    },
+    {
+      "walk_to": [
+        184,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        120,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        120,
+        248
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "walk_to": [
+        104,
+        248
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralCauseway"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "wait": 1.4
+    },
+    {
+      "shot": "convergence"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb32": 1
+        }
+      },
+      "press": "A",
+      "max": 8,
+      "wait": 0.8
+    },
+    {
+      "shot": "crystal-earned"
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "flags": {
+          "0xb30": 1,
+          "0xb31": 1,
+          "0xb32": 1
+        },
+        "item_delta": {
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb30",
+          "0xb31",
+          "0xb32"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "flags": {
+          "0xb30": 1,
+          "0xb31": 1,
+          "0xb32": 1
+        },
+        "item_delta": {
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "shot": "continue-circuit"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCauseway",
+        "flags": {
+          "0xb30": 1,
+          "0xb31": 1,
+          "0xb32": 1
+        },
+        "item_delta": {
+          "0xba": 1
+        }
+      }
+    },
+    {
+      "shot": "repeat-no-second-crystal"
+    }
+  ]
+}

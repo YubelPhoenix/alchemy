@@ -71,12 +71,33 @@ class DialogueAdvance(unittest.TestCase):
         r.step(0, {'free': True, 'max': 2, 'hold': 0.35, 'wait': 1.2})
         self.assertEqual(inputs, [('A', 1.2, 0.35)] * 2)
         self.assertEqual(r.rep['steps'][0]['presses'], 2)
+    def test_opt_in_menu_guard_preserves_native_failure_without_pressing_a(self):
+        from types import SimpleNamespace
+        r = object.__new__(Run); r.rep = {'steps': []}; inputs = []
+        r.dialogue_open = lambda: True
+        r.flag = lambda n: 1 if n == 0x106 else 0
+        r.snap = lambda ids: {'flags': {'0x106': 1}, 'frame': 42}
+        r.shot = lambda name: name + '.png'
+        r.s = SimpleNamespace(press=lambda *a, **k: inputs.append(a))
+        with self.assertRaisesRegex(Fail, 'field menu opened instead of expected dialogue'):
+            r.step(0, {'free': True, 'reject_menu': True})
+        self.assertEqual(inputs, [])
+        self.assertEqual(r.rep['steps'][0]['state']['flags'], {'0x106': 1})
+        self.assertFalse(r.rep['steps'][0]['ok'])
     def test_open_window_still_fails_after_limit(self):
         from types import SimpleNamespace
         r = object.__new__(Run); r.rep = {'steps': []}; r.dialogue_open = lambda: True
         r.s = SimpleNamespace(press=lambda *a, **k: None)
+        r.snap = lambda: {'frame': 42, 'scene': 147}
+        r.dlg_raw = {'event_flag': 1}
+        r.shot = lambda name: name + '.png'
         with self.assertRaisesRegex(Fail, 'dialogue still open'):
             r.step(0, {'free': True, 'max': 1})
+        evidence = r.rep['steps'][-1]
+        self.assertFalse(evidence['ok'])
+        self.assertEqual(evidence['state']['frame'], 42)
+        self.assertEqual(evidence['dialogue_raw'], {'event_flag': 1})
+        self.assertEqual(evidence['file'], 'FAIL-0.png')
 
 class RockStateCondition(unittest.TestCase):
     def test_exact_native_rock_state(self):

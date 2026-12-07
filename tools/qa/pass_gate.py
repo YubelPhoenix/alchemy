@@ -459,7 +459,7 @@ def cmd_pre(args):
     blocked = [i for i, v in tiers(data).items() if v == 'block']
     ranked = mt.roadmap(data)
     sel = [r for r in ranked if r['id'] in blocked] or ranked
-    n = data['checkpoint'] + 1
+    n = data.get('open_pass', data['checkpoint'] + 1)
     sections = [
         ('Workspace', [f'- branch `{ws["branch"]}`, HEAD `{ws["head"]}`, tree `{ws["tree"]}`, clean: {not ws["dirty"]}']),
         ('Static guards', [f'- {g["guard"]}: {"ok" if g["ok"] else "FAILED"} ({g["tail"][0][:120]})' for g in guards]),
@@ -479,6 +479,9 @@ def cmd_post(args):
     ws = workspace()
     data = load(TRACKER)
     n = data['checkpoint']
+    if 'open_pass' in data:
+        print(f'Cannot close pass gate: development pass {data["open_pass"]} is still open; official checkpoint {n}')
+        return 1
     base = args.base or mt.default_rev()
     base_data = load(TRACKER, base)
     errors, reviews = [], []

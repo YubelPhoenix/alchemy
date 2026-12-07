@@ -2,8 +2,8 @@
   "id": "rift",
   "name": "Umbral Rift",
   "group": "Dungeons",
-  "tracker_known": "Established multiple rooms and protected Heart/??? scenes; Pass384: new callback only for actual affirmative Venus disclosure. No other changes to rooms, anchor or optional ritual. Host branch verified.",
-  "tracker_next": "Full native route, anchor and optional ritual, no premature resolution; Verify native callback and full Rift route, anchor and optional ritual, no premature resolution.",
+  "tracker_known": "Established multiple rooms and protected Heart/??? scenes; Pass384: new callback only for actual affirmative Venus disclosure. No other changes to rooms, anchor or optional ritual. Host branch verified.; Pass457 Ritual Room: native Venus Lighthouse floor seal and Fountain Hall masonry at 27 visual positions; pentagram, exit, reward marker, all 16384 collision/shape cells and existing tile indices preserved. Wraith accepted formation 390 now clears stale sequence result before pending; rejected requests retain previous state. Exact final diagnostic report 470 confirms four-member entry, one 9000 HP enemy and fresh result; no victory, defeat or Mystery Blade reward acceptance. Earlier failed assertion and interrupted attempts retained. 28 focused tests passed, four deselected; 7898 static story contracts, narrative gate zero new proven findings.; Pass457 Beacon lower relic court: native Venus seal and Fountain gallery masonry; 20 positions, 40 changed packed art words, 10 appended metatiles; 16,384 packed behavior, shape and event-bit samples identical. Native lower court and west gallery traversal plus Causeway roundtrip (reports 529–530); not a complete convergence redesign.",
+  "tracker_next": "Complete Wraith actual victory and defeat, earned Mystery Blade and save/reload; native full room traversal and remaining convergence architecture. Rotate to existing character arcs and maritime blockers, maintaining campaign work and author-approved scope.",
   "purpose": "Established optional ritual/anchor and protected Heart/??? narrative.",
   "player_objective": "Explore existing rooms and investigate anchors/ritual; complete route pending.",
   "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
@@ -17,7 +17,7 @@
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
   "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
   "persistence": "Pass449 two old-layout saves were stuck; one-time migration flag 0xb29 relocates to valid entrance while preserving discoveries; native new-layout save reload exact position passed. Full natural campaign save compatibility remains open. Pass450 lower circuit native save/reload passes; old Maze cartridge compatibility not tested.",
-  "architecture_review": "Pass448: all eight active source maps rendered; Maze and Throne long narrow circulation, Causeway and Beacon narrow linear approaches, Memory and Ritual preserve narrative landmarks. Separate five-chamber Crossbone prototype (38x34); 535 reachable cells in static model, no walkable cells outside floor plan; not integrated or native tested. Existing map source unchanged. Pass449 isolated installed 38x34 candidate with five connected areas, unchanged scene IDs/exit triggers; native tests passed. Flat repetitive appearance remains a candidate only. Pass450 Maze candidate: two chambers and north bypass, 223 original traversable cells preserved, 392 total connected in static model. Five doorways retained; unwanted Harmel transition persists on continuous north traversal. Pass454 correction: exact linked scene 510 is battle, not Harmel (209). Encounter formation 337 is native to Maze. Original failure retained; no geometry changed. Pass455: map191 local composite with Kalay facade/paving and Tolbi timber/mooring/cargo, 159 revised cells; all collision and trigger bits preserved. Imported roof moved to opaque layer after native blend mismatch.",
+  "architecture_review": "Pass448: all eight active source maps rendered; Maze and Throne long narrow circulation, Causeway and Beacon narrow linear approaches, Memory and Ritual preserve narrative landmarks. Separate five-chamber Crossbone prototype (38x34); 535 reachable cells in static model, no walkable cells outside floor plan; not integrated or native tested. Existing map source unchanged. Pass449 isolated installed 38x34 candidate with five connected areas, unchanged scene IDs/exit triggers; native tests passed. Flat repetitive appearance remains a candidate only. Pass450 Maze candidate: two chambers and north bypass, 223 original traversable cells preserved, 392 total connected in static model. Five doorways retained; unwanted Harmel transition persists on continuous north traversal. Pass454 correction: exact linked scene 510 is battle, not Harmel (209). Encounter formation 337 is native to Maze. Original failure retained; no geometry changed. Pass455: map191 local composite with Kalay facade/paving and Tolbi timber/mooring/cargo, 159 revised cells; all collision and trigger bits preserved. Imported roof moved to opaque layer after native blend mismatch. Pass457 Causeway: 11 additional walkable floor cells form east and west loops around submerged ruin pools; central corridor, exits, original trigger words and remaining void preserved. Reused native art. Not a complete Rift redesign. Pass457 throne: Throne side galleries redesigned across 130 layout cells; 58 of those receive Altin and Maze fragment art edits. Diagnostic both wings, Save/Continue and central approach passed. Pass457 Memory Room: removed 20 oversized decorative void overlay cells to expose the recognizable staircase and furniture. All 16,384 packed grid cells preserve collision, shape and high bits. Map Factory preview and static map quality pass. Native Maze→Memory→Maze and Memory→Fountain shortcut diagnostics passed on exact ROM fddf6a0174; no complete architecture or natural acceptance. Pass457 Ritual Room: native Venus Lighthouse floor seal and Fountain Hall masonry at 27 visual positions; pentagram, exit, reward marker, all 16384 collision/shape cells and existing tile indices preserved. Wraith accepted formation 390 now clears stale sequence result before pending; rejected requests retain previous state. Exact final diagnostic report 470 confirms four-member entry, one 9000 HP enemy and fresh result; no victory, defeat or Mystery Blade reward acceptance. Earlier failed assertion and interrupted attempts retained. 28 focused tests passed, four deselected; 7898 static story contracts, narrative gate zero new proven findings.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -102,6 +102,60 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "final-v5: eight map reports; both traces, exits, save/reload, blocked facade/mooring, 19 Harmel waypoints."
+    },
+    {
+      "test": "Pass457 previously-read trace with one and both trace flags; no mutation on repeat",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Gate-Rift candidate native/gate-rift-recall-*/report.json, exact reconciled ROM 5db2f2bc133234457acbaec1a4813421c4710a89df407998e9f6c58317a45e8b. Diagnostic seeded states only."
+    },
+    {
+      "test": "Pass457 Causeway twin loops, blocked pools/void, Beacon and Fountain return; west loop native save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "causeway-road-build-roundtrip/report.json (34 steps); causeway-road-build-save/report.json (19 steps), ROM a580078452cd6581c7ad4d4ffec6a6b455e23f1850d5ad07094c91d3c7342cb6; seeded encounter suppression and prior dialogue; not natural campaign."
+    },
+    {
+      "test": "Pass457 initial Causeway twin-loop exit attempt",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "causeway-twin-loops-roundtrip/report.json; walking/collision passed, exit target insufficient; retained."
+    },
+    {
+      "test": "Throne side galleries redesigned across 130 layout cells; 58 of those receive Altin and Maze fragment art edits. Diagnostic both wings, Save/Continue and central approach passed.",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Throne Recovery: throne-evidence/rift-throne-gallery-traversal/report.json; intermediate historical ROM, not natural or release acceptance."
+    },
+    {
+      "test": "Pass457 Stale pending throne return clears pending without beating pair or sealing anchor; ordinary movement returns",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Rift-Imil supplement: native-evidence/native-throne-stale/report.json; exact ROM 63dc0103fd04c071f94d5f5d2a8221c8c421ba8519529e7b1a5bb4fefb3c2142; not natural acceptance."
+    },
+    {
+      "test": "Pass457 Memory Room Maze round trip and staircase shortcut",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Memory-Vault supplement native-memory-doors/report.json and native-memory-shortcut/report.json; exact ROM fddf6a0174"
+    },
+    {
+      "test": "Pass457 Ritual Wraith fresh result and actual formation entry",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Indexed report 470; exact ROM 6529b240dcba45d2c95cedd48d4086ee0ac9cfb4e287bb0d059782e07fd82168; not natural arrival or battle outcome."
+    },
+    {
+      "test": "Pass457 Wraith actual victory, defeat, Mystery Blade and Continue",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "Outcome run interrupted; no acceptance."
+    },
+    {
+      "test": "Pass457 Beacon lower relic court: native Venus seal and Fountain gallery masonry; 20 positions, 40 changed packed art words, 10 appended metatiles; 16,384 packed behavior, shape and event-bit samples identical. Native lower court and west gallery traversal plus Causeway roundtrip (reports 529–530); not a complete convergence redesign.",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Beacon-Court checkpoint indexed reports; diagnostic fixture only."
     }
   ],
   "visual_findings": [

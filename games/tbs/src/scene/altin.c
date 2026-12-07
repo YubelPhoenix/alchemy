@@ -533,6 +533,20 @@ static void Altin_AskAboutHydros(void) {
 /// their water cannot be drunk, and the first time the camera pans to the water
 /// beast spitting at the houses. Once the statues are gone, she asks for help
 /// rebuilding.
+static void Altin_TalkToWaterLuckWoman(void) {
+  Event_Start();
+  Event_SetMessageId(MsgAltinThankGoodnessTheVillageIsFree);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_WATER_LUCK, 0);
+  if (GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) {
+    Event_SetMessageId(MsgWeyardAltinAqueductRestored);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_WATER_LUCK, 0);
+  } else if (GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED)) {
+    Event_SetMessageId(MsgWeyardAltinAqueductRoute);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_WATER_LUCK, 0);
+  }
+  Event_End();
+}
+
 static void Altin_TalkToThirstyOldWoman(void) {
 
   struct Actor *beast;
@@ -1639,7 +1653,7 @@ struct Trigger gAltin_Triggers[] = {
     {TRIGGER_TALK, ACTOR_OLD_MAN_DESTROY_MONSTERS, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinIfWeCouldJustDestroyThe)},
     {TRIGGER_TALK, ACTOR_OLD_MAN_DESTROY_MONSTERS, CONDITION_ALWAYS, MSGNO(MsgAltinTheWaterDrainedOutOfThe)},
     {TRIGGER_TALK, ACTOR_WOMAN_WATER_LUCK, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinAltinAlwaysUsedToRunShort)},
-    {TRIGGER_TALK, ACTOR_WOMAN_WATER_LUCK, CONDITION_ALWAYS, MSGNO(MsgAltinThankGoodnessTheVillageIsFree)},
+    {TRIGGER_TALK, ACTOR_WOMAN_WATER_LUCK, CONDITION_ALWAYS, EVENT(Altin_TalkToWaterLuckWoman)},
     {TRIGGER_TALK, ACTOR_THIRSTY_OLD_WOMAN, CONDITION_ALWAYS, EVENT(Altin_TalkToThirstyOldWoman)},
     {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, FLAG_HYDROS_STATUES_DEFEATED, MSGNO(MsgAltinTheWatersAroundHereHaveSubsided)},
     {TRIGGER_TALK, ACTOR_MAN_WATERS_SUBSIDED, IF_FLAG_SET(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES), EVENT(Altin_ReplaceMedicine)},

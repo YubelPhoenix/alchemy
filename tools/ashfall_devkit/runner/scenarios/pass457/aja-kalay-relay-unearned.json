@@ -1,0 +1,80 @@
+{
+  "name": "aja-kalay-relay-unearned",
+  "note": "Both account and Suhalla relay intentionally seeded; visual dialogue capture, not natural arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 9,
+    "xz": [
+      199,
+      257
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa36",
+      "0xa37",
+      "0xa38",
+      "0xa70"
+    ],
+    "clear": [
+      "0x950",
+      "0xb2f"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "actor_xz": {
+          "18": [
+            199,
+            233
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 18
+      }
+    },
+    {
+      "shot": "talk-first"
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 16,
+      "wait": 1,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "flags": {
+          "0xa38": 1,
+          "0xb2f": 0
+        }
+      }
+    }
+  ]
+}

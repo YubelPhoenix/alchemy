@@ -363,8 +363,11 @@ def check_optional_battles() -> None:
                 f"{boss}: dedicated battle return and Sanctum defeat")
         require(f"ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, {encounter}" in talk, f"{boss}: encounter slot changed")
         victory = ("gSaveBlock.sequenceResult == 1" in entry and
-                   "!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in entry) if boss == "HEART" else (
-                   "gSaveBlock.sequenceResult > 0" in entry and "gSaveBlock.sequenceResult != 999" in entry)
+                   "!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in entry)
+        if boss == "KEGARE":
+            require("gFieldWork->encounter != FORMATION_KEGARE_CAMPAIGN" in talk
+                    and talk.index("Field_RequestBattleFromEncounterTable") < talk.index("GameFlag_Set(FLAG_DARK_KEGARE_PENDING)"),
+                    "KEGARE: exact campaign formation before pending state")
         require(f"gSaveBlock.entrance == {entrance}" in entry and victory,
                 f"{boss}: only actual victory at the correct return point")
         require(f"GameFlag_Clear(FLAG_DARK_{boss}_FOUGHT)" in entry and "FLAG_COLOSSO_OVER" in entry,
@@ -400,7 +403,8 @@ def check_mystery_rescue_encounter() -> None:
             "ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 6" in approach,
             "Mystery must remain an optional post-Colosso exterior encounter with A-button fallback")
     require("gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE" in setup and
-            "gSaveBlock.sequenceResult > 0" in setup and "gSaveBlock.sequenceResult != 999" in setup,
+            "gSaveBlock.sequenceResult == 1" in setup and
+            "!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in setup,
             "Only a genuine win at the dedicated exterior return may play the aftermath")
     require("GameFlag_Get(FLAG_COLOSSO_OVER) == 0" in approach and
             "GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0" in approach,
@@ -463,7 +467,8 @@ def check_mystery_rescue_encounter() -> None:
     require("Event_SetMessageId(MsgDarkMysteryMiaAfter)" in aftermath,
             "Mia's thirty-year foreshadowing is missing")
     require("Event_SetDefeatDestination(-1, -1);" in approach
-            and "gSaveBlock.sequenceResult <= 0" in aftermath and "gSaveBlock.sequenceResult == 999" in aftermath,
+            and "gSaveBlock.sequenceResult != 1" in aftermath and
+            "GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in aftermath,
             "Solo duel must retain the safe defeat/restart flow")
     sequence = read("games/tbs/src/overworld/overworld/sequence_manager.c")
     defeat = sequence.split("void Scene_ReturnFromSequence(s32 result)", 1)[1]
@@ -476,6 +481,12 @@ def check_mystery_rescue_encounter() -> None:
     require(defeat.index("Party_AddMember(MIA);")
             < defeat.index("if (result == -1) {"),
             "Restore all companions before loading either destination scene")
+
+    require("if (result != 1)" in defeat and
+            approach.index("gFieldWork->encounter != FORMATION_MYSTERY_CAMPAIGN")
+            < approach.index("gSaveBlock.sequenceResult = 0;")
+            < approach.index("Party_RemoveMember(GARET)"),
+            "Mystery must reset stale results only after confirming the duel and release non-victory pending state")
 
     # Author-locked Mystery exchange: pin both original Git blobs from a88d3ad.
     # Editing the reference and the live table together must not bypass this guard.

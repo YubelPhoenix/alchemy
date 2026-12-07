@@ -2,8 +2,8 @@
   "id": "ossuary",
   "name": "Ossuary",
   "group": "Dungeons",
-  "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.; Pass387: optional two-tomb Reveal/copy/register puzzle and Blackmere evidence report implemented; all four native diagnostics passed. Formation 405 battle with strong diagnostic party completed via ROM-bound checkpoint segments; exact result 3, vault entrance 2, one Spirit Armlet and repeat without duplication verified.; Pass444 continuous two-mark comparison and persistence passed (diagnostic, not natural).",
-  "tracker_next": "Natural archive-to-Ossuary-to-Blackmere route, save/reload, realistic party balance, memorial/full inventory cases, architecture and full native collision.",
+  "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.; Pass387: optional two-tomb Reveal/copy/register puzzle and Blackmere evidence report implemented; all four native diagnostics passed. Formation 405 battle with strong diagnostic party completed via ROM-bound checkpoint segments; exact result 3, vault entrance 2, one Spirit Armlet and repeat without duplication verified.; Pass444 continuous two-mark comparison and persistence passed (diagnostic, not natural).; Pass457: repeat register recalls compared marks and Blackmere witness remembers delivered evidence. Native diagnostic positive, negative and save/Continue checks passed; reward isolated regression unchanged.; Pass457: After separate Mournhollow clerk comparison and Ossuary impression report, return to clerk for joint review (0xb3e). The records establish two distinct wrongs, not that the same people suffered both; no identification or death inferred. Family talk and Mind Read use the earned review. Workshop preserves the original Smoke Bomb and offers one Hard Nut (0xc2), separately gated by 0xb3f; full bag leaves reward available. Exact final-build connected report-to-clerk-to-workshop native sequence and Save/Continue passed; diagnostic prior records seeded. Isolated negative and full-bag controls passed. Pass457: continuous lower processional aisle joins both Ossuary tomb courts, 40 layer edits using existing native pavement art, all 16,384 raw behavior/shape samples preserved. Both inscriptions, Reveal impressions, copying, reciprocal Gallery-to-Vault transition, mapped vault detour, comparison and native Save/Continue passed on final build (81 steps, diagnostic world access). Prior direct walk failed on unchanged vault wall; retained.",
+  "tracker_next": "Natural archive unlock, guardian and memorial reward balance, remaining architecture, collision, dedicated song and connected world-to-Blackmere return.",
   "purpose": "Burial chambers linked to the forgotten gaol.",
   "player_objective": "Investigate inscriptions/register, defeat guardian and recover the Spirit Armlet.",
   "why_the_party_visits": "The Forgotten Gaol archive identifies an unnamed burial site, supporting Blackmere’s civic account investigation.",
@@ -15,9 +15,9 @@
   "encounters": "Formation 405 Ossuary Guardian; three enemies. Decline permitted, exact count victory required; no battle-stat edits.",
   "rewards": "Optional Water of Life from memorial with consent; Spirit Armlet after guardian victory, separate persistent flag and retry on full inventory.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
-  "narrative_connections": "Unrecorded names and checkpoint restrictions in Blackmere/Gaol investigation; do not identify families or invent identities. Distinct family marks, no identification of missing families.",
+  "narrative_connections": "Unrecorded names and checkpoint restrictions in Blackmere/Gaol investigation; do not identify families or invent identities. Distinct family marks, no identification of missing families. Shared family marks feed the joint review only with a separately compared Mournhollow account.",
   "persistence": "OPEN: isolated reward evidence and earlier Claude victory; complete archive-to-visit-to-battle-to-report, save/reload pending. Pass387 reward flags and inventory verified in current session; save/reload remains open.",
-  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review; Pass457: continuous lower processional aisle joins both Ossuary tomb courts, 40 layer edits using existing native pavement art, all 16,384 raw behavior/shape samples preserved. Both inscriptions, Reveal impressions, copying, reciprocal Gallery-to-Vault transition, mapped vault detour, comparison and native Save/Continue passed on final build (81 steps, diagnostic world access). Prior direct walk failed on unchanged vault wall; retained.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -90,6 +90,30 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "ossuary-continuous/report.json; 76 steps, clear initial impression and inscription flags, native controller input, comparison retained; diagnostic archive enable seeded. No guardian or reward acceptance."
+    },
+    {
+      "test": "Pass457 register comparison earned through examination and repeat; uncompared control",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-earned-register-recall and ossuary-uncompared-register-control; ROM 5c728514f1231d4b"
+    },
+    {
+      "test": "Pass457 Blackmere earned evidence report, Mind Read and native save/Continue, unreported control",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-earned-impressions-thought, blackmere-impressions-save-continue, blackmere-impressions-thought-unreported; ROM 5c728514f1231d4b"
+    },
+    {
+      "test": "Pass457 guardian reward isolated after diagnostic victory, duplicate prevention",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-round-guardian-reward; ROM 5c728514f1231d4b; no actual battle in this run"
+    },
+    {
+      "test": "Pass457 complete Gallery/Vault investigation and native Continue across processional aisle",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "round621/ossuary-continuous-court-route-final/report.json"
     }
   ],
   "visual_findings": [

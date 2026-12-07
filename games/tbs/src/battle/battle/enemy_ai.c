@@ -249,10 +249,12 @@ select_again:
         abilityId = item->abilityId;
         request->command = COMMAND_ITEM;
         flags = itemAction->flags;
-        // Vault's bandit and thieves carry ordinary player-usable items.
-        // Their formula has use-location bits too; read the actual formula
-        // without changing the historical item policy for other enemies.
-        if ((unit->id == ENEMY_BANDIT || unit->id == ENEMY_THIEF) &&
+        // The Vault thieves and Sarah carry ordinary player-usable items.
+        // Their formula has use-location bits too. Sarah's Potion in
+        // particular is usable in the field AND in battle; classify its
+        // healing formula without changing other enemies' item policies.
+        if ((unit->id == ENEMY_BANDIT || unit->id == ENEMY_THIEF ||
+             unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH) &&
             (flags & ABILITY_USABLE_IN_BATTLE))
           flags &= ABILITY_FORMULA_MASK;
         request->parameter = 0;

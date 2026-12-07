@@ -1,0 +1,207 @@
+{
+  "name": "storm-rescue-west-waterfall-route",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x837": 1,
+          "0x838": 1,
+          "0x83a": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        88,
+        552
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        88,
+        584
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        104,
+        584
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        104,
+        712
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        88,
+        712
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        88,
+        744
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        72,
+        744
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        72,
+        760
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        40,
+        760
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        40,
+        776
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        72,
+        776
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        72,
+        1000
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        88,
+        1000
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        88,
+        1048
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        1048
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        1064
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        152,
+        1064
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x83a": 1
+        }
+      }
+    },
+    {
+      "shot": "felix-rescue"
+    },
+    {
+      "native_save": true
+    }
+  ]
+}

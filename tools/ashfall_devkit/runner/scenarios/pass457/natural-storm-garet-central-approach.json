@@ -1,0 +1,167 @@
+{
+  "name": "natural-storm-garet-central-approach",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x21": 1,
+          "0x834": 1,
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0,
+          "0x87b": 1
+        }
+      }
+    },
+    {
+      "shot": "resume-south-path"
+    },
+    {
+      "walk_to": [
+        376,
+        905
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "return-to-house-level"
+    },
+    {
+      "walk_to": [
+        296,
+        905
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "house-west"
+    },
+    {
+      "walk_to": [
+        296,
+        824
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "central-path"
+    },
+    {
+      "walk_to": [
+        296,
+        744
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "central-slope-foot"
+    },
+    {
+      "walk_to": [
+        280,
+        744
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "central-ledge"
+    },
+    {
+      "walk_to": [
+        280,
+        648
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "below-garet"
+    },
+    {
+      "walk_to": [
+        312,
+        648
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "garet-west-approach"
+    },
+    {
+      "walk_to": [
+        328,
+        632
+      ],
+      "tol": 7,
+      "budget": 35,
+      "expect_scene": "SceneId_ValeStormyNight"
+    },
+    {
+      "shot": "hear-garet"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x87b",
+          "0x834",
+          "0x836",
+          "0x837"
+        ]
+      }
+    }
+  ],
+  "note": "Natural cartridge approach via the lower central ledge; no state patches."
+}

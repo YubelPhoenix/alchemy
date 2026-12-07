@@ -58,13 +58,13 @@ for(int id=8;id<183;id++)for(secured=0;secured<2;secured++){
         a=s.index('        flags = itemAction->flags;')
         b=s.index('        request->parameter = 0;',a)
         run_c('''#include <assert.h>
-enum {ENEMY_BANDIT=29, ENEMY_THIEF=30, ABILITY_USABLE_IN_BATTLE=128, ABILITY_FORMULA_MASK=15};
+enum {ENEMY_BANDIT=29, ENEMY_THIEF=30, ENEMY_ID_FIRST=8, ENEMY_ROW_SARAH=135, ABILITY_USABLE_IN_BATTLE=128, ABILITY_FORMULA_MASK=15};
 static struct{int flags;} item,*itemAction=&item;
 static struct{int id;} u,*unit=&u;
 static int formula(int id,int f){int flags;unit->id=id;itemAction->flags=f;
 '''+s[a:b]+'''return flags;}
-int main(void){for(int id=8;id<183;id++){for(int f=0;f<256;f++){
- assert(formula(id,f)==(((id==29||id==30)&&(f&128))?(f&15):f));}}return 0;}
+int main(void){for(int id=0;id<311;id++){for(int f=0;f<256;f++){
+ assert(formula(id,f)==(((id==29||id==30||id==143)&&(f&128))?(f&15):f));}}return 0;}
 ''')
     def test_crate_and_formation_scope(self):
         s=(ROOT/'games/tbs/src/scene/log_rooms_a.c').read_text()

@@ -10,7 +10,7 @@ class ManifestContinuity(unittest.TestCase):
             s=(scene/file).read_text();i=s.index(begin);return s[i:s.index(end,i)]
         dock=extract('kalay_tolbi_docks.c','  // The missing passenger was accounted','  Event_End();')
         sarah=extract('tolbi.c','static s32 Tolbi_SarahListFollowup(void) {','// Deliver the public route warning')
-        survey=extract('survey_cavern.c','static void SurveyAncient_ReadWarning(void) {','static const struct ActorTemplate sSurveyAncientActors[]')
+        survey=extract('survey_cavern.c','static void SurveyAncient_ReadWarning(void) {','/* Optional east alcove: the survey team')
         body='static void arrival(void){\n'+dock+'}\n'+sarah+survey
         header=(ROOT/'games/tbs/include/flags.h').read_text()
         defs='\n'.join(re.search(r'^#define '+name+r' 0x[0-9a-f]+\b',header,re.M).group() for name in sorted(set(re.findall(r'FLAG_\w+',body)) | {'FLAG_SURVEY_GOLEM_PENDING'}))

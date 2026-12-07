@@ -1,0 +1,71 @@
+{
+  "name": "xian-hsu-assisted",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LacquerRoomsB",
+    "entrance": 8,
+    "xz": [
+      224,
+      728
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x895"
+    ],
+    "clear": [
+      "0x8b3"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x8b3": 0
+        }
+      }
+    },
+    {
+      "shot": "thought-page-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 2
+    },
+    {
+      "shot": "thought-page-2"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LacquerRoomsB",
+        "dialogue": "closed",
+        "flags": {
+          "0x8b3": 0
+        }
+      }
+    }
+  ]
+}

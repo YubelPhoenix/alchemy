@@ -1,0 +1,228 @@
+{
+  "name": "Pass457 Port Veylan secondary loading berth and native animation",
+  "requires_symbols": [
+    "SceneId_NorthroadPortVeylan"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      152,
+      424
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "arrival"
+    },
+    {
+      "walk_to": [
+        152,
+        344
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        280,
+        344
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        336,
+        344
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        376,
+        344
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        392,
+        360
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        456,
+        360
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "shot": "freight-pier"
+    },
+    {
+      "walk_to": [
+        456,
+        232
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        488,
+        232
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        488,
+        216
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        520,
+        216
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        520,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        536,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "shot": "secondary-berth-a"
+    },
+    {
+      "wait": 0.35
+    },
+    {
+      "shot": "secondary-berth-b"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.75,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "outside": [
+          544,
+          110,
+          575,
+          156
+        ]
+      }
+    },
+    {
+      "shot": "east-water-stop"
+    },
+    {
+      "walk_to": [
+        520,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        520,
+        216
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        488,
+        216
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        488,
+        232
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        456,
+        232
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        456,
+        360
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        392,
+        360
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "shot": "returned-to-land"
+    }
+  ]
+}

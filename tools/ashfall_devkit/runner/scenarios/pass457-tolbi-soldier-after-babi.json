@@ -1,0 +1,63 @@
+{
+  "name": "Pass457 Tolbi soldier-after-babi",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_StuccoRoomsC",
+    "entrance": 10,
+    "xz": [
+      184,
+      164
+    ],
+    "flags": [
+      "0x89f",
+      "0x8e2",
+      "0x962"
+    ],
+    "clear": [
+      "0xa5c",
+      "0x950"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_StuccoRoomsC",
+        "actor_xz": {
+          "17": [
+            184,
+            152
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.35
+    },
+    {
+      "press": "L",
+      "hold": 0.18,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "revised-dialogue"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

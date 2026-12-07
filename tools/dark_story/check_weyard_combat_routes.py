@@ -48,7 +48,7 @@ assert field(formations[393],'memberIds')==['ENEMY_ROW_HEART_CAMPAIGN']
 assert field(formations[389],'memberIds')==['152','165']
 assert field(zones[109],'enemies')==['392']
 assert scalar(enemies[168],'hp')>0
-routes=[('Sarah','kalay.c',105,1,383,[135]),('Kegare (Lalivero campaign)','lalivero.c',105,2,394,[170]),('Heart (Suhalla campaign)','suhalla_desert.c',105,3,393,[169]),('Ash Jenna (Vale)','vale.c',105,4,386,[92]),('Ash Jenna (Suhalla Gate)','suhalla_gate.c',105,5,387,[0]),('???','babi_lighthouse.c',105,6,395,[171]),('??? and ??? Heart','umbral_rift.c',105,7,389,[152,165]),('Aja','alderwatch_events.inc',109,0,392,[168]),('Ash Jenna hirelings','bilibin.c',111,0,397,[111,112])]
+routes=[('Sarah','kalay.c',105,1,383,[135]),('Kegare (Lalivero campaign)','lalivero.c',105,2,394,[170]),('Heart (Suhalla campaign)','suhalla_desert.c',105,3,393,[169]),('Ash Jenna (Vale)','vale.c',105,4,386,[92]),('Ash Jenna (Suhalla Gate)','suhalla_gate.c',105,5,387,[0]),('???','venus_lighthouse.c',105,6,395,[171]),('??? and ??? Heart','umbral_rift.c',105,7,389,[152,165]),('Aja','alderwatch_events.inc',109,0,392,[168]),('Ash Jenna hirelings','bilibin.c',111,0,397,[111,112])]
 # Golem exists in native tables but is NOT a linked playable encounter.
 assert field(zones[110],'enemies')==['FORMATION_SURVEY_GOLEM']
 assert field(formations[396],'memberIds')==['ENEMY_ROW_SURVEY_GOLEM']
@@ -58,11 +58,12 @@ for label,scene,z,slot,formation,rows in routes:
     members=[number(x) for x in field(formations[formation],'memberIds')]
     assert rows==members, (label,rows,members)
     enum={109:'ENCOUNTER_ZONE_ALDERWATCH_AJA',111:'ENCOUNTER_ZONE_ASH_BARRICADE_AMBUSH',105:'ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI'}[z]
-    assert re.search(r'Field_RequestBattleFromEncounterTable\(\s*'+enum+r'\s*,\s*'+str(slot)+r'\s*\)',read('src/scene/'+scene)),scene
+    assert re.search(r'Field_RequestBattleFromEncounterTable\(\s*'+enum+r'\s*,\s*'+str(slot)+r'\s*\)',(read('include/sarah_fight.h') if label=='Sarah' else read('src/scene/'+scene))),scene
     report.append(dict(name=label,source=scene,zone=z,slot=slot,formation=formation,enemies=[dict(row=r,**{k:scalar(enemies[r],k) for k in ('level','hp','atk','def','agi','turns')}) for r in rows]))
-for stage,scene in [(0,'vault'),(2,'tolbi'),(3,'lalivero')]:
+for stage,scene in [(0,'vault'),(1,'kalay'),(2,'tolbi'),(3,'lalivero')]:
     assert re.search(r'SARAH_START_BATTLE\('+str(stage)+r'\s*,',read('src/scene/'+scene+'.c'))
-assert re.search(r'FLAG_DARK_SARAH_STAGE_BIT0\);\s*GameFlag_Clear\(FLAG_DARK_SARAH_STAGE_BIT1\)',read('src/scene/kalay.c'))
+assert 'SARAH_FORMATION 383' in read('include/sarah_fight.h')
+assert field(formations[383],'memberIds')==['135']
 stages=array('include/sarah_stage.h','gSarahStages')
 assert len(stages)==4
 stats=[]

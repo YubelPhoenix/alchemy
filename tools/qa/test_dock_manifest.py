@@ -37,7 +37,7 @@ for(int left=0;left<2;left++)for(int bought=0;bought<2;bought++)for(int handed=0
   assert(KalayTolbiDocks_ManifestReady()==!required);
   if(open&&!bought){flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=1;assert(!KalayTolbiDocks_ManifestReady());assert(last==MsgWeyardDockManifestRequest);flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=0;}
   if(mind){KalayTolbiDocks_ManifestWorkerMind();}else{KalayTolbiDocks_ManifestWorker();}assert(flags[FLAG_WEYARD_DOCK_MANIFEST_WORKER]==open&&!depth);
-  if(open)assert(last==(mind?MsgWeyardDockManifestWorkerMind:MsgWeyardDockManifestWorkerConfirm));
+  if(open)assert(last==(mind?MsgWeyardDockManifestWorkerMind:MsgWeyardDockCargoReleaseWorker));
  }else{
   if(mind){KalayTolbiDocks_ManifestWorkerMind();}else{KalayTolbiDocks_ManifestWorker();}assert(flags[FLAG_WEYARD_DOCK_MANIFEST_WORKER]==open&&!depth);
   assert(KalayTolbiDocks_ManifestReady()==!required);
@@ -45,6 +45,12 @@ for(int left=0;left<2;left++)for(int bought=0;bought<2;bought++)for(int handed=0
   if(open&&!bought){flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=1;assert(!KalayTolbiDocks_ManifestReady());assert(last==MsgWeyardDockManifestReminder);flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=0;}
   KalayTolbiDocks_ManifestWitness();assert(!depth&&flags[FLAG_WEYARD_DOCK_MANIFEST_WITNESS]==open);
  }
+ int released=open&&witness_first&&!mind;
+ assert(flags[FLAG_WEYARD_DOCK_CARGO_RELEASE]==released);
+ assert(KalayTolbiDocks_ManifestReady()==(!required||released));
+ if(required&&!released)assert(last==MsgWeyardDockCargoReleaseRequest);
+ KalayTolbiDocks_ManifestWorker();
+ assert(flags[FLAG_WEYARD_DOCK_CARGO_RELEASE]==open);
  assert(KalayTolbiDocks_ManifestReady());
  /* Purchasing after discovery must preserve both clues and permit boarding. */
  if(open&&!bought){flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=1;assert(KalayTolbiDocks_ManifestRequired());assert(KalayTolbiDocks_ManifestReady());}

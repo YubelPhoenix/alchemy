@@ -41,6 +41,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential git curl patch rsync binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil
+      - name: Narrative continuity engine (mechanical regression gate; draft canon)
+        run: |
+          python3 tools/qa/narrative/engine.py report --out "$RUNNER_TEMP/narrative"
+          python3 tools/qa/narrative/engine.py check
+          cat "$RUNNER_TEMP/narrative/narrative.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate existing materialized content without generators
         run: |
           test -f tools/dark_story/effective_catalogue.json

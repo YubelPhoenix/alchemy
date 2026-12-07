@@ -160,6 +160,7 @@ enum { UMBRAL_BEACON_SIGHT_STEP = 0x20, UMBRAL_BEACON_STEP = 0x21 };
 /// opens on the seal), the Memory Room (the dark orb) and the Causeway (the
 /// light that restores the party).
 enum { ACTOR_RIFT_FEATURE = ACTOR_FIRST_PLACED };
+enum { UMBRAL_CAUSEWAY_WEST_STEP = 0x22, UMBRAL_CAUSEWAY_EAST_STEP = 0x23 };
 /// ??? and Heart where they are glimpsed: after the feature in the Fountain
 /// Hall and Memory Room, the only actors in the Twin Maze.
 enum { ACTOR_PAIR_MYSTERY = ACTOR_FIRST_PLACED + 1, ACTOR_PAIR_HEART };
@@ -396,6 +397,17 @@ static void UmbralRift_AtroposAftermath(void) {
 
 // Only the explicit battle destination with one defeated enemy counts as
 // victory. A flee result (999), stale save stamp or ordinary reentry does not.
+// Formation 389 contains exactly two opponents. A stale save, flee,
+// partial result or ordinary return must not open the anchor.
+static s32 UmbralRift_ThroneVictoryReturn(void) {
+  return UMBRAL_SCENE_IS(UmbralThrone) &&
+      gSaveBlock.entrance == UMBRAL_THRONE_FROM_RIFT_BATTLE &&
+      gSaveBlock.sequenceResult == 2 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      GameFlag_Get(FLAG_DARK_RIFT_FOUGHT) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
+}
+
 static s32 UmbralRift_KarisVictoryReturn(void) {
   return UMBRAL_SCENE_IS(UmbralRitual) &&
       gSaveBlock.entrance == UMBRAL_RITUAL_FROM_KARIS_BATTLE &&
@@ -463,9 +475,10 @@ s32 UmbralRift_Initialize(void) {
     Actor_ConfigureSpriteColor(ACTOR_RIFT_FEATURE, SPRITE_COLOR_BLACK);
   // On the dais they are black too, until the fight.
   if (UMBRAL_SCENE_IS(UmbralThrone) && GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0 &&
-      !(gSaveBlock.entrance == UMBRAL_THRONE_FROM_RIFT_BATTLE &&
-        GameFlag_Get(FLAG_DARK_RIFT_FOUGHT) != 0))
+      !UmbralRift_ThroneVictoryReturn()) {
+    GameFlag_Clear(FLAG_DARK_RIFT_FOUGHT);
     UmbralRift_PairDark();
+  }
   // Karis stands black in the Ritual Room's pentagram until beaten; back from
   // her fight (a win: a loss goes to the restart point), she fades.
   if (UMBRAL_SCENE_IS(UmbralRitual) &&
@@ -483,11 +496,7 @@ s32 UmbralRift_Initialize(void) {
   }
   // Back from the fight on the dais. A loss is handled by the restart point
   // (the fight flag is cleared there), so only a win returns here.
-  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralThrone &&
-      gSaveBlock.entrance == UMBRAL_THRONE_FROM_RIFT_BATTLE &&
-      GameFlag_Get(FLAG_DARK_RIFT_FOUGHT) != 0 &&
-      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0 &&
-      gSaveBlock.sequenceResult != -1)
+  if (UmbralRift_ThroneVictoryReturn())
     UmbralRift_Aftermath();
   return 0;
 }
@@ -622,6 +631,10 @@ static void UmbralRift_Aftermath(void) {
 
 /// ??? remains a silhouette, and Heart never reveals her scarred face.
 static void UmbralRift_TalkToMystery(void) {
+  s16 oldSpecial, oldMusic;
+  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
@@ -739,12 +752,22 @@ static void UmbralRift_TalkToMystery(void) {
   UmbralRift_Say(MsgDarkRiftPre090, ACTOR_PARTY_LEADER);
   UmbralRift_Say(MsgDarkRiftPre093, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre094, ACTOR_RIFT_HEART);
-  GameFlag_Set(FLAG_DARK_RIFT_FOUGHT);
-  Event_SetAfterBattleDestination((s32)&SceneId_UmbralThrone,
-                                  UMBRAL_THRONE_FROM_RIFT_BATTLE);
-  Event_SetDefeatDestination(-1, -1);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 7);
+  // Only a confirmed request may set the pending fight and reset its result.
+  if (gFieldWork->encounter == 389) {
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_DARK_RIFT_FOUGHT);
+    Event_SetAfterBattleDestination((s32)&SceneId_UmbralThrone,
+                                    UMBRAL_THRONE_FROM_RIFT_BATTLE);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
   Event_End();
 }
 
@@ -840,11 +863,11 @@ static struct ActorTemplate sUmbralFountainActorTemplates[] = {
 };
 
 static struct ActorTemplate sUmbralMazeActorTemplates[] = {
-    // ??? and Heart down the first corridor, watching, the first time.
+    // Stage the echoes on the west floor, away from the Crossbone arrival.
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_MAZE, MOVEMENT_TYPE_STAND,
-     PIXELS(360), 0, PIXELS(500), FACING_EAST, TALK_FACING_KEEP, 0},
+     PIXELS(296), 0, PIXELS(520), FACING_EAST, TALK_FACING_KEEP, 0},
     {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_PAIR_MAZE,
-     MOVEMENT_TYPE_STAND, PIXELS(340), 0, PIXELS(512), FACING_EAST,
+     MOVEMENT_TYPE_STAND, PIXELS(272), 0, PIXELS(520), FACING_EAST,
      TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
@@ -868,6 +891,16 @@ static struct ActorTemplate sUmbralCausewayActorTemplates[] = {
     // The rift light at the foot of the causeway, beside the walk.
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(104),
      0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    // Each pool shows a dormant Sol seal or a floating Mercury light.
+    // The positions are off the walking loops; flags choose one actor per pool.
+    {SPRITE_SUN_DISC, FLAG_RIFT_CAUSEWAY_WEST, MOVEMENT_TYPE_STAND, PIXELS(72),
+     0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, IF_FLAG_SET(FLAG_RIFT_CAUSEWAY_WEST), MOVEMENT_TYPE_STAND, PIXELS(72),
+     0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_SUN_DISC, FLAG_RIFT_CAUSEWAY_EAST, MOVEMENT_TYPE_STAND, PIXELS(168),
+     0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, IF_FLAG_SET(FLAG_RIFT_CAUSEWAY_EAST), MOVEMENT_TYPE_STAND, PIXELS(168),
+     0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -898,13 +931,42 @@ static void UmbralRift_LightOrb(void) {
   Event_End();
 }
 
-/// The rest point: the party is restored.
+/// Crossing the narrow outer ledges closes two independent resonance paths.
+/// No changes to the anchor, Wraith or story progression. Either order works.
+static void UmbralRift_ChargeCauseway(s32 step) {
+  s32 flag;
+  if (step == UMBRAL_CAUSEWAY_WEST_STEP) {
+    flag = FLAG_RIFT_CAUSEWAY_WEST;
+  } else if (step == UMBRAL_CAUSEWAY_EAST_STEP) {
+    flag = FLAG_RIFT_CAUSEWAY_EAST;
+  } else return;
+  if (GameFlag_Get(flag)) return;
+  GameFlag_Set(flag);
+  // Re-evaluate the three placed decorations only; the party is not respawned.
+  Actor_Respawn();
+  Sound_PlaySong(SE_WARP);
+}
+
+/// The rest point remains freely available. Both charged ledges condense
+/// one portable crystal; a full bag leaves the claim available for retry.
 static void UmbralRift_Rest(void) {
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_RIFT_FEATURE, SPRITE_COLOR_WHITE);
   Party_RestoreHpPp(1);
   Event_WaitFrames(20);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_FEATURE, SPRITE_COLOR_NORMAL);
+  if (!GameFlag_Get(FLAG_RIFT_CAUSEWAY_CLAIMED)) {
+    if (!GameFlag_Get(FLAG_RIFT_CAUSEWAY_WEST) ||
+        !GameFlag_Get(FLAG_RIFT_CAUSEWAY_EAST)) {
+      FieldMessage_Show(MsgRiftCausewayCircuitHint, 1);
+    } else if (PartyInventory_Add(ITEM_PSY_CRYSTAL) == -1) {
+      FieldMessage_Show(MsgRiftCausewayCircuitFull, 1);
+    } else {
+      GameFlag_Set(FLAG_RIFT_CAUSEWAY_CLAIMED);
+      FieldMessage_Show(MsgRiftCausewayCircuitDone, 1);
+      ItemDisplay_ShowItem(ITEM_PSY_CRYSTAL, 3);
+    }
+  }
   Event_End();
 }
 
@@ -984,6 +1046,8 @@ static struct Trigger sUmbralCausewayTriggers[] = {
      UMBRAL_CAUSEWAY_TO_FOUNTAIN},
     {TRIGGER_EXIT, UMBRAL_CAUSEWAY_TO_THRONE, CONDITION_ALWAYS,
      UMBRAL_CAUSEWAY_TO_THRONE},
+    {TRIGGER_STEP, UMBRAL_CAUSEWAY_WEST_STEP, FLAG_RIFT_CAUSEWAY_WEST, EVENT(UmbralRift_ChargeCauseway)},
+    {TRIGGER_STEP, UMBRAL_CAUSEWAY_EAST_STEP, FLAG_RIFT_CAUSEWAY_EAST, EVENT(UmbralRift_ChargeCauseway)},
     {TRIGGER_TALK, ACTOR_RIFT_FEATURE, CONDITION_ALWAYS, EVENT(UmbralRift_Rest)},
     {TRIGGERS_END},
 };
@@ -1021,6 +1085,9 @@ static void UmbralRift_SeeRitual(void) {
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_UMBRAL_KARIS, 0);
   // Zone 107 slot zero is the single Wraith formation (390).
   if (gFieldWork->encounter == 390) {
+    // Discard any result from a previous encounter only after the new request
+    // has been confirmed. A stale result cannot authorize this reward.
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_DARK_RIFT_KARIS_FOUGHT);
     Event_SetAfterBattleDestination((s32)&SceneId_UmbralRitual,
                                     UMBRAL_RITUAL_FROM_KARIS_BATTLE);
@@ -1132,7 +1199,10 @@ static void UmbralRift_RevealTraces(void) {
 }
 static void UmbralRift_ReadTrace(s32 revealed, s32 read, s32 other, s32 message) {
   Event_Start();
-  if (GameFlag_Get(read)) FieldMessage_Show(MsgRiftTraceRepeat,1);
+  if (GameFlag_Get(read)) {
+    FieldMessage_Show(GameFlag_Get(other) ? MsgRiftTraceCompleteRecall :
+                                           MsgRiftTraceRepeat,1);
+  }
   else if (!GameFlag_Get(revealed)) FieldMessage_Show(MsgRiftTraceHint,1);
   else {
     FieldMessage_Show(message,1);

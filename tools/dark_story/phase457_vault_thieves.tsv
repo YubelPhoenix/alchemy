@@ -1,0 +1,6 @@
+# Vault: immediate consequences of flight and discovery.
+04813	message	Hammet left this town.\nWhy risk your lives\nfor a man who ran?{end_wait}
+04814	message	Hammet is in worse\nhands than ours now.\nHe will cost Kalay dearly.{end_wait}
+04815	message	He fled to Lunpa\nwhen the mountain fell.\nThat was his mistake.{end_wait}
+04826	message	You've seen too much.\nWe cannot let you leave.{end_wait}
+04827	message	Cut off the ladder!\nNobody leaves this room!{end_wait}

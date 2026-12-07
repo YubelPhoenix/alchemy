@@ -1,0 +1,113 @@
+{
+  "name": "lalivero-order-witness-first",
+  "note": "Diagnostic post-Venus fixture; only the initial prerequisite flags seeded, remaining actions by native controller. Not natural full campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      280,
+      200
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0xa42"
+    ],
+    "clear": [
+      "0xa43",
+      "0xa44",
+      "0xa45",
+      "0x8e9",
+      "0x8ea"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa42": 1,
+          "0xa43": 0,
+          "0xa44": 0,
+          "0xa45": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "12": [
+            304,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "witness-first"
+    },
+    {
+      "free": true,
+      "wait": 0.85,
+      "max": 22,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa42": 1,
+          "0xa43": 0,
+          "0xa44": 1,
+          "0xa45": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa42",
+          "0xa43",
+          "0xa44",
+          "0xa45"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa42": 1,
+          "0xa43": 0,
+          "0xa44": 1,
+          "0xa45": 0
+        }
+      }
+    },
+    {
+      "shot": "witness-continue"
+    }
+  ]
+}

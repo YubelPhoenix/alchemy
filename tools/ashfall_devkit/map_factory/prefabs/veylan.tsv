@@ -20,3 +20,12 @@ prefab	red_tree	map_106	6	21	4	5	vegetation	ground	0
 prefab	flower_bank	map_106	6	19	2	2	vegetation		0
 prefab	rock_bank	map_106	8	19	2	2	vegetation		0
 prefab	shrub	map_106	2	17	1	1	vegetation		0
+# Pass457: native timber surfaces for a working freight yard and secondary berth.
+texture	timber	map_106	22	20	2	2	aligned		0
+texture	timber_cross	map_106	24	20	2	2	aligned		0
+prefab	pier_foot	map_106	20	24	2	1	dock		0
+# Kalay native town architecture, combined with Tolbi's maritime set.
+texture	cobble	map_093	6	16	4	2	aligned		0
+prefab	inn	map_093	15	10	6	7	building,inn,commercial		0
+prefab	well	map_093	27	15	3	3	well,civic		0
+prefab	palm	map_093	8	17	3	4	tree,vegetation	ground	0

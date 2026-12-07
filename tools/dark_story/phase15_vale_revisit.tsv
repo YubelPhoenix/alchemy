@@ -9,7 +9,7 @@
 07183	MsgValeIGaveHimAFarewellGift	I gave him a farewell\ngift, thinking I'd\nnever see him again.{page_break}But here he is...{page_break}Where is {actor_name:6}? Wasn't\nhe to bring her back\nwith him?{end_wait}
 07184	MsgValeIPromisedIdBecomeAGreat	I promised I'd be a\ngreat blacksmith before\n{actor_name:1} came back.{page_break}It's a man's promise.\nI'm still working on\nit.{end_wait}
 07185	MsgValeThatShyGirlWithIsaacSure	That girl with\n{actor_name:1}{pause_20_skippable} looks tired.\nI hope she can rest.{end_wait}
-07186	MsgValeWhatHappenedToJennaHaventYou	What happened to {actor_name:6}?\nHaven't you found\nher yet?{end_wait}
+07186	MsgValeWhatHappenedToJennaHaventYou	Any word of {actor_name:6}?\nIs there still no way\nto bring her home?{end_wait}
 07187	MsgValeYouveGrownSoMuch	{actor_name:1}!{page_break}You've grown so much.\nI almost didn't\nrecognize you.{end_wait}
 07188	MsgValeCameBack2	Look at you, {actor_name:1}.\nYou've traveled farther\nthan most of us.{end_wait}
 07189	MsgValeHomeJustToStay	You've come all the way\nhome to stay?\nAre you sure?{end_now}
@@ -42,7 +42,7 @@
 07216	message	Yes, yes...{pause_20_skippable} Did you\ncomplete your mission\nfor the Wise One?{end_now}
 07217	message	It's going well?\nThen you must go on\nsoon, I suppose.{end_wait}
 07218	message	Not yet? Then I'm glad\nyou're home, even for\na little while...{end_wait}
-07219	MsgValeYoureLeavingAgainSoon	You're leaving again\nsoon...aren't you?{end_wait}
+07219	MsgValeYoureLeavingAgainSoon	You have to leave us\nagain so soon, don't you?{end_wait}
 07220	message	I'm just glad to see\nyou alive.{end_wait}
 07221	message	That's right.{end_wait}
 07222	message	Let me introduce you\nto my new friends.{end_wait}

@@ -1,0 +1,197 @@
+{
+  "name": "tret-water-defense-and-cure-v2",
+  "note": "Diagnostic fixture: add one Hermes Water in Garet free slot and native R item shortcut. All gameplay steps controller-only, four-party existing Altin stats. R shortcut packed Garet actor 1 (0x44b8), not Isaac.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KolimaForestTree",
+    "entrance": 3,
+    "xz": [
+      328,
+      228
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x844",
+      "0xabc",
+      "0xabd",
+      "0xabe"
+    ],
+    "clear": [
+      "0x845",
+      "0xabf"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_KolimaForestTree",
+        "flags": {
+          "0xabc": 1,
+          "0x845": 0
+        },
+        "item_count": {
+          "0xb8": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "R",
+      "hold": 0.2,
+      "wait": 2.5
+    },
+    {
+      "until": {
+        "dialogue": "open"
+      },
+      "max": 6,
+      "press": "A",
+      "wait": 0.8,
+      "shots": true
+    },
+    {
+      "shot": "water-offer"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xabc": 1,
+          "0xabf": 0,
+          "0x845": 0
+        },
+        "item_count": {
+          "0xb8": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7,
+      "or_battle": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "battle_checkpoint": "root-defense-formation"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 150,
+        "settle": 6
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_KolimaForestTree",
+        "flags": {
+          "0xabc": 0,
+          "0xabf": 0,
+          "0x845": 0
+        },
+        "item_count": {
+          "0xb8": 1
+        }
+      }
+    },
+    {
+      "shot": "root-defense-return"
+    },
+    {
+      "remember_items": [
+        "0xb9"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "R",
+      "hold": 0.2,
+      "wait": 2.5
+    },
+    {
+      "until": {
+        "flags": {
+          "0x845": 1
+        },
+        "item_count": {
+          "0xb8": 0
+        }
+      },
+      "press": "A",
+      "max": 180,
+      "wait": 1.2,
+      "shots": false
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_KolimaForestTree",
+        "flags": {
+          "0x845": 1,
+          "0xabc": 0,
+          "0xabf": 0
+        },
+        "item_count": {
+          "0xb8": 0
+        },
+        "item_delta": {
+          "0xb9": 1
+        }
+      }
+    },
+    {
+      "shot": "forest-restored"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x845",
+          "0xabc",
+          "0xabf"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_KolimaForestTree",
+        "flags": {
+          "0x845": 1,
+          "0xabc": 0,
+          "0xabf": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xb8": 0
+        },
+        "item_delta": {
+          "0xb9": 1
+        }
+      }
+    },
+    {
+      "shot": "cure-continue"
+    }
+  ]
+}

@@ -4,10 +4,10 @@ from test_pass295_continuity import section,run_c,SC
 class Investigation(unittest.TestCase):
  def test_investigation(self):
   code=section('gaol.c','static void ClerkHomeTalk(void) {','static const struct SceneEntrance clerkhomeEntrances')+section('gaol.c','static void WorkshopTalk(void) {','static const struct SceneEntrance workshopEntrances')+section('gaol.c','static void MournhollowMemorial(void) {','static const struct SceneEntrance MournhollowRecordsEntrances')
-  ids=sorted(set(re.findall(r'(?:FLAG_MOURNHOLLOW_\w+|MsgWeyard\w+)',code)))
+  ids=sorted(set(re.findall(r'(?:FLAG_(?:MOURNHOLLOW|OSSUARY)_\w+|MsgWeyard\w+)',code)))
   run_c('''#include <assert.h>
 #include <string.h>
-enum{ACTOR_PARTY_LEADER,ACTOR_FIRST_PLACED,ITEM_SMOKE_BOMB};
+enum{ACTOR_PARTY_LEADER,ACTOR_FIRST_PLACED,ITEM_SMOKE_BOMB,ITEM_HARD_NUT};
 '''+ 'enum{'+','.join(ids)+'};\n'+'''
 static int f[256],depth,choice,asks,full,adds,attempts,last,deduction,deduction1,deduction2;
 static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(depth--==1);}

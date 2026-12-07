@@ -1,0 +1,1565 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "2108e804a7c81e97ad1895182f097ef8653058ab",
+  "status": "reconciled local development candidate, not release accepted",
+  "replacements": [
+    {
+      "id": "09988",
+      "context": "message",
+      "original": "Well? Does the door open?{end_wait}",
+      "revised": "Has the stone moved?{end_wait}",
+      "reason": "Faran’s impatient question, without changing its answer."
+    },
+    {
+      "id": "09999",
+      "context": "message",
+      "original": "Yes. Beyond the door\\nthat no normal man\\ncan open...{end_wait}",
+      "revised": "Beyond that door.\nNo ordinary man has\nbeen able to open it.{end_wait}",
+      "reason": "Preserve the testimony and the obstruction."
+    },
+    {
+      "id": "10000",
+      "context": "message",
+      "original": "If they got through, then\\nwe can, too. Right?{end_now}",
+      "revised": "They found a way in.\nWe must find it too.\nWill you try?{end_now}",
+      "reason": "Preserve the original question and the ensuing choice."
+    },
+    {
+      "id": "10001",
+      "context": "message",
+      "original": "Will you go for us?{end_wait}",
+      "revised": "Will you go after them?{end_wait}",
+      "reason": "Keep Faran’s plea explicit."
+    },
+    {
+      "id": "06063",
+      "context": "message",
+      "original": "Just remember, you are\\nnot the only ones\\nwho can read minds.{end_wait}",
+      "revised": "Remember, you are not\nthe only ones who can\nhear another mind.{end_wait}",
+      "reason": "Preserve Nyunpa’s warning about Mind Read."
+    },
+    {
+      "id": "06056",
+      "context": "message",
+      "original": "But perhaps I could,\\nyoung master.{end_wait}",
+      "revised": "I may be able to\nshow you a way through.{end_wait}",
+      "reason": "Preserve Nyunpa’s guidance and the monk’s direction while reinforcing the danger of the trial."
+    },
+    {
+      "id": "06075",
+      "context": "message",
+      "original": "Proceed to the temple.{end_wait}",
+      "revised": "Return to Nyunpa.\nDo not linger here.{end_wait}",
+      "reason": "Preserve Nyunpa’s guidance and the monk’s direction while reinforcing the danger of the trial."
+    },
+    {
+      "id": "05247",
+      "context": "message",
+      "original": "{text_effect:4}I...{pause_20_skippable} I can't...\nI can't even stand up!{end_wait}",
+      "revised": "{text_effect:4}I...{pause_20_skippable} I can't...\nMy legs won't obey me!{end_wait}",
+      "reason": "Preserve the curse attack and the scope of the Psynergy Stones while emphasizing loss of bodily control and concern for younger trees."
+    },
+    {
+      "id": "05383",
+      "context": "message",
+      "original": "Have any of the saplings\nbeen transformed by those\nstones, Tret?{end_wait}",
+      "revised": "What of the saplings?\nDid the stones change\nthem as well, Tret?{end_wait}",
+      "reason": "Preserve the curse attack and the scope of the Psynergy Stones while emphasizing loss of bodily control and concern for younger trees."
+    },
+    {
+      "id": "03613",
+      "context": "MsgTolbiSpringIDontWantToStopPlaying",
+      "original": "I don't want to stop\\nplaying Lucky Dice, but\\nI can't spend anymore!{end_wait}",
+      "revised": "I keep thinking the next\nthrow will make up for it.\nBut I'm out of money.{end_wait}",
+      "reason": "Tolbi recreation contrasted with ordinary residents’ financial strain; preserve dice and ticket mechanics and speaker identity."
+    },
+    {
+      "id": "08113",
+      "context": "MsgTolbiSpringILikePlayingLuckyDiceBut",
+      "original": "I like playing Lucky Dice,\\nbut if I'm not careful,\\nI'll spend all my money!{end_wait}",
+      "revised": "I like Lucky Dice, but\nI've got to keep enough\ncoin to live on.{end_wait}",
+      "reason": "Tolbi recreation contrasted with ordinary residents’ financial strain; preserve dice and ticket mechanics and speaker identity."
+    },
+    {
+      "id": "08700",
+      "context": "MsgTolbiSpringTheresNoWayPoorSoldiersLike",
+      "original": "There's no way poor\\nsoldiers like us can\\nafford scalped tickets!{end_wait}",
+      "revised": "We guard this city, yet\nwe can't afford tickets\nfrom the scalpers.{end_wait}",
+      "reason": "Tolbi recreation contrasted with ordinary residents’ financial strain; preserve dice and ticket mechanics and speaker identity."
+    },
+    {
+      "id": "08222",
+      "context": "MsgBabiKradensJourneyWasMeantToRevive",
+      "original": "Kraden's journey was\\nmeant to revive the lost\\nart of Alchemy.{page_break}We hope, of course, that\\nhe can explain why it had\\nbeen sealed away, too.{end_wait}",
+      "revised": "Kraden was sent to\nrecover the lost art\nof Alchemy.{page_break}But why was it sealed?\nWe must learn that\nbefore it returns.{end_wait}",
+      "reason": "The scholar questions the risk of restoring Alchemy; preserves Kraden’s mission and sealed-Alchemy mystery."
+    },
+    {
+      "id": "09858",
+      "context": "MsgVenusThereWordsCarvedIntoRelief",
+      "original": "There are words carved\\ninto the relief...{page_break}If ye seek to climb\\nVenus Lighthouse, first\\nseek the power within.{page_break}To obtain this power, see\\nwith the eyes of truth.\\nThen the way shall open.{page_break}But the path I reveal is\\nnot the beginning.{page_break}The true beginning lies\\ndown ancient pathways\\non distant soils.{end_wait}",
+      "revised": "Words are carved\ninto the relief...{page_break}Ye who seek to climb\nVenus Lighthouse, seek\nfirst the power within.{page_break}Look with eyes of truth.\nOnly then shall the\nsealed way open.{page_break}Yet the path I reveal\nis not the beginning.{page_break}The true beginning lies\non ancient paths\nthrough distant lands.{end_wait}",
+      "reason": "Rewrite the mandatory relief inscription while retaining Reveal, distant origin and the path’s purpose."
+    },
+    {
+      "id": "03618",
+      "context": "MsgTolbiSpringMyLuckHasRunOutFor",
+      "original": "My luck has run out\\nfor today. I better\\nquit playing.{end_wait}",
+      "revised": "I've lost enough today.\nI'd best leave before\nI lose the rest.{end_wait}",
+      "reason": "Preserve the player’s decision to stop gambling; reinforce Tolbi’s existing economic strain."
+    },
+    {
+      "id": "09074",
+      "context": "MsgTolbiBrotherMeanDuring",
+      "original": "My brother was mean to\\nme during the festival.\\nHe changed completely!{end_wait}",
+      "revised": "My brother lost his temper\nwith me at the festival.\nI hardly knew him then.{end_wait}",
+      "reason": "Preserve the sibling’s changed behavior while emphasizing the strain of the festival."
+    },
+    {
+      "id": "10382",
+      "context": "MsgLaliveroWhereGoingIsaacIodemAsked",
+      "original": "Where are you going,\\n{actor_name:1}? Iodem asked us\\nto wait. Did you forget?{end_now}",
+      "revised": "Where are you going,\n{actor_name:1}? Iodem asked us\nto wait. We owe him that.{end_now}",
+      "reason": "Preserve the mandatory waiting prompt and Yes/No control; replace casual reminder with obligation."
+    },
+    {
+      "id": "08520",
+      "context": "MsgColossoLogItsNotVeryExcitingWorkBut",
+      "original": "It's not very exciting\\nwork, but in my own\\nway, I do my best.{page_break}Isn't there anyone\\nto cheer for me?{end_wait}",
+      "revised": "I do my best, but no one\nnotices the work that\nkeeps these trials going.{page_break}Does anyone ever\ncheer for us?{end_wait}",
+      "reason": "Retain the Colosso worker’s desire for acknowledgment while emphasizing the unseen labor sustaining the spectacle."
+    },
+    {
+      "id": "09779",
+      "context": "MsgSuhallaNowhereFound",
+      "original": "{actor_name:7} is nowhere to\\nbe found.{end_wait}",
+      "revised": "No sign of {actor_name:7}.\nWe cannot leave her\nto whatever took her.{end_wait}",
+      "reason": "Preserve the unsuccessful search for Sheba without asserting the identity of the abductors."
+    },
+    {
+      "id": "04733",
+      "context": "MsgVaultMaybeTheyllFindOurStolenFamily",
+      "original": "Maybe they'll find our\\nstolen family heirloom\\nwhile they're looking.{page_break}I miss that old urn.{end_wait}",
+      "revised": "If they find our old urn,\nperhaps we can put\nsomething right again.{page_break}It is all we have left\nof my family.{end_wait}",
+      "reason": "Preserve hope of recovering the family heirloom; ground the theft in personal loss."
+    },
+    {
+      "id": "04522",
+      "context": "MsgValeTheMaskedManWasFelix",
+      "original": "That masked man...\\nHe was {actor_name:5}, right?{end_now}",
+      "revised": "I thought he was dead.\nThe masked man was\n{actor_name:5}, wasn't he?{end_now}",
+      "reason": "Reframe the witness’s shock at Felix surviving while preserving the original identity question, runtime token and choice."
+    },
+    {
+      "id": "06761",
+      "context": "MsgXianInteriorsIKnewHelpWouldComeWhen",
+      "original": "I knew help would come\\nwhen I was trapped.\\nI must thank everyone.{end_wait}",
+      "revised": "I heard their voices\nthrough the stone.\nI could barely answer.{page_break}I owe them my life.\nI will thank them\nwhen I can stand.{end_wait}",
+      "reason": "Hsu privately remembers the people who freed him; preserve gratitude in party-assisted rescue."
+    },
+    {
+      "id": "06767",
+      "context": "MsgXianInteriorsIKnewHelpWouldComeWhenI",
+      "original": "I knew help would come\\nwhen I was trapped.\\nI must thank everyone.{end_wait}",
+      "revised": "They came back for me.\nI had begun to think\nno one would find me.{page_break}I owe my life to those\nwho kept searching.{end_wait}",
+      "reason": "Hsu remembers the other rescuers without crediting the absent party."
+    },
+    {
+      "id": "05982",
+      "context": "MsgBilibinIFeelSorryForTheWarriors",
+      "original": "I feel sorry for the\\nwarriors Lord\\nMcCoy hired.{page_break}Milord will have strong\\nwords for them if they\\never come back.{end_wait}",
+      "revised": "McCoy sent them away.\nNo one here will answer\nfor them if they die.{page_break}I wonder if their families\nknow where they went.{end_wait}",
+      "reason": "Palace civilian worries about the missing expedition instead of McCoy scolding it."
+    },
+    {
+      "id": "05983",
+      "context": "MsgBilibinIWonderWhatKindOfTreasure",
+      "original": "I wonder what kind of\\ntreasure Lord McCoy\\ngave them...{end_wait}",
+      "revised": "What good is a reward\nif you never live\nto bring it home?{end_wait}",
+      "reason": "Preserve concern about reward, deepen stakes without new facts."
+    },
+    {
+      "id": "05657",
+      "context": "message",
+      "original": "I don't deserve to\\nbe a healer...{end_wait}",
+      "revised": "I can heal these cuts.\nThat's not what hurts.{end_wait}",
+      "reason": "Reuse Mia’s former guilt line in the live reunion, immediately after Garet asks about her injuries."
+    },
+    {
+      "id": "05659",
+      "context": "message",
+      "original": "I've failed my clan,\\nfailed in my duty...{end_wait}",
+      "revised": "My clan swore to keep\nthis beacon dark.\nI couldn't stop it.{end_wait}",
+      "reason": "Reuse the former clan-duty line after Mia reports Menardi escaped; do not imply Alex appeared in the revised scene."
+    },
+    {
+      "id": "10430",
+      "context": "MsgLaliveroLeavingLalivero",
+      "original": "Are you leaving\\nLalivero?{end_now}",
+      "revised": "After all that happened,\nare you leaving Lalivero?{end_now}",
+      "reason": "The post-Venus resident acknowledges the disaster without changing either Yes/No response."
+    },
+    {
+      "id": "10431",
+      "context": "message",
+      "original": "I do not know where you\\nare headed, but wherever\\nit is, you will do fine.{end_wait}",
+      "revised": "Wherever you go next,\nplease come back alive.\nWe've lost enough.{end_wait}",
+      "reason": "Preserve departure choice; civilian fears another loss after Venus."
+    },
+    {
+      "id": "10432",
+      "context": "message",
+      "original": "You are staying?{page_break}Splendid! Me and all the\\nLaliverans will feel\\nmuch safer.{end_wait}",
+      "revised": "You're staying?{page_break}I am glad. For once,\nwe need people to stay,\nnot more heroes to lose.{end_wait}",
+      "reason": "Preserve departure choice; civilian fears another loss after Venus."
+    },
+    {
+      "id": "10663",
+      "context": "MsgAltinThereIsABookTitledAltin",
+      "original": "There is a book titled\\n\\\"Altin: The Mining\\nVillage.\\\"{page_break}Altin mines are famous\\nfor their beautiful gems,\\naccording to the book.{end_wait}",
+      "revised": "There is a book titled\n\\\"Altin: The Mining\nVillage.\\\"{page_break}Altin's gems are famous.\nThe book names none\nof the miners.{end_wait}",
+      "reason": "Reachable Altin book search: preserve the mining village and famous gems while acknowledging the anonymous labor behind them."
+    },
+    {
+      "id": "09693",
+      "context": "message",
+      "original": "Everyone who gets caught\\nin the sandstorms winds\\nup in Suhalla.{page_break}You should be glad you\\nweren't blown away to\\nsome strange place!{end_wait}",
+      "revised": "The storms always throw\npeople back here.\nWe take them in.{page_break}Some come alone, though\nthey left with family.\nYou were fortunate.{end_wait}",
+      "reason": "Suhalla storm survivor choice: preserve the original answer branch and geography while recognizing displaced families."
+    },
+    {
+      "id": "09694",
+      "context": "message",
+      "original": "I don't care what anyone\\nsays, there shouldn't\\nbe so many sandstorms!{page_break}What in the world\\ncould be going on in\\nthe Suhalla desert?{end_wait}",
+      "revised": "Then you crossed safely.\nOthers have not been\nso fortunate.{page_break}The storms should not\nbe this frequent.\nWhat has changed?{end_wait}",
+      "reason": "Suhalla storm survivor choice: preserve the original answer branch and geography while recognizing displaced families."
+    },
+    {
+      "id": "04629",
+      "context": "MsgWorldMapWeCantStayAnotherMinute",
+      "original": "We can't stay another\\nminute in a dangerous\\nplace like this.{page_break}We return to\\nKalay immediately!{end_wait}",
+      "revised": "We cannot stay here.\nThe roads may collapse\nbeneath the wagons.{page_break}We return to\nKalay immediately!{end_wait}",
+      "reason": "Hammet prioritizes the vulnerable caravan after the eruption; preserves his southward intent."
+    },
+    {
+      "id": "04630",
+      "context": "message",
+      "original": "Master Hammet! This is\\nterrible! The bridge has\\nbeen destroyed...{page_break}We cannot continue\\nsouthward!{end_wait}",
+      "revised": "Master Hammet! The bridge\nhas fallen into the river.{page_break}There is no way\nsouth from here!{end_wait}",
+      "reason": "Confirms the broken bridge and forced detour without changing geography."
+    },
+    {
+      "id": "04722",
+      "context": "message",
+      "original": "Ordinary people can't\\nsee anything. There's\\nnothing to worry about.{end_wait}",
+      "revised": "They cannot see it.\nBut that does not make\nit right to pry.{end_wait}",
+      "reason": "Ivan recognizes the ethical risk of invisible Mind Read while preserving its mechanics."
+    },
+    {
+      "id": "04632",
+      "context": "message",
+      "original": "This is awful...\\nHow are we going to\\nget to Kalay now?{end_wait}",
+      "revised": "If the bridge is gone,\nwhat will become of\nthe caravan?{end_wait}",
+      "reason": "Merchant fear after collapse."
+    },
+    {
+      "id": "04637",
+      "context": "message",
+      "original": "We must leave this\\ntreacherous place\\nimmediately!{end_wait}",
+      "revised": "We cannot shelter here.\nThe mountain is still\ncoming down.{end_wait}",
+      "reason": "Preserves urgency of evacuation."
+    },
+    {
+      "id": "04639",
+      "context": "message",
+      "original": "We have no choice.\\nWe're heading north.{end_wait}",
+      "revised": "We have no other road.\nWe head north.{end_wait}",
+      "reason": "Preserves route decision."
+    },
+    {
+      "id": "04813",
+      "context": "message",
+      "original": "Why are you working\\nso hard for Hammet?\\nWhat's it to you?{end_wait}",
+      "revised": "Hammet left this town.\nWhy risk your lives\nfor a man who ran?{end_wait}",
+      "reason": "The thief exploits Ivan’s loyalty after Hammet’s flight."
+    },
+    {
+      "id": "04814",
+      "context": "message",
+      "original": "Anyway, Hammet's already\\nbeen caught by a worse\\nbunch of thieves than us!{end_wait}",
+      "revised": "Hammet is in worse\nhands than ours now.\nHe will cost Kalay dearly.{end_wait}",
+      "reason": "Preserve the worse-thieves warning and foreshadow the ransom."
+    },
+    {
+      "id": "04815",
+      "context": "message",
+      "original": "I hear Hammet fled\\nto Lunpa after the\\neruption.{end_wait}",
+      "revised": "He fled to Lunpa\nwhen the mountain fell.\nThat was his mistake.{end_wait}",
+      "reason": "Preserve Lunpa as Hammet’s destination and the eruption timing."
+    },
+    {
+      "id": "04826",
+      "context": "message",
+      "original": "We'll just have to\\nkeep you quiet!{end_wait}",
+      "revised": "You've seen too much.\nWe cannot let you leave.{end_wait}",
+      "reason": "Make their immediate threat a consequence of discovery."
+    },
+    {
+      "id": "04827",
+      "context": "message",
+      "original": "And there's only one\\nway to do that!\\nGet 'em!!!{end_wait}",
+      "revised": "Cut off the ladder!\nNobody leaves this room!{end_wait}",
+      "reason": "Preserve the battle cue and the immediate threat."
+    },
+    {
+      "id": "10435",
+      "context": "MsgLaliveroThePeninsulaBehindVenusLighthouseIs",
+      "original": "The peninsula behind\\nVenus Lighthouse\\nis flooded...{page_break}The powers of the\\nancients are fierce!{end_wait}",
+      "revised": "The peninsula is gone.\nThe sea has swallowed\nthe road beyond Venus.{page_break}I keep looking there,\nas though the land\nwill come back.{end_wait}",
+      "reason": "The witness describes the loss of familiar geography without assuming casualties."
+    },
+    {
+      "id": "10440",
+      "context": "MsgLaliveroIAmAllHealedNowBut",
+      "original": "I am all healed now, but\\nI lost all my confidence\\nafter being beaten.{page_break}Even if I return to\\nTolbi, I will never\\nfight again.{end_wait}",
+      "revised": "My wounds have closed.\nBut every shout takes\nme back to that day.{page_break}I won't return to the\narena in Tolbi.\nNot for any prize.{end_wait}",
+      "reason": "Preserve the recovered fighter’s refusal to fight again and the Colosso context."
+    },
+    {
+      "id": "09657",
+      "context": "message",
+      "original": "Making it through the\\nsandstorms is impossible.\\nDon't bother.{end_wait}",
+      "revised": "The storms have already\ntaken people from us.\nTurn back while you can.{end_wait}",
+      "reason": "The desert warning now reflects the losses suffered by Suhalla."
+    },
+    {
+      "id": "09658",
+      "context": "message",
+      "original": "Didn't you come from\\nAngara?{page_break}Anytime Angarans come\\nto Suhalla, they're always\\ngoing to Lalivero.{end_wait}",
+      "revised": "You came from Angara?{page_break}Travelers from there\nrarely stop here, unless\nthey seek Lalivero.{end_wait}",
+      "reason": "Preserve regional recognition and the Lalivero destination; distinguish local isolation."
+    },
+    {
+      "id": "09197",
+      "context": "message",
+      "original": "Isn't the tour group\\nresponsible for getting\\nus back to Kalay?{end_wait}",
+      "revised": "You promised us passage\\nback to Kalay. Who will\\nanswer for us now?{end_wait}",
+      "reason": "Preserve the stranded Kalay tour group and blocked transport while strengthening accountability."
+    },
+    {
+      "id": "09198",
+      "context": "message",
+      "original": "With the road blocked and\\nthe ships stuck here, we\\nhave no way to get home.{end_wait}",
+      "revised": "The road is blocked.\\nNo ship will take us.\\nWe cannot get home.{end_wait}",
+      "reason": "Preserve the stranded Kalay tour group and blocked transport while strengthening accountability."
+    },
+    {
+      "id": "04718",
+      "context": "message",
+      "original": "Let's use Mind Read\\nto find the thieves!{end_wait}",
+      "revised": "Use Mind Read carefully.\nWe need proof before\nwe accuse anyone.{end_wait}",
+      "reason": "Investigation restraint and material consequences; original plot and service directions preserved."
+    },
+    {
+      "id": "05858",
+      "context": "message",
+      "original": "That makes sense. Those\\nwho were turned into\\ntrees are back to normal.{page_break}I am sure the holy tree\\nof Kolima Forest\\nsurvived, too!{end_wait}",
+      "revised": "The villagers have\nreturned to human form.{page_break}Then the holy tree of\nKolima must have lived\nthrough the curse, too.{end_wait}",
+      "reason": "Investigation restraint and material consequences; original plot and service directions preserved."
+    },
+    {
+      "id": "05890",
+      "context": "MsgBilibinIfWantMealSpeakWaitress",
+      "original": "If you want a meal,\\nspeak to the waitress.{end_wait}",
+      "revised": "If you need a meal,\nask the waitress.\nSupplies are stretched.{end_wait}",
+      "reason": "Investigation restraint and material consequences; original plot and service directions preserved."
+    },
+    {
+      "id": "04634",
+      "context": "message",
+      "original": "As fond as I am of {actor_name:3},{pause_20_skippable}\\nit is his fault my rod\\nwas stolen...{end_wait}",
+      "revised": "I care for {actor_name:3},{pause_20_skippable}\nbut the rod was lost\nwhile in his charge.{end_wait}",
+      "reason": "Hammet puts the lost rod and Ivan’s responsibility ahead of comfort; preserve his affection and the pause."
+    },
+    {
+      "id": "04635",
+      "context": "message",
+      "original": "And his strange powers\\nwill aid him in search\\nof the rod.{end_wait}",
+      "revised": "His powers may find\nwhat my guards could not.\nHe must recover the rod.{end_wait}",
+      "reason": "Preserve Hammet’s justification for Ivan’s search and the power hint."
+    },
+    {
+      "id": "04723",
+      "context": "message",
+      "original": "Don't worry...\\nI will not read your\\nminds again.{end_wait}",
+      "revised": "I won't enter your minds\nagain without asking.{end_wait}",
+      "reason": "Ivan promises consent after the shared Mind Read lesson."
+    },
+    {
+      "id": "04882",
+      "context": "message",
+      "original": "We can't do much until\\nDodonpa makes his move,{page_break}but at least we know\\nHammet's safe...for now.{end_wait}",
+      "revised": "We must wait for\nDodonpa to name a price.{page_break}Hammet is worth more\nalive. For now, that is\nall we have.{end_wait}",
+      "reason": "Preserve the ransom logic and uncertainty without guaranteeing safety."
+    },
+    {
+      "id": "05691",
+      "context": "MsgImilImilWillBeFineDiseaseIs",
+      "original": "Imil will be fine.\\nDisease is nothing to\\nthe Water of Hermes.{end_wait}",
+      "revised": "The Water of Hermes will\nhelp us get well.\nWe can look after Imil.{end_wait}",
+      "reason": "Imil greeting boy, post-Mercury: preserve healing and childhood reassurance without claiming disease is powerless."
+    },
+    {
+      "id": "05704",
+      "context": "MsgImilNowMiaCanLeaveTheVillage",
+      "original": "Now, {actor_name:4} can leave\\nthe village without any\\nworries.{end_wait}",
+      "revised": "With the fountain flowing,\n{actor_name:4} can leave us.\nShe has done enough.{end_wait}",
+      "reason": "Imil old man Mind Read, post-Mercury: preserve Mia’s ability to leave and recovery, emphasize her burden rather than certainty."
+    },
+    {
+      "id": "05718",
+      "context": "MsgImilThankGoodnessTheTownIsBack",
+      "original": "Thank goodness the town\\nis back to normal again.{end_wait}",
+      "revised": "Thank goodness the sick\nare recovering. Imil feels\nalive again.{end_wait}",
+      "reason": "Imil inn attendant, post-Mercury: preserve relief and local recovery without claiming universal normality."
+    },
+    {
+      "id": "07369",
+      "context": "MsgVaultThoughtSawCatGetUp",
+      "original": "I thought I saw the\\ncat get up on the table\\nand paw that gemstone...{page_break}and then our beloved\\ntreasure was gone!{end_wait}",
+      "revised": "I saw the cat paw the\ngem on our table.\nOr so I thought.{page_break}Then the gem was gone.\nWe never saw it taken.{end_wait}",
+      "reason": "Vault revisit: retain cat observation and uncertainty; do not assert thief identity."
+    },
+    {
+      "id": "07370",
+      "context": "MsgVaultIfIdKnownThisWasGoing",
+      "original": "If I'd known this was\\ngoing to happen, I would\\nhave sold it.{end_wait}",
+      "revised": "I should have sold it.\nI held on to the gem\nand now it is gone.{end_wait}",
+      "reason": "Vault gem owner Mind Read: retain regret and the theft consequence."
+    },
+    {
+      "id": "07380",
+      "context": "MsgVaultIsaacYouveComeBackVault",
+      "original": "Oh, {actor_name:1}!\\nYou've come back\\nto Vault!{end_wait}",
+      "revised": "{actor_name:1}, you're back!\nWe were worried that\nwe might not see you.{end_wait}",
+      "reason": "Vault mayor revisit: welcome Isaac, preserving subsequent warning and branches."
+    },
+    {
+      "id": "07391",
+      "context": "MsgVaultWellBeSecuringItInA",
+      "original": "We'll be securing it in a\\nsafe place soon, so I hope\\nthey see it soon.{end_wait}",
+      "revised": "We'll lock it away soon.\nI hope they see it\nwhile it's on display.{end_wait}",
+      "reason": "Vault mayor wife Mind Read: preserve viewing window and security plan."
+    },
+    {
+      "id": "06714",
+      "context": "MsgXianSomethingWrongOnSilkRoad",
+      "original": "Is something wrong on\\nSilk Road? In Lamakan\\nDesert, too?{end_now}",
+      "revised": "Is Silk Road still unsafe?\nWhat about the Lamakan\nDesert?{end_now}",
+      "reason": "Xian traveler: retain question and lack of knowledge of road conditions."
+    },
+    {
+      "id": "06733",
+      "context": "MsgXianInteriorsYouLoseStrengthInHeatUse",
+      "original": "You lose strength in heat.\\nUse my goods to recover\\nyour strength.{end_wait}",
+      "revised": "The desert takes your\nstrength. Keep enough\nsupplies for the return.{end_wait}",
+      "reason": "Xian merchant: preserve practical heat and supplies warning."
+    },
+    {
+      "id": "06763",
+      "context": "MsgXianInteriorsHsuWasTrappedUnderTheRocks",
+      "original": "Hsu was trapped under\\nthe rocks, but he was\\nall right.{page_break}We have Master Hama to\\nthank for that.{end_wait}",
+      "revised": "Hsu came back alive.\nWe feared the worst.{page_break}We owe Master Hama\na great deal.{end_wait}",
+      "reason": "Xian recovery: preserve gratitude to Hama without assigning her sole responsibility for a rescue the player may have assisted."
+    },
+    {
+      "id": "06768",
+      "context": "MsgXianInteriorsFeizhisAbilityToForeseeIsReal",
+      "original": "Feizhi's ability to foresee\\nis real. I am\\nquite surprised.{end_wait}",
+      "revised": "Feizhi really did see it.\nI should have listened\nto her sooner.{end_wait}",
+      "reason": "Xian post-rescue: preserve recognition of foresight and local regret."
+    },
+    {
+      "id": "04907",
+      "context": "MsgVaultDidYouSeeSomethingStrangeOver",
+      "original": "Did you see something\\nstrange over there?\\nI fought it, but it fled.{page_break}When I returned, I saw\\nit again... I wonder\\nif it likes this place.{end_wait}",
+      "revised": "Something strange lives\naround here. I fought it,\nbut it got away.{page_break}I saw it again later.\nWhatever it is, it keeps\ncoming back to this spot.{end_wait}",
+      "reason": "Vault Djinni clue: preserve fight, escape and repeated sighting."
+    },
+    {
+      "id": "04908",
+      "context": "MsgVaultHmmmItMustBeHidingSomewhere",
+      "original": "Hmmm...\\nIt must be hiding\\nsomewhere again...{end_wait}",
+      "revised": "It's gone into hiding.\nLook carefully around\nthis place.{end_wait}",
+      "reason": "Vault Djinni clue: preserve local hiding behavior."
+    },
+    {
+      "id": "04909",
+      "context": "MsgVaultItJustWhackedMeInThe",
+      "original": "It just whacked me\\nin the head and\\nthen ran away...{page_break}Next time I see it,\\nI'll be the one doing\\nthe whacking.{end_wait}",
+      "revised": "It struck my head and\nran before I could\ncatch it.{page_break}Next time, I'll be ready.\nIt can't hide forever.{end_wait}",
+      "reason": "Vault Djinni encounter: retain head strike and intent to catch it."
+    },
+    {
+      "id": "04910",
+      "context": "MsgVaultIKnowitsKindItllBeBack",
+      "original": "I knowits kind...\\nIt'll be back,\\nsooner or later.{end_wait}",
+      "revised": "It'll come back.\nI don't think it's ready\nto leave this place.{end_wait}",
+      "reason": "Vault Djinni return clue: no new quest or progression condition."
+    },
+    {
+      "id": "05893",
+      "context": "MsgBilibinLetsSeeServeThemWater",
+      "original": "Let's see, serve them\\nwater...then get the\\nsilverware.{end_wait}",
+      "revised": "Water first. Then the\nsilverware. No mistakes\nwith guests waiting.{end_wait}",
+      "reason": "Bilibin service hierarchy, preserve tasks."
+    },
+    {
+      "id": "05907",
+      "context": "MsgBilibinLetsSeeSoupSaladAndI",
+      "original": "Let's see... Soup...\\nsalad...and...\\nI forgot the dressing.{end_wait}",
+      "revised": "Soup, then salad...\nThe dressing! I cannot\nafford another mistake.{end_wait}",
+      "reason": "Bilibin service pressure, preserve forgotten dressing."
+    },
+    {
+      "id": "05947",
+      "context": "message",
+      "original": "I relied oan my money,{pause_20_skippable}\\nbut I forgot about\\nmy people's needs.{end_wait}",
+      "revised": "I trusted in my wealth,{pause_20_skippable}\nbut gold could not save\nthe people of Kolima.{end_wait}",
+      "reason": "McCoy acknowledges political failure after the curse; preserves his regret without introducing new knowledge."
+    },
+    {
+      "id": "05948",
+      "context": "message",
+      "original": "Yeh reminded me\\nof my duties.{end_wait}",
+      "revised": "Yeh did what I failed\ntae do for my people.{end_wait}",
+      "reason": "McCoy accepts responsibility after the rescue."
+    },
+    {
+      "id": "05949",
+      "context": "message",
+      "original": "As lord of these lands, I\\nwill do my best for\\neveryone's behalf.{end_wait}",
+      "revised": "As lord of these lands,\nI must earn the trust\nof those I govern.{end_wait}",
+      "reason": "McCoy reaffirms duty rather than claiming reform already occurred."
+    },
+    {
+      "id": "05950",
+      "context": "message",
+      "original": "{actor_name:1}, it would honor me\\ngreatly if yeh'd accept a wee\\ntoken of my gratitude.{end_wait}",
+      "revised": "{actor_name:1}, please accept\na token of my gratitude.\nYeh have earned it.{end_wait}",
+      "reason": "Preserve named address and invitation to accept reward after rescue."
+    },
+    {
+      "id": "05953",
+      "context": "message",
+      "original": "Words are nae enough\\ntae express my regret\\nin doubting yeh.{page_break}Please, choose a token\\nin thanks for yer\\nservice.{end_wait}",
+      "revised": "Nae reward can undo what\nKolima has suffered.{page_break}But please, choose a token\nof thanks for what\nyeh've done.{end_wait}",
+      "reason": "McCoy recognizes the limits of compensation without changing the reward sequence."
+    },
+    {
+      "id": "09956",
+      "context": "message",
+      "original": "Oh my! What's everyone\nelse in Lalivero doing?{page_break}If I didn't have to\nwatch my shop, I'd go\nrescue {actor_name:7} myself!{end_wait}",
+      "revised": "Where is everyone else?\nWhy aren't they helping?{page_break}I cannot leave my shop.\nI'd go after\n{actor_name:7} if I could.{end_wait}",
+      "reason": "Lalivero shopkeepers: preserve Sheba rescue concern while emphasizing civilian helplessness and urgency."
+    },
+    {
+      "id": "09957",
+      "context": "message",
+      "original": "What are you, a shut-in?\nThat's all anyone\nhas been talking about!{end_wait}",
+      "revised": "Have you heard nothing?\nNo one in town can talk\nof anything else.{end_wait}",
+      "reason": "Lalivero shopkeepers: preserve Sheba rescue concern while emphasizing civilian helplessness and urgency."
+    },
+    {
+      "id": "06038",
+      "context": "message",
+      "original": "Do you know what you\\nmean when you say that?{end_now}",
+      "revised": "Do you understand\nthe cost of his choice?{end_now}",
+      "reason": "Preserve second yes/no question without suggesting a different event.",
+      "source": "games/tbs/src/scene/fuchin_temple.c:FuchinTemple_BoyMonkSpeaksOfNyunpa"
+    },
+    {
+      "id": "06039",
+      "context": "message",
+      "original": "Well,{pause_20_skippable} one may have many\\ndifferent opinions\\nin this world,{pause_20_skippable} but...{page_break}I wish you could\\nunderstand our beliefs.{end_wait}",
+      "revised": "Well,{pause_20_skippable} we may disagree\nabout his sacrifice,{pause_20_skippable}\nbut please hear me.{page_break}I want you to understand\nwhy he chose this path.{end_wait}",
+      "reason": "Monk responds to disagreement while retaining religious conviction.",
+      "source": "games/tbs/src/scene/fuchin_temple.c:FuchinTemple_BoyMonkSpeaksOfNyunpa"
+    },
+    {
+      "id": "06040",
+      "context": "message",
+      "original": "To achieve enlightenment,\\none fasts to cleanse\\nbody and mind...{page_break}Freed from worldly\\nconcerns, one can focus\\nthe mind's powers.{end_wait}",
+      "revised": "We fast to cleanse\nbody and mind.{page_break}Free of worldly concerns,\nwe train the mind, even\nas the body weakens.{end_wait}",
+      "reason": "Preserve the practice and expose its human cost, consistent with Nyunpa fasting.",
+      "source": "games/tbs/src/scene/fuchin_temple.c:FuchinTemple_BoyMonkSpeaksOfNyunpa"
+    },
+    {
+      "id": "05690",
+      "context": "MsgImilTheMercuryLighthouseIsShiningMia",
+      "original": "The Mercury Lighthouse\\nis shining.{page_break}{actor_name:4} will be leaving\\nus soon, won't she?{end_wait}",
+      "revised": "The beacon is shining.\nWe should be relieved.{page_break}But {actor_name:4} will leave\nus soon, won't she?{end_wait}",
+      "reason": "Imil healed resident: preserve the beacon and apprehension about Mia leaving."
+    },
+    {
+      "id": "05705",
+      "context": "MsgImilItsNiceThatTheFountainCan",
+      "original": "It's nice that the fountain\\ncan heal us, but {actor_name:4} had\\nsomething...special.{end_wait}",
+      "revised": "The fountain can heal\nus again, but {actor_name:4}\nnever turned us away.{end_wait}",
+      "reason": "Imil elderly patient: retain fountain healing and gratitude for Mia."
+    },
+    {
+      "id": "05719",
+      "context": "MsgImilImGladTheBeaconHasBeen",
+      "original": "I'm glad the beacon has\\nbeen lit and the fountain\\nis flowing again.{page_break}But it's a shame that {actor_name:4}\\nis leaving the village...{end_wait}",
+      "revised": "The beacon is lit and\nthe fountain flows.{page_break}We will miss {actor_name:4}\nwhen she leaves us.{end_wait}",
+      "reason": "Imil restaurateur: preserve restoration and personal cost of departure."
+    },
+    {
+      "id": "05721",
+      "context": "MsgImilTheyCameToOurVillageAnd",
+      "original": "They came to our village\\nand now the fountain\\nis flowing.{page_break}They must truly be\\nour lucky charms.{end_wait}",
+      "revised": "They came to our village.\nNow the fountain flows.{page_break}I hope someone helps\nthem when they are\nin need, as they did us.{end_wait}",
+      "reason": "Imil inn attendant Mind Read: retain gratitude, reciprocity without inventing causal knowledge."
+    },
+    {
+      "id": "07387",
+      "context": "MsgVaultTheMayorsFamilyUrnIsOn",
+      "original": "The mayor's family urn\\nis on display now. You\\nought to go see it.{end_wait}",
+      "revised": "The mayor's family urn\nis on display again.\nDo go and see it.{page_break}It means a great deal\nto our family.{end_wait}",
+      "reason": "Vault revisit mayor's wife: retain the recovered urn on display and emphasize its personal value."
+    },
+    {
+      "id": "07393",
+      "context": "MsgVaultILoveFestivalsIllBetColosso",
+      "original": "I love festivals!\\nI'll bet Colosso is\\njust incredible.{end_wait}",
+      "revised": "I love festivals!\nColosso must be amazing.{page_break}I'd like to forget our\ntroubles for a while.{end_wait}",
+      "reason": "Vault revisit girl Mind Read: retain enthusiasm for Colosso and reflect the recent theft and escape without inventing new events."
+    },
+    {
+      "id": "06760",
+      "context": "MsgXianInteriorsMasterHamaHasGreatPowerYou",
+      "original": "Master Hama has great\\npower. You do, too,\\nyoung warrior.{page_break}You are both amazing.{end_wait}",
+      "revised": "Master Hama has great\npower. So do you,\nyoung warrior.{page_break}Thank goodness you came\nwhen Hsu needed you.{end_wait}",
+      "reason": "Feizhi's Mind Read following the party's rescue: retain Hama and the party's power, connect gratitude to Hsu's rescue."
+    },
+    {
+      "id": "06766",
+      "context": "MsgXianInteriorsMasterHamaHasGreatPowerSome",
+      "original": "Master Hama has great\\npower. Some was passed\\non to me.{page_break}I am quite happy.{end_wait}",
+      "revised": "Master Hama passed some\nof her power on to me.{page_break}I'm grateful. I hope\nI can help the next time\nsomeone is in danger.{end_wait}",
+      "reason": "Feizhi's alternate Mind Read: retain Hama's teaching and her gratitude, avoid asserting the party rescued Hsu."
+    },
+    {
+      "id": "08810",
+      "context": "message",
+      "original": "He's just a kid!\\nWhat does Babi think\\nColosso is? A playground?{end_wait}",
+      "revised": "He's just a kid!\nDoes Babi even care\nif he gets hurt?{end_wait}",
+      "reason": "Colosseum scripted crowd recognizes Isaac after Babi is saved. The objection is to his youth and the danger of competing, not new canon."
+    },
+    {
+      "id": "08811",
+      "context": "message",
+      "original": "Putting him in the finals\\nis an insult to everyone\\nwho cleared the trials!{end_wait}",
+      "revised": "The others fought their\nway through the trials.\nWhy should he skip them?{end_wait}",
+      "reason": "The next crowd member objects to Babi bypassing the qualifying trials, preserving the existing controversy and subsequent defense of Babi."
+    },
+    {
+      "id": "05869",
+      "context": "message",
+      "original": "That's what they make in\\nXian village on the other\\nside of the river.{page_break}The long road that runs\\nfrom there is called\\nSilk Road.{end_wait}",
+      "revised": "It comes from Xian,\non the other side\nof the river.{page_break}They call the long road\nfrom there the Silk Road.{end_wait}",
+      "reason": "Bilibin silk conversation Yes branch: preserve Xian, river and Silk Road geography."
+    },
+    {
+      "id": "05870",
+      "context": "message",
+      "original": "Caterpillars are raised\\non mulberry leaves.{page_break}When the caterpillars'\\ncocoons are unwound,\\nthey become silk thread.{page_break}The thread is then woven\\ninto cloth used\\nto make clothing{page_break}for wealthy people like\\nLady McCoy.{end_wait}",
+      "revised": "They feed caterpillars\nmulberry leaves until\nthey spin cocoons.{page_break}Then people unwind the\ncocoons into silk thread\nand weave it into cloth.{page_break}All that work to dress\nsomeone rich, like\nLady McCoy.{end_wait}",
+      "reason": "Bilibin silk conversation No branch: retain original silk-making explanation and wealthy Lady McCoy example, express class and labor through the child's perspective."
+    },
+    {
+      "id": "05872",
+      "context": "MsgBilibinClothesMadeWithSilkAreSo",
+      "original": "Clothes made with silk\\nare so smooth and shiny.{end_wait}",
+      "revised": "I like the feel of silk.\nI wonder if I'll ever\nhave a dress like hers.{end_wait}",
+      "reason": "Girl's existing Mind Read: retain her interest in silk, give personal weight to the contrast with Lady McCoy; no new plot facts."
+    },
+    {
+      "id": "05888",
+      "context": "message",
+      "original": "Hey, you! Are you done\\nyet?{end_wait}",
+      "revised": "You there! Why is this\nstill not finished?{end_wait}",
+      "reason": "Bilibin inn kitchen: preserve the head chef's impatient order and the subordinate's answer; reinforce pressure under strained supplies."
+    },
+    {
+      "id": "05889",
+      "context": "message",
+      "original": "Almost...{end_wait}",
+      "revised": "Almost done.\nI haven't stopped.{end_wait}",
+      "reason": "Bilibin inn kitchen: preserve the worker's unfinished task while showing exhaustion under the chef's existing demands."
+    },
+    {
+      "id": "05894",
+      "context": "message",
+      "original": "The head chef will yell\\nif you slow down...{end_wait}",
+      "revised": "If I stop for a moment,\nthe head chef will yell.{end_wait}",
+      "reason": "Bilibin waitress's existing spoken line: retain fear of slowing down and the chef's response, make the pressure personal."
+    },
+    {
+      "id": "05891",
+      "context": "MsgBilibinReallyThinkHeadChefHas",
+      "original": "I really think the\nhead chef has changed.\nIt's too much!{end_wait}",
+      "revised": "The head chef changed\nafter the curse lifted.\nHe never lets up.{end_wait}",
+      "reason": "Retain the worker noticing the chef’s changed behaviour after the curse; contextualize his existing overwork without adding plot facts."
+    },
+    {
+      "id": "05892",
+      "context": "message",
+      "original": "I can't keep up\nwith his energy!{end_wait}",
+      "revised": "I can't keep up.\nI'm tired all the time.{end_wait}",
+      "reason": "Retain the sequential reply about being unable to keep pace; make the exhaustion explicit."
+    },
+    {
+      "id": "05938",
+      "context": "message",
+      "original": "And did I not decline\\nyer offer when we\\nfirst met?{end_now}",
+      "revised": "I refused yer offer\\nwhen we first met,\\ndid I not?{end_now}",
+      "reason": "McCoy remembers refusing the party; retain the first yes/no question and its alternate branch."
+    },
+    {
+      "id": "05939",
+      "context": "message",
+      "original": "I did nae give it enough\\nconsideration back then.{end_wait}",
+      "revised": "I didnae listen when\\nI should have.{end_wait}",
+      "reason": "McCoy admits his earlier failure to listen, preserving his response to the first question."
+    },
+    {
+      "id": "05940",
+      "context": "message",
+      "original": "Are yeh no' just sayin'\\nthat tae appease me?{end_wait}",
+      "revised": "Yeh neednae spare me.\\nI know what I said.{end_wait}",
+      "reason": "McCoy rejects an attempt to excuse his earlier refusal, preserving the alternate response."
+    },
+    {
+      "id": "05941",
+      "context": "message",
+      "original": "And yet yeh went oan tae\\nbreak the curse despite\\nmy words, did yeh not?{end_now}",
+      "revised": "Yet yeh went tae Kolima\\nand broke the curse,\\ndespite my refusal?{end_now}",
+      "reason": "Keep the second yes/no question about ending the curse despite his refusal, with no change to progression or knowledge."
+    },
+    {
+      "id": "06745",
+      "context": "message",
+      "original": "You are much stronger\\nthan you look, warrior.{page_break}I have much respect\\nfor you now.{end_wait}",
+      "revised": "You are stronger than\nI had thought, warrior.{page_break}You helped save Altin.\nYou have my respect.{end_wait}",
+      "reason": "Xian warrior responds to affirmative Altin-rescue answer; retain respect without claiming he witnessed the battle."
+    },
+    {
+      "id": "06757",
+      "context": "message",
+      "original": "Hsu was saved, thanks\\nto you and Master Hama.{page_break}You have my deepest\\ngratitude.{end_wait}",
+      "revised": "You and Master Hama\nsaved Hsu from the rocks.{page_break}We feared we would lose\nhim. Thank you.{end_wait}",
+      "reason": "Xian gratitude acknowledges the actual rescue, retaining Hama and the party as rescuers."
+    },
+    {
+      "id": "06746",
+      "context": "message",
+      "original": "Oh... You are not the\\nstrong warrior Feizhi\\nspoke of?{end_wait}",
+      "revised": "Oh... You are not the\nwarrior Feizhi spoke of?{end_wait}",
+      "reason": "Retain alternate mistaken-identity response; remove redundant praise."
+    },
+    {
+      "id": "06715",
+      "context": "message",
+      "original": "That is terrible. No one\\ncan use Silk Road!{end_wait}",
+      "revised": "Then the Silk Road is\nstill unsafe. How will\nour traders get through?{end_wait}",
+      "reason": "Keep the adverse answer to the existing Lamakan question, with concrete trade consequences."
+    },
+    {
+      "id": "06716",
+      "context": "message",
+      "original": "The desert is fine?\\nThat is good to hear.{end_wait}",
+      "revised": "The desert is safe?\nThat is one less\nworry for our traders.{end_wait}",
+      "reason": "Preserve the reassuring answer without asserting all routes have reopened."
+    },
+    {
+      "id": "07585",
+      "context": "message",
+      "original": "Lately, we've been sighting\\ncreatures never before\\nseen in the Karagol.{end_wait}",
+      "revised": "We have sighted\ncreatures the Karagol\nhas never known.{page_break}The crew no longer\nknows what to expect.{end_wait}",
+      "reason": "Keep the unfamiliar sea creatures and emphasize the crew’s uncertainty without inventing casualties."
+    },
+    {
+      "id": "07587",
+      "context": "message",
+      "original": "Actually, some even came\\nonboard the ship and\\nattacked the crew.{end_wait}",
+      "revised": "Some climbed aboard.\nThe crew had to fight\nthem on the deck itself.{end_wait}",
+      "reason": "Retain the witnessed attack on the crew and make the danger to sailors concrete."
+    },
+    {
+      "id": "07589",
+      "context": "message",
+      "original": "We suspect that our\\nreplacement ship might\\nhave been attacked.{end_wait}",
+      "revised": "We fear the relief ship\nmay have met the same fate.{end_wait}",
+      "reason": "Keep the missing replacement ship a suspicion, not a confirmed loss."
+    },
+    {
+      "id": "07601",
+      "context": "message",
+      "original": "With you guys helping me\\nto keep the deck safe,\\nthe ship should be okay.{end_wait}",
+      "revised": "With you defending the\ndeck, the crew may yet\nget us safely to Tolbi.{end_wait}",
+      "reason": "Preserve the captain’s conditional confidence in the warriors while stressing the crew’s dependence on them."
+    },
+    {
+      "id": "07590",
+      "context": "message",
+      "original": "With such dangerous\\ncreatures around... You\\nmight need warriors!{end_wait}",
+      "revised": "Then the crew needs\nwarriors to keep those\nthings off the deck.{end_wait}",
+      "reason": "Preserve the suggestion that warriors are needed and connect it to the attacks just described."
+    },
+    {
+      "id": "07603",
+      "context": "message",
+      "original": "No... Now, we need\\nsomeone to protect the\\noarsmen...{end_wait}",
+      "revised": "Not yet. Someone must\nprotect the oarsmen.{page_break}If they cannot row,\nwe cannot sail.{end_wait}",
+      "reason": "Preserve the captain’s refusal to depart until the oarsmen are protected; explain the existing danger without adding events."
+    },
+    {
+      "id": "07607",
+      "context": "message",
+      "original": "Do you think they'd\\nhelp us out?{end_wait}",
+      "revised": "Do you think they would\nrisk their lives for us?{end_wait}",
+      "reason": "Preserve the question about whether the warriors will help protect the oarsmen; make the danger explicit, without changing the next answer about Angara."
+    },
+    {
+      "id": "07609",
+      "context": "message",
+      "original": "Hmmm... If they could help\\nout, we'd be unbeatable.{page_break}And, of course, we still\\nhave my lucky anchor...{end_wait}",
+      "revised": "With their help, we\nmight make it across.{page_break}And, of course, I still\nhave my lucky anchor...{end_wait}",
+      "reason": "Retain the conditional confidence in recruiting warriors and the anchor superstition; acknowledge the peril of the crossing without inventing casualties."
+    },
+    {
+      "id": "07592",
+      "context": "message",
+      "original": "If there are monsters,\\nI'll be glad to\\nhelp out.{end_wait}",
+      "revised": "If monsters come for the\ncrew, I'll help fight them.{end_wait}",
+      "reason": "ShipRooms_DiscussLaunchingWithoutAnchor: preserve the voluntary offer to fight monsters; make the threatened crew the reason to help."
+    },
+    {
+      "id": "07600",
+      "context": "message",
+      "original": "I'm a man of my word.\\nIf I said I'll help,\\nI'll help.{end_wait}",
+      "revised": "I gave you my word. I\nwon't stand aside when\nthe crew needs us.{end_wait}",
+      "reason": "Same scripted argument before anchor loss; preserve the warrior's pledge to help and contrast duty to others with the Colosso deadline. No altered progression or invented casualties."
+    },
+    {
+      "id": "07597",
+      "context": "message",
+      "original": "Hey, maybe you can give\\nus a hand, too, Sean!{end_wait}",
+      "revised": "Sean, they need help\non deck. Will you\nfight beside me?{end_wait}",
+      "reason": "Ouranos asks Sean to help the crew after hearing the danger; preserve the invitation and his friend's agency."
+    },
+    {
+      "id": "07599",
+      "context": "message",
+      "original": "Are you really going\\nto help out?{end_wait}",
+      "revised": "You'd risk your\nlives to help us?{end_wait}",
+      "reason": "Retain the crew's confirmation question before the pledge; acknowledge actual danger without inventing casualties."
+    },
+    {
+      "id": "07614",
+      "context": "message",
+      "original": "Oh, that? What's the big\\ndeal? So what if that\\nold trinket's gone.{end_wait}",
+      "revised": "It's an old trinket.\nLosing it won't make\nthe sea any worse.{end_wait}",
+      "reason": "Preserve passenger skepticism of captain's missing charm and actual danger; no new supernatural claim."
+    },
+    {
+      "id": "07618",
+      "context": "message",
+      "original": "Even if we find some\\nwarriors, we won't make\\nit without that anchor.{page_break}We're not leaving!{end_wait}",
+      "revised": "Warriors or no warriors,\nI won't risk my crew\nwithout that anchor.{page_break}We're not leaving!{end_wait}",
+      "reason": "Captain refuses departure until original anchor recovery. Reinforce responsibility for crew without changing condition."
+    },
+    {
+      "id": "07652",
+      "context": "message",
+      "original": "The Karagol Sea is\\nthick with monsters...{end_wait}",
+      "revised": "Monsters crowd the\nKaragol Sea. Finding\nthe anchor isn't enough.{end_wait}",
+      "reason": "Preserve captain's post-anchor warning; recovering the charm does not solve the monster danger."
+    },
+    {
+      "id": "07655",
+      "context": "message",
+      "original": "We need someone to\\nprotect the oarsmen.{end_wait}",
+      "revised": "The oarsmen have to\nkeep rowing. Someone\nmust protect them.{end_wait}",
+      "reason": "Preserve recruitment of warriors to defend the oarsmen; emphasize vulnerability and responsibility."
+    },
+    {
+      "id": "07663",
+      "context": "message",
+      "original": "How about it? You want\\nto join forces with us\\nand help out the ship?{end_now}",
+      "revised": "Will you stand with us\nand protect the crew?{end_now}",
+      "reason": "Preserve explicit yes/no recruitment question and prior deck defense objective; no new obligation."
+    },
+    {
+      "id": "07666",
+      "context": "message",
+      "original": "If you want to reach\\nTolbi, you'll give us a\\nhand so we can set sail.{end_wait}",
+      "revised": "The ship won't sail\nunprotected. Help us if\nyou want to reach Tolbi.{end_wait}",
+      "reason": "Preserve original refusal consequence and destination; tie crossing to crew safety."
+    },
+    {
+      "id": "07468",
+      "context": "message",
+      "original": "If a whole bunch of...them\\nappear while we're\\ncrossing the sea,{page_break}I won't be able to\\nhandle them alone.{end_wait}",
+      "revised": "If more of them attack\nwhile we cross the sea,{page_break}I can't defend\nthe deck alone.{end_wait}",
+      "reason": "Kaja's warning retains the sea crossing and the inability to defend alone."
+    },
+    {
+      "id": "07469",
+      "context": "message",
+      "original": "I'm sorry, but you'll have\\nto. I can't let anyone else\\nfight but you, Kaja.{end_wait}",
+      "revised": "I cannot spare another\nman. The rowers must\nstay at their oars, Kaja.{end_wait}",
+      "reason": "Preserve captain's refusal and crew constraints without changing the combat premise."
+    },
+    {
+      "id": "07463",
+      "context": "message",
+      "original": "You mean you still intend\\nto cross this dangerous\\nsea?{end_wait}",
+      "revised": "You still mean to send\nthis ship out? Even after\nthe last ship vanished?{end_wait}",
+      "reason": "Retain the objection to crossing and the missing replacement ship."
+    },
+    {
+      "id": "07464",
+      "context": "message",
+      "original": "It would be too big a loss\\nto let so many passengers\\nget away...{end_wait}",
+      "revised": "If we turn them away,\nwe lose every fare.\nWe cannot afford that.{end_wait}",
+      "reason": "Retain the economic motive for departure despite risk."
+    },
+    {
+      "id": "07465",
+      "context": "message",
+      "original": "Say, Kaja, how are\\nthe oarsmen doing?{end_wait}",
+      "revised": "Kaja, are the rowers\nstill willing to sail?{end_wait}",
+      "reason": "Retain the captain’s question and sharpen crew apprehension."
+    },
+    {
+      "id": "07466",
+      "context": "message",
+      "original": "They're fearless. There's\\nno problem there.{page_break}It's just that...{end_wait}",
+      "revised": "They'll row, Captain.\nThey know the risk.\nIt's just that...{end_wait}",
+      "reason": "Retain the crew’s willingness and Kaja’s hesitation."
+    },
+    {
+      "id": "07186",
+      "context": "MsgValeWhatHappenedToJennaHaventYou",
+      "original": "What happened to {actor_name:6}?\\nHaven't you found\\nher yet?{end_wait}",
+      "revised": "Any word of {actor_name:6}?\nIs there still no way\nto bring her home?{end_wait}",
+      "reason": "Preserve the NPC question about missing Jenna; emphasize the waiting family."
+    },
+    {
+      "id": "07219",
+      "context": "MsgValeYoureLeavingAgainSoon",
+      "original": "You're leaving again\\nsoon...aren't you?{end_wait}",
+      "revised": "You have to leave us\nagain so soon, don't you?{end_wait}",
+      "reason": "Preserve the return-visit departure question and sense of loss."
+    },
+    {
+      "id": "10266",
+      "context": "message",
+      "original": "Come, {actor_name:7}!{end_wait}",
+      "revised": "Stay close, {actor_name:7}!{end_wait}",
+      "reason": "Preserve Felix leaving with Sheba; emphasize his protective resolve immediately before the collapse."
+    },
+    {
+      "id": "10283",
+      "context": "message",
+      "original": "I can't...{end_wait}",
+      "revised": "I can't reach you!{end_wait}",
+      "reason": "Sheba answers Felix’s plea to take his hand; preserve her inability to reach him."
+    },
+    {
+      "id": "08615",
+      "context": "message",
+      "original": "Did you say you\\nknow Kraden?{end_now}",
+      "revised": "Kraden told you that? Do\nyou know him personally?{end_now}",
+      "reason": "Babi recognizes Kraden during the existing Altmiller conversation about Alchemy and death; retain yes/no question and response logic."
+    },
+    {
+      "id": "08658",
+      "context": "message",
+      "original": "He seemed to\\nknow Kraden.{end_wait}",
+      "revised": "He knew Kraden's name.\nWhy did it startle him?{end_wait}",
+      "reason": "The party recalls Babi’s reaction to Kraden without claiming the nature of their relationship."
+    },
+    {
+      "id": "06417",
+      "context": "message",
+      "original": "What are they for?{end_wait}",
+      "revised": "But who built them?\nWhat were they guarding?{end_wait}",
+      "reason": "Garet's question follows Mia's observation that the statues predate the flood; preserves uncertainty."
+    },
+    {
+      "id": "06420",
+      "context": "message",
+      "original": "I guess so... Hey, {actor_name:1},\\nwe should check that\\nchest before we go!{end_wait}",
+      "revised": "Then we need answers,\n{actor_name:1}. Check that chest\nbefore we leave.{end_wait}",
+      "reason": "Garet retains the Lifting Gem chest hint while connecting it to the ruins' mystery."
+    },
+    {
+      "id": "06254",
+      "context": "MsgXianWarriorWillShowMeYour",
+      "original": "Warrior, will you\\nshow me your Chi?{end_now}",
+      "revised": "Warrior, will you show\nme what your Chi can do?{end_now}",
+      "reason": "Preserve the master's request to demonstrate Chi, with emphasis on practice rather than title."
+    },
+    {
+      "id": "06255",
+      "context": "message",
+      "original": "Very good. Now show me.{end_wait}",
+      "revised": "Then show me. I will\njudge for myself.{end_wait}",
+      "reason": "Feh is a skeptical teacher; preserve accepted demonstration and event flow."
+    },
+    {
+      "id": "06730",
+      "context": "MsgXianDoPlanCrossDesertWarrior",
+      "original": "Do you plan to cross\\nthe desert, warrior?{end_now}",
+      "revised": "Are you crossing\nLamakan, warrior?{end_now}",
+      "reason": "Preserve the restaurant keeper’s question about the next campaign route and its continuation control."
+    },
+    {
+      "id": "06736",
+      "context": "MsgXianInteriorsHotFoodIsGoodForCrossing",
+      "original": "Hot food is good for\\ncrossing Lamakan Desert.{page_break}Hot food brings back\\nyour appetite.{end_wait}",
+      "revised": "Eat before you cross\nLamakan Desert.{page_break}Heat makes it easy to\nforget how hungry you are.{end_wait}",
+      "reason": "Give the pre-desert meal warning a concrete purpose without changing campaign geography or action."
+    },
+    {
+      "id": "03614",
+      "context": "MsgTolbiSpringWinningOrLosingIsPureLuck",
+      "original": "Winning or losing\\nis pure luck. I ain't\\ncheatin' nobody.{end_wait}",
+      "revised": "It's luck, not a promise.\nI can't give anyone\nback what they lose.{end_wait}",
+      "reason": "Keep the dice player’s defense of honest chance while acknowledging the real cost of gambling."
+    },
+    {
+      "id": "03616",
+      "context": "MsgTolbiSpringSometimesPeopleWhoHaveNeverPlayed",
+      "original": "Sometimes, people who\\nhave never played\\nLucky Dice win the most.{page_break}They call that\\nbeginner's luck.{end_wait}",
+      "revised": "New players sometimes win\nthe most. That does not\nmean their luck will last.{end_wait}",
+      "reason": "Retain beginner’s luck observation without presenting it as a dependable source of income."
+    },
+    {
+      "id": "03644",
+      "context": "MsgTolbiSpringTooBadIOnlyHaveOne",
+      "original": "Too bad I only\\nhave one Lucky Medal.{page_break}I don't want to risk losing\\nit if I miss, since it's\\nmy only one...{end_wait}",
+      "revised": "I've only one Lucky\nMedal. If I miss,\nthere's no second chance.{end_wait}",
+      "reason": "Preserve the reluctance to risk the only medal at Tolbi Spring."
+    },
+    {
+      "id": "03665",
+      "context": "MsgTolbiSpringHmmIWonderIfTheseKids",
+      "original": "Hmm... I wonder if\\nthese kids will take\\nall the best items...{end_wait}",
+      "revised": "I hope those children\ndon't take the best prizes.{page_break}I shouldn't envy\nthem, but I do.{end_wait}",
+      "reason": "Retain the spring spectator’s concern while exposing ordinary envy."
+    },
+    {
+      "id": "10646",
+      "context": "MsgBilibinLooksLikeEggSoupSoftEggs",
+      "original": "Looks like egg soup.{page_break}Soft eggs are key\\nto its flavor.{end_wait}",
+      "revised": "Egg soup. Soft eggs give it\nflavor, and a little broth\nmakes a small meal last.{end_wait}",
+      "reason": "Preserve the dish and preparation while tying household thrift to Bilibin scarcity."
+    },
+    {
+      "id": "10647",
+      "context": "MsgBilibinFreshOmelettesBilibinoOmelettesUseWild",
+      "original": "Fresh omelettes!{page_break}Bilibino omelettes use\\nWild Mushrooms\\ncaught in the area.{end_wait}",
+      "revised": "Fresh omelettes.{page_break}The cooks here gather\nwild mushrooms to make\nthe eggs go further.{end_wait}",
+      "reason": "Preserve the local mushroom omelette detail and Bilibin food culture."
+    },
+    {
+      "id": "10649",
+      "context": "MsgImilItLooksLikePorridgeItIs",
+      "original": "It looks like porridge.{page_break}It is the best thing\\nwhen you're sick!{end_wait}",
+      "revised": "Porridge.{page_break}When fever takes your\nappetite, even a little\nfood can help you recover.{end_wait}",
+      "reason": "Preserve Imil sickroom food detail."
+    },
+    {
+      "id": "10651",
+      "context": "MsgXianInteriorsTheyreMakingStirFryTheCabbage",
+      "original": "They're making stir-fry.{page_break}The cabbage looks\\nstrangely appetizing.{end_wait}",
+      "revised": "The cabbage is\nbeing stir-fried.{page_break}Even with so little on\nthe table, the smell\nmakes you hungry.{end_wait}",
+      "reason": "Preserve Xian stir-fry and appetite; emphasize hardship."
+    }
+  ],
+  "additions": [
+    {
+      "id": "12682",
+      "context": "MsgWeyardBabiFaranWitnessHint"
+    },
+    {
+      "id": "12683",
+      "context": "MsgWeyardBabiFaranRevealHint"
+    },
+    {
+      "id": "12684",
+      "context": "MsgVeilrestXianRoute"
+    },
+    {
+      "id": "12685",
+      "context": "MsgEnemyBlightcap"
+    },
+    {
+      "id": "12686",
+      "context": "MsgEnemyRotCreeper"
+    },
+    {
+      "id": "12687",
+      "context": "MsgEnemyRootWarden"
+    },
+    {
+      "id": "12688",
+      "context": "MsgEnemyLensSentinel"
+    },
+    {
+      "id": "12689",
+      "context": "MsgEnemyRiteWarden"
+    },
+    {
+      "id": "12690",
+      "context": "MsgWeyardAjaOrderDispatchAsk"
+    },
+    {
+      "id": "12691",
+      "context": "MsgWeyardAjaOrderDispatchReply"
+    },
+    {
+      "id": "12692",
+      "context": "MsgWeyardFuchinApeTrialAid"
+    },
+    {
+      "id": "12693",
+      "context": "MsgWeyardTretRootsSecured"
+    },
+    {
+      "id": "12694",
+      "context": "MsgWeyardLaliveroGrainWitnessMind"
+    },
+    {
+      "id": "12695",
+      "context": "MsgWeyardBlackmereRationReportPorter"
+    },
+    {
+      "id": "12696",
+      "context": "MsgWeyardBlackmereRationReportThought"
+    },
+    {
+      "id": "12697",
+      "context": "MsgWeyardNorthroadSupplyPacksMind"
+    },
+    {
+      "id": "12698",
+      "context": "MsgWeyardNorthroadSupplyReserveMind"
+    },
+    {
+      "id": "12699",
+      "context": "MsgWeyardNorthroadResidentWoodTalk"
+    },
+    {
+      "id": "12700",
+      "context": "MsgWeyardGateWarningWestThought"
+    },
+    {
+      "id": "12701",
+      "context": "MsgWeyardGateUnassistedThought"
+    },
+    {
+      "id": "12702",
+      "context": "MsgRiftTraceCompleteRecall"
+    },
+    {
+      "id": "12703",
+      "context": "MsgWeyardValeRescueGiftRemembered",
+      "reason": "Post-gift memory, pre-Kalay; no second reward or new flag."
+    },
+    {
+      "id": "12704",
+      "context": "MsgSarahXianWatchThought",
+      "reason": "Private road-watch consequence only after the actual witness flag; no new flag or relay."
+    },
+    {
+      "id": "12705",
+      "context": "MsgWeyardOssuaryRegisterCompared",
+      "reason": "Repeat examination after both impressions compared; no identities claimed."
+    },
+    {
+      "id": "12706",
+      "context": "MsgWeyardBlackmereImpressionsThought",
+      "reason": "Witness only reacts to evidence actually delivered."
+    },
+    {
+      "id": "12707",
+      "context": "MsgWeyardAjaSuhallaRelayIsaac",
+      "reason": "Earned Suhalla relay of local Lalivero grain order refusal; no claim that Aja has been defeated."
+    },
+    {
+      "id": "12708",
+      "context": "MsgWeyardAjaSuhallaRelayReply",
+      "reason": "Earned Suhalla relay of local Lalivero grain order refusal; no claim that Aja has been defeated."
+    },
+    {
+      "id": "12709",
+      "context": "MsgWeyardAjaSuhallaRelayRepeat",
+      "reason": "Earned Suhalla relay of local Lalivero grain order refusal; no claim that Aja has been defeated."
+    },
+    {
+      "id": "12710",
+      "context": "MsgWeyardAjaSuhallaRelayThought",
+      "reason": "Earned Suhalla relay of local Lalivero grain order refusal; no claim that Aja has been defeated."
+    },
+    {
+      "id": "12711",
+      "context": "MsgRiftCausewayCircuitHint",
+      "reason": "Optional Causeway circuit, unrelated to anchor seal."
+    },
+    {
+      "id": "12712",
+      "context": "MsgRiftCausewayCircuitFull",
+      "reason": "Optional Causeway circuit, unrelated to anchor seal."
+    },
+    {
+      "id": "12713",
+      "context": "MsgRiftCausewayCircuitDone",
+      "reason": "Optional Causeway circuit, unrelated to anchor seal."
+    },
+    {
+      "id": "12714",
+      "context": "MsgVeilrestGardenNeed",
+      "reason": "Veilrest medicinal garden follow-through."
+    },
+    {
+      "id": "12715",
+      "context": "MsgVeilrestGardenTended",
+      "reason": "Veilrest medicinal garden follow-through."
+    },
+    {
+      "id": "12716",
+      "context": "MsgVeilrestGardenWest",
+      "reason": "Veilrest medicinal garden follow-through."
+    },
+    {
+      "id": "12717",
+      "context": "MsgVeilrestGardenEast",
+      "reason": "Veilrest medicinal garden follow-through."
+    },
+    {
+      "id": "12718",
+      "context": "MsgVeilrestGardenRepeat",
+      "reason": "Veilrest medicinal garden follow-through."
+    },
+    {
+      "id": "12719",
+      "context": "MsgVeilrestGardenHint",
+      "reason": "Veilrest medicinal garden follow-through."
+    },
+    {
+      "id": "12720",
+      "context": "MsgVeilrestGardenFull",
+      "reason": "Veilrest medicinal garden follow-through."
+    },
+    {
+      "id": "12721",
+      "context": "MsgVeilrestGardenReward",
+      "reason": "Veilrest medicinal garden follow-through."
+    },
+    {
+      "id": "12722",
+      "context": "MsgWeyardKegareChallengeChoice",
+      "reason": "Optional Kegare challenge readiness; defer without consuming the witness scene."
+    },
+    {
+      "id": "12723",
+      "context": "MsgWeyardKegareChallengeDefer",
+      "reason": "Optional Kegare challenge readiness; defer without consuming the witness scene."
+    },
+    {
+      "id": "12724",
+      "context": "MsgWeyardGaolWardBothOpen",
+      "reason": "Permanent ward access feedback."
+    },
+    {
+      "id": "12725",
+      "context": "MsgWeyardBlackmereDispatchBefore",
+      "reason": "Blackmere ration dispatcher; before/after anonymous Gaol report, no new flag or reward."
+    },
+    {
+      "id": "12726",
+      "context": "MsgWeyardBlackmereDispatchBeforeMind",
+      "reason": "Blackmere ration dispatcher; before/after anonymous Gaol report, no new flag or reward."
+    },
+    {
+      "id": "12727",
+      "context": "MsgWeyardBlackmereDispatchAfter",
+      "reason": "Blackmere ration dispatcher; before/after anonymous Gaol report, no new flag or reward."
+    },
+    {
+      "id": "12728",
+      "context": "MsgWeyardBlackmereDispatchAfterMind",
+      "reason": "Blackmere ration dispatcher; before/after anonymous Gaol report, no new flag or reward."
+    },
+    {
+      "id": "12729",
+      "context": "MsgWeyardAjaKalayRelayIsaac",
+      "reason": "Earned Aja evidence return: both Kalay account returned and Suhalla relay; no automatic knowledge, no false defeat."
+    },
+    {
+      "id": "12730",
+      "context": "MsgWeyardAjaKalayRelayWorker",
+      "reason": "Earned Aja evidence return: both Kalay account returned and Suhalla relay; no automatic knowledge, no false defeat."
+    },
+    {
+      "id": "12731",
+      "context": "MsgWeyardAshGateTestimonyIsaac",
+      "revised": "The man you hired spoke\nto the palace guards.\nThey know about the road.{end_wait}",
+      "reason": "Suhalla confrontation: recall Bilibin hireling testimony only after the actual report."
+    },
+    {
+      "id": "12732",
+      "context": "MsgWeyardAshGateTestimonyReply",
+      "revised": "He was afraid of you.\nNow he is afraid of them.\nDid that make him free?{end_wait}",
+      "reason": "Suhalla confrontation: recall Bilibin hireling testimony only after the actual report."
+    },
+    {
+      "id": "12733",
+      "context": "MsgWeyardMournhollowClerkComparedMind",
+      "revised": "I can hide the names.\nBut those false entries\nwill still be there.{end_wait}",
+      "reason": "Blackmere private thoughts reflect earned comparison or actual reward; no premature knowledge."
+    },
+    {
+      "id": "12734",
+      "context": "MsgWeyardMournhollowWorkshopRewardMind",
+      "revised": "I hope they never need\nthat smoke bomb.\nThe roads are cruel.{end_wait}",
+      "reason": "Blackmere private thoughts reflect earned comparison or actual reward; no premature knowledge."
+    },
+    {
+      "id": "12735",
+      "context": "MsgWeyardMournhollowEastHomeTable",
+      "revised": "Dust coats the table.\\nThe room is silent.{end_wait}",
+      "reason": "Environmental examination of existing abandoned settlement home; no clue flag, lore, item or quest state."
+    },
+    {
+      "id": "12736",
+      "context": "MsgWeyardKegareChallengeReturn",
+      "revised": "You still stand\nbetween me and Mia.{end_wait}",
+      "reason": "Repeat challenge only after previously accepted confrontation; no assumption of win/loss or new knowledge."
+    },
+    {
+      "id": "12737",
+      "context": "MsgWeyardSarahKalayReturn",
+      "revised": "Still following the trail.\nHave you come to spar?{end_wait}",
+      "reason": "Sarah recognizes a returning visitor without replaying the lead."
+    },
+    {
+      "id": "12738",
+      "context": "MsgWeyardDockCargoReleaseRequest",
+      "revised": "The worker must agree\nto keep that bag ashore.\nSpeak to him first.{end_wait}",
+      "reason": "Existing manifest objective: obtain worker commitment before boarding."
+    },
+    {
+      "id": "12739",
+      "context": "MsgWeyardDockCargoReleaseReport",
+      "revised": "His sister asked us to\nleave the bag ashore.\nCan you see to it?{end_wait}",
+      "reason": "Existing manifest objective: obtain worker commitment before boarding."
+    },
+    {
+      "id": "12740",
+      "context": "MsgWeyardDockCargoReleaseWorker",
+      "revised": "I'll mark it for unloading.\nTell the man at the\nplank it's settled.{end_wait}",
+      "reason": "Existing manifest objective: obtain worker commitment before boarding."
+    },
+    {
+      "id": "12741",
+      "context": "MsgWeyardTretLaurelAfterRoots",
+      "revised": "You heard him. Drive\nthem from his roots, then\nthe water can reach him.{end_wait}",
+      "reason": "Laurel acknowledges the Tret-first Mind Read route."
+    },
+    {
+      "id": "12742",
+      "context": "MsgWeyardSarahVenusFallReport",
+      "revised": "Sheba fell at Venus\nLighthouse. Felix\nwent after her.{page_break}We lost sight of them both.{end_wait}",
+      "reason": "Post-Venus first-hand report links Sarah to Sheba and Felix without asserting their fate or family relationship."
+    },
+    {
+      "id": "12743",
+      "context": "MsgWeyardSarahVenusFallReply",
+      "revised": "Then I'll ask the boatmen\nto look for both. We don't\nknow what happened to them.{end_wait}",
+      "reason": "Post-Venus first-hand report links Sarah to Sheba and Felix without asserting their fate or family relationship."
+    },
+    {
+      "id": "12744",
+      "context": "MsgWeyardAqueductMaintenanceRecord",
+      "revised": "The last keeper wrote: We\nsealed the lower channels\nto save our reservoir.{page_break}Those below must\nfend for themselves.{end_wait}",
+      "reason": "Aqueduct purpose and practical completion reward; downstream callback gated by drainage."
+    },
+    {
+      "id": "12745",
+      "context": "MsgWeyardAqueductRingFull",
+      "revised": "A ring lies in the\nhousing. There is\nno room in our bags.{end_wait}",
+      "reason": "Aqueduct purpose and practical completion reward; downstream callback gated by drainage."
+    },
+    {
+      "id": "12746",
+      "context": "MsgWeyardAqueductRingClaimed",
+      "revised": "Recovered the Regulator\nRing. The keeper\nleft it behind.{end_wait}",
+      "reason": "Aqueduct purpose and practical completion reward; downstream callback gated by drainage."
+    },
+    {
+      "id": "12747",
+      "context": "MsgWeyardAltinAqueductRestored",
+      "revised": "The old channel\nis flowing again.{page_break}We can clear the silt\nfrom the irrigation ditch.{end_wait}",
+      "reason": "Aqueduct purpose and practical completion reward; downstream callback gated by drainage."
+    },
+    {
+      "id": "12748",
+      "context": "MsgWeyardAltinAqueductRoute",
+      "revised": "The old waterworks lie\neast of the trail from\nthe mountain's west exit.{page_break}Our ditch still runs dry.{end_wait}",
+      "reason": "After Hydros victory, Altin resident points to optional Aqueduct; completion branch preserved."
+    },
+    {
+      "id": "12749",
+      "context": "MsgWeyardBlackmereYardTally",
+      "revised": "The clerk has your report.{page_break}I counted every sack\nthat reached this yard.\nTake my tally to him.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12750",
+      "context": "MsgWeyardBlackmereYardRepeat",
+      "revised": "You have my tally. The\ndispatch worker keeps\na separate record.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12751",
+      "context": "MsgWeyardBlackmereDispatchTally",
+      "revised": "Here is my receipt for the\nsacks sent to the yard.{page_break}No names on it. Let the\nclerk compare the counts.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12752",
+      "context": "MsgWeyardBlackmereDispatchRepeat",
+      "revised": "The receipt is yours.\nThe yard porter counted\nwhat actually arrived.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12753",
+      "context": "MsgWeyardBlackmereRationCompare",
+      "revised": "The two counts agree. The\nfood was never lost. Those\nshares are still in stock.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12754",
+      "context": "MsgWeyardBlackmereRationReleased",
+      "revised": "I cannot restore\ntheir names.{page_break}But I can release\nthe held shares as\nemergency rations.{page_break}I will keep the\nreceipt separate.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12755",
+      "context": "MsgWeyardBlackmereRationNeedTallies",
+      "revised": "Bring me the yard tally\nand the dispatch receipt.{page_break}Then I can account\nfor the held stock.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12756",
+      "context": "MsgWeyardBlackmereElderRationReceived",
+      "revised": "They gave me\nenough for today.{page_break}I can go home without\ntelling my family to wait.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12757",
+      "context": "MsgWeyardBlackmereElderRationThought",
+      "revised": "One meal. I wish it could\nalways be this simple.{end_wait}",
+      "reason": "Blackmere post-report ration reconciliation; no names exposed; no extra item or wallet reward."
+    },
+    {
+      "id": "12758",
+      "context": "MsgWeyardLaliveroOrderNeedCopy",
+      "revised": "We have his testimony.\nNow ask my partner for\na copy of the order.{end_wait}",
+      "reason": "Independent Lalivero requisition testimony; written order still required before revocation."
+    },
+    {
+      "id": "12759",
+      "context": "MsgWeyardLaliveroOrderWitnessRepeat",
+      "revised": "I will stand by what I\ntold you. Let the soldiers\nanswer for the grain.{end_wait}",
+      "reason": "Independent Lalivero requisition testimony; written order still required before revocation."
+    },
+    {
+      "id": "12760",
+      "context": "MsgWeyardLaliveroOrderAskIndependent",
+      "revised": "Did you see the soldiers\ntake grain from the stores?{end_wait}",
+      "reason": "Independent Lalivero requisition testimony; written order still required before revocation."
+    },
+    {
+      "id": "12761",
+      "context": "MsgWeyardMournhollowJointIsaac",
+      "revised": "The burial register is\nmissing three names.{page_break}The delivery records\ndon't tell us where\nthe families went.{end_wait}",
+      "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    },
+    {
+      "id": "12762",
+      "context": "MsgWeyardMournhollowJointClerk",
+      "revised": "We can prove two\nwrongs, not that they\nbefell the same people.{page_break}I will keep the accounts\nside by side, but\nnever join the names.{end_wait}",
+      "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    },
+    {
+      "id": "12763",
+      "context": "MsgWeyardMournhollowJointRepeat",
+      "revised": "Both accounts are safe.{page_break}I have left the missing\nnames blank. No one will\nfill them with guesses.{end_wait}",
+      "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    },
+    {
+      "id": "12764",
+      "context": "MsgWeyardMournhollowJointFamily",
+      "revised": "The clerk told me what\nthe records cannot prove.{page_break}At least I can keep\nlooking without someone\ndeclaring them dead.{end_wait}",
+      "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    },
+    {
+      "id": "12765",
+      "context": "MsgWeyardMournhollowJointFamilyMind",
+      "revised": "I wanted a name so\nbadly. But a false name\nwould end the search.{end_wait}",
+      "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    },
+    {
+      "id": "12766",
+      "context": "MsgWeyardMournhollowJointRewardOffer",
+      "revised": "You kept those accounts\nhonest. Take a Hard Nut\nfrom my travel stores.{page_break}You'll need your strength.{end_wait}",
+      "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    },
+    {
+      "id": "12767",
+      "context": "MsgWeyardMournhollowJointRewardFull",
+      "revised": "Your bags are full. I'll\nkeep the Hard Nut here.{end_wait}",
+      "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    },
+    {
+      "id": "12768",
+      "context": "MsgWeyardMournhollowJointReward",
+      "revised": "Isaac received a Hard Nut!{end_wait}",
+      "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    }
+  ],
+  "item_slot_allocations": [
+    {
+      "id": "00130",
+      "context": "message",
+      "original": "?",
+      "revised": "Ring: PP and Mercury resist",
+      "reason": "Previously unnamed item 0x0d; not a vanilla dialogue replacement."
+    },
+    {
+      "id": "00399",
+      "context": "message",
+      "original": "?",
+      "revised": "{article_class:2}Regulator Ring",
+      "reason": "Previously unnamed item 0x0d; not a vanilla dialogue replacement."
+    }
+  ]
+}

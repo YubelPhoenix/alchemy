@@ -321,7 +321,12 @@ enum WorldMapActorId {
   ACTOR_TO_BLACKMERE,
   ACTOR_TO_OSSUARY,
   ACTOR_TO_MOURNHOLLOW,
-  ACTOR_TO_PORT_VEYLAN
+  ACTOR_TO_FORSAKEN_PARISH,
+  ACTOR_TO_VEILREST,
+#if ASHFALL_NAVAL_EASTERN
+  ACTOR_TO_PORT_VEYLAN,
+#endif
+  ACTOR_TO_AQUEDUCT
 };
 
 /// Where the Umbral Rift's monolith stands: open meadow east of Vale.
@@ -935,6 +940,45 @@ static void WorldMap_EnterMournhollow(void) {
   if (icon == NULL || icon->x.fixed != PIXELS(5482) || icon->z.fixed != PIXELS(1902)) return;
   Sound_PlaySong(SE_MAP_EXIT);
   Import_EventSetExitRequest(WORLD_MAP_TO_MOURNHOLLOW);
+}
+
+/* Isolated Pass457 placement candidate: use the recovered Pass302 site.
+ * Temporary native temple icon; no new flag, keep the northern story gate. */
+static void WorldMap_EnterForsakenParish(void) {
+  struct Actor *icon;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
+      !GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) return;
+  icon = Actor_Lookup(ACTOR_TO_FORSAKEN_PARISH);
+  if (icon == NULL || icon->x.fixed != PIXELS(7530) ||
+      icon->z.fixed != PIXELS(1098)) return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_FORSAKEN_PARISH);
+}
+
+/* Optional waterworks on the side spur east of the Altin Peak west-exit trail. */
+#define AQUEDUCT_ICON_X 6992
+#define AQUEDUCT_ICON_Z 1732
+static void WorldMap_EnterAqueduct(void) {
+  struct Actor *icon;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
+      !GameFlag_Get(FLAG_HYDROS_STATUES_DEFEATED)) return;
+  icon = Actor_Lookup(ACTOR_TO_AQUEDUCT);
+  if (icon == NULL || icon->x.fixed != PIXELS(AQUEDUCT_ICON_X) ||
+      icon->z.fixed != PIXELS(AQUEDUCT_ICON_Z)) return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_AQUEDUCT);
+}
+
+/* Hidden until a resident of Xian supplies the route. */
+static void WorldMap_EnterVeilrest(void) {
+  struct Actor *icon;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
+      !GameFlag_Get(FLAG_VEILREST_ROUTE_KNOWN)) return;
+  icon = Actor_Lookup(ACTOR_TO_VEILREST);
+  if (icon == NULL || icon->x.fixed != PIXELS(7478) ||
+      icon->z.fixed != PIXELS(1750)) return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_VEILREST);
 }
 
 #if ASHFALL_NAVAL_EASTERN
@@ -2621,7 +2665,15 @@ static void WorldMap_MiaRejoinsParty(void) {
   Event_WaitFrames(40);
   Event_SetMessageId(MsgDarkAerieGaretHurt);
   WorldMap_MiaSay(ACTOR_GARET, 20);
+  // Reuse two original Mercury aftermath slots in the active road reunion.
+  // Explicit resets preserve the four existing dialogue messages and order.
+  Event_SetMessageId(5657);
   WorldMap_MiaSay(ACTOR_MIA, 20);
+  Event_SetMessageId(MsgDarkAerieMiaTookThem);
+  WorldMap_MiaSay(ACTOR_MIA, 20);
+  Event_SetMessageId(5659);
+  WorldMap_MiaSay(ACTOR_MIA, 20);
+  Event_SetMessageId(MsgDarkAerieIvanTogether);
   WorldMap_MiaSay(ACTOR_IVAN, 20);
   WorldMap_MiaSay(ACTOR_MIA, 20);
   GameFlag_Set(FLAG_MERCURY_LIGHTHOUSE_AERIE_ALEX_APPEARED);
@@ -3770,6 +3822,9 @@ struct SceneEntrance gWorldSceneEntrances[] = {
     {WORLD_MAP_FROM_BLACKMERE, CONDITION_ALWAYS, 5530, 0, 1902, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_OSSUARY, CONDITION_ALWAYS, 5578, 0, 1940, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_MOURNHOLLOW, CONDITION_ALWAYS, 5482, 0, 1940, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_FORSAKEN_PARISH, CONDITION_ALWAYS, 7530, 0, 1146, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_VEILREST, CONDITION_ALWAYS, 7478, 0, 1798, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_AQUEDUCT, CONDITION_ALWAYS, 6944, 0, 1732, FACING_WEST, 0, -1, -1, -1, -1, 0},
 #if ASHFALL_NAVAL_EASTERN
     {WORLD_MAP_FROM_PORT_VEYLAN, CONDITION_ALWAYS, 7912, 0, 3928, FACING_WEST, 0, -1, -1, -1, -1, 0},
 #endif
@@ -3915,6 +3970,9 @@ u32 gWorldMapExits[] = {
     SCENE_EXIT(WORLD_MAP_TO_BLACKMERE, Blackmere, 1),
     SCENE_EXIT(WORLD_MAP_TO_OSSUARY, OssuaryGallery, 1),
     SCENE_EXIT(WORLD_MAP_TO_MOURNHOLLOW, Mournhollow, 1),
+    SCENE_EXIT(WORLD_MAP_TO_FORSAKEN_PARISH, ForsakenParish, 1),
+    SCENE_EXIT(WORLD_MAP_TO_VEILREST, Veilrest, 1),
+    SCENE_EXIT(WORLD_MAP_TO_AQUEDUCT, AqueductGallery, 1),
 #if ASHFALL_NAVAL_EASTERN
     SCENE_EXIT(WORLD_MAP_TO_PORT_VEYLAN, NorthroadPortVeylan, 1),
 #endif
@@ -4051,10 +4109,16 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
     { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ), (s32)gWorldMapAlignToMapScript,
         PIXELS(5578), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_STUMP_VILLAGE, IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ), (s32)gWorldMapAlignToMapScript, PIXELS(5482), 0, PIXELS(1902), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_TEMPLE, IF_FLAG_SET(FLAG_KOLIMA_CURSE_LIFTED), (s32)gWorldMapAlignToMapScript,
+        PIXELS(7530), 0, PIXELS(1098), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_WORLD_MAP_VILLAGE, IF_FLAG_SET(FLAG_VEILREST_ROUTE_KNOWN), (s32)gWorldMapAlignToMapScript,
+        PIXELS(7478), 0, PIXELS(1750), FACING_SOUTH, TALK_FACING_KEEP, 0 },
 #if ASHFALL_NAVAL_EASTERN
     { SPRITE_WORLD_MAP_DOCK, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), (s32)gWorldMapAlignToMapScript,
         PIXELS(NAVAL_VEYLAN_ICON_X), 0, PIXELS(NAVAL_VEYLAN_ICON_Z), FACING_WEST, TALK_FACING_KEEP, 0 },
 #endif
+    { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_HYDROS_STATUES_DEFEATED), (s32)gWorldMapAlignToMapScript,
+        PIXELS(AQUEDUCT_ICON_X), 0, PIXELS(AQUEDUCT_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
     { ACTOR_GARET, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
@@ -4254,6 +4318,9 @@ struct Trigger gWorldTriggers[] = {
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_BLACKMERE), CONDITION_ALWAYS, EVENT(WorldMap_EnterBlackmere) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_OSSUARY), CONDITION_ALWAYS, EVENT(WorldMap_EnterOssuary) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_MOURNHOLLOW), CONDITION_ALWAYS, EVENT(WorldMap_EnterMournhollow) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_FORSAKEN_PARISH), CONDITION_ALWAYS, EVENT(WorldMap_EnterForsakenParish) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_VEILREST), CONDITION_ALWAYS, EVENT(WorldMap_EnterVeilrest) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_AQUEDUCT), CONDITION_ALWAYS, EVENT(WorldMap_EnterAqueduct) },
 #if ASHFALL_NAVAL_EASTERN
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_PORT_VEYLAN), CONDITION_ALWAYS, EVENT(WorldMap_EnterPortVeylan) },
 #endif

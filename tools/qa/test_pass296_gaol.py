@@ -35,8 +35,8 @@ for(int a=0;a<2;a++)for(int b=0;b<2;b++)for(int c=0;c<2;c++){
  IntakeLever();assert(copies==2*eligible);
  memset(f,0,sizeof(f));copies=0;f[FLAG_GAOL_WARD_LEDGER]=a;f[FLAG_GAOL_WARD_WITNESS]=b;
  if(c){WardMarks();}assert(f[FLAG_GAOL_WARD_MARKS]==c&&f[FLAG_GAOL_WARD_WITNESS]==b);
- WardRelease();assert(f[FLAG_GAOL_WARD_RELEASED]==eligible);assert(copies==2*eligible);WardRelease();assert(copies==2*eligible);
- WardSelector();assert(f[FLAG_GAOL_WARD_EAST]&&f[FLAG_GAOL_WARD_RELEASED]==eligible);WardSelector();assert(!f[FLAG_GAOL_WARD_EAST]&&f[FLAG_GAOL_WARD_RELEASED]==eligible);assert(copies==24+2*eligible);
+ WardRelease();assert(f[FLAG_GAOL_WARD_RELEASED]==eligible);assert(copies==14*eligible);WardRelease();assert(copies==14*eligible);
+ WardSelector();assert(f[FLAG_GAOL_WARD_EAST]==!eligible&&f[FLAG_GAOL_WARD_RELEASED]==eligible);WardSelector();assert(!f[FLAG_GAOL_WARD_EAST]&&f[FLAG_GAOL_WARD_RELEASED]==eligible);assert(copies==24*(1-eligible)+14*eligible);
 }
 memset(f,0,sizeof(f));IntakeLedger();IntakeWitness();WardLedger();WardWitness();assert(f[FLAG_GAOL_INTAKE_LEDGER]&&f[FLAG_GAOL_INTAKE_WITNESS]&&f[FLAG_GAOL_WARD_LEDGER]&&f[FLAG_GAOL_WARD_WITNESS]);memset(f,0,sizeof(f));IntakeThought();assert(f[FLAG_GAOL_INTAKE_WITNESS]&&!f[FLAG_GAOL_INTAKE_LEDGER]&&msg==MsgWeyardGaolIntakeThought);IntakeLever();assert(!f[FLAG_GAOL_INTAKE_OPEN]);IntakeLedger();IntakeLever();assert(f[FLAG_GAOL_INTAKE_OPEN]);WardThought();assert(f[FLAG_GAOL_WARD_WITNESS]&&!f[FLAG_GAOL_WARD_LEDGER]&&msg==MsgWeyardGaolWardThought);WardRelease();assert(!f[FLAG_GAOL_WARD_RELEASED]);WardLedger();WardRelease();assert(f[FLAG_GAOL_WARD_RELEASED]);WardEnd();assert(starts==ends);return 0;}
 ''')

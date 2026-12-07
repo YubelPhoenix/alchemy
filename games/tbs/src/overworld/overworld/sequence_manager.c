@@ -121,13 +121,13 @@ void Scene_ReturnFromSequence(s32 result) {
       GameFlag_SetFar(FLAG_VALE_STORM_SECOND_MONSTER_FOUGHT);
   }
   // The party must be whole BEFORE any destination scene starts creating its
-  // followers. On a loss clear the fight flag here; on a win keep it for
-  // Vale_MysteryLeaderAftermath to finish the scene.
+  // followers. Only a one-enemy victory keeps the fight flag for
+  // VenusLighthouse_MysteryLeaderAftermath; all other results allow retry.
   if (GameFlag_GetFar(FLAG_DARK_MYSTERY_PENDING) != 0) {
     Party_AddMember(GARET);
     Party_AddMember(IVAN);
     Party_AddMember(MIA);
-    if (result == -1)
+    if (result != 1)
       GameFlag_ClearFar(FLAG_DARK_MYSTERY_PENDING);
   }
   if (result == -1) {
@@ -169,6 +169,9 @@ void Scene_ReturnFromSequence(s32 result) {
     GameFlag_ClearFar(FLAG_WEYARD_GOMA_BRIDGE_FIGHT);
     GameFlag_ClearFar(FLAG_WEYARD_SANCTUM_DUEL_PENDING);
     GameFlag_ClearFar(FLAG_SURVEY_ALCOVE_PENDING);
+    // The sanctuary guardian also returns to the last Sanctum on defeat.
+    // Do not carry its armed victory state into a later encounter.
+    GameFlag_ClearFar(FLAG_SURVEY_GOLEM_PENDING);
     // ... and Karis in her pentagram.
     if (GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN) == 0)
       GameFlag_ClearFar(FLAG_DARK_RIFT_KARIS_FOUGHT);

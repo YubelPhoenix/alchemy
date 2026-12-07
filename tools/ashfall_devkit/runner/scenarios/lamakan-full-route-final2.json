@@ -1,0 +1,297 @@
+{
+  "name": "Pass457 Lamakan first trail guard, both clues, persistence and exit",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertCave",
+    "entrance": 4,
+    "xz": [
+      136,
+      280
+    ],
+    "flags": [
+      "0xa98",
+      "0xaa7"
+    ],
+    "clear": [
+      "0xa99",
+      "0xa9a",
+      "0xaa8",
+      "0xaca",
+      "0xacb",
+      "0xacc",
+      "0xacd"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa98": 1,
+          "0xaa7": 1,
+          "0xa99": 0,
+          "0xaa8": 0,
+          "0xa9a": 0
+        }
+      }
+    },
+    {
+      "shot": "survey-before"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa99": 1,
+          "0xa9a": 0
+        }
+      }
+    },
+    {
+      "shot": "revealed"
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "max": 8,
+      "hold": 0.03,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "near": [
+          136,
+          280,
+          7
+        ]
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1
+    },
+    {
+      "shot": "examined"
+    },
+    {
+      "free": true,
+      "or_battle": true,
+      "max": 30,
+      "wait": 0.75
+    },
+    {
+      "wait": 3
+    },
+    {
+      "battle_checkpoint": "trail-guard-formation"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LamakanDesertCave",
+        "entrance": 97,
+        "sequence_result": 2,
+        "flags": {
+          "0xaa7": 0,
+          "0xaa8": 0,
+          "0xa98": 1,
+          "0xa99": 1,
+          "0xa9a": 0
+        }
+      }
+    },
+    {
+      "shot": "victory-return"
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "max": 8,
+      "hold": 0.03,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "near": [
+          136,
+          280,
+          7
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1
+    },
+    {
+      "shot": "record-first-trace"
+    },
+    {
+      "free": true,
+      "max": 35,
+      "wait": 0.75
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa9a": 1,
+          "0xa98": 1,
+          "0xacb": 0,
+          "0xacc": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "recorded"
+    },
+    {
+      "walk_to": [
+        136,
+        220
+      ],
+      "tol": 2,
+      "budget": 80,
+      "expect_scene": "SceneId_LamakanDesertCave"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xacb": 1,
+          "0xacc": 0
+        }
+      }
+    },
+    {
+      "shot": "upper-revealed"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "shot": "upper-dialogue"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.75
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa98": 1,
+          "0xa9a": 1,
+          "0xacb": 1,
+          "0xacc": 1,
+          "0xaa7": 0,
+          "0xaa8": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "both-recorded"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa98",
+          "0xa9a",
+          "0xacb",
+          "0xacc",
+          "0xaa7",
+          "0xaa8"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LamakanDesertCave",
+        "flags": {
+          "0xa98": 1,
+          "0xa9a": 1,
+          "0xacb": 1,
+          "0xacc": 1,
+          "0xaa7": 0,
+          "0xaa8": 0
+        }
+      }
+    },
+    {
+      "shot": "after-reload"
+    },
+    {
+      "walk_to": [
+        136,
+        296
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_LamakanDesertCave"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 1
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.75
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "A",
+      "max": 30,
+      "wait": 0.75
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "entrance": 53,
+        "flags": {
+          "0xa98": 0,
+          "0xa9a": 1,
+          "0xacb": 1,
+          "0xacc": 1,
+          "0xaa7": 0,
+          "0xaa8": 0
+        }
+      }
+    },
+    {
+      "shot": "world-exit"
+    }
+  ]
+}

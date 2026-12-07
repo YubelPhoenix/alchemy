@@ -24,6 +24,7 @@
 	.set import.Scene_AssignViewFlags, 1
 	.set import.Event_AskYesNoWithActorAnimation, 1
 	.set import.Party_LearnAbility, 1
+	.set import.Party_RestoreHpPp, 1
 	.set import.Actor_GetById, 1
 	.set import.Actor_ReleaseById, 1
 	.set import.Actor_SetSpeedParameters, 1

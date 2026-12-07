@@ -7,7 +7,7 @@ from test_pass295_continuity import run_c
 class LaliveroReports(unittest.TestCase):
     def test_independent_reports(self):
         code = section('lalivero.c', '  // Independent testimony gathered', '  // Iodem walks back into the leader.')
-        flags = sorted(set(re.findall(r'FLAG_\w+', code)))
+        flags = sorted(set(re.findall(r'FLAG_\w+', code)) | {'FLAG_WEYARD_KEGARE_ALTIN_WITNESSED'})
         msgs = sorted(set(re.findall(r'MsgWeyard\w+', code)))
         run_c('''#include <assert.h>
 #include <string.h>
@@ -25,7 +25,7 @@ for(int mask=0;mask<16;mask++){
   int before[4];memcpy(before,bits,sizeof bits);count=0;report();int n=0;
   if(bits[FLAG_WEYARD_SARAH_PUBLIC_NOTICE]){assert(ids[n++]==MsgWeyardLaliveroSearchSarah);assert(ids[n++]==MsgWeyardLaliveroSearchSarahReply);}
   if(bits[FLAG_WEYARD_ASH_WARNING_DELIVERED]){assert(ids[n++]==MsgWeyardLaliveroSearchAsh);assert(ids[n++]==MsgWeyardLaliveroSearchAshReply);}
-  if(bits[FLAG_WEYARD_ALTIN_SHOP_CLEARED]&&bits[FLAG_WEYARD_KEGARE_ALTIN_WITNESSED]){assert(ids[n++]==MsgWeyardLaliveroSearchKegare);assert(ids[n++]==MsgWeyardLaliveroSearchKegareReply);}
+  if(bits[FLAG_WEYARD_ALTIN_SHOP_CLEARED]){assert(ids[n++]==MsgWeyardLaliveroSearchKegare);assert(ids[n++]==MsgWeyardLaliveroSearchKegareReply);}
   assert(n==count&&!memcmp(before,bits,sizeof bits));
   for(int i=0;i<count;i++)assert(speakers[i]==(i%2?ACTOR_IODEM:ACTOR_PARTY_LEADER));
 }return 0;}

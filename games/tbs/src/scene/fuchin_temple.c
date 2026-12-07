@@ -432,9 +432,11 @@ static void FuchinTemple_ApeWitness(void) {
 }
 
 static void FuchinTemple_ConfrontApe(void) {
+  s16 oldSpecial, oldMusic;
   if (!FuchinTemple_ApeIncidentActive() ||
+      GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_PENDING) ||
       !Actor_GetById(ACTOR_WEYARD_FUCHIN_APE) || gFieldWork->encounter ||
-      GameFlag_Get(FLAG_LINK_BATTLE)) return;
+      gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
   Actor_FaceActor(ACTOR_WEYARD_FUCHIN_APE, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardFuchinApeChallenge);
@@ -448,14 +450,22 @@ static void FuchinTemple_ConfrontApe(void) {
   GameFlag_Clear(FLAG_WEYARD_FUCHIN_APE_PENDING);
   Sound_PlaySong(SE_BEAST_CRY);
   Event_WaitFrames(20);
-  Event_SetAfterBattleDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_APE_RETURN);
-  Event_SetDefeatDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_TEMPLE_GROUNDS_AFTER_DEFEAT);
-  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  // Commit routing only for the exact scripted formation. A rejected request
+  // must not leave the ordinary field in a scripted battle state.
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MOGALL_ALTIN_LAMAKAN, 0);
   if (gFieldWork->encounter == FUCHIN_APE_FORMATION) {
     gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_WEYARD_FUCHIN_APE_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_APE_RETURN);
+    Event_SetDefeatDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_TEMPLE_GROUNDS_AFTER_DEFEAT);
+    gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
   }
   Event_End();
 }
@@ -568,6 +578,14 @@ static void FuchinTemple_MonkLetsPartyIntoGrotto(void) {
   Event_WaitFrames(30);
   Scene_PlayQueuedMusic();
   MapGrid_CopyCellAttributes(10, 24, 1, 1, 10, 22);
+  // The monks tend to the party that protected their grounds. This aid is
+  // offered once, when the trial first opens; no extra progression gate.
+  if (GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_RESOLVED) &&
+      !GameFlag_Get(FLAG_FUCHIN_FALLS_GROTTO_OPENED)) {
+    Event_SetMessageId(MsgWeyardFuchinApeTrialAid);
+    Event_ShowMessageAndWait(ACTOR_FALLS_MONK, 0);
+    Party_RestoreHpPp(0);
+  }
   GameFlag_Set(FLAG_FUCHIN_FALLS_GROTTO_OPENED);
   Event_End();
 }

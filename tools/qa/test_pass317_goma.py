@@ -4,7 +4,7 @@ from test_pass295_continuity import section,run_c,SC
 
 class GomaGuard(unittest.TestCase):
  def test_return_and_request(self):
-  body=section('goma_cave_stream.c','enum { GOMA_BRIDGE_AFTER_GUARD = 97 };','/* Diagnostic prototype:')
+  body=section('goma_cave_stream.c','enum { GOMA_BRIDGE_AFTER_GUARD = 97 };','/* Move the abandoned crate off the main trail.')
   run_c('''#include <assert.h>
 #include <stdint.h>
 typedef intptr_t s32;typedef short s16;

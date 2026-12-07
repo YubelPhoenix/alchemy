@@ -18,7 +18,7 @@ already refuses):
   heart-isaac Heart blames Isaac for her disfigurement (canon: her hatred concerns Matthew)
   sarah-kin   Sarah's family relationship to Sheba is asserted (canon: never asserted)
   alex        Alex physically appears in Sol Sanctum or Mercury Lighthouse Aerie (retired)
-  ashjenna-vale  Ash Jenna appears outside Vale while canon says she stays in Vale (needs author clarification)
+  ashjenna-superboss-anchor  Ash Jenna’s permanent optional superboss loses its established Vale return/trigger
   vanilla-mix a scene mixes rewritten Ashfall dialogue with untouched vanilla lines (tone review)
   gap         an original character is absent for many consecutive mandatory segments
   unread      a character consequence flag is set and never read again (development that never carries forward)
@@ -144,6 +144,15 @@ def scene_index():
     return out
 
 
+def ash_jenna_vale_anchor_present(source):
+    """Check the known Vale trigger and post-battle anchor; not a native acceptance test."""
+    return all(re.search(pattern, source) for pattern in (
+        r'\bFLAG_DARK_ASH_VALE_FOUGHT\s*,\s*EVENT\(Vale_TalkToAshJenna\)',
+        r'Event_SetAfterBattleDestination\(\(s32\)&SceneId_Vale,\s*VALE_FROM_ASH_JENNA\)',
+        r'\bFLAG_DARK_ASH_VALE_PENDING\b',
+    ))
+
+
 def analyse():
     reg = json.loads(REGISTRY.read_text())
     po = parse_po((ROOT / PO).read_text())
@@ -206,11 +215,13 @@ def analyse():
             find('alex', name, 'sol' if name.startswith('sol') else 'mercury',
                  f'{name} places SPRITE_ALEX: canon retires Alex appearing in Sol Sanctum and Mercury Aerie (check it is not the '
                  f'retired cameo)')
-    vale_ok = {s for s in scenes if s.startswith('vale')}
-    away = [e['scene'] for e in timeline.get('ash-jenna', []) if e['sprite'] and e['scene'] not in vale_ok]
-    if away:
-        find('ashjenna-vale', 'sprites', 'ash-jenna', f'Ash Jenna\'s sprite is placed outside Vale in {", ".join(away[:8])}; '
-                                                     f'canon section 6 says she stays in Vale: author clarification needed')
+    # Author clarification (Pass 457): Vale is the permanent optional superboss
+    # location, not a prohibition on her established appearances elsewhere.
+    # Suhalla is a distinct ordinary optional battle, not a relocated superboss.
+    vale = scenes.get('vale.c', {}).get('text', '')
+    if not ash_jenna_vale_anchor_present(vale):
+        find('ashjenna-superboss-anchor', 'superboss-anchor', 'ash-jenna',
+             'Vale optional superboss trigger or return anchor missing; investigate before release.')
     # Mixed tone: rewritten and untouched vanilla dialogue in one scene.
     for name, s in scenes.items():
         msgs = [m for m in s['messages'] if m in po and m in vanilla]

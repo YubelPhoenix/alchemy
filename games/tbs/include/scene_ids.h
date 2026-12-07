@@ -599,6 +599,7 @@ extern char SceneId_MournhollowRecords;
 extern char SceneId_MournhollowCottage;
 extern char SceneId_MournhollowHome;
 extern char SceneId_MournhollowProvisioner;
+extern char SceneId_MournhollowEastHome;
 extern char SceneId_ForsakenParish;
 extern char SceneId_ForsakenParishHall;
 extern char SceneId_Veilrest;

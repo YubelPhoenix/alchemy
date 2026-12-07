@@ -1,0 +1,3 @@
+# Local Pass457 Aja callback; existing order quest unchanged.
+12690	MsgWeyardAjaOrderDispatchAsk	Babi changed the patrols.\nDid his new orders\nreach this town?{end_wait}
+12691	MsgWeyardAjaOrderDispatchReply	No new orders from Babi.\nThe grain order bears\nthe captain's seal.{end_wait}

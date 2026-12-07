@@ -48,6 +48,9 @@ static void IntakeLever(void) {
 }
 static void WardSelector(void) {
  Event_Start();
+ if (GameFlag_Get(FLAG_GAOL_WARD_RELEASED)) {
+  FieldMessage_Show(MsgWeyardGaolWardBothOpen,1); Event_End(); return;
+ }
  if (GameFlag_Get(FLAG_GAOL_WARD_EAST)) { Apply(sWardWest); GameFlag_Clear(FLAG_GAOL_WARD_EAST); FieldMessage_Show(MsgWeyardGaolWest,1); }
  else { Apply(sWardEast); GameFlag_Set(FLAG_GAOL_WARD_EAST); FieldMessage_Show(MsgWeyardGaolEast,1); }
  Event_PlaySong(SE_SWITCH); Event_End();
@@ -57,7 +60,7 @@ static void WardRelease(void) {
  if (GameFlag_Get(FLAG_GAOL_WARD_RELEASED)) FieldMessage_Show(MsgWeyardGaolAlreadyOpen,1);
  else if (!GameFlag_Get(FLAG_GAOL_WARD_LEDGER) ||
           (!GameFlag_Get(FLAG_GAOL_WARD_WITNESS) && !GameFlag_Get(FLAG_GAOL_WARD_MARKS))) FieldMessage_Show(MsgWeyardGaolNeedEvidence,1);
- else { Apply(sWardRelease); GameFlag_Set(FLAG_GAOL_WARD_RELEASED); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardGaolOpened,1); }
+ else { Apply(sWardRelease); Apply(sWardBoth); GameFlag_Set(FLAG_GAOL_WARD_RELEASED); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardGaolWardBothOpen,1); }
  Event_End();
 }
 static void WardEnd(void) { Event_Start(); FieldMessage_Show(MsgWeyardGaolEnd,1); Event_End(); }
@@ -139,17 +142,51 @@ static const struct ActorTemplate blackmereActors[]={
  {SPRITE_WOMAN_IN_GREEN_HEADSCARF,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(296),0,PIXELS(264),FACING_WEST,TALK_FACING_KEEP,0},
  {SPRITE_MAN_IN_GREEN_SHIRT,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(216),0,PIXELS(72),FACING_EAST,TALK_FACING_PARTY,0},
  {SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(264),0,PIXELS(88),FACING_WEST,TALK_FACING_PARTY,0},
+ {SPRITE_WOMAN_WITH_ORANGE_PONYTAIL,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(376),0,PIXELS(168),FACING_SOUTH,TALK_FACING_PARTY,0},
  {SCENE_TABLE_END}};
+/* Receipts are volunteered only after the anonymous archive report. Mind Read
+ * remains private and cannot substitute for either physical tally. */
+static void BlackmereYardTally(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_YARD_TALLY)) {
+   BlackmereSay(ACTOR_FIRST_PLACED+2,MsgWeyardBlackmereYardRepeat);
+ } else {
+   BlackmereSay(ACTOR_FIRST_PLACED+2,MsgWeyardBlackmereRationReportPorter);
+   BlackmereSay(ACTOR_FIRST_PLACED+2,MsgWeyardBlackmereYardTally);
+   GameFlag_Set(FLAG_BLACKMERE_YARD_TALLY);
+ }
+ Event_End();
+}
+static void BlackmereDispatchTally(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_DISPATCH_TALLY)) {
+   BlackmereSay(ACTOR_FIRST_PLACED+4,MsgWeyardBlackmereDispatchRepeat);
+ } else {
+   BlackmereSay(ACTOR_FIRST_PLACED+4,MsgWeyardBlackmereDispatchAfter);
+   BlackmereSay(ACTOR_FIRST_PLACED+4,MsgWeyardBlackmereDispatchTally);
+   GameFlag_Set(FLAG_BLACKMERE_DISPATCH_TALLY);
+ }
+ Event_End();
+}
 static const struct Trigger blackmereTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGER_EXIT,6,CONDITION_ALWAYS,6},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(BlackmereWitness)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,EVENT(BlackmereNotice)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_OSSUARY_IMPRESSIONS_SHARED),MSGNO(MsgWeyardBlackmereImpressionsThought)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWitnessThought)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereNoticeThought)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED+2,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),EVENT(BlackmereYardTally)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereRationPorter)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED+3,IF_FLAG_SET(FLAG_BLACKMERE_RATIONS_RECONCILED),MSGNO(MsgWeyardBlackmereElderRationReceived)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+3,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereRationElder)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+2,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereRationReportThought)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereRationPorterThought)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+3,IF_FLAG_SET(FLAG_BLACKMERE_RATIONS_RECONCILED),MSGNO(MsgWeyardBlackmereElderRationThought)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+3,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereRationElderThought)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED+4,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),EVENT(BlackmereDispatchTally)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED+4,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereDispatchBefore)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+4,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereDispatchAfterMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+4,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereDispatchBeforeMind)},
  {TRIGGERS_END}};
 /* The clerk will not demand names; the ledger and anonymous account
  * establish only a discrepancy, not its author or a resolved town crisis. */
@@ -205,9 +242,33 @@ static void DepotGaolEscort(void) {
  }
  Event_End();
 }
+/* No one is promised a restored name or a complete solution to the shortage.
+ * The independent counts justify releasing held stock as emergency rations.
+ * Preserve escort access on incomplete or previously completed follow-ups. */
+static void DepotRationFollowup(void) {
+ if (!GameFlag_Get(FLAG_BLACKMERE_DEPOT_COMPARED) ||
+     !GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||
+     !GameFlag_Get(FLAG_GAOL_REPORT_SHARED) ||
+     GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED)) {
+   DepotArchiveReport(); return;
+ }
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_YARD_TALLY) &&
+     GameFlag_Get(FLAG_BLACKMERE_DISPATCH_TALLY)) {
+   BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardBlackmereRationCompare);
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereRationReleased);
+   GameFlag_Set(FLAG_BLACKMERE_RATIONS_RECONCILED);
+   Event_End();
+ } else {
+   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereRationNeedTallies);
+   Event_End();
+   DepotGaolEscort();
+ }
+}
 static const struct Trigger depotTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(DepotLedger)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),EVENT(DepotRationFollowup)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_ARCHIVE_READ),EVENT(DepotArchiveReport)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_BLACKMERE_DEPOT_COMPARED),EVENT(DepotGaolEscort)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(DepotClerk)},
@@ -393,7 +454,9 @@ static void OssuaryRegister(void) {
    FieldMessage_Show(MsgWeyardOssuaryRegister,1);
    FieldMessage_Show(MsgWeyardOssuaryRegisterIsaac,1);
    GameFlag_Set(FLAG_OSSUARY_REGISTER_READ);
- } else FieldMessage_Show(MsgWeyardOssuaryRegisterRepeat,1);
+ } else if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED))
+   FieldMessage_Show(MsgWeyardOssuaryRegisterCompared,1);
+ else FieldMessage_Show(MsgWeyardOssuaryRegisterRepeat,1);
  Event_End();
 }
 static void OssuaryGuardian(void) {
@@ -464,7 +527,14 @@ static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
 static void ClerkHomeTalk(void) {
  Event_Start();
  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED)) {
-   BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkRepeat);
+   if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_SHARED) &&
+       !GameFlag_Get(FLAG_MOURNHOLLOW_JOINT_REVIEW)) {
+     BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardMournhollowJointIsaac);
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowJointClerk);
+     GameFlag_Set(FLAG_MOURNHOLLOW_JOINT_REVIEW);
+   } else if (GameFlag_Get(FLAG_MOURNHOLLOW_JOINT_REVIEW))
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowJointRepeat);
+   else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkRepeat);
  } else if (GameFlag_Get(FLAG_MOURNHOLLOW_RECONSTRUCTED)) {
    BlackmereSay(ACTOR_PARTY_LEADER,MsgWeyardMournhollowClerkIsaac);
    BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowClerkOffer);
@@ -481,7 +551,7 @@ static void ClerkHomeTalk(void) {
 static const struct SceneEntrance clerkhomeEntrances[]={{1,CONDITION_ALWAYS,104,0,200,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 clerkhomeExits[]={SCENE_EXITS(BlackmereClerkHome),SCENE_EXIT(1,Blackmere,4),SCENE_EXITS_END};
 static const struct ActorTemplate clerkhomeActors[]={{SPRITE_MAN_WITH_GLASSES,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(120),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
-static const struct Trigger clerkhomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(ClerkHomeTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereClerkHomeMind)},{TRIGGERS_END}};
+static const struct Trigger clerkhomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(ClerkHomeTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_CLERK_COMPARED),MSGNO(MsgWeyardMournhollowClerkComparedMind)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereClerkHomeMind)},{TRIGGERS_END}};
 
 /* BlackmereFamilyHome: independent residential scene; exit returns to its own doorstep. */
 static const struct SceneEntrance familyhomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
@@ -491,9 +561,11 @@ static const struct ActorTemplate familyhomeActors[]={{SPRITE_WOMAN_IN_GREEN_DRE
  * Their own relatives are not identified as any of the unclaimed burials. */
 static const struct Trigger familyhomeTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_JOINT_REVIEW),MSGNO(MsgWeyardMournhollowJointFamily)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_OSSUARY_IMPRESSIONS_SHARED),MSGNO(MsgWeyardBlackmereFamilyMarksTalk)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereFamilyReportTalk)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyHomeTalk)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_JOINT_REVIEW),MSGNO(MsgWeyardMournhollowJointFamilyMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_OSSUARY_IMPRESSIONS_SHARED),MSGNO(MsgWeyardBlackmereFamilyMarksMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereFamilyReportMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyHomeMind)},
@@ -506,7 +578,16 @@ static void WorkshopTalk(void) {
  Event_Start();
  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED)) {
    if (GameFlag_Get(FLAG_MOURNHOLLOW_WORKSHOP_REWARD)) {
-     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopRepeat);
+     if (GameFlag_Get(FLAG_MOURNHOLLOW_JOINT_REVIEW) &&
+         !GameFlag_Get(FLAG_MOURNHOLLOW_JOINT_REWARD)) {
+       BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowJointRewardOffer);
+       if (PartyInventory_Add(ITEM_HARD_NUT)==-1)
+         BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowJointRewardFull);
+       else {
+         GameFlag_Set(FLAG_MOURNHOLLOW_JOINT_REWARD);
+         FieldMessage_Show(MsgWeyardMournhollowJointReward,1);
+       }
+     } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopRepeat);
    } else {
      BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopOffer);
      if (PartyInventory_Add(ITEM_SMOKE_BOMB)==-1) {
@@ -522,7 +603,7 @@ static void WorkshopTalk(void) {
 static const struct SceneEntrance workshopEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 workshopExits[]={SCENE_EXITS(BlackmereWorkshop),SCENE_EXIT(1,Blackmere,6),SCENE_EXITS_END};
 static const struct ActorTemplate workshopActors[]={{SPRITE_STOUT_MAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(152),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
-static const struct Trigger workshopTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WorkshopTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopMind)},{TRIGGERS_END}};
+static const struct Trigger workshopTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WorkshopTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_WORKSHOP_REWARD),MSGNO(MsgWeyardMournhollowWorkshopRewardMind)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopMind)},{TRIGGERS_END}};
 
 
 /* Mournhollow: abandoned settlement, no living resident actors. */
@@ -585,8 +666,17 @@ static void ReadMournhollowProvisioner(void) { Read(FLAG_MOURNHOLLOW_PROVISIONER
 static const struct SceneEntrance MournhollowProvisionerEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowProvisionerExits[]={SCENE_EXITS(MournhollowProvisioner),SCENE_EXIT(1,Mournhollow,5),SCENE_EXITS_END};
 static const struct Trigger MournhollowProvisionerTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowProvisioner)},{TRIGGERS_END}};
-static const struct SceneEntrance MournhollowEntrances[]={{1,CONDITION_ALWAYS,232,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,88,0,136,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,248,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,408,0,296,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,408,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const u32 MournhollowExits[]={SCENE_EXITS(Mournhollow),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_MOURNHOLLOW),SCENE_EXIT(2,MournhollowRecords,1),SCENE_EXIT(3,MournhollowCottage,1),SCENE_EXIT(4,MournhollowHome,1),SCENE_EXIT(5,MournhollowProvisioner,1),SCENE_EXITS_END};
+/* A furnished abandoned residence, not a fifth investigation clue. */
+static void MournhollowEastHomeTable(void) {
+ Event_Start();
+ FieldMessage_Show(MsgWeyardMournhollowEastHomeTable,1);
+ Event_End();
+}
+static const struct SceneEntrance MournhollowEastHomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 MournhollowEastHomeExits[]={SCENE_EXITS(MournhollowEastHome),SCENE_EXIT(1,Mournhollow,6),SCENE_EXITS_END};
+static const struct Trigger MournhollowEastHomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowEastHomeTable)},{TRIGGERS_END}};
+static const struct SceneEntrance MournhollowEntrances[]={{1,CONDITION_ALWAYS,232,0,344,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,88,0,136,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,248,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,408,0,296,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,408,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,552,0,136,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const u32 MournhollowExits[]={SCENE_EXITS(Mournhollow),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_MOURNHOLLOW),SCENE_EXIT(2,MournhollowRecords,1),SCENE_EXIT(3,MournhollowCottage,1),SCENE_EXIT(4,MournhollowHome,1),SCENE_EXIT(5,MournhollowProvisioner,1),SCENE_EXIT(6,MournhollowEastHome,1),SCENE_EXITS_END};
 /* The abandoned loading point hints at the provisioner's actual record. */
 static void MournhollowLoadingPoint(void) {
  Event_Start();
@@ -594,7 +684,7 @@ static void MournhollowLoadingPoint(void) {
    MsgWeyardMournhollowLoadingRead : MsgWeyardMournhollowLoadingHint,1);
  Event_End();
 }
-static const struct Trigger MournhollowTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowMemorial)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowLoadingPoint)},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGERS_END}};
+static const struct Trigger MournhollowTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowMemorial)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowLoadingPoint)},{TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},{TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGER_EXIT,6,CONDITION_ALWAYS,6},{TRIGGERS_END}};
 
 /* Diagnostic settlement pairs: no public world-map route until all other
  * residences have reciprocal doors and collision acceptance. */
@@ -657,7 +747,7 @@ static const struct SceneEntrance parishPantryEntrances[]={{1,CONDITION_ALWAYS,1
 static const u32 parishPantryExits[]={SCENE_EXITS(ParishPantry),SCENE_EXIT(1,ForsakenParish,6),SCENE_EXITS_END};
 static const struct ActorTemplate parishPantryActors[]={{SPRITE_MAN_IN_GREEN_SHIRT,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(136),0,PIXELS(120),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
 static const struct Trigger parishPantryTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(parishPantryTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardParishPantryMind)},{TRIGGERS_END}};
-static const struct SceneEntrance parishEntrances[]={{1,CONDITION_ALWAYS,280,0,472,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,280,0,168,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,120,0,184,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,440,0,200,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,104,0,408,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,456,0,408,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance parishEntrances[]={{1,CONDITION_ALWAYS,280,0,472,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,280,32,168,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,120,32,184,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,440,32,200,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,104,0,408,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,456,0,408,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance parishHallEntrances[]={{1,CONDITION_ALWAYS,248,0,280,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 /* Refuge households use the same persistent aid state as the infirmary. */
 static void VeilrestFamilyTalk(void) {
@@ -739,9 +829,9 @@ static const struct ActorTemplate veilrestLodgingActors[]={{SPRITE_OLD_MAN_WITH_
 static const struct Trigger veilrestLodgingTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(VeilrestLodgingTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardVeilrestLodgingMind)},{TRIGGERS_END}};
 static const struct SceneEntrance veilrestEntrances[]={{1,CONDITION_ALWAYS,264,0,456,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,280,0,184,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,120,0,216,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,104,0,360,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,392,0,184,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,408,0,360,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const struct SceneEntrance veilrestInfirmaryEntrances[]={{1,CONDITION_ALWAYS,168,0,264,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
-static const u32 parishExits[]={SCENE_EXITS(ForsakenParish),SCENE_EXIT(2,ForsakenParishHall,1),SCENE_EXIT(3,ParishReaderHome,1),SCENE_EXIT(4,ParishShelter,1),SCENE_EXIT(5,ParishMenderHome,1),SCENE_EXIT(6,ParishPantry,1),SCENE_EXITS_END};
+static const u32 parishExits[]={SCENE_EXITS(ForsakenParish),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_FORSAKEN_PARISH),SCENE_EXIT(2,ForsakenParishHall,1),SCENE_EXIT(3,ParishReaderHome,1),SCENE_EXIT(4,ParishShelter,1),SCENE_EXIT(5,ParishMenderHome,1),SCENE_EXIT(6,ParishPantry,1),SCENE_EXITS_END};
 static const u32 parishHallExits[]={SCENE_EXITS(ForsakenParishHall),SCENE_EXIT(1,ForsakenParish,2),SCENE_EXITS_END};
-static const u32 veilrestExits[]={SCENE_EXITS(Veilrest),SCENE_EXIT(2,VeilrestInfirmary,1),SCENE_EXIT(3,VeilrestFamilyHome,1),SCENE_EXIT(4,VeilrestProvisioner,1),SCENE_EXIT(5,VeilrestKitchen,1),SCENE_EXIT(6,VeilrestLodging,1),SCENE_EXITS_END};
+static const u32 veilrestExits[]={SCENE_EXITS(Veilrest),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_VEILREST),SCENE_EXIT(2,VeilrestInfirmary,1),SCENE_EXIT(3,VeilrestFamilyHome,1),SCENE_EXIT(4,VeilrestProvisioner,1),SCENE_EXIT(5,VeilrestKitchen,1),SCENE_EXIT(6,VeilrestLodging,1),SCENE_EXITS_END};
 static const u32 veilrestInfirmaryExits[]={SCENE_EXITS(VeilrestInfirmary),SCENE_EXIT(1,Veilrest,2),SCENE_EXITS_END};
 /* The public court responds to the existing hearing decision; no extra quest flag. */
 static void ParishCourtResident(void) {
@@ -756,12 +846,42 @@ static void ParishAssemblyResident(void) {
 }
 static const struct ActorTemplate parishActors[]={
  {SPRITE_MAN_WITH_DARK_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(264),FACING_SOUTH,TALK_FACING_PARTY,0},
- {SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(440),0,PIXELS(232),FACING_NORTH,TALK_FACING_PARTY,0},
+ {SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(344),0,PIXELS(280),FACING_SOUTH,TALK_FACING_PARTY,0},
  {SPRITE_WOMAN_IN_GREEN_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(136),0,PIXELS(264),FACING_SOUTH,TALK_FACING_PARTY,0},
  {SPRITE_MAN_CARRYING_A_PACK,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(376),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
 static const struct ActorTemplate parishHallActors[]={
  {SPRITE_OLD_MAN_WITH_WHITE_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},
  {SPRITE_WOMAN_IN_GREEN_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(232),0,PIXELS(184),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
+/* Two separate beds and a communal packing basket. The prior water and
+ * medicine tasks must actually be complete. No item or flag is consumed. */
+static void VeilrestGardenBed(s32 flag) {
+ Event_Start();
+ if (!GameFlag_Get(FLAG_VEILREST_HERB_GIVEN) || !GameFlag_Get(FLAG_VEILREST_WATER_DELIVERED))
+   FieldMessage_Show(MsgVeilrestGardenNeed,1);
+ else if (GameFlag_Get(flag)) FieldMessage_Show(MsgVeilrestGardenTended,1);
+ else {
+   GameFlag_Set(flag);
+   FieldMessage_Show(flag==FLAG_VEILREST_GARDEN_WEST?MsgVeilrestGardenWest:MsgVeilrestGardenEast,1);
+ }
+ Event_End();
+}
+static void VeilrestGardenWest(void) { VeilrestGardenBed(FLAG_VEILREST_GARDEN_WEST); }
+static void VeilrestGardenEast(void) { VeilrestGardenBed(FLAG_VEILREST_GARDEN_EAST); }
+static void VeilrestGardenBasket(void) {
+ Event_Start();
+ if (!GameFlag_Get(FLAG_VEILREST_HERB_GIVEN) || !GameFlag_Get(FLAG_VEILREST_WATER_DELIVERED))
+   FieldMessage_Show(MsgVeilrestGardenNeed,1);
+ else if (GameFlag_Get(FLAG_VEILREST_GARDEN_CLAIMED)) FieldMessage_Show(MsgVeilrestGardenRepeat,1);
+ else if (!GameFlag_Get(FLAG_VEILREST_GARDEN_WEST) || !GameFlag_Get(FLAG_VEILREST_GARDEN_EAST))
+   FieldMessage_Show(MsgVeilrestGardenHint,1);
+ else if (PartyInventory_Add(ITEM_VIAL)==-1) FieldMessage_Show(MsgVeilrestGardenFull,1);
+ else {
+   GameFlag_Set(FLAG_VEILREST_GARDEN_CLAIMED);
+   FieldMessage_Show(MsgVeilrestGardenReward,1);
+   ItemDisplay_ShowItem(ITEM_VIAL,3);
+ }
+ Event_End();
+}
 static void VeilrestReliefAttendant(void) {
  Event_Start();
  if (GameFlag_Get(FLAG_VEILREST_HERB_GIVEN) && GameFlag_Get(FLAG_VEILREST_WATER_DELIVERED))
@@ -779,6 +899,7 @@ static const struct ActorTemplate veilrestActors[]={
 static const struct ActorTemplate veilrestInfirmaryActors[]={
  {SPRITE_WOMAN_IN_GREEN_APRON,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(184),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
 static const struct Trigger parishTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {TRIGGER_EXIT,6,CONDITION_ALWAYS,6},
  {TRIGGER_EXIT,5,CONDITION_ALWAYS,5},
  {TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},
@@ -796,8 +917,12 @@ static const struct Trigger parishHallTriggers[]={
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardParishKeeperMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,MSGNO(MsgWeyardParishPetitionerMind)},{TRIGGERS_END}};
 static const struct Trigger veilrestTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {TRIGGER_EXIT,5,CONDITION_ALWAYS,5},{TRIGGER_EXIT,6,CONDITION_ALWAYS,6},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(VeilrestWell)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(VeilrestGardenWest)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(VeilrestGardenEast)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(VeilrestGardenBasket)},
  {TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},
  {TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardVeilrestRefugee)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardVeilrestRefugeeMind)},
@@ -819,7 +944,7 @@ static const struct Trigger parishShelterTriggers[]={{TRIGGER_EXIT,1,CONDITION_A
 
 static const struct Trigger noTriggers[]={{TRIGGERS_END}};
 static const u32 noExits[]={SCENE_EXITS_END};
-/* Sunken Aqueduct: isolated diagnostic rooms; no public entrance until acceptance.
+/* Sunken Aqueduct: optional side route; exact-world acceptance remains pending.
  * Drain-only transitions replay the visual and collision strips on scene entry. */
 #include "aqueduct_strips.inc"
 static void AqueductNotice(void) {
@@ -865,6 +990,11 @@ static void AqueductDrain(void) {
 static void AqueductReward(void) {
  Event_Start();
  if (!GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductNeedDrain,1);
+ else if (!GameFlag_Get(FLAG_AQUEDUCT_RING_CLAIMED)) {
+   FieldMessage_Show(MsgWeyardAqueductMaintenanceRecord,1);
+   if (PartyInventory_Add(ITEM_REGULATOR_RING)==-1) FieldMessage_Show(MsgWeyardAqueductRingFull,1);
+   else { GameFlag_Set(FLAG_AQUEDUCT_RING_CLAIMED); FieldMessage_Show(MsgWeyardAqueductRingClaimed,1); }
+ }
  else if (GameFlag_Get(FLAG_AQUEDUCT_REWARD)) FieldMessage_Show(MsgWeyardAqueductEmpty,1);
  else if (PartyInventory_Add(ITEM_VIAL)==-1) FieldMessage_Show(MsgWeyardAqueductFull,1);
  else { GameFlag_Set(FLAG_AQUEDUCT_REWARD); FieldMessage_Show(MsgWeyardAqueductReward,1); }
@@ -879,9 +1009,10 @@ static const struct SceneEntrance aqueductRegulatorEntrances[] = {
  {1,CONDITION_ALWAYS,152,0,296,FACING_NORTH,0,-1,-1,-1,-1,0},
  {SCENE_TABLE_END}
 };
-static const u32 aqueductGalleryExits[]={SCENE_EXITS(AqueductGallery),SCENE_EXIT(2,AqueductRegulator,1),SCENE_EXITS_END};
+static const u32 aqueductGalleryExits[]={SCENE_EXITS(AqueductGallery),SCENE_EXIT(1,WorldMap,WORLD_MAP_FROM_AQUEDUCT),SCENE_EXIT(2,AqueductRegulator,1),SCENE_EXITS_END};
 static const u32 aqueductRegulatorExits[]={SCENE_EXITS(AqueductRegulator),SCENE_EXIT(1,AqueductGallery,2),SCENE_EXITS_END};
 static const struct Trigger aqueductGalleryTriggers[]={
+ {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {TRIGGER_EXIT,2,IF_FLAG_SET(FLAG_AQUEDUCT_INSPECTED),2},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(AqueductWest)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(AqueductOutlet)},
@@ -893,10 +1024,10 @@ static const struct Trigger aqueductRegulatorTriggers[]={
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(AqueductGauge)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(AqueductDrain)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(AqueductReward)}, {TRIGGERS_END}};
-const struct SceneEntrance *Scene_GetEntrances(void){if(GAOL_IS(ParishPantry))return parishPantryEntrances;if(GAOL_IS(ParishMenderHome))return parishMenderHomeEntrances;if(GAOL_IS(AqueductGallery))return aqueductGalleryEntrances;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorEntrances;if(GAOL_IS(ParishShelter))return parishShelterEntrances;if(GAOL_IS(ParishReaderHome))return parishReaderHomeEntrances;if(GAOL_IS(ForsakenParish))return parishEntrances;if(GAOL_IS(ForsakenParishHall))return parishHallEntrances;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenEntrances;if(GAOL_IS(VeilrestLodging))return veilrestLodgingEntrances;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeEntrances;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerEntrances;if(GAOL_IS(Veilrest))return veilrestEntrances;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryEntrances;return GAOL_IS(Mournhollow)?MournhollowEntrances:GAOL_IS(MournhollowRecords)?MournhollowRecordsEntrances:GAOL_IS(MournhollowCottage)?MournhollowCottageEntrances:GAOL_IS(MournhollowHome)?MournhollowHomeEntrances:GAOL_IS(MournhollowProvisioner)?MournhollowProvisionerEntrances:GAOL_IS(BlackmereWorkshop)?workshopEntrances:GAOL_IS(BlackmereFamilyHome)?familyhomeEntrances:GAOL_IS(BlackmereClerkHome)?clerkhomeEntrances:GAOL_IS(OssuaryGallery)?ossuaryGalleryEntrances:GAOL_IS(OssuaryVault)?ossuaryVaultEntrances:GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
-const u32 *Scene_GetExits(void){if(GAOL_IS(ParishPantry))return parishPantryExits;if(GAOL_IS(ParishMenderHome))return parishMenderHomeExits;if(GAOL_IS(AqueductGallery))return aqueductGalleryExits;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorExits;if(GAOL_IS(ParishShelter))return parishShelterExits;if(GAOL_IS(ParishReaderHome))return parishReaderHomeExits;if(GAOL_IS(ForsakenParish))return parishExits;if(GAOL_IS(ForsakenParishHall))return parishHallExits;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenExits;if(GAOL_IS(VeilrestLodging))return veilrestLodgingExits;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeExits;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerExits;if(GAOL_IS(Veilrest))return veilrestExits;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryExits;if(GAOL_IS(Mournhollow))return MournhollowExits;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsExits;if(GAOL_IS(MournhollowCottage))return MournhollowCottageExits;if(GAOL_IS(MournhollowHome))return MournhollowHomeExits;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerExits;if(GAOL_IS(BlackmereWorkshop))return workshopExits;if(GAOL_IS(BlackmereFamilyHome))return familyhomeExits;if(GAOL_IS(BlackmereClerkHome))return clerkhomeExits;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryExits;if(GAOL_IS(OssuaryVault))return ossuaryVaultExits;if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
+const struct SceneEntrance *Scene_GetEntrances(void){if(GAOL_IS(ParishPantry))return parishPantryEntrances;if(GAOL_IS(ParishMenderHome))return parishMenderHomeEntrances;if(GAOL_IS(AqueductGallery))return aqueductGalleryEntrances;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorEntrances;if(GAOL_IS(ParishShelter))return parishShelterEntrances;if(GAOL_IS(ParishReaderHome))return parishReaderHomeEntrances;if(GAOL_IS(ForsakenParish))return parishEntrances;if(GAOL_IS(ForsakenParishHall))return parishHallEntrances;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenEntrances;if(GAOL_IS(VeilrestLodging))return veilrestLodgingEntrances;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeEntrances;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerEntrances;if(GAOL_IS(Veilrest))return veilrestEntrances;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryEntrances;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeEntrances;return GAOL_IS(Mournhollow)?MournhollowEntrances:GAOL_IS(MournhollowRecords)?MournhollowRecordsEntrances:GAOL_IS(MournhollowCottage)?MournhollowCottageEntrances:GAOL_IS(MournhollowHome)?MournhollowHomeEntrances:GAOL_IS(MournhollowProvisioner)?MournhollowProvisionerEntrances:GAOL_IS(BlackmereWorkshop)?workshopEntrances:GAOL_IS(BlackmereFamilyHome)?familyhomeEntrances:GAOL_IS(BlackmereClerkHome)?clerkhomeEntrances:GAOL_IS(OssuaryGallery)?ossuaryGalleryEntrances:GAOL_IS(OssuaryVault)?ossuaryVaultEntrances:GAOL_IS(GaolArchive)?archiveEntrances:GAOL_IS(BlackmereHome)?homeEntrances:GAOL_IS(BlackmereDepot)?depotEntrances:GAOL_IS(Blackmere)?blackmereEntrances:GAOL_IS(GaolWard)?wardEntrances:intakeEntrances;}
+const u32 *Scene_GetExits(void){if(GAOL_IS(ParishPantry))return parishPantryExits;if(GAOL_IS(ParishMenderHome))return parishMenderHomeExits;if(GAOL_IS(AqueductGallery))return aqueductGalleryExits;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorExits;if(GAOL_IS(ParishShelter))return parishShelterExits;if(GAOL_IS(ParishReaderHome))return parishReaderHomeExits;if(GAOL_IS(ForsakenParish))return parishExits;if(GAOL_IS(ForsakenParishHall))return parishHallExits;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenExits;if(GAOL_IS(VeilrestLodging))return veilrestLodgingExits;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeExits;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerExits;if(GAOL_IS(Veilrest))return veilrestExits;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryExits;if(GAOL_IS(Mournhollow))return MournhollowExits;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsExits;if(GAOL_IS(MournhollowCottage))return MournhollowCottageExits;if(GAOL_IS(MournhollowHome))return MournhollowHomeExits;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerExits;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeExits;if(GAOL_IS(BlackmereWorkshop))return workshopExits;if(GAOL_IS(BlackmereFamilyHome))return familyhomeExits;if(GAOL_IS(BlackmereClerkHome))return clerkhomeExits;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryExits;if(GAOL_IS(OssuaryVault))return ossuaryVaultExits;if(GAOL_IS(GaolArchive))return archiveExits;if(GAOL_IS(BlackmereHome))return homeExits;if(GAOL_IS(BlackmereDepot))return depotExits;if(GAOL_IS(Blackmere))return blackmereExits;if(GAOL_IS(GaolWard))return wardExits;if(GAOL_IS(GaolIntake))return intakeExits;return noExits;}
 const struct ActorTemplate *Scene_GetActorTemplates(void){if(GAOL_IS(ParishPantry))return parishPantryActors;if(GAOL_IS(ParishMenderHome))return parishMenderHomeActors;if(GAOL_IS(AqueductGallery)||GAOL_IS(AqueductRegulator))return noActors;if(GAOL_IS(ParishShelter))return parishShelterActors;if(GAOL_IS(ParishReaderHome))return parishReaderHomeActors;if(GAOL_IS(ForsakenParish))return parishActors;if(GAOL_IS(ForsakenParishHall))return parishHallActors;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenActors;if(GAOL_IS(VeilrestLodging))return veilrestLodgingActors;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeActors;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerActors;if(GAOL_IS(Veilrest))return veilrestActors;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryActors;if(GAOL_IS(BlackmereWorkshop))return workshopActors;if(GAOL_IS(BlackmereFamilyHome))return familyhomeActors;if(GAOL_IS(BlackmereClerkHome))return clerkhomeActors;if(GAOL_IS(BlackmereHome))return homeActors;if(GAOL_IS(BlackmereDepot))return depotActors;if(GAOL_IS(Blackmere))return blackmereActors;if(GAOL_IS(GaolWard))return wardActors;if(GAOL_IS(GaolIntake))return intakeActors;return noActors;}
-const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(ParishPantry))return parishPantryTriggers;if(GAOL_IS(ParishMenderHome))return parishMenderHomeTriggers;if(GAOL_IS(AqueductGallery))return aqueductGalleryTriggers;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorTriggers;if(GAOL_IS(ParishShelter))return parishShelterTriggers;if(GAOL_IS(ParishReaderHome))return parishReaderHomeTriggers;if(GAOL_IS(ForsakenParish))return parishTriggers;if(GAOL_IS(ForsakenParishHall))return parishHallTriggers;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenTriggers;if(GAOL_IS(VeilrestLodging))return veilrestLodgingTriggers;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeTriggers;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerTriggers;if(GAOL_IS(Veilrest))return veilrestTriggers;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryTriggers;if(GAOL_IS(Mournhollow))return MournhollowTriggers;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsTriggers;if(GAOL_IS(MournhollowCottage))return MournhollowCottageTriggers;if(GAOL_IS(MournhollowHome))return MournhollowHomeTriggers;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerTriggers;if(GAOL_IS(BlackmereWorkshop))return workshopTriggers;if(GAOL_IS(BlackmereFamilyHome))return familyhomeTriggers;if(GAOL_IS(BlackmereClerkHome))return clerkhomeTriggers;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
+const struct Trigger *Scene_GetTriggers(void){if(GAOL_IS(ParishPantry))return parishPantryTriggers;if(GAOL_IS(ParishMenderHome))return parishMenderHomeTriggers;if(GAOL_IS(AqueductGallery))return aqueductGalleryTriggers;if(GAOL_IS(AqueductRegulator))return aqueductRegulatorTriggers;if(GAOL_IS(ParishShelter))return parishShelterTriggers;if(GAOL_IS(ParishReaderHome))return parishReaderHomeTriggers;if(GAOL_IS(ForsakenParish))return parishTriggers;if(GAOL_IS(ForsakenParishHall))return parishHallTriggers;if(GAOL_IS(VeilrestKitchen))return veilrestKitchenTriggers;if(GAOL_IS(VeilrestLodging))return veilrestLodgingTriggers;if(GAOL_IS(VeilrestFamilyHome))return veilrestFamilyHomeTriggers;if(GAOL_IS(VeilrestProvisioner))return veilrestProvisionerTriggers;if(GAOL_IS(Veilrest))return veilrestTriggers;if(GAOL_IS(VeilrestInfirmary))return veilrestInfirmaryTriggers;if(GAOL_IS(Mournhollow))return MournhollowTriggers;if(GAOL_IS(MournhollowRecords))return MournhollowRecordsTriggers;if(GAOL_IS(MournhollowCottage))return MournhollowCottageTriggers;if(GAOL_IS(MournhollowHome))return MournhollowHomeTriggers;if(GAOL_IS(MournhollowProvisioner))return MournhollowProvisionerTriggers;if(GAOL_IS(MournhollowEastHome))return MournhollowEastHomeTriggers;if(GAOL_IS(BlackmereWorkshop))return workshopTriggers;if(GAOL_IS(BlackmereFamilyHome))return familyhomeTriggers;if(GAOL_IS(BlackmereClerkHome))return clerkhomeTriggers;if(GAOL_IS(OssuaryGallery))return ossuaryGalleryTriggers;if(GAOL_IS(OssuaryVault))return ossuaryVaultTriggers;if(GAOL_IS(GaolArchive))return archiveTriggers;if(GAOL_IS(BlackmereHome))return homeTriggers;if(GAOL_IS(BlackmereDepot))return depotTriggers;if(GAOL_IS(Blackmere))return blackmereTriggers;if(GAOL_IS(GaolWard))return wardTriggers;if(GAOL_IS(GaolIntake))return intakeTriggers;return noTriggers;}
 const struct SceneExitRegion *Scene_GetExitRegions(void){return NULL;}
 s32 Gaol_Initialize(void){
  if(GAOL_IS(AqueductGallery)){if(GameFlag_Get(FLAG_AQUEDUCT_WEST))Apply(sAqueductWest);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET))Apply(sAqueductOutlet);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET)&&GameFlag_Get(FLAG_AQUEDUCT_EAST))Apply(sAqueductEast);}
@@ -905,6 +1036,9 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();
  if(GAOL_IS(GaolArchive)&&GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);
  if(GAOL_IS(GaolIntake)&&GameFlag_Get(FLAG_GAOL_INTAKE_OPEN))Apply(sIntakeOpen);
- if(GAOL_IS(GaolWard)){if(GameFlag_Get(FLAG_GAOL_WARD_EAST))Apply(sWardEast);if(GameFlag_Get(FLAG_GAOL_WARD_RELEASED))Apply(sWardRelease);}
+ if(GAOL_IS(GaolWard)){
+  if(GameFlag_Get(FLAG_GAOL_WARD_RELEASED)){Apply(sWardRelease);Apply(sWardBoth);}
+  else if(GameFlag_Get(FLAG_GAOL_WARD_EAST))Apply(sWardEast);
+ }
  return 0;
 }

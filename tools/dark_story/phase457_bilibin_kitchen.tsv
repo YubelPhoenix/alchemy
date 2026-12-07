@@ -1,0 +1,4 @@
+# Bilibin kitchen: genuine vanilla dialogue, existing event conditions and speakers unchanged.
+05888	message	You there! Why is this\nstill not finished?{end_wait}
+05889	message	Almost done.\nI haven't stopped.{end_wait}
+05894	message	If I stop for a moment,\nthe head chef will yell.{end_wait}

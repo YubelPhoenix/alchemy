@@ -251,7 +251,7 @@ struct Window *FieldMessage_ShowAtActor(s32 actorId, s32 unused) {
 /// The event command "show message": opens the current message at actorId
 /// (FieldMessage_ShowAtActor) and waits until it has been read and its
 /// window has closed; the speaker's portrait is closed once the text is typed
-/// out. The message closes by itself after 600 frames, or at once while
+/// out (Heart's portrait remains until the message closes). The message closes by itself after 600 frames, or at once while
 /// Select, L, R and A are all held. About 70 scenes reach it
 /// (Event_ShowMessage, MESSAGE_PUT); the trigger runner (overworld/triggers.c),
 /// Field_RunPsynergyEvent (dispatch.c), Field_UseItem for an item trigger that
@@ -259,6 +259,7 @@ struct Window *FieldMessage_ShowAtActor(s32 actorId, s32 unused) {
 /// too.
 void Event_ShowMessageAndWait(s32 actorId, s32 flags) {
   s32 member;
+  s32 holdHeartPortrait = GameFlag_GetFar(FLAG_DARK_HEART_SPEAKING) != 0;
   struct FieldWork *runtime = gFieldWork;
   struct Window *window = FieldMessage_ShowAtActor(actorId, flags);
   s32 sprite;
@@ -276,7 +277,10 @@ void Event_ShowMessageAndWait(s32 actorId, s32 flags) {
       sprite = member;
     }
   }
-  Portrait_CloseWindowFar(sprite);
+  // Keep Heart visible while the player reads the completed message.
+  // Ordinary speakers keep the original close-on-typing behavior.
+  if (!holdHeartPortrait)
+    Portrait_CloseWindowFar(sprite);
 
   if (runtime->fastForward == 0) {
     while (Window_IsClosedFar(window) == 0) {
@@ -289,6 +293,8 @@ void Event_ShowMessageAndWait(s32 actorId, s32 flags) {
     }
   }
 
+  if (holdHeartPortrait)
+    Portrait_CloseWindowFar(sprite);
   WaitFrames(1);
 }
 

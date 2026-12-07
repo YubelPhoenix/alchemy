@@ -1,0 +1,143 @@
+{
+  "name": "Sarah Venus eyewitness report",
+  "note": "Diagnostic post-Venus save; tests the new eyewitness report, No choice, persistence, no duplicate report on return. No natural route claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      176,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba"
+    ],
+    "clear": [
+      "0xb39",
+      "0x8ee",
+      "0x8e6",
+      "0xaf1",
+      "0xb19"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 0,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb39": 1
+        }
+      },
+      "max": 40,
+      "wait": 1.1,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "shot": "relay-complete"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 65,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "spar-deferred"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb39",
+          "0x8ee"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "shot": "relay-reloaded"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 65,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0
+        }
+      }
+    },
+    {
+      "shot": "repeat-deferred"
+    }
+  ]
+}

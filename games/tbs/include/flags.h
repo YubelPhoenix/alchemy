@@ -3295,3 +3295,43 @@
 /* GPT: optional Veylan register follow-through; independent of public sailing. */
 #define FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED 0xb2c
 #define FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED 0xb2d
+
+/* GPT range; optional Veilrest discovery, never a campaign gate. */
+#define FLAG_VEILREST_ROUTE_KNOWN 0xb2e
+
+/* GPT: voluntary report of the revoked local grain order to Suhalla. */
+#define FLAG_WEYARD_AJA_SUHALLA_RELAY 0xb2f
+
+/* GPT: independent Causeway resonance circuit, not a story gate. */
+#define FLAG_RIFT_CAUSEWAY_WEST 0xb30
+#define FLAG_RIFT_CAUSEWAY_EAST 0xb31
+#define FLAG_RIFT_CAUSEWAY_CLAIMED 0xb32
+
+/* GPT: Veilrest communal medicinal garden; independent of prior rewards. */
+#define FLAG_VEILREST_GARDEN_WEST 0xb33
+#define FLAG_VEILREST_GARDEN_EAST 0xb34
+#define FLAG_VEILREST_GARDEN_CLAIMED 0xb35
+
+/* GPT: independent late Mogall rescue report to Sarah. */
+#define FLAG_WEYARD_SARAH_RESCUE_SHARED 0xb36
+
+/* GPT: Kalay Sarah has already explained the local lead. */
+#define FLAG_WEYARD_SARAH_KALAY_MET 0xb37
+
+/* GPT: worker agrees to keep missing passenger luggage ashore. */
+#define FLAG_WEYARD_DOCK_CARGO_RELEASE 0xb38
+
+/* GPT: Sarah heard Isaac's account of the Venus Lighthouse fall. */
+#define FLAG_WEYARD_SARAH_VENUS_FALL_SHARED 0xb39
+
+/* GPT: unique Aqueduct equipment claim; old Vial claims stay valid. */
+#define FLAG_AQUEDUCT_RING_CLAIMED 0xb3a
+
+/* GPT: independent Blackmere yard and dispatch counts after the anonymous report. */
+#define FLAG_BLACKMERE_YARD_TALLY 0xb3b
+#define FLAG_BLACKMERE_DISPATCH_TALLY 0xb3c
+#define FLAG_BLACKMERE_RATIONS_RECONCILED 0xb3d
+
+/* GPT: optional joint Mournhollow/Ossuary account after both independent reports. */
+#define FLAG_MOURNHOLLOW_JOINT_REVIEW 0xb3e
+#define FLAG_MOURNHOLLOW_JOINT_REWARD 0xb3f

@@ -148,6 +148,20 @@ static void Suhalla_WitnessAjaCommand(void) {
   Event_End();
 }
 
+// Carry the local refusal back to the families of the wounded. It does
+// not revoke orders at any other post or alter the mandatory campaign.
+static void Suhalla_RelayAjaOrder(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardExecutionSuhallaAfter);
+  Event_ShowMessageAndWait(ACTOR_MAN_NEVER_TRUSTING_ANGARA, 0);
+  Event_SetMessageId(MsgWeyardAjaSuhallaRelayIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAjaSuhallaRelayReply);
+  Event_ShowMessageAndWait(ACTOR_MAN_NEVER_TRUSTING_ANGARA, 0);
+  GameFlag_Set(FLAG_WEYARD_AJA_SUHALLA_RELAY);
+  Event_End();
+}
+
 // The village's existing care for wounded soldiers provides a plausible
 // source of dressings. This does not require an Aja event or a donation.
 static void Suhalla_GiveGateDressings(void) {
@@ -445,6 +459,8 @@ struct Trigger gSuhallaTriggersLater[] = {
     { TRIGGER_EXIT, 12, CONDITION_ALWAYS, SUHALLA_TO_WORLD_MAP_EAST },
     { TRIGGER_TALK, ACTOR_MAN_THIS_IS_SUHALLA, CONDITION_ALWAYS, MSGNO(MsgSuhallaWelcomeToSuhallaIBetThe) },
     { TRIGGER_TALK, ACTOR_WOMAN_ASKING_ABOUT_LALIVERO, CONDITION_ALWAYS, MSGNO(MsgSuhallaTheDesertIsEnvelopedInSandstorms) },
+    { TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_WEYARD_AJA_SUHALLA_RELAY), MSGNO(MsgWeyardAjaSuhallaRelayRepeat) },
+    { TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_WEYARD_LALIVERO_ORDER_REVOKED), EVENT(Suhalla_RelayAjaOrder) },
     { TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_WEYARD_AJA_EXECUTION_WITNESSED), MSGNO(MsgWeyardExecutionSuhallaAfter) },
     { TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED), MSGNO(MsgWeyardExecutionSuhallaAfter) },
     { TRIGGER_TALK, ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_WEYARD_GATE_HERB_GIVEN), MSGNO(MsgWeyardSuhallaHerbWitness) },
@@ -456,6 +472,7 @@ struct Trigger gSuhallaTriggersLater[] = {
     { TRIGGER_TALK, ACTOR_GIRL_SANDSTORMS_INCREASED, CONDITION_ALWAYS, MSGNO(MsgSuhallaThoseSoldiersKeptMumblingAboutMonsters) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_THIS_IS_SUHALLA, CONDITION_ALWAYS, MSGNO(MsgSuhallaIBetTheseWarriorsWereBrought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ASKING_ABOUT_LALIVERO, CONDITION_ALWAYS, MSGNO(MsgSuhallaIWonderWhyThereAreSo) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_WEYARD_AJA_SUHALLA_RELAY), MSGNO(MsgWeyardAjaSuhallaRelayThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_NEVER_TRUSTING_ANGARA, IF_FLAG_SET(FLAG_WEYARD_GATE_HERB_GIVEN), MSGNO(MsgWeyardSuhallaHerbWitnessThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_NEVER_TRUSTING_ANGARA, CONDITION_ALWAYS, MSGNO(MsgSuhallaTheSoldiersFromTolbiWereCollapsing) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_BROUGHT_BY_SANDSTORMS, IF_FLAG_SET(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED), MSGNO(MsgWeyardGateDressingsVillageThought) },

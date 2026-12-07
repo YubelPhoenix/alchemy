@@ -1,0 +1,3 @@
+# Kegare readiness and safe deferral.
+N9925	MsgWeyardKegareChallengeChoice	Are you ready to face me?{end_now}
+N9926	MsgWeyardKegareChallengeDefer	Then let her hide behind\nyou a little longer.{end_wait}

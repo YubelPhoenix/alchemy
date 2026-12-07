@@ -39,9 +39,21 @@ REQUIRED = set('alderwatch blackmere waystation mournhollow parish veilrest surv
 LEVELS = {'unverified','source','host','build','diagnostic','natural'}
 LOCATION_GATE = {'architecture','visual_presentation','gameplay','narrative','native_verification'}
 
+def active_pass(data):
+    """An explicitly open next pass may contain dated work, not a closed checkpoint."""
+    current = data['checkpoint']
+    pending = data.get('open_pass')
+    return pending if type(pending) is int and pending == current + 1 else current
+
+
 def audit(data):
     errors, warnings = [], []
-    rows = data['entries']; current = data['checkpoint']
+    rows = data['entries']; current = active_pass(data)
+    if 'open_pass' in data:
+        if current == data['checkpoint']:
+            errors.append('open_pass must be exactly the next pass after the official checkpoint')
+        else:
+            warnings.append(f'Pass {current} remains open; official checkpoint {data["checkpoint"]} unchanged')
     ids = [row['id'] for row in rows]
     if len(ids) != len(set(ids)): errors.append('Duplicate tracker IDs')
     if REQUIRED-set(ids): errors.append('Missing required work: '+', '.join(sorted(REQUIRED-set(ids))))
@@ -88,7 +100,7 @@ def run_owner(name, ids):
 def neglect_audit(data):
     """Audit blocks, date reconciliation against the pass log, and unresolved native failures."""
     errors, warnings = [], []
-    cur = data['checkpoint']
+    cur = active_pass(data)
     log = data.get('passes', [])
     logged = {p['pass'] for p in log}
     reconciled = {g['pass'] for g in data.get('pass_log_gaps', [])}
@@ -114,7 +126,7 @@ def neglect_audit(data):
             errors.append(f'{ident}: audit says complete but the row is not accepted with natural evidence')
         for key in ('last_implementation_pass', 'last_evidence_pass', 'last_text_pass'):
             v = a.get(key)
-            if v is not None and (not isinstance(v, int) or v < 1 or v > cur):
+            if v is not None and (type(v) is not int or v < 1 or v > cur):
                 errors.append(f'{ident}: audit {key} invalid')
         impl, known = a.get('last_implementation_pass'), row['last_known_pass']
         if impl != known and not a.get('date_finding'):
@@ -299,6 +311,8 @@ def history_audit(data, rev):
 
 def evidence_audit(data, release):
     errors, warnings = [], []
+    if release and "open_pass" in data:
+        errors.append("Cannot release with an open development pass")
     for row in data['entries']:
         gate = row.get('quality_gate', {})
         if gate.get('native_verification', {}).get('status') == 'accepted' and row['evidence_level'] != 'natural':
@@ -363,7 +377,7 @@ def checkpoint(data, rev, evidence_dirs, out):
     stale = sorted(open_rows, key=lambda r: (r['last_known_pass'] is not None, r['last_known_pass'] or 0))
     deficit = sorted(data['policy']['allocation'], key=lambda w: -data['policy']['allocation'][w])
     record = dict(
-        commit=head, tree=tree, pass_=cur, compared_with=rev,
+        commit=head, tree=tree, pass_=cur, open_pass=data.get("open_pass"), compared_with=rev,
         worktree=dict(clean=not dirty, tracker_committed=tracker_committed, uncommitted=dirty[:50],
                       note='commit and tree describe HEAD; with uncommitted changes this checkpoint describes the '
                            'working tree on top of HEAD and must be regenerated after committing' if dirty else ''),
@@ -385,7 +399,9 @@ def checkpoint(data, rev, evidence_dirs, out):
     record['pass'] = record.pop('pass_')
     out.mkdir(parents=True, exist_ok=True)
     (out / 'checkpoint.json').write_text(json.dumps(record, indent=1) + '\n')
-    md = [f'# Ashfall checkpoint, pass {cur}', '', f'- commit `{head}`, tree `{tree}`, compared with `{rev}`',
+    md = [f'# Ashfall checkpoint, pass {cur}', '',
+          *([f'- **OPEN development pass {data["open_pass"]}; not an official pass advancement**'] if 'open_pass' in data else []),
+          f'- commit `{head}`, tree `{tree}`, compared with `{rev}`',
           *([f'- **UNCOMMITTED**: {len(dirty)} tracked files differ from HEAD (tracker committed: {tracker_committed}); '
              'this describes the working tree on top of that commit. Regenerate after committing.'] if dirty else
             ['- working tree clean: commit and tree are exactly what this checkpoint describes']),

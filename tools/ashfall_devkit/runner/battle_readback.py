@@ -31,7 +31,13 @@ def _unit(g,address,unit_id):
     maxhp,maxpp,hp,pp,atk,defense,agi=struct.unpack_from('<hhhhHHH',b,0x34)
     # TBS uses Unit.id at 0x128. The trailing 0x14a halfword is unused
     # in TBS (a TLA field), so it cannot identify the actual enemy.
-    return dict(unit=unit_id,level=b[0xf],hp=hp,hp_max=maxhp,pp=pp,pp_max=maxpp,attack=atk,defense=defense,agility=agi,
+    # Unit.inventory (0xd8) uses the packed item ID/quantity encoding in item.h.
+    inventory = {}
+    for value in struct.unpack_from('<15H', b, 0xd8):
+        item = value & 0x1ff
+        if item:
+            inventory[str(item)] = inventory.get(str(item), 0) + (value >> 11) + 1
+    return dict(inventory=inventory,unit=unit_id,level=b[0xf],hp=hp,hp_max=maxhp,pp=pp,pp_max=maxpp,attack=atk,defense=defense,agility=agi,
                 enemy_id=b[0x128] if unit_id>=0x80 else None)
 
 def read_battle_snapshot(g,symbols):

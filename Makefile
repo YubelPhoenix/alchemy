@@ -343,7 +343,7 @@ ASHFALL_PASS361_MAPS := $(addprefix games/tbs/src/map/map_editor_,parishexterior
 $(foreach d,$(ASHFALL_PASS361_MAPS),$(eval $(BUILD)/obj/$(d)/map.o: $(addprefix $(d)/,metatiles.delta1.lz shapes.table.lz map.grid.lz tileset_anims.script.lz blend.script.lz palette.gbapal.lz)))
 # Map Factory outputs can be registered after the dependency scan was created.
 # Use the actual incbin list, including optional animation/blend resources.
-ASHFALL_FAB_MAPS := $(wildcard games/tbs/src/map/fab_*/map.s) games/tbs/src/map/map_191/map.s
+ASHFALL_FAB_MAPS := $(wildcard games/tbs/src/map/fab_*/map.s) games/tbs/src/map/map_191/map.s games/tbs/src/map/map_editor_mournholloweasthome/map.s
 $(foreach s,$(ASHFALL_FAB_MAPS),$(eval $(BUILD)/obj/$(s:.s=.o): $(shell sed -n 's/^[[:space:]]*\.incbin "\([^"]*\)".*/\1/p' $(s))))
 endif
 

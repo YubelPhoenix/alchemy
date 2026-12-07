@@ -496,18 +496,33 @@ static s32 KalayTolbiDocks_ManifestReady(void) {
     Event_ShowMessageAndWait(ACTOR_CHECKING_TICKETS, 0);
     return 0;
   }
+  if (!GameFlag_Get(FLAG_WEYARD_DOCK_CARGO_RELEASE)) {
+    Event_SetMessageId(MsgWeyardDockCargoReleaseRequest);
+    Event_ShowMessageAndWait(ACTOR_CHECKING_TICKETS, 0);
+    return 0;
+  }
   return 1;
 }
 
 static void KalayTolbiDocks_ManifestWorker(void) {
-  if (!KalayTolbiDocks_ManifestInvestigationOpen() ||
-      GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER)) return;
-  Event_SetMessageId(MsgWeyardDockManifestWorker);
-  Event_ShowMessageAndWait(ACTOR_DOCK_WORKER, 0);
-  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WITNESS) ?
-      MsgWeyardDockManifestWorkerConfirm : MsgWeyardDockManifestWorkerDetail);
-  Event_ShowMessageAndWait(ACTOR_DOCK_WORKER, 0);
-  GameFlag_Set(FLAG_WEYARD_DOCK_MANIFEST_WORKER);
+  if (!KalayTolbiDocks_ManifestInvestigationOpen()) return;
+  if (!GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER)) {
+    Event_SetMessageId(MsgWeyardDockManifestWorker);
+    Event_ShowMessageAndWait(ACTOR_DOCK_WORKER, 0);
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WITNESS) ?
+        MsgWeyardDockManifestWorkerConfirm : MsgWeyardDockManifestWorkerDetail);
+    Event_ShowMessageAndWait(ACTOR_DOCK_WORKER, 0);
+    GameFlag_Set(FLAG_WEYARD_DOCK_MANIFEST_WORKER);
+  }
+  /* Evidence from Mind Read or the office cannot authorize cargo release. */
+  if (GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WITNESS) &&
+      !GameFlag_Get(FLAG_WEYARD_DOCK_CARGO_RELEASE)) {
+    Event_SetMessageId(MsgWeyardDockCargoReleaseReport);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardDockCargoReleaseWorker);
+    Event_ShowMessageAndWait(ACTOR_DOCK_WORKER, 0);
+    GameFlag_Set(FLAG_WEYARD_DOCK_CARGO_RELEASE);
+  }
 }
 
 /* Mind Read can establish the cargo discrepancy, but it does not speak for

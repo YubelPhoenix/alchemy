@@ -7,21 +7,24 @@ class Pass371(unittest.TestCase):
   code=section('gaol.c','static void AqueductWest(void) {','static const struct SceneEntrance aqueductGalleryEntrances')
   ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+|ITEM_\w+|SE_\w+)',code)))
   run_c('''#include <assert.h>\n#include <string.h>\nenum{'''+','.join(ids)+'''};
-static int f[64],started,ended,patches[4],full,items,attempts,msg;
+static int f[64],started,ended,patches[4],full,items,ring,attempts,msg;
 static const int sAqueductWest[]={0},sAqueductEast[]={1},sAqueductRegulator[]={2},sAqueductOutlet[]={3};
 static void Apply(const int *s){patches[*s]++;}
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void Event_Start(void){started++;}static void Event_End(void){ended++;}
 static void Event_PlaySong(int x){assert(x==SE_SWITCH);}
 static void FieldMessage_Show(int x,int v){assert(v==1);msg=x;}
-static int PartyInventory_Add(int x){assert(x==ITEM_VIAL);attempts++;if(full)return -1;items++;return 0;}
+static int PartyInventory_Add(int x){assert(x==ITEM_VIAL||x==ITEM_REGULATOR_RING);attempts++;if(full)return -1;if(x==ITEM_VIAL)items++;else ring++;return 0;}
 '''+code+'''
 int main(void){
  AqueductEast();assert(!f[FLAG_AQUEDUCT_EAST]&&!patches[1]);AqueductOutlet();assert(!f[FLAG_AQUEDUCT_OUTLET]&&!patches[3]);AqueductInspect();assert(!f[FLAG_AQUEDUCT_INSPECTED]);
  AqueductWest();AqueductWest();assert(f[FLAG_AQUEDUCT_WEST]&&patches[0]==1);AqueductEast();assert(!f[FLAG_AQUEDUCT_EAST]);
  AqueductOutlet();AqueductOutlet();assert(f[FLAG_AQUEDUCT_OUTLET]&&patches[3]==1);AqueductEast();AqueductEast();assert(f[FLAG_AQUEDUCT_EAST]&&patches[1]==1);AqueductInspect();assert(f[FLAG_AQUEDUCT_INSPECTED]);
  AqueductReward();assert(!attempts);AqueductDrain();assert(!f[FLAG_AQUEDUCT_DRAINED]&&!patches[2]);AqueductGauge();assert(f[FLAG_AQUEDUCT_GAUGE]);AqueductDrain();AqueductDrain();assert(f[FLAG_AQUEDUCT_DRAINED]&&patches[2]==1);
- full=1;AqueductReward();assert(attempts==1&&!items&&!f[FLAG_AQUEDUCT_REWARD]);full=0;AqueductReward();AqueductReward();assert(attempts==2&&items==1&&f[FLAG_AQUEDUCT_REWARD]);assert(started==ended);return 0;}
+ full=1;AqueductReward();assert(attempts==1&&!items&&!ring&&!f[FLAG_AQUEDUCT_REWARD]&&!f[FLAG_AQUEDUCT_RING_CLAIMED]);full=0;AqueductReward();assert(attempts==2&&ring==1&&!items&&f[FLAG_AQUEDUCT_RING_CLAIMED]&&!f[FLAG_AQUEDUCT_REWARD]);
+ full=1;AqueductReward();assert(!items&&ring==1&&!f[FLAG_AQUEDUCT_REWARD]);full=0;AqueductReward();AqueductReward();assert(attempts==4&&items==1&&ring==1&&f[FLAG_AQUEDUCT_REWARD]);
+ /* Legacy save already claimed Vial, but not the new item. */
+ f[FLAG_AQUEDUCT_RING_CLAIMED]=0;ring=0;AqueductReward();AqueductReward();assert(attempts==5&&items==1&&ring==1&&f[FLAG_AQUEDUCT_RING_CLAIMED]);assert(started==ended);return 0;}
 ''')
  def test_state_strips_and_routes(self):
   root=SC.parents[1];t=(SC/'aqueduct_strips.inc').read_text();g=(root/'src/map/map_editor_aqueductgallery/map.txt').read_text().splitlines()[1:];q=(root/'src/map/map_editor_aqueductregulator/map.txt').read_text().splitlines()[1:]
@@ -51,7 +54,7 @@ int main(void){
   self.assertTrue(reachable((15,18)));self.assertFalse(reachable((11,15)));self.assertFalse(reachable((15,0)))
   self.assertGreater(apply(a,'sAqueductWest',32,28),0);self.assertEqual(a[15][10][1:],(51,1));self.assertTrue(reachable((11,15)));self.assertEqual(a[0][15][1],255)
   self.assertEqual(a[25][21][0],0x41c6);self.assertGreater(apply(a,'sAqueductOutlet',32,28),0);self.assertIn(a[25][21][0],(0x2c,0x2d));self.assertEqual(a[25][21][1],255)
-  self.assertGreater(apply(a,'sAqueductEast',32,28),0);self.assertEqual(a[0][15][1],2);self.assertEqual(a[13][21][1:],(53,1));self.assertEqual(a[27][15][1],255);self.assertTrue(reachable((20,14)));self.assertTrue(reachable((15,0)))
+  self.assertGreater(apply(a,'sAqueductEast',32,28),0);self.assertEqual(a[0][15][1],2);self.assertEqual(a[13][21][1:],(53,1));self.assertEqual(a[27][15][1:],(1,1));self.assertEqual(a[27][16][1:],(1,1));self.assertTrue(reachable((20,14)));self.assertTrue(reachable((15,0)))
   self.assertTrue(all(a[y][x]==v for (x,y),v in permanent.items()))
   self.assertFalse(any((a[y][x][0]&4095) in (0x60,0x61,0x9a) for y in range(28) for x in range(32)))
   b=grid(q);self.assertEqual(b[10][16][1],255);self.assertGreater(apply(b,'sAqueductRegulator',24,20),0);self.assertEqual(b[10][16][1],0);self.assertEqual(b[10][15][1:],(52,1));self.assertEqual(b[10][18][1],255)
