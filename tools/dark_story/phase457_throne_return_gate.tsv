@@ -1,0 +1,4 @@
+# Throne gate and Black Orb dialogue.
+09797	message	Nothing... The Orb\ndoes not answer us.\nWhat went wrong?{end_wait}
+09798	message	Could Babi have placed\nhis hopes in something\nthat cannot help him?{end_wait}
+12845	MsgDarkRiftReturnGateHint	If we need to turn back,\nlook for the violet\nseal on the floor.{end_wait}

@@ -577,6 +577,7 @@ Resource_DirectoryTable:
 	resource Field_FabVeylanNetmaker, Field_FabVeylanNetmaker
 	resource Field_FabVeylanQuayHome, Field_FabVeylanQuayHome
 	resource Field_FabVeylanPilotHome, Field_FabVeylanPilotHome
+	resource UmbralThroneTilesA, Tileset_UmbralThroneTilesA
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

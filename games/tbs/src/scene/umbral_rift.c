@@ -48,8 +48,8 @@
 
 enum {
   UMBRAL_THRONE_FROM_RIFT_BATTLE = 1,
-  /// Exit 1: the cells at the hall's south end, back to the Fountain Hall.
-  UMBRAL_THRONE_TO_FOUNTAIN = 1,
+  /// Exit 1: the marked return seal at the hall's south end, back to the Beacon Chamber.
+  UMBRAL_THRONE_TO_BEACON = 1,
 };
 
 /// The Fountain Hall: the first room inside the monolith (map 0xbb), Mercury
@@ -781,7 +781,7 @@ static struct SceneEntrance sUmbralThroneEntrances[] = {
 
 static u32 sUmbralThroneExits[] = {
     SCENE_EXITS(UmbralThrone),
-    SCENE_EXIT(UMBRAL_THRONE_TO_FOUNTAIN, UmbralBeacon, UMBRAL_BEACON_FROM_THRONE),
+    SCENE_EXIT(UMBRAL_THRONE_TO_BEACON, UmbralBeacon, UMBRAL_BEACON_FROM_THRONE),
     SCENE_EXITS(UmbralFountain),
     SCENE_EXIT(UMBRAL_FOUNTAIN_TO_WORLD_MAP, WorldMap, WORLD_MAP_FROM_UMBRAL_RIFT),
     SCENE_EXIT(UMBRAL_FOUNTAIN_TO_LEFT_ARCH, UmbralCrossbone, ENTRANCE_DEFAULT),
@@ -817,11 +817,12 @@ static u32 sUmbralThroneExits[] = {
 };
 
 static struct ActorTemplate sUmbralThroneActorTemplates[] = {
-    // "???" and Heart side by side on the dais, until they are beaten.
+    // ??? commands the centered dais; Heart stands below, east of its stairs.
+    // Both remain accessible from the original approach, and neither blocks the return seal.
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
-     PIXELS(320), 0, PIXELS(104), FACING_SOUTH, TALK_FACING_KEEP, 0},
+     PIXELS(328), 0, PIXELS(104), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
-     PIXELS(336), 0, PIXELS(104), FACING_SOUTH, TALK_FACING_KEEP, 0},
+     PIXELS(376), 0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -830,8 +831,8 @@ static struct Trigger sUmbralThroneTriggers[] = {
      EVENT(UmbralRift_TalkToMystery)},
     {TRIGGER_TALK, ACTOR_RIFT_HEART, FLAG_DARK_RIFT_BEATEN,
      EVENT(UmbralRift_TalkToMystery)},
-    {TRIGGER_EXIT, UMBRAL_THRONE_TO_FOUNTAIN, CONDITION_ALWAYS,
-     UMBRAL_THRONE_TO_FOUNTAIN},
+    {TRIGGER_EXIT, UMBRAL_THRONE_TO_BEACON, CONDITION_ALWAYS,
+     UMBRAL_THRONE_TO_BEACON},
     {TRIGGERS_END},
 };
 
@@ -1258,6 +1259,7 @@ static void UmbralRift_EnterBeacon(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_DARK_RIFT_BEACON_CROSSED) == 0) {
     UmbralRift_Say(MsgDarkRiftCross002, ACTOR_IVAN);
+    UmbralRift_Say(MsgDarkRiftReturnGateHint, ACTOR_IVAN);
     UmbralRift_Say(MsgDarkRiftCross004, ACTOR_PARTY_LEADER);
     GameFlag_Set(FLAG_DARK_RIFT_BEACON_CROSSED);
   }
