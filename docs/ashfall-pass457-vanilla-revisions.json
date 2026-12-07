@@ -1454,6 +1454,69 @@
       "original": "Now, bring a passenger\\nwho can help row.{end_wait}",
       "revised": "Find someone who can\\ntake his place at\\nthe oar.{end_wait}",
       "reason": "Preserve replacement instruction."
+    },
+    {
+      "id": "08508",
+      "context": "MsgColossoRiverThisYearsFinalsAreIncredibleThis",
+      "original": "This year's finals are\\nincredible. This atmosphere\\ncan't be beat!{end_wait}",
+      "revised": "The crowd is louder\\nthan ever this year.\\nI hope no one gets hurt.{end_wait}",
+      "reason": "Guide privately contrasts spectacle and safety."
+    },
+    {
+      "id": "08509",
+      "context": "MsgColossoRiverMovingSuchAHugeRockMust",
+      "original": "Moving such a huge rock\\nmust be a real\\nworkout.{end_wait}",
+      "revised": "That rock is heavy.\\nOne slip, and a man\\ncould break his hand.{end_wait}",
+      "reason": "Rock attendant understands physical danger."
+    },
+    {
+      "id": "08510",
+      "context": "MsgColossoRiverTheresOnlyOneFinalAndThis",
+      "original": "There's only one final, and\\nthis is it. We're so\\nlucky to be here for it!{end_wait}",
+      "revised": "The finals come once\\na year. I should be\\nenjoying this more.{end_wait}",
+      "reason": "Pipeworks attendant privately feels ambivalent."
+    },
+    {
+      "id": "08511",
+      "context": "MsgColossoRiverDidYouSeeHisMovesOut",
+      "original": "Did you see his moves\\nout there on that\\nrickety bridge?{end_wait}",
+      "revised": "The crowd cheered when\\nhe crossed that bridge.\\nI watched his footing.{end_wait}",
+      "reason": "Bridge attendant pays attention to risk."
+    },
+    {
+      "id": "08512",
+      "context": "MsgColossoRiverHowManyWarriorsHaveSwallowedTheir",
+      "original": "How many warriors have\\nswallowed their pain to\\nget this chest?{end_wait}",
+      "revised": "How many men have\\nhurt themselves reaching\\nfor that chest?{end_wait}",
+      "reason": "Retain the chest and concern about suffering."
+    },
+    {
+      "id": "08513",
+      "context": "MsgColossoWallICantBelieveAnybodyEverGets",
+      "original": "I can't believe\\nanybody ever gets\\nlost in that maze...{end_wait}",
+      "revised": "It looks so easy from\\nup here. Inside the maze,\\nit must be different.{end_wait}",
+      "reason": "Maze attendant distinguishes observation from participation."
+    },
+    {
+      "id": "08519",
+      "context": "MsgColossoLogICantSeeAnythingWhenIm",
+      "original": "I can't see anything\\nwhen I'm facing\\nbackward!{page_break}I only took this\\njob so I could see\\nthe finals!{end_wait}",
+      "revised": "I can't see a thing\\nwhen I face this way.{page_break}I took the job so I\\ncould watch the finals.\\nSo much for that.{end_wait}",
+      "reason": "Preserve the worker’s motive and obstructed view."
+    },
+    {
+      "id": "08521",
+      "context": "MsgColossoLogStandingForLongPeriodsOfTime",
+      "original": "Standing for long periods\\nof time can really\\nwear you out...{end_wait}",
+      "revised": "My legs are aching.\\nI hope I can sit down\\nwhen the round ends.{end_wait}",
+      "reason": "Worker fatigue without new lore."
+    },
+    {
+      "id": "08522",
+      "context": "MsgColossoLogIWasUpAllNightTrying",
+      "original": "I was up all night trying\\nto memorize these stage\\ndescriptions.{page_break}I've got 'em down pat!{end_wait}",
+      "revised": "I stayed up all night\\nlearning these stages.{page_break}I must not give anyone\\nthe wrong instructions.{end_wait}",
+      "reason": "Preserve memorization and duty to competitors."
     }
   ],
   "additions": [
