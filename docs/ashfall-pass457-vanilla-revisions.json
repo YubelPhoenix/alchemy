@@ -1636,6 +1636,20 @@
       "original": "Well, perhaps we should\\nhead there first, then.{end_wait}",
       "revised": "Then let us go to\\nthe gate first.{end_wait}",
       "reason": "Preserve the agreed checkpoint route."
+    },
+    {
+      "id": "09973",
+      "context": "message",
+      "original": "You mustn't keep\\nme from my work!{end_wait}",
+      "revised": "Please, let me work.\nThere is so much left\nto do.{end_wait}",
+      "reason": "Retain civilian duty and recognition of Angara while strengthening the post-crisis tone."
+    },
+    {
+      "id": "10380",
+      "context": "message",
+      "original": "So, there are good folk\\nlike {actor_name:1} and his\\ncompanions in Angara.{page_break}Ah... If only I were\\nyounger... I would travel\\nto Angara myself...{end_wait}",
+      "revised": "Angara has good folk\nlike {actor_name:1} and his\ncompanions.{page_break}If I were younger,\nI would cross the sea\nand see it myself.{end_wait}",
+      "reason": "Retain civilian duty and recognition of Angara while strengthening the post-crisis tone."
     }
   ],
   "additions": [
