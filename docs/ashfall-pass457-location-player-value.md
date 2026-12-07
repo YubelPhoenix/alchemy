@@ -130,7 +130,7 @@ Author direction: each original place needs a logical location, a reason to visi
 
 **Objective:** Explore existing rooms and investigate anchors/ritual; complete route pending.
 
-**Player gain:** OPEN: not yet recorded; fill from the location source and design review
+**Player gain:** Existing Causeway circuit: restore HP/PP at the light, charge both seals and receive one Psy Crystal (full-bag retry, no duplication). Optional Ritual Wraith: Mystery Blade, actual victory and reward not yet native-verified. Investigation reveals established Heart/??? and anchor continuity.
 
 **Next completion decision:** Complete Wraith actual victory and defeat, earned Mystery Blade and save/reload; native full room traversal and remaining convergence architecture. Rotate to existing character arcs and maritime blockers, maintaining campaign work and author-approved scope.
 
