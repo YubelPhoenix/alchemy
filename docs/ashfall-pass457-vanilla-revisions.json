@@ -1517,6 +1517,27 @@
       "original": "I was up all night trying\\nto memorize these stage\\ndescriptions.{page_break}I've got 'em down pat!{end_wait}",
       "revised": "I stayed up all night\\nlearning these stages.{page_break}I must not give anyone\\nthe wrong instructions.{end_wait}",
       "reason": "Preserve memorization and duty to competitors."
+    },
+    {
+      "id": "08323",
+      "context": "MsgColossoDoYourBest",
+      "original": "All right, do your best!{end_wait}",
+      "revised": "Keep your eyes ahead.\\nDo your best out there!{end_wait}",
+      "reason": "Attendant encouragement emphasizes attention without introducing a rule."
+    },
+    {
+      "id": "08331",
+      "context": "MsgColossoObjectiveStageClear",
+      "original": "The objective in this\\nstage is to clear a path\\nas quickly as you can.{end_wait}",
+      "revised": "Clear a path as quickly\\nas you can. Hesitate,\\nand you lose time.{end_wait}",
+      "reason": "Preserve the timed path objective."
+    },
+    {
+      "id": "08349",
+      "context": "MsgColossoMainThingStage",
+      "original": "The main thing with this\\nstage is to proceed\\nthrough the maze...{page_break}without panicking\\nor getting lost.{end_wait}",
+      "revised": "Keep your head as you\\nmake your way through\\nthe maze.{page_break}Panic, and you may lose\\nyour way.{end_wait}",
+      "reason": "Preserve maze guidance and the existing page control."
     }
   ],
   "additions": [
