@@ -72,3 +72,10 @@ def test_registry_and_reserved_byte():
     flags=(ROOT/'games/tbs/include/flags.h').read_text()
     for name,val in re.findall(r'#define\s+(FLAG_\w+)\s+(0x[0-9a-fA-F]+)',flags):
         if 0xb60<=int(val,16)<=0xb6d:assert name.startswith('FLAG_BLACKMERE_THEFT_')
+
+def test_thief_uses_same_native_child_at_both_locations():
+    s=(SC/'gaol.c').read_text()
+    for flag in ('FLAG_BLACKMERE_THEFT_SEEN','IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN)'):
+        assert f'{{SPRITE_BOY_WITH_FAIR_HAIR,{flag},MOVEMENT_TYPE_STAND' in s
+    assert 'SPRITE_YOUNG_MAN_WITH_BLUE_HAIR,FLAG_BLACKMERE_THEFT_SEEN' not in s
+    assert 'SPRITE_YOUNG_MAN_WITH_BLUE_HAIR,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN)' not in s
