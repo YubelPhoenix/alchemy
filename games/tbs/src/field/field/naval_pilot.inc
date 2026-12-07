@@ -62,6 +62,51 @@ static s32 NavalPilot_CanApproachBerth(struct Actor *actor, s32 x, s32 z) {
   }
   return 1;
 }
+
+/* A beach lane must consist of one continuous water-to-sand transition.
+ * Both the party's landing pad and the next inland step are clear; no
+ * jumping over reefs, cliffs, holes, or a narrow islet back into water. */
+static s32 NavalPilot_BeachLane(s32 x, s32 z, s32 dir) {
+  s32 dx = NAVAL_BEACH_DX(dir) / 24, dz = NAVAL_BEACH_DZ(dir) / 24;
+  s32 i, side, value, sand;
+  struct WorldPosition p;
+  if (x < NAVAL_BEACH_X0 + 40 || x >= NAVAL_BEACH_X0 + NAVAL_BEACH_SIZE - 40 ||
+      z < NAVAL_BEACH_Z0 + 40 || z >= NAVAL_BEACH_Z0 + NAVAL_BEACH_SIZE - 40)
+    return 0;
+  /* Keep the established port's approach and departure rules authoritative. */
+  if (x >= 7792 && x <= 8016 && z >= 3816 && z <= 4040) return 0;
+  if (!NavalPilot_Clear(x * Q16_ONE, z * Q16_ONE, 1, 8) ||
+      !NavalPilot_Clear((x + 24 * dx) * Q16_ONE, (z + 24 * dz) * Q16_ONE, 0, 4) ||
+      !NavalPilot_Clear((x + 32 * dx) * Q16_ONE, (z + 32 * dz) * Q16_ONE, 0, 4)) return 0;
+  p.height = 0;
+  for (side = -4; side <= 4; side += 4) {
+    sand = 0;
+    for (i = 0; i <= 24; i += 4) {
+      p.x = (x + i * dx - side * dz) * Q16_ONE;
+      p.y = (z + i * dz + side * dx) * Q16_ONE;
+      value = WorldMap_GetCollision(&p);
+      if (value == 5) sand = 1;
+      else if (sand || !((value >= 1 && value <= 4) || value == 6)) return 0;
+    }
+    if (!sand || value != 5) return 0;
+  }
+  return 1;
+}
+
+static s32 NavalPilot_FindBeach(struct Actor *actor) {
+  s32 x = (actor->x.fixed >> 18) * 4;
+  s32 z = (actor->z.fixed >> 18) * 4;
+  s32 dir, first, n;
+  if (!NavalPilot_CanApproachBerth(actor, x, z)) return -1;
+  first = ((actor->facing + 0x1000) >> 14) & 3;
+  for (n = 0; n < 4; n++) {
+    dir = (first + n) & 3;
+    if (NavalPilot_BeachLane(x, z, dir))
+      return ((x - NAVAL_BEACH_X0) >> 2) | (((z - NAVAL_BEACH_Z0) >> 2) << 9) | (dir << 18);
+  }
+  return -1;
+}
+
 #endif
 
 /* Scene-local dock prop, not a placed actor or serialized pointer. Scan the
@@ -177,7 +222,7 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   s32 move = 0;
   struct Actor *hull;
 #if ASHFALL_NAVAL_EASTERN
-  s32 priorDock, landingDock;
+  s32 priorDock, landingDock, priorBeach, beachData, priorBeachData;
   /* A separate test authorization bit prevents implicit acquisition in the
    * real campaign, even on an enabled diagnostic ROM. */
   if (!GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL) ||
@@ -186,6 +231,7 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     return 0;
   if (!GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED)) {
     GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+    GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
     /* The authorized relief boat is visibly moored before acquisition.
      * Release it when the player leaves the local dock, as with an owned hull. */
@@ -268,13 +314,26 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   /* Select a destination only on an explicit landing attempt. Roll back the
    * persisted dock if allocation or dry-land validation fails. */
   priorDock = NAVAL_EAST_DOCK != 0;
+  priorBeach = NAVAL_BEACH_ACTIVE;
+  priorBeachData = priorBeach ? NAVAL_BEACH_DATA : 0;
   landingDock = -1;
+  beachData = -1;
   if (gKeysPressed & KEY_A) {
     if (NavalPilot_CanApproachBerth(actor, NAVAL_MAIN_WATER_X, NAVAL_MAIN_WATER_Z)) landingDock = 0;
     else if (NavalPilot_CanApproachBerth(actor, 7888, 3928)) landingDock = 1;
+    else if ((beachData = NavalPilot_FindBeach(actor)) >= 0) landingDock = 2;
   }
-  if (landingDock == 1) GameFlag_SetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
-  else if (landingDock == 0) GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+  if (landingDock >= 0) {
+    GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
+    if (landingDock == 1) GameFlag_SetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+    else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+    if (landingDock == 2) {
+      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA0, beachData & 255);
+      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA1, (beachData >> 8) & 255);
+      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA2, (beachData >> 16) & 255);
+      GameFlag_SetFar(FLAG_ASHFALL_NAVAL_BEACH);
+    }
+  }
 #endif
   if ((gKeysPressed & KEY_A) &&
 #if ASHFALL_NAVAL_EASTERN
@@ -290,6 +349,12 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
 #if ASHFALL_NAVAL_EASTERN
       if (priorDock) GameFlag_SetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
       else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+      if (priorBeach) {
+        GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA0, priorBeachData & 255);
+        GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA1, (priorBeachData >> 8) & 255);
+        GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA2, (priorBeachData >> 16) & 255);
+        GameFlag_SetFar(FLAG_ASHFALL_NAVAL_BEACH);
+      } else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
 #endif
       return 1;
     }
@@ -302,6 +367,12 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   if (landingDock >= 0) {
     if (priorDock) GameFlag_SetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
     else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+    if (priorBeach) {
+      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA0, priorBeachData & 255);
+      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA1, (priorBeachData >> 8) & 255);
+      GameFlag_SetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA2, (priorBeachData >> 16) & 255);
+      GameFlag_SetFar(FLAG_ASHFALL_NAVAL_BEACH);
+    } else GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
   }
 #endif
   heading = gWorldMap_KeyHeadings[(gKeysHeld >> 4) & 15];

@@ -3335,3 +3335,10 @@
 /* GPT: optional joint Mournhollow/Ossuary account after both independent reports. */
 #define FLAG_MOURNHOLLOW_JOINT_REVIEW 0xb3e
 #define FLAG_MOURNHOLLOW_JOINT_REWARD 0xb3f
+
+/* GPT: beach mooring uses one presence bit and three reserved bytes.
+ * 0xb48..0xb5f encode Varethia 4px cell offsets and cardinal heading. */
+#define FLAG_ASHFALL_NAVAL_BEACH 0xb40
+#define FLAG_ASHFALL_NAVAL_BEACH_DATA0 0xb48
+#define FLAG_ASHFALL_NAVAL_BEACH_DATA1 0xb50
+#define FLAG_ASHFALL_NAVAL_BEACH_DATA2 0xb58

@@ -114,6 +114,31 @@
       "context": "MsgValeTheMaskedManWasFelix",
       "tsv": "That masked man...\\nHe was {actor_name:5}, right?{end_now}",
       "effective": "I thought he was dead.\\nThe masked man was\\n{actor_name:5}, wasn't he?{end_now}"
+    },
+    "10483": {
+      "context": "MsgLaliveroInteriorsWhenWillTheOceanBeCalm",
+      "tsv": "When will the sea\\nfinally grow calm?{end_wait}",
+      "effective": "How long must the boats\\nstay tied to shore?\\nWhen will the sea calm?{end_wait}"
+    },
+    "10484": {
+      "context": "MsgLaliveroImpossibleGoOcean",
+      "tsv": "The sea is too violent\\nfor anyone to sail.{page_break}The Champa who rule\\nthose waters are not\\npeople to trust.{end_wait}",
+      "effective": "The open sea is rough.\\nOnly relief crews dare\\nthe sheltered routes.{page_break}The Champa who rule\\nthose waters are not\\npeople to trust.{end_wait}"
+    },
+    "10488": {
+      "context": "MsgLaliveroInteriorsFishingIsSoDifficultNowadaysBecause",
+      "tsv": "The sea has become too\\nrough for fishing.{page_break}We have little to cook\\nwhen the boats cannot\\nleave the shore.{end_wait}",
+      "effective": "The sea is too rough\\nfor the fishing boats.{page_break}I stretch what little\\nwe have for the workers.\\nNo one eats their fill.{end_wait}"
+    },
+    "12769": {
+      "context": "MsgWeyardCoastalReliefBoat",
+      "tsv": "We have a small boat\\nfor coastal relief.\\nBabi's ship stays here.{end_wait}",
+      "effective": "We have a relief boat\\nfor the sheltered routes.\\nBabi's ship stays here.{end_wait}"
+    },
+    "12770": {
+      "context": "MsgWeyardCoastalReliefOffer",
+      "tsv": "Would you take the boat\\nand look for the crews\\nthat haven't returned?{end_now}",
+      "effective": "If you can spare time,\\nlook for missing crews.\\nWill you take our boat?{end_now}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

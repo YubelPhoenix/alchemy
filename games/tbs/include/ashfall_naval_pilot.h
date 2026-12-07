@@ -61,10 +61,24 @@
 #define NAVAL_MAIN_WATER_Z 2768
 #endif
 #define NAVAL_EAST_DOCK GameFlag_GetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK)
-#define NAVAL_PILOT_LAND_X (NAVAL_EAST_DOCK ? 7912 : NAVAL_MAIN_LAND_X)
-#define NAVAL_PILOT_LAND_Z (NAVAL_EAST_DOCK ? 3928 : NAVAL_MAIN_LAND_Z)
-#define NAVAL_PILOT_WATER_X (NAVAL_EAST_DOCK ? 7888 : NAVAL_MAIN_WATER_X)
-#define NAVAL_PILOT_WATER_Z (NAVAL_EAST_DOCK ? 3928 : NAVAL_MAIN_WATER_Z)
+/* First production-shaped beach candidate is restricted to the registered
+ * Varethia envelope; do not unlock mainland story shortcuts. Three flag
+ * bytes are reserved, so the existing SaveBlock format is unchanged.
+ * Direction is water -> land: east, south, west, north. */
+#define NAVAL_BEACH_X0 7648
+#define NAVAL_BEACH_Z0 3296
+#define NAVAL_BEACH_SIZE 2048
+#define NAVAL_BEACH_ACTIVE GameFlag_GetFar(FLAG_ASHFALL_NAVAL_BEACH)
+#define NAVAL_BEACH_DATA (GameFlag_GetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA0) | (GameFlag_GetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA1) << 8) | (GameFlag_GetByteFar(FLAG_ASHFALL_NAVAL_BEACH_DATA2) << 16))
+#define NAVAL_BEACH_WX(data) (NAVAL_BEACH_X0 + (((data) & 511) << 2))
+#define NAVAL_BEACH_WZ(data) (NAVAL_BEACH_Z0 + ((((data) >> 9) & 511) << 2))
+#define NAVAL_BEACH_DIR(data) (((data) >> 18) & 3)
+#define NAVAL_BEACH_DX(dir) ((dir) == 0 ? 24 : (dir) == 2 ? -24 : 0)
+#define NAVAL_BEACH_DZ(dir) ((dir) == 1 ? 24 : (dir) == 3 ? -24 : 0)
+#define NAVAL_PILOT_LAND_X (NAVAL_BEACH_ACTIVE ? NAVAL_BEACH_WX(NAVAL_BEACH_DATA) + NAVAL_BEACH_DX(NAVAL_BEACH_DIR(NAVAL_BEACH_DATA)) : (NAVAL_EAST_DOCK ? 7912 : NAVAL_MAIN_LAND_X))
+#define NAVAL_PILOT_LAND_Z (NAVAL_BEACH_ACTIVE ? NAVAL_BEACH_WZ(NAVAL_BEACH_DATA) + NAVAL_BEACH_DZ(NAVAL_BEACH_DIR(NAVAL_BEACH_DATA)) : (NAVAL_EAST_DOCK ? 3928 : NAVAL_MAIN_LAND_Z))
+#define NAVAL_PILOT_WATER_X (NAVAL_BEACH_ACTIVE ? NAVAL_BEACH_WX(NAVAL_BEACH_DATA) : (NAVAL_EAST_DOCK ? 7888 : NAVAL_MAIN_WATER_X))
+#define NAVAL_PILOT_WATER_Z (NAVAL_BEACH_ACTIVE ? NAVAL_BEACH_WZ(NAVAL_BEACH_DATA) : (NAVAL_EAST_DOCK ? 3928 : NAVAL_MAIN_WATER_Z))
 int NavalPilot_InsideOcean(int x, int z);
 #elif ASHFALL_NAVAL_TOLBI
 #define NAVAL_PILOT_ENTRANCE WORLD_MAP_FROM_TOLBI_DOCKS

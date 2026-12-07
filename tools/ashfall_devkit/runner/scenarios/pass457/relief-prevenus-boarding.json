@@ -1,0 +1,168 @@
+{
+  "name": "relief-prevenus-boarding",
+  "note": "Base save is the actual native authorization save from the previous test. Only initial world scene/entrance/position is diagnostic; authorization is inherited. No Venus or farewell flags are set. The walk and acquisition use native controller input.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 30,
+    "xz": [
+      5996,
+      2930
+    ],
+    "flags": [],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "entrance": 30,
+        "flags": {
+          "0x9a7": 0,
+          "0x9ba": 0,
+          "0xb13": 1,
+          "0xb14": 0
+        }
+      }
+    },
+    {
+      "shot": "east-road"
+    },
+    {
+      "walk_to": [
+        6168,
+        2932
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        6168,
+        2992
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        6176,
+        2992
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        6176,
+        2996
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        6184,
+        2996
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        6184,
+        3000
+      ],
+      "tol": 3,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        6192,
+        3000
+      ],
+      "tol": 1,
+      "budget": 80
+    },
+    {
+      "shot": "relief-at-mooring"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x9a7": 0,
+          "0x9ba": 0,
+          "0xb13": 1,
+          "0xb14": 1
+        },
+        "near": [
+          6192,
+          3000,
+          2
+        ]
+      }
+    },
+    {
+      "shot": "owned-boat"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x9a7": 0,
+          "0x9ba": 0,
+          "0xb13": 1,
+          "0xb14": 1
+        },
+        "near": [
+          6216,
+          3000,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "sailing-before-venus"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb13",
+          "0xb14",
+          "0x9a7",
+          "0x9ba"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0xb13": 1,
+          "0xb14": 1,
+          "0x9a7": 0,
+          "0x9ba": 0
+        },
+        "near": [
+          6216,
+          3000,
+          1
+        ]
+      }
+    },
+    {
+      "shot": "prevenus-ship-continued"
+    }
+  ]
+}

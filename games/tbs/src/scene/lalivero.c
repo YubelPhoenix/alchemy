@@ -289,26 +289,39 @@ static void Lalivero_WestSoldierAfterVenus(void) {
 }
 
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
-/* Optional relief boat proposal, separate from the ending vessel. Called
- * inside the existing soldier dialogue event; no new scene, actor or item. */
-static void Lalivero_OfferCoastalReliefBoat(void) {
-  if (!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) ||
+/* Optional relief boat proposal, separate from the ending vessel. Available once the wounded-soldier briefing is complete, before Venus.
+ * Retain the post-Venus offer for older saves; the ending vessel is independent. */
+static void Lalivero_OfferCoastalReliefBoat(s32 actor) {
+  if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      !GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN)) return;
+  if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
       !GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)) return;
   if (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) {
-    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefOwned);
+    Lalivero_OrderSay(actor, MsgWeyardCoastalReliefOwned);
   } else if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) {
-    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDirections);
+    Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDirections);
   } else {
-    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefBoat);
+    Lalivero_OrderSay(actor, MsgWeyardCoastalReliefBoat);
     Event_SetMessageId(MsgWeyardCoastalReliefOffer);
-    FieldMessage_ShowAtActor(ACTOR_EAST_SOLDIER, 0);
+    FieldMessage_ShowAtActor(actor, 0);
     if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
       GameFlag_Set(FLAG_ASHFALL_NAVAL_TRIAL);
-      Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDirections);
+      Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDirections);
     } else {
-      Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDecline);
+      Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDecline);
     }
   }
+}
+#endif
+
+/* The standing wharf guard authorizes the separate relief vessel; the
+ * injured soldiers and the guarded Lemurian wharf remain untouched. */
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+static void Lalivero_WharfGuardBeforeVenus(void) {
+  Event_Start();
+  Lalivero_OrderSay(ACTOR_WHARF_GUARD, MsgLaliveroBabisMostPreciousBelongingIsKept);
+  Lalivero_OfferCoastalReliefBoat(ACTOR_WHARF_GUARD);
+  Event_End();
 }
 #endif
 
@@ -326,7 +339,7 @@ static void Lalivero_EastSoldierAfterVenus(void) {
     }
   }
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
-  Lalivero_OfferCoastalReliefBoat();
+  Lalivero_OfferCoastalReliefBoat(ACTOR_EAST_SOLDIER);
 #endif
   Event_End();
 }
@@ -1988,7 +2001,11 @@ struct Trigger gLaliveroTriggers[] = {
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroThereWasAnEarthquakeAtThe) },
     { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfIWereBiggerIWould) },
     { TRIGGER_TALK, ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroIBetActorCanUseHer) },
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    { TRIGGER_TALK, ACTOR_WHARF_GUARD, CONDITION_ALWAYS, EVENT(Lalivero_WharfGuardBeforeVenus) },
+#else
     { TRIGGER_TALK, ACTOR_WHARF_GUARD, CONDITION_ALWAYS, MSGNO(MsgLaliveroBabisMostPreciousBelongingIsKept) },
+#endif
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfOnlyTheyDidntHaveActor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheyUsedFireOnUsThats) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, MSGNO(MsgLaliveroCursesWeCouldntStopActorAnd) },

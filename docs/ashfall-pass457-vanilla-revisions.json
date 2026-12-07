@@ -1090,6 +1090,27 @@
       "original": "They're making stir-fry.{page_break}The cabbage looks\\nstrangely appetizing.{end_wait}",
       "revised": "The cabbage is\nbeing stir-fried.{page_break}Even with so little on\nthe table, the smell\nmakes you hungry.{end_wait}",
       "reason": "Preserve Xian stir-fry and appetite; emphasize hardship."
+    },
+    {
+      "id": "10483",
+      "context": "MsgLaliveroInteriorsWhenWillTheOceanBeCalm",
+      "original": "When will the ocean\\nbe calm again?{end_wait}",
+      "revised": "How long must the boats\nstay tied to shore?\nWhen will the sea calm?{end_wait}",
+      "reason": "Give Lalivero's merchant a private concern about grounded boats; preserve the unsettled ocean."
+    },
+    {
+      "id": "10488",
+      "context": "MsgLaliveroInteriorsFishingIsSoDifficultNowadaysBecause",
+      "original": "Fishing is so difficult\\nnowadays because the\\nocean is so rough.{page_break}We have little to cook\\nwhen we can't fish.\\nThat's no good for us!{end_wait}",
+      "revised": "The sea is too rough\nfor the fishing boats.{page_break}I stretch what little\nwe have for the workers.\nNo one eats their fill.{end_wait}",
+      "reason": "Preserve the cook's established shortage from rough seas, strengthen its material human consequence without making the relief boat an impossible contradiction."
+    },
+    {
+      "id": "10484",
+      "context": "MsgLaliveroImpossibleGoOcean",
+      "original": "It is impossible to go\\nout on the ocean now. Be\\ncareful when you do.{page_break}The Champa who rule the\\nseas are frightful\\npeople. Beware.{end_wait}",
+      "revised": "The open sea is rough.\nOnly relief crews dare\nthe sheltered routes.{page_break}The Champa who rule\nthose waters are not\npeople to trust.{end_wait}",
+      "reason": "Preserve dangerous open waters while explaining the optional coastal relief vessel before Venus."
     }
   ],
   "additions": [

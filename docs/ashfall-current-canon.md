@@ -9,6 +9,8 @@ Status: consolidation of the author's explicit decisions and the currently imple
 - Ordinary citizens, shops, children, travelers and original side stories remain recognizable. Do not invent universal ash contamination, mass death, possession or supernatural causes simply to darken a line.
 - Original base dialogue is the fallback when a rewrite is obsolete. Keep the original progression, names, choice logic, gameplay hints and the party's knowledge. Do not replace a removed storyline with another invented one.
 
+- Maritime progression (author-approved December 7): optional coastal relief vessel after Colosso and Lalivero’s wounded-soldier briefing, before Venus Lighthouse. Separate from Babi’s promised Lemurian ship; the original Iodem Black Orb handoff and ending departure remain intact. Do not equate the relief vessel with the ending ship or reveal post-Venus knowledge early. Existing post-Venus offer retained for compatibility.
+
 ## 2. Established custom characters
 
 ### Aja

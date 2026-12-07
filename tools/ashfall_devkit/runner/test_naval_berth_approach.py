@@ -13,7 +13,7 @@ class BerthApproachTests(unittest.TestCase):
     def test_exact_c_conservative_capture(self):
         s=SOURCE.read_text()
         near=s.split('static s32 NavalPilot_Near(',1)[1].split('\n}\n',1)[0]+'\n}\n'
-        helper=s.split('#define NAVAL_PILOT_APPROACH_RADIUS 12',1)[1].split('\n#endif',1)[0]
+        helper=s.split('#define NAVAL_PILOT_APPROACH_RADIUS 12',1)[1].split('\n/* A beach lane',1)[0].split('\n#endif',1)[0]
         code=r'''
 #include <assert.h>
 #include <stdint.h>

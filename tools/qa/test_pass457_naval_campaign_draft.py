@@ -5,13 +5,14 @@ from test_pass295_continuity import ROOT, run_c, section
 
 class NavalCampaignDraft(unittest.TestCase):
     def test_exact_authorization_choices(self):
-        code=section('lalivero.c','static void Lalivero_OfferCoastalReliefBoat(void) {','\n#endif')
+        code=section('lalivero.c','static void Lalivero_OfferCoastalReliefBoat(s32 actor) {','\n#endif')
         run_c('''#include <assert.h>
 #include <string.h>
-enum {FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED,FLAG_IODEM_FAREWELL_SEEN,FLAG_ASHFALL_NAVAL_TRIAL,FLAG_ASHFALL_NAVAL_OWNED};
+typedef int s32;
+enum {FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED,FLAG_IODEM_FAREWELL_SEEN,FLAG_ASHFALL_NAVAL_TRIAL,FLAG_ASHFALL_NAVAL_OWNED,FLAG_COLOSSO_OVER,FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN};
 enum {ACTOR_EAST_SOLDIER=9,ACTOR_PARTY_LEADER=0};
 enum {MsgWeyardCoastalReliefOwned=10,MsgWeyardCoastalReliefDirections,MsgWeyardCoastalReliefBoat,MsgWeyardCoastalReliefOffer,MsgWeyardCoastalReliefDecline};
-static int flags[4],answer,m,n,logbuf[4],sets,asks;
+static int flags[6],answer,m,n,logbuf[4],sets,asks;
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){assert(f==FLAG_ASHFALL_NAVAL_TRIAL);sets++;flags[f]=1;}
 static void Lalivero_OrderSay(int actor,int msg){assert(actor==ACTOR_EAST_SOLDIER&&n<4);logbuf[n++]=msg;}
@@ -20,15 +21,15 @@ static void FieldMessage_ShowAtActor(int actor,int opt){assert(actor==ACTOR_EAST
 static int Event_AskYesNoWithActorAnimation(int actor,int opt){assert(actor==ACTOR_PARTY_LEADER&&!opt);asks++;return answer;}
 '''+code+'''
 int main(void){
-for(int mask=0;mask<16;mask++)for(int choice=0;choice<2;choice++){
-  for(int i=0;i<4;i++)flags[i]=(mask>>i)&1;
-  int before[4];memcpy(before,flags,sizeof flags);n=sets=asks=0;answer=choice;
-  Lalivero_OfferCoastalReliefBoat();
-  int ready=before[0]&&before[1];
+for(int mask=0;mask<64;mask++)for(int choice=0;choice<2;choice++){
+  for(int i=0;i<6;i++)flags[i]=(mask>>i)&1;
+  int before[6];memcpy(before,flags,sizeof flags);n=sets=asks=0;answer=choice;
+  Lalivero_OfferCoastalReliefBoat(ACTOR_EAST_SOLDIER);
+  int ready=before[4]&&before[5]&&(!before[0]||before[1]);
   int offer=ready&&!before[2]&&!before[3];
   assert(sets==(offer&&!choice));assert(asks==offer);
   assert(flags[2]==(before[2]||(offer&&!choice)));
-  assert(flags[0]==before[0]&&flags[1]==before[1]&&flags[3]==before[3]);
+  assert(flags[0]==before[0]&&flags[1]==before[1]&&flags[3]==before[3]&&flags[4]==before[4]&&flags[5]==before[5]);
   if(!ready){assert(n==0);}
   else if(before[3]){assert(n==1&&logbuf[0]==MsgWeyardCoastalReliefOwned);}
   else if(before[2]){assert(n==1&&logbuf[0]==MsgWeyardCoastalReliefDirections);}
@@ -51,7 +52,8 @@ return 0;}
 #define WORLD_MAP_FROM_LALIVERO_EAST 30
 #define WORLD_MAP_FROM_PORT_VEYLAN 105
 static int east;
-static int GameFlag_GetFar(int n){assert(n==FLAG_ASHFALL_NAVAL_EAST_DOCK);return east;}
+static int GameFlag_GetFar(int n){assert(n==FLAG_ASHFALL_NAVAL_EAST_DOCK||n==FLAG_ASHFALL_NAVAL_BEACH);return n==FLAG_ASHFALL_NAVAL_EAST_DOCK?east:0;}
+static int GameFlag_GetByteFar(int n){(void)n;return 0;}
 #include "ashfall_naval_pilot.h"
 int main(void){
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
@@ -103,10 +105,11 @@ int main(void){for(mask=0;mask<8;mask++){starts=ends=walks=messages=0;Lalivero_T
         self.assertNotIn('LALIVERO_TO_WORLD_MAP_WEST',after)
 
     def test_separate_ending_and_acquisition(self):
-        hook=section('lalivero.c','static void Lalivero_OfferCoastalReliefBoat(void) {','\n#endif')
+        hook=section('lalivero.c','static void Lalivero_OfferCoastalReliefBoat(s32 actor) {','\n#endif')
         self.assertEqual(re.findall(r'GameFlag_Set\(([^)]+)\)',hook),['FLAG_ASHFALL_NAVAL_TRIAL'])
         body=section('lalivero.c','static void Lalivero_EastSoldierAfterVenus(void) {','static void Lalivero_ResidentAfterVenus')
-        self.assertIn('#if ASHFALL_NAVAL_CAMPAIGN_DRAFT\n  Lalivero_OfferCoastalReliefBoat();\n#endif\n  Event_End();',body)
+        self.assertIn('#if ASHFALL_NAVAL_CAMPAIGN_DRAFT\n  Lalivero_OfferCoastalReliefBoat(ACTOR_EAST_SOLDIER);\n#endif\n  Event_End();',body)
+        self.assertIn('Lalivero_OfferCoastalReliefBoat(ACTOR_WHARF_GUARD);', (ROOT/'games/tbs/src/scene/lalivero.c').read_text())
         for path in ['games/tbs/src/scene/lemurian_ship.c','games/tbs/src/scene/lalivero_interiors.c']:
             self.assertEqual((ROOT/path).read_bytes(),subprocess.check_output(['git','show','HEAD:'+path],cwd=ROOT))
         pilot=(ROOT/'games/tbs/src/field/field/naval_pilot.inc').read_text()
