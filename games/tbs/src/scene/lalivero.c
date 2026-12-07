@@ -1280,7 +1280,7 @@ static void Lalivero_TalkToSarah(void) {
   if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN) &&
       !GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_SHARED)) {
     SARAH_ISAAC_SAYS(MsgWeyardSarahShebaRequestLate);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahShebaPromise);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahShebaPromiseLate);
     GameFlag_Set(FLAG_WEYARD_SHEBA_REQUEST_SHARED);
   }
   Lalivero_SarahReunionReport();

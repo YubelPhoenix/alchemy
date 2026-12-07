@@ -160,11 +160,6 @@ class Engine:
 
     def orphans(self):
         """Narrative Coverage: Ashfall lines (absent from vanilla) the code never shows, directly or sequentially."""
-        if not self.cat.vanilla_available:
-            self.add('review', 'vanilla-unavailable', 'baseline',
-                     'vanilla baseline commit is not in this clone: vanilla comparisons and orphan checks were skipped '
-                     '(fetch full history, e.g. actions/checkout fetch-depth: 0)')
-            return
         referenced = set(self.by_ctx)
         raw_ids = set()
         for u in self.model.units.values():
@@ -174,8 +169,23 @@ class Engine:
         named = set(re.findall(r'\bMsg[A-Z]\w+', raw))
         named |= {self.cat.by_id[int(n)] for n in re.findall(r'Event_SetMessageId\(\s*(\d+)\s*\)', raw)
                   if int(n) in self.cat.by_id}
+        # Retired protected lines stay byte-for-byte in the historical catalogue.
+        # Fail if a future scene names, directly displays or sequentially reaches one.
+        path = self.root / 'docs/ashfall-retired-story-messages.json'
+        retired = json.loads(path.read_text())['messages'] if path.exists() else {}
+        for ctx, spec in retired.items():
+            if self.cat.mid(ctx) != spec['id']:
+                self.add('proven', 'retired-slot', ctx, f'Retired message {ctx} changed ID or disappeared')
+            if ctx in referenced or ctx in named:
+                self.add('proven', 'retired-message', ctx, f'Retired message {ctx} was reconnected to source',
+                         message=ctx, msgid=spec['id'])
+        if not self.cat.vanilla_available:
+            self.add('review', 'vanilla-unavailable', 'baseline',
+                     'vanilla baseline commit is not in this clone: vanilla comparisons and orphan checks were skipped '
+                     '(fetch full history, e.g. actions/checkout fetch-depth: 0)')
+            return
         for ctx, (mid, text) in self.cat.entries.items():
-            if not self.cat.is_new(ctx) or ctx in referenced or ctx in named:
+            if ctx in retired or not self.cat.is_new(ctx) or ctx in referenced or ctx in named:
                 continue
             # A line that follows a shown or named line can still be reached sequentially; only report clear orphans.
             prev = self.cat.by_id.get(mid - 1)

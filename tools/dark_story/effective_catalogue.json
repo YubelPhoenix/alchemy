@@ -139,6 +139,16 @@
       "context": "MsgWeyardCoastalReliefOffer",
       "tsv": "Would you take the boat\\nand look for the crews\\nthat haven't returned?{end_now}",
       "effective": "If you can spare time,\\nlook for missing crews.\\nWill you take our boat?{end_now}"
+    },
+    "12788": {
+      "context": "MsgWeyardSarahFelixWitness",
+      "tsv": "Felix tried to hold her\\nup when the ledge broke.\\nShe lost her grip.{end_wait}",
+      "effective": "He called to her before\\nshe fell. He wanted\\nher to hold on.{end_wait}"
+    },
+    "N213": {
+      "context": "MsgDarkFinaleIsaacWarning",
+      "tsv": "We're looking for Jenna.\\nHave you seen her?{end_wait}",
+      "effective": "Stay away from them.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

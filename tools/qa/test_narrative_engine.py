@@ -391,3 +391,15 @@ def test_returning_branch_does_not_leak_its_cursor(tmp_path):
     eng = make(tmp_path, scene=NUMERIC)
     got = {ctx for ctx, d, _, _ in eng.shown if d.func == 'Test_ReturningBranch'}
     assert got == {'MsgTestMeet', 'MsgTestKegare'}       # never MsgTestRecall (MsgTestMeet + 1)
+
+
+def test_retired_message_cannot_be_reconnected(tmp_path):
+    eng = make(tmp_path)
+    path = tmp_path / 'docs/ashfall-retired-story-messages.json'
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps({'messages': {'MsgTestMeet': {'id': 20000, 'protected': True},
+                                             'MsgTestAbsent': {'id': 20099, 'protected': False}}}))
+    eng.orphans()
+    assert 'NCE-retired-message-MsgTestMeet' in ids(eng, 'proven')
+    assert 'NCE-retired-slot-MsgTestAbsent' in ids(eng, 'proven')
+    assert 'NCE-retired-slot-MsgTestMeet' not in ids(eng, 'proven')

@@ -48,7 +48,7 @@ static void GameFlag_Set(int x){f[x]=1;}
 int main(void){
 report0();report1();assert(!f[FLAG_WEYARD_SHEBA_REQUEST_SHARED]);
 f[FLAG_WEYARD_SHEBA_REQUEST_TAKEN]=1;report0();report1();report0();assert(f[FLAG_WEYARD_SHEBA_REQUEST_SHARED]);assert(seen[MsgWeyardSarahShebaRequest]==1&&!seen[MsgWeyardSarahShebaRequestLate]&&seen[MsgWeyardSarahShebaPromise]==1);
-f[FLAG_WEYARD_SHEBA_REQUEST_SHARED]=0;report1();report0();assert(seen[MsgWeyardSarahShebaRequestLate]==1&&seen[MsgWeyardSarahShebaPromise]==2);
+f[FLAG_WEYARD_SHEBA_REQUEST_SHARED]=0;report1();report0();assert(seen[MsgWeyardSarahShebaRequestLate]==1&&seen[MsgWeyardSarahShebaPromise]==1&&seen[MsgWeyardSarahShebaPromiseLate]==1);
 return 0;}
 ''')
 
@@ -57,3 +57,5 @@ def test_ash_felix_exchange_occurs_before_warp():
     s=section('lamakan_desert.c','static void LamakanDesert_AshJennaFinale(void)', 'static void LamakanDesert_AshJennaWatches(void)')
     assert s.index('MsgWeyardAshIsaacRefuses') < s.index('MsgWeyardAshFelixQuestion') < s.index('MsgWeyardAshFelixLeverage') < s.index('MsgWeyardAshFelixAnswer') < s.index('AshWarp_Out')
     assert 'GameFlag_Set(FLAG_DARK_FINALE_DONE)' in s
+    po=(ROOT/'games/tbs/text/en.po').read_text()
+    assert 'msgctxt "MsgDarkFinaleIsaacWarning"\nmsgid "10877"\nmsgstr ""\n"Stay away from them.{end_wait}"' in po

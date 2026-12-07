@@ -129,7 +129,9 @@
    ],
    "references": [
     "MsgWeyardSarahShebaRequest",
-    "MsgWeyardSarahShebaRequestLate"
+    "MsgWeyardSarahShebaRequestLate",
+    "MsgWeyardSarahShebaPromise",
+    "MsgWeyardSarahShebaPromiseLate"
    ]
   },
   {

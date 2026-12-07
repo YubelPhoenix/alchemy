@@ -62,4 +62,8 @@ def test_no_new_flags_or_trigger_changes():
     for i,ctx in enumerate(('LaliveroReturn','FelixWitness','FelixReply','LaliveroRetrySpar'),12787):
         assert po.count(f'msgid "{i}"')==1
         assert f'msgctxt "MsgWeyardSarah{ctx}"\nmsgid "{i}"' in po
-    assert 'She lost her grip.' in po
+    assert r'He called to her before\nshe fell. He wanted\nher to hold on.' in po
+    aerie=(ROOT/'games/tbs/src/scene/venus_lighthouse_aerie.c').read_text()
+    start=aerie.index('static void VenusLighthouseAerie_PlayShebasFall(void) {')
+    fall=aerie[start:]
+    assert fall.index('SHEBA_ANIMATION_SLIP') < fall.index('Actor_Jump(ACTOR_FELIX') < fall.index('gVenusLighthouseAerie_LeapAction')

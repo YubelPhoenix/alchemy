@@ -1,0 +1,93 @@
+{
+  "name": "Sarah audit follow-up: Venus account and Lalivero consent fallback",
+  "note": "Seeded post-Venus state with consent taken and not delivered. Verify native account and distinct home-town response, not natural progression.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      176,
+      264
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0xb78"
+    ],
+    "clear": [
+      "0xb39",
+      "0x8ee",
+      "0x8e6",
+      "0xaf1",
+      "0xb19",
+      "0xb79"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 0,
+          "0x8ee": 0,
+          "0xb78": 1,
+          "0xb79": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.2,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb39": 1
+        }
+      },
+      "max": 40,
+      "wait": 1.1,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb79": 1
+        }
+      },
+      "max": 40,
+      "wait": 1.1,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "shot": "late-request-shared"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0xb79": 1,
+          "0x8ee": 0
+        }
+      }
+    }
+  ]
+}

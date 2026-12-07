@@ -61260,8 +61260,7 @@ msgstr ""
 msgctxt "MsgDarkFinaleIsaacWarning"
 msgid "10877"
 msgstr ""
-"We're looking for Jenna.\n"
-"Have you seen her?{end_wait}"
+"Stay away from them.{end_wait}"
 
 msgctxt "MsgDarkFinaleJennaParting"
 msgid "10878"
@@ -70156,7 +70155,7 @@ msgstr "The search goes on.\nHave you learned anything\nsince we last spoke?{end
 
 msgctxt "MsgWeyardSarahFelixWitness"
 msgid "12788"
-msgstr "Felix tried to hold her\nup when the ledge broke.\nShe lost her grip.{end_wait}"
+msgstr "He called to her before\nshe fell. He wanted\nher to hold on.{end_wait}"
 
 msgctxt "MsgWeyardSarahFelixReply"
 msgid "12789"
@@ -70577,3 +70576,7 @@ msgstr "Your bags are full.\nI will keep your share\nhere until you return.{end_
 msgctxt "MsgWeyardAjaReserveVial"
 msgid "12893"
 msgstr "Here is a Vial.\nNo merchant will take\nthis from us today.{end_wait}"
+
+msgctxt "MsgWeyardSarahShebaPromiseLate"
+msgid "12894"
+msgstr "Then no names.\nI will ask the people\nwho live here.{page_break}I will respect her wish\nwhile I search.{end_wait}"

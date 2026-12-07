@@ -2897,6 +2897,11 @@
       "id": "12893",
       "context": "MsgWeyardAjaReserveVial",
       "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+    },
+    {
+      "id": "12894",
+      "context": "MsgWeyardSarahShebaPromiseLate",
+      "reason": "Lalivero-specific anonymous request response; same consent and shared flag."
     }
   ],
   "item_slot_allocations": [
