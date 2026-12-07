@@ -17,6 +17,7 @@ def parse_po(text):
 
 def plain(s):
     s = re.sub(r'\{page_break\}', ' / ', s)
+    s = s.replace('{possessive_suffix}', "'s")
     s = re.sub(r'\{(actor_name:1|protagonist_name)\}', 'Isaac', s)
     s = re.sub(r'\{actor_name:2\}', 'Garet', s)
     s = re.sub(r'\{actor_name:3\}', 'Ivan', s)

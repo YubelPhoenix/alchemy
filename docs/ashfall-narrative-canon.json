@@ -107,7 +107,7 @@
     "allowed": [
      "MsgMysteryEnragedContinuation"
     ],
-    "allowed_note": "Protected fight-together battle line (phase_fight_together.tsv, boss_ai.c PartyJoin_SayKeyLine): \"You've earned a glimpse / of the Empyror's light.\" Approved ambiguity, kept as a mystery record, not a defect."
+    "allowed_note": "Protected fight-together battle line (phase_fight_together.tsv, boss_ai.c PartyJoin_SayKeyLine): \"You've earned a glimpse / of the Empyror's light.\" Approved ambiguity, kept as a mystery record, not a defect. Decision 2026-12-07 (GPT recommendation relayed by the author): keep as intentional foreshadowing."
    },
    {
     "term": "Chalice",

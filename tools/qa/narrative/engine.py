@@ -156,6 +156,9 @@ class Engine:
     def orphans(self):
         """Narrative Coverage: Ashfall lines (absent from vanilla) the code never shows, directly or sequentially."""
         if not self.cat.vanilla_available:
+            self.add('review', 'vanilla-unavailable', 'baseline',
+                     'vanilla baseline commit is not in this clone: vanilla comparisons and orphan checks were skipped '
+                     '(fetch full history, e.g. actions/checkout fetch-depth: 0)')
             return
         referenced = set(self.by_ctx)
         for u in self.model.units.values():
@@ -188,7 +191,10 @@ class Engine:
     def semantic(self):
         """Contradiction Detector (semantic layer): continuity_validator's canon-rule review items, folded in."""
         try:
-            import continuity_validator as cv
+            import importlib.util
+            spec = importlib.util.spec_from_file_location('cv', self.root / 'tools/qa/continuity_validator.py')
+            cv = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(cv)
             res = cv.analyse()
         except Exception as e:   # the engine still reports when the older validator cannot run
             self.add('review', 'semantic-unavailable', 'continuity_validator', f'continuity_validator failed: {e}')
@@ -246,14 +252,19 @@ def load_baseline(root):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--root', type=Path, default=ROOT,
+                   help='checkout to analyse (e.g. a worktree of GPT\'s latest dev branch); default: this one')
+    p.add_argument('--vanilla', default=VANILLA, help='commit holding the vanilla en.po (default %(default)s)')
     sub = p.add_subparsers(dest='cmd', required=True)
-    a = sub.add_parser('report'); a.add_argument('--out', type=Path, default=ROOT / 'out/narrative')
+    a = sub.add_parser('report'); a.add_argument('--out', type=Path, default=None)
     a.add_argument('--no-semantic', action='store_true')
     sub.add_parser('check')
     sub.add_parser('baseline')
     a = sub.add_parser('trace'); a.add_argument('pattern')
     args = p.parse_args(argv)
-    eng = Engine()
+    root = args.root.resolve()
+    canon = json.loads(((root / CANON) if (root / CANON).exists() else (ROOT / CANON)).read_text())
+    eng = Engine(root=root, canon=canon, vanilla=args.vanilla)
     if args.cmd == 'trace':
         pat = re.compile(args.pattern)
         for ctx, d, full, f in eng.shown:
@@ -264,8 +275,9 @@ def main(argv=None):
                       + ' | '.join(f'({eng.label(t)})' for t in paths[:3]) + (f' +{len(paths) - 3}' if len(paths) > 3 else ''))
         return 0
     findings = eng.run(semantic=args.cmd == 'report' and not getattr(args, 'no_semantic', False))
-    baseline = load_baseline(ROOT)
+    baseline = load_baseline(root if (root / BASELINE).exists() else ROOT)
     if args.cmd == 'report':
+        args.out = args.out or root / 'out/narrative'
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / 'narrative.json').write_text(json.dumps(findings, indent=1) + '\n')
         (args.out / 'narrative.md').write_text(markdown(findings, baseline))
@@ -275,13 +287,13 @@ def main(argv=None):
         print(f'{dict(n)}; {args.out / "narrative.md"}')
         return 0
     if args.cmd == 'baseline':
-        old = load_baseline(ROOT)
+        old = load_baseline(root)
         cur = {f['id']: dict(status=old.get(f['id'], {}).get('status', 'open'), cls=f['cls'], title=f['title'],
                              first_seen=old.get(f['id'], {}).get('first_seen', str(date.today()))) for f in findings}
         for k, v in old.items():
             if k not in cur:
                 cur[k] = dict(v, status='resolved', resolved=v.get('resolved', str(date.today())))
-        (ROOT / BASELINE).write_text(json.dumps(dict(about='Narrative Continuity Engine findings baseline: open findings '
+        (root / BASELINE).write_text(json.dumps(dict(about='Narrative Continuity Engine findings baseline: open findings '
                                                      'are known and awaiting author reconciliation; resolved ones are kept '
                                                      'as history.', findings=cur), indent=1, sort_keys=True) + '\n')
         print(f'{len(cur)} findings recorded in {BASELINE}')
