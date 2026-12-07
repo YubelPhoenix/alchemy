@@ -885,7 +885,9 @@ static void SuhallaDesert_HeartSays(void) {
 static void SuhallaDesert_TalkToHeart(void) {
   s16 oldSpecial, oldMusic;
   if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
-      !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+      !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+      !Actor_GetById(ACTOR_DESERT_HEART) || gFieldWork->encounter != 0 ||
+      gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE))
     return;
   Event_Start();
   GameFlag_Set(FLAG_DARK_HEART_MET);

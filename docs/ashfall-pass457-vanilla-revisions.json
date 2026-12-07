@@ -1538,6 +1538,27 @@
       "original": "The main thing with this\\nstage is to proceed\\nthrough the maze...{page_break}without panicking\\nor getting lost.{end_wait}",
       "revised": "Keep your head as you\\nmake your way through\\nthe maze.{page_break}Panic, and you may lose\\nyour way.{end_wait}",
       "reason": "Preserve maze guidance and the existing page control."
+    },
+    {
+      "id": "09807",
+      "context": "message",
+      "original": "Show me your travel\\npapers, and I'll let\\nyou pass!{end_wait}",
+      "revised": "Show me your travel\\npapers. I cannot let\\nyou pass without them.{end_wait}",
+      "reason": "Preserves paper requirement in the affirmative answer."
+    },
+    {
+      "id": "09808",
+      "context": "message",
+      "original": "What! You don't have\\ntravel papers? Then I\\ncannot let you pass!{end_wait}",
+      "revised": "No papers? Then I must\\nturn you back. I have\\nmy orders.{end_wait}",
+      "reason": "Preserves rejection of travel without papers."
+    },
+    {
+      "id": "09809",
+      "context": "message",
+      "original": "Hmmph!{pause_20_skippable} You don't want\\nto see Babi Lighthouse?\\nYou're a strange one!{end_wait}",
+      "revised": "Very well.{pause_20_skippable} Keep clear\\nof this passage. We\\nhave orders to follow.{end_wait}",
+      "reason": "Preserves refusal response and pause control without changing route."
     }
   ],
   "additions": [
@@ -2057,6 +2078,11 @@
       "id": "12781",
       "context": "MsgVeylanResidentialPilotHomeThought",
       "reason": "New Port Veylan resident talk or Mind Read; experimental redesign. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12793",
+      "context": "MsgWeyardHeartRoadWatchFollowup",
+      "reason": "West guard follows up on the optional roadside warning; only when both contact and warning flags are set after the mandatory briefing."
     }
   ],
   "item_slot_allocations": [

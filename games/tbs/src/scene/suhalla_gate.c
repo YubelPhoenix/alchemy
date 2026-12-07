@@ -696,6 +696,13 @@ static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
   Event_Start();
   Event_SetMessageId(MsgSuhallaSendHelpFromTower);
   Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  // The roadside warning has meaning only after Iodem's checkpoint briefing.
+  if (GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_DESERT_WARN)) {
+    Event_SetMessageId(MsgWeyardHeartRoadWatchFollowup);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
   if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH) ?
         MsgWeyardGondowanGateNorth : MsgWeyardGondowanGateSouth);
