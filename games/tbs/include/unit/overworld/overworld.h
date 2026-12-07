@@ -126,7 +126,8 @@ enum EncounterZoneId {
   ENCOUNTER_ZONE_OSSUARY_GUARDIAN = 119,
   ENCOUNTER_ZONE_HOLLOW_ROOTS = 120, ///< scripted blight rooms (0,1) and guardian (2)
   ENCOUNTER_ZONE_OBSERVATORY = 121, ///< scripted guardian, slot 0
-  ENCOUNTER_ZONE_FORBIDDEN_SANCTUM = 122 ///< scripted guardian, slot 0
+  ENCOUNTER_ZONE_FORBIDDEN_SANCTUM = 122, ///< scripted guardian, slot 0
+  ENCOUNTER_ZONE_ALTIN_SUPPLY_GUARD = 123 ///< scripted only, slot 0
 };
 
 void Scene_TakeExit(s32 exitId);

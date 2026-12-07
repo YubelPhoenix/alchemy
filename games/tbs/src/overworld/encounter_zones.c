@@ -812,5 +812,10 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 36,
         .enemies = {FORMATION_FORBIDDEN_SANCTUM_GUARDIAN},
     },
+    // 123: Altin relief-route scavengers, not part of random encounters.
+    {
+        .level = 15,
+        .enemies = {FORMATION_ALTIN_SUPPLY_GUARD},
+    },
 };
 // clang-format on

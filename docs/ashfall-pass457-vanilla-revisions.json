@@ -1853,6 +1853,20 @@
       "original": "Any travelers heading\\neast are stuck here until\\nthe road opens up.{page_break}Until then, I'm gonna\\nmake lots of money!{end_wait}",
       "revised": "The inn is full. No one\ncan travel east. We need\nmore supplies soon.{end_wait}",
       "reason": "Post-Vault supply pressure; retain McCoy road closure and inn occupancy without blaming Aja before evidence."
+    },
+    {
+      "id": "10661",
+      "context": "MsgAltinHeIsMakingRoastBeefEven",
+      "original": "He is making\\nroast beef.{page_break}Even the peppers\\nlook appetizing!{end_wait}",
+      "revised": "Roast beef and peppers.\nThe smell is a relief\nafter all that flooding.{end_wait}",
+      "reason": "Baseline-identical Altin food inspection; tie mundane comfort to flood recovery without implying a quest state."
+    },
+    {
+      "id": "06340",
+      "context": "MsgAltinEvenTheMineIsSubmergedNo",
+      "original": "Even the mine is\\nsubmerged. No one\\ncan enter it.{end_wait}",
+      "revised": "The mine is flooded.\nWithout it, we have\nno wages or food.{page_break}The main supply wagons\nwere sent another way.\nWe are still waiting.{end_wait}",
+      "reason": "Update an earlier phase-29 vanilla replacement; clarify diversion and shortage without naming a culprit."
     }
   ],
   "additions": [
@@ -2902,6 +2916,31 @@
       "id": "12894",
       "context": "MsgWeyardSarahShebaPromiseLate",
       "reason": "Lalivero-specific anonymous request response; same consent and shared flag."
+    },
+    {
+      "id": "12895",
+      "context": "MsgWeyardAltinSupplyDocket",
+      "reason": "Fresh Altin relief-route battle and earned Kalay docket; independent of optional Kegare, no proven Aja culpability."
+    },
+    {
+      "id": "12896",
+      "context": "MsgWeyardAltinSupplyThreat",
+      "reason": "Fresh Altin relief-route battle and earned Kalay docket; independent of optional Kegare, no proven Aja culpability."
+    },
+    {
+      "id": "12897",
+      "context": "MsgWeyardAltinSupplyClear",
+      "reason": "Fresh Altin relief-route battle and earned Kalay docket; independent of optional Kegare, no proven Aja culpability."
+    },
+    {
+      "id": "12898",
+      "context": "MsgWeyardAltinSupplyKalay",
+      "reason": "Fresh Altin relief-route battle and earned Kalay docket; independent of optional Kegare, no proven Aja culpability."
+    },
+    {
+      "id": "12899",
+      "context": "MsgWeyardAltinSupplyKalayReply",
+      "reason": "Fresh Altin relief-route battle and earned Kalay docket; independent of optional Kegare, no proven Aja culpability."
     }
   ],
   "item_slot_allocations": [

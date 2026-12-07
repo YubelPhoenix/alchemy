@@ -149,6 +149,11 @@
       "context": "MsgDarkFinaleIsaacWarning",
       "tsv": "We're looking for Jenna.\\nHave you seen her?{end_wait}",
       "effective": "Stay away from them.{end_wait}"
+    },
+    "06340": {
+      "context": "MsgAltinEvenTheMineIsSubmergedNo",
+      "tsv": "The mine is flooded.\\nWithout it, we have\\nno wages or food.{end_wait}",
+      "effective": "The mine is flooded.\\nWithout it, we have\\nno wages or food.{page_break}The main supply wagons\\nwere sent another way.\\nWe are still waiting.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

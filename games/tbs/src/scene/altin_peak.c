@@ -155,7 +155,7 @@ static void AltinPeak_RollCart(s32 id, s32 heading);
 static void AltinPeak_StartPaletteAnimation(void);
 
 /// Each room's water beast fight returns the party to this entrance.
-enum { ENTRANCE_AFTER_FLOOD_GUARD = 96, ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97 };
+enum { ENTRANCE_AFTER_FLOOD_GUARD = 96, ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97, ENTRANCE_AFTER_SUPPLY = 95 };
 static struct Trigger sAltinPeak_RemnantsTriggers[];
 static s32 AltinPeak_RemnantsActive(void) {
   return GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_PENDING) &&
@@ -192,6 +192,45 @@ static void AltinPeak_ChallengeRemnants(void) {
     GameFlag_Set(FLAG_WEYARD_ALTIN_REMNANTS_FIGHT);
     Event_SetAfterBattleDestination((s32)&SceneId_AltinPeakHydrosStatue,
                                     ENTRANCE_AFTER_REMNANTS);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
+  Event_End();
+}
+
+// This new obligation is armed only by a fresh remnants win. Older saves
+// whose Lifting Gem/route was already completed never acquire it retroactively.
+static s32 AltinPeak_SupplyActive(void) {
+  return GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_PENDING) &&
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) && !GameFlag_Get(FLAG_COLOSSO_OVER);
+}
+static s32 AltinPeak_SupplyVictory(void) {
+  return AltinPeak_SupplyActive() &&
+      GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT) &&
+      gSaveBlock.entrance == ENTRANCE_AFTER_SUPPLY &&
+      gSaveBlock.sequenceResult == 3 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
+}
+static void AltinPeak_ChallengeSupplyGuard(void) {
+  s16 oldSpecial, oldMusic;
+  if (!AltinPeak_SupplyActive() || gFieldWork->encounter ||
+      gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardAltinSupplyDocket);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAltinSupplyThreat);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ALTIN_SUPPLY_GUARD, 0);
+  if (gFieldWork->encounter == FORMATION_ALTIN_SUPPLY_GUARD) {
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
+    Event_SetAfterBattleDestination((s32)&SceneId_AltinPeakWestExit, ENTRANCE_AFTER_SUPPLY);
     Event_SetDefeatDestination(-1, -1);
     Battle_SetType(BATTLE_TYPE_SCRIPTED);
   } else {
@@ -319,7 +358,8 @@ enum {
   ACTOR_WEST_EXIT_ROOM_BOULDER = ACTOR_FIRST_PLACED,
   /// ★ Named from what the player sees: a stone pillar south of the boulder
   /// (its render)
-  ACTOR_WEST_EXIT_ROOM_PILLAR
+  ACTOR_WEST_EXIT_ROOM_PILLAR,
+  ACTOR_WEST_EXIT_RELIEF_CRATE
 };
 
 /// The rooms' frozen puddles and Garet at the sign: scene temp flags, kept
@@ -1941,6 +1981,9 @@ static void AltinPeak_RestoreHydrosStatueRoom(void) {
   entrance = gSaveBlock.entrance;
   if (AltinPeak_RemnantsVictory()) {
     GameFlag_Set(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED);
+    if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+        !GameFlag_Get(FLAG_KALAY_REACHED) && !GameFlag_Get(FLAG_COLOSSO_OVER))
+      GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_PENDING);
     GameFlag_Clear(FLAG_WEYARD_ALTIN_REMNANTS_PENDING);
     GameFlag_Clear(FLAG_WEYARD_ALTIN_REMNANTS_FIGHT);
     Event_SetTriggers(gAltinPeak_HydrosStatueTriggers);
@@ -1978,6 +2021,23 @@ static void AltinPeak_RestoreWestExitRoom(void) {
   if (gSaveBlock.entrance == ALTIN_PEAK_WEST_EXIT_TUNNEL_FROM_CHEST_ROOM) {
     Actor_SetPosition(ACTOR_WEST_EXIT_ROOM_PILLAR, PIXELS(184), PIXELS(328));
   }
+  if (AltinPeak_SupplyVictory()) {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED);
+    GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_PENDING);
+    GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
+    Event_SetTriggers(gAltinPeak_WestExitTriggers);
+    Event_Start();
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Event_SetMessageId(MsgWeyardAltinSupplyClear);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_End();
+  } else {
+    GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
+    if (!AltinPeak_SupplyActive()) GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_PENDING);
+  }
+  // Leave the actual relief crate for the miners; never add a quest item
+  // to the party's bag or make inventory capacity a progression condition.
 }
 
 /// Gives a new spray particle its look: standing still, on sprite priority 1
@@ -2993,6 +3053,7 @@ struct SceneEntrance gAltinPeak_WestExitEntrances[] = {
     {ALTIN_PEAK_WEST_EXIT_TUNNEL_FROM_CHEST_ROOM, CONDITION_ALWAYS, 198, 0, 336, FACING_SOUTH, 0, 0, 0, 540, 590, 0},
     {ALTIN_PEAK_WEST_EXIT_CHEST_ROOM_FROM_TUNNEL, CONDITION_ALWAYS, 568, 0, 136, FACING_NORTH, 0, 480, 15, 684, 180, 0},
     {ALTIN_PEAK_WEST_EXIT_FROM_WORLD_MAP, CONDITION_ALWAYS, 73, 0, 190, FACING_NORTH, 0, 0, 0, 540, 590, 0},
+    {ENTRANCE_AFTER_SUPPLY, CONDITION_ALWAYS, 73, 0, 190, FACING_SOUTH, 0, 0, 0, 540, 590, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3160,6 +3221,8 @@ struct ActorTemplate gAltinPeak_WestExitActorTemplates[] = {
     {SPRITE_ROUND_BOULDER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(312), 0, PIXELS(280), FACING_SOUTH,
         TALK_FACING_KEEP, 0},
     {SPRITE_STONE_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), 0, PIXELS(328), FACING_SOUTH,
+        TALK_FACING_KEEP, 0},
+    {SPRITE_CRATE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(88), 0, PIXELS(168), FACING_SOUTH,
         TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
@@ -3334,6 +3397,7 @@ struct Trigger gAltinPeak_WestExitTriggers[] = {
      ALTIN_PEAK_WEST_EXIT_TUNNEL_TO_CHEST_ROOM},
     {TRIGGER_EXIT, 3, CONDITION_ALWAYS,
      ALTIN_PEAK_WEST_EXIT_CHEST_ROOM_TO_TUNNEL},
+    {TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), EVENT(AltinPeak_ChallengeSupplyGuard)},
     {TRIGGER_EXIT, 4, CONDITION_ALWAYS, ALTIN_PEAK_WEST_EXIT_TO_WORLD_MAP},
     {PSYNERGY_ON_ACTOR(ABILITY_LIFT), ACTOR_WEST_EXIT_ROOM_BOULDER,
      CONDITION_ALWAYS, 0},

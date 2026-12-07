@@ -143,6 +143,17 @@
    "references": [
     "MsgWeyardSarahShebaFallPromise"
    ]
+  },
+  {
+   "id": "altin-supply-docket",
+   "summary": "The west tunnel relief route was cleared of scavengers; party copied the diverted-supply docket. This proves route priority, not the identity of whoever ordered it.",
+   "learned": [
+    "FLAG_WEYARD_ALTIN_SUPPLY_CLEARED"
+   ],
+   "references": [
+    "MsgWeyardAltinSupplyKalay",
+    "MsgWeyardAltinSupplyKalayReply"
+   ]
   }
  ],
  "revelations": {

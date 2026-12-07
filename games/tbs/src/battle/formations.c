@@ -1719,6 +1719,12 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
+    // 411: opportunistic mine scavengers on the diverted relief route.
+    {
+        .memberIds = {75, 40},
+        .minimumCounts = {2, 1},
+        .maximumCounts = {2, 1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

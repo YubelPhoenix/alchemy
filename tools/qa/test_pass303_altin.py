@@ -4,7 +4,7 @@ from test_pass295_continuity import section, run_c, SC, ROOT
 
 class AltinRemnants(unittest.TestCase):
  def test_victory_matrix_and_request(self):
-  funcs=section('altin_peak.c','static s32 AltinPeak_RemnantsActive(void) {','/// The rooms\' actors')
+  funcs=section('altin_peak.c','static s32 AltinPeak_RemnantsActive(void) {','// This new obligation is armed')
   run_c('''#include <assert.h>
 #include <stdint.h>
 #include <string.h>

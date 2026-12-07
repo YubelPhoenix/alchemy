@@ -3375,3 +3375,9 @@
 /* GPT: independent reserve orders and one-time relief. */
 #define FLAG_WEYARD_AJA_INDEPENDENT_ORDERS 0xb7a
 #define FLAG_WEYARD_AJA_RELIEF_CLAIMED 0xb7b
+
+/* GPT: fresh Altin west-route relief obstruction and independent Kalay docket. */
+#define FLAG_WEYARD_ALTIN_SUPPLY_PENDING 0xb7c
+#define FLAG_WEYARD_ALTIN_SUPPLY_FIGHT 0xb7d
+#define FLAG_WEYARD_ALTIN_SUPPLY_CLEARED 0xb7e
+#define FLAG_WEYARD_ALTIN_SUPPLY_FILED 0xb7f

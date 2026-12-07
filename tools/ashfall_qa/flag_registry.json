@@ -1414,6 +1414,26 @@
    "name": "FLAG_WEYARD_AJA_RELIEF_CLAIMED",
    "owner": "gpt",
    "state": "registered"
+  },
+  "0xb7c": {
+   "name": "FLAG_WEYARD_ALTIN_SUPPLY_PENDING",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7d": {
+   "name": "FLAG_WEYARD_ALTIN_SUPPLY_FIGHT",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7e": {
+   "name": "FLAG_WEYARD_ALTIN_SUPPLY_CLEARED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7f": {
+   "name": "FLAG_WEYARD_ALTIN_SUPPLY_FILED",
+   "owner": "gpt",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

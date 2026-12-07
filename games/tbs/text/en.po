@@ -32556,10 +32556,7 @@ msgstr ""
 
 msgctxt "MsgAltinEvenTheMineIsSubmergedNo"
 msgid "06340"
-msgstr ""
-"The mine is flooded.\n"
-"Without it, we have\n"
-"no wages or food.{end_wait}"
+msgstr "The mine is flooded.\nWithout it, we have\nno wages or food.{page_break}The main supply wagons\nwere sent another way.\nWe are still waiting.{end_wait}"
 
 msgctxt "MsgAltinIfWeCouldJustDestroyThe"
 msgid "06341"
@@ -59989,11 +59986,7 @@ msgstr ""
 
 msgctxt "MsgAltinHeIsMakingRoastBeefEven"
 msgid "10661"
-msgstr ""
-"He is making\n"
-"roast beef.{page_break}"
-"Even the peppers\n"
-"look appetizing!{end_wait}"
+msgstr "Roast beef and peppers.\nThe smell is a relief\nafter all that flooding.{end_wait}"
 
 msgctxt "MsgAltinHeIsMakingShrimpInA"
 msgid "10662"
@@ -70580,3 +70573,23 @@ msgstr "Here is a Vial.\nNo merchant will take\nthis from us today.{end_wait}"
 msgctxt "MsgWeyardSarahShebaPromiseLate"
 msgid "12894"
 msgstr "Then no names.\nI will ask the people\nwho live here.{page_break}I will respect her wish\nwhile I search.{end_wait}"
+
+msgctxt "MsgWeyardAltinSupplyDocket"
+msgid "12895"
+msgstr "This crate has a docket.\nMain wagons were given\npriority on the road.{page_break}Altin relief was sent\nthrough the old tunnel.{end_wait}"
+
+msgctxt "MsgWeyardAltinSupplyThreat"
+msgid "12896"
+msgstr "Monsters are blocking\nthe way out. No relief\ncrew can pass.{end_wait}"
+
+msgctxt "MsgWeyardAltinSupplyClear"
+msgid "12897"
+msgstr "The route is clear.\nLeave the supplies for\nthe miners.{page_break}Take a copy of the\ndocket to Kalay.{end_wait}"
+
+msgctxt "MsgWeyardAltinSupplyKalay"
+msgid "12898"
+msgstr "Altin was sent to the\nback of the queue.\nHere is their docket.{end_wait}"
+
+msgctxt "MsgWeyardAltinSupplyKalayReply"
+msgid "12899"
+msgstr "Route lists again...\nI will keep this with\nour own records.{end_wait}"

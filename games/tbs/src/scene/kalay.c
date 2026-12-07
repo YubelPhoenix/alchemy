@@ -1226,6 +1226,15 @@ static void Kalay_TalkAboutAjaRecords(void) {
     }
     Kalay_AjaAccount();
   }
+  // Independent of the optional signed account and the Bilibin warning.
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) {
+    Event_SetMessageId(MsgWeyardAltinSupplyKalay);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAltinSupplyKalayReply);
+    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+  }
   Event_End();
 }
 
