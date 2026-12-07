@@ -1,0 +1,140 @@
+{
+  "name": "blackmere-earned-impressions-thought",
+  "note": "Diagnostic earlier account shared and impression comparison done; actual witness conversation and repeat. No forced new account or reward.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      200,
+      224
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3",
+      "0xa9f",
+      "0xaa0",
+      "0xaa4",
+      "0xad0",
+      "0xad1",
+      "0xad5",
+      "0xad6",
+      "0xb04",
+      "0xb05",
+      "0xb06",
+      "0xb08",
+      "0xb09"
+    ],
+    "clear": [
+      "0xb07"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "flags": {
+          "0xad5": 1,
+          "0xb06": 1,
+          "0xb07": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "report"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb07": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.25,
+      "wait": 0.85,
+      "max": 10,
+      "shots": true
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "flags": {
+          "0xad5": 1,
+          "0xb06": 1,
+          "0xb07": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "dialogue": "open",
+        "flags": {
+          "0xad5": 1,
+          "0xb06": 1,
+          "0xb07": 1
+        }
+      }
+    },
+    {
+      "shot": "thought-page-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 2
+    },
+    {
+      "shot": "thought-page-2"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "dialogue": "closed",
+        "flags": {
+          "0xad5": 1,
+          "0xb06": 1,
+          "0xb07": 1
+        }
+      }
+    }
+  ]
+}

@@ -23,7 +23,7 @@
       "0xab4",
       "0xac9"
     ],
-    "clear_inventory": true
+    "clear_inventory": "party"
   },
   "requires_symbols": [
     "MsgWeyardGaolVestFound",
@@ -46,6 +46,11 @@
           "0xb6": 0
         }
       }
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
     },
     {
       "expect": {

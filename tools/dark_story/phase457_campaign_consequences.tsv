@@ -1,0 +1,5 @@
+# Pass 457: genuine Tolbi replacement and state-dependent civilian responses.
+03618	MsgTolbiSpringMyLuckHasRunOutFor	I've lost enough today.\nI'd best leave before\nI lose the rest.{end_wait}
+12694	MsgWeyardLaliveroGrainWitnessMind	Let the stores reopen.\nI don't want another\nfamily to go hungry.{end_wait}
+12695	MsgWeyardBlackmereRationReportPorter	The clerk has the report.\nI'll keep a count of\nwhat reaches this yard.{end_wait}
+12696	MsgWeyardBlackmereRationReportThought	They kept the names\nout of the report.\nPerhaps I can speak now.{end_wait}

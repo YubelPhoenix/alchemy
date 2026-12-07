@@ -2905,6 +2905,8 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
     Event_End();
     return;
   }
+  // A stale victory from another encounter cannot settle this duel.
+  gSaveBlock.sequenceResult = 0;
   // Her bind: a thunderclap, the whole screen white and a jolt, then the
   // white fades and the shake settles. Garet, Ivan and Mia are not on the
   // map (only the leader walks the field); their lines say what she did, and
@@ -2964,7 +2966,8 @@ static void VenusLighthouse_MysteryLeaderAftermath(void) {
   WaitFrames(1);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  if (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult == 999) {
+  if (gSaveBlock.sequenceResult != 1 ||
+      GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
     // Release the fixed camera before player control returns.
     FieldCamera_MoveTo(-1, -1, -1, 0);
     Event_End();
@@ -3048,7 +3051,8 @@ static void VenusLighthouse_SetupMystery(void) {
   Actor_FaceDirection(ACTOR_VENUS_MYSTERY_LEADER, FACING_WEST, 0);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) &&
       gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE &&
-      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999)
+      gSaveBlock.sequenceResult == 1 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
     VenusLighthouse_MysteryLeaderAftermath();
   else
     GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);

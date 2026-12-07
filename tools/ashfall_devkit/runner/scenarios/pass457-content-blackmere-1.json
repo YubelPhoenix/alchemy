@@ -1,0 +1,98 @@
+{
+  "name": "pass457-content-blackmere-1",
+  "note": "Diagnostic approach, actual talk and Mind Read. No quest flag or reward introduced.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      216,
+      96
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaf1"
+    ],
+    "shortcut_l": "0x88d",
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xaf1": 1
+        },
+        "actor_xz": {
+          "10": [
+            216,
+            72
+          ]
+        }
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "courtyard"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "talk"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3.0
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_Blackmere"
+      }
+    }
+  ]
+}

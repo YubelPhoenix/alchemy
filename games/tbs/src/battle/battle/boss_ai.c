@@ -939,6 +939,23 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
     }
   }
 
+  // Lalivero Kegare tries to silence the healer whose identity she stole.
+  // Only prefer Mia for single-target Psynergy denial, never force a dead,
+  // empty-PP or already sealed target. Other attacks retain stock aim.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
+      userId > ALLY_MAX && action->range == 1 &&
+      (action->effect == ABILITY_EFFECT_DRAIN_PP ||
+       action->effect == ABILITY_EFFECT_SEAL)) {
+    for (i = 0; i < count; i++) {
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+      if (unitIds[i] == MIA && member->hp > 0 && member->pp > 0 &&
+          (action->effect != ABILITY_EFFECT_SEAL || !member->psySeal))
+        return i;
+    }
+    return BossAI_AimAtPp(unitIds, count,
+                          action->effect == ABILITY_EFFECT_SEAL);
+  }
+
   if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE) {
     if (action->effect == ABILITY_EFFECT_DRAIN_PP ||
         action->effect == ABILITY_EFFECT_SEAL)

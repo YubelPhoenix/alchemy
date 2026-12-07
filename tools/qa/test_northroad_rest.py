@@ -28,7 +28,7 @@ class NorthroadRest(unittest.TestCase):
     def test_price_and_sleep_host(self):
         source = (SRC / 'shop/shop/inn.c').read_text()
         header = (ROOT / 'games/tbs/include/unit/shop/shop.h').read_text()
-        inn_id = '\n'.join(re.search(r'^#define '+name+r' (\d+)', header, re.M).group(0) for name in ('INN_NORTHROAD_REFUGE','INN_VEILREST_REFUGE'))
+        inn_id = '\n'.join(re.search(r'^#define '+name+r' (\d+)', header, re.M).group(0) for name in ('INN_NORTHROAD_REFUGE','INN_VEILREST_REFUGE','INN_VEYLAN_LODGING'))
         prices = re.search(r'static const s8 sInnPricesPerGuest\[12\] = \{.*?\};', source, re.S).group(0)
         harness = r'''
 #include <assert.h>
@@ -95,6 +95,7 @@ int main(void) {
       assert(Inn_RoomPrice(12)==10);
       assert(Inn_RoomPrice(INN_NORTHROAD_REFUGE)==8);
       assert(Inn_RoomPrice(INN_VEILREST_REFUGE)==6);
+          assert(Inn_RoomPrice(INN_VEYLAN_LODGING)==12);
       gSaveBlock.coins=16; charges=gauges=songs=0;
       for(int repeat=1;repeat<=2;repeat++) {
         Inn_PlaySleep(Inn_RoomPrice(INN_NORTHROAD_REFUGE));
@@ -109,8 +110,8 @@ int main(void) {
     }
   }
   shop.partyMemberCount=2; shop.partyMemberIds[0]=0;shop.partyMemberIds[1]=1;
-  for(int which=0;which<2;which++) for(int fallback=0;fallback<=1;fallback++) for(int scenario=0;scenario<3;scenario++) {
-    int id=which?INN_VEILREST_REFUGE:INN_NORTHROAD_REFUGE,price=which?6:8;
+  for(int which=0;which<3;which++) for(int fallback=0;fallback<=1;fallback++) for(int scenario=0;scenario<3;scenario++) {
+    int id=which==2?INN_VEYLAN_LODGING:which?INN_VEILREST_REFUGE:INN_NORTHROAD_REFUGE,price=which==2?12:which?6:8;
     no_portrait=fallback; answer=scenario==0;gSaveBlock.coins=scenario==1?price-1:price;
     units[0]=(struct Unit){3,100,2,40};units[1]=(struct Unit){0,100,2,40};
     charges=gauges=songs=fallback_count=released=message_count=0;

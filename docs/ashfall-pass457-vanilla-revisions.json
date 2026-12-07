@@ -1,0 +1,437 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "2108e804a7c81e97ad1895182f097ef8653058ab",
+  "status": "reconciled local development candidate, not release accepted",
+  "replacements": [
+    {
+      "id": "09988",
+      "context": "message",
+      "original": "Well? Does the door open?{end_wait}",
+      "revised": "Has the stone moved?{end_wait}",
+      "reason": "Faran’s impatient question, without changing its answer."
+    },
+    {
+      "id": "09999",
+      "context": "message",
+      "original": "Yes. Beyond the door\\nthat no normal man\\ncan open...{end_wait}",
+      "revised": "Beyond that door.\nNo ordinary man has\nbeen able to open it.{end_wait}",
+      "reason": "Preserve the testimony and the obstruction."
+    },
+    {
+      "id": "10000",
+      "context": "message",
+      "original": "If they got through, then\\nwe can, too. Right?{end_now}",
+      "revised": "They found a way in.\nWe must find it too.\nWill you try?{end_now}",
+      "reason": "Preserve the original question and the ensuing choice."
+    },
+    {
+      "id": "10001",
+      "context": "message",
+      "original": "Will you go for us?{end_wait}",
+      "revised": "Will you go after them?{end_wait}",
+      "reason": "Keep Faran’s plea explicit."
+    },
+    {
+      "id": "06063",
+      "context": "message",
+      "original": "Just remember, you are\\nnot the only ones\\nwho can read minds.{end_wait}",
+      "revised": "Remember, you are not\nthe only ones who can\nhear another mind.{end_wait}",
+      "reason": "Preserve Nyunpa’s warning about Mind Read."
+    },
+    {
+      "id": "06056",
+      "context": "message",
+      "original": "But perhaps I could,\\nyoung master.{end_wait}",
+      "revised": "I may be able to\nshow you a way through.{end_wait}",
+      "reason": "Preserve Nyunpa’s guidance and the monk’s direction while reinforcing the danger of the trial."
+    },
+    {
+      "id": "06075",
+      "context": "message",
+      "original": "Proceed to the temple.{end_wait}",
+      "revised": "Return to Nyunpa.\nDo not linger here.{end_wait}",
+      "reason": "Preserve Nyunpa’s guidance and the monk’s direction while reinforcing the danger of the trial."
+    },
+    {
+      "id": "05247",
+      "context": "message",
+      "original": "{text_effect:4}I...{pause_20_skippable} I can't...\nI can't even stand up!{end_wait}",
+      "revised": "{text_effect:4}I...{pause_20_skippable} I can't...\nMy legs won't obey me!{end_wait}",
+      "reason": "Preserve the curse attack and the scope of the Psynergy Stones while emphasizing loss of bodily control and concern for younger trees."
+    },
+    {
+      "id": "05383",
+      "context": "message",
+      "original": "Have any of the saplings\nbeen transformed by those\nstones, Tret?{end_wait}",
+      "revised": "What of the saplings?\nDid the stones change\nthem as well, Tret?{end_wait}",
+      "reason": "Preserve the curse attack and the scope of the Psynergy Stones while emphasizing loss of bodily control and concern for younger trees."
+    },
+    {
+      "id": "03613",
+      "context": "MsgTolbiSpringIDontWantToStopPlaying",
+      "original": "I don't want to stop\\nplaying Lucky Dice, but\\nI can't spend anymore!{end_wait}",
+      "revised": "I keep thinking the next\nthrow will make up for it.\nBut I'm out of money.{end_wait}",
+      "reason": "Tolbi recreation contrasted with ordinary residents’ financial strain; preserve dice and ticket mechanics and speaker identity."
+    },
+    {
+      "id": "08113",
+      "context": "MsgTolbiSpringILikePlayingLuckyDiceBut",
+      "original": "I like playing Lucky Dice,\\nbut if I'm not careful,\\nI'll spend all my money!{end_wait}",
+      "revised": "I like Lucky Dice, but\nI've got to keep enough\ncoin to live on.{end_wait}",
+      "reason": "Tolbi recreation contrasted with ordinary residents’ financial strain; preserve dice and ticket mechanics and speaker identity."
+    },
+    {
+      "id": "08700",
+      "context": "MsgTolbiSpringTheresNoWayPoorSoldiersLike",
+      "original": "There's no way poor\\nsoldiers like us can\\nafford scalped tickets!{end_wait}",
+      "revised": "We guard this city, yet\nwe can't afford tickets\nfrom the scalpers.{end_wait}",
+      "reason": "Tolbi recreation contrasted with ordinary residents’ financial strain; preserve dice and ticket mechanics and speaker identity."
+    },
+    {
+      "id": "08222",
+      "context": "MsgBabiKradensJourneyWasMeantToRevive",
+      "original": "Kraden's journey was\\nmeant to revive the lost\\nart of Alchemy.{page_break}We hope, of course, that\\nhe can explain why it had\\nbeen sealed away, too.{end_wait}",
+      "revised": "Kraden was sent to\nrecover the lost art\nof Alchemy.{page_break}But why was it sealed?\nWe must learn that\nbefore it returns.{end_wait}",
+      "reason": "The scholar questions the risk of restoring Alchemy; preserves Kraden’s mission and sealed-Alchemy mystery."
+    },
+    {
+      "id": "09858",
+      "context": "MsgVenusThereWordsCarvedIntoRelief",
+      "original": "There are words carved\\ninto the relief...{page_break}If ye seek to climb\\nVenus Lighthouse, first\\nseek the power within.{page_break}To obtain this power, see\\nwith the eyes of truth.\\nThen the way shall open.{page_break}But the path I reveal is\\nnot the beginning.{page_break}The true beginning lies\\ndown ancient pathways\\non distant soils.{end_wait}",
+      "revised": "Words are carved\ninto the relief...{page_break}Ye who seek to climb\nVenus Lighthouse, seek\nfirst the power within.{page_break}Look with eyes of truth.\nOnly then shall the\nsealed way open.{page_break}Yet the path I reveal\nis not the beginning.{page_break}The true beginning lies\non ancient paths\nthrough distant lands.{end_wait}",
+      "reason": "Rewrite the mandatory relief inscription while retaining Reveal, distant origin and the path’s purpose."
+    },
+    {
+      "id": "03618",
+      "context": "MsgTolbiSpringMyLuckHasRunOutFor",
+      "original": "My luck has run out\\nfor today. I better\\nquit playing.{end_wait}",
+      "revised": "I've lost enough today.\nI'd best leave before\nI lose the rest.{end_wait}",
+      "reason": "Preserve the player’s decision to stop gambling; reinforce Tolbi’s existing economic strain."
+    },
+    {
+      "id": "09074",
+      "context": "MsgTolbiBrotherMeanDuring",
+      "original": "My brother was mean to\\nme during the festival.\\nHe changed completely!{end_wait}",
+      "revised": "My brother lost his temper\nwith me at the festival.\nI hardly knew him then.{end_wait}",
+      "reason": "Preserve the sibling’s changed behavior while emphasizing the strain of the festival."
+    },
+    {
+      "id": "10382",
+      "context": "MsgLaliveroWhereGoingIsaacIodemAsked",
+      "original": "Where are you going,\\n{actor_name:1}? Iodem asked us\\nto wait. Did you forget?{end_now}",
+      "revised": "Where are you going,\n{actor_name:1}? Iodem asked us\nto wait. We owe him that.{end_now}",
+      "reason": "Preserve the mandatory waiting prompt and Yes/No control; replace casual reminder with obligation."
+    },
+    {
+      "id": "08520",
+      "context": "MsgColossoLogItsNotVeryExcitingWorkBut",
+      "original": "It's not very exciting\\nwork, but in my own\\nway, I do my best.{page_break}Isn't there anyone\\nto cheer for me?{end_wait}",
+      "revised": "I do my best, but no one\nnotices the work that\nkeeps these trials going.{page_break}Does anyone ever\ncheer for us?{end_wait}",
+      "reason": "Retain the Colosso worker’s desire for acknowledgment while emphasizing the unseen labor sustaining the spectacle."
+    },
+    {
+      "id": "09779",
+      "context": "MsgSuhallaNowhereFound",
+      "original": "{actor_name:7} is nowhere to\\nbe found.{end_wait}",
+      "revised": "No sign of {actor_name:7}.\nWe cannot leave her\nto whatever took her.{end_wait}",
+      "reason": "Preserve the unsuccessful search for Sheba without asserting the identity of the abductors."
+    },
+    {
+      "id": "04733",
+      "context": "MsgVaultMaybeTheyllFindOurStolenFamily",
+      "original": "Maybe they'll find our\\nstolen family heirloom\\nwhile they're looking.{page_break}I miss that old urn.{end_wait}",
+      "revised": "If they find our old urn,\nperhaps we can put\nsomething right again.{page_break}It is all we have left\nof my family.{end_wait}",
+      "reason": "Preserve hope of recovering the family heirloom; ground the theft in personal loss."
+    },
+    {
+      "id": "04522",
+      "context": "MsgValeTheMaskedManWasFelix",
+      "original": "That masked man...\\nHe was {actor_name:5}, right?{end_now}",
+      "revised": "I thought he was dead.\nThe masked man was\n{actor_name:5}, wasn't he?{end_now}",
+      "reason": "Reframe the witness’s shock at Felix surviving while preserving the original identity question, runtime token and choice."
+    },
+    {
+      "id": "06761",
+      "context": "MsgXianInteriorsIKnewHelpWouldComeWhen",
+      "original": "I knew help would come\\nwhen I was trapped.\\nI must thank everyone.{end_wait}",
+      "revised": "I heard their voices\nthrough the stone.\nI could barely answer.{page_break}I owe them my life.\nI will thank them\nwhen I can stand.{end_wait}",
+      "reason": "Hsu privately remembers the people who freed him; preserve gratitude in party-assisted rescue."
+    },
+    {
+      "id": "06767",
+      "context": "MsgXianInteriorsIKnewHelpWouldComeWhenI",
+      "original": "I knew help would come\\nwhen I was trapped.\\nI must thank everyone.{end_wait}",
+      "revised": "They came back for me.\nI had begun to think\nno one would find me.{page_break}I owe my life to those\nwho kept searching.{end_wait}",
+      "reason": "Hsu remembers the other rescuers without crediting the absent party."
+    },
+    {
+      "id": "05982",
+      "context": "MsgBilibinIFeelSorryForTheWarriors",
+      "original": "I feel sorry for the\\nwarriors Lord\\nMcCoy hired.{page_break}Milord will have strong\\nwords for them if they\\never come back.{end_wait}",
+      "revised": "McCoy sent them away.\nNo one here will answer\nfor them if they die.{page_break}I wonder if their families\nknow where they went.{end_wait}",
+      "reason": "Palace civilian worries about the missing expedition instead of McCoy scolding it."
+    },
+    {
+      "id": "05983",
+      "context": "MsgBilibinIWonderWhatKindOfTreasure",
+      "original": "I wonder what kind of\\ntreasure Lord McCoy\\ngave them...{end_wait}",
+      "revised": "What good is a reward\nif you never live\nto bring it home?{end_wait}",
+      "reason": "Preserve concern about reward, deepen stakes without new facts."
+    },
+    {
+      "id": "05657",
+      "context": "message",
+      "original": "I don't deserve to\\nbe a healer...{end_wait}",
+      "revised": "I can heal these cuts.\nThat's not what hurts.{end_wait}",
+      "reason": "Reuse Mia’s former guilt line in the live reunion, immediately after Garet asks about her injuries."
+    },
+    {
+      "id": "05659",
+      "context": "message",
+      "original": "I've failed my clan,\\nfailed in my duty...{end_wait}",
+      "revised": "My clan swore to keep\nthis beacon dark.\nI couldn't stop it.{end_wait}",
+      "reason": "Reuse the former clan-duty line after Mia reports Menardi escaped; do not imply Alex appeared in the revised scene."
+    },
+    {
+      "id": "10430",
+      "context": "MsgLaliveroLeavingLalivero",
+      "original": "Are you leaving\\nLalivero?{end_now}",
+      "revised": "After all that happened,\nare you leaving Lalivero?{end_now}",
+      "reason": "The post-Venus resident acknowledges the disaster without changing either Yes/No response."
+    },
+    {
+      "id": "10431",
+      "context": "message",
+      "original": "I do not know where you\\nare headed, but wherever\\nit is, you will do fine.{end_wait}",
+      "revised": "Wherever you go next,\nplease come back alive.\nWe've lost enough.{end_wait}",
+      "reason": "Preserve departure choice; civilian fears another loss after Venus."
+    },
+    {
+      "id": "10432",
+      "context": "message",
+      "original": "You are staying?{page_break}Splendid! Me and all the\\nLaliverans will feel\\nmuch safer.{end_wait}",
+      "revised": "You're staying?{page_break}I am glad. For once,\nwe need people to stay,\nnot more heroes to lose.{end_wait}",
+      "reason": "Preserve departure choice; civilian fears another loss after Venus."
+    },
+    {
+      "id": "10663",
+      "context": "MsgAltinThereIsABookTitledAltin",
+      "original": "There is a book titled\\n\\\"Altin: The Mining\\nVillage.\\\"{page_break}Altin mines are famous\\nfor their beautiful gems,\\naccording to the book.{end_wait}",
+      "revised": "There is a book titled\n\\\"Altin: The Mining\nVillage.\\\"{page_break}Altin's gems are famous.\nThe book names none\nof the miners.{end_wait}",
+      "reason": "Reachable Altin book search: preserve the mining village and famous gems while acknowledging the anonymous labor behind them."
+    },
+    {
+      "id": "07607",
+      "context": "message",
+      "original": "Do you think they'd\\nhelp us out?{end_wait}",
+      "revised": "Do you think they would\nrisk their lives for us?{end_wait}",
+      "reason": "Preserve the question about whether the warriors will help protect the oarsmen; make the danger explicit, without changing the next answer about Angara."
+    },
+    {
+      "id": "07609",
+      "context": "message",
+      "original": "Hmmm... If they could help\\nout, we'd be unbeatable.{page_break}And, of course, we still\\nhave my lucky anchor...{end_wait}",
+      "revised": "With their help, we\nmight make it across.{page_break}And, of course, I still\nhave my lucky anchor...{end_wait}",
+      "reason": "Retain the conditional confidence in recruiting warriors and the anchor superstition; acknowledge the peril of the crossing without inventing casualties."
+    },
+    {
+      "id": "07592",
+      "context": "message",
+      "original": "If there are monsters,\\nI'll be glad to\\nhelp out.{end_wait}",
+      "revised": "If monsters come for the\ncrew, I'll help fight them.{end_wait}",
+      "reason": "ShipRooms_DiscussLaunchingWithoutAnchor: preserve the voluntary offer to fight monsters; make the threatened crew the reason to help."
+    },
+    {
+      "id": "07600",
+      "context": "message",
+      "original": "I'm a man of my word.\\nIf I said I'll help,\\nI'll help.{end_wait}",
+      "revised": "I gave you my word. I\nwon't stand aside when\nthe crew needs us.{end_wait}",
+      "reason": "Same scripted argument before anchor loss; preserve the warrior's pledge to help and contrast duty to others with the Colosso deadline. No altered progression or invented casualties."
+    },
+    {
+      "id": "07597",
+      "context": "message",
+      "original": "Hey, maybe you can give\\nus a hand, too, Sean!{end_wait}",
+      "revised": "Sean, they need help\non deck. Will you\nfight beside me?{end_wait}",
+      "reason": "Ouranos asks Sean to help the crew after hearing the danger; preserve the invitation and his friend's agency."
+    },
+    {
+      "id": "07599",
+      "context": "message",
+      "original": "Are you really going\\nto help out?{end_wait}",
+      "revised": "You'd risk your\nlives to help us?{end_wait}",
+      "reason": "Retain the crew's confirmation question before the pledge; acknowledge actual danger without inventing casualties."
+    }
+  ],
+  "additions": [
+    {
+      "id": "12682",
+      "context": "MsgWeyardBabiFaranWitnessHint"
+    },
+    {
+      "id": "12683",
+      "context": "MsgWeyardBabiFaranRevealHint"
+    },
+    {
+      "id": "12684",
+      "context": "MsgVeilrestXianRoute"
+    },
+    {
+      "id": "12685",
+      "context": "MsgEnemyBlightcap"
+    },
+    {
+      "id": "12686",
+      "context": "MsgEnemyRotCreeper"
+    },
+    {
+      "id": "12687",
+      "context": "MsgEnemyRootWarden"
+    },
+    {
+      "id": "12688",
+      "context": "MsgEnemyLensSentinel"
+    },
+    {
+      "id": "12689",
+      "context": "MsgEnemyRiteWarden"
+    },
+    {
+      "id": "12690",
+      "context": "MsgWeyardAjaOrderDispatchAsk"
+    },
+    {
+      "id": "12691",
+      "context": "MsgWeyardAjaOrderDispatchReply"
+    },
+    {
+      "id": "12692",
+      "context": "MsgWeyardFuchinApeTrialAid"
+    },
+    {
+      "id": "12693",
+      "context": "MsgWeyardTretRootsSecured"
+    },
+    {
+      "id": "12694",
+      "context": "MsgWeyardLaliveroGrainWitnessMind"
+    },
+    {
+      "id": "12695",
+      "context": "MsgWeyardBlackmereRationReportPorter"
+    },
+    {
+      "id": "12696",
+      "context": "MsgWeyardBlackmereRationReportThought"
+    },
+    {
+      "id": "12697",
+      "context": "MsgWeyardNorthroadSupplyPacksMind"
+    },
+    {
+      "id": "12698",
+      "context": "MsgWeyardNorthroadSupplyReserveMind"
+    },
+    {
+      "id": "12699",
+      "context": "MsgWeyardNorthroadResidentWoodTalk"
+    },
+    {
+      "id": "12700",
+      "context": "MsgWeyardGateWarningWestThought"
+    },
+    {
+      "id": "12701",
+      "context": "MsgWeyardGateUnassistedThought"
+    },
+    {
+      "id": "12702",
+      "context": "MsgRiftTraceCompleteRecall"
+    },
+    {
+      "id": "12703",
+      "context": "MsgWeyardValeRescueGiftRemembered",
+      "reason": "Post-gift memory, pre-Kalay; no second reward or new flag."
+    },
+    {
+      "id": "12704",
+      "context": "MsgSarahXianWatchThought",
+      "reason": "Private road-watch consequence only after the actual witness flag; no new flag or relay."
+    },
+    {
+      "id": "12705",
+      "context": "MsgWeyardOssuaryRegisterCompared",
+      "reason": "Repeat examination after both impressions compared; no identities claimed."
+    },
+    {
+      "id": "12706",
+      "context": "MsgWeyardBlackmereImpressionsThought",
+      "reason": "Witness only reacts to evidence actually delivered."
+    },
+    {
+      "id": "12707",
+      "context": "MsgWeyardCoastalReliefBoat",
+      "reason": "Separate experimental naval offer, remapped after standard messages."
+    },
+    {
+      "id": "12708",
+      "context": "MsgWeyardCoastalReliefOffer",
+      "reason": "Separate experimental naval offer, remapped after standard messages."
+    },
+    {
+      "id": "12709",
+      "context": "MsgWeyardCoastalReliefDirections",
+      "reason": "Separate experimental naval offer, remapped after standard messages."
+    },
+    {
+      "id": "12710",
+      "context": "MsgWeyardCoastalReliefDecline",
+      "reason": "Separate experimental naval offer, remapped after standard messages."
+    },
+    {
+      "id": "12711",
+      "context": "MsgWeyardCoastalReliefOwned",
+      "reason": "Separate experimental naval offer, remapped after standard messages."
+    },
+    {
+      "id": "12712",
+      "context": "MsgVeylanBerthReturnOffer",
+      "reason": "Local berth dialogue on enabled naval build only."
+    },
+    {
+      "id": "12713",
+      "context": "MsgVeylanBerthNoBoat",
+      "reason": "Local berth dialogue on enabled naval build only."
+    },
+    {
+      "id": "12714",
+      "context": "MsgVeylanResidentialNetmakerTalk",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign."
+    },
+    {
+      "id": "12715",
+      "context": "MsgVeylanResidentialNetmakerThought",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign."
+    },
+    {
+      "id": "12716",
+      "context": "MsgVeylanResidentialQuayHomeTalk",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign."
+    },
+    {
+      "id": "12717",
+      "context": "MsgVeylanResidentialQuayHomeThought",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign."
+    },
+    {
+      "id": "12718",
+      "context": "MsgVeylanResidentialPilotHomeTalk",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign."
+    },
+    {
+      "id": "12719",
+      "context": "MsgVeylanResidentialPilotHomeThought",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign."
+    }
+  ]
+}

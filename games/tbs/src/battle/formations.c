@@ -1688,6 +1688,36 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 2},
         .maximumCounts = {1, 2},
     },
+    // 406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_BLIGHTCAP, ENEMY_ROW_ROT_CREEPER},
+        .minimumCounts = {2, 1},
+        .maximumCounts = {2, 1},
+    },
+    // 407: HOLLOW_ROOTS_BLIGHT_B, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_BLIGHTCAP, ENEMY_ROW_ROT_CREEPER},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
+    // 408: HOLLOW_ROOTS_GUARDIAN, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_ROOT_WARDEN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 409: OBSERVATORY_GUARDIAN, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_LENS_SENTINEL},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 410: FORBIDDEN_SANCTUM_GUARDIAN, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_RITE_WARDEN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

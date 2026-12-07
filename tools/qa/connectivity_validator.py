@@ -82,7 +82,7 @@ def parse_exit_names():
 
 
 def sources():
-    files = sorted(list(SRC.rglob('*.c')) + list(SRC.rglob('*.inc')))
+    files = sorted(list(SRC.rglob('*.c')) + list(SRC.rglob('*.inc')) + list(SRC.rglob('*.h')))
     return {p: cv.strip_comments(p.read_text(errors='replace')) for p in files}
 
 
@@ -114,6 +114,14 @@ def parse_tables(texts, names, scene_names=()):
             bound.setdefault(table, scene)
         for scene, table in re.findall(r'SceneId_(\w+)\s*\)\s*\{?\s*return\s+(\w+)', t):
             bound.setdefault(table, scene)
+    # Native tables can be compact (including the closing brace on the same line),
+    # use a local enum for the cell behavior, or have a conventional table name.
+    # Keep explicit getter bindings ahead of a case-insensitive exact-name fallback.
+    scene_by_lower = {name.lower(): name for name in scene_names}
+    def table_owner(table, suffix):
+        stem = re.sub(r'^[gs](?=[A-Z])', '', table)
+        stem = re.sub(r'_?' + suffix + r'$', '', stem)
+        return bound.get(table) or scene_by_lower.get(stem.lower())
     exits = defaultdict(list)        # scene -> [dict(name, dest, entrance, unless, file)]
     entrances = defaultdict(dict)    # scene -> {entrance name: (x, z, condition)}
     triggers = defaultdict(list)     # scene -> [(exit name, behavior)]
@@ -127,23 +135,22 @@ def parse_tables(texts, names, scene_names=()):
                 elif cur:
                     exits[cur].append(dict(name=m.group(3), dest=m.group(4), entrance=m.group(5), unless=m.group(6),
                                            file=str(p.relative_to(ROOT))))
-        for table, body in re.findall(r'struct\s+SceneEntrance\s+(\w+)\[\]\s*=\s*\{(.*?)\n\};', t, re.S):
-            by_table = re.sub(r'^[gs]|_?Entrances$', '', table)
+        for table, body in re.findall(r'struct\s+SceneEntrance\s+(\w+)\[\]\s*=\s*\{(.*?)\};', t, re.S):
             for m in re.finditer(r'\{\s*(\w+)\s*,\s*(\w+)\s*,\s*([^,{}]+?)\s*,\s*[^,{}]+?\s*,\s*([^,{}]+?)\s*,', body):
                 ent = m.group(1)
                 if ent == 'SCENE_TABLE_END':
                     continue
                 # Rooms often share one table (AltmillerCave_GetEntrances): the entrance's own enum block decides.
-                scene = names.get(ent, (None,))[0] or bound.get(table) or (by_table if by_table in scene_names else None)
+                scene = names.get(ent, (None,))[0] or table_owner(table, 'Entrances')
                 if scene:
                     num = lambda v: int(v) if re.match(r'^-?\d+$', v) else None   # macro coordinates: no terrain start
                     entrances[scene][entrance_value(ent, names)] = (num(m.group(3)), num(m.group(4)), m.group(2), ent)
         for table, body in re.findall(r'struct\s+Trigger\s+(\w+)\[\]\s*=\s*\{(.*?)\};', t, re.S):
-            for m in re.finditer(r'\{\s*TRIGGER_EXIT\s*,\s*(\d+)\s*,\s*(?:[^{},]|\([^()]*\))+,\s*(\w+)\s*\}', body):
-                by_table = re.sub(r'^[gs]|_?Triggers$', '', table)
-                scene = names.get(m.group(2), (None,))[0] or bound.get(table) or (by_table if by_table in scene_names else None)
-                if scene:
-                    triggers[scene].append((m.group(2), int(m.group(1))))
+            for m in re.finditer(r'\{\s*TRIGGER_EXIT\s*,\s*(\w+)\s*,\s*(?:[^{},]|\([^()]*\))+,\s*(\w+)\s*\}', body):
+                scene = names.get(m.group(2), (None,))[0] or table_owner(table, 'Triggers')
+                behavior = entrance_value(m.group(1), names)
+                if scene and isinstance(behavior, int):
+                    triggers[scene].append((m.group(2), behavior))
         stripped = re.sub(r'Exits\[\]\s*=\s*\{.*?\};', ' ', t, flags=re.S)
         stripped = re.sub(r'\{\s*TRIGGER_EXIT[^}]*\}', ' ', stripped)
         referenced |= {w for w in re.findall(r'\b[A-Z][A-Z0-9_]+_TO_[A-Z0-9_]+\b', stripped)}

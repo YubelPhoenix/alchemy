@@ -3295,3 +3295,6 @@
 /* GPT: optional Veylan register follow-through; independent of public sailing. */
 #define FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED 0xb2c
 #define FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED 0xb2d
+
+/* GPT range; optional Veilrest discovery, never a campaign gate. */
+#define FLAG_VEILREST_ROUTE_KNOWN 0xb2e

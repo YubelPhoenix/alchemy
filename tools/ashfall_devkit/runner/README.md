@@ -90,3 +90,18 @@ Use `{"checkpoint":"opening","conditions":{"scene":"SceneId_CottageRoomsB","flag
 Resume in a **fresh output directory** with `"start":{"mode":"checkpoint","manifest":"/path/to/opening.checkpoint/manifest.json"}`. The runner validates the hashes, copies the cartridge into a new emulator session, restores slot 1 using F1, and verifies the recorded conditions. A checkpoint may only be resumed on its exact ROM and ELF. Move all three checkpoint files together and adjust the manifest path in the next scenario after relocating a package. Do not reuse a checkpoint from a changed ROM. Savestate restore is explicitly classified separately from uninterrupted natural play and from native in-game saves; provenance is recorded, not independently guaranteed. No arbitrary memory writes are used.
 
 Pass 337 demonstrated the complete bedroom-to-storm exterior opening as successive mGBA sessions originating from a fresh cartridge. The full campaign route and official main acceptance remain outstanding.
+
+### Pass 457 dialogue menu guard
+Use `{"free": true, "reject_menu": true}` when advancing an expected field interaction. It reads native FLAG_MENU_OPEN (0x106) and records a screenshot and state before failing rather than repeatedly pressing A in the wrong menu. This is opt-in to preserve older scenarios. A three-frame direction tap can leave the actor partway through turning; longer direction input plus actual position and facing readbacks are needed before A.
+
+### Pass 457 recovery: unpatched campaign-chain runner
+`python campaign_chain.py chains/opening-prefix.json --rom ROM --elf ELF --out NEW_DIR`
+starts from a blank cartridge and verifies the exact scenario, runner, ROM and
+ELF hashes. Each nonfinal segment must end in a native in-game save with an
+explicit readback of its handoff flags. Only that byte-exact cartridge file is
+supplied to the next existing-save segment. Diagnostic starts, restamps,
+emulator savestate handoffs, stale output and unexpected Continue scenes are
+rejected. All failed/incomplete reports remain in their original directories.
+The opening prefix ran successfully on the recovered revised candidate; the
+storm save attempt (`chains/storm-native-save.json`) failed before a native
+save was established. No two-segment save chain or full campaign is accepted.

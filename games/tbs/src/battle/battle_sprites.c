@@ -1051,5 +1051,36 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .palette = 0,
         .defeatSound = 1,
     },
+    // Enemy id 182: Blightcap, provisional native donor row 9.
+    {
+        .animation = 454,
+        .isSmall = 1,
+        .attackAnim = 4,
+        .palette = 1,
+    },
+    // Enemy id 183: Rot Creeper, provisional native donor row 107.
+    {
+        .animation = 475,
+        .palette = 1,
+    },
+    // Enemy id 184: Root Warden, provisional native donor row 52.
+    {
+        .animation = 450,
+        .attackAnim = 2,
+        .attackHop = 5,
+        .palette = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 185: Lens Sentinel, provisional native donor row 95.
+    {
+        .animation = 403,
+        .palette = 2,
+        .defeatSound = 1,
+    },
+    // Enemy id 186: Rite Warden, provisional native donor row 17.
+    {
+        .animation = 404,
+        .palette = 2,
+    },
 };
 // clang-format on

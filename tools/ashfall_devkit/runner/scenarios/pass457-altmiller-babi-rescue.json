@@ -1,0 +1,101 @@
+{
+  "name": "Altmiller Babi rescue with actual acquired Mystic Draught (diagnostic reposition)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AltmillerCaveBabi",
+    "entrance": 10,
+    "xz": [
+      216,
+      160
+    ],
+    "flags": [
+      "0x960",
+      "0x961"
+    ],
+    "clear": [
+      "0x962"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x960": 1,
+          "0xf30": 1,
+          "0x962": 0
+        },
+        "item_count": {
+          "0xed": 1
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 1.4
+    },
+    {
+      "shot": "rescue-start"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x962": 1
+        },
+        "item_count": {
+          "0xed": 0
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 400,
+      "wait": 1.6,
+      "hold": 0.3
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0x962": 1
+        },
+        "item_count": {
+          "0xed": 0
+        }
+      }
+    },
+    {
+      "shot": "rescue-complete"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x962",
+          "0xf30"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_AltmillerCaveBabi",
+        "flags": {
+          "0x962": 1
+        },
+        "item_count": {
+          "0xed": 0
+        }
+      }
+    },
+    {
+      "shot": "babi-rescue-reload"
+    }
+  ]
+}

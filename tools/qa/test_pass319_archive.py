@@ -60,7 +60,7 @@ int main(void){a.x.fixed=PIXELS(392);a.z.fixed=PIXELS(184);f=1;GomaCaveBridge_De
  GomaCaveBridge_CrateMoved();assert(f&&!hidden&&!cargo);p=0;GomaCaveBridge_CrateMoved();assert(f&&!hidden&&!cargo);p=&a;a.x.fixed+=PIXELS(16);GomaCaveBridge_CrateMoved();assert(!f&&hidden==1&&m==MsgWeyardGomaCargoMark&&cargo==1&&a.collisionFlags==ACTOR_NOT_TARGETED);GomaCaveBridge_CrateMoved();assert(hidden==1&&starts==ends&&cargo==1);return 0;}
 ''')
  def test_sarah(self):
-  code=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {','  }')+'  }\n'
+  code=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {\n    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatNotice);','  }')+'  }\n'
   run_c('''#include <assert.h>
 enum{FLAG_WEYARD_SARAH_PUBLIC_NOTICE,FLAG_WEYARD_KALAY_LIST_PRIVACY,ACTOR_LALIVERO_SARAH,MsgWeyardSarahBoatNotice,MsgWeyardSarahBoatReply,MsgWeyardSarahPrivateNotices};
 static int f,privacy,n;static int GameFlag_Get(int x){assert(x==FLAG_WEYARD_SARAH_PUBLIC_NOTICE||x==FLAG_WEYARD_KALAY_LIST_PRIVACY);return x==FLAG_WEYARD_SARAH_PUBLIC_NOTICE?f:privacy;}

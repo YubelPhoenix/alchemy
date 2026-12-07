@@ -5,7 +5,7 @@
  * Appended diagnostic banks: 320 new quarters per layer, plus ocean sentinel.
  * Requires the corresponding generated block table; never enable alone. */
 #ifndef ASHFALL_EXTENDED_WORLD
-#define ASHFALL_EXTENDED_WORLD 0
+#define ASHFALL_EXTENDED_WORLD 1
 #endif
 #define ASHFALL_WORLD_QUARTERS 24
 #define ASHFALL_WORLD_PIXELS (ASHFALL_WORLD_QUARTERS * 512)

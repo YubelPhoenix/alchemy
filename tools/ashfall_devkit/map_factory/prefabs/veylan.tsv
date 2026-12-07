@@ -2,10 +2,10 @@
 terrain	grass	map_106	7	17	1	1
 terrain	path	map_106	2	15	1	1
 terrain	water	map_106	26	4	1	1	wall
-terrain	border	map_106	7	17	1	1	wall
-prefab	warehouse	map_106	12	4	8	8	building		4
+terrain	border	map_093	11	20	1	1	wall
+prefab	warehouse	map_106	12	4	8	8	building,exclude=0:0:3:1,exclude=4:0:4:1,exclude=0:1:2:1		4
 prefab	pier	map_106	18	12	10	15	dock		0
-prefab	coast_north	map_106	21	0	7	12	coast		0
+prefab	coast_north	map_106	21	0	7	12	coast,exclude=0:0:1:5		0
 prefab	tree_grove	map_106	1	20	6	6	vegetation	ground	0
 terrain	water_11	map_106	26	4	1	1	wall
 terrain	water_12	map_106	27	4	1	1	wall
@@ -16,7 +16,63 @@ terrain	grass	map_106	8	17	1	1
 terrain	grass	map_106	7	16	1	1
 prefab	cargo_pair	map_106	20	6	1	2	cargo		4
 prefab	fence_corner	map_106	4	11	6	2	fence		0
-prefab	red_tree	map_106	6	21	4	5	vegetation	ground	0
+prefab	red_tree	map_106	6	21	4	5	vegetation,exclude=2:0:2:1,exclude=3:4:1:1	ground	0
 prefab	flower_bank	map_106	6	19	2	2	vegetation		0
 prefab	rock_bank	map_106	8	19	2	2	vegetation		0
 prefab	shrub	map_106	2	17	1	1	vegetation		0
+# Pass457: native timber surfaces for a working freight yard and secondary berth.
+texture	timber	map_106	22	20	2	2	aligned		0
+texture	timber_cross	map_106	24	20	2	2	aligned		0
+prefab	pier_foot	map_106	20	24	2	1	dock		0
+# Kalay native town architecture, combined with Tolbi's maritime set.
+texture	cobble	map_093	6	16	4	2	aligned		0
+prefab	inn	map_093	15	10	6	7	building,inn,commercial		0
+prefab	well	map_093	27	15	3	3	well,civic		0
+prefab	palm	map_093	8	17	3	4	tree,vegetation	ground	0
+
+# Port Veylan residential expansion: complete native Kalay structures.
+prefab	house_small	map_093	2	7	4	6	building,house,residential		0
+prefab	house_east	map_093	24	20	5	6	building,house,residential		0
+prefab	house_dome	map_093	6	21	6	7	building,house,residential		0
+prefab	fence_h	map_093	2	22	4	1	fence		0
+prefab	jars	map_093	5	25	2	2	clutter	ground	0
+texture	coastal_ground	map_093	19	28	4	2			0
+texture	coastal_ground	map_093	22	18	4	2			0
+
+# Uninterrupted native lawn and road-edge tiles; no randomly scattered path fragments.
+terrain	lawn	map_093	11	20	1	1
+terrain	lawn	map_093	23	12	1	1
+terrain	lawn	map_093	1	5	1	1
+terrain	road_w	map_093	12	22	1	1
+terrain	road_e	map_093	15	24	1	1
+terrain	road_n	map_093	2	15	1	1
+terrain	road_s	map_093	6	18	1	1
+terrain	road_sand	map_093	0	15	1	1
+# Complete native stone terrace and stairs; reused from the established Harbor library.
+prefab	garden_cliff	map_093	9	6	2	3	cliff,terrace		0
+prefab	garden_stairs	map_093	12	6	4	3	stairs,terrace		0
+prefab	garden_fence_left	map_093	1	24	1	1	fence		0
+prefab	garden_fence_right	map_093	30	25	1	1	fence		0
+prefab	garden_fence_nw	map_093	1	22	1	1	fence		0
+prefab	garden_fence_rail	map_093	2	22	1	1	fence		0
+# Complete native edge variants from the uninterrupted Kalay street margins.
+terrain	verge_n	map_093	22	15	1	1
+terrain	verge_n	map_093	23	15	1	1
+terrain	verge_n	map_093	26	15	1	1
+terrain	verge_n	map_093	27	15	1	1
+terrain	verge_n	map_093	30	15	1	1
+terrain	verge_s	map_093	22	18	1	1
+terrain	verge_s	map_093	23	18	1	1
+terrain	verge_s	map_093	24	18	1	1
+terrain	verge_s	map_093	25	18	1	1
+terrain	verge_s	map_093	27	18	1	1
+terrain	verge_w	map_093	12	22	1	1
+terrain	verge_w	map_093	12	23	1	1
+terrain	verge_w	map_093	12	24	1	1
+terrain	verge_e	map_093	15	24	1	1
+terrain	verge_e	map_093	15	25	1	1
+terrain	verge_e	map_093	15	26	1	1
+terrain	verge_corner	map_093	23	25	1	1
+terrain	verge_corner	map_093	24	26	1	1
+prefab	boundary_fence_start	map_093	1	22	1	1	fence		0
+prefab	boundary_fence_end	map_093	6	22	1	1	fence		0

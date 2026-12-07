@@ -311,7 +311,11 @@ static void KolimaForestTree_TalkToTret(void) {
     if (GameFlag_Get(FLAG_TRET_DEFEATED) != 0) {
       KolimaForestTree_PlayGesture(ACTOR_INVISIBLE_TRET,
                                    FACE_GESTURE_OPEN_EYES);
-      Event_SetMessageId(MsgKolimaSilence2);
+      // Fresh Ashfall root-defense completion is distinct from legacy saves.
+      // The pending branch above still prevents water use before victory.
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD) &&
+                         GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD) ?
+                         MsgWeyardTretRootsSecured : MsgKolimaSilence2);
       Event_ShowMessage(ACTOR_TRET, 0);
       KolimaForestTree_PlayGesture(ACTOR_INVISIBLE_TRET,
                                    FACE_GESTURE_CLOSE_EYES);

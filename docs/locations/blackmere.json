@@ -1,184 +1,190 @@
 {
- "id": "blackmere",
- "name": "Blackmere",
- "group": "Settlements",
- "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370; Pass385 corrected choice terminators for Herb donation and anonymous Gaol report; native refusal of report and separate escort passed on final candidate. Herb decline still needs native verification.; Pass387: optional Ossuary family-mark comparison report added after existing account; native diagnostic report and repeat passed.; Pass438: northern ration courtyard and two new exterior residents implemented; independent native wall, talk/Mind Read, five door roundtrips and witness report regressions pass.",
- "tracker_next": "Services, inhabitants, investigation persistence and full collision; verify decline, Mind Read, full archive-to-report route and persistence.",
- "purpose": "Oppressive ration-control settlement and archive investigation hub.",
- "player_objective": "Investigate the ration system, compare evidence and report the Gaol findings.",
- "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
- "entrances": "OPEN: not yet recorded; fill from the location source and design review",
- "exits": "OPEN: not yet recorded; fill from the location source and design review",
- "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
- "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
- "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
- "encounters": "OPEN: not yet recorded; fill from the location source and design review",
- "rewards": "OPEN: not yet recorded; fill from the location source and design review",
- "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
- "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
- "persistence": "OPEN: not yet recorded; fill from the location source and design review",
- "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
- "native_tests": [
-  {
-   "test": "natural arrival-to-completion playthrough, save and reload",
-   "kind": "natural",
-   "status": "pending",
-   "evidence": ""
-  },
-  {
-   "test": "Pass378 registered map resources and static graphics scan",
-   "kind": "static",
-   "status": "passed",
-   "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
-  },
-  {
-   "test": "Pass385 explicit report refusal and separate escort refusal",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "pass385-evidence/gaol-report-decline-explicit-retry/report.json; 19 steps, exact final ROM, report flag clear and stayed in depot"
-  },
-  {
-   "test": "Pass387 optional Ossuary mark report and repeat",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "blackmere-ossuary-impression-report/report.json; 14 steps, diagnostic start"
-  },
-  {
-   "test": "Pass431 family-home talk and Mind Read in three evidence states",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "family-before, family-report, family-marks: each 12 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
-  },
-  {
-   "test": "Pass431 witness report repeat regression",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "blackmere-ossuary-impression-report: 14 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
-  },
-  {
-   "test": "Pass438 north wall and new courtyard residents (talk and Mind Read)",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Ashfall-Pass438-Evidence.zip; porter, elder, north-wall reports (34 steps)"
-  },
-  {
-   "test": "Pass438 all five reciprocal interior doorways and witness report/repeat",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Ashfall-Pass438-Evidence.zip; independent doorstep diagnostic starts (49 steps)"
+  "id": "blackmere",
+  "name": "Blackmere",
+  "group": "Settlements",
+  "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370; Pass385 corrected choice terminators for Herb donation and anonymous Gaol report; native refusal of report and separate escort passed on final candidate. Herb decline still needs native verification.; Pass387: optional Ossuary family-mark comparison report added after existing account; native diagnostic report and repeat passed.; Pass438: northern ration courtyard and two new exterior residents implemented; independent native wall, talk/Mind Read, five door roundtrips and witness report regressions pass.; Pass457: witness private thought changes only after the actual Ossuary report; native save/Continue and unreported control passed.",
+  "tracker_next": "Services, inhabitants, investigation persistence and full collision; verify decline, Mind Read, full archive-to-report route and persistence.",
+  "purpose": "Oppressive ration-control settlement and archive investigation hub.",
+  "player_objective": "Investigate the ration system, compare evidence and report the Gaol findings.",
+  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
+  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
+  "exits": "OPEN: not yet recorded; fill from the location source and design review",
+  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
+  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "OPEN: not yet recorded; fill from the location source and design review",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
+  "persistence": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass385 explicit report refusal and separate escort refusal",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "pass385-evidence/gaol-report-decline-explicit-retry/report.json; 19 steps, exact final ROM, report flag clear and stayed in depot"
+    },
+    {
+      "test": "Pass387 optional Ossuary mark report and repeat",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-ossuary-impression-report/report.json; 14 steps, diagnostic start"
+    },
+    {
+      "test": "Pass431 family-home talk and Mind Read in three evidence states",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "family-before, family-report, family-marks: each 12 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
+    },
+    {
+      "test": "Pass431 witness report repeat regression",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-ossuary-impression-report: 14 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
+    },
+    {
+      "test": "Pass438 north wall and new courtyard residents (talk and Mind Read)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Pass438-Evidence.zip; porter, elder, north-wall reports (34 steps)"
+    },
+    {
+      "test": "Pass438 all five reciprocal interior doorways and witness report/repeat",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Pass438-Evidence.zip; independent doorstep diagnostic starts (49 steps)"
+    },
+    {
+      "test": "Pass457 Ossuary impressions report and witness private response through save/Continue; unreported control",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-impressions-save-continue and blackmere-impressions-thought-unreported; ROM 5c728514f1231d4b"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 110 probable and 64 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    },
+    {
+      "finding": "Pass438 closes north road against visible stone wall, adds supply crates, bench and lantern and two residents; existing settlement still needs wider architectural review and full collision sweep.",
+      "status": "open",
+      "evidence": "Ashfall-Pass438-Native-Evidence.png; static before/after map renders"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 216,
+      "label": "Field_EditorBlackmere",
+      "scenes": [
+        "Blackmere"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmere/map.s"
+    },
+    {
+      "row": 217,
+      "label": "Field_EditorBlackmereDepot",
+      "scenes": [
+        "BlackmereDepot"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmeredepot/map.s"
+    },
+    {
+      "row": 218,
+      "label": "Field_EditorBlackmereHome",
+      "scenes": [
+        "BlackmereHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmerehome/map.s"
+    },
+    {
+      "row": 222,
+      "label": "Field_EditorBlackmereClerkHome",
+      "scenes": [
+        "BlackmereClerkHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmere_clerkhome/map.s"
+    },
+    {
+      "row": 223,
+      "label": "Field_EditorBlackmereFamilyHome",
+      "scenes": [
+        "BlackmereFamilyHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmere_familyhome/map.s"
+    },
+    {
+      "row": 224,
+      "label": "Field_EditorBlackmereWorkshop",
+      "scenes": [
+        "BlackmereWorkshop"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmere_workshop/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 6,
+    "probable_candidates": 110,
+    "heuristic_candidates": 64,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 217,
+        "label": "Field_EditorBlackmereDepot",
+        "probable": 27
+      },
+      {
+        "row": 224,
+        "label": "Field_EditorBlackmereWorkshop",
+        "probable": 25
+      },
+      {
+        "row": 223,
+        "label": "Field_EditorBlackmereFamilyHome",
+        "probable": 21
+      },
+      {
+        "row": 216,
+        "label": "Field_EditorBlackmere",
+        "probable": 20
+      },
+      {
+        "row": 218,
+        "label": "Field_EditorBlackmereHome",
+        "probable": 12
+      },
+      {
+        "row": 222,
+        "label": "Field_EditorBlackmereClerkHome",
+        "probable": 5
+      }
+    ]
   }
- ],
- "visual_findings": [
-  {
-   "finding": "location-specific visual review not yet done",
-   "status": "open",
-   "evidence": ""
-  },
-  {
-   "finding": "Collision review: 110 probable and 64 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
-   "status": "open",
-   "evidence": "collision-original.json"
-  },
-  {
-   "finding": "Pass438 closes north road against visible stone wall, adds supply crates, bench and lantern and two residents; existing settlement still needs wider architectural review and full collision sweep.",
-   "status": "open",
-   "evidence": "Ashfall-Pass438-Native-Evidence.png; static before/after map renders"
-  }
- ],
- "map_inventory": [
-  {
-   "row": 216,
-   "label": "Field_EditorBlackmere",
-   "scenes": [
-    "Blackmere"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_blackmere/map.s"
-  },
-  {
-   "row": 217,
-   "label": "Field_EditorBlackmereDepot",
-   "scenes": [
-    "BlackmereDepot"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_blackmeredepot/map.s"
-  },
-  {
-   "row": 218,
-   "label": "Field_EditorBlackmereHome",
-   "scenes": [
-    "BlackmereHome"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_blackmerehome/map.s"
-  },
-  {
-   "row": 222,
-   "label": "Field_EditorBlackmereClerkHome",
-   "scenes": [
-    "BlackmereClerkHome"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_blackmere_clerkhome/map.s"
-  },
-  {
-   "row": 223,
-   "label": "Field_EditorBlackmereFamilyHome",
-   "scenes": [
-    "BlackmereFamilyHome"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_blackmere_familyhome/map.s"
-  },
-  {
-   "row": 224,
-   "label": "Field_EditorBlackmereWorkshop",
-   "scenes": [
-    "BlackmereWorkshop"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_blackmere_workshop/map.s"
-  }
- ],
- "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
- "collision_audit": {
-  "scope": "Static terrain/art heuristics; no native collision acceptance",
-  "maps_checked": 6,
-  "probable_candidates": 110,
-  "heuristic_candidates": 64,
-  "report": "collision-original.json",
-  "priority_maps": [
-   {
-    "row": 217,
-    "label": "Field_EditorBlackmereDepot",
-    "probable": 27
-   },
-   {
-    "row": 224,
-    "label": "Field_EditorBlackmereWorkshop",
-    "probable": 25
-   },
-   {
-    "row": 223,
-    "label": "Field_EditorBlackmereFamilyHome",
-    "probable": 21
-   },
-   {
-    "row": 216,
-    "label": "Field_EditorBlackmere",
-    "probable": 20
-   },
-   {
-    "row": 218,
-    "label": "Field_EditorBlackmereHome",
-    "probable": 12
-   },
-   {
-    "row": 222,
-    "label": "Field_EditorBlackmereClerkHome",
-    "probable": 5
-   }
-  ]
- }
 }

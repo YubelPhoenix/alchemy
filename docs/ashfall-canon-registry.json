@@ -6,11 +6,12 @@
       "id": "aja",
       "name": "Aja",
       "tracker": "aja",
-      "canon_heading": null,
-      "canon_gap": "Not described in docs/ashfall-current-canon.md section 2; needs an author-approved entry (Pass 456 audit).",
+      "canon_heading": "### Aja",
       "protected": [
-        "Majesty of Ruin V21 battle theme (approved)"
-      ]
+        "Majesty of Ruin V21 battle theme (approved)",
+        "Convergence transported Masanari to Weyard after her failure in Yatagarasu; conquest remains her objective."
+      ],
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
     },
     {
       "id": "ash-jenna",
@@ -18,8 +19,10 @@
       "tracker": "ash-jenna",
       "canon_heading": "### Ash Jenna",
       "protected": [
-        "stays in Vale (author decision)"
-      ]
+        "stays in Vale (author decision)",
+        "Vale is permanent optional superboss location only; other narrative appearances retained."
+      ],
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
     },
     {
       "id": "mystery",
@@ -30,8 +33,10 @@
         "tools/dark_story/approved_mystery_prebattle.txt",
         "tools/dark_story/phase118_mystery_leader.tsv",
         "solo encounter at the western approach outside Venus Lighthouse",
-        "identity never revealed"
-      ]
+        "identity never revealed",
+        "Among the most powerful in Ashfall; intended to execute Heart for her betrayal."
+      ],
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
     },
     {
       "id": "heart",
@@ -40,8 +45,10 @@
       "canon_heading": "### Heart",
       "protected": [
         "tools/dark_story/phase38_heart.tsv",
-        "hatred concerns Matthew, not Isaac"
-      ]
+        "hatred concerns Matthew, not Isaac",
+        "Dark Dawn betrayal with Spade; facial disfigurement and missing horn; spared for usefulness."
+      ],
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
     },
     {
       "id": "kegare",
@@ -186,7 +193,9 @@
     "No main merge without explicit authorization",
     "Buried Observatory: Suhalla Desert near Heart's battle site; its records name the Apollo Lens and hint at recent use, no full explanation (author, 2026-12-06)",
     "Hollow Roots: beneath Kolima Forest after the curse is lifted; a light trace of Aja's timber campaign, no new Aja scene (author, 2026-12-06)",
-    "Forbidden Sanctum: beyond the Umbral Rift's optional Ritual room; never reveals ???'s identity (author, 2026-12-06)"
+    "Forbidden Sanctum: beyond the Umbral Rift's optional Ritual room; never reveals ???'s identity (author, 2026-12-06)",
+    "2026-12-06: earlier Ash Jenna stays in Vale wording refers only to the optional superboss location.",
+    "2026-12-06: author approved Sunken Aqueduct architectural redesign direction: northern feeds, animated waterfalls, coherent stone channels, water-level puzzles, regulator and lower cistern. Earlier visual rejection remains historical; final visual approval is not granted. Claude owns implementation."
   ],
   "retired_terms": [
     "Tideglass",

@@ -246,7 +246,12 @@ static void ValeKradensCottage_TalkToBoyByTheFence(void) {
     return;
 
   Event_Start();
-  if (GameFlag_Get(FLAG_VALE_PARTY_LEFT) != 0) {
+  if (GameFlag_Get(FLAG_VALE_THREE_YEARS_LATER) &&
+      GameFlag_Get(FLAG_WEYARD_VALE_SURVIVOR_RESCUED) &&
+      GameFlag_Get(FLAG_WEYARD_VALE_SURVIVOR_REWARD)) {
+    Event_SetMessageId(MsgWeyardValeRescueGiftRemembered);
+    Event_ShowMessage(ACTOR_BOY_BY_THE_FENCE, 0);
+  } else if (GameFlag_Get(FLAG_VALE_PARTY_LEFT) != 0) {
     Event_SetMessageId(MsgValeIllClimbTheFenceSomeday);
     Event_ShowMessage(ACTOR_BOY_BY_THE_FENCE, 0);
   } else {

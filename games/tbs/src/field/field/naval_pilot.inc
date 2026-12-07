@@ -4,11 +4,15 @@
 static s32 NavalPilot_Clear(s32 x, s32 z, s32 sailing, s32 radius) {
   struct WorldPosition p;
   s32 dx, dz, value;
+#if ASHFALL_NAVAL_EASTERN
+  if (sailing && !NavalPilot_InsideOcean(x, z)) return 0;
+#else
   if (sailing && (x < NAVAL_PILOT_MIN_X * Q16_ONE ||
                   x > NAVAL_PILOT_MAX_X * Q16_ONE ||
                   z < NAVAL_PILOT_MIN_Z * Q16_ONE ||
                   z > NAVAL_PILOT_MAX_Z * Q16_ONE))
     return 0;
+#endif
   p.height = 0;
   for (dz = -radius; dz <= radius; dz += 4) {
     for (dx = -radius; dx <= radius; dx += 4) {
@@ -29,6 +33,36 @@ static s32 NavalPilot_Near(struct Actor *actor, s32 x, s32 z, s32 tolerance) {
   return dx >= -tolerance * Q16_ONE && dx <= tolerance * Q16_ONE &&
          dz >= -tolerance * Q16_ONE && dz <= tolerance * Q16_ONE;
 }
+
+#if ASHFALL_NAVAL_EASTERN
+/* A registered berth may capture a hull within twelve pixels, but never
+ * across an obstruction or the canonical ocean boundary. The movement
+ * engine and ocean mask use four-pixel cells; conservatively check EVERY
+ * cell in the rectangle between the current hull and the berth. This
+ * includes both orthogonal approaches at a diagonal corner. */
+#define NAVAL_PILOT_APPROACH_RADIUS 12
+static s32 NavalPilot_CanApproachBerth(struct Actor *actor, s32 x, s32 z) {
+  s32 ax, az, bx, bz, minX, maxX, minZ, maxZ, col, row;
+  if (!NavalPilot_Near(actor, x, z, NAVAL_PILOT_APPROACH_RADIUS)) return 0;
+  if (!NavalPilot_Clear(actor->x.fixed, actor->z.fixed, 1, 8) ||
+      !NavalPilot_Clear(x * Q16_ONE, z * Q16_ONE, 1, 8)) return 0;
+  ax = actor->x.fixed >> 18;
+  az = actor->z.fixed >> 18;
+  bx = x >> 2;
+  bz = z >> 2;
+  minX = ax < bx ? ax : bx;
+  maxX = ax > bx ? ax : bx;
+  minZ = az < bz ? az : bz;
+  maxZ = az > bz ? az : bz;
+  for (row = minZ; row <= maxZ; row++) {
+    for (col = minX; col <= maxX; col++) {
+      if (!NavalPilot_Clear(col * 4 * Q16_ONE, row * 4 * Q16_ONE, 1, 8))
+        return 0;
+    }
+  }
+  return 1;
+}
+#endif
 
 /* Scene-local dock prop, not a placed actor or serialized pointer. Scan the
  * live pool for our marker so reset/reload cannot leave a stale handle. */
@@ -129,7 +163,7 @@ static s32 NavalPilot_Transit(struct Actor *actor, s32 boarding) {
   return 1;
 }
 
-/* Bounded pilot; no acceleration or alternate headings. */
+/* Interior-ocean pilot; no acceleration or alternate headings. */
 NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   /* Opposite directions must cancel exactly. Native trig rounds negative
    * diagonals down by one fixed-point unit; that can put the hull on the
@@ -152,10 +186,22 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     return 0;
   if (!GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED)) {
     GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    /* The authorized relief boat is visibly moored before acquisition.
+     * Release it when the player leaves the local dock, as with an owned hull. */
+    if (gSaveBlock.movementMode == 0) {
+      if (NavalPilot_Near(actor, NAVAL_MAIN_LAND_X, NAVAL_MAIN_LAND_Z, 128)) {
+        if (NavalPilot_Clear(NAVAL_MAIN_WATER_X * Q16_ONE, NAVAL_MAIN_WATER_Z * Q16_ONE, 1, 8))
+          NavalPilot_EnsureHull();
+      } else {
+        Actor_Release(NavalPilot_ParkedHull());
+      }
+    }
+#endif
     if (gSaveBlock.movementMode == 0 && (gKeysPressed & KEY_A) &&
-        NavalPilot_Near(actor, 6008, 2792, 2) &&
-        NavalPilot_Clear(6008 * Q16_ONE, 2768 * Q16_ONE, 1, 8) &&
-        NavalPilot_Clear(6008 * Q16_ONE, 2792 * Q16_ONE, 0, 4) &&
+        NavalPilot_Near(actor, NAVAL_MAIN_LAND_X, NAVAL_MAIN_LAND_Z, 2) &&
+        NavalPilot_Clear(NAVAL_MAIN_WATER_X * Q16_ONE, NAVAL_MAIN_WATER_Z * Q16_ONE, 1, 8) &&
+        NavalPilot_Clear(NAVAL_MAIN_LAND_X * Q16_ONE, NAVAL_MAIN_LAND_Z * Q16_ONE, 0, 4) &&
         NavalPilot_EnsureHull() != NULL) {
       GameFlag_SetFar(FLAG_ASHFALL_NAVAL_OWNED);
       return 1;
@@ -204,7 +250,15 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     }
     return 1;
   }
-  /* Stable sailing permits only the native pause/save menu. */
+#if ASHFALL_NAVAL_EASTERN
+  /* Only stable sailing may enter the native chart. No movement or dock
+   * transition is processed on the frame that raises the chart request. */
+  if (gKeysPressed & KEY_R) {
+    gFieldWork->raisedTrigger = FIELD_RAISED_TRIGGER_WORLD_PICTURE;
+    return 1;
+  }
+#endif
+  /* Stable sailing permits the native pause/save menu. */
   if ((gKeysPressed & gSaveBlock.startKeys) &&
       !(gKeysHeld & (KEY_B | KEY_L))) {
     gFieldWork->pauseMenu = 1;
@@ -216,14 +270,18 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   priorDock = NAVAL_EAST_DOCK != 0;
   landingDock = -1;
   if (gKeysPressed & KEY_A) {
-    if (NavalPilot_Near(actor, 6008, 2768, 4)) landingDock = 0;
-    else if (NavalPilot_Near(actor, 7888, 3928, 4)) landingDock = 1;
+    if (NavalPilot_CanApproachBerth(actor, NAVAL_MAIN_WATER_X, NAVAL_MAIN_WATER_Z)) landingDock = 0;
+    else if (NavalPilot_CanApproachBerth(actor, 7888, 3928)) landingDock = 1;
   }
   if (landingDock == 1) GameFlag_SetFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
   else if (landingDock == 0) GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
 #endif
   if ((gKeysPressed & KEY_A) &&
+#if ASHFALL_NAVAL_EASTERN
+      landingDock >= 0 &&
+#else
       NavalPilot_Near(actor, NAVAL_PILOT_WATER_X, NAVAL_PILOT_WATER_Z, 4) &&
+#endif
       NavalPilot_Clear(NAVAL_PILOT_LAND_X * Q16_ONE,
                        NAVAL_PILOT_LAND_Z * Q16_ONE, 0, 4) &&
       (hull = NavalPilot_EnsureHull()) != NULL) {

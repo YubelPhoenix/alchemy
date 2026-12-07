@@ -1,0 +1,39 @@
+{
+  "status": "experimental combined with current standard content; native validation pending",
+  "old_prototype": "2108e804a7c81e97ad1895182f097ef8653058ab",
+  "base": "16d8766e5e03391f3477e2dd9a3cbda26c115735",
+  "messages": [
+    {
+      "old": "12693",
+      "id": "12707",
+      "context": "MsgWeyardCoastalReliefBoat"
+    },
+    {
+      "old": "12694",
+      "id": "12708",
+      "context": "MsgWeyardCoastalReliefOffer"
+    },
+    {
+      "old": "12695",
+      "id": "12709",
+      "context": "MsgWeyardCoastalReliefDirections"
+    },
+    {
+      "old": "12696",
+      "id": "12710",
+      "context": "MsgWeyardCoastalReliefDecline"
+    },
+    {
+      "old": "12697",
+      "id": "12711",
+      "context": "MsgWeyardCoastalReliefOwned"
+    }
+  ],
+  "preserved": [
+    "all 12703 prior messages",
+    "Parish and Veilrest world entries",
+    "Port Veylan architecture",
+    "Lalivero Kegare and Aja changes",
+    "ship chart and terrain"
+  ]
+}

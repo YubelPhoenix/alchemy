@@ -1,0 +1,133 @@
+{
+  "name": "vale-rescue-gift-consequence",
+  "requires_symbols": [
+    "SceneId_ValeKradensCottage",
+    "MsgWeyardValeRescueGift",
+    "MsgWeyardValeRescueGiftRemembered"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ValeKradensCottage",
+    "entrance": 1,
+    "xz": [
+      92,
+      280
+    ],
+    "flags": [
+      "0x901",
+      "0xb10"
+    ],
+    "clear": [
+      "0x834",
+      "0x20",
+      "0x87a",
+      "0xb11"
+    ]
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0x7f"
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 0
+        },
+        "item_delta": {
+          "0x7f": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "wait": 1
+    },
+    {
+      "shot": "gift-offer"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb11": 1
+        }
+      },
+      "press": "A",
+      "max": 10,
+      "wait": 0.65
+    },
+    {
+      "shot": "gift-award"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 1
+        },
+        "item_delta": {
+          "0x7f": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 1
+        },
+        "item_delta": {
+          "0x7f": 1
+        }
+      }
+    },
+    {
+      "shot": "remembered-fence"
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "shot": "remembered-future"
+    },
+    {
+      "free": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 1
+        },
+        "item_delta": {
+          "0x7f": 1
+        }
+      }
+    }
+  ]
+}

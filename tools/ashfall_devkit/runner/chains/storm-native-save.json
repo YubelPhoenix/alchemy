@@ -1,0 +1,18 @@
+{
+  "name": "Blank cartridge to native storm save and Continue",
+  "segments": [
+    {
+      "scenario": "../scenarios/pass457/natural-storm-menu-save.json",
+      "handoff_flags": {
+        "0x21": 1,
+        "0x834": 1,
+        "0x884": 0,
+        "0x885": 0,
+        "0x886": 0
+      }
+    },
+    {
+      "scenario": "../scenarios/pass457/natural-storm-continue.json"
+    }
+  ]
+}

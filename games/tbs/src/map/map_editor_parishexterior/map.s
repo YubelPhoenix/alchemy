@@ -35,3 +35,7 @@ Field_EditorParishExterior:
 Tileset_EditorParishExteriorPalette:
 	.incbin "games/tbs/src/map/map_editor_parishexterior/palette.gbapal.lz"
 	.balign 4, 0
+	.global Tileset_EditorParishExteriorTilesA
+Tileset_EditorParishExteriorTilesA:
+	.incbin "games/tbs/src/map/map_editor_parishexterior/tiles_a.4bpp.mtf"
+	.balign 4, 0

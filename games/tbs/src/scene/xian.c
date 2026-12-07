@@ -1242,6 +1242,18 @@ static void Xian_TalkRoadWatch(void) {
   Event_End();
 }
 
+/* Preserve both original greetings; the optional route is learned by talking. */
+static void Xian_TalkVeilrestRoute(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) ?
+      MsgXianThePeopleWhoClearedTheRockslide : MsgXianMartialArtsAreVeryPopularIn);
+  Event_ShowMessageAndWait(ACTOR_OLD_MAN_ON_MARTIAL_ARTS, 0);
+  Event_SetMessageId(MsgVeilrestXianRoute);
+  Event_ShowMessageAndWait(ACTOR_OLD_MAN_ON_MARTIAL_ARTS, 0);
+  GameFlag_Set(FLAG_VEILREST_ROUTE_KNOWN);
+  Event_End();
+}
+
 struct Trigger gXian_Triggers[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 1, CONDITION_ALWAYS, EVENT(Xian_OpenDoorAndLeave) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 2, CONDITION_ALWAYS, EVENT(Xian_OpenDoorAndLeave) },
@@ -1263,7 +1275,7 @@ struct Trigger gXian_Triggers[] = {
     { TRIGGER_TALK, ACTOR_WOMAN_ON_YOUNG_WARRIORS, FLAG_XIAN_HEARD_HSU_TRAPPED, EVENT(Xian_AskAboutYoungWarriors) },
     { TRIGGER_TALK, ACTOR_MAN_ON_KINU, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(Xian_TalkToReliefSilkWorker) },
     { TRIGGER_TALK, ACTOR_MAN_ON_KINU, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianXianIsTheVillageOfKinu) },
-    { TRIGGER_TALK, ACTOR_OLD_MAN_ON_MARTIAL_ARTS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMartialArtsAreVeryPopularIn) },
+    { TRIGGER_TALK, ACTOR_OLD_MAN_ON_MARTIAL_ARTS, FLAG_VEILREST_ROUTE_KNOWN, EVENT(Xian_TalkVeilrestRoute) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_ON_FEHS_SCHOOL, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianYouWarriorsShouldVisitMasterFehs) },
     { TRIGGER_TALK, ACTOR_BOY_ON_SILK_CLOTHES, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMyClothesAreNotSilkSilk) },
     { TRIGGER_TALK, ACTOR_KUNG_FU_STUDENT, IF_FLAG_SET(FLAG_HSU_RESCUED), EVENT(Xian_TalkForcePractice) },
@@ -1284,6 +1296,8 @@ struct Trigger gXian_Triggers[] = {
     { PSYNERGY_PHASE_ON_ACTOR(ABILITY_FROST, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_SPILLED_WATER, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_UpdatePuddlePriority) },
     { PSYNERGY_ON_ACTOR(ABILITY_FROST), ACTOR_SPILLED_WATER, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_FreezeSpilledWater) },
     { PSYNERGY_ON_ACTOR(ABILITY_FORCE), ACTOR_FORCE_TARGET, CONDITION_ALWAYS, EVENT(Xian_StrikeTrainingTreeWithForce) },
+    // Only after hearing the resident’s road-watch report; no premature witness credit.
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, IF_FLAG_SET(FLAG_WEYARD_SARAH_XIAN_WATCH), MSGNO(MsgSarahXianWatchThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianTheseChildrenMustHaveComeTo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_YOUNG_WARRIORS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianYouYoungWarriorsLookStrongBut) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_KINU, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianIHopeManyPeopleComeTo) },

@@ -1,0 +1,251 @@
+{
+  "status": "Draft combat data, not approved balance or guardian art. No scene calls wired yet.",
+  "enemy_rows": [
+    {
+      "key": "BLIGHTCAP",
+      "name": "Blightcap",
+      "level": 10,
+      "hp": 82,
+      "pp": 12,
+      "atk": 67,
+      "defense": 18,
+      "agi": 36,
+      "luck": 3,
+      "turns": 1,
+      "preset": 7,
+      "mode": "ACTION_STRATEGY_EVEN",
+      "moves": [
+        1,
+        486,
+        1,
+        116,
+        1,
+        486,
+        1,
+        1
+      ],
+      "weak": [
+        "ABILITY_EFFECT_STUN"
+      ],
+      "coins": 35,
+      "xp": 35,
+      "donor": 9,
+      "row": 174,
+      "enemy_id": 182,
+      "context": "MsgEnemyBlightcap",
+      "message_id": 12685
+    },
+    {
+      "key": "ROT_CREEPER",
+      "name": "Rot Creeper",
+      "level": 11,
+      "hp": 114,
+      "pp": 18,
+      "atk": 93,
+      "defense": 25,
+      "agi": 31,
+      "luck": 4,
+      "turns": 1,
+      "preset": 8,
+      "mode": "ACTION_STRATEGY_EVEN",
+      "moves": [
+        1,
+        487,
+        15,
+        1,
+        12,
+        1,
+        487,
+        1
+      ],
+      "weak": [
+        "ABILITY_EFFECT_RESISTANCE_DOWN",
+        "ABILITY_EFFECT_RESISTANCE_DOWN_2"
+      ],
+      "coins": 52,
+      "xp": 46,
+      "donor": 107,
+      "row": 175,
+      "enemy_id": 183,
+      "context": "MsgEnemyRotCreeper",
+      "message_id": 12686
+    },
+    {
+      "key": "ROOT_WARDEN",
+      "name": "Root Warden",
+      "level": 13,
+      "hp": 880,
+      "pp": 45,
+      "atk": 102,
+      "defense": 32,
+      "agi": 36,
+      "luck": 14,
+      "turns": 1,
+      "preset": 8,
+      "mode": "ACTION_STRATEGY_IN_ORDER",
+      "moves": [
+        106,
+        15,
+        1,
+        487,
+        12,
+        1,
+        3,
+        15
+      ],
+      "weak": [
+        "ABILITY_EFFECT_RESISTANCE_DOWN",
+        "ABILITY_EFFECT_DEFENSE_DOWN"
+      ],
+      "coins": 480,
+      "xp": 240,
+      "donor": 52,
+      "row": 176,
+      "enemy_id": 184,
+      "context": "MsgEnemyRootWarden",
+      "message_id": 12687
+    },
+    {
+      "key": "LENS_SENTINEL",
+      "name": "Lens Sentinel",
+      "level": 31,
+      "hp": 3600,
+      "pp": 170,
+      "atk": 286,
+      "defense": 96,
+      "agi": 118,
+      "luck": 26,
+      "turns": 2,
+      "preset": 23,
+      "mode": "ACTION_STRATEGY_IN_ORDER",
+      "moves": [
+        106,
+        70,
+        127,
+        473,
+        71,
+        1,
+        108,
+        165
+      ],
+      "weak": [
+        "ABILITY_EFFECT_DEFENSE_DOWN_2",
+        "ABILITY_EFFECT_RESISTANCE_DOWN"
+      ],
+      "coins": 1700,
+      "xp": 920,
+      "donor": 95,
+      "row": 177,
+      "enemy_id": 185,
+      "context": "MsgEnemyLensSentinel",
+      "message_id": 12688
+    },
+    {
+      "key": "RITE_WARDEN",
+      "name": "Rite Warden",
+      "level": 36,
+      "hp": 5200,
+      "pp": 210,
+      "atk": 318,
+      "defense": 115,
+      "agi": 148,
+      "luck": 30,
+      "turns": 2,
+      "preset": 19,
+      "mode": "ACTION_STRATEGY_IN_ORDER",
+      "moves": [
+        127,
+        31,
+        102,
+        176,
+        112,
+        165,
+        1,
+        73
+      ],
+      "weak": [
+        "ABILITY_EFFECT_DEFENSE_DOWN",
+        "ABILITY_EFFECT_RESISTANCE_DOWN"
+      ],
+      "coins": 2250,
+      "xp": 1400,
+      "donor": 17,
+      "row": 178,
+      "enemy_id": 186,
+      "context": "MsgEnemyRiteWarden",
+      "message_id": 12689
+    }
+  ],
+  "formations": [
+    {
+      "key": "HOLLOW_ROOTS_BLIGHT_A",
+      "id": 406,
+      "members": [
+        174,
+        175
+      ],
+      "counts": [
+        2,
+        1
+      ],
+      "zone": 120,
+      "slot": 0,
+      "expected_defeated": 3
+    },
+    {
+      "key": "HOLLOW_ROOTS_BLIGHT_B",
+      "id": 407,
+      "members": [
+        174,
+        175
+      ],
+      "counts": [
+        1,
+        2
+      ],
+      "zone": 120,
+      "slot": 1,
+      "expected_defeated": 3
+    },
+    {
+      "key": "HOLLOW_ROOTS_GUARDIAN",
+      "id": 408,
+      "members": [
+        176
+      ],
+      "counts": [
+        1
+      ],
+      "zone": 120,
+      "slot": 2,
+      "expected_defeated": 1
+    },
+    {
+      "key": "OBSERVATORY_GUARDIAN",
+      "id": 409,
+      "members": [
+        177
+      ],
+      "counts": [
+        1
+      ],
+      "zone": 121,
+      "slot": 0,
+      "expected_defeated": 1
+    },
+    {
+      "key": "FORBIDDEN_SANCTUM_GUARDIAN",
+      "id": 410,
+      "members": [
+        178
+      ],
+      "counts": [
+        1
+      ],
+      "zone": 122,
+      "slot": 0,
+      "expected_defeated": 1
+    }
+  ],
+  "scene_contract": "Use Field_RequestBattleFromEncounterTable(zone, slot), check exact formation and exact defeated count, preserve retry after defeat, set completion/reward flags only after success. No random encounter rates; guardian loot from scene after win, not enemy drop. Claude owns scenes, flags and rewards. Do not copy message IDs without checking shared base."
+}

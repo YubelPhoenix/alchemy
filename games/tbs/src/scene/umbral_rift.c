@@ -840,11 +840,11 @@ static struct ActorTemplate sUmbralFountainActorTemplates[] = {
 };
 
 static struct ActorTemplate sUmbralMazeActorTemplates[] = {
-    // ??? and Heart down the first corridor, watching, the first time.
+    // Stage the echoes on the west floor, away from the Crossbone arrival.
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_MAZE, MOVEMENT_TYPE_STAND,
-     PIXELS(360), 0, PIXELS(500), FACING_EAST, TALK_FACING_KEEP, 0},
+     PIXELS(296), 0, PIXELS(520), FACING_EAST, TALK_FACING_KEEP, 0},
     {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_PAIR_MAZE,
-     MOVEMENT_TYPE_STAND, PIXELS(340), 0, PIXELS(512), FACING_EAST,
+     MOVEMENT_TYPE_STAND, PIXELS(272), 0, PIXELS(520), FACING_EAST,
      TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
@@ -1132,7 +1132,10 @@ static void UmbralRift_RevealTraces(void) {
 }
 static void UmbralRift_ReadTrace(s32 revealed, s32 read, s32 other, s32 message) {
   Event_Start();
-  if (GameFlag_Get(read)) FieldMessage_Show(MsgRiftTraceRepeat,1);
+  if (GameFlag_Get(read)) {
+    FieldMessage_Show(GameFlag_Get(other) ? MsgRiftTraceCompleteRecall :
+                                           MsgRiftTraceRepeat,1);
+  }
   else if (!GameFlag_Get(revealed)) FieldMessage_Show(MsgRiftTraceHint,1);
   else {
     FieldMessage_Show(message,1);

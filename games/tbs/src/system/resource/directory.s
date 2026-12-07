@@ -567,6 +567,15 @@ Resource_DirectoryTable:
 	resource UmbralCrossCompositeB, Tileset_UmbralCrossCompositeB
 	resource UmbralCrossCompositeC, Tileset_UmbralCrossCompositeC
 	resource UmbralCrossCompositeD, Tileset_UmbralCrossCompositeD
+	resource Tileset_EditorParishExteriorTilesA, Tileset_EditorParishExteriorTilesA
+	resource Field_FabPortVeylan_Palette, Field_FabPortVeylan_Palette
+	resource Field_FabPortVeylan_TilesA, Field_FabPortVeylan_TilesA
+	resource Field_FabPortVeylan_TilesB, Field_FabPortVeylan_TilesB
+	resource Field_FabPortVeylan_TilesC, Field_FabPortVeylan_TilesC
+	resource Field_FabPortVeylan_TilesD, Field_FabPortVeylan_TilesD
+	resource Field_FabVeylanNetmaker, Field_FabVeylanNetmaker
+	resource Field_FabVeylanQuayHome, Field_FabVeylanQuayHome
+	resource Field_FabVeylanPilotHome, Field_FabVeylanPilotHome
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

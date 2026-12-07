@@ -54,7 +54,7 @@ def chart(t,report,cells):
     return im,reduced
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True)
-    g=p.add_mutually_exclusive_group(required=True);g.add_argument('--apply',action='store_true');g.add_argument('--restore',action='store_true');a=p.parse_args()
+    g=p.add_mutually_exclusive_group(required=True);g.add_argument('--apply',action='store_true');g.add_argument('--restore',action='store_true');p.add_argument('--shoreline',action='store_true',help='apply collision-preserving native coastal water transition pass');a=p.parse_args()
     files={'blocks':ROOT/TABLE,'picture':ROOT/PICTURE};meta=a.out/'overview.json'
     if a.restore:
         r=json.loads(meta.read_text());original={k:(a.out/(k+'.original')).read_bytes() for k in files}
@@ -65,7 +65,15 @@ def main():
         return
     a.out.mkdir(parents=True,exist_ok=False);text=(ROOT/HEADER).read_text()
     for k,v in [('LEFT',LEFT),('TOP',TOP),('WIDTH',WIDTH),('HEIGHT',HEIGHT)]:assert f'#define ASHFALL_OVERVIEW_{k} {v}\n' in text,k
-    t,b,c,r,cells=build();im,reduced=chart(t,r,cells);buf=BytesIO();im.save(buf,format='PNG');pic=buf.getvalue();fixtures=[]
+    t,b,c,r,cells=build()
+    if a.shoreline:
+        from naval_shoreline import retile, payload
+        from naval_terrain import Terrain
+        r['shoreline']=retile(t,Terrain(),r,cells)
+        c=payload(t.blocks);r['candidate_sha256']=digest(c)
+    from naval_gaia_boundary import require_interior_placement
+    require_interior_placement(t,r)
+    im,reduced=chart(t,r,cells);buf=BytesIO();im.save(buf,format='PNG');pic=buf.getvalue();fixtures=[]
     for region in r['regions']:
         x,z=region['walking_fixture'];sx,sy=transform(x,z);color=int(reduced[sy-TOP,sx-LEFT]);assert color in (6,7,8,9),(region,color)
         fixtures.append(dict(name=region['name'],world=[x,z],screen=[sx,sy],palette_index=color))

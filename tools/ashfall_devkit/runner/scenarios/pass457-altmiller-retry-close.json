@@ -1,0 +1,67 @@
+{
+  "name": "Altmiller incorrect initial rock feedback and reset (closer approach)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_AltmillerCaveDraught",
+    "entrance": 52,
+    "xz": [
+      568,
+      200
+    ],
+    "flags": [
+      "0x8e2",
+      "0x89f"
+    ],
+    "clear": [
+      "0xaee",
+      "0xf30",
+      "0x962"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xaee": 0
+        },
+        "altmiller_rock_state": {
+          "rounds": 0,
+          "phase": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.3,
+      "wait": 0.8
+    },
+    {
+      "shot": "initial-wrong-rock"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaee": 0
+        },
+        "altmiller_rock_state": {
+          "rounds": 0,
+          "phase": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "reset"
+    }
+  ]
+}

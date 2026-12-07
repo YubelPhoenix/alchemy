@@ -796,5 +796,21 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 23,
         .enemies = {FORMATION_OSSUARY_GUARDIAN},
     },
+    // 120: Hollow Roots, fixed encounters only; maps supplied separately.
+    {
+        .level = 11,
+        .enemies = {FORMATION_HOLLOW_ROOTS_BLIGHT_A, FORMATION_HOLLOW_ROOTS_BLIGHT_B,
+                    FORMATION_HOLLOW_ROOTS_GUARDIAN},
+    },
+    // 121: Observatory automaton, explicit request only.
+    {
+        .level = 31,
+        .enemies = {FORMATION_OBSERVATORY_GUARDIAN},
+    },
+    // 122: Forbidden Sanctum, explicit request only.
+    {
+        .level = 36,
+        .enemies = {FORMATION_FORBIDDEN_SANCTUM_GUARDIAN},
+    },
 };
 // clang-format on

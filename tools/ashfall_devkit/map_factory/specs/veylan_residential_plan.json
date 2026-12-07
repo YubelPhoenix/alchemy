@@ -1,0 +1,109 @@
+{
+  "id": "veylan_residential",
+  "owner": "gpt",
+  "maps": [
+    "veylan_netmaker.json",
+    "veylan_quay_home.json",
+    "veylan_pilot_home.json"
+  ],
+  "scenes": {
+    "id": "veylan_residential",
+    "family": {
+      "prefix": "Northroad",
+      "scene_file": "games/tbs/src/scene/northroad.c",
+      "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+      "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+    },
+    "messages": {
+      "netmaker_talk": "I mend the nets until dark. The last crew left theirs behind.",
+      "netmaker_thought": "The knots are still good. I cannot bring myself to cut them loose.",
+      "quay_home_talk": "When the wind rises, I keep a lamp burning in the window.",
+      "quay_home_thought": "The lamp is for my son. No one will tell me his boat is lost.",
+      "pilot_home_talk": "I used to guide ships past the rocks. Now the charts change with every storm.",
+      "pilot_home_thought": "If the coast has shifted, the old soundings may lead a crew to its death."
+    },
+    "scenes": [
+      {
+        "name": "NorthroadVeylanNetmaker",
+        "map": "veylan_netmaker",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 136,
+            "z": 168,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadPortVeylan",
+            "entrance": 4
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_OLD_MAN_IN_BLUE",
+            "x": 120,
+            "z": 88,
+            "say": "netmaker_talk"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadVeylanQuayHome",
+        "map": "veylan_quay_home",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 152,
+            "z": 168,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadPortVeylan",
+            "entrance": 5
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_WOMAN_IN_GREEN_HEADSCARF",
+            "x": 120,
+            "z": 88,
+            "say": "quay_home_talk"
+          }
+        ]
+      },
+      {
+        "name": "NorthroadVeylanPilotHome",
+        "map": "veylan_pilot_home",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 136,
+            "z": 152,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadPortVeylan",
+            "entrance": 6
+          }
+        ],
+        "actors": [
+          {
+            "sprite": "SPRITE_MAN_IN_BLUE_BANDANA",
+            "x": 88,
+            "z": 88,
+            "say": "pilot_home_talk"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+# Port Veylan residents; generated exact dialogue registered without changing older IDs.
+12714	MsgVeylanResidentialNetmakerTalk	I mend the nets until\ndark. The last crew\nleft theirs behind.{end_wait}
+12715	MsgVeylanResidentialNetmakerThought	The knots are still\ngood. I cannot bring\nmyself to cut them loose.{end_wait}
+12716	MsgVeylanResidentialQuayHomeTalk	When the wind rises,\nI keep a lamp burning\nin the window.{end_wait}
+12717	MsgVeylanResidentialQuayHomeThought	The lamp is for my\nson. No one will tell\nme his boat is lost.{end_wait}
+12718	MsgVeylanResidentialPilotHomeTalk	I used to guide ships past\nthe rocks. Now the charts\nchange with every storm.{end_wait}
+12719	MsgVeylanResidentialPilotHomeThought	If the coast has shifted,\nthe old soundings may\nlead a crew to its death.{end_wait}

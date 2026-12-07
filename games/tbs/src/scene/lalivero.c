@@ -46,7 +46,9 @@
 #include "scene_tables.h"
 #include "event_inline.h"
 #include "ash_warp.h"
+#include "ashfall_naval_pilot.h"
 #include "sarah_fight.h"
+#include "heart_campaign.h"
 #include "field_effect.h"
 #include "item_ids.h"
 #include "text/msg_ids.h"
@@ -269,12 +271,43 @@ static void Lalivero_WestSoldierAfterVenus(void) {
     } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_COPY)) {
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderFindWitness);
     } else {
+      // Babi's warning at Suhalla has a concrete local consequence, but
+      // the copy and the independent witness are still required.
+      if (!GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_REQUEST) &&
+          GameFlag_Get(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS)) {
+        Lalivero_OrderSay(ACTOR_PARTY_LEADER, MsgWeyardAjaOrderDispatchAsk);
+        Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardAjaOrderDispatchReply);
+      }
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderRequest);
       GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_REQUEST);
     }
   }
   Event_End();
 }
+
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+/* Optional relief boat proposal, separate from the ending vessel. Called
+ * inside the existing soldier dialogue event; no new scene, actor or item. */
+static void Lalivero_OfferCoastalReliefBoat(void) {
+  if (!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) ||
+      !GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)) return;
+  if (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) {
+    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefOwned);
+  } else if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) {
+    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDirections);
+  } else {
+    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefBoat);
+    Event_SetMessageId(MsgWeyardCoastalReliefOffer);
+    FieldMessage_ShowAtActor(ACTOR_EAST_SOLDIER, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_ASHFALL_NAVAL_TRIAL);
+      Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDirections);
+    } else {
+      Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDecline);
+    }
+  }
+}
+#endif
 
 static void Lalivero_EastSoldierAfterVenus(void) {
   Event_Start();
@@ -289,6 +322,9 @@ static void Lalivero_EastSoldierAfterVenus(void) {
       Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardLaliveroOrderCopyRepeat);
     }
   }
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+  Lalivero_OfferCoastalReliefBoat();
+#endif
   Event_End();
 }
 
@@ -1089,6 +1125,11 @@ static void Lalivero_TalkAboutIdejimaShip(void) {
 /// Lalivero, step trigger 51 after Venus Lighthouse: Garet turns the leader
 /// back toward Babi's ship and the wharf the guard was keeping.
 static void Lalivero_TurnBackToTheShip(void) {
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+  if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
+      GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN) &&
+      GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) return;
+#endif
   Event_Start();
   Event_SetMessageId(MsgLaliveroWhereGoingArentWeTaking);
   Event_ShowMessage(ACTOR_GARET, 0);
@@ -1398,8 +1439,13 @@ static void Lalivero_KegareAftermath(void) {
 /// to Lalivero with FLAG_DARK_KEGARE_FOUGHT set, and she is gone.
 static void Lalivero_TalkToKegare(void) {
   s32 actor = Lalivero_KegareActor();
+  s16 oldSpecial, oldMusic;
   if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
-      GameFlag_Get(FLAG_DARK_KEGARE_BEATEN))
+      GameFlag_Get(FLAG_DARK_KEGARE_BEATEN) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_PENDING) ||
+      !Actor_GetById(actor) || !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE))
     return;
   Event_Start();
   GameFlag_Set(FLAG_DARK_KEGARE_MET);
@@ -1466,6 +1512,24 @@ static void Lalivero_TalkToKegare(void) {
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Event_SetMessageId(MsgDarkKegareIsaacReady);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  // Only a confirmed request for the single-enemy campaign formation may
+  // own the aftermath. Preserve any unrelated battle already queued.
+  if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) {
+    Event_End();
+    return;
+  }
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 2);
+  if (gFieldWork->encounter != FORMATION_KEGARE_CAMPAIGN) {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    Event_End();
+    return;
+  }
+  gSaveBlock.sequenceResult = 0;
   GameFlag_Set(FLAG_DARK_KEGARE_FOUGHT);
   GameFlag_Set(FLAG_DARK_KEGARE_PENDING);
   gFieldWork->transition =
@@ -1475,7 +1539,6 @@ static void Lalivero_TalkToKegare(void) {
   // A defeat goes to the restart point (the last Sanctum).
   Event_SetDefeatDestination(-1, -1);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
-  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 2);
   Event_End();
 }
 
@@ -1493,7 +1556,8 @@ static void Lalivero_SetupKegare(void) {
       GameFlag_Get(FLAG_DARK_KEGARE_FOUGHT) &&
       GameFlag_Get(FLAG_COLOSSO_OVER) &&
       gSaveBlock.entrance == ENTRANCE_FROM_KEGARE &&
-      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999) {
+      gSaveBlock.sequenceResult == 1 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
     GameFlag_Set(FLAG_DARK_KEGARE_BEATEN);
     GameFlag_Set(FLAG_DARK_KEGARE_WON);
     GameFlag_Clear(FLAG_DARK_KEGARE_PENDING);
@@ -1901,6 +1965,9 @@ struct Trigger gLaliveroTriggers[] = {
 };
 
 struct Trigger gLaliveroTriggersAfterLighthouse[] = {
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    { TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), LALIVERO_TO_WORLD_MAP_EAST },
+#endif
     { TRIGGER_TALK, ACTOR_KEGARE_AFTER_VENUS, FLAG_DARK_KEGARE_BEATEN, EVENT(Lalivero_TalkToKegare) },
     { TRIGGER_STEP, 50, FLAG_IODEM_FAREWELL_SEEN, EVENT(Lalivero_IodemGivesBlackOrb) },
     { TRIGGER_STEP, 51, CONDITION_ALWAYS, EVENT(Lalivero_TurnBackToTheShip) },
@@ -1939,6 +2006,7 @@ struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIWantedToBeAPart) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfActorUsedHerGreatPowers) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_OUR_ONLY_HOPE, CONDITION_ALWAYS, MSGNO(MsgLaliveroAfterEverythingThatsHappenedLaliveroNo) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_BLAMING_TOLBI, IF_FLAG_SET(FLAG_WEYARD_LALIVERO_ORDER_REVOKED), MSGNO(MsgWeyardLaliveroGrainWitnessMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, MSGNO(MsgLaliveroVenusLighthouseHasBeenTheSymbol) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_TRUSTING_FARAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_LALIVERO_RELIEF), MSGNO(MsgWeyardSarahLaliveroThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, MSGNO(MsgLaliveroIodemOfTolbiDoesntSeemToo) },

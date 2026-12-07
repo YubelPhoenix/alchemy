@@ -1,0 +1,66 @@
+{
+  "name": "kegare-denial-entry-retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 92,
+    "xz": [
+      392,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x873",
+      "0x9b8"
+    ],
+    "clear": [
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0x9a7",
+      "0xa7d",
+      "0xa33"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "before"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 85
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 394,
+        "flags": {
+          "0x8ea": 1,
+          "0x8b6": 1,
+          "0x8b7": 0,
+          "0x8e9": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "kegare-entry"
+    }
+  ]
+}

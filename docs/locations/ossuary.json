@@ -2,7 +2,7 @@
   "id": "ossuary",
   "name": "Ossuary",
   "group": "Dungeons",
-  "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.; Pass387: optional two-tomb Reveal/copy/register puzzle and Blackmere evidence report implemented; all four native diagnostics passed. Formation 405 battle with strong diagnostic party completed via ROM-bound checkpoint segments; exact result 3, vault entrance 2, one Spirit Armlet and repeat without duplication verified.; Pass444 continuous two-mark comparison and persistence passed (diagnostic, not natural).",
+  "tracker_known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.; Pass387: optional two-tomb Reveal/copy/register puzzle and Blackmere evidence report implemented; all four native diagnostics passed. Formation 405 battle with strong diagnostic party completed via ROM-bound checkpoint segments; exact result 3, vault entrance 2, one Spirit Armlet and repeat without duplication verified.; Pass444 continuous two-mark comparison and persistence passed (diagnostic, not natural).; Pass457: repeat register recalls compared marks and Blackmere witness remembers delivered evidence. Native diagnostic positive, negative and save/Continue checks passed; reward isolated regression unchanged.",
   "tracker_next": "Natural archive-to-Ossuary-to-Blackmere route, save/reload, realistic party balance, memorial/full inventory cases, architecture and full native collision.",
   "purpose": "Burial chambers linked to the forgotten gaol.",
   "player_objective": "Investigate inscriptions/register, defeat guardian and recover the Spirit Armlet.",
@@ -90,6 +90,24 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "ossuary-continuous/report.json; 76 steps, clear initial impression and inscription flags, native controller input, comparison retained; diagnostic archive enable seeded. No guardian or reward acceptance."
+    },
+    {
+      "test": "Pass457 register comparison earned through examination and repeat; uncompared control",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-earned-register-recall and ossuary-uncompared-register-control; ROM 5c728514f1231d4b"
+    },
+    {
+      "test": "Pass457 Blackmere earned evidence report, Mind Read and native save/Continue, unreported control",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-earned-impressions-thought, blackmere-impressions-save-continue, blackmere-impressions-thought-unreported; ROM 5c728514f1231d4b"
+    },
+    {
+      "test": "Pass457 guardian reward isolated after diagnostic victory, duplicate prevention",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "ossuary-round-guardian-reward; ROM 5c728514f1231d4b; no actual battle in this run"
     }
   ],
   "visual_findings": [

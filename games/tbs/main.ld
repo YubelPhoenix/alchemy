@@ -60,9 +60,12 @@ SECTIONS
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x0808f000 :
                                                                           0x0808a000);
         INCLUDE "rom_main_04.ld"
+        /* Experimental EN maritime chart: borrow 0x600 from the following
+           menu bank padding; all linked symbols and overlays are regenerated. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1600 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :

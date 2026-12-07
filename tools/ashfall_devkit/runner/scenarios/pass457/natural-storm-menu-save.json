@@ -1,0 +1,129 @@
+{
+  "name": "natural-storm-menu-save",
+  "note": "Fresh cartridge, ordinary inputs only. Opening bedroom arrival and natural storm-night exit; no save modification.",
+  "start": {
+    "mode": "natural",
+    "scene": "SceneId_CottageRoomsB",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsB",
+        "flags": {
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.85,
+      "times": 7
+    },
+    {
+      "shot": "opening-prologue"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsB",
+        "flags": {
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x21": 1,
+          "0x834": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 0.7,
+      "max": 100
+    },
+    {
+      "wait": 2
+    },
+    {
+      "shot": "storm-night-arrival"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x21": 1,
+          "0x834": 1,
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0
+        }
+      }
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 40
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "dialogue": "closed",
+        "flags": {
+          "0x21": 1,
+          "0x834": 1,
+          "0x884": 0,
+          "0x885": 0,
+          "0x886": 0
+        }
+      }
+    },
+    {
+      "shot": "storm-control-restored"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x21",
+          "0x834",
+          "0x884",
+          "0x885",
+          "0x886"
+        ]
+      }
+    }
+  ]
+}

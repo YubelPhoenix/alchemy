@@ -10,10 +10,10 @@
 09976	MsgLaliveroBabisMostPreciousBelongingIsKept	Babi's most guarded\npossession is kept here.{page_break}No one is permitted\ninside.{end_wait}
 10445	MsgLaliveroIodemOfTolbiDoesntSeemToo	Iodem speaks calmly\nabout the fallen tower.{page_break}Perhaps he's trying\nto keep the rest\nof us from panicking.{end_wait}
 10439	MsgLaliveroNoTrespassingDangerBeyondThisPoint	Keep out. The passage\nbeyond this point is\nnot safe.{end_wait}
-10430	MsgLaliveroLeavingLalivero	Are you leaving\nLalivero?{end_now}
+10430	MsgLaliveroLeavingLalivero	After all that happened,\nare you leaving Lalivero?{end_now}
 10424	MsgLaliveroWasToldLetInIf	I was told to admit you\nif you came here.{page_break}The way is open. Go on.{end_wait}
 09876	MsgLaliveroMoreTolbisSoldiersLayDefeated	More of Tolbi's soldiers\nhave fallen. How many\nmust suffer before it ends?{end_wait}
-10382	MsgLaliveroWhereGoingIsaacIodemAsked	Where are you going,\n{actor_name:1}? Iodem asked us\nto wait. Did you forget?{end_now}
+10382	MsgLaliveroWhereGoingIsaacIodemAsked	Where are you going,\n{actor_name:1}? Iodem asked us\nto wait. We owe him that.{end_now}
 10405	MsgLaliveroBabiToldMeShipAncients	Babi spoke of an ancient\nship, a vessel unlike\nanything built today.{end_wait}
 10416	MsgLaliveroThoughtShipWeSawAt	I thought the ship at\nIdejima belonged to Babi.\nWas I mistaken?{end_wait}
 10423	MsgLaliveroWhereGoingArentWeTaking	Where are you going?\nBabi's ship is still\nat the wharf.{page_break}Come on. We have to\nsee where it can\ntake us.{end_wait}
@@ -50,3 +50,5 @@
 10448	MsgLaliveroYouMustBeGreatWarriorsTo	You must be formidable\nto have survived that.{page_break}Would you take me on\nas an apprentice?{end_wait}
 10449	MsgLaliveroActorWouldBeFineEvenAfter	I pray that\n{actor_name:7} survived.{page_break}But wanting it does\nnot make it true.{end_wait}
 10426	MsgLaliveroThisSureSeemsLikeAStrange	A strange place to moor\nBabi's private vessel.\nWhat was he hiding?{end_wait}
+10431	message	Wherever you go next,\nplease come back alive.\nWe've lost enough.{end_wait}
+10432	message	You're staying?{page_break}I am glad. For once,\nwe need people to stay,\nnot more heroes to lose.{end_wait}

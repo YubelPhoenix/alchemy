@@ -397,13 +397,25 @@ class Run:
                 # "or_battle": the talk ends in a battle; stop pressing once it is running (the fight step takes over).
                 if st.get('or_battle') and reader.snapshot().get('active'): rec['battle_started'] = True; break
                 if not s.dialogue_open(): s.sleep(0.4)
+                # FLAG_MENU_OPEN is set by the field scene manager for a menu,
+                # not an NPC/examine message. A short directional input can
+                # leave the leader facing the wrong way and open the menu.
+                # Opt-in: preserve compatibility with historical scenarios.
+                if st.get('reject_menu') and s.flag(0x106):
+                    rec.update(ok=False, state=s.snap([0x106]), file=s.shot(f'FAIL-{i}'))
+                    s.rep['steps'].append(rec)
+                    raise Fail('field menu opened instead of expected dialogue')
                 if not s.dialogue_open(): break
                 # "pre": a key pressed first each time (RIGHT moves a Yes/No cursor to No and does nothing to plain text).
                 if st.get('pre'): s.s.press(st['pre'], 0.25, hold=0.08)
                 s.s.press('A', st.get('wait', 0.7), hold=st.get('hold', 0.12)); rec['presses'] = n + 1
             else:
                 # The last allowed input may have closed the window.
-                if s.dialogue_open(): raise Fail('dialogue still open after max presses')
+                if s.dialogue_open():
+                    # Preserve the actual last native state, not the pre-loop state.
+                    rec.update(ok=False, state=s.snap(), dialogue_raw=dict(getattr(s, 'dlg_raw', {})), file=s.shot(f'FAIL-{i}'))
+                    s.rep['steps'].append(rec)
+                    raise Fail('dialogue still open after max presses')
         elif kind == 'fight':   # the battle an event just requested: wait for it, fight it with Attack, let the return events run
             from battle_controller import BattleReader, fight as fight_battle
             f = st['fight'] if isinstance(st['fight'], dict) else {}; reader = BattleReader(s.g, s.sym)

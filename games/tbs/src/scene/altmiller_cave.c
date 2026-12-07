@@ -796,6 +796,10 @@ static void AltmillerCave_TurnRock(s32 rock) {
   } else if (state == PUZZLE_LEFT_ROCK_TURNED) {
     if (rock == ACTOR_BLUE_ROCK) {
       Event_PlaySong(SE_CHIME);
+      // Repeat the next-step cue without restarting a correct activation.
+      Event_Start();
+      Message_ShowCentered(MsgWeyardAltmillerFirstRock, 1);
+      Event_End();
     } else if (rock == ACTOR_RED_ROCK) {
       // The lights grow in one by one, each with SE_LIGHT_APPEAR.
       state = PUZZLE_LIGHTS_SHOWN;

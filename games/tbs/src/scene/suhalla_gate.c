@@ -172,6 +172,8 @@ static void SuhallaGate_TalkToAshJenna(void) {
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 5);
   // Only the confirmed Suhalla Ash Jenna formation can own this aftermath.
   if (gFieldWork->encounter == 387) {
+    // Only this encounter may supply the next victory count.
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_DARK_ASH_GATE_PENDING);
     gFieldWork->transition =
         SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
@@ -208,7 +210,8 @@ static void SuhallaGate_AshJennaAftermath(void) {
   // Release the fixed camera now: while it is held, the bottom rows of the
   // map stay scrambled from the battle until it lets go.
   FieldCamera_MoveTo(-1, -1, -1, 0);
-  if (gSaveBlock.sequenceResult != 1) {
+  if (gSaveBlock.entrance != 0 ||
+      GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.sequenceResult != 1) {
     Event_End();
     return;
   }
@@ -1025,13 +1028,14 @@ struct Trigger gSuhallaGateTriggersOther[] = {
     { TRIGGER_TALK, ACTOR_WEST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToWestGuardAfterAttack) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToEastGuard) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaObeyBabiOrders) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED), MSGNO(MsgWeyardGateWarningWestThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaAshamedBeforeIodem) },
     { PSYNERGY_ON_ACTOR(ABILITY_PLY), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_SUHALLA_GATE_ATTACK_SEEN), EVENT(SuhallaGate_PlyAid) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaSeeColossoNextYear) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED), MSGNO(MsgWeyardGateDressingsEastThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_HERB_GIVEN), MSGNO(MsgWeyardGateHerbThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_PLY_AID), MSGNO(MsgWeyardGatePlyThought) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaSurvivedAttack) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, CONDITION_ALWAYS, MSGNO(MsgWeyardGateUnassistedThought) },
     { TRIGGER_TALK, ACTOR_VANISHING_SOLDIER, FLAG_SUHALLA_GATE_SOLDIER_VANISHED, EVENT(SuhallaGate_SoldierVanishes) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), TRIGGER_SUBJECT_OWN_EFFECT | ACTOR_VANISHING_SOLDIER, FLAG_SUHALLA_GATE_SOLDIER_VANISHED, EVENT(SuhallaGate_SoldierVanishes) },
     { TRIGGERS_END },

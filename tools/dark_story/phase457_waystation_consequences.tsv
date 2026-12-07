@@ -1,0 +1,4 @@
+# Pass 457: winter supply choices and two baseline dialogue replacements.
+12697	MsgWeyardNorthroadSupplyPacksMind	I counted the road packs.\nThere is so little left\nfor those who stay.{end_wait}
+12698	MsgWeyardNorthroadSupplyReserveMind	The reserve is safe.\nI still worry about those\nwho leave without it.{end_wait}
+12699	MsgWeyardNorthroadResidentWoodTalk	The wood reached the inn.\nWe can keep the hearth\nalight another night.{end_wait}

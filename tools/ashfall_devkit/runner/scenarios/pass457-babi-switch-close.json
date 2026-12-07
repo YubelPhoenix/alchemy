@@ -1,0 +1,173 @@
+{
+  "name": "Pass457 Truth Door west switch closer after Reveal",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BabiLighthouseStoneDoor",
+    "entrance": 2,
+    "xz": [
+      280,
+      316
+    ],
+    "flags": [
+      "0x8e2",
+      "0x89f"
+    ],
+    "clear": [
+      "0x989",
+      "0xac7",
+      "0x985"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BabiLighthouseStoneDoor",
+        "flags": {
+          "0x989": 0,
+          "0xac7": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "witness-clue"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xac7": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 12,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BabiLighthouseStoneDoor",
+        "flags": {
+          "0x989": 0,
+          "0xac7": 1
+        }
+      }
+    },
+    {
+      "shot": "witness-recorded"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 12
+    },
+    {
+      "walk_to": [
+        296,
+        280
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        280,
+        280
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 1.5
+    },
+    {
+      "shot": "switch-revealed"
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.25
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          280,
+          264,
+          6
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "until": {
+        "flags": {
+          "0x989": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.1,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 140,
+      "wait": 1.0
+    },
+    {
+      "shot": "first-opening-finished"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BabiLighthouseStoneDoor",
+        "flags": {
+          "0x989": 1,
+          "0xac7": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {}
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BabiLighthouseStoneDoor",
+        "flags": {
+          "0xac7": 1
+        }
+      }
+    }
+  ]
+}
