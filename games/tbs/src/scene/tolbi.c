@@ -651,6 +651,12 @@ static void Tolbi_TalkToSarah(void) {
   Tolbi_SarahRouteRelay();
   Tolbi_SarahUpperTrace();
   Tolbi_SarahMogallReports();
+  if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN) &&
+      !GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahShebaRequest);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahShebaPromise);
+    GameFlag_Set(FLAG_WEYARD_SHEBA_REQUEST_SHARED);
+  }
   if (Tolbi_SarahListFollowup()) {
     Event_End();
     return;

@@ -1271,10 +1271,18 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahVenusFallReply);
     SARAH_ISAAC_SAYS(MsgWeyardSarahFelixWitness);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahFelixReply);
+    if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_SHARED))
+      SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahShebaFallPromise);
     GameFlag_Set(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
   }
   if (!returning)
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
+  if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN) &&
+      !GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahShebaRequestLate);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahShebaPromise);
+    GameFlag_Set(FLAG_WEYARD_SHEBA_REQUEST_SHARED);
+  }
   Lalivero_SarahReunionReport();
   if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED)) {

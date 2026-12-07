@@ -44574,12 +44574,7 @@ msgstr ""
 
 msgctxt "MsgBabiPalaceActorHasBeenStayingAsLord"
 msgid "08269"
-msgstr ""
-"{actor_name:7} came from\n"
-"Lalivero, far south\n"
-"of here.{page_break}Babi calls her\n"
-"a guest. But she\n"
-"cannot leave.{end_wait}"
+msgstr "{actor_name:7} came from\nLalivero, far south\nof here.{page_break}Babi calls her a guest.\nBut guards decide when\nshe may leave.{end_wait}"
 
 msgctxt "MsgBabiPalaceActorWasReveredAsAChild"
 msgid "08270"
@@ -47789,10 +47784,7 @@ msgstr ""
 
 msgctxt "MsgBabiPalaceHmphIWishColossoWouldHurry"
 msgid "08779"
-msgstr ""
-"I wish Colosso\n"
-"would end already.\n"
-"I'm tired of waiting.{end_wait}"
+msgstr "I wish Colosso would\nend. They promised me\nI could go home.{end_wait}"
 
 msgctxt "MsgBabiPalaceASmileOnAPrettyGirl"
 msgid "08780"
@@ -70517,3 +70509,51 @@ msgstr "We will count the loads\nbefore they leave and\nagain when they arrive.{
 msgctxt "MsgWeyardAjaCargoCaravanMind"
 msgid "12873"
 msgstr "If someone changes the\nlist, we will have our\nown account to compare.{end_wait}"
+
+msgctxt "MsgWeyardShebaRequestOffer"
+msgid "12874"
+msgstr "If someone out there\nhelps missing people,\ntell them about me.{page_break}But not my name.\nI don't want anyone\npunished for helping.{end_wait}"
+
+msgctxt "MsgWeyardShebaRequestChoice"
+msgid "12875"
+msgstr "Carry her request\nwithout her name?{end_now}"
+
+msgctxt "MsgWeyardShebaRequestAccept"
+msgid "12876"
+msgstr "Thank you. Tell them\nsomeone here wants\nto be heard.{end_wait}"
+
+msgctxt "MsgWeyardShebaRequestDecline"
+msgid "12877"
+msgstr "I understand.\nPlease don't tell the\nguards I asked.{end_wait}"
+
+msgctxt "MsgWeyardShebaRequestRepeat"
+msgid "12878"
+msgstr "Please remember.\nNo names. I don't\nwant anyone hurt.{end_wait}"
+
+msgctxt "MsgWeyardSarahShebaRequest"
+msgid "12879"
+msgstr "A girl held at the\npalace asked for help.\nShe asked for no names.{end_wait}"
+
+msgctxt "MsgWeyardSarahShebaPromise"
+msgid "12880"
+msgstr "Then no names.\nI'll listen to the\npeople who came here.{page_break}No one should have\nto give up their home\nto be heard.{end_wait}"
+
+msgctxt "MsgWeyardSarahShebaRequestLate"
+msgid "12881"
+msgstr "Before Colosso ended,\na girl at the palace\nasked us for help.{page_break}She asked us not to\ngive her name.{end_wait}"
+
+msgctxt "MsgWeyardSarahShebaFallPromise"
+msgid "12882"
+msgstr "I will keep the search\ndiscreet. I have not\nforgotten her request.{end_wait}"
+
+msgctxt "MsgWeyardAshFelixQuestion"
+msgid "12883"
+msgstr "Felix is with Jenna.\nWould you leave him\nthere, too?{end_wait}"
+
+msgctxt "MsgWeyardAshFelixLeverage"
+msgid "12884"
+msgstr "He would see his sister\nif I stood before him.{page_break}Think how easily I\ncould make him hesitate.{end_wait}"
+
+msgctxt "MsgWeyardAshFelixAnswer"
+msgid "12885"
+msgstr "He would see your face.\nThat does not mean\nhe knows you.{end_wait}"

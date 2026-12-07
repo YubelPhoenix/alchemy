@@ -539,6 +539,38 @@ static void BabiPalace_TalkToWarriorWithIndigestion(s32 actorId) {
   Event_End();
 }
 
+// Sheba decides what may be told outside the palace. This is not an escape
+// plan, and never requires the optional Sarah fights or a Mind Read.
+static void BabiPalace_ShebaRequest(s32 opening) {
+  Event_Start();
+  Event_SetMessageId(opening);
+  Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN)) {
+    Event_SetMessageId(MsgWeyardShebaRequestRepeat);
+    Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+  } else {
+    Event_SetMessageId(MsgWeyardShebaRequestOffer);
+    Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+    Event_SetMessageId(MsgWeyardShebaRequestChoice);
+    FieldMessage_ShowAtActor(ACTOR_SHEBA, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      Event_SetMessageId(MsgWeyardShebaRequestAccept);
+      Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+      GameFlag_Set(FLAG_WEYARD_SHEBA_REQUEST_TAKEN);
+    } else {
+      Event_SetMessageId(MsgWeyardShebaRequestDecline);
+      Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+    }
+  }
+  Event_End();
+}
+static void BabiPalace_ShebaEarlyRequest(void) {
+  BabiPalace_ShebaRequest(MsgBabiPalaceBabiIsHoldingMeHostageIn);
+}
+static void BabiPalace_ShebaFinalsRequest(void) {
+  BabiPalace_ShebaRequest(MsgBabiPalaceHmphIWishColossoWouldHurry);
+}
+
 /// Mind Read on Sheba in the palace, while Babi is missing: she cannot escape
 /// to Lalivero alone; the first time, she feels it, ends the Psynergy and
 /// asks about it. "Did you just..."
@@ -2916,7 +2948,7 @@ struct Trigger gBabiPalace_TriggersBabiMissing[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BY_BABIS_BED, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceIGuessLordBabiDidNot) },
     { TRIGGER_TALK, ACTOR_SORRY_FOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorHasBeenStayingAsLord) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_IN_SHEBAS_ROOM, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorWasReveredAsAChild) },
-    { TRIGGER_TALK, ACTOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceBabiIsHoldingMeHostageIn) },
+    { TRIGGER_TALK, ACTOR_SHEBA, CONDITION_ALWAYS, EVENT(BabiPalace_ShebaEarlyRequest) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SORRY_FOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorWasTakenHostageToForce) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN_IN_SHEBAS_ROOM, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorIsNotPermittedToLeave) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SHEBA, CONDITION_ALWAYS, EVENT(BabiPalace_ReadShebasMind) },
@@ -2982,7 +3014,7 @@ struct Trigger gBabiPalace_TriggersFinals[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FINALS_BY_BABIS_BED, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceWhenBabiReturnedHeHeadedOff) },
     { TRIGGER_TALK, ACTOR_FINALS_SORRY_FOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceWhatsGoingOnActorIsLooking) },
     { TRIGGER_TALK, ACTOR_FINALS_OLD_WOMAN_IN_SHEBAS_ROOM, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceTheSoldiersCameToSeeActor) },
-    { TRIGGER_TALK, ACTOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceHmphIWishColossoWouldHurry) },
+    { TRIGGER_TALK, ACTOR_SHEBA, CONDITION_ALWAYS, EVENT(BabiPalace_ShebaFinalsRequest) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FINALS_SORRY_FOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceASmileOnAPrettyGirl) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FINALS_OLD_WOMAN_IN_SHEBAS_ROOM, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorIsAGoodGirlBut) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceIDontHaveTheLeastInterest) },

@@ -1394,6 +1394,16 @@
    "name": "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED",
    "owner": "gpt",
    "state": "registered"
+  },
+  "0xb78": {
+   "name": "FLAG_WEYARD_SHEBA_REQUEST_TAKEN",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb79": {
+   "name": "FLAG_WEYARD_SHEBA_REQUEST_SHARED",
+   "owner": "gpt",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

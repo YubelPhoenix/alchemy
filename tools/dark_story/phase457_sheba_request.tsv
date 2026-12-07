@@ -1,0 +1,13 @@
+# Sheba consent and Felix leverage
+12874	MsgWeyardShebaRequestOffer	If someone out there\nhelps missing people,\ntell them about me.{page_break}But not my name.\nI don't want anyone\npunished for helping.{end_wait}
+12875	MsgWeyardShebaRequestChoice	Carry her request\nwithout her name?{end_now}
+12876	MsgWeyardShebaRequestAccept	Thank you. Tell them\nsomeone here wants\nto be heard.{end_wait}
+12877	MsgWeyardShebaRequestDecline	I understand.\nPlease don't tell the\nguards I asked.{end_wait}
+12878	MsgWeyardShebaRequestRepeat	Please remember.\nNo names. I don't\nwant anyone hurt.{end_wait}
+12879	MsgWeyardSarahShebaRequest	A girl held at the\npalace asked for help.\nShe asked for no names.{end_wait}
+12880	MsgWeyardSarahShebaPromise	Then no names.\nI'll listen to the\npeople who came here.{page_break}No one should have\nto give up their home\nto be heard.{end_wait}
+12881	MsgWeyardSarahShebaRequestLate	Before Colosso ended,\na girl at the palace\nasked us for help.{page_break}She asked us not to\ngive her name.{end_wait}
+12882	MsgWeyardSarahShebaFallPromise	I will keep the search\ndiscreet. I have not\nforgotten her request.{end_wait}
+12883	MsgWeyardAshFelixQuestion	Felix is with Jenna.\nWould you leave him\nthere, too?{end_wait}
+12884	MsgWeyardAshFelixLeverage	He would see his sister\nif I stood before him.{page_break}Think how easily I\ncould make him hesitate.{end_wait}
+12885	MsgWeyardAshFelixAnswer	He would see your face.\nThat does not mean\nhe knows you.{end_wait}

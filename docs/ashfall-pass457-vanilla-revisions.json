@@ -1818,6 +1818,20 @@
       "original": "Welcome to Kalay! You\\nmay enter, so long as you\\ndo not disrupt the peace.{end_wait}",
       "revised": "Welcome to Kalay.\\nThe roads are open,\\nbut not all are safe.{end_wait}",
       "reason": "Kalay guard distinguishes open roads from safe commerce; no accusation or new gate."
+    },
+    {
+      "id": "08269",
+      "context": "MsgBabiPalaceActorHasBeenStayingAsLord",
+      "original": "{actor_name:7} has been staying\\nas Lord Babi's guest\\nfor some time.{page_break}She comes from the\\ntown of Lalivero, on the\\nGondowan continent.{end_wait}",
+      "revised": "{actor_name:7} came from\\nLalivero, far south\\nof here.{page_break}Babi calls her a guest.\\nBut guards decide when\\nshe may leave.{end_wait}",
+      "reason": "Show enforced captivity and contrast with the palace claim of hospitality."
+    },
+    {
+      "id": "08779",
+      "context": "MsgBabiPalaceHmphIWishColossoWouldHurry",
+      "original": "Hmph! I wish Colosso\\nwould hurry up and\\nend!{end_wait}",
+      "revised": "I wish Colosso would\\nend. They promised me\\nI could go home.{end_wait}",
+      "reason": "Sheba wants her freedom rather than the spectacle; preserve release chronology."
     }
   ],
   "additions": [
@@ -2742,6 +2756,66 @@
       "id": "12873",
       "context": "MsgWeyardAjaCargoCaravanMind",
       "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12874",
+      "context": "MsgWeyardShebaRequestOffer",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12875",
+      "context": "MsgWeyardShebaRequestChoice",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12876",
+      "context": "MsgWeyardShebaRequestAccept",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12877",
+      "context": "MsgWeyardShebaRequestDecline",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12878",
+      "context": "MsgWeyardShebaRequestRepeat",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12879",
+      "context": "MsgWeyardSarahShebaRequest",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12880",
+      "context": "MsgWeyardSarahShebaPromise",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12881",
+      "context": "MsgWeyardSarahShebaRequestLate",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12882",
+      "context": "MsgWeyardSarahShebaFallPromise",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12883",
+      "context": "MsgWeyardAshFelixQuestion",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12884",
+      "context": "MsgWeyardAshFelixLeverage",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+    },
+    {
+      "id": "12885",
+      "context": "MsgWeyardAshFelixAnswer",
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
     }
   ],
   "item_slot_allocations": [
