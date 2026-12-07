@@ -1874,6 +1874,13 @@
       "original": "You will need the power\\nof Reveal to cross the\\nevil Lamakan Desert.{end_wait}",
       "revised": "Use Reveal to cross\nLamakan Desert.{page_break}The heat alone cannot\nexplain what lies there.{end_wait}",
       "reason": "Revises existing phase-75 replacement; Hama warns of misleading desert appearances without anticipating Ash Jenna or new knowledge."
+    },
+    {
+      "id": "07451",
+      "context": "MsgKalayHaveTicketsGiveHim",
+      "original": "Bought tickets already?\\nGive them to the sailor at\\nthe plank.{end_wait}",
+      "revised": "Have your tickets ready.\\nThe sailor at the plank\\nmust clear you to board.{end_wait}",
+      "reason": "Dock worker directs player to clearance, consistent with mandatory manifest and earned Altin docket gate."
     }
   ],
   "additions": [
@@ -2963,6 +2970,26 @@
       "id": "12902",
       "context": "MsgWeyardAshCaveDisproof",
       "reason": "Fresh Lamakan survey choice: unverified bait, no knowledge of the captives; extra upper Reveal search on acceptance."
+    },
+    {
+      "id": "12903",
+      "context": "MsgWeyardDockAltinDocketRequired",
+      "reason": "Earned Altin relief docket must be filed with Hammet representative before pre-Colosso boarding; neither proof of Aja culpability nor new Felix knowledge."
+    },
+    {
+      "id": "12904",
+      "context": "MsgWeyardDockAltinDocketReport",
+      "reason": "Earned Altin relief docket must be filed with Hammet representative before pre-Colosso boarding; neither proof of Aja culpability nor new Felix knowledge."
+    },
+    {
+      "id": "12905",
+      "context": "MsgWeyardDockAltinDocketAccepted",
+      "reason": "Earned Altin relief docket must be filed with Hammet representative before pre-Colosso boarding; neither proof of Aja culpability nor new Felix knowledge."
+    },
+    {
+      "id": "12899",
+      "context": "MsgWeyardAltinSupplyKalayReply",
+      "reason": "Revision of original Ashfall line, filing a copy for port verification; not a vanilla replacement."
     }
   ],
   "item_slot_allocations": [

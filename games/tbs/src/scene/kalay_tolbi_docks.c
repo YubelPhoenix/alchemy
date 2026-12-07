@@ -485,6 +485,19 @@ static s32 KalayTolbiDocks_ManifestRequired(void) {
 }
 
 static s32 KalayTolbiDocks_ManifestReady(void) {
+  // Only parties that actually recovered Altin relief owe its docket.
+  // Never reopen an already boarded or completed crossing.
+  if (GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_BOUGHT) &&
+      !GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_HANDED_OVER) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) {
+    Event_SetMessageId(MsgWeyardAltinSupplyKalay);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardDockAltinDocketRequired);
+    Event_ShowMessageAndWait(ACTOR_CHECKING_TICKETS, 0);
+    return 0;
+  }
   if (!KalayTolbiDocks_ManifestRequired()) return 1;
   if (!GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER)) {
     Event_SetMessageId(MsgWeyardDockManifestRequest);
@@ -630,6 +643,14 @@ static void KalayTolbiDocks_TalkToTicketTaker(void) {
         Event_SetMessageId(MsgWeyardDockManifestReport);
         Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
         Event_SetMessageId(MsgWeyardDockManifestAccepted);
+        Event_ShowMessageAndWait(ACTOR_CHECKING_TICKETS, 0);
+      }
+      if (!GameFlag_Get(FLAG_COLOSSO_OVER) &&
+          GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+          GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) {
+        Event_SetMessageId(MsgWeyardDockAltinDocketReport);
+        Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+        Event_SetMessageId(MsgWeyardDockAltinDocketAccepted);
         Event_ShowMessageAndWait(ACTOR_CHECKING_TICKETS, 0);
       }
       Event_SetMessageId(MsgKalayTicketsPlease);

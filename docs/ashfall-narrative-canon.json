@@ -152,7 +152,21 @@
    ],
    "references": [
     "MsgWeyardAltinSupplyKalay",
-    "MsgWeyardAltinSupplyKalayReply"
+    "MsgWeyardAltinSupplyKalayReply",
+    "MsgWeyardDockAltinDocketRequired",
+    "MsgWeyardDockAltinDocketReport",
+    "MsgWeyardDockAltinDocketAccepted"
+   ]
+  },
+  {
+   "id": "altin-supply-filed",
+   "summary": "An earned Altin relief docket has been filed in Kalay; the party retains a copy to reconcile with the ship cargo tally. No proof of the employer or actual future delivery.",
+   "learned": [
+    "FLAG_WEYARD_ALTIN_SUPPLY_FILED"
+   ],
+   "references": [
+    "MsgWeyardDockAltinDocketReport",
+    "MsgWeyardDockAltinDocketAccepted"
    ]
   }
  ],

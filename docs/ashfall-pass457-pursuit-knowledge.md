@@ -21,3 +21,6 @@ Aja directly hired the thieves to seize Altin relief cargo. This is author-level
 
 ## Lamakan unverified lead
 Ash Jenna taunts Isaac with a possibility in the upper cave, not a witnessed location. Fresh survey parties can accept an additional search or refuse. The genuine lower survey and guard remain mandatory; accepting also requires the existing upper trace, which yields an unidentified strap, never proof of Jenna or Felix. The existing optional upper trace and its later earned callbacks remain valid. Legacy completed surveys receive no new obligation.
+
+## Pre-Colosso relief docket clearance
+Only an earned Altin relief victory creates a docket obligation. Isaac presents the route record, files a copy with Hammet's caravan representative in Kalay and brings the retained copy to the docks. The ticket taker checks this alongside the existing manifest and missing-passenger cargo release. Neither the optional Bilibin account, Sarah's investigation, Kegare's relief quest nor Aja's culpability is a prerequisite. Already-boarded and completed crossings, and legacy saves without the new Altin victory, retain the previous route. The tally is an independent record, not proof of Aja's employer identity or a confirmed shipment delivery.

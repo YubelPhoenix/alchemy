@@ -1207,6 +1207,15 @@ static void Kalay_AjaAccount(void) {
 
 static void Kalay_TalkAboutAjaRecords(void) {
   Event_Start();
+  // Independent of the optional signed account and the Bilibin warning.
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) {
+    Event_SetMessageId(MsgWeyardAltinSupplyKalay);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAltinSupplyKalayReply);
+    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+  }
   if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
     Event_SetMessageId(MsgKalayHammetBusinessSkill);
     Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
@@ -1225,15 +1234,6 @@ static void Kalay_TalkAboutAjaRecords(void) {
       Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
     }
     Kalay_AjaAccount();
-  }
-  // Independent of the optional signed account and the Bilibin warning.
-  if (GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
-      !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) {
-    Event_SetMessageId(MsgWeyardAltinSupplyKalay);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-    Event_SetMessageId(MsgWeyardAltinSupplyKalayReply);
-    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
-    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
   }
   Event_End();
 }

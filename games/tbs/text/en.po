@@ -39609,10 +39609,7 @@ msgstr ""
 
 msgctxt "MsgKalayHaveTicketsGiveHim"
 msgid "07451"
-msgstr ""
-"Bought tickets already?\n"
-"Give them to the sailor at\n"
-"the plank.{end_wait}"
+msgstr "Have your tickets ready.\nThe sailor at the plank\nmust clear you to board.{end_wait}"
 
 msgctxt "message"
 msgid "07452"
@@ -70592,7 +70589,7 @@ msgstr "Altin was sent to the\nback of the queue.\nHere is their docket.{end_wai
 
 msgctxt "MsgWeyardAltinSupplyKalayReply"
 msgid "12899"
-msgstr "Route lists again...\nI will keep this with\nour own records.{end_wait}"
+msgstr "Route lists again...\nI will file a copy here.\nKeep yours for the docks.{end_wait}"
 
 msgctxt "MsgWeyardAshCaveBait"
 msgid "12900"
@@ -70605,3 +70602,15 @@ msgstr "Check the upper passage\nbefore leaving the cave?{end_now}"
 msgctxt "MsgWeyardAshCaveDisproof"
 msgid "12902"
 msgstr "A strap, not a sighting.\nNothing here tells us\nwhere Jenna is.{end_wait}"
+
+msgctxt "MsgWeyardDockAltinDocketRequired"
+msgid "12903"
+msgstr "Before you sail, file\nAltin's relief docket\nwith Hammet's man in Kalay.{end_wait}"
+
+msgctxt "MsgWeyardDockAltinDocketReport"
+msgid "12904"
+msgstr "Here is the filed copy.\nAltin lost supplies\nwhen its route changed.{end_wait}"
+
+msgctxt "MsgWeyardDockAltinDocketAccepted"
+msgid "12905"
+msgstr "We will count every crate.\nThe route list cannot\nreplace the cargo tally.{end_wait}"

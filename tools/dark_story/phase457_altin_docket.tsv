@@ -1,0 +1,4 @@
+# Mandatory earned Altin docket before sailing
+12903	MsgWeyardDockAltinDocketRequired	Before you sail, file\nAltin's relief docket\nwith Hammet's man in Kalay.{end_wait}
+12904	MsgWeyardDockAltinDocketReport	Here is the filed copy.\nAltin lost supplies\nwhen its route changed.{end_wait}
+12905	MsgWeyardDockAltinDocketAccepted	We will count every crate.\nThe route list cannot\nreplace the cargo tally.{end_wait}

@@ -62,7 +62,23 @@ for(int left=0;left<2;left++)for(int bought=0;bought<2;bought++)for(int handed=0
  assert(flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]==handed);
  memset(flags,0,sizeof(flags));flags[FLAG_KALAY_COLOSSO_TOUR_LEFT]=left;flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=bought;flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]=handed;
  KalayTolbiDocks_ManifestLedger();assert(!depth&&flags[FLAG_WEYARD_DOCK_MANIFEST_WORKER]==open&&!flags[FLAG_WEYARD_DOCK_MANIFEST_WITNESS]);assert(KalayTolbiDocks_ManifestReady()==!required);assert(flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]==handed);
-}return 0;}'''
+}
+/* Earned relief docket gate is independent of every optional Aja flag. */
+for(int bits=0;bits<256;bits++){
+ memset(flags,0,sizeof(flags));count=depth=0;
+ int left=bits&1, bought=(bits>>1)&1, handed=(bits>>2)&1, over=(bits>>3)&1;
+ int cleared=(bits>>4)&1, filed=(bits>>5)&1, witnessed=(bits>>6)&1, released=(bits>>7)&1;
+ flags[FLAG_KALAY_COLOSSO_TOUR_LEFT]=left; flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=bought;
+ flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]=handed; flags[FLAG_COLOSSO_OVER]=over;
+ flags[FLAG_WEYARD_ALTIN_SUPPLY_CLEARED]=cleared; flags[FLAG_WEYARD_ALTIN_SUPPLY_FILED]=filed;
+ flags[FLAG_WEYARD_DOCK_MANIFEST_WORKER]=1;flags[FLAG_WEYARD_DOCK_MANIFEST_WITNESS]=witnessed;flags[FLAG_WEYARD_DOCK_CARGO_RELEASE]=released;
+ int new_gate=bought&&!handed&&!over&&cleared&&!filed;
+ int old_gate=left&&bought&&!handed&&(!witnessed||!released);
+ assert(!!KalayTolbiDocks_ManifestReady()==!(new_gate||old_gate));
+ if(new_gate)assert(last==MsgWeyardDockAltinDocketRequired);
+ assert(flags[FLAG_WEYARD_ALTIN_SUPPLY_FILED]==filed);
+}
+return 0;}'''
         with tempfile.TemporaryDirectory() as td:
             src=Path(td)/'test.c';exe=Path(td)/'test'
             src.write_text(pre+defs+'\nenum{'+','.join(msgs)+'};\n'+body+tests)
