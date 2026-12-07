@@ -166,11 +166,14 @@ class Engine:
                      '(fetch full history, e.g. actions/checkout fetch-depth: 0)')
             return
         referenced = set(self.by_ctx)
+        raw_ids = set()
         for u in self.model.units.values():
             for f in u.functions.values():
                 referenced |= {m for m, *_ in f.direct_messages}
-        raw = ' '.join(p.read_text(errors='replace') for p in (self.root / 'games/tbs/src').rglob('*.[ch]'))
+        raw = ' '.join(p.read_text(errors='replace') for p in (self.root / 'games/tbs/src').rglob('*') if p.suffix in ('.c', '.h', '.inc', '.s'))
         named = set(re.findall(r'\bMsg[A-Z]\w+', raw))
+        named |= {self.cat.by_id[int(n)] for n in re.findall(r'Event_SetMessageId\(\s*(\d+)\s*\)', raw)
+                  if int(n) in self.cat.by_id}
         for ctx, (mid, text) in self.cat.entries.items():
             if not self.cat.is_new(ctx) or ctx in referenced or ctx in named:
                 continue

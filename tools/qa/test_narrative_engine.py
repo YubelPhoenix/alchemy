@@ -350,3 +350,44 @@ static void Test_SarahUnearned(void) {
     assert 'NCE-unearned-MsgTestRecall-Test_SarahUnearned' in ids(eng)
     assert any(ctx == 'MsgTestRecall' and d.func == 'Test_SarahEarned' and d.speaker == 'ACTOR_PARTY_LEADER' for ctx,d,_,_ in eng.shown)
     assert any(ctx == 'MsgTestRecallNext' and d.func == 'Test_SarahEarned' and d.speaker == 'ACTOR_DOUBLE' for ctx,d,_,_ in eng.shown)
+
+
+# --- reader regressions found during the Pass 457 audit (2026-12-07) ----------------------------------------------
+NUMERIC = SCENE.replace('''static void Test_NameTooEarly(void) {''', '''// Alderwatch shows lines by raw message number.
+static void Test_NumericId(void) {
+  Event_SetMessageId(20001);
+  Event_ShowMessageAndWait(ACTOR_ELDER, 0);
+}
+
+// Laurel at Tret: a branch that shows its line and returns must not leak its cursor into the shared tail.
+static void Test_ReturningBranch(void) {
+  if (GameFlag_Get(FLAG_TEST_MET)) {
+    Event_SetMessageId(MsgTestMeet);
+    Event_ShowMessageAndWait(ACTOR_ELDER, 0);
+    Event_End();
+    return;
+  } else {
+    Event_SetMessageId(MsgTestKegare);
+  }
+  Event_ShowMessageAndWait(ACTOR_ELDER, 0);
+}
+
+static void Test_NameTooEarly(void) {''').replace('''  { -1 }
+};
+''', '''  { TRIGGER_STEP, 5, CONDITION_ALWAYS, EVENT(Test_NumericId) },
+  { TRIGGER_STEP, 6, CONDITION_ALWAYS, EVENT(Test_ReturningBranch) },
+  { -1 }
+};
+''', 1)
+
+
+def test_numeric_message_ids_are_resolved(tmp_path):
+    eng = make(tmp_path, scene=NUMERIC)
+    got = {ctx for ctx, d, _, _ in eng.shown if d.func == 'Test_NumericId'}
+    assert got == {'MsgTestRecall'}
+
+
+def test_returning_branch_does_not_leak_its_cursor(tmp_path):
+    eng = make(tmp_path, scene=NUMERIC)
+    got = {ctx for ctx, d, _, _ in eng.shown if d.func == 'Test_ReturningBranch'}
+    assert got == {'MsgTestMeet', 'MsgTestKegare'}       # never MsgTestRecall (MsgTestMeet + 1)

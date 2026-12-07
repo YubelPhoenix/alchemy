@@ -44,6 +44,8 @@ class Catalogue:
 
     def resolve(self, symbol, offset=0):
         """Context of the line `offset` after `symbol`, or None when it is outside the catalogue."""
+        if symbol.startswith('#'):
+            return self.by_id.get(int(symbol[1:]) + offset)
         if symbol not in self.entries:
             return None
         return self.by_id.get(self.entries[symbol][0] + offset)

@@ -834,6 +834,8 @@ class Unit:
                 out.append((b[0], 0, AND(reach, NOT(cond))))
             return out
         msgs = [x for x in s if x.startswith('Msg') and x[3:4].isupper()]
+        if not msgs and len(s) == 1 and s[0].isdigit():
+            return [('#' + s[0], 0, reach)]          # a raw message number (resolved by the catalogue)
         if not msgs:
             return []
         off = 0
@@ -872,7 +874,8 @@ class _State:
     def merge(self, a, b):
         self.reach = OR(a.reach, b.reach)
         alts = {}
-        for s, o, c in a.cursor + b.cursor:
+        # A branch that returned (or broke out) contributes no message position to what follows.
+        for s, o, c in (a.cursor if a.reach else []) + (b.cursor if b.reach else []):
             alts[(s, o)] = OR(alts.get((s, o), FALSE), c)
         self.cursor = [(s, o, c) for (s, o), c in alts.items()][:8]
 
