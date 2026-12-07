@@ -1678,6 +1678,34 @@
       "original": "Ya! The tree fell!{end_wait}",
       "revised": "He did it from the line!{end_wait}",
       "reason": "Witness acknowledges the successful controlled trial and its established rule."
+    },
+    {
+      "id": "08997",
+      "context": "message",
+      "original": "I crossed the sea in a\\nLemurian ship. I am hoping\\nyou can sail it...{end_wait}",
+      "revised": "I escaped in a Lemurian\nship. Now I need you\nto sail it.{end_wait}",
+      "reason": "Babi explicitly recruits the Adepts for the vessel in which he escaped; no promise of ownership or new sailing capability."
+    },
+    {
+      "id": "08998",
+      "context": "message",
+      "original": "But why us, when you\\nhave so many powerful\\nsoldiers at your disposal?{end_wait}",
+      "revised": "Why send us into this?\nYou have soldiers\nof your own.{end_wait}",
+      "reason": "Preserve Ivan’s challenge to Babi’s use of the party, strengthening agency before the maritime request."
+    },
+    {
+      "id": "08999",
+      "context": "message",
+      "original": "None of them have the\\nability to use Psynergy.{end_wait}",
+      "revised": "My soldiers cannot use\nPsynergy.{end_wait}",
+      "reason": "Keep Babi’s explanation that his soldiers cannot fulfill the requirement."
+    },
+    {
+      "id": "09000",
+      "context": "message",
+      "original": "One must have Psynergy\\nto sail this ship!{end_wait}",
+      "revised": "Without Psynergy, that\nship cannot be sailed.{end_wait}",
+      "reason": "Preserve the necessary Lemurian ship Psynergy restriction; not a new mechanic."
     }
   ],
   "additions": [
@@ -2232,6 +2260,176 @@
       "id": "12799",
       "context": "MsgWeyardAshCrewStoneTalk",
       "reason": "Other lighthouse workers react only after warning was delivered."
+    },
+    {
+      "id": "12800",
+      "context": "MsgWeyardBlackmereTheftBump",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12801",
+      "context": "MsgWeyardBlackmereTheftGaret",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12802",
+      "context": "MsgWeyardBlackmereTheftNotice",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12803",
+      "context": "MsgWeyardBlackmereTheftFifty",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12804",
+      "context": "MsgWeyardBlackmereTheftShort",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12805",
+      "context": "MsgWeyardBlackmereTheftEmpty",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12806",
+      "context": "MsgWeyardBlackmereTheftWitness",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12807",
+      "context": "MsgWeyardBlackmereTheftSlip",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12808",
+      "context": "MsgWeyardBlackmereTheftSlipAfter",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12809",
+      "context": "MsgWeyardBlackmereTheftAuntEvidence",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12810",
+      "context": "MsgWeyardBlackmereTheftMind",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12811",
+      "context": "MsgWeyardBlackmereTheftDeny",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12812",
+      "context": "MsgWeyardBlackmereTheftConfess",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12813",
+      "context": "MsgWeyardBlackmereTheftPurse",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12814",
+      "context": "MsgWeyardBlackmereTheftNoPurse",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12815",
+      "context": "MsgWeyardBlackmereTheftChoice",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12816",
+      "context": "MsgWeyardBlackmereTheftZeroChoice",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12817",
+      "context": "MsgWeyardBlackmereTheftCap",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12818",
+      "context": "MsgWeyardBlackmereTheftReclaim",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12819",
+      "context": "MsgWeyardBlackmereTheftZeroReclaim",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12820",
+      "context": "MsgWeyardBlackmereTheftMercy",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12821",
+      "context": "MsgWeyardBlackmereTheftZeroMercy",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12822",
+      "context": "MsgWeyardBlackmereTheftReclaimRepeat",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12823",
+      "context": "MsgWeyardBlackmereTheftReclaimAfter",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12824",
+      "context": "MsgWeyardBlackmereTheftMercyRepeat",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12825",
+      "context": "MsgWeyardBlackmereTheftMercyAfter",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12826",
+      "context": "MsgWeyardBlackmereTheftZeroRepeat",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12827",
+      "context": "MsgWeyardBlackmereTheftAuntReclaim",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12828",
+      "context": "MsgWeyardBlackmereTheftAuntReclaimAfter",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12829",
+      "context": "MsgWeyardBlackmereTheftAuntMercy",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12830",
+      "context": "MsgWeyardBlackmereTheftAuntMercyAfter",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12831",
+      "context": "MsgWeyardBlackmereTheftAuntZero",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12832",
+      "context": "MsgWeyardBlackmereTheftMindReclaim",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12833",
+      "context": "MsgWeyardBlackmereTheftMindMercy",
+      "reason": "Blackmere first-visit theft, investigation and persistent outcome."
     }
   ],
   "item_slot_allocations": [

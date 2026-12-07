@@ -49247,29 +49247,19 @@ msgstr ""
 
 msgctxt "message"
 msgid "08997"
-msgstr ""
-"I crossed the sea in a\n"
-"Lemurian ship. I am hoping\n"
-"you can sail it...{end_wait}"
+msgstr "I escaped in a Lemurian\nship. Now I need you\nto sail it.{end_wait}"
 
 msgctxt "message"
 msgid "08998"
-msgstr ""
-"But why us, when you\n"
-"have so many powerful\n"
-"soldiers at your disposal?{end_wait}"
+msgstr "Why send us into this?\nYou have soldiers\nof your own.{end_wait}"
 
 msgctxt "message"
 msgid "08999"
-msgstr ""
-"None of them have the\n"
-"ability to use Psynergy.{end_wait}"
+msgstr "My soldiers cannot use\nPsynergy.{end_wait}"
 
 msgctxt "message"
 msgid "09000"
-msgstr ""
-"One must have Psynergy\n"
-"to sail this ship!{end_wait}"
+msgstr "Without Psynergy, that\nship cannot be sailed.{end_wait}"
 
 msgctxt "message"
 msgid "09001"
@@ -70265,3 +70255,139 @@ msgstr "If you hear a message\nfor one of us, bring it\nto the whole crew.{end_w
 msgctxt "MsgWeyardAshCrewStoneTalk"
 msgid "12799"
 msgstr "We can finish the work\nwithout sending a man\nup the road alone.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftBump"
+msgid "12800"
+msgstr "Sorry! Out of the way!{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftGaret"
+msgid "12801"
+msgstr "Hey! He reached into\nyour purse! Check it!{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftNotice"
+msgid "12802"
+msgstr "The stranger reached\nfor the party's purse.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftFifty"
+msgid "12803"
+msgstr "50 coins are missing.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftShort"
+msgid "12804"
+msgstr "Every coin is gone.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftEmpty"
+msgid "12805"
+msgstr "The purse was empty.\nNothing was taken.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftWitness"
+msgid "12806"
+msgstr "That boy? He ran west,\ntoward the house by\nthe southern wall.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftSlip"
+msgid "12807"
+msgstr "A discarded ration slip.\nThree mouths. No issue.\nThe date is yesterday.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftSlipAfter"
+msgid "12808"
+msgstr "An old ration slip.\nThree mouths. No issue.\nDated before the audit.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftAuntEvidence"
+msgid "12809"
+msgstr "My sister's eldest boy\nhas been trying to\nfeed the little ones.{page_break}They have gone hungry.\nHe will not tell me\nwhere he went today.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftMind"
+msgid "12810"
+msgstr "I could not bear to\nwatch them cry again.\nI should give it back.{page_break}I have never stolen\nbefore. What have I\nbecome?{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftDeny"
+msgid "12811"
+msgstr "Please leave us alone.\nWe have nothing here\nworth taking.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftConfess"
+msgid "12812"
+msgstr "It was me. The little\nones had nothing to\neat last night.{page_break}The ration slip came\nback empty. I thought\nI had no other way.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftPurse"
+msgid "12813"
+msgstr "I have not spent it.\nHere. It is all here.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftNoPurse"
+msgid "12814"
+msgstr "Your purse was empty.\nI had no right to try.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftChoice"
+msgid "12815"
+msgstr "Do you want your\ncoins back?{end_now}"
+
+msgctxt "MsgWeyardBlackmereTheftZeroChoice"
+msgid "12816"
+msgstr "Will you demand that\nI answer for it?{end_now}"
+
+msgctxt "MsgWeyardBlackmereTheftCap"
+msgid "12817"
+msgstr "Your purse is too full.\nI will hold it here\nuntil you can take it.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftReclaim"
+msgid "12818"
+msgstr "Take it. I will ask\nat the yard for work.\nThey must eat somehow.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftZeroReclaim"
+msgid "12819"
+msgstr "I will admit what I\ndid to my aunt. I will\nask for work.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftMercy"
+msgid "12820"
+msgstr "You would let us eat?\nI will spend it only\non food. I swear it.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftZeroMercy"
+msgid "12821"
+msgstr "Thank you. I will ask\nfor help instead of\nstealing again.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftReclaimRepeat"
+msgid "12822"
+msgstr "I asked for work at\nthe yard. We still wait\nfor our share of food.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftReclaimAfter"
+msgid "12823"
+msgstr "The corrected tally\nfinally got us a share.\nI work at the yard now.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftMercyRepeat"
+msgid "12824"
+msgstr "I put it toward food.\nIt will not last long.\nWe need our rations.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftMercyAfter"
+msgid "12825"
+msgstr "We have our share now.\nI help carry rations\nfor the other families.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftZeroRepeat"
+msgid "12826"
+msgstr "I asked the porter for\nhelp. We are still here.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftAuntReclaim"
+msgid "12827"
+msgstr "He returned what was\nyours. We will have to\nask the yard for help.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftAuntReclaimAfter"
+msgid "12828"
+msgstr "They corrected the\ncount. He earns his\nfood at the yard now.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftAuntMercy"
+msgid "12829"
+msgstr "He put it toward food.\nHe told me what he\ndid. We owe you much.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftAuntMercyAfter"
+msgid "12830"
+msgstr "Your coins helped us\nuntil the tally was\nput right. Thank you.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftAuntZero"
+msgid "12831"
+msgstr "He told me what he\ntried to do. I am glad\nhe came back to us.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftMindReclaim"
+msgid "12832"
+msgstr "It was their money.\nI must find a way to\nfeed my family fairly.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereTheftMindMercy"
+msgid "12833"
+msgstr "I must not mistake\nkindness for permission\nto do it again.{end_wait}"

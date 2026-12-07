@@ -20,6 +20,8 @@
 #include "item_ids.h"
 #include "heart_campaign.h"
 #include "resource_ids.h"
+#include "game/character_ids.h"
+#include "blackmere_theft.h"
 #define GAOL_IS(n) (gSaveBlock.sceneId == (s32)&SceneId_##n)
 struct GaolStrip { s32 x,y,width,dx,dy; };
 #include "gaol_strips.inc"
@@ -92,6 +94,43 @@ static const struct Trigger wardTriggers[]={
 static void BlackmereSay(s32 actor,s32 msg) {
  Event_SetMessageId(msg); Event_ShowMessageAndWait(actor,0);
 }
+/* First world entrance only. All movement uses the native actor event API.
+ * The amount is stored in its own save-backed flag byte, never inferred
+ * from the purse after the party has bought or sold anything. */
+#define BLACKMERE_THIEF (ACTOR_FIRST_PLACED+5)
+#define BLACKMERE_HOME_THIEF (ACTOR_FIRST_PLACED+1)
+static s32 BlackmereTheftResolved(void) {
+ return GameFlag_Get(FLAG_BLACKMERE_THEFT_RECLAIMED) || GameFlag_Get(FLAG_BLACKMERE_THEFT_MERCY);
+}
+static void BlackmereTheftArrival(void) {
+ s32 amount;
+ if (GameFlag_Get(FLAG_BLACKMERE_THEFT_SEEN) ||
+     gSaveBlock.entrance!=1 || GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+   if (Actor_GetById(BLACKMERE_THIEF)) Actor_ReleaseById(BLACKMERE_THIEF);
+   return;
+ }
+ if (!Actor_GetById(BLACKMERE_THIEF) || !Actor_GetById(gSaveBlock.leaderActorId)) return;
+ Event_Start();
+ MapGrid_CenterOnFollowedPoint(); WaitFrames(1);
+ Event_StartScreenTransition(); Event_WaitTransitionFrames();
+ Actor_SetSpeed(BLACKMERE_THIEF,0x20000,0x10000);
+ Actor_WalkToAndWait(BLACKMERE_THIEF,232,352);
+ Actor_ShowEmote(gSaveBlock.leaderActorId,EMOTE_IN_FRONT|EMOTE_WINCE,12);
+ amount=BlackmereTheftAmount(gSaveBlock.coins);
+ Party_AdjustCoins(-amount);
+ GameFlag_SetByte(FLAG_BLACKMERE_THEFT_AMOUNT,amount);
+ GameFlag_Set(FLAG_BLACKMERE_THEFT_SEEN);
+ BlackmereSay(BLACKMERE_THIEF,MsgWeyardBlackmereTheftBump);
+ Actor_WalkToAndWait(BLACKMERE_THIEF,216,352);
+ Actor_WalkToAndWait(BLACKMERE_THIEF,216,360);
+ Actor_WalkToAndWait(BLACKMERE_THIEF,88,360);
+ Actor_WalkToAndWait(BLACKMERE_THIEF,88,344);
+ Actor_ReleaseById(BLACKMERE_THIEF);
+ if (GameFlag_Get(FLAG_IN_PARTY(GARET))) BlackmereSay(ACTOR_GARET,MsgWeyardBlackmereTheftGaret);
+ else FieldMessage_Show(MsgWeyardBlackmereTheftNotice,1);
+ FieldMessage_Show(amount==50?MsgWeyardBlackmereTheftFifty:amount?MsgWeyardBlackmereTheftShort:MsgWeyardBlackmereTheftEmpty,1);
+ Event_End();
+}
 /* Both independent accounts are needed. Never promise food or reveal the
  * family's identity. Declining leaves the choice available; no reward yet. */
 static void BlackmereWitness(void) {
@@ -131,6 +170,10 @@ static void BlackmereNotice(void) {
  BlackmereSay(ACTOR_FIRST_PLACED+1,GameFlag_Get(FLAG_BLACKMERE_ACCOUNT_RECORDED)
    ? MsgWeyardBlackmereAccountFamily : MsgWeyardBlackmereNotice);
  GameFlag_Set(FLAG_BLACKMERE_NOTICE_READ);
+ if (GameFlag_Get(FLAG_BLACKMERE_THEFT_SEEN) && !BlackmereTheftResolved()) {
+   BlackmereSay(ACTOR_FIRST_PLACED+1,MsgWeyardBlackmereTheftWitness);
+   GameFlag_Set(FLAG_BLACKMERE_THEFT_WITNESS);
+ }
  Event_End();
 }
 static const struct SceneEntrance blackmereEntrances[]={{1,CONDITION_ALWAYS,232,0,360,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,184,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,88,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,392,0,120,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,88,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,392,0,344,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
@@ -143,6 +186,7 @@ static const struct ActorTemplate blackmereActors[]={
  {SPRITE_MAN_IN_GREEN_SHIRT,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(216),0,PIXELS(72),FACING_EAST,TALK_FACING_PARTY,0},
  {SPRITE_OLD_WOMAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(264),0,PIXELS(88),FACING_WEST,TALK_FACING_PARTY,0},
  {SPRITE_WOMAN_WITH_ORANGE_PONYTAIL,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(376),0,PIXELS(168),FACING_SOUTH,TALK_FACING_PARTY,0},
+ {SPRITE_YOUNG_MAN_WITH_BLUE_HAIR,FLAG_BLACKMERE_THEFT_SEEN,MOVEMENT_TYPE_STAND,PIXELS(232),0,PIXELS(312),FACING_SOUTH,TALK_FACING_KEEP,0},
  {SCENE_TABLE_END}};
 /* Receipts are volunteered only after the anonymous archive report. Mind Read
  * remains private and cannot substitute for either physical tally. */
@@ -556,15 +600,85 @@ static const struct Trigger clerkhomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAY
 /* BlackmereFamilyHome: independent residential scene; exit returns to its own doorstep. */
 static const struct SceneEntrance familyhomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 familyhomeExits[]={SCENE_EXITS(BlackmereFamilyHome),SCENE_EXIT(1,Blackmere,5),SCENE_EXITS_END};
-static const struct ActorTemplate familyhomeActors[]={{SPRITE_WOMAN_IN_GREEN_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
+static const struct ActorTemplate familyhomeActors[]={
+ {SPRITE_WOMAN_IN_GREEN_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},
+ {SPRITE_YOUNG_MAN_WITH_BLUE_HAIR,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN),MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},
+ {SCENE_TABLE_END}};
+static void BlackmereTheftSlip(void) {
+ Event_Start();
+ FieldMessage_Show(GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED)?MsgWeyardBlackmereTheftSlipAfter:MsgWeyardBlackmereTheftSlip,1);
+ GameFlag_Set(FLAG_BLACKMERE_THEFT_SLIP);
+ Event_End();
+}
+/* The aunt's normal anonymous-report reactions remain in their original
+ * precedence. Her testimony provides a non-Psynergy route if Ivan is absent
+ * or cannot cast; Mind Read still gives the young man's private motive. */
+static void BlackmereFamilyTalk(void) {
+ s32 msg=MsgWeyardBlackmereFamilyHomeTalk;
+ Event_Start();
+ if (GameFlag_Get(FLAG_MOURNHOLLOW_JOINT_REVIEW)) msg=MsgWeyardMournhollowJointFamily;
+ else if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_SHARED)) msg=MsgWeyardBlackmereFamilyMarksTalk;
+ else if (GameFlag_Get(FLAG_GAOL_REPORT_SHARED)) msg=MsgWeyardBlackmereFamilyReportTalk;
+ BlackmereSay(ACTOR_FIRST_PLACED,msg);
+ if (GameFlag_Get(FLAG_BLACKMERE_THEFT_SEEN)) {
+   s32 amount=GameFlag_GetByte(FLAG_BLACKMERE_THEFT_AMOUNT);
+   if (GameFlag_Get(FLAG_BLACKMERE_THEFT_RECLAIMED))
+     BlackmereSay(ACTOR_FIRST_PLACED,GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED)?MsgWeyardBlackmereTheftAuntReclaimAfter:MsgWeyardBlackmereTheftAuntReclaim);
+   else if (GameFlag_Get(FLAG_BLACKMERE_THEFT_MERCY))
+     BlackmereSay(ACTOR_FIRST_PLACED,!amount?MsgWeyardBlackmereTheftAuntZero:GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED)?MsgWeyardBlackmereTheftAuntMercyAfter:MsgWeyardBlackmereTheftAuntMercy);
+   else if (GameFlag_Get(FLAG_BLACKMERE_THEFT_SLIP)) {
+     BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereTheftAuntEvidence);
+     GameFlag_Set(FLAG_BLACKMERE_THEFT_CORROBORATED);
+   }
+ }
+ Event_End();
+}
+static void BlackmereTheftThought(void) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_THEFT_RECLAIMED)) BlackmereSay(BLACKMERE_HOME_THIEF,MsgWeyardBlackmereTheftMindReclaim);
+ else if (GameFlag_Get(FLAG_BLACKMERE_THEFT_MERCY)) BlackmereSay(BLACKMERE_HOME_THIEF,MsgWeyardBlackmereTheftMindMercy);
+ else {
+   BlackmereSay(BLACKMERE_HOME_THIEF,MsgWeyardBlackmereTheftMind);
+   GameFlag_Set(FLAG_BLACKMERE_THEFT_CORROBORATED);
+ }
+ Event_End();
+}
+static void BlackmereTheftTalk(void) {
+ s32 amount=GameFlag_GetByte(FLAG_BLACKMERE_THEFT_AMOUNT);
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_THEFT_RECLAIMED))
+   BlackmereSay(BLACKMERE_HOME_THIEF,GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED)?MsgWeyardBlackmereTheftReclaimAfter:MsgWeyardBlackmereTheftReclaimRepeat);
+ else if (GameFlag_Get(FLAG_BLACKMERE_THEFT_MERCY))
+   BlackmereSay(BLACKMERE_HOME_THIEF,!amount?MsgWeyardBlackmereTheftZeroRepeat:GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED)?MsgWeyardBlackmereTheftMercyAfter:MsgWeyardBlackmereTheftMercyRepeat);
+ else if (!GameFlag_Get(FLAG_BLACKMERE_THEFT_WITNESS) || !GameFlag_Get(FLAG_BLACKMERE_THEFT_SLIP) || !GameFlag_Get(FLAG_BLACKMERE_THEFT_CORROBORATED))
+   BlackmereSay(BLACKMERE_HOME_THIEF,MsgWeyardBlackmereTheftDeny);
+ else {
+   BlackmereSay(BLACKMERE_HOME_THIEF,MsgWeyardBlackmereTheftConfess);
+   BlackmereSay(BLACKMERE_HOME_THIEF,amount?MsgWeyardBlackmereTheftPurse:MsgWeyardBlackmereTheftNoPurse);
+   Event_SetMessageId(amount?MsgWeyardBlackmereTheftChoice:MsgWeyardBlackmereTheftZeroChoice);
+   Event_OpenMessage(BLACKMERE_HOME_THIEF,0);
+   if (Event_AskYesNoWithActorAnimation(gSaveBlock.leaderActorId,0)==0) {
+     if (!BlackmereTheftCanRefund(gSaveBlock.coins,amount)) BlackmereSay(BLACKMERE_HOME_THIEF,MsgWeyardBlackmereTheftCap);
+     else {
+       Party_AdjustCoins(amount);
+       GameFlag_Set(FLAG_BLACKMERE_THEFT_RECLAIMED);
+       BlackmereSay(BLACKMERE_HOME_THIEF,amount?MsgWeyardBlackmereTheftReclaim:MsgWeyardBlackmereTheftZeroReclaim);
+     }
+   } else {
+     GameFlag_Set(FLAG_BLACKMERE_THEFT_MERCY);
+     BlackmereSay(BLACKMERE_HOME_THIEF,amount?MsgWeyardBlackmereTheftMercy:MsgWeyardBlackmereTheftZeroMercy);
+   }
+ }
+ Event_End();
+}
 /* The family hears only the anonymous findings actually shared with Blackmere.
  * Their own relatives are not identified as any of the unclaimed burials. */
 static const struct Trigger familyhomeTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
- {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_JOINT_REVIEW),MSGNO(MsgWeyardMournhollowJointFamily)},
- {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_OSSUARY_IMPRESSIONS_SHARED),MSGNO(MsgWeyardBlackmereFamilyMarksTalk)},
- {TRIGGER_TALK,ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereFamilyReportTalk)},
- {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyHomeTalk)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(BlackmereFamilyTalk)},
+ {TRIGGER_TALK,BLACKMERE_HOME_THIEF,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN),EVENT(BlackmereTheftTalk)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_HOME_THIEF,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN),EVENT(BlackmereTheftThought)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),50,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN),EVENT(BlackmereTheftSlip)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_JOINT_REVIEW),MSGNO(MsgWeyardMournhollowJointFamilyMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_OSSUARY_IMPRESSIONS_SHARED),MSGNO(MsgWeyardBlackmereFamilyMarksMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereFamilyReportMind)},
@@ -1050,6 +1164,7 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(AqueductGallery)){if(GameFlag_Get(FLAG_AQUEDUCT_WEST))Apply(sAqueductWest);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET))Apply(sAqueductOutlet);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET)&&GameFlag_Get(FLAG_AQUEDUCT_EAST))Apply(sAqueductEast);}
  if(GAOL_IS(AqueductRegulator)&&GameFlag_Get(FLAG_AQUEDUCT_DRAINED))Apply(sAqueductRegulator);
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+ if(GAOL_IS(Blackmere))BlackmereTheftArrival();
  if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();
  if(GAOL_IS(GaolArchive)&&GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);
  if(GAOL_IS(GaolIntake)&&GameFlag_Get(FLAG_GAOL_INTAKE_OPEN))Apply(sIntakeOpen);

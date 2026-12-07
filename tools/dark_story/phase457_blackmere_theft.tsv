@@ -1,0 +1,39 @@
+# First-visit Blackmere theft; original dialogue additions.
+12800	MsgWeyardBlackmereTheftBump	Sorry! Out of the way!{end_wait}
+12801	MsgWeyardBlackmereTheftGaret	Hey! He reached into\nyour purse! Check it!{end_wait}
+12802	MsgWeyardBlackmereTheftNotice	The stranger reached\nfor the party's purse.{end_wait}
+12803	MsgWeyardBlackmereTheftFifty	50 coins are missing.{end_wait}
+12804	MsgWeyardBlackmereTheftShort	Every coin is gone.{end_wait}
+12805	MsgWeyardBlackmereTheftEmpty	The purse was empty.\nNothing was taken.{end_wait}
+12806	MsgWeyardBlackmereTheftWitness	That boy? He ran west,\ntoward the house by\nthe southern wall.{end_wait}
+12807	MsgWeyardBlackmereTheftSlip	A discarded ration slip.\nThree mouths. No issue.\nThe date is yesterday.{end_wait}
+12808	MsgWeyardBlackmereTheftSlipAfter	An old ration slip.\nThree mouths. No issue.\nDated before the audit.{end_wait}
+12809	MsgWeyardBlackmereTheftAuntEvidence	My sister's eldest boy\nhas been trying to\nfeed the little ones.{page_break}They have gone hungry.\nHe will not tell me\nwhere he went today.{end_wait}
+12810	MsgWeyardBlackmereTheftMind	I could not bear to\nwatch them cry again.\nI should give it back.{page_break}I have never stolen\nbefore. What have I\nbecome?{end_wait}
+12811	MsgWeyardBlackmereTheftDeny	Please leave us alone.\nWe have nothing here\nworth taking.{end_wait}
+12812	MsgWeyardBlackmereTheftConfess	It was me. The little\nones had nothing to\neat last night.{page_break}The ration slip came\nback empty. I thought\nI had no other way.{end_wait}
+12813	MsgWeyardBlackmereTheftPurse	I have not spent it.\nHere. It is all here.{end_wait}
+12814	MsgWeyardBlackmereTheftNoPurse	Your purse was empty.\nI had no right to try.{end_wait}
+12815	MsgWeyardBlackmereTheftChoice	Do you want your\ncoins back?{end_now}
+12816	MsgWeyardBlackmereTheftZeroChoice	Will you demand that\nI answer for it?{end_now}
+12817	MsgWeyardBlackmereTheftCap	Your purse is too full.\nI will hold it here\nuntil you can take it.{end_wait}
+12818	MsgWeyardBlackmereTheftReclaim	Take it. I will ask\nat the yard for work.\nThey must eat somehow.{end_wait}
+12819	MsgWeyardBlackmereTheftZeroReclaim	I will admit what I\ndid to my aunt. I will\nask for work.{end_wait}
+12820	MsgWeyardBlackmereTheftMercy	You would let us eat?\nI will spend it only\non food. I swear it.{end_wait}
+12821	MsgWeyardBlackmereTheftZeroMercy	Thank you. I will ask\nfor help instead of\nstealing again.{end_wait}
+12822	MsgWeyardBlackmereTheftReclaimRepeat	I asked for work at\nthe yard. We still wait\nfor our share of food.{end_wait}
+12823	MsgWeyardBlackmereTheftReclaimAfter	The corrected tally\nfinally got us a share.\nI work at the yard now.{end_wait}
+12824	MsgWeyardBlackmereTheftMercyRepeat	I put it toward food.\nIt will not last long.\nWe need our rations.{end_wait}
+12825	MsgWeyardBlackmereTheftMercyAfter	We have our share now.\nI help carry rations\nfor the other families.{end_wait}
+12826	MsgWeyardBlackmereTheftZeroRepeat	I asked the porter for\nhelp. We are still here.{end_wait}
+12827	MsgWeyardBlackmereTheftAuntReclaim	He returned what was\nyours. We will have to\nask the yard for help.{end_wait}
+12828	MsgWeyardBlackmereTheftAuntReclaimAfter	They corrected the\ncount. He earns his\nfood at the yard now.{end_wait}
+12829	MsgWeyardBlackmereTheftAuntMercy	He put it toward food.\nHe told me what he\ndid. We owe you much.{end_wait}
+12830	MsgWeyardBlackmereTheftAuntMercyAfter	Your coins helped us\nuntil the tally was\nput right. Thank you.{end_wait}
+12831	MsgWeyardBlackmereTheftAuntZero	He told me what he\ntried to do. I am glad\nhe came back to us.{end_wait}
+12832	MsgWeyardBlackmereTheftMindReclaim	It was their money.\nI must find a way to\nfeed my family fairly.{end_wait}
+12833	MsgWeyardBlackmereTheftMindMercy	I must not mistake\nkindness for permission\nto do it again.{end_wait}
+08997	message	I escaped in a Lemurian\nship. Now I need you\nto sail it.{end_wait}
+08998	message	Why send us into this?\nYou have soldiers\nof your own.{end_wait}
+08999	message	My soldiers cannot use\nPsynergy.{end_wait}
+09000	message	Without Psynergy, that\nship cannot be sailed.{end_wait}
