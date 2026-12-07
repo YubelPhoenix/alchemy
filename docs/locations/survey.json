@@ -154,8 +154,14 @@
     {
       "test": "Pass457 final Kalay-docket ROM sanctuary chest collection and duplicate prevention",
       "kind": "diagnostic",
-      "status": "partial",
-      "evidence": "736–737; native save interrupted"
+      "status": "passed",
+      "evidence": "736–737; collection and repeat assertions observed; initial repeat failed facing; save interrupted and tracked separately"
+    },
+    {
+      "test": "Pass457 final Kalay-docket ROM sanctuary chest native Save/Continue",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "737 interrupted at native save; no reload acceptance"
     }
   ],
   "visual_findings": [

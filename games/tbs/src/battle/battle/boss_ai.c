@@ -814,14 +814,20 @@ enum AtroposSlot {
 #define ATROPOS_UTILITY_USED (1u << 5)
 #define ATROPOS_NEXT_DEATH_SIZE (1u << 7)
 #define ATROPOS_SEVERE_USED (1u << 8)
+#define ATROPOS_EXECUTION_RECOVERY (1u << 9)
 #define ATROPOS_ROUND_BITS (ATROPOS_DEATH_USED | ATROPOS_UTILITY_USED | ATROPOS_SEVERE_USED)
-STATIC_ASSERT(((ATROPOS_ROUND_BITS | ATROPOS_NEXT_DEATH_SIZE) &
+STATIC_ASSERT(((ATROPOS_ROUND_BITS | ATROPOS_NEXT_DEATH_SIZE |
+                ATROPOS_EXECUTION_RECOVERY) &
                (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
 
 static void BossAI_AtroposBeginRound(void) {
   struct Unit *unit = BossAI_FindRow(ENEMY_ROW_MENARDI_ATROPOS);
-  if (unit != 0)
-    unit->aiActionIndex &= ~ATROPOS_ROUND_BITS;
+  if (unit != 0) {
+    u32 memory = unit->aiActionIndex;
+    unit->aiActionIndex = memory & ~(ATROPOS_ROUND_BITS | ATROPOS_EXECUTION_RECOVERY);
+    if (memory & (ATROPOS_DEATH_USED | ATROPOS_SEVERE_USED))
+      unit->aiActionIndex |= ATROPOS_EXECUTION_RECOVERY;
+  }
 }
 
 static void BossAI_AtroposNoteTurn(struct Unit *unit, struct BattleAction *request) {
@@ -848,15 +854,19 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
   if (!firstPick)
     return ATROPOS_DRAGON_DRIVER;
   BossAI_ViewParty(&view);
-  if (view.alive > 1 && !(memory & ATROPOS_DEATH_USED)) {
-    if (unit->psySeal || unit->pp < 18 || (memory & ATROPOS_NEXT_DEATH_SIZE))
-      return ATROPOS_DEATH_SIZE;
-    return ATROPOS_ANNIHILATION;
-  }
   roll = Battle_RandomFar() & 0xff;
-  // Do not reduce the last survivor to 1 HP via a scripted execution chain.
-  if (view.alive > 1 && !(memory & ATROPOS_SEVERE_USED) && roll < 64)
-    return ATROPOS_SEVERE_BLOW;
+  // Death strikes and the one-HP strike share a round budget and a recovery
+  // round. Only staged actions count. Her normal Mars pressure remains active.
+  if (view.alive > 1 && !(memory & (ATROPOS_DEATH_USED | ATROPOS_SEVERE_USED |
+                                     ATROPOS_EXECUTION_RECOVERY))) {
+    if (roll < (late ? 128 : 96)) {
+      if (unit->psySeal || unit->pp < 18 || (memory & ATROPOS_NEXT_DEATH_SIZE))
+        return ATROPOS_DEATH_SIZE;
+      return ATROPOS_ANNIHILATION;
+    }
+    if (roll < 160)
+      return ATROPOS_SEVERE_BLOW;
+  }
   if (unit->psySeal)
     return ATROPOS_DRAGON_DRIVER;
   if (view.alive > 1 && !(memory & ATROPOS_UTILITY_USED)) {
