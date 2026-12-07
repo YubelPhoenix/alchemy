@@ -373,6 +373,9 @@ static void UmbralRift_ChallengeAtropos(void) {
     Event_End();
     return;
   }
+  // The pending stamp belongs only to this confirmed battle request.
+  // Invalidate a previous encounter result before a new duel can award victory.
+  gSaveBlock.sequenceResult = 0;
   GameFlag_Set(FLAG_DARK_ATROPOS_PENDING);
   Event_SetAfterBattleDestination((s32)&SceneId_HarmelChapel, HARMEL_CHAPEL_FROM_ATROPOS);
   Event_SetDefeatDestination(-1, -1);
