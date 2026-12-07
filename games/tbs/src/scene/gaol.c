@@ -603,7 +603,27 @@ static const u32 familyhomeExits[]={SCENE_EXITS(BlackmereFamilyHome),SCENE_EXIT(
 static const struct ActorTemplate familyhomeActors[]={
  {SPRITE_WOMAN_IN_GREEN_DRESS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(152),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},
  {SPRITE_BOY_WITH_FAIR_HAIR,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN),MOVEMENT_TYPE_STAND,PIXELS(200),0,PIXELS(136),FACING_SOUTH,TALK_FACING_PARTY,0},
+ {SPRITE_BOY_WITH_ORANGE_HAIR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(104),0,PIXELS(152),FACING_EAST,TALK_FACING_PARTY,0},
+ {SPRITE_GIRL_WITH_PIGTAILS,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(232),0,PIXELS(152),FACING_WEST,TALK_FACING_PARTY,0},
  {SCENE_TABLE_END}};
+#define BLACKMERE_FAMILY_BROTHER (ACTOR_FIRST_PLACED+2)
+#define BLACKMERE_FAMILY_SISTER (ACTOR_FIRST_PLACED+3)
+/* Children do not know the party's private investigation. A zero-coin
+ * attempt provides no material aid; the independent ration tally still
+ * takes precedence over either theft outcome. */
+static void BlackmereFamilyChildTalk(s32 actor,s32 hungry,s32 mercy,s32 audit) {
+ Event_Start();
+ if (GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED)) BlackmereSay(actor,audit);
+ else if (GameFlag_Get(FLAG_BLACKMERE_THEFT_MERCY) && GameFlag_GetByte(FLAG_BLACKMERE_THEFT_AMOUNT)>0) BlackmereSay(actor,mercy);
+ else BlackmereSay(actor,hungry);
+ Event_End();
+}
+static void BlackmereBrotherTalk(void) {
+ BlackmereFamilyChildTalk(BLACKMERE_FAMILY_BROTHER,MsgWeyardBlackmereFamilyBrotherHungry,MsgWeyardBlackmereFamilyBrotherMercy,MsgWeyardBlackmereFamilyBrotherAudit);
+}
+static void BlackmereSisterTalk(void) {
+ BlackmereFamilyChildTalk(BLACKMERE_FAMILY_SISTER,MsgWeyardBlackmereFamilySisterHungry,MsgWeyardBlackmereFamilySisterMercy,MsgWeyardBlackmereFamilySisterAudit);
+}
 static void BlackmereTheftSlip(void) {
  Event_Start();
  FieldMessage_Show(GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED)?MsgWeyardBlackmereTheftSlipAfter:MsgWeyardBlackmereTheftSlip,1);
@@ -612,7 +632,7 @@ static void BlackmereTheftSlip(void) {
 }
 /* The aunt's normal anonymous-report reactions remain in their original
  * precedence. Her testimony provides a non-Psynergy route if Ivan is absent
- * or cannot cast; Mind Read still gives the young man's private motive. */
+ * or cannot cast; Mind Read still gives the boy's private motive. */
 static void BlackmereFamilyTalk(void) {
  s32 msg=MsgWeyardBlackmereFamilyHomeTalk;
  Event_Start();
@@ -629,7 +649,7 @@ static void BlackmereFamilyTalk(void) {
    else if (GameFlag_Get(FLAG_BLACKMERE_THEFT_SLIP)) {
      BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereTheftAuntEvidence);
      GameFlag_Set(FLAG_BLACKMERE_THEFT_CORROBORATED);
-   }
+   } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardBlackmereFamilySlipHint);
  }
  Event_End();
 }
@@ -676,6 +696,12 @@ static void BlackmereTheftTalk(void) {
 static const struct Trigger familyhomeTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(BlackmereFamilyTalk)},
+ {TRIGGER_TALK,BLACKMERE_FAMILY_BROTHER,CONDITION_ALWAYS,EVENT(BlackmereBrotherTalk)},
+ {TRIGGER_TALK,BLACKMERE_FAMILY_SISTER,CONDITION_ALWAYS,EVENT(BlackmereSisterTalk)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_FAMILY_BROTHER,IF_FLAG_SET(FLAG_BLACKMERE_RATIONS_RECONCILED),MSGNO(MsgWeyardBlackmereFamilyBrotherMindAudit)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_FAMILY_BROTHER,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyBrotherMind)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_FAMILY_SISTER,IF_FLAG_SET(FLAG_BLACKMERE_RATIONS_RECONCILED),MSGNO(MsgWeyardBlackmereFamilySisterMindAudit)},
+ {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_FAMILY_SISTER,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilySisterMind)},
  {TRIGGER_TALK,BLACKMERE_HOME_THIEF,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN),EVENT(BlackmereTheftTalk)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_HOME_THIEF,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN),EVENT(BlackmereTheftThought)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN),EVENT(BlackmereTheftSlip)},

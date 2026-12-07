@@ -61,9 +61,9 @@ def test_native_route_and_examine_cell():
     g=grid('blackmere')
     for x,z in [(232,312),(232,344),(232,352),(216,352),(216,360),(88,360),(88,344)]+[(x,360) for x in range(88,217,16)]:
         assert g[z//16][x//16].split(':')[1]=='0',(x,z)
-    h=grid('blackmere_familyhome'); assert h[9][9].split(':')[1]=='32';assert h[8][12].split(':')[1]=='0';assert h[8][9].split(':')[1]=='0'
+    h=grid('blackmere_familyhome'); assert h[9][9].split(':')[1]=='0';assert h[10][10].split(':')[1]=='32';assert h[8][12].split(':')[1]=='0';assert h[8][9].split(':')[1]=='0'
     old=subprocess.check_output(['git','show','e9ab36ac1b:games/tbs/src/map/map_editor_blackmere_familyhome/map.txt'],cwd=ROOT,text=True).splitlines()[1:]
-    changed=[(x,y) for y,(a,b) in enumerate(zip(old,h)) for x,(a,b) in enumerate(zip(a.split(),b)) if a!=b];assert changed==[(9,9)]
+    changed=[(x,y) for y,(a,b) in enumerate(zip(old,h)) for x,(a,b) in enumerate(zip(a.split(),b)) if a!=b];assert changed==[(10,10)]
 
 def test_registry_and_reserved_byte():
     p='games/tbs/text/en.po';old=entries(subprocess.check_output(['git','show','e9ab36ac1b:'+p],cwd=ROOT,text=True));new=entries((ROOT/p).read_text());m=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text());add={a['id'] for a in m['additions']}
@@ -79,3 +79,28 @@ def test_thief_uses_same_native_child_at_both_locations():
         assert f'{{SPRITE_BOY_WITH_FAIR_HAIR,{flag},MOVEMENT_TYPE_STAND' in s
     assert 'SPRITE_YOUNG_MAN_WITH_BLUE_HAIR,FLAG_BLACKMERE_THEFT_SEEN' not in s
     assert 'SPRITE_YOUNG_MAN_WITH_BLUE_HAIR,IF_FLAG_SET(FLAG_BLACKMERE_THEFT_SEEN)' not in s
+
+
+def test_family_siblings_react_to_actual_aid_and_independent_audit():
+    s=(SC/'gaol.c').read_text()
+    code=section('gaol.c','static void BlackmereFamilyChildTalk(', 'static void BlackmereBrotherTalk(')
+    run_c('''#include <assert.h>
+typedef int s32;
+enum{FLAG_BLACKMERE_RATIONS_RECONCILED,FLAG_BLACKMERE_THEFT_MERCY,FLAG_BLACKMERE_THEFT_AMOUNT};
+static int f[3],speaker,last,events;
+static int GameFlag_Get(int x){return f[x];}static int GameFlag_GetByte(int x){return f[x];}
+static void Event_Start(void){assert(!events);events++;}static void Event_End(void){assert(events==1);events--;}
+static void BlackmereSay(int a,int m){speaker=a;last=m;}
+'''+code+'''
+int main(void){for(int audit=0;audit<2;audit++)for(int mercy=0;mercy<2;mercy++)for(int amount=0;amount<=50;amount++){
+ f[0]=audit;f[1]=mercy;f[2]=amount;
+ BlackmereFamilyChildTalk(10,100,101,102);assert(speaker==10&&last==(audit?102:mercy&&amount?101:100)&&events==0);
+ BlackmereFamilyChildTalk(11,103,104,105);assert(speaker==11&&last==(audit?105:mercy&&amount?104:103)&&events==0);
+ assert(f[0]==audit&&f[1]==mercy&&f[2]==amount);
+}return 0;}
+''')
+    for child in ('BROTHER','SISTER'):
+        t=[line for line in s.splitlines() if 'PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),BLACKMERE_FAMILY_'+child in line]
+        assert len(t)==2 and 'FLAG_BLACKMERE_RATIONS_RECONCILED' in t[0] and 'CONDITION_ALWAYS' in t[1]
+    h=[row.split() for row in (ROOT/'games/tbs/src/map/map_editor_blackmere_familyhome/map.txt').read_text().splitlines()[1:]]
+    for x,z in [(104,152),(232,152),(136,152),(200,160),(152,216)]: assert h[z//16][x//16].split(':')[1]=='0'

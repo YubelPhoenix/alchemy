@@ -1706,6 +1706,34 @@
       "original": "One must have Psynergy\\nto sail this ship!{end_wait}",
       "revised": "Without Psynergy, that\nship cannot be sailed.{end_wait}",
       "reason": "Preserve the necessary Lemurian ship Psynergy restriction; not a new mechanic."
+    },
+    {
+      "id": "09781",
+      "context": "message",
+      "original": "Should we search the\\ndesert once more or\\npress on to Lalivero?{end_wait}",
+      "revised": "Search the desert again,\nor go on to Lalivero?\nWe are losing time.{end_wait}",
+      "reason": "Iodem expresses urgency about Sheba while retaining the search-or-press-on choice in the next message."
+    },
+    {
+      "id": "09784",
+      "context": "message",
+      "original": "But I must carry out\\nBabi's orders...{end_wait}",
+      "revised": "Yet I have my orders\nfrom Babi. I cannot\nignore them.{end_wait}",
+      "reason": "Clarify Iodem’s divided duty without inventing a new order or revealing Sheba’s fate."
+    },
+    {
+      "id": "09785",
+      "context": "message",
+      "original": "Our guard gate\\nlies ahead.{end_wait}",
+      "revised": "The guard gate lies\nahead. We need help.{end_wait}",
+      "reason": "Preserve the next destination and motivate seeking reinforcements."
+    },
+    {
+      "id": "09786",
+      "context": "message",
+      "original": "We can leave {actor_name:7} to\\nthe soldiers at the\\ngate.{end_wait}",
+      "revised": "We can send the guards\nto search for\n{actor_name:7}.{end_wait}",
+      "reason": "Preserve the original soldier search and runtime Sheba name; the party continues rather than abandoning her."
     }
   ],
   "additions": [
@@ -2430,6 +2458,61 @@
       "id": "12833",
       "context": "MsgWeyardBlackmereTheftMindMercy",
       "reason": "Blackmere first-visit theft, investigation and persistent outcome."
+    },
+    {
+      "id": "12834",
+      "context": "MsgWeyardBlackmereFamilyBrotherHungry",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12835",
+      "context": "MsgWeyardBlackmereFamilyBrotherMercy",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12836",
+      "context": "MsgWeyardBlackmereFamilyBrotherAudit",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12837",
+      "context": "MsgWeyardBlackmereFamilySisterHungry",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12838",
+      "context": "MsgWeyardBlackmereFamilySisterMercy",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12839",
+      "context": "MsgWeyardBlackmereFamilySisterAudit",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12840",
+      "context": "MsgWeyardBlackmereFamilyBrotherMind",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12841",
+      "context": "MsgWeyardBlackmereFamilyBrotherMindAudit",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12842",
+      "context": "MsgWeyardBlackmereFamilySisterMind",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12843",
+      "context": "MsgWeyardBlackmereFamilySisterMindAudit",
+      "reason": "Blackmere family children; reactions to independent ration recovery and actual theft mercy."
+    },
+    {
+      "id": "12844",
+      "context": "MsgWeyardBlackmereFamilySlipHint",
+      "reason": "Hint to accessible ration slip beside table; does not award clue or corroboration."
     }
   ],
   "item_slot_allocations": [

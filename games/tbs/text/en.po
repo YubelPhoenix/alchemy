@@ -54252,10 +54252,7 @@ msgstr "Where could the storm\nhave carried her?{end_wait}"
 
 msgctxt "message"
 msgid "09781"
-msgstr ""
-"Do we search the desert\n"
-"once more, or go on\n"
-"to Lalivero?{end_wait}"
+msgstr "Search the desert again,\nor go on to Lalivero?\nWe are losing time.{end_wait}"
 
 msgctxt "message"
 msgid "09782"
@@ -54269,22 +54266,15 @@ msgstr "Ah, yes. Your enemies\nare still out there.{end_wait}"
 
 msgctxt "message"
 msgid "09784"
-msgstr ""
-"But I am bound by\n"
-"Babi's orders.{end_wait}"
+msgstr "Yet I have my orders\nfrom Babi. I cannot\nignore them.{end_wait}"
 
 msgctxt "message"
 msgid "09785"
-msgstr ""
-"Our guard gate\n"
-"lies ahead.{end_wait}"
+msgstr "The guard gate lies\nahead. We need help.{end_wait}"
 
 msgctxt "message"
 msgid "09786"
-msgstr ""
-"We can ask the soldiers\n"
-"at the gate to look\n"
-"for {actor_name:7}.{end_wait}"
+msgstr "We can send the guards\nto search for\n{actor_name:7}.{end_wait}"
 
 msgctxt "message"
 msgid "09787"
@@ -70391,3 +70381,47 @@ msgstr "I'll ask Auntie next\ntime. I don't want\nto hurt anyone.{end_wait}"
 msgctxt "MsgWeyardBlackmereTheftMindMercy"
 msgid "12833"
 msgstr "They were kind to us.\nI won't take things\nthat aren't mine.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyBrotherHungry"
+msgid "12834"
+msgstr "Auntie says our name\nis on the list. Why\ncan't we have food?{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyBrotherMercy"
+msgid "12835"
+msgstr "Auntie says we can\nget something to eat.\nIs that really true?{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyBrotherAudit"
+msgid "12836"
+msgstr "I ate today! Auntie\nsays there is more\nfor tomorrow.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilySisterHungry"
+msgid "12837"
+msgstr "My tummy hurts.\nI tried to sleep, but\nI could not.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilySisterMercy"
+msgid "12838"
+msgstr "Auntie says we can\nshare what we have.\nI hope it is enough.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilySisterAudit"
+msgid "12839"
+msgstr "We have food again.\nI want to take some\nto the other houses.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyBrotherMind"
+msgid "12840"
+msgstr "I wish I could help\nAuntie. She looks so\ntired.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilyBrotherMindAudit"
+msgid "12841"
+msgstr "Now Auntie can eat\nwith us instead of\nsaying she is full.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilySisterMind"
+msgid "12842"
+msgstr "I wish my brother\nwould stay here. I\nworry when he leaves.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilySisterMindAudit"
+msgid "12843"
+msgstr "Maybe we can all\nsleep tonight.{end_wait}"
+
+msgctxt "MsgWeyardBlackmereFamilySlipHint"
+msgid "12844"
+msgstr "The ration slip fell\nbeside the table.\nYou can look at it.{end_wait}"
