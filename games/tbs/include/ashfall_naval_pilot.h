@@ -128,6 +128,24 @@ int NavalPilot_InsideOcean(int x, int z);
 #define NAVAL_PILOT_VALID_ENTRANCE(e) ((e) == NAVAL_PILOT_ENTRANCE)
 #endif
 
+/* Ownership is permanent across ordinary campaign exits, not just the
+ * two acquisition/port entrances. Explicitly exclude scripted arrivals
+ * (including Gateway Cave, Lunpa's wagon, storm, lighthouse and ending).
+ * Legacy fixtures retain their original entrance restriction. */
+#if ASHFALL_NAVAL_EASTERN && ASHFALL_NAVAL_CAMPAIGN_DRAFT
+#define NAVAL_PILOT_OWNED_ENTRANCE(e) (NAVAL_PILOT_VALID_ENTRANCE(e) || \
+    (e) == WORLD_MAP_FROM_VALE_PLAZA || \
+    ((e) >= WORLD_MAP_FROM_VAULT_SOUTH && (e) <= WORLD_MAP_FROM_VENUS_LIGHTHOUSE_ENTRY_EAST) || \
+    ((e) >= WORLD_MAP_FROM_LUNPA && (e) <= WORLD_MAP_FROM_BILIBIN_CAVE_ENTRANCE) || \
+    ((e) >= WORLD_MAP_FROM_KOLIMA_EAST && (e) <= WORLD_MAP_FROM_VAULT_NORTH) || \
+    ((e) >= WORLD_MAP_FROM_KOLIMA_BRIDGE_WEST && (e) <= WORLD_MAP_FROM_BILIBIN_CAVE_ICE) || \
+    ((e) >= WORLD_MAP_FROM_ALPINE_CROSSING_NORTH && (e) <= WORLD_MAP_FROM_VENUS_LIGHTHOUSE_ENTRY_WEST) || \
+    (e) == WORLD_MAP_FROM_UMBRAL_RIFT || \
+    ((e) >= WORLD_MAP_FROM_ALDERWATCH && (e) <= WORLD_MAP_FROM_AQUEDUCT))
+#else
+#define NAVAL_PILOT_OWNED_ENTRANCE(e) NAVAL_PILOT_VALID_ENTRANCE(e)
+#endif
+
 /* Cardinal 24px dock lanes, validated at compile time. */
 #define NAVAL_PILOT_DX (NAVAL_PILOT_WATER_X - NAVAL_PILOT_LAND_X)
 #define NAVAL_PILOT_DZ (NAVAL_PILOT_WATER_Z - NAVAL_PILOT_LAND_Z)

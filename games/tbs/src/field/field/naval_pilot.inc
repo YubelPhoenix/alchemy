@@ -226,10 +226,10 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
   /* A separate test authorization bit prevents implicit acquisition in the
    * real campaign, even on an enabled diagnostic ROM. */
   if (!GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL) ||
-      !NAVAL_PILOT_VALID_ENTRANCE(gSaveBlock.entrance) ||
       gSaveBlock.leaderActorId != 0)
     return 0;
   if (!GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED)) {
+    if (!NAVAL_PILOT_VALID_ENTRANCE(gSaveBlock.entrance)) return 0;
     GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_EAST_DOCK);
     GameFlag_ClearFar(FLAG_ASHFALL_NAVAL_BEACH);
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
@@ -254,13 +254,14 @@ NAVAL_PILOT_LINKAGE s32 NavalPilot_Control(struct Actor *actor) {
     }
     return 0;
   }
+  if (!NAVAL_PILOT_OWNED_ENTRANCE(gSaveBlock.entrance)) return 0;
 #endif
   if (gSaveBlock.movementMode == NAVAL_PILOT_BOARDING)
     return NavalPilot_Transit(actor, 1);
   if (gSaveBlock.movementMode == NAVAL_PILOT_LANDING)
     return NavalPilot_Transit(actor, 0);
   if (gSaveBlock.movementMode != NAVAL_PILOT_MODE) {
-    if (!NAVAL_PILOT_VALID_ENTRANCE(gSaveBlock.entrance) ||
+    if (!NAVAL_PILOT_OWNED_ENTRANCE(gSaveBlock.entrance) ||
         gSaveBlock.leaderActorId != 0 || gSaveBlock.movementMode != 0 ||
         actor->spriteStorageKind != ACTOR_SPRITE_ONE ||
         actor->sprite->entries[0] == NULL ||

@@ -1559,6 +1559,27 @@
       "original": "Hmmph!{pause_20_skippable} You don't want\\nto see Babi Lighthouse?\\nYou're a strange one!{end_wait}",
       "revised": "Very well.{pause_20_skippable} Keep clear\\nof this passage. We\\nhave orders to follow.{end_wait}",
       "reason": "Preserves refusal response and pause control without changing route."
+    },
+    {
+      "id": "03662",
+      "context": "MsgTolbiSpringIGetNervousWhenIToss",
+      "original": "I get nervous when I toss\\ncoins backward. I wish\\nI could face forward...{end_wait}",
+      "revised": "With my back turned,\\nI can't see where the\\ncoin will land.{end_wait}",
+      "reason": "Preserves the speaker’s anxiety about tossing coins backward."
+    },
+    {
+      "id": "03663",
+      "context": "MsgTolbiSpringWhyWontAnyoneGiveMeA",
+      "original": "Why won't anyone\\ngive me a Lucky Medal?{end_wait}",
+      "revised": "I keep asking for a\\nLucky Medal. No one\\nwill part with theirs.{end_wait}",
+      "reason": "Preserves the resident’s wish to obtain a medal."
+    },
+    {
+      "id": "03664",
+      "context": "MsgTolbiSpringThisIsALuckyMedalSo",
+      "original": "This is a Lucky Medal,\\nso it should be OK\\nif I miss by a bit.{page_break}I need all the\\ngood luck I can get.{end_wait}",
+      "revised": "A Lucky Medal should\\nforgive a poor throw.\\nThat's what I hope.{page_break}I could use a little\\nluck for once.{end_wait}",
+      "reason": "Preserves the uncertain belief in a Lucky Medal and the desire for luck."
     }
   ],
   "additions": [

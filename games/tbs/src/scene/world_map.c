@@ -997,7 +997,7 @@ static void WorldMap_EnterVeilrest(void) {
 static void WorldMap_EnterPortVeylan(void) {
   struct Actor *icon;
   if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS) ||
-      !NAVAL_PILOT_VALID_ENTRANCE(gSaveBlock.entrance) ||
+      !NAVAL_PILOT_OWNED_ENTRANCE(gSaveBlock.entrance) ||
       gSaveBlock.movementMode != 0 || gSaveBlock.leaderActorId != 0 ||
       !GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) ||
       !GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED) ||
