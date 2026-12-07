@@ -32095,7 +32095,7 @@ msgstr ""
 
 msgctxt "MsgXianLookTreeFell"
 msgid "06266"
-msgstr "Look! The tree fell.{end_wait}"
+msgstr "Master, the tree fell!{end_wait}"
 
 msgctxt "message"
 msgid "06267"
@@ -32150,7 +32150,7 @@ msgstr ""
 
 msgctxt "MsgXianYaTreeFell"
 msgid "06275"
-msgstr "Ya! The tree fell!{end_wait}"
+msgstr "He did it from the line!{end_wait}"
 
 msgctxt "message"
 msgid "06276"

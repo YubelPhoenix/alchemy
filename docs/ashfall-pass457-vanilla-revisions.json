@@ -1664,6 +1664,20 @@
       "original": "I heard Babi got the log-\\nrolling idea from his\\ntrip to Kolima Forest.{end_wait}",
       "revised": "They say Babi saw the\\nlogs in Kolima Forest.\\nNow we roll them here.{end_wait}",
       "reason": "Preserves Babi and Kolima origin of the log rolling event."
+    },
+    {
+      "id": "06266",
+      "context": "MsgXianLookTreeFell",
+      "original": "Look! The tree fell.{end_wait}",
+      "revised": "Master, the tree fell!{end_wait}",
+      "reason": "Student calls Feh to witness the disputed trial."
+    },
+    {
+      "id": "06275",
+      "context": "MsgXianYaTreeFell",
+      "original": "Ya! The tree fell!{end_wait}",
+      "revised": "He did it from the line!{end_wait}",
+      "reason": "Witness acknowledges the successful controlled trial and its established rule."
     }
   ],
   "additions": [
