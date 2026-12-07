@@ -1,0 +1,11 @@
+{
+ "about": "Narrative Continuity Engine findings baseline: open findings are known and awaiting author reconciliation; resolved ones are kept as history.",
+ "findings": {
+  "NCE-revelation-approved-Empyror-MsgMysteryEnragedContinuation": {
+   "cls": "mystery",
+   "first_seen": "2026-12-06",
+   "status": "open",
+   "title": "approved use of \"Empyror\" kept ambiguous (???'s identity)"
+  }
+ }
+}
