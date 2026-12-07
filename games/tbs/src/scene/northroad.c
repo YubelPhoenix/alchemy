@@ -31,6 +31,20 @@ static void Northroad_LeavePortVeylan(void) {
         GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK))
         Event_SetExitRequest(3);
 }
+/* Explicit departure from the secondary berth: the world-map dock owns the actual hull.
+ * Do not change flags, teleport a ship, or bypass the original boarding animation. */
+static void Northroad_TalkVeylanBerth(void) {
+    Event_Start();
+    if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) &&
+        GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED) &&
+        GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)) {
+        if (QuestVeylanRegister_Ask(11, MsgVeylanBerthReturnOffer))
+            Event_SetExitRequest(3);
+    } else {
+        QuestVeylanRegister_Say(11, MsgVeylanBerthNoBoat);
+    }
+    Event_End();
+}
 #endif
 /* Handwritten follow-through to the generated register quest. No reward or travel gate. */
 static void Northroad_TalkVeylanWorker(void) {
@@ -95,5 +109,8 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     return 0;
 }

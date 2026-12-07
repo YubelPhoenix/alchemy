@@ -106,6 +106,9 @@ def main():
     if a.restore:
         original=(a.out/'original.tsv').read_bytes();r=json.loads((a.out/'report.json').read_text());assert hashlib.sha256(original).hexdigest()==r['base_sha256'];assert hashlib.sha256((ROOT/TABLE).read_bytes()).hexdigest()==r['candidate_sha256'];(ROOT/TABLE).write_bytes(original);return
     t,b,c,r,cells=build();(a.out/'report.json').write_text(json.dumps(r,indent=2)+'\n');render(t,r,cells,a.out)
-    if a.apply:(a.out/'original.tsv').write_bytes(b);(ROOT/TABLE).write_bytes(c)
+    if a.apply:
+        from naval_gaia_boundary import require_interior_placement
+        require_interior_placement(t,r)
+        (a.out/'original.tsv').write_bytes(b);(ROOT/TABLE).write_bytes(c)
     print(json.dumps({k:v for k,v in r.items() if k!='edits'},indent=2))
 if __name__=='__main__':main()

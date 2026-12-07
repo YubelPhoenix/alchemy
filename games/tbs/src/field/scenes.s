@@ -286,6 +286,9 @@ gScenes:
 	scene NorthroadVeylanStorehouse, 0x44f, 0x11, 2, 0xf5
 	scene NorthroadVeylanLodging, 0x44f, 0x11, 2, 0xf6
 	scene MournhollowEastHome, 0x468, 0x49, 2, 0xf7
+	scene NorthroadVeylanNetmaker, 0x44f, 0x11, 2, 0xf8
+	scene NorthroadVeylanQuayHome, 0x44f, 0x11, 2, 0xf9
+	scene NorthroadVeylanPilotHome, 0x44f, 0x11, 2, 0xfa
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

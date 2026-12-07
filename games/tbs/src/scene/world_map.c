@@ -299,6 +299,9 @@ enum WorldMapActorId {
   /// After three signposts (SPRITE_SIGNPOST). Unused: they stand at
   /// the map's origin, out of the player's reach, and no code moves them.
   /// ★ Named from its area name: Kolima Bridge
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+  ACTOR_NAVAL_MAIN_PIER = ACTOR_TO_KALAY_TUNNEL_ENTRANCE + 3,
+#endif
   ACTOR_TO_KOLIMA_BRIDGE = ACTOR_TO_KALAY_TUNNEL_ENTRANCE + 4,
   /// ★ Named from its area name: Gondowan Passage
   ACTOR_TO_GONDOWAN_PASSAGE,
@@ -323,11 +326,16 @@ enum WorldMapActorId {
   ACTOR_TO_MOURNHOLLOW,
   ACTOR_TO_FORSAKEN_PARISH,
   ACTOR_TO_VEILREST,
+  ACTOR_TO_AQUEDUCT,
 #if ASHFALL_NAVAL_EASTERN
   ACTOR_TO_PORT_VEYLAN,
 #endif
-  ACTOR_TO_AQUEDUCT
 };
+/* Never expand the fixed actor-ID table for maritime scenery. */
+STATIC_ASSERT(ACTOR_TO_AQUEDUCT < 66);
+#if ASHFALL_NAVAL_EASTERN
+STATIC_ASSERT(ACTOR_TO_PORT_VEYLAN < 66);
+#endif
 
 /// Where the Umbral Rift's monolith stands: open meadow east of Vale.
 #define RIFT_MONOLITH_X 5624
@@ -858,6 +866,10 @@ static void WorldMap_UpdateAreaContacts(void) {
       continue;
     }
     actor->spriteStorageKind = 1;
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    /* Mooring scenery has no town contact trigger. */
+    if (i == ACTOR_NAVAL_MAIN_PIER) continue;
+#endif
 #if ASHFALL_NAVAL_PILOT
     if (NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode))
       continue;
@@ -4084,8 +4096,15 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_SIGNPOST, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    /* Third origin signpost was unused by all stock events. Reuse its slot
+       for a non-interactive pier, gated by coastal relief authorization. */
+    { SPRITE_WORLD_MAP_DOCK, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), (s32)gWorldMapAlignToMapScript,
+        PIXELS(NAVAL_MAIN_PIER_X), 0, PIXELS(NAVAL_MAIN_PIER_Z), FACING_WEST, TALK_FACING_KEEP, 0 },
+#else
     { SPRITE_SIGNPOST, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+#endif
     { SPRITE_WORLD_MAP_BRIDGE, CONDITION_ALWAYS, (s32)gWorldMapKolimaBridgeScript,
         PIXELS(7568), 0, PIXELS(1384), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_GATEHOUSE, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
@@ -4113,12 +4132,18 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(7530), 0, PIXELS(1098), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_WORLD_MAP_VILLAGE, IF_FLAG_SET(FLAG_VEILREST_ROUTE_KNOWN), (s32)gWorldMapAlignToMapScript,
         PIXELS(7478), 0, PIXELS(1750), FACING_SOUTH, TALK_FACING_KEEP, 0 },
-#if ASHFALL_NAVAL_EASTERN
-    { SPRITE_WORLD_MAP_DOCK, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), (s32)gWorldMapAlignToMapScript,
-        PIXELS(NAVAL_VEYLAN_ICON_X), 0, PIXELS(NAVAL_VEYLAN_ICON_Z), FACING_WEST, TALK_FACING_KEEP, 0 },
-#endif
     { SPRITE_WORLD_MAP_CAVE, IF_FLAG_SET(FLAG_HYDROS_STATUES_DEFEATED), (s32)gWorldMapAlignToMapScript,
         PIXELS(AQUEDUCT_ICON_X), 0, PIXELS(AQUEDUCT_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+#if ASHFALL_NAVAL_EASTERN
+    { SPRITE_WORLD_MAP_DOCK, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), (s32)gWorldMapAlignToMapScript,
+        PIXELS(NAVAL_VEYLAN_ICON_X), 0, PIXELS(NAVAL_VEYLAN_ICON_Z),
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+        FACING_EAST,
+#else
+        FACING_WEST,
+#endif
+        TALK_FACING_KEEP, 0 },
+#endif
     { SCENE_TABLE_END },
     { ACTOR_GARET, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },

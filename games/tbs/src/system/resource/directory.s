@@ -574,6 +574,9 @@ Resource_DirectoryTable:
 	resource Field_FabPortVeylan_TilesC, Field_FabPortVeylan_TilesC
 	resource Field_FabPortVeylan_TilesD, Field_FabPortVeylan_TilesD
 	resource Field_EditorMournhollowEastHome, Field_EditorMournhollowEastHome
+	resource Field_FabVeylanNetmaker, Field_FabVeylanNetmaker
+	resource Field_FabVeylanQuayHome, Field_FabVeylanQuayHome
+	resource Field_FabVeylanPilotHome, Field_FabVeylanPilotHome
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

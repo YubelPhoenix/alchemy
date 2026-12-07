@@ -1544,6 +1544,71 @@
       "context": "MsgWeyardMournhollowJointReward",
       "revised": "Isaac received a Hard Nut!{end_wait}",
       "reason": "Joint evidence review requires both independently shared accounts; no identity or death inferred; separate one-time reward."
+    },
+    {
+      "id": "12769",
+      "context": "MsgWeyardCoastalReliefBoat",
+      "reason": "Separate experimental naval offer, remapped after standard messages. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12770",
+      "context": "MsgWeyardCoastalReliefOffer",
+      "reason": "Separate experimental naval offer, remapped after standard messages. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12771",
+      "context": "MsgWeyardCoastalReliefDirections",
+      "reason": "Separate experimental naval offer, remapped after standard messages. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12772",
+      "context": "MsgWeyardCoastalReliefDecline",
+      "reason": "Separate experimental naval offer, remapped after standard messages. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12773",
+      "context": "MsgWeyardCoastalReliefOwned",
+      "reason": "Separate experimental naval offer, remapped after standard messages. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12774",
+      "context": "MsgVeylanBerthReturnOffer",
+      "reason": "Local berth dialogue on enabled naval build only. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12775",
+      "context": "MsgVeylanBerthNoBoat",
+      "reason": "Local berth dialogue on enabled naval build only. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12776",
+      "context": "MsgVeylanResidentialNetmakerTalk",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12777",
+      "context": "MsgVeylanResidentialNetmakerThought",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12778",
+      "context": "MsgVeylanResidentialQuayHomeTalk",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12779",
+      "context": "MsgVeylanResidentialQuayHomeThought",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12780",
+      "context": "MsgVeylanResidentialPilotHomeTalk",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign. Imported existing naval prototype text; no new vanilla replacement."
+    },
+    {
+      "id": "12781",
+      "context": "MsgVeylanResidentialPilotHomeThought",
+      "reason": "New Port Veylan resident talk or Mind Read; experimental redesign. Imported existing naval prototype text; no new vanilla replacement."
     }
   ],
   "item_slot_allocations": [

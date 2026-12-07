@@ -21,7 +21,10 @@ def main():
     old = mapfab.Source.get('fab_port_veylan')
     def events(get):
         return {(x,y):get(x,y)[1] for y in range(30) for x in range(36) if 1 <= get(x,y)[1] <= 239}
-    assert events(lambda x,y:old.cell(0,x,y)) == events(lambda x,y:b.m.layers[0][y*36+x])
+    original = events(lambda x,y:old.cell(0,x,y))
+    revised = events(lambda x,y:b.m.layers[0][y*36+x])
+    expected = {(7,11):1,(8,11):1,(18,12):2,(19,12):2,(9,28):3,(10,28):3,(3,11):4,(22,9):5,(4,27):6}
+    assert revised == expected and all(revised.get(xy)==v for xy,v in original.items())
     ds = ROOT / integrate.DIRECTORY; maps = ROOT / integrate.MAPS_C
     text = ds.read_text(); entries = mapfab.viewer.directory(text); first = entries.index('Field_Map001')
     own = [f'Field_FabPortVeylan_{k}' for k,_ in mapfab.COMPOSITE_SHEETS]

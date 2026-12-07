@@ -46,6 +46,7 @@
 #include "scene_tables.h"
 #include "event_inline.h"
 #include "ash_warp.h"
+#include "ashfall_naval_pilot.h"
 #include "sarah_fight.h"
 #include "heart_campaign.h"
 #include "field_effect.h"
@@ -287,6 +288,30 @@ static void Lalivero_WestSoldierAfterVenus(void) {
   Event_End();
 }
 
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+/* Optional relief boat proposal, separate from the ending vessel. Called
+ * inside the existing soldier dialogue event; no new scene, actor or item. */
+static void Lalivero_OfferCoastalReliefBoat(void) {
+  if (!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) ||
+      !GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)) return;
+  if (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) {
+    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefOwned);
+  } else if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) {
+    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDirections);
+  } else {
+    Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefBoat);
+    Event_SetMessageId(MsgWeyardCoastalReliefOffer);
+    FieldMessage_ShowAtActor(ACTOR_EAST_SOLDIER, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_ASHFALL_NAVAL_TRIAL);
+      Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDirections);
+    } else {
+      Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardCoastalReliefDecline);
+    }
+  }
+}
+#endif
+
 static void Lalivero_EastSoldierAfterVenus(void) {
   Event_Start();
   Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgLaliveroIWillNeverLetMyGuard);
@@ -300,6 +325,9 @@ static void Lalivero_EastSoldierAfterVenus(void) {
       Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardLaliveroOrderCopyRepeat);
     }
   }
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+  Lalivero_OfferCoastalReliefBoat();
+#endif
   Event_End();
 }
 
@@ -1107,6 +1135,11 @@ static void Lalivero_TalkAboutIdejimaShip(void) {
 /// Lalivero, step trigger 51 after Venus Lighthouse: Garet turns the leader
 /// back toward Babi's ship and the wharf the guard was keeping.
 static void Lalivero_TurnBackToTheShip(void) {
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+  if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
+      GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN) &&
+      GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) return;
+#endif
   Event_Start();
   Event_SetMessageId(MsgLaliveroWhereGoingArentWeTaking);
   Event_ShowMessage(ACTOR_GARET, 0);
@@ -1978,6 +2011,9 @@ struct Trigger gLaliveroTriggers[] = {
 };
 
 struct Trigger gLaliveroTriggersAfterLighthouse[] = {
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    { TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), LALIVERO_TO_WORLD_MAP_EAST },
+#endif
     { TRIGGER_TALK, ACTOR_KEGARE_AFTER_VENUS, FLAG_DARK_KEGARE_BEATEN, EVENT(Lalivero_TalkToKegare) },
     { TRIGGER_STEP, 50, FLAG_IODEM_FAREWELL_SEEN, EVENT(Lalivero_IodemGivesBlackOrb) },
     { TRIGGER_STEP, 51, CONDITION_ALWAYS, EVENT(Lalivero_TurnBackToTheShip) },

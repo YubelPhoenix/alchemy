@@ -1106,3 +1106,6 @@ main	rom_tail_02	games/tbs/src/map/fab_veylan_storehouse/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_lodging/map
 main	rom_tail_02	games/tbs/src/map/map_editor_mournholloweasthome/map
 main	rom_main_02	games/tbs/src/field/naval_eastern
+main	rom_tail_02	games/tbs/src/map/fab_veylan_netmaker/map
+main	rom_tail_02	games/tbs/src/map/fab_veylan_quay_home/map
+main	rom_tail_02	games/tbs/src/map/fab_veylan_pilot_home/map

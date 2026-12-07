@@ -15,19 +15,44 @@ def test_map_registry_append_only():
     # Other Pass457 visual drafts may already change other rows. Preserve this
     # map's ID and both original interior rows, rather than asserting against
     # unrelated artwork updates.
-    assert len(old)==247 and len(cur)>=247
+    assert len(old)==247 and len(cur)==251
+    assert cur[247]==[920,876,816,817,818,819]
+    assert [row[0] for row in cur[248:251]]==[921,922,923]
     assert cur[244][0]==old[244][0] and cur[245:247]==old[245:]
     d=mapfab.Source.get('fab_port_veylan')
     assert d.row==244 and list(d.labels[1:])==['Field_FabPortVeylan_'+k for k,_ in mapfab.COMPOSITE_SHEETS]
 def test_existing_exit_and_actor_contract():
     d=mapfab.Source.get('fab_port_veylan'); assert (d.W,d.H)==(36,30)
     actual={(x,y):d.cell(0,x,y)[1] for y in range(d.H) for x in range(d.W) if 1<=d.cell(0,x,y)[1]<=239}
-    assert actual=={(7,11):1,(8,11):1,(18,12):2,(19,12):2,(9,28):3,(10,28):3}
+    assert actual=={(7,11):1,(8,11):1,(18,12):2,(19,12):2,(9,28):3,(10,28):3,(3,11):4,(22,9):5,(4,27):6}
     p='games/tbs/src/scene/northroad_scene_tables.inc'
     current=(ROOT/p).read_text(); old=before(p)
     for key in ('Entrances','Exits','Actors','Triggers'):
         name='sNorthroadPortVeylan'+key+'[] = {'
-        assert current.split(name,1)[1].split('};',1)[0]==old.split(name,1)[1].split('};',1)[0]
+        actual=current.split(name,1)[1].split('};',1)[0]
+        expected=old.split(name,1)[1].split('};',1)[0]
+        # Experimental build may append exactly one guarded berth attendant
+        # and its talk trigger. Every original row, including their order,
+        # must still match. No blanket ignoring conditional rows.
+        if key == 'Entrances':
+            extra = ''.join(f'{{ {e}, CONDITION_ALWAYS, {x}, 0, {z}, FACING_SOUTH, 0, -1, -1, -1, -1, 0 }},\n' for e,x,z in [(4,56,200),(5,360,168),(6,72,456)])
+            expected=expected.replace('{ SCENE_TABLE_END },',extra+'{ SCENE_TABLE_END },')
+        elif key == 'Exits':
+            extra = ''.join(f'SCENE_EXIT({e}, NorthroadVeylan{name}, 1),\n' for e,name in [(4,'Netmaker'),(5,'QuayHome'),(6,'PilotHome')])
+            expected=expected.replace('SCENE_EXITS_END,',extra+'SCENE_EXITS_END,')
+        elif key == 'Actors':
+            add=('#if ASHFALL_NAVAL_EASTERN\n'
+                 '    { SPRITE_MAN_IN_BLUE_BANDANA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(536), PIXELS(0), PIXELS(104), FACING_SOUTH, TALK_FACING_PARTY, 0 },\n'
+                 '#endif\n')
+            assert actual.count(add)==1
+            expected=expected.replace('    { SCENE_TABLE_END',add+'    { SCENE_TABLE_END')
+        elif key == 'Triggers':
+            add='    { TRIGGER_TALK, 11, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanBerth) },\n'
+            assert actual.count(add)==1
+            expected=expected.replace('    { TRIGGER_STEP, 3, CONDITION_ALWAYS, EVENT(Northroad_LeavePortVeylan) },',add+'    { TRIGGER_STEP, 3, CONDITION_ALWAYS, EVENT(Northroad_LeavePortVeylan) },')
+            extra=''.join(f'    {{ TRIGGER_EXIT, {e}, CONDITION_ALWAYS, {e} }},\n' for e in (4,5,6))
+            expected=expected.replace('    { TRIGGERS_END },',extra+'    { TRIGGERS_END },')
+        assert actual==expected
     for xy in [(9,26),(8,12),(19,13),(12,16),(22,22),(17,19)]:
         assert d.cell(0,*xy)[1]==0
         assert tuple(d.d['shapes'][d.cell(0,*xy)[2]])==(0,0,0,0)
@@ -55,3 +80,36 @@ def test_composite_is_reproducible_with_animation():
     script=b.comp.anim_script(); assert script and len(b.comp.d_tiles)<=512
     assert script==(ROOT/'games/tbs/src/map/fab_port_veylan/tileset_anims.tsv').read_text()
     inv=d.d['animationInventory']; assert inv['frameCommands']>0 and inv['destinationTiles']
+
+
+def test_residential_rooms_and_clean_donor_crops():
+    spec=json.loads((ROOT/'tools/ashfall_devkit/map_factory/specs/port_veylan.json').read_text())
+    b=mapfab.Builder(spec);b.build()
+    assert b.lib.prefabs['warehouse']['tags'].count('exclude=0:0:3:1')==1
+    assert 'exclude=0:1:2:1' in b.lib.prefabs['warehouse']['tags']
+    assert 'exclude=0:0:1:5' in b.lib.prefabs['coast_north']['tags']
+    assert not any(p['prefab']=='tree_grove' for p in b.m.placements)
+    text=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
+    for i,name in enumerate(('Netmaker','QuayHome','PilotHome'),4):
+        assert f'SCENE_EXIT({i}, NorthroadVeylan{name}, 1)' in text
+        assert f'SCENE_EXIT(1, NorthroadPortVeylan, {i})' in text
+        assert f'MSGNO(MsgVeylanResidential{name}Thought)' in text
+
+
+def test_raised_garden_has_real_height_stairs_and_boundaries():
+    d=mapfab.Source.get('fab_port_veylan')
+    def cell(x,y):
+        _,beh,z=d.cell(0,x,y);return beh,tuple(d.d['shapes'][z])
+    assert cell(15,25)==(0,(0,4,0,0))
+    assert cell(15,28)==(0,(0,0,0,0))
+    assert cell(15,26)==(0,(2,4,2,0))
+    assert cell(15,27)==(0,(2,2,0,0))
+    for y in range(23,28):
+        assert cell(12,y)[0]==255 and cell(18,y)[0]==255
+    for x in range(12,19):
+        assert cell(x,23)[0]==255
+    for x in (12,13,14,17,18):
+        assert cell(x,27)[0]==255
+    spec=json.loads((ROOT/'tools/ashfall_devkit/map_factory/specs/port_veylan.json').read_text())
+    b=mapfab.Builder(spec);b.build();r=mapfab.reachability(b)
+    assert r['status']=='passed' and not r['unreachable_targets']

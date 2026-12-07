@@ -70383,3 +70383,56 @@ msgstr "Your bags are full. I'll\nkeep the Hard Nut here.{end_wait}"
 msgctxt "MsgWeyardMournhollowJointReward"
 msgid "12768"
 msgstr "Isaac received a Hard Nut!{end_wait}"
+
+
+msgctxt "MsgWeyardCoastalReliefBoat"
+msgid "12769"
+msgstr "We have a small boat\nfor coastal relief.\nBabi's ship stays here.{end_wait}"
+
+msgctxt "MsgWeyardCoastalReliefOffer"
+msgid "12770"
+msgstr "Would you take the boat\nand look for the crews\nthat haven't returned?{end_now}"
+
+msgctxt "MsgWeyardCoastalReliefDirections"
+msgid "12771"
+msgstr "Leave by the east road.\nFollow the coast south.\nThe boat waits there.{end_wait}"
+
+msgctxt "MsgWeyardCoastalReliefDecline"
+msgid "12772"
+msgstr "I understand. We will\nkeep the boat here\nif you change your mind.{end_wait}"
+
+msgctxt "MsgWeyardCoastalReliefOwned"
+msgid "12773"
+msgstr "If you hear from those\ncrews, tell the families\nwhat you know.{end_wait}"
+
+msgctxt "MsgVeylanBerthReturnOffer"
+msgid "12774"
+msgstr "Your boat is moored\njust outside the harbor.\nReady to return to it?{end_now}"
+
+msgctxt "MsgVeylanBerthNoBoat"
+msgid "12775"
+msgstr "This berth is reserved\nfor returning crews.{end_wait}"
+
+msgctxt "MsgVeylanResidentialNetmakerTalk"
+msgid "12776"
+msgstr "I mend the nets until\ndark. The last crew\nleft theirs behind.{end_wait}"
+
+msgctxt "MsgVeylanResidentialNetmakerThought"
+msgid "12777"
+msgstr "The knots are still\ngood. I cannot bring\nmyself to cut them loose.{end_wait}"
+
+msgctxt "MsgVeylanResidentialQuayHomeTalk"
+msgid "12778"
+msgstr "When the wind rises,\nI keep a lamp burning\nin the window.{end_wait}"
+
+msgctxt "MsgVeylanResidentialQuayHomeThought"
+msgid "12779"
+msgstr "The lamp is for my\nson. No one will tell\nme his boat is lost.{end_wait}"
+
+msgctxt "MsgVeylanResidentialPilotHomeTalk"
+msgid "12780"
+msgstr "I used to guide ships past\nthe rocks. Now the charts\nchange with every storm.{end_wait}"
+
+msgctxt "MsgVeylanResidentialPilotHomeThought"
+msgid "12781"
+msgstr "If the coast has shifted,\nthe old soundings may\nlead a crew to its death.{end_wait}"

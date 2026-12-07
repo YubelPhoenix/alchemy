@@ -90,10 +90,14 @@ s32 SceneManager_Run(s32 entrance) {
 #endif
         ) {
       if (gSaveBlock.movementMode == NAVAL_PILOT_MODE &&
+#if ASHFALL_NAVAL_EASTERN
+          NavalPilot_InsideOcean(gSaveBlock.x, gSaveBlock.z))
+#else
           gSaveBlock.x >= NAVAL_PILOT_MIN_X * Q16_ONE &&
           gSaveBlock.x <= NAVAL_PILOT_MAX_X * Q16_ONE &&
           gSaveBlock.z >= NAVAL_PILOT_MIN_Z * Q16_ONE &&
           gSaveBlock.z <= NAVAL_PILOT_MAX_Z * Q16_ONE)
+#endif
         restoreNaval = 1;
       else {
         gSaveBlock.x = NAVAL_PILOT_LAND_X * Q16_ONE;
