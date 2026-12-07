@@ -1109,3 +1109,4 @@ main	rom_main_02	games/tbs/src/field/naval_eastern
 main	rom_tail_02	games/tbs/src/map/fab_veylan_netmaker/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_quay_home/map
 main	rom_tail_02	games/tbs/src/map/fab_veylan_pilot_home/map
+main	rom_tail_02	games/tbs/src/map/fab_rift_nexus/map

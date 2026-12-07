@@ -1,0 +1,7 @@
+# Pass457 Convergence Nexus and mandatory Black Orb continuation.
+09799	message	No. Babi would not\nhave sent us here\nwithout reason.{end_wait}
+09800	message	I was wrong. The time\nhas not yet come.{page_break}We cannot linger here.\nOn to Babi Lighthouse.{end_wait}
+12846	MsgRiftNexusHint	The light flickers in\nand out of sight.\nTry Reveal here.{end_wait}
+12847	MsgRiftNexusWest	A street suspended\nin darkness. The light\nnow holds steady.{end_wait}
+12848	MsgRiftNexusEast	A fragment of a pier.\nThe light now holds\nsteady.{end_wait}
+12849	MsgRiftNexusGate	Two lights feed this\nseal. Use Reveal near\neach of them.{end_wait}

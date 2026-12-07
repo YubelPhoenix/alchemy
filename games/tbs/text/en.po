@@ -54335,15 +54335,11 @@ msgstr "Could Babi have placed\nhis hopes in something\nthat cannot help him?{en
 
 msgctxt "message"
 msgid "09799"
-msgstr "No. Not Babi...{end_wait}"
+msgstr "No. Babi would not\nhave sent us here\nwithout reason.{end_wait}"
 
 msgctxt "message"
 msgid "09800"
-msgstr ""
-"I was wrong{em_dash}it is\n"
-"not yet time.{page_break}"
-"We must press on to\n"
-"Babi Lighthouse.{end_wait}"
+msgstr "I was wrong. The time\nhas not yet come.{page_break}We cannot linger here.\nOn to Babi Lighthouse.{end_wait}"
 
 msgctxt "message"
 msgid "09801"
@@ -70424,3 +70420,19 @@ msgstr "The ration slip fell\nbeside the table.\nYou can look at it.{end_wait}"
 msgctxt "MsgDarkRiftReturnGateHint"
 msgid "12845"
 msgstr "If we need to turn back,\nlook for the violet\nseal on the floor.{end_wait}"
+
+msgctxt "MsgRiftNexusHint"
+msgid "12846"
+msgstr "The light flickers in\nand out of sight.\nTry Reveal here.{end_wait}"
+
+msgctxt "MsgRiftNexusWest"
+msgid "12847"
+msgstr "A street suspended\nin darkness. The light\nnow holds steady.{end_wait}"
+
+msgctxt "MsgRiftNexusEast"
+msgid "12848"
+msgstr "A fragment of a pier.\nThe light now holds\nsteady.{end_wait}"
+
+msgctxt "MsgRiftNexusGate"
+msgid "12849"
+msgstr "Two lights feed this\nseal. Use Reveal near\neach of them.{end_wait}"

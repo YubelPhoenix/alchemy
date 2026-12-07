@@ -3,21 +3,21 @@
   "name": "Umbral Rift",
   "group": "Dungeons",
   "tracker_known": "Established multiple rooms and protected Heart/??? scenes; Pass384: new callback only for actual affirmative Venus disclosure. No other changes to rooms, anchor or optional ritual. Host branch verified.; Pass457 Ritual Room: native Venus Lighthouse floor seal and Fountain Hall masonry at 27 visual positions; pentagram, exit, reward marker, all 16384 collision/shape cells and existing tile indices preserved. Wraith accepted formation 390 now clears stale sequence result before pending; rejected requests retain previous state. Exact final diagnostic report 470 confirms four-member entry, one 9000 HP enemy and fresh result; no victory, defeat or Mystery Blade reward acceptance. Earlier failed assertion and interrupted attempts retained. 28 focused tests passed, four deselected; 7898 static story contracts, narrative gate zero new proven findings.; Pass457 Beacon lower relic court: native Venus seal and Fountain gallery masonry; 20 positions, 40 changed packed art words, 10 appended metatiles; 16,384 packed behavior, shape and event-bit samples identical. Native lower court and west gallery traversal plus Causeway roundtrip (reports 529–530); not a complete convergence redesign.; Pass457 Causeway: 54 art/geometry positions edited, 33 additional reachable floor cells, native Set43 Venus seal and Mercury masonry; existing charge triggers, actor positions, central route, prior walkable cells and reward code preserved. Eight focused host tests passed, two skipped; map quality zero errors. Source-only, not native acceptance.",
-  "tracker_next": "Native two-charge circuit, both approach loops, full-bag reward retry and Save/Continue; finish Wraith victory/reward, convergence architecture and Harmel collision.",
-  "purpose": "Established optional ritual/anchor and protected Heart/??? narrative.",
-  "player_objective": "Explore existing rooms and investigate anchors/ritual; complete route pending.",
-  "why_the_party_visits": "OPEN: not yet recorded; fill from the location source and design review",
-  "entrances": "OPEN: not yet recorded; fill from the location source and design review",
-  "exits": "OPEN: not yet recorded; fill from the location source and design review",
-  "required_progression": "OPEN: not yet recorded; fill from the location source and design review",
-  "quest_and_puzzle_dependencies": "OPEN: not yet recorded; fill from the location source and design review",
-  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
-  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "tracker_next": "Native two-charge circuit, both approach loops, full-bag reward retry and Save/Continue; finish Wraith victory/reward, convergence architecture and Harmel collision.; Prioritize Harmel exterior and chapel architecture, Menardi Atropos staging and existing optional encounter; preserve both Maze connections, chapel return, approved dialogue and independent battle flags. Verify native battle, victory/defeat, aftermath and persistence. Nexus exact-build two-anchor circuit passed; locked gate, return routes, legacy saves and natural playthrough remain open. Continue Wraith reward, Throne aftermath and wider convergence; do not make optional encounters compulsory.",
+  "purpose": "Established optional ritual/anchor and protected Heart/??? narrative. The Convergence Nexus tests how local Psynergy stabilizes two unrelated architectural fragments without naming their worlds or explaining the destination.",
+  "player_objective": "Explore existing rooms and investigate anchors/ritual; complete route pending. On the throne route, investigate two floating lights using Reveal and cross the northern seal.",
+  "why_the_party_visits": "The monolith appeared near Vale; Isaac investigates the risk to home and the source of the breach. No knowledge of the alternate-world figures is assumed before the original encounters.",
+  "entrances": "World monolith to Fountain after Colosso; existing optional loop through Crossbone, Maze, Memory, Ritual preserved. On the main branch Causeway north opens Nexus south; Nexus north seal opens Beacon lower entrance. Twin Maze has two existing connections to Harmel; Harmel leads to its chapel.",
+  "exits": "Fountain exits to world map; Memory shortcut and original optional routes preserved. Nexus south returns to Causeway north, Beacon lower arch returns to Nexus north, throne south returns to Beacon. Harmel chapel exits to Harmel, which returns to Twin Maze via both established approaches.",
+  "required_progression": "Fountain seal then Causeway, two local Nexus Reveal anchors, Beacon, and throne audience. Existing saves with Beacon-crossed flag retain passage without re-solving. Both new flags persist independently.",
+  "quest_and_puzzle_dependencies": "Nexus requires Reveal (already acquired before Colosso); local 32px rectangular range around each light, either order. Both or the legacy crossed flag permit the gate. Retreat via south unconditional. Original optional Causeway circuit and Wraith remain separate.",
+  "npc_interactions": "Menardi Atropos: existing optional talk-initiated duel in Harmel chapel, preserve approved dialogue and staging; broader interactions require review.",
+  "encounters": "Menardi Atropos: optional solo formation 391, independent pending and victory flags; Wraith formation 390 in Ritual Room; protected throne encounters. New final-build battle acceptance pending.",
   "rewards": "Causeway: restore HP/PP at light, charge both existing seals and claim one Psy Crystal; inventory-safe retry, nonrepeatable. Optional Ritual Wraith: Mystery Blade, native victory and reward not yet accepted.",
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
   "narrative_connections": "OPEN: not yet recorded; fill from the location source and design review",
   "persistence": "Pass449 two old-layout saves were stuck; one-time migration flag 0xb29 relocates to valid entrance while preserving discoveries; native new-layout save reload exact position passed. Full natural campaign save compatibility remains open. Pass450 lower circuit native save/reload passes; old Maze cartridge compatibility not tested.",
-  "architecture_review": "Pass448: all eight active source maps rendered; Maze and Throne long narrow circulation, Causeway and Beacon narrow linear approaches, Memory and Ritual preserve narrative landmarks. Separate five-chamber Crossbone prototype (38x34); 535 reachable cells in static model, no walkable cells outside floor plan; not integrated or native tested. Existing map source unchanged. Pass449 isolated installed 38x34 candidate with five connected areas, unchanged scene IDs/exit triggers; native tests passed. Flat repetitive appearance remains a candidate only. Pass450 Maze candidate: two chambers and north bypass, 223 original traversable cells preserved, 392 total connected in static model. Five doorways retained; unwanted Harmel transition persists on continuous north traversal. Pass454 correction: exact linked scene 510 is battle, not Harmel (209). Encounter formation 337 is native to Maze. Original failure retained; no geometry changed. Pass455: map191 local composite with Kalay facade/paving and Tolbi timber/mooring/cargo, 159 revised cells; all collision and trigger bits preserved. Imported roof moved to opaque layer after native blend mismatch. Pass457 Causeway: 11 additional walkable floor cells form east and west loops around submerged ruin pools; central corridor, exits, original trigger words and remaining void preserved. Reused native art. Not a complete Rift redesign. Pass457 throne: Throne side galleries redesigned across 130 layout cells; 58 of those receive Altin and Maze fragment art edits. Diagnostic both wings, Save/Continue and central approach passed. Pass457 Memory Room: removed 20 oversized decorative void overlay cells to expose the recognizable staircase and furniture. All 16,384 packed grid cells preserve collision, shape and high bits. Map Factory preview and static map quality pass. Native Maze→Memory→Maze and Memory→Fountain shortcut diagnostics passed on exact ROM fddf6a0174; no complete architecture or natural acceptance. Pass457 Ritual Room: native Venus Lighthouse floor seal and Fountain Hall masonry at 27 visual positions; pentagram, exit, reward marker, all 16384 collision/shape cells and existing tile indices preserved. Wraith accepted formation 390 now clears stale sequence result before pending; rejected requests retain previous state. Exact final diagnostic report 470 confirms four-member entry, one 9000 HP enemy and fresh result; no victory, defeat or Mystery Blade reward acceptance. Earlier failed assertion and interrupted attempts retained. 28 focused tests passed, four deselected; 7898 static story contracts, narrative gate zero new proven findings.; Pass457 Causeway: 54 art/geometry positions edited, 33 additional reachable floor cells, native Set43 Venus seal and Mercury masonry; existing charge triggers, actor positions, central route, prior walkable cells and reward code preserved. Eight focused host tests passed, two skipped; map quality zero errors. Source-only, not native acceptance.",
+  "architecture_review": "Pass448: all eight active source maps rendered; Maze and Throne long narrow circulation, Causeway and Beacon narrow linear approaches, Memory and Ritual preserve narrative landmarks. Separate five-chamber Crossbone prototype (38x34); 535 reachable cells in static model, no walkable cells outside floor plan; not integrated or native tested. Existing map source unchanged. Pass449 isolated installed 38x34 candidate with five connected areas, unchanged scene IDs/exit triggers; native tests passed. Flat repetitive appearance remains a candidate only. Pass450 Maze candidate: two chambers and north bypass, 223 original traversable cells preserved, 392 total connected in static model. Five doorways retained; unwanted Harmel transition persists on continuous north traversal. Pass454 correction: exact linked scene 510 is battle, not Harmel (209). Encounter formation 337 is native to Maze. Original failure retained; no geometry changed. Pass455: map191 local composite with Kalay facade/paving and Tolbi timber/mooring/cargo, 159 revised cells; all collision and trigger bits preserved. Imported roof moved to opaque layer after native blend mismatch. Pass457 Causeway: 11 additional walkable floor cells form east and west loops around submerged ruin pools; central corridor, exits, original trigger words and remaining void preserved. Reused native art. Not a complete Rift redesign. Pass457 throne: Throne side galleries redesigned across 130 layout cells; 58 of those receive Altin and Maze fragment art edits. Diagnostic both wings, Save/Continue and central approach passed. Pass457 Memory Room: removed 20 oversized decorative void overlay cells to expose the recognizable staircase and furniture. All 16,384 packed grid cells preserve collision, shape and high bits. Map Factory preview and static map quality pass. Native Maze→Memory→Maze and Memory→Fountain shortcut diagnostics passed on exact ROM fddf6a0174; no complete architecture or natural acceptance. Pass457 Ritual Room: native Venus Lighthouse floor seal and Fountain Hall masonry at 27 visual positions; pentagram, exit, reward marker, all 16384 collision/shape cells and existing tile indices preserved. Wraith accepted formation 390 now clears stale sequence result before pending; rejected requests retain previous state. Exact final diagnostic report 470 confirms four-member entry, one 9000 HP enemy and fresh result; no victory, defeat or Mystery Blade reward acceptance. Earlier failed assertion and interrupted attempts retained. 28 focused tests passed, four deselected; 7898 static story contracts, narrative gate zero new proven findings.; Pass457 Causeway: 54 art/geometry positions edited, 33 additional reachable floor cells, native Set43 Venus seal and Mercury masonry; existing charge triggers, actor positions, central route, prior walkable cells and reward code preserved. Eight focused host tests passed, two skipped; map quality zero errors. Source-only, not native acceptance.; Pass457 Nexus appended map row 251: generated 40x42 layout with street fragment, pier fragment, monuments and northern seal. 517 reachable cells; user visual acceptance pending. Native TBS resources, not newly imported TLA.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -156,6 +156,24 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "Pass457 Beacon-Court checkpoint indexed reports; diagnostic fixture only."
+    },
+    {
+      "test": "Nexus initial western Reveal activation",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "704: range failure retained."
+    },
+    {
+      "test": "Nexus Causeway entry, independent west/east Reveal and north exit to Beacon",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "705: exact final ROM, 20-step diagnostic circuit, not natural campaign."
+    },
+    {
+      "test": "Harmel chapel Menardi Atropos combined-build challenge, victory/defeat, return and Save/Continue",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "Existing encounter preserved in source; no new native battle acceptance."
     }
   ],
   "visual_findings": [
@@ -272,6 +290,15 @@
       ],
       "graphics_candidates": 0,
       "source": "games/tbs/src/map/map_192/map.s"
+    },
+    {
+      "row": 251,
+      "label": "Field_FabRiftNexus",
+      "scenes": [
+        "UmbralNexus"
+      ],
+      "graphics_candidates": null,
+      "source": "games/tbs/src/map/fab_rift_nexus/map.s"
     }
   ],
   "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",

@@ -156,6 +156,12 @@ enum {
 /// before the beacon.
 enum { UMBRAL_BEACON_SIGHT_STEP = 0x20, UMBRAL_BEACON_STEP = 0x21 };
 
+// The Nexus is appended rather than renumbering old scenes and saved positions.
+enum { UMBRAL_NEXUS_FROM_BEACON = 1 };
+enum { UMBRAL_NEXUS_TO_CAUSEWAY = 1, UMBRAL_NEXUS_TO_BEACON = 2,
+       UMBRAL_NEXUS_GATE_STEP = 0x25 };
+enum { ACTOR_NEXUS_WEST = ACTOR_FIRST_PLACED, ACTOR_NEXUS_EAST };
+
 /// The one placed actor in each of the Fountain Hall (the rift light that
 /// opens on the seal), the Memory Room (the dark orb) and the Causeway (the
 /// light that restores the party).
@@ -798,14 +804,17 @@ static u32 sUmbralThroneExits[] = {
     SCENE_EXIT(UMBRAL_MEMORY_TO_STAIR, UmbralFountain, UMBRAL_FOUNTAIN_FROM_RIGHT_ARCH),
     SCENE_EXITS(UmbralCauseway),
     SCENE_EXIT(UMBRAL_CAUSEWAY_TO_FOUNTAIN, UmbralFountain, UMBRAL_FOUNTAIN_FROM_CAUSEWAY),
-    SCENE_EXIT(UMBRAL_CAUSEWAY_TO_THRONE, UmbralBeacon, ENTRANCE_DEFAULT),
+    SCENE_EXIT(UMBRAL_CAUSEWAY_TO_THRONE, UmbralNexus, ENTRANCE_DEFAULT),
+    SCENE_EXITS(UmbralNexus),
+    SCENE_EXIT(UMBRAL_NEXUS_TO_CAUSEWAY, UmbralCauseway, UMBRAL_CAUSEWAY_FROM_THRONE),
+    SCENE_EXIT(UMBRAL_NEXUS_TO_BEACON, UmbralBeacon, ENTRANCE_DEFAULT),
     SCENE_EXITS(UmbralRitual),
     SCENE_EXIT(UMBRAL_RITUAL_TO_MAZE, UmbralMaze, UMBRAL_MAZE_FROM_RITUAL),
     SCENE_EXITS(UmbralCrossbone),
     SCENE_EXIT(UMBRAL_CROSSBONE_TO_FOUNTAIN, UmbralFountain, UMBRAL_FOUNTAIN_FROM_LEFT_ARCH),
     SCENE_EXIT(UMBRAL_CROSSBONE_TO_MAZE, UmbralMaze, ENTRANCE_DEFAULT),
     SCENE_EXITS(UmbralBeacon),
-    SCENE_EXIT(UMBRAL_BEACON_TO_CAUSEWAY, UmbralCauseway, UMBRAL_CAUSEWAY_FROM_THRONE),
+    SCENE_EXIT(UMBRAL_BEACON_TO_CAUSEWAY, UmbralNexus, UMBRAL_NEXUS_FROM_BEACON),
     SCENE_EXIT(UMBRAL_BEACON_TO_THRONE, UmbralThrone, ENTRANCE_DEFAULT),
     SCENE_EXITS(EditorExportTrial),
     SCENE_EXIT(EDITOR_HARMEL_TO_MAZE_WEST, UmbralMaze, EDITOR_MAZE_FROM_HARMEL_WEST),
@@ -1294,6 +1303,67 @@ static struct Trigger sUmbralBeaconTriggers[] = {
     {TRIGGERS_END},
 };
 
+// Reveal must be cast within two cells of each light. A remote cast cannot
+// charge either anchor; the two flags persist independently in cartridge saves.
+static void UmbralRift_NexusReveal(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 x, z, flag = 0;
+  if (!leader) return;
+  x = leader->x.part.pixel;
+  z = leader->z.part.pixel;
+  if (x >= 120 && x <= 184 && z >= 344 && z <= 408)
+    flag = FLAG_RIFT_NEXUS_WEST;
+  else if (x >= 456 && x <= 520 && z >= 344 && z <= 408)
+    flag = FLAG_RIFT_NEXUS_EAST;
+  if (flag && !GameFlag_Get(flag)) {
+    GameFlag_Set(flag);
+    Sound_PlaySong(SE_WARP);
+  }
+}
+static void UmbralRift_NexusWest(void) {
+  Event_Start();
+  FieldMessage_Show(GameFlag_Get(FLAG_RIFT_NEXUS_WEST) ? MsgRiftNexusWest : MsgRiftNexusHint, 1);
+  Event_End();
+}
+static void UmbralRift_NexusEast(void) {
+  Event_Start();
+  FieldMessage_Show(GameFlag_Get(FLAG_RIFT_NEXUS_EAST) ? MsgRiftNexusEast : MsgRiftNexusHint, 1);
+  Event_End();
+}
+static void UmbralRift_NexusGate(void) {
+  Event_Start();
+  // Existing saves that reached the throne already can use the shortcut.
+  if (GameFlag_Get(FLAG_DARK_RIFT_BEACON_CROSSED) ||
+      (GameFlag_Get(FLAG_RIFT_NEXUS_WEST) && GameFlag_Get(FLAG_RIFT_NEXUS_EAST))) {
+    Sound_PlaySong(SE_WARP);
+    Import_EventSetExitRequest(UMBRAL_NEXUS_TO_BEACON);
+  } else {
+    FieldMessage_Show(MsgRiftNexusGate, 1);
+  }
+  Event_End();
+}
+static struct SceneEntrance sUmbralNexusEntrances[] = {
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 328, 0, 632, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {UMBRAL_NEXUS_FROM_BEACON, CONDITION_ALWAYS, 328, 0, 136, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {SCENE_TABLE_END},
+};
+static struct ActorTemplate sUmbralNexusActorTemplates[] = {
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(152), 0, PIXELS(376), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(488), 0, PIXELS(376), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+static struct Trigger sUmbralNexusTriggers[] = {
+    {TRIGGER_EXIT, UMBRAL_NEXUS_TO_CAUSEWAY, CONDITION_ALWAYS, UMBRAL_NEXUS_TO_CAUSEWAY},
+    {TRIGGER_STEP, UMBRAL_NEXUS_GATE_STEP, CONDITION_ALWAYS, EVENT(UmbralRift_NexusGate)},
+    {TRIGGER_TALK, ACTOR_NEXUS_WEST, CONDITION_ALWAYS, EVENT(UmbralRift_NexusWest)},
+    {TRIGGER_TALK, ACTOR_NEXUS_EAST, CONDITION_ALWAYS, EVENT(UmbralRift_NexusEast)},
+    {PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, CONDITION_ALWAYS, EVENT(UmbralRift_NexusReveal)},
+    {TRIGGERS_END},
+};
+
+#define UMBRAL_IN_NEXUS() ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralNexus)
 #define UMBRAL_IN_BEACON() ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralBeacon)
 
 #define UMBRAL_IN_CAUSEWAY() \
@@ -1311,6 +1381,7 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialEntrances;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualEntrances
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneEntrances
+         : UMBRAL_IN_NEXUS()    ? sUmbralNexusEntrances
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconEntrances
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayEntrances
          : UMBRAL_IN_MEMORY()   ? sUmbralMemoryEntrances
@@ -1327,6 +1398,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialActors;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualActorTemplates
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneActorTemplates
+         : UMBRAL_IN_NEXUS()    ? sUmbralNexusActorTemplates
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconActorTemplates
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayActorTemplates
          : UMBRAL_IN_MEMORY()   ? sUmbralMemoryActorTemplates
@@ -1340,6 +1412,7 @@ const struct Trigger *Scene_GetTriggers(void) {
   return UMBRAL_IN_RITUAL()      ? (UmbralRift_KarisRewardAvailable() ?
                                       sUmbralRitualRewardTriggers : sUmbralRitualTriggers)
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneTriggers
+         : UMBRAL_IN_NEXUS()    ? sUmbralNexusTriggers
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconTriggers
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayTriggers
          : UMBRAL_IN_MEMORY()   ? sUmbralMemoryTriggers

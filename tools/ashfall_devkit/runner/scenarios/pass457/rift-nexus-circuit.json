@@ -1,0 +1,211 @@
+{
+  "name": "rift-nexus-circuit",
+  "note": "Diagnostic Causeway arrival, ordinary controller puzzle route. No flags seeded for Nexus, and old Beacon-crossed flag cleared. Not natural full campaign.",
+  "requires_symbols": [
+    "MsgRiftNexusGate",
+    "SceneId_UmbralNexus"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCauseway",
+    "entrance": 1,
+    "xz": [
+      120,
+      88
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8dd",
+      "0x8f3"
+    ],
+    "clear": [
+      "0x8f6",
+      "0xb6e",
+      "0xb6f"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralNexus",
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 0
+        }
+      }
+    },
+    {
+      "shot": "south-entry"
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb6e": 0,
+          "0xb6f": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        392
+      ],
+      "map": "Field_FabRiftNexus",
+      "avoid": [
+        [
+          152,
+          376
+        ],
+        [
+          488,
+          376
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        37
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralNexus"
+    },
+    {
+      "shot": "west-court"
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb6e": 1,
+          "0xb6f": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        488,
+        392
+      ],
+      "map": "Field_FabRiftNexus",
+      "avoid": [
+        [
+          152,
+          376
+        ],
+        [
+          488,
+          376
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        37
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralNexus"
+    },
+    {
+      "shot": "east-court"
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb6e": 1,
+          "0xb6f": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        328,
+        120
+      ],
+      "map": "Field_FabRiftNexus",
+      "avoid": [
+        [
+          152,
+          376
+        ],
+        [
+          488,
+          376
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        37
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralNexus"
+    },
+    {
+      "shot": "northern-seal"
+    },
+    {
+      "walk_to": [
+        328,
+        88
+      ],
+      "map": "Field_FabRiftNexus",
+      "avoid": [
+        [
+          152,
+          376
+        ],
+        [
+          488,
+          376
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        37
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralBeacon"
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon",
+        "flags": {
+          "0xb6e": 1,
+          "0xb6f": 1
+        }
+      }
+    },
+    {
+      "shot": "beacon-arrival"
+    }
+  ]
+}

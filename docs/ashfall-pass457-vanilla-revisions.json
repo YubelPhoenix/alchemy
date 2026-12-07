@@ -1748,6 +1748,20 @@
       "original": "Could Babi{pause_20_skippable} have\\nbeen wrong?{end_wait}",
       "revised": "Could Babi have placed\nhis hopes in something\nthat cannot help him?{end_wait}",
       "reason": "Iodem confronts the unresponsive Black Orb without altering its use or later explanation."
+    },
+    {
+      "id": "09799",
+      "context": "message",
+      "original": "No. Not Babi...{end_wait}",
+      "revised": "No. Babi would not\nhave sent us here\nwithout reason.{end_wait}",
+      "reason": "The party questions the failure without undermining Babi’s established conviction."
+    },
+    {
+      "id": "09800",
+      "context": "message",
+      "original": "I was wrong{em_dash}it is\nnot yet time.{page_break}We must press on to\nBabi Lighthouse.{end_wait}",
+      "revised": "I was wrong. The time\nhas not yet come.{page_break}We cannot linger here.\nOn to Babi Lighthouse.{end_wait}",
+      "reason": "Babi retains responsibility for his mistake and the same lighthouse destination; urgency rather than arbitrary despair."
     }
   ],
   "additions": [
@@ -2532,6 +2546,26 @@
       "id": "12845",
       "context": "MsgDarkRiftReturnGateHint",
       "reason": "First beacon crossing hints at the visible throne return gate; no new flag."
+    },
+    {
+      "id": "12846",
+      "context": "MsgRiftNexusHint",
+      "reason": "Convergence Nexus local Reveal puzzle, no identity or destination revelations."
+    },
+    {
+      "id": "12847",
+      "context": "MsgRiftNexusWest",
+      "reason": "Convergence Nexus local Reveal puzzle, no identity or destination revelations."
+    },
+    {
+      "id": "12848",
+      "context": "MsgRiftNexusEast",
+      "reason": "Convergence Nexus local Reveal puzzle, no identity or destination revelations."
+    },
+    {
+      "id": "12849",
+      "context": "MsgRiftNexusGate",
+      "reason": "Convergence Nexus local Reveal puzzle, no identity or destination revelations."
     }
   ],
   "item_slot_allocations": [

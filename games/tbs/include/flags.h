@@ -3351,3 +3351,7 @@
 #define FLAG_BLACKMERE_THEFT_CORROBORATED 0xb6b
 #define FLAG_BLACKMERE_THEFT_RECLAIMED 0xb6c
 #define FLAG_BLACKMERE_THEFT_MERCY 0xb6d
+
+/* GPT: independent local Reveal anchors in the Convergence Nexus. */
+#define FLAG_RIFT_NEXUS_WEST 0xb6e
+#define FLAG_RIFT_NEXUS_EAST 0xb6f
