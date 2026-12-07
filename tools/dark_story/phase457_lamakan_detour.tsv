@@ -1,0 +1,4 @@
+# Ash Jenna unverified route choice
+12900	MsgWeyardAshCaveBait	Look in the upper passage.\nYou might find the one\nyou are looking for.{page_break}Or will you leave without\neven looking?{end_wait}
+12901	MsgWeyardAshCaveChoice	Check the upper passage\nbefore leaving the cave?{end_now}
+12902	MsgWeyardAshCaveDisproof	A strap, not a sighting.\nNothing here tells us\nwhere Jenna is.{end_wait}

@@ -1434,6 +1434,11 @@
    "name": "FLAG_WEYARD_ALTIN_SUPPLY_FILED",
    "owner": "gpt",
    "state": "registered"
+  },
+  "0xb80": {
+   "name": "FLAG_WEYARD_ASH_CAVE_DETOUR",
+   "owner": "gpt",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

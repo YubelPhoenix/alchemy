@@ -18,3 +18,6 @@ This is the principal opportunity for Aja and Ash Jenna to carry the antagonist 
 
 ## Author clarification — Altin relief crew
 Aja directly hired the thieves to seize Altin relief cargo. This is author-level fact, not party knowledge. Isaac witnesses the attempted robbery and obtains the route docket, not proof of the employer. Keep the independent Goma criminals separate. No premature Felix encounter or new protected dialogue.
+
+## Lamakan unverified lead
+Ash Jenna taunts Isaac with a possibility in the upper cave, not a witnessed location. Fresh survey parties can accept an additional search or refuse. The genuine lower survey and guard remain mandatory; accepting also requires the existing upper trace, which yields an unidentified strap, never proof of Jenna or Felix. The existing optional upper trace and its later earned callbacks remain valid. Legacy completed surveys receive no new obligation.

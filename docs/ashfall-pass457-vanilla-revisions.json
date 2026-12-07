@@ -1867,6 +1867,13 @@
       "original": "Even the mine is\\nsubmerged. No one\\ncan enter it.{end_wait}",
       "revised": "The mine is flooded.\nWithout it, we have\nno wages or food.{page_break}The main supply wagons\nwere sent another way.\nWe are still waiting.{end_wait}",
       "reason": "Update an earlier phase-29 vanilla replacement; clarify diversion and shortage without naming a culprit."
+    },
+    {
+      "id": "06543",
+      "context": "message",
+      "original": "You will need the power\\nof Reveal to cross the\\nevil Lamakan Desert.{end_wait}",
+      "revised": "Use Reveal to cross\nLamakan Desert.{page_break}The heat alone cannot\nexplain what lies there.{end_wait}",
+      "reason": "Revises existing phase-75 replacement; Hama warns of misleading desert appearances without anticipating Ash Jenna or new knowledge."
     }
   ],
   "additions": [
@@ -2941,6 +2948,21 @@
       "id": "12899",
       "context": "MsgWeyardAltinSupplyKalayReply",
       "reason": "Fresh Altin relief-route battle and earned Kalay docket; independent of optional Kegare, no proven Aja culpability."
+    },
+    {
+      "id": "12900",
+      "context": "MsgWeyardAshCaveBait",
+      "reason": "Fresh Lamakan survey choice: unverified bait, no knowledge of the captives; extra upper Reveal search on acceptance."
+    },
+    {
+      "id": "12901",
+      "context": "MsgWeyardAshCaveChoice",
+      "reason": "Fresh Lamakan survey choice: unverified bait, no knowledge of the captives; extra upper Reveal search on acceptance."
+    },
+    {
+      "id": "12902",
+      "context": "MsgWeyardAshCaveDisproof",
+      "reason": "Fresh Lamakan survey choice: unverified bait, no knowledge of the captives; extra upper Reveal search on acceptance."
     }
   ],
   "item_slot_allocations": [

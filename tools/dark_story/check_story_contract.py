@@ -293,10 +293,18 @@ def check_flags_and_quest_order() -> None:
     require(function(lamakan, "LamakanDesert_SayMia").strip() ==
             "Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);",
             "Normal Mia must not use a retired alternate portrait")
-    require("Event_AskYesNo" not in finale and
+    # The author-approved navigation detour is not a recruitment choice.
+    require(finale.count("Event_AskYesNo") == 1 and
+            re.search(r"if \(GameFlag_Get\(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING\)\) \{\s*"
+                      r"Event_SetMessageId\(MsgWeyardAshCaveBait\);\s*"
+                      r"Event_ShowMessageThenWait\(ACTOR_LAMAKAN_ASH_JENNA, 0, 20\);\s*"
+                      r"Event_SetMessageId\(MsgWeyardAshCaveChoice\);\s*"
+                      r"Event_OpenMessage\(ACTOR_PARTY_LEADER, 0\);\s*"
+                      r"if \(Event_AskYesNoWithActorAnimation\(ACTOR_PARTY_LEADER, 0\) == 0\)\s*"
+                      r"GameFlag_Set\(FLAG_WEYARD_ASH_CAVE_DETOUR\);\s*\}", finale) is not None and
             "FLAG_DARK_ASH_JENNA_ACCEPTED" not in finale and
             "FLAG_DARK_ASH_JENNA_REFUSED" not in finale,
-            "Ash Jenna cannot recruit Isaac or trigger a Lamakan choice")
+            "Lamakan permits only the fresh-survey navigation choice, never recruitment")
     assert_speaker(finale, "MsgDarkFinaleJenna2", "ACTOR_LAMAKAN_ASH_JENNA")
     require("MsgDarkFinaleJennaThreat" in finale and
             "GameFlag_Set(FLAG_DARK_FINALE_DONE)" in finale,

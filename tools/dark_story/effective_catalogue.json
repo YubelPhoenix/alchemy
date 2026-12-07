@@ -154,6 +154,11 @@
       "context": "MsgAltinEvenTheMineIsSubmergedNo",
       "tsv": "The mine is flooded.\\nWithout it, we have\\nno wages or food.{end_wait}",
       "effective": "The mine is flooded.\\nWithout it, we have\\nno wages or food.{page_break}The main supply wagons\\nwere sent another way.\\nWe are still waiting.{end_wait}"
+    },
+    "06543": {
+      "context": "message",
+      "tsv": "You will need it to\\ncross Lamakan Desert.{page_break}The heat is not all\\nthat is wrong there.{end_wait}",
+      "effective": "Use Reveal to cross\\nLamakan Desert.{page_break}The heat alone cannot\\nexplain what lies there.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

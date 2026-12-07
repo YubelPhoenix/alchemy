@@ -33993,9 +33993,9 @@ msgstr ""
 msgctxt "message"
 msgid "06543"
 msgstr ""
-"You will need it to\n"
-"cross Lamakan Desert.{page_break}The heat is not all\n"
-"that is wrong there.{end_wait}"
+"Use Reveal to cross\n"
+"Lamakan Desert.{page_break}The heat alone cannot\n"
+"explain what lies there.{end_wait}"
 
 msgctxt "message"
 msgid "06544"
@@ -70593,3 +70593,15 @@ msgstr "Altin was sent to the\nback of the queue.\nHere is their docket.{end_wai
 msgctxt "MsgWeyardAltinSupplyKalayReply"
 msgid "12899"
 msgstr "Route lists again...\nI will keep this with\nour own records.{end_wait}"
+
+msgctxt "MsgWeyardAshCaveBait"
+msgid "12900"
+msgstr "Look in the upper passage.\nYou might find the one\nyou are looking for.{page_break}Or will you leave without\neven looking?{end_wait}"
+
+msgctxt "MsgWeyardAshCaveChoice"
+msgid "12901"
+msgstr "Check the upper passage\nbefore leaving the cave?{end_now}"
+
+msgctxt "MsgWeyardAshCaveDisproof"
+msgid "12902"
+msgstr "A strap, not a sighting.\nNothing here tells us\nwhere Jenna is.{end_wait}"

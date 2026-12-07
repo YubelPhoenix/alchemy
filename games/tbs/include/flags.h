@@ -3381,3 +3381,6 @@
 #define FLAG_WEYARD_ALTIN_SUPPLY_FIGHT 0xb7d
 #define FLAG_WEYARD_ALTIN_SUPPLY_CLEARED 0xb7e
 #define FLAG_WEYARD_ALTIN_SUPPLY_FILED 0xb7f
+
+/* GPT: earned Lamakan false-lead detour choice. */
+#define FLAG_WEYARD_ASH_CAVE_DETOUR 0xb80

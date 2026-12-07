@@ -466,6 +466,10 @@ static void LamakanDesert_RecordUpperTrace(void) {
   Event_Start();
   FieldMessage_Show(MsgWeyardLamakanUpperTraceRead, 1);
   GameFlag_Set(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
+  if (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR)) {
+    Event_SetMessageId(MsgWeyardAshCaveDisproof);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
   LamakanDesert_UpdateSurveyMarker();
   Event_End();
 }
@@ -479,7 +483,8 @@ static void LamakanDesert_StepOnUpperTrace(void) {
 
 static void LamakanDesert_LeaveAfterSurvey(void) {
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave &&
-      GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) &&
+      (GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) ||
+       GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR)) &&
       GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
       LamakanDesert_UpperTracePending()) {
     Event_Start();
@@ -566,6 +571,15 @@ static void LamakanDesert_AshJennaFinale(void) {
   Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
   Event_SetMessageId(MsgWeyardAshFelixAnswer);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  // Only fresh survey parties receive the choice. Older saves never acquire a new gate.
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING)) {
+    Event_SetMessageId(MsgWeyardAshCaveBait);
+    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    Event_SetMessageId(MsgWeyardAshCaveChoice);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0)
+      GameFlag_Set(FLAG_WEYARD_ASH_CAVE_DETOUR);
+  }
   Event_SetMessageId(MsgDarkFinaleJennaCruel);
   Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
   Event_SetMessageId(MsgDarkFinaleIvanLeave);
