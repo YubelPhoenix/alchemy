@@ -728,14 +728,21 @@ enum WraithSlot {
 #define WRAITH_UTILITY_USED_BIT (1u << 5)
 // Persistent preference, toggled only when a death strike actually stages.
 #define WRAITH_NEXT_DEATH_SIZE_BIT (1u << 7)
+// A staged death strike reserves the following round for other attacks.
+#define WRAITH_DEATH_RECOVERY_BIT (1u << 8)
 STATIC_ASSERT(((WRAITH_DEATH_USED_BIT | WRAITH_UTILITY_USED_BIT |
-                WRAITH_NEXT_DEATH_SIZE_BIT) &
+                WRAITH_NEXT_DEATH_SIZE_BIT | WRAITH_DEATH_RECOVERY_BIT) &
                (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
 
 static void BossAI_WraithBeginRound(void) {
   struct Unit *unit = BossAI_FindRow(ENEMY_ROW_VENGEFUL_WRAITH);
-  if (unit != 0)
-    unit->aiActionIndex &= ~(WRAITH_DEATH_USED_BIT | WRAITH_UTILITY_USED_BIT);
+  if (unit != 0) {
+    u32 memory = unit->aiActionIndex;
+    unit->aiActionIndex = memory & ~(WRAITH_DEATH_USED_BIT |
+        WRAITH_UTILITY_USED_BIT | WRAITH_DEATH_RECOVERY_BIT);
+    if (memory & WRAITH_DEATH_USED_BIT)
+      unit->aiActionIndex |= WRAITH_DEATH_RECOVERY_BIT;
+  }
 }
 
 static void BossAI_WraithNoteTurn(struct Unit *unit,
@@ -753,8 +760,9 @@ static void BossAI_WraithNoteTurn(struct Unit *unit,
 }
 
 /// A solo swordswoman must force the party to respond every round.
-/// Prioritize one death strike while multiple opponents stand; alternate
-/// the two strikes across rounds, then use Jupiter attacks or useful support.
+/// Alternate the two death strikes while multiple opponents stand, with
+/// a recovery round after each staged strike. Other turns use Jupiter
+/// attacks, sword techniques or useful support.
 static s32 BossAI_WraithChooseSlot(struct Unit *unit, s32 firstPick) {
   struct BossPartyView view;
   u32 memory = unit->aiActionIndex;
@@ -763,7 +771,8 @@ static s32 BossAI_WraithChooseSlot(struct Unit *unit, s32 firstPick) {
   if (!firstPick)
     return WRAITH_ASURA;
   BossAI_ViewParty(&view);
-  if (view.alive > 1 && !(memory & WRAITH_DEATH_USED_BIT)) {
+  if (view.alive > 1 && !(memory & (WRAITH_DEATH_USED_BIT |
+                                     WRAITH_DEATH_RECOVERY_BIT))) {
     // Death Size is an uncosted enemy strike; even when sealed she can
     // use her sword. Annihilation may be refused while Psynergy is sealed.
     if (unit->psySeal != 0 || unit->pp < 18 ||
