@@ -3362,3 +3362,8 @@
 #define FLAG_RIFT_ARCHIVE_WEST 0xb72
 #define FLAG_RIFT_ARCHIVE_EAST 0xb73
 #define FLAG_RIFT_ARCHIVE_CLAIMED 0xb74
+
+/* GPT: fresh root-defense confirmation and independent caravan loss account. */
+#define FLAG_WEYARD_TRET_ROOTS_CONFIRM 0xb75
+#define FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN 0xb76
+#define FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED 0xb77

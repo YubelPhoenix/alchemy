@@ -1379,6 +1379,21 @@
    "name": "FLAG_WEYARD_SANCTUM_DUEL_PENDING",
    "owner": "Sol Sanctum Menardi exact victory routing",
    "state": "registered"
+  },
+  "0xb75": {
+   "name": "FLAG_WEYARD_TRET_ROOTS_CONFIRM",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb76": {
+   "name": "FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb77": {
+   "name": "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED",
+   "owner": "gpt",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

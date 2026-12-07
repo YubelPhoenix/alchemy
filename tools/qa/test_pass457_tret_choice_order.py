@@ -18,6 +18,7 @@ enum{'''+','.join(ids)+'''};
 static int f[64], msg, starts, ends, restores, rejects, battles;
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;}
+static void GameFlag_Clear(int x){f[x]=0;}
 static void Event_SetMessageId(int m){msg=m;}
 static void Event_Start(void){starts++;}
 static void Event_End(void){ends++;}
@@ -41,5 +42,11 @@ for(int defeated=0;defeated<2;defeated++)for(int pending=0;pending<2;pending++)f
  assert(rejects==!defeated);assert(battles==(defeated&&pending&&!cured&&l&&r));assert(restores==(defeated&&(!pending||cured)));
  assert(f[FLAG_WEYARD_TRET_ROOTS_PENDING]==pending&&f[FLAG_KOLIMA_CURSE_LIFTED]==cured);
 }
+memset(f,0,sizeof(f)); f[FLAG_TRET_DEFEATED]=1;f[FLAG_WEYARD_TRET_ROOTS_CONFIRM]=1;
+restores=rejects=battles=0; KolimaForestTree_UseHermesWater();
+assert(!restores&&!rejects&&!battles&&msg==MsgWeyardTretConfirmHint&&f[FLAG_WEYARD_TRET_ROOTS_CONFIRM]);
+KolimaForestTree_ReadTretThoughts();assert(f[FLAG_WEYARD_TRET_ROOTS_CONFIRM]);
+KolimaForestTree_ReadLaurelThoughts();assert(!f[FLAG_WEYARD_TRET_ROOTS_CONFIRM]&&msg==MsgWeyardTretConfirmLaurel);
+KolimaForestTree_UseHermesWater();assert(restores==1&&!battles);
 assert(starts==ends);return 0;}
 ''')

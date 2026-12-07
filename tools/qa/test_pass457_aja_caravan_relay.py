@@ -18,7 +18,7 @@ static void Event_SetMessageId(int m){msg=m;}
 static void Event_ShowMessageAndWait(int a,int f){assert(!f&&count<8);logbuf[count]=msg;speakers[count++]=a;}
 '''+body+'''
 int main(void){
-for(int mask=0;mask<8;mask++)for(int visit=0;visit<2;visit++){
+for(int mask=0;mask<(1<<NFLAGS);mask++)for(int visit=0;visit<2;visit++){
  for(int i=0;i<NFLAGS;i++)bits[i]=(mask>>i)&1;
  int before[NFLAGS];memcpy(before,bits,sizeof bits);count=started=ended=0;
  Kalay_CaravanAccountAftermath();int n=0;
@@ -28,6 +28,7 @@ for(int mask=0;mask<8;mask++)for(int visit=0;visit<2;visit++){
   assert(logbuf[n]==MsgWeyardAjaCaravanRelayIsaac&&speakers[n++]==ACTOR_PARTY_LEADER);
   assert(logbuf[n]==MsgWeyardAjaCaravanRelayReply&&speakers[n++]==ACTOR_WOMAN_ON_HAMMETS_CARAVANS);
  }
+ if(bits[FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED])assert(logbuf[n++]==MsgWeyardAjaCargoCaravanAfter);
  assert(count==n&&started==1&&ended==1&&!memcmp(before,bits,sizeof bits));
 }return 0;}
 ''')

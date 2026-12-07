@@ -29414,10 +29414,7 @@ msgstr ""
 
 msgctxt "MsgBilibinItsOverOverMilordDecidedNot"
 msgid "05841"
-msgstr ""
-"No. Lord McCoy\n"
-"has stopped the work.\n"
-"The forest needs time.{end_wait}"
+msgstr "No. Lord McCoy has\nstopped the work. We\nneed timber for homes.{end_wait}"
 
 msgctxt "MsgBilibinHmphMyPalaceIsNotFinished"
 msgid "05842"
@@ -35399,10 +35396,7 @@ msgstr "Feizhi really did see it.\nI should have listened\nto her sooner.{end_wa
 
 msgctxt "MsgKalayWelcomeInPeace"
 msgid "06769"
-msgstr ""
-"Welcome to Kalay. You may\n"
-"enter, but leave trouble at\n"
-"the gate.{end_wait}"
+msgstr "Welcome to Kalay.\nThe roads are open,\nbut not all are safe.{end_wait}"
 
 msgctxt "MsgKalaySoldiersProtectPeace"
 msgid "06770"
@@ -70471,3 +70465,55 @@ msgstr "A vial lies between\nthe pages. The ink\nfalls still.{end_wait}"
 msgctxt "MsgRiftArchiveEmpty"
 msgid "12860"
 msgstr "The pages are blank.\nThe vial is gone.{end_wait}"
+
+msgctxt "MsgWeyardTretConfirmHint"
+msgid "12861"
+msgstr "The roots are clear.\nRead Laurel before we\nuse the water.{end_wait}"
+
+msgctxt "MsgWeyardTretConfirmLaurel"
+msgid "12862"
+msgstr "I can feel him again.\nThe living roots are\nready to drink.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoWorkerOffer"
+msgid "12863"
+msgstr "You saw our lost cargo.\nThe watch in Kalay needs\na separate account.{page_break}Aja sought our routes.\nWe cannot say she took\nthose supplies.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoChoice"
+msgid "12864"
+msgstr "Carry the loss account\nwith the warning?{end_now}"
+
+msgctxt "MsgWeyardAjaCargoWorkerTaken"
+msgid "12865"
+msgstr "Here is my account.\nIt names the loss,\nnot the thief.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoWorkerDecline"
+msgid "12866"
+msgstr "I will keep the copy.\nAsk if you change\nyour mind.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoWorkerRemind"
+msgid "12867"
+msgstr "The watch at Kalay\ncan keep the account\nwith their own records.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoWorkerFiled"
+msgid "12868"
+msgstr "Good. A copy exists\nbeyond these walls.\nWe can speak of the loss.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoGuardIsaac"
+msgid "12869"
+msgstr "This is a record of\nmissing supplies on\nthe road to Bilibin.{page_break}It does not accuse Aja.\nBut the merchants need\nto know what was lost.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoGuardReply"
+msgid "12870"
+msgstr "We will keep a copy\napart from the route\nlists and their seals.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoGuardAfter"
+msgid "12871"
+msgstr "The loss is recorded.\nWe will not let a seal\nerase what was reported.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoCaravanAfter"
+msgid "12872"
+msgstr "We will count the loads\nbefore they leave and\nagain when they arrive.{page_break}The families will hold\na copy. No merchant can\nspeak for all of us.{end_wait}"
+
+msgctxt "MsgWeyardAjaCargoCaravanMind"
+msgid "12873"
+msgstr "If someone changes the\nlist, we will have our\nown account to compare.{end_wait}"

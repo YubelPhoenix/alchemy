@@ -1,0 +1,20 @@
+# Pass 457 — Tret recovery and Aja cargo continuity
+
+Parent `5a35fe699fc53e9c4b6ff258460e2a35d647dc59`. Official checkpoint 456; open pass 457. Source and build local, no push/merge, music suspension preserved.
+
+## Actual changes
+- Tret: exact successful root battle return sets confirmation 0xb75. Talk and water paths wait for Laurel Mind Read; clear only after dialogue; no additional requirement for earlier saves already past battle. No combat balance change.
+- Aja: Goma report + Bilibin warning acceptance permit separate after-curse worker account; 0xb76 accepted, 0xb77 filed with Kalay watch. Decline/retry, reminders, repeat filing acknowledgement, independent caravan response and Mind Read. No accusations beyond evidence, no reward/coin changes. Existing letter/account/Suhalla callbacks retained in talk; newest earned Mind Read takes priority over previous Mind Read flavors (intentional progression of civilian knowledge).
+- Registered replacements 05841/06769; 13 additions 12861–12873. Flags registered in GPT allocation.
+
+## Character ledger
+Aja: implemented as above. Ash Jenna: no new arc content; corrected repeated Isaac reply already present, preserve Bilibin/Lamakan/Suhalla, alternate origins, unrepentance, Vale optional superboss only. Kegare: no substantive change; confirmed miner callback independent of house witness, preserve Mia impersonation and native party-presence requirements. Sarah: no new scene; next substantive link to Felix/Sheba investigation, without assuming optional prior meetings. ??? Heart: no new scene; preserve Matthew, disfigurement, betrayal/coercion and mugshot gates. ???: no new scene; preserve concealed identity, Psynergy motives, Empyror light, hierarchy and approved dialogue. Unknown Venus 11258 still names Ash Jenna when othersKnown is false; protected review/author authorization needed.
+
+## Claude audit reconciliation
+Both original audit documents preserved in history; source verified earlier fixes: miner gate `FLAG_WEYARD_ALTIN_SHOP_CLEARED`; #11448 revised; Vale optional superboss comment corrected; naval trial setter exists Lalivero.c; #11898 protected intentional foreshadow. Sol Sanctum has diagonal seal/Menardi mechanics, Goma has crate/guard, Tret has clues and defense; older audit predated these. Full orphan/chronology/mixed-tone/knowledge review unfinished. Felix, Sheba, Kraden original narrative gaps remain. Full historical handoff preserved and targeted sections consulted; not a claim that every line was independently re-audited. Full narrative suite interrupted after partial output; no overall pass asserted.
+
+## Evidence
+ROM `6ea76402a13921365127e65ed14fa04328847b7e3a007a1221b8e2afa7567841`; ELF `785b15061f6ca46396285e87f1ed1f42633f102af7bd0e32c02da2d1eaa83fd1`. Exact native 713 (Laurel confirmation), 714 (guard filing), 715 (caravan response); all three diagnostic, passed. Seven targeted host tests; 8199 static story contracts, 280 protected messages, 1589 layout messages/1931 pages/max 27, 6722 effective rows. Build and overlay checks pass. No natural progression or native save/reload of new flags yet; premature water refusal host-tested only. Previous ROM and ELF retained separately. 712 historical index rows preserved, 715 total; 26 prior locally bundled evidence directories plus 3 new; historical raw evidence remains in referenced archives.
+
+## Next assignments
+Prioritize Felix/Sheba/Kraden connections (Sarah and Ash Jenna), a meaningful new mandatory Sol/Goma/Tret gameplay segment beyond dialogue, and native connected completion of existing new flags. Follow original allocation across multiple rounds rather than claiming exact percentages here: mandatory 30%, architecture 25%, completion 15%, characters 10%, combat 10%, engineering 10%. No new maps, music, combat balance, maritime, Rift, Harmel, Wraith or Blackmere changes in this round; all remain active. Claude owns Varethia/Namaris/Worldforge terrain. Use generators and native tooling when relevant. December 8 integration milestone only; no main merge.

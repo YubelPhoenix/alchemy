@@ -217,6 +217,7 @@ static void KolimaForestTree_RootBattleReturn(void) {
       gSaveBlock.entrance == TRET_ROOT_DEFENSE_RETURN &&
       gSaveBlock.sequenceResult == 3) {
     GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_PENDING);
+    GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_CONFIRM);
   }
   GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_FIGHT);
 }
@@ -307,6 +308,10 @@ static void KolimaForestTree_TalkToTret(void) {
       Event_SetMessageId(KolimaForestTree_RootHint());
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
+  } else if (GameFlag_Get(FLAG_TRET_DEFEATED) &&
+             GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_CONFIRM)) {
+    Event_SetMessageId(MsgWeyardTretConfirmHint);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   } else {
     if (GameFlag_Get(FLAG_TRET_DEFEATED) != 0) {
       KolimaForestTree_PlayGesture(ACTOR_INVISIBLE_TRET,
@@ -357,6 +362,13 @@ static void KolimaForestTree_ReadLaurelThoughts(void) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD) ?
         MsgWeyardTretLaurelAfterRoots : MsgWeyardTretLaurelThought);
     GameFlag_Set(FLAG_WEYARD_TRET_LAUREL_HEARD);
+  } else if (GameFlag_Get(FLAG_TRET_DEFEATED) &&
+             GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_CONFIRM)) {
+    Event_SetMessageId(MsgWeyardTretConfirmLaurel);
+    Event_ShowMessageAndWait(ACTOR_LAUREL, 0);
+    GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_CONFIRM);
+    Event_End();
+    return;
   } else {
     Event_SetMessageId(MsgKolimaHealingWatersMercuryLighthouseMight);
   }
@@ -402,6 +414,10 @@ static void KolimaForestTree_UseHermesWater(void) {
       Event_SetMessageId(KolimaForestTree_RootHint());
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
+  } else if (GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_CONFIRM)) {
+    // Do not spend the water until Laurel has confirmed the roots can drink.
+    Event_SetMessageId(MsgWeyardTretConfirmHint);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   } else {
     KolimaForestTree_RestoreTret();
   }

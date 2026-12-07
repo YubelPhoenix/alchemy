@@ -269,6 +269,29 @@ static void McCoyPalaceGrounds_TalkToNorthWorkerAfterCurse(void) {
     }
   }
   Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_REPORTED) &&
+      GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN)) {
+    if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
+      Event_SetMessageId(MsgWeyardAjaCargoWorkerFiled);
+      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+    } else if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN)) {
+      Event_SetMessageId(MsgWeyardAjaCargoWorkerRemind);
+      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+    } else {
+      Event_SetMessageId(MsgWeyardAjaCargoWorkerOffer);
+      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+      Event_SetMessageId(MsgWeyardAjaCargoChoice);
+      FieldMessage_ShowAtActor(ACTOR_NORTH_WORKER, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        Event_SetMessageId(MsgWeyardAjaCargoWorkerTaken);
+        Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+        GameFlag_Set(FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN);
+      } else {
+        Event_SetMessageId(MsgWeyardAjaCargoWorkerDecline);
+        Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+      }
+    }
+  }
   Event_End();
 }
 

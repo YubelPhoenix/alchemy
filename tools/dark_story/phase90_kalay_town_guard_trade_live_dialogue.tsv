@@ -1,6 +1,6 @@
 # Kalay town, trade, Lord Hammet, Lady Layana, gates and post-rescue dialogue.
 # Automatic 27-column wrapping; original end controls preserved.
-06769	MsgKalayWelcomeInPeace	Welcome to Kalay. You may\nenter, but leave trouble at\nthe gate.{end_wait}
+06769	MsgKalayWelcomeInPeace	Welcome to Kalay.\nThe roads are open,\nbut not all are safe.{end_wait}
 06770	MsgKalaySoldiersProtectPeace	We guard the roads\nand the palace. Most\ndays that's enough.{page_break}Lately I'm not so sure.{end_wait}
 06771	MsgKalayHammetGenerousMerchant	Hammet made a fortune\ntrading. He could\nhave kept it all.{page_break}He built a town instead.{end_wait}
 06772	MsgKalayHammetOnJourney	Hammet should have\nbeen home by now.{page_break}No one at the palace will\ntell us what's happened.{end_wait}

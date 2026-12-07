@@ -1804,6 +1804,20 @@
       "original": "Yes. That would be best.\nLeave immediately.{end_wait}",
       "revised": "Yes. Do not lose\nany more time here.\nLeave immediately.{end_wait}",
       "reason": "Kalay reunion: Layana and Hammet emphasize the cost of the delay without changing Ivan’s duty or next destination."
+    },
+    {
+      "id": "05841",
+      "context": "MsgBilibinItsOverOverMilordDecidedNot",
+      "original": "It's over! Over! Milord\\ndecided not to\\nbuild the palace.{end_wait}",
+      "revised": "No. Lord McCoy has\\nstopped the work. We\\nneed timber for homes.{end_wait}",
+      "reason": "Palace work halted after curse; redirect scarce timber toward homes rather than another palace."
+    },
+    {
+      "id": "06769",
+      "context": "MsgKalayWelcomeInPeace",
+      "original": "Welcome to Kalay! You\\nmay enter, so long as you\\ndo not disrupt the peace.{end_wait}",
+      "revised": "Welcome to Kalay.\\nThe roads are open,\\nbut not all are safe.{end_wait}",
+      "reason": "Kalay guard distinguishes open roads from safe commerce; no accusation or new gate."
     }
   ],
   "additions": [
@@ -2663,6 +2677,71 @@
       "id": "12860",
       "context": "MsgRiftArchiveEmpty",
       "reason": "Optional Archive reflection, record and single-claim reward; no identity or destination claim."
+    },
+    {
+      "id": "12861",
+      "context": "MsgWeyardTretConfirmHint",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12862",
+      "context": "MsgWeyardTretConfirmLaurel",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12863",
+      "context": "MsgWeyardAjaCargoWorkerOffer",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12864",
+      "context": "MsgWeyardAjaCargoChoice",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12865",
+      "context": "MsgWeyardAjaCargoWorkerTaken",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12866",
+      "context": "MsgWeyardAjaCargoWorkerDecline",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12867",
+      "context": "MsgWeyardAjaCargoWorkerRemind",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12868",
+      "context": "MsgWeyardAjaCargoWorkerFiled",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12869",
+      "context": "MsgWeyardAjaCargoGuardIsaac",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12870",
+      "context": "MsgWeyardAjaCargoGuardReply",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12871",
+      "context": "MsgWeyardAjaCargoGuardAfter",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12872",
+      "context": "MsgWeyardAjaCargoCaravanAfter",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
+    },
+    {
+      "id": "12873",
+      "context": "MsgWeyardAjaCargoCaravanMind",
+      "reason": "Fresh Tret cure confirmation or independent, earned Bilibin/Kalay cargo accountability; no attribution of loss to Aja."
     }
   ],
   "item_slot_allocations": [
