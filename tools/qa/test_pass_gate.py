@@ -165,7 +165,9 @@ def test_unaudited_date_mismatch_warns():
 # Neglect tiers.
 def test_neglect_tiers():
     t = pg.tiers(DATA)
-    assert t['tret'] == 'block' and t['aqueduct'] == 'deferred'      # aqueduct waits on a design decision
+    # The Aqueduct waited on a design decision (deferred) until the author approved its redesign on 2026-12-06;
+    # since then its neglect counts like any other row's.
+    assert t['tret'] == 'block' and t['aqueduct'] == 'block'
     assert t['observatory'] == 'review'                              # unknown history
     data = copy.deepcopy(DATA)
     for age, expect in ((5, None), (6, 'warn'), (10, 'escalate'), (15, 'review'), (20, 'block')):
@@ -202,6 +204,13 @@ def test_po_parser_reads_multiline():
 def test_canon_registry_protects_records():
     reg = json.loads((ROOT / 'docs/ashfall-canon-registry.json').read_text())
     errors, reviews = pg.canon_check(DATA, reg, reg)
+    assert not errors
+    # A character without an approved canon entry goes to human review (Aja had one until 2026-12-06).
+    gap = copy.deepcopy(reg)
+    for c in gap['original_characters']:
+        if c['id'] == 'aja':
+            c['canon_heading'] = None; c['canon_gap'] = 'needs an author-approved entry'
+    errors, reviews = pg.canon_check(DATA, gap, gap)
     assert not errors and any('Aja' in r for r in reviews)
     cut = copy.deepcopy(reg)
     cut['geography'] = [g for g in cut['geography'] if g['id'] != 'namaris']

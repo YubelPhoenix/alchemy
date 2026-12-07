@@ -37,3 +37,31 @@ Maps built (static evidence only; nothing integrated, no scenes, no events):
 Not done: waterfall and surveyors' camp on floor 1; scenes, exits, flags (Claude range), the drain, Move knots, Growth
 vines, Frost pillars, Reveal hollow, chests, shortcut ladder (quest_gen); guardian and blight formations (GPT);
 emulator verification (GPT).
+
+## Status (2026-12-06, later)
+
+- Floors 2-3 no longer reuse Tret Tree rooms: they cannot be crossed without the Tret Tree's cocoon-jump events
+  (tree_rooms.c). Pascal chose to rebuild them with Dunforge's cave brush (Goma Cave walls, Tret vines).
+- Floor 1: exits in the map (1 up to Kolima Forest at the entry doorway, 2 down to floor 2); solvable door to door.
+- Floors 2-3: first cave-brush drafts (`hr_f23_build.py`), doorways with exits, vines placed on rock faces
+  automatically. NOT ready: floor 2's channel does not yet span the crossing wall to wall; floor 3's arena and
+  passages merge into one open hall. Next: fix both, then solvability across all three floors.
+- Then: a Hollow Roots overlay and three scenes (no generator exists for a new overlay family; Northroad's family
+  would give the wrong area name and music), the Kolima Forest entrance (a vanilla scene change), events and puzzles,
+  encounters (formation 402 is already Tret's root defense, so not a reserved Hollow Roots formation: needs a choice).
+
+## Combat reservations (confirmed 2026-12-06, GPT via Pascal)
+
+| Formation | Enemies |
+|---|---|
+| 406 | Blightcap x2, Rot Creeper x1 |
+| 407 | Blightcap x1, Rot Creeper x2 |
+| 408 | Root Warden (880 HP), the guardian (3A) |
+
+Encounter zone 120, slots 0-2, expected defeated counts 3, 3 and 1. Formation 402 stays Tret's root defense; 409 and
+410 are reserved for the Buried Observatory and the Forbidden Sanctum. The combat implementation is in GPT's cumulative
+Pass 457 candidate; its Hollow Roots combat handoff is to be reconciled (message ids) against this branch.
+
+Next: a dedicated overlay-family generator (overlay_gen.py was not recoverable; scene_gen only extends existing
+families), integrated with Map Factory, Dunforge and quest_gen: safe resource allocation, append-only scene
+registration, defensive dispatch tables, reciprocal entrances, overlay capacity checks; native verification by GPT.

@@ -1,64 +1,156 @@
 {
  "id": "hr_f3",
  "label": "HollowRootsF3",
- "note": "Hollow Roots floor 3: 3A guardian arena, 3B heart of the roots. Tret Tree rooms E-F (TBS map_046), each used once; room D is kept for the hidden chamber if 2C needs a second room.",
- "library": "hollow_roots_in",
- "tileset": "map_046",
+ "note": "Hollow Roots floor 3 (the heart), cavern brush: arrival (exit 1 up to floor 2), 3A the guardian's arena, 3B the heart of the roots (reward), the shortcut room (exit 2 up to floor 1's entry shelf).",
+ "library": "hollow_roots",
+ "tileset": "map_021",
+ "composite": true,
  "size": [
-  43,
-  17
+  52,
+  36
  ],
- "seed": 31,
+ "seed": 33,
  "sections": [
   {
-   "name": "rooms",
+   "name": "cave",
    "ops": [
     {
-     "op": "place",
-     "prefab": "room_e",
-     "at": [
-      0,
-      0
-     ]
-    },
-    {
-     "op": "place",
-     "prefab": "room_f",
-     "at": [
-      21,
-      0
+     "op": "cavern",
+     "maps": [
+      "map_021"
+     ],
+     "mask": [
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                        ...         ",
+      "     ....!....                         ...!....     ",
+      "    .....!.....                       ....!.....    ",
+      "     ..........                       ..........    ",
+      "      ........                        .........     ",
+      "       ......                         ........      ",
+      "       ...   ..                     ..  ..          ",
+      "              ..                   ..               ",
+      "                .                 .                 ",
+      "                 ..             ..                  ",
+      "                  ..           ..                   ",
+      "                    .         .                     ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                         .                          ",
+      "                         .                          ",
+      "                         .                          ",
+      "                         .                          ",
+      "                        ..                          ",
+      "                      ........                      ",
+      "                    ...........                     ",
+      "                   ............                     ",
+      "                    ...........                     ",
+      "                     ..........                     ",
+      "                       ..                           ",
+      "                                                    ",
+      "                                                    "
+     ],
+     "pins": [
+      {
+       "from": "map_021",
+       "rect": [
+        6,
+        2,
+        2,
+        4
+       ],
+       "at": [
+        9,
+        3
+       ],
+       "snap": true,
+       "door": 1
+      },
+      {
+       "from": "map_021",
+       "rect": [
+        6,
+        2,
+        2,
+        4
+       ],
+       "at": [
+        42,
+        3
+       ],
+       "snap": true,
+       "door": 2
+      }
+     ],
+     "rooms": [
+      {
+       "kind": "arena",
+       "name": "guardian",
+       "at": [
+        25,
+        18
+       ],
+       "r": 5
+      },
+      {
+       "kind": "treasure",
+       "name": "heart_chest",
+       "at": [
+        25,
+        33
+       ],
+       "dir": "south"
+      }
+     ],
+     "face_props": [
+      {
+       "prefab": "vine_hang",
+       "count": 3
+      },
+      {
+       "prefab": "vine_creep",
+       "count": 1
+      }
      ]
     },
     {
      "op": "overlay",
-     "prefab": "vine_hang",
+     "prefab": "rocks",
      "at": [
-      4,
-      3
+      20,
+      29
+     ],
+     "layers": [
+      1
      ]
     },
     {
      "op": "overlay",
-     "prefab": "vine_creep",
+     "prefab": "pebble",
      "at": [
-      10,
-      12
+      29,
+      31
+     ],
+     "layers": [
+      1
      ]
     },
     {
      "op": "overlay",
-     "prefab": "vine_hang",
+     "prefab": "pebble",
      "at": [
-      30,
-      2
-     ]
-    },
-    {
-     "op": "overlay",
-     "prefab": "vine_low",
-     "at": [
-      24,
-      11
+      8,
+      10
+     ],
+     "layers": [
+      1
      ]
     }
    ]

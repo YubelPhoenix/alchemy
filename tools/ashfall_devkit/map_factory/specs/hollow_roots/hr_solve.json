@@ -1,0 +1,17 @@
+{
+ "floors": {"f1": "hr_f1.json", "f2": "hr_f2.json", "f3": "hr_f3.json"},
+ "start": ["f1", 10, 6],
+ "goal": ["f3", 50, 10],
+ "links": [
+  ["f1", 29, 3, "f2", 1, 9],
+  ["f2", 16, 9, "f2", 37, 9], ["f2", 38, 9, "f2", 15, 9],
+  ["f2", 30, 16, "f2", 51, 6], ["f2", 51, 5, "f2", 30, 15],
+  ["f2", 30, 7, "f3", 13, 5],
+  ["f3", 1, 9, "f2", 30, 15],
+  ["f3", 9, 16, "f3", 22, 9], ["f3", 21, 9, "f3", 9, 15],
+  ["f3", 37, 9, "f3", 50, 15], ["f3", 50, 16, "f3", 36, 9]
+ ],
+ "blocked": {},
+ "puzzles": [],
+ "note": "Hollow Roots, all three floors: entry doorway (floor 1) to the heart of the roots (floor 3, room B). Exits as in hr_f1/hr_f2/hr_f3; the floor hole in room D drops to room E. Puzzles join as their events are written."
+}

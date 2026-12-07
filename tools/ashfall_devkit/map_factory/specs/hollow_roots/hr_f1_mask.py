@@ -40,8 +40,8 @@ lane([(20, 26), (24, 26)], 2, floor)
 PIN2 = dict(**{'from': 'map_021'}, rect=[3, 14, 5, 5], at=[7, 22 + TOP])   # its south-west rock corner, whole
 # Native doorways cut in a rock face, stairs inside (map_021): the way up to Kolima Forest from the entry shelf,
 # and the way down to floor 2 from the stairs room.
-DOOR_UP = dict(**{'from': 'map_021'}, rect=[6, 2, 2, 4], at=[9, 3], snap=True)
-DOOR_DOWN = dict(**{'from': 'map_021'}, rect=[24, 5, 3, 3], at=[28, 1], snap=True)
+DOOR_UP = dict(**{'from': 'map_021'}, rect=[6, 2, 2, 4], at=[9, 3], snap=True, door=1)
+DOOR_DOWN = dict(**{'from': 'map_021'}, rect=[24, 5, 3, 3], at=[28, 1], snap=True, door=2)
 # The river's south bank and the cliff under it, whole (map_021 x19..27, y11..13): the river runs along the top of a
 # low cliff, and the hall lies below it, as in Goma Cave.
 BANK = dict(**{'from': 'map_021'}, rect=[19, 11, 9, 3], at=[23, 21])
@@ -57,9 +57,13 @@ blob(28, 4, 4, 2, floor, seed=5)
 blob(44, 18, 3, 2.5, floor, seed=6)
 
 # Goma Cave's lake meets rock at its south-west corner: the cave wall comes in there.
-rock = {(x, y) for x in range(0, 10) for y in range(22, 30)}   # the rock behind the lake's corner
+rock = set()   # (the lake's rock corner set-piece blocked the way down from the entry shelf: dropped for now)
 # The river runs into rock at its east end, as Goma Cave's does, instead of stopping short on open floor.
-rock |= {(x, y) for x in range(31, 34) for y in range(16, 21)}
+rock |= {(x, y) for x in range(30, 32) for y in range(16, 20)}
+# ...and the way round the river's mouth, east of that rock, joins the hall to the north bank (the solvability
+# check found the stairs unreachable without it).
+for c in [(x, y) for x in range(32, 35) for y in range(15, 25)]:
+    fixed.add(c); floor.add(c)
 floor -= water
 # Cells the repair must keep: ladder foot, stairs, bridge ends, vine foot, chest.
 for c in [(9, 5), (9, 6), (28, 3), (24, 22), (24, 17), (34, 26), (44, 17)]:
@@ -81,7 +85,7 @@ spec = dict(id='hr_f1', label='HollowRootsF1',
             note='Hollow Roots floor 1 (Root Hollow), layout preview. Single level for now: the entry shelf (H8) and '
                  'sprout ledge (H4) are drawn at cave-floor height until the ledges are built. No events yet.',
             library='hollow_roots', tileset='map_021', composite=True, size=[W, H], seed=11,
-            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN, PIN2, DOOR_UP, DOOR_DOWN])] + [
+            sections=[dict(name='cave', ops=[dict(op='cavern', maps=['map_021'], mask=rows, pins=[PIN, DOOR_UP, DOOR_DOWN])] + [
                 dict(op='overlay', prefab=p, at=[x, y + TOP]) for p, x, y in VINES] + [
                 dict(op='overlay', prefab=p, at=[x, y + TOP], layers=[1]) for p, x, y in ROCKS])])
 json.dump(spec, open(sys.argv[1], 'w'), indent=1)

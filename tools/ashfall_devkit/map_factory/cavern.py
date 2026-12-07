@@ -456,6 +456,8 @@ def op_cavern(b, sec, rect, i, op, rng):
     "maps": native caves to learn from (same tileset as the spec's; default Goma Cave's map_022 and map_024).
     "pins": native rectangles copied in ({"from", "rect", "at"}; "only": "water" for water and shores; "layers":
     [1, 2] to copy only the wall/prop layers, e.g. a doorway, keeping this map's ground and its phase).
+    "rooms": ready-made rooms drawn into the mask first (arena, treasure, hidden, outcrop; see shape_rooms); their
+    spots (guardian, chest, hidden neck) are kept on the builder as b.spots for events.
     "mask": rows of characters over the rect: "." floor, "~" water (blocked), "!" floor the repair pass must not move (doorways, puzzle spots), "#" solid rock it must not
     open (the layer engine), "%" a block of
     rock standing in the cave (pillar or cliff face, ringed like native ones), anything else void; the ring of
@@ -568,7 +570,7 @@ def op_cavern(b, sec, rect, i, op, rng):
 # own phase, the learned wall pieces on layer 1, nothing on layer 2. Walls never come from anywhere but layer 1 of
 # the native map, so nothing else (torches, water, doorways) can turn up in them.
 
-OUT_WORDS = {'map_021': (219, 216, 343), 'map_046': (1, 6)}
+OUT_WORDS = {'map_021': (219, 216, 343), 'map_046': (1, 6), 'map_022': (151,), 'map_024': (157,)}
 # Maps whose walls follow their collision rather than a band round the floor: the picture of a cell shows the
 # collision `shift` rows south (raised walls are drawn north of where they stand). The Tret Tree interior draws
 # its round room walls and the beams inside them this way, and its floor is a set of plank pieces on layer 1.
@@ -577,8 +579,11 @@ SHIFT = {'map_046': 2}
 # mostly beams): its plain plank and the plank variants with knots and grain, plain plank most often.
 FILL_WORDS = {'map_046': {53: 12, 85: 2, 89: 2, 86: 2, 84: 2, 83: 1, 88: 1, 130: 1}}
 # Tile numbers the outside is drawn with (any flip): a layer-1 metatile made only of these is outside.
-OUT_TILES = {'map_021': {0x82}, 'map_046': {45132 & 0x3ff}}
-EMPTY_WORDS = {'map_021': 2, 'map_046': 53}
+OUT_TILES = {'map_021': {0x82}, 'map_046': {45132 & 0x3ff}, 'map_022': {0x82}, 'map_024': {0x82}}
+EMPTY_WORDS = {'map_021': 2, 'map_046': 53, 'map_022': 5, 'map_024': 0}
+# Maps whose FEATURES rectangles (orbs, doorways, the bridge) are banned outright for wall pieces too: Goma Cave's
+# other rooms, whose orbs sit away from the faces (map_021's orbs sit on faces, so it bans only the orb cells).
+BAN_FEATURES = {'map_022', 'map_024'}
 ORB_WORDS = {'map_021': set(range(8, 19))}
 DOORS = {'map_021': [(6, 2, 3, 3), (24, 4, 3, 4)]}  # wall pieces with a doorway cut in them: not brush pieces
 # (FEATURES, the light orbs, are banned too: the wall pieces behind an orb carry its glow.)
@@ -628,6 +633,8 @@ class WallModel:
                     self.darkish.add((ref + '~mirror', src.W - 1 - c[0], c[1]))
             banned = {(x, y) for fx, fy, fw, fh in DOORS.get(ref, ())
                       for x in range(fx - 1, fx + fw + 1) for y in range(fy - 1, fy + fh + 1)}
+            if ref in BAN_FEATURES:
+                banned |= {(x, y) for fx, fy, fw, fh in FEATURES.get(ref, ()) for x in range(fx, fx + fw) for y in range(fy, fy + fh)}
             # Wall torches: the wall piece under each light orb (layer-2 orb words) has the torch flame in it.
             orb = ORB_WORDS.get(ref, ())
             banned |= {c for c in out if (src.cell(2, *c)[0] & 4095) in orb}
@@ -658,10 +665,17 @@ class WallModel:
                                      if not any(out.get((x + a, y + d), True) for a, d in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)))
                                      and (x, y) not in banned)
             self.period[ref] = base_period(src); per = self.period[ref]
-            ph = defaultdict(Counter)
+            # The ground block: the most common layer-0 word at each phase over open floor (under the black outside
+            # some caves keep another pattern).
+            ph = defaultdict(Counter); ew0 = EMPTY_WORDS.get(ref, 2)
             for y in range(src.H):
                 for x in range(src.W):
-                    ph[x % per[0], y % per[1]][src.cell(0, x, y)[0]] += 1
+                    if not out[x, y] and (src.cell(1, x, y)[0] & 4095) == ew0 and look(src, x, y) == 'other':
+                        ph[x % per[0], y % per[1]][src.cell(0, x, y)[0]] += 1
+            if len(ph) < per[0] * per[1]:
+                for y in range(src.H):
+                    for x in range(src.W):
+                        ph[x % per[0], y % per[1]][src.cell(0, x, y)[0]] += 1
             self.base[ref] = {k: c.most_common(1)[0][0] for k, c in ph.items()}
 
     @staticmethod
@@ -869,16 +883,88 @@ def _components(fl):
     return n
 
 
+ROOM_KINDS = ('arena', 'treasure', 'hidden', 'outcrop')
+
+
+def shape_rooms(rows, rooms, w, h):
+    """Ready-made cave rooms drawn into the mask before the brush runs; returns their named spots (cells events use).
+
+    arena    {at, r}: a round open chamber, radius r (default 5); spot `<name>` is its centre (the guardian), kept.
+    treasure {at, dir?}: a small alcove off the floor at `at` (the cell of the floor it opens from) in direction
+             dir (north, south, east, west; default north), three cells deep through a one-cell neck; spot
+             `<name>` is its far end (the chest), kept.
+    hidden   {at, dir?, keep_at}: as treasure, but solid rock until a puzzle opens it: the open alcove is drawn at
+             keep_at (a spare corner), and spots `<name>_cells` and `<name>_open_from` are a reveal_hollow's cells
+             and open_from; `<name>` the chest.
+    outcrop  {at, w?, h?}: a block of rock standing in the floor (the brush wraps it in native faces).
+    Each room takes "name"; cells are in the section's own coordinates."""
+    spots = {}
+    d = {'north': (0, -1), 'south': (0, 1), 'east': (1, 0), 'west': (-1, 0)}
+
+    def put(x, y, ch):
+        if 0 <= x < w and 0 <= y < h:
+            rows[y][x] = ch
+
+    for r in rooms:
+        kind = r.get('kind'); name = r.get('name', kind)
+        mapfab.need(kind in ROOM_KINDS, f'cavern room kind must be one of {ROOM_KINDS}')
+        x0, y0 = r['at']
+        if kind == 'arena':
+            rad = r.get('r', 5)
+            for y in range(y0 - rad, y0 + rad + 1):
+                for x in range(x0 - rad - 1, x0 + rad + 2):
+                    if ((x - x0) / (rad + 0.6)) ** 2 + ((y - y0) / (rad + 0.2)) ** 2 <= 1:
+                        put(x, y, '.')
+            put(x0, y0, '!'); spots[name] = (x0, y0)
+            for y in range(y0 - rad, y0 + rad + 1):        # keep the arena round: the repair pass leaves it
+                for x in range(x0 - rad - 1, x0 + rad + 2):
+                    if 0 <= x < w and 0 <= y < h and rows[y][x] == '.' and ((x - x0) / (rad + 0.6)) ** 2 + ((y - y0) / (rad + 0.2)) ** 2 <= 1:
+                        rows[y][x] = '!'
+        elif kind in ('treasure', 'hidden'):
+            dx, dy = d[r.get('dir', 'north')]
+            # Neck one cell wide, then a three-by-three alcove; all kept by the repair pass ('!').
+            cells_ = [(x0 + dx, y0 + dy)] + [(x0 + dx * k + s_ * dy, y0 + dy * k + s_ * dx) for k in (2, 3, 4) for s_ in (-1, 0, 1)]
+            end = (x0 + dx * 3, y0 + dy * 3)
+            if kind == 'treasure':
+                for c in cells_:
+                    put(*c, '!')
+                spots[name] = end
+            else:
+                # Hidden: solid rock here; the open alcove is drawn at `keep_at` (a spare corner of the map, the
+                # same shape at the same offset), which a reveal_hollow or force_topple puzzle copies over the rock:
+                # cells = the alcove's box here, open_from = the same box there.
+                kx, ky = r['keep_at']; ox, oy = kx - x0, ky - y0
+                for c in cells_:
+                    put(*c, '#'); put(c[0] + ox, c[1] + oy, '!')
+                xs = [c[0] for c in cells_]; ys = [c[1] for c in cells_]
+                box = (min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1)
+                spots[name] = end; spots[name + '_cells'] = box; spots[name + '_open_from'] = (box[0] + ox, box[1] + oy)
+        else:
+            for y in range(y0, y0 + r.get('h', 2)):
+                for x in range(x0, x0 + r.get('w', 3)):
+                    put(x, y, '#')
+    return spots
+
+
 def op_cave_layers(b, sec, rect, i, op, rng):
     x0, y0, w, h = rect
     refs = tuple(op.get('maps') or ['map_021'])
     wm = wall_model(refs); ref = refs[0]; src = wm.src[ref]
-    rows = op.get('mask') or []
+    if not op.get('mask'):
+        # No mask: a test cave of joined blobs (op "blob": {"rooms": n}).
+        fl = blob_mask(w, h, rng.randrange(1 << 30), op.get('blob', {}).get('rooms', 4))
+        op = dict(op, mask=[''.join('.' if (x, y) in fl else ' ' for x in range(w)) for y in range(h)])
+    rows = [list(r.ljust(w)) for r in (op.get('mask') or [])]
+    rows += [[' '] * w for _ in range(h - len(rows))]
+    spots = shape_rooms(rows, op.get('rooms', []), w, h)
+    b.spots = getattr(b, 'spots', {}); b.spots.update(spots)
+    rows = [''.join(r) for r in rows]
     floor = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '.!'}
     water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '~'}
     pinned = {}
     forced_out = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch == '#'}   # solid rock, always
     upper_only = {}; pin_layers = {}   # cells pinned on some layers only (a doorway's wall pieces): ground stays
+    doors = {}                         # cell -> exit id (doorway set-pieces with "door")
     for pin in [p_ for p_ in op.get('pins', []) if not p_.get('snap')]:
         pref = pin['from']; px, py, pw, ph = pin['rect']; ax, ay = pin['at']
         per = wm.period[pref]
@@ -952,6 +1038,10 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                 if 0 <= c[0] < w and 0 <= c[1] < h and not wm.out[pref][px + dx, py + dy]:
                     pinned[c] = (pref, px + dx, py + dy); choice[c] = pinned[c]
                     upper_only[c] = set(pin.get('layers', [1, 2]))
+                    # "door": this scene's exit id goes on the cell where the source map has its own doorway
+                    # trigger (Goma Cave puts it on the doorway's lower cell); the cell becomes walkable floor.
+                    if 'door' in pin and 1 <= wm.src[pref].cell(0, px + dx, py + dy)[1] <= 239:
+                        doors[c] = pin['door']
     # Second pass: every wall piece is checked against all four neighbours, now that they are all known. Goma
     # Cave only ever puts certain pieces side by side (a diagonal's two halves, a face's left and right ends);
     # the piece kept is the one, among those that fit the layout, that makes the most of its four joins pairs
@@ -1048,7 +1138,7 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                 cell1 = outside_cell if c == 'outside' else empty_cell if c == 'empty' else (c[1], c[2])
                 cs = src if c in ('outside', 'empty') else wm.src[c[0]]
                 c1 = cs.cell(1, *cell1)
-                if c == 'empty' and len(wm.fill.get(ref, ())) > 1:
+                if c == 'empty' and ref in FILL_WORDS:
                     fl = sorted(wm.fill[ref].items())
                     wd = r2.choices([f for f, _ in fl], weights=[n for _, n in fl])[0]
                     c1 = (wd | (c1[0] & 0xf000), c1[1], c1[2])
@@ -1063,9 +1153,40 @@ def op_cave_layers(b, sec, rect, i, op, rng):
                 else:
                     b.m.layers[0][k] = (p0, 0, b.tables.shape((0, 4, 0, 0) if ring else (0, 0, 0, 0)))
             b.m.solid[k] = (x, y) not in floor
+            if (x, y) in doors:
+                p0 = b.m.layers[0][k][0]
+                b.m.layers[0][k] = (p0, doors[x, y], b.tables.shape((0, 0, 0, 0))); b.m.solid[k] = False
             b.m.owner[k] = (sec['name'], i, 'cavern')
+    # A doorway snapped to a deeper face can sit a row above the floor: the cells between it and the floor are
+    # its threshold, walkable flat ground.
+    for (dx_, dy_), _ in doors.items():
+        for step in (1, 2):
+            c = (dx_, dy_ + step)
+            if c in floor or not b.m.inside(x0 + c[0], y0 + c[1]):
+                break
+            k = (y0 + c[1]) * b.m.W + x0 + c[0]
+            p0 = b.m.layers[0][k][0]
+            b.m.layers[0][k] = (p0, 0, b.tables.shape((0, 0, 0, 0))); b.m.solid[k] = False
+    missing_doors = [p_['door'] for p_ in op.get('pins', []) if 'door' in p_ and p_['door'] not in doors.values()]
+    mapfab.need(not missing_doors, f'section {sec["name"]}: doorway set-piece(s) for exit(s) {missing_doors} carry no trigger cell')
     if weak:
         b.warnings.append(f'section {sec["name"]}: cavern has {weak} wall cells drawn from narrow matches')
+    # Props on the rock faces ("face_props": [{"prefab", "count"}]): laid where a north face is three rows tall above
+    # floor across the prop's width, so a hanging vine always hangs on rock, never in the void.
+    if op.get('face_props'):
+        lib = b.lib; taken = set()
+        faces = sorted((x, y) for (x, y) in floor if all((x, y - d) not in floor and not out.get((x, y - d), True)
+                                                         for d in (1, 2, 3)) and (x, y - 4) not in floor)
+        r3 = random.Random(seed + 7)
+        for fp in op['face_props']:
+            psrc, pcells = lib.prefab_cells(fp['prefab']); pw = lib.prefabs[fp['prefab']]['rect'][2]
+            ok = [(x, y) for (x, y) in faces if all((x + d, y) in faces for d in range(pw))]
+            r3.shuffle(ok); placed = 0
+            for (x, y) in ok:
+                if placed >= fp.get('count', 1) or any((x + d, y) in taken for d in range(-2, pw + 2)):
+                    continue
+                b.op_overlay(sec, rect, i, {'prefab': fp['prefab'], 'at': [x0 + x, y0 + y - 3], 'layers': fp.get('layers', [2])}, rng)
+                taken |= {(x + d, y) for d in range(pw)}; placed += 1
 
 
 def audit(b, im):

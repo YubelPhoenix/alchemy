@@ -1,4 +1,5 @@
 """Worldforge regression tests (no ROM needed)."""
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -10,7 +11,8 @@ import place as P  # noqa: E402
 from coast import NativeModel, target_classes, tile  # noqa: E402
 from check import geography, terrain  # noqa: E402
 
-CLS, INFO = canon.classify()
+REFERENCE = Path(os.environ.get("ASHFALL_WORLDFORGE_REFERENCE", canon.ROOT))
+CLS, INFO = canon.classify(REFERENCE)
 APOJII_EAST = INFO['apojii']['bbox_px'][2]
 
 
@@ -65,11 +67,11 @@ class Placement(unittest.TestCase):
 class Terrain(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.m = NativeModel(canon.Terrain(canon.ROOT))
+        cls.m = NativeModel(canon.Terrain(REFERENCE))
 
     def test_collision_matches_actual_two_bank_raster(self):
         from naval_landmass import raster
-        t=canon.Terrain(canon.ROOT)
+        t=canon.Terrain(REFERENCE)
         self.assertTrue(np.array_equal(self.m._vanilla_collision(t,*self.m.vanilla),raster(t)))
 
     def test_vanilla_has_only_native_joins(self):

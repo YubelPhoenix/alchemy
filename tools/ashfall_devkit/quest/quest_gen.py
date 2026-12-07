@@ -134,12 +134,24 @@ def check_block(b, cfg, where):
 # growth_vine: Growth turns a sprout (SPRITE_SPROUT) into a vine; the cells it covers take climbable attributes kept
 # at attrs_from (Alpine Crossing, AlpineCrossing_GrowSprout). frost_pillar: Frost turns a puddle (SPRITE_PUDDLE) into
 # an ice pillar; the cells around it take the attributes kept at attrs_from (AlpineCrossing_FreezePuddle).
+# reveal_hollow: Reveal anywhere in the scene uncovers a hidden way (Vale Cave's ValeCave_RevealHiddenTile copies a
+# hidden cell over a wall cell while Reveal lasts); here the hollow stays open once found: its cells take the
+# pictures and attributes kept at open_from, and the flag keeps it open. force_topple: Force on an actor (Mogall
+# Forest's stumps answer PSYNERGY_ON_ACTOR(ABILITY_FORCE)) knocks it over: it lands at `land` and the cells it
+# spans take the attributes kept at attrs_from (a fallen trunk or root as a bridge). flag_cells: no cast, a state
+# another room or floor set: on entry to `scene`, if the flag is set, cells take what open_from keeps (a drained
+# channel on floor 1 once floor 2's sluices are cleared). Any puzzle may name "requires": a flag that must be set
+# before its cast does anything (a chain across rooms).
 PUZZLE_KINDS = {
     'pillar_plate': ('table', 'actor', 'scene', 'target', 'gate', 'open_from', 'flag'),
     'growth_vine': ('table', 'actor', 'scene', 'cells', 'attrs_from', 'flag'),
     'frost_pillar': ('table', 'actor', 'scene', 'cells', 'attrs_from', 'flag'),
+    'reveal_hollow': ('table', 'scene', 'cells', 'open_from', 'flag'),
+    'force_topple': ('table', 'actor', 'scene', 'land', 'cells', 'attrs_from', 'flag'),
+    'flag_cells': ('scene', 'cells', 'open_from', 'flag'),
 }
-ABILITY = {'pillar_plate': 'ABILITY_MOVE', 'growth_vine': 'ABILITY_GROWTH', 'frost_pillar': 'ABILITY_FROST'}
+ABILITY = {'pillar_plate': 'ABILITY_MOVE', 'growth_vine': 'ABILITY_GROWTH', 'frost_pillar': 'ABILITY_FROST',
+           'reveal_hollow': 'ABILITY_REVEAL', 'force_topple': 'ABILITY_FORCE'}
 
 
 def validate(cfg):
@@ -180,8 +192,14 @@ def validate(cfg):
         if not str(p['scene']).startswith('SceneId_'): die(f'puzzle {k}: scene must be a SceneId_* name')
         if kind == 'pillar_plate' and not (len(p['target']) == 2 and len(p['gate']) == 4 and len(p['open_from']) == 2):
             die(f'puzzle {k}: target [x, y], gate [x, y, w, h], open_from [x, y] in cells')
-        if kind in ('growth_vine', 'frost_pillar') and not (len(p['cells']) == 4 and len(p['attrs_from']) == 2):
+        if kind in ('growth_vine', 'frost_pillar', 'force_topple') and not (len(p['cells']) == 4 and len(p['attrs_from']) == 2):
             die(f'puzzle {k}: cells [x, y, w, h] and attrs_from [x, y] in cells')
+        if kind in ('reveal_hollow', 'flag_cells') and not (len(p['cells']) == 4 and len(p['open_from']) == 2):
+            die(f'puzzle {k}: cells [x, y, w, h] and open_from [x, y] in cells')
+        if kind == 'force_topple' and len(p['land']) != 2:
+            die(f'puzzle {k}: land [x, y] in cells (where the toppled actor comes to rest)')
+        if 'requires' in p and p['requires'] not in fl:
+            die(f'puzzle {k}: requires "{p["requires"]}" must be one of the quest\'s flags')
     if bt or pz:
         h = cfg.get('enter_hook')
         if not isinstance(h, dict) or 'file' not in h or 'after' not in h: die('quests with battles or puzzles need "enter_hook": {"file": ..., "after": "<exact line in the scene initializer>"}')
@@ -416,11 +434,40 @@ class Gen:
                 '        Event_SetDefeatDestination(-1, -1);', '        Battle_SetType(BATTLE_TYPE_SCRIPTED);',
                 '    } else {', '        gFieldWork->encounter = 0;', '        gSaveBlock.special = oldSpecial;', '        gSaveBlock.battleMusic = oldMusic;', '    }', '}']
     def puzzle_fn(s, key, p):
-        if p['kind'] == 'growth_vine':
-            return s.growth_fn(key, p)
-        if p['kind'] == 'frost_pillar':
-            return s.frost_fn(key, p)
-        return s.pillar_fn(key, p)
+        name, lines = {'growth_vine': s.growth_fn, 'frost_pillar': s.frost_fn, 'reveal_hollow': s.reveal_fn,
+                       'force_topple': s.force_fn, 'flag_cells': s.cells_fn}.get(p['kind'], s.pillar_fn)(key, p)
+        if 'requires' in p and p['kind'] != 'flag_cells':
+            # A chained puzzle: until the flag it requires is set, its cast changes nothing.
+            i = next(j for j, l in enumerate(lines) if l.startswith('static void'))
+            lines = lines[:i + 1] + [f'    if (!GameFlag_Get({s.F(p["requires"])})) return;'] + lines[i + 1:]
+        return name, lines
+
+    def reveal_fn(s, key, p):
+        """Reveal's event, as ValeCave_RevealHiddenTile (MapGrid_CopyCells over the hidden cells), kept once found."""
+        F = s.F(p['flag']); x, y, w, h = p['cells']; ox, oy = p['open_from']
+        name = f'{s.fn}_Reveal{camel(key)}'
+        return name, [f'/* Puzzle {key}: Reveal anywhere here uncovers the hollow at cells {x},{y} {w}x{h} (kept at {ox},{oy}). */',
+                      f'static void {name}(void) {{', f'    if (GameFlag_Get({F})) return;',
+                      f'    MapGrid_CopyCells({ox}, {oy}, {w}, {h}, {x}, {y});',
+                      f'    GameFlag_Set({F});', '    Sound_PlaySong(SE_STONE_RUMBLE);', '}']
+
+    def force_fn(s, key, p):
+        """Force's event: the actor topples to `land` and the cells it spans take the attributes kept at attrs_from."""
+        F = s.F(p['flag']); x, y, w, h = p['cells']; ax, ay = p['attrs_from']; lx, ly = p['land']
+        name = f'{s.fn}_Topple{camel(key)}'
+        return name, [f'/* Puzzle {key}: Force on actor {p["actor"]} topples it to {lx},{ly}; cells {x},{y} {w}x{h} become passable. */',
+                      f'static void {name}(void) {{', '    Event_Start();',
+                      f'    Import_ActorSetPosition({p["actor"]}, PIXELS({lx * 16 + 8}), PIXELS({ly * 16 + 8}));',
+                      f'    Actor_GetById({p["actor"]})->collisionFlags = (u8)~ACTOR_SOLID;',
+                      f'    MapGrid_CopyCellAttributes({ax}, {ay}, {w}, {h}, {x}, {y});',
+                      '    Sound_PlaySong(SE_STONE_RUMBLE);', f'    GameFlag_Set({F});', '    Event_End();', '}']
+
+    def cells_fn(s, key, p):
+        """A state set elsewhere, shown here: cells take what open_from keeps (pictures and attributes)."""
+        x, y, w, h = p['cells']; ox, oy = p['open_from']
+        name = f'{s.fn}_State{camel(key)}'
+        return name, [f'/* State {key}: once {p["flag"]} is set (elsewhere), cells {x},{y} {w}x{h} here show what {ox},{oy} keeps. */',
+                      f'static void {name}(void) {{', f'    MapGrid_CopyCells({ox}, {oy}, {w}, {h}, {x}, {y});', '}']
 
     def growth_fn(s, key, p):
         """Growth's event, as AlpineCrossing_GrowSprout: the vine's cells take climbable attributes and the sprout stops
@@ -463,6 +510,20 @@ class Gen:
              f'static void {s.fn}_OnEnter(void) {{']
         for key, p in s.cfg.get('puzzles', {}).items():
             F = s.F(p['flag'])
+            if p['kind'] in ('reveal_hollow', 'flag_cells', 'force_topple'):
+                name, _ = s.puzzle_fn(key, {k_: v_ for k_, v_ in p.items() if k_ != 'requires'})
+                if p['kind'] == 'reveal_hollow':
+                    x, y, w, h = p['cells']; ox, oy = p['open_from']
+                    act = [f'        MapGrid_CopyCells({ox}, {oy}, {w}, {h}, {x}, {y});']
+                elif p['kind'] == 'flag_cells':
+                    act = [f'        {name}();']
+                else:
+                    x, y, w, h = p['cells']; ax, ay = p['attrs_from']; lx, ly = p['land']
+                    act = [f'        if (Actor_GetById({p["actor"]})) {{ Import_ActorSetPosition({p["actor"]}, PIXELS({lx * 16 + 8}), PIXELS({ly * 16 + 8}));',
+                           f'            Actor_GetById({p["actor"]})->collisionFlags = (u8)~ACTOR_SOLID; }}',
+                           f'        MapGrid_CopyCellAttributes({ax}, {ay}, {w}, {h}, {x}, {y});']
+                f += [f'    if (gSaveBlock.sceneId == (s32)&{p["scene"]} && GameFlag_Get({F})) {{'] + act + ['    }']
+                continue
             if p['kind'] in ('growth_vine', 'frost_pillar'):
                 # Shown grown / frozen, then the same event restores the cells (as Alpine Crossing's initializer).
                 anim = f'{upper(s.cfg["id"])}_SPROUT_GROWN' if p['kind'] == 'growth_vine' else f'{upper(s.cfg["id"])}_PUDDLE_FROZEN'
@@ -508,8 +569,15 @@ class Gen:
         for key, b in s.cfg.get('battles', {}).items(): body += s.battle_fn(key, b)
         rows_to_add = []
         for key, p in s.cfg.get('puzzles', {}).items():
-            name, f = s.puzzle_fn(key, p); body += f; rel, _ = s.find_table(p['table'])
-            # Growth and Frost rows carry their flag as the condition, as Alpine Crossing's rows do.
+            name, f = s.puzzle_fn(key, p); body += f
+            if p['kind'] == 'flag_cells':
+                continue                     # no cast: shown on entry only
+            rel, _ = s.find_table(p['table'])
+            if p['kind'] == 'reveal_hollow':
+                # As Vale Cave's row: Reveal anywhere in the scene, while it acts.
+                rows_to_add.append((rel, p['table'], f'{{ PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, {s.F(p["flag"])}, EVENT({name}) }},'))
+                continue
+            # Growth, Frost and Force rows carry their flag as the condition, as Alpine Crossing's and Mogall Forest's do.
             cond = 'CONDITION_ALWAYS' if p['kind'] == 'pillar_plate' else s.F(p['flag'])
             rows_to_add.append((rel, p['table'], f'{{ PSYNERGY_ON_ACTOR({ABILITY[p["kind"]]}), {p["actor"]}, {cond}, EVENT({name}) }},'))
         kinds = {p['kind'] for p in s.cfg.get('puzzles', {}).values()}
