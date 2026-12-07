@@ -1237,6 +1237,223 @@
       "original": "No, you've already done\\nso much for me. I couldn't\\nimpose on you any further.{end_wait}",
       "revised": "No. You've done enough.\\nI won't ask you to risk\\nyour lives for my sake.{end_wait}",
       "reason": "Ivan declines the optional offer, as in the original branch."
+    },
+    {
+      "id": "07489",
+      "context": "message",
+      "original": "Wha-{pause_20_skippable}What are you\\ntalking about!{page_break}If we set sail now,\\nwe'll never make\\nit to Tolbi.{end_wait}",
+      "revised": "Wha-{pause_20_skippable}What are you\\nsaying, Captain?{page_break}If we sail now, we may\\nnever reach Tolbi.{end_wait}",
+      "reason": "Crewman objects to departure without replacement."
+    },
+    {
+      "id": "07490",
+      "context": "message",
+      "original": "We'll be fine...\\nWe have a protective\\namulet!{end_wait}",
+      "revised": "We'll make it across.\\nWe still have our\\nprotective amulet!{end_wait}",
+      "reason": "Captain clings to the established charm."
+    },
+    {
+      "id": "07491",
+      "context": "message",
+      "original": "Amulet...{pause_20_skippable} Amulet, you say...\\nYou mean that little\\nanchor charm?{end_wait}",
+      "revised": "Amulet...{pause_20_skippable} You mean\\nthat little anchor\\ncharm of yours?{end_wait}",
+      "reason": "Crewman questions the captain's confidence."
+    },
+    {
+      "id": "07492",
+      "context": "message",
+      "original": "The little anchor has\\nalways protected us\\nfrom danger.{end_wait}",
+      "revised": "That little anchor\\nhas seen us through\\nevery crossing.{end_wait}",
+      "reason": "Captain cites his own experience rather than confirmed magic."
+    },
+    {
+      "id": "07493",
+      "context": "message",
+      "original": "Captain, get ahold of\\nyourself! That's just\\nfoolish superstition!{end_wait}",
+      "revised": "Captain, think of the\\npassengers! We can't\\nrely on superstition!{end_wait}",
+      "reason": "Kaja challenges reliance on the charm."
+    },
+    {
+      "id": "07495",
+      "context": "message",
+      "original": "Now then, let's hurry up!\\nPrepare to set sail!{end_wait}",
+      "revised": "Enough. Get the crew\\nready. Prepare to sail!{end_wait}",
+      "reason": "Retain departure order."
+    },
+    {
+      "id": "07501",
+      "context": "message",
+      "original": "There are monsters out\\nthere... If we don't\\nprepare, we're doomed!{page_break}Curses!\\nIf only we had some\\npowerful warriors...{end_wait}",
+      "revised": "There are monsters out\\nthere. We need a way\\nto defend the ship.{page_break}If only we had some\\nwarriors aboard...{end_wait}",
+      "reason": "Make defensive need explicit."
+    },
+    {
+      "id": "07572",
+      "context": "message",
+      "original": "We can't set sail in\\nthis dangerous sea!{end_wait}",
+      "revised": "I can't risk the crew\\nin seas like these!{end_wait}",
+      "reason": "Preserve captain's refusal."
+    },
+    {
+      "id": "07574",
+      "context": "message",
+      "original": "We don't care about that!{page_break}We paid our money,\\nand now you have to\\nlaunch the ship!{end_wait}",
+      "revised": "That's not our problem!{page_break}We paid for passage.\\nYou owe us a crossing!{end_wait}",
+      "reason": "Passenger pressure versus duty of care."
+    },
+    {
+      "id": "07578",
+      "context": "message",
+      "original": "Well...maybe we were a\\nbit rash, running up\\nhere like that.{end_wait}",
+      "revised": "Perhaps we should have\\nheard you out before\\nwe came storming in.{end_wait}",
+      "reason": "Maintain the apology after the departure decision."
+    },
+    {
+      "id": "07579",
+      "context": "message",
+      "original": "Please,{pause_20_skippable} launch the ship\\nwhen you're ready.{end_wait}",
+      "revised": "Please,{pause_20_skippable} let us know\\nwhen you're ready to\\nsail.{end_wait}",
+      "reason": "Preserve request to sail when ready."
+    },
+    {
+      "id": "07581",
+      "context": "message",
+      "original": "Dangerous sea... That's\\nwhat you said, isn't it?{end_wait}",
+      "revised": "Wait. You said the sea\\nwas dangerous...{end_wait}",
+      "reason": "Retain inquiry."
+    },
+    {
+      "id": "07582",
+      "context": "message",
+      "original": "It's dangerous out there...\\nIs that why you wouldn't\\nlaunch the ship?{end_wait}",
+      "revised": "Is that why you've\\nkept us in port?{end_wait}",
+      "reason": "Retain question about delay."
+    },
+    {
+      "id": "07583",
+      "context": "message",
+      "original": "Yeah, I did... {pause_20_skippable}\\nThe sea is dangerous now.\\nThere are monsters...{end_wait}",
+      "revised": "Yes.{pause_20_skippable} The waters are\\nno longer safe. There\\nare monsters out there.{end_wait}",
+      "reason": "Retain sea-monster warning."
+    },
+    {
+      "id": "07604",
+      "context": "message",
+      "original": "Protect the oarsmen, huh?{page_break}You guys need some\\nwarriors...{end_wait}",
+      "revised": "Protect the oarsmen?{page_break}Then you'll need people\\nwho can fight.{end_wait}",
+      "reason": "Preserve reason for recruitment."
+    },
+    {
+      "id": "07606",
+      "context": "message",
+      "original": "I saw some warriors in\\namong the passengers\\nbelowdecks.{end_wait}",
+      "revised": "There were warriors\\namong the passengers\\nbelowdecks.{end_wait}",
+      "reason": "Preserve player recruitment lead."
+    },
+    {
+      "id": "07616",
+      "context": "message",
+      "original": "That anchor's been\\nkeeping my ship\\nsafe for years!{end_wait}",
+      "revised": "That anchor's been\\nwith me through every\\nvoyage for years!{end_wait}",
+      "reason": "Keep attachment and avoid objective enchantment claim."
+    },
+    {
+      "id": "07620",
+      "context": "message",
+      "original": "That was when I\\nthought we still\\nhad the anchor!{end_wait}",
+      "revised": "That was before I\\nknew the anchor was\\nmissing!{end_wait}",
+      "reason": "Preserve halted departure."
+    },
+    {
+      "id": "07624",
+      "context": "message",
+      "original": "This ship doesn't leave\\nuntil we find it.{end_wait}",
+      "revised": "We're staying here\\nuntil we find it.{end_wait}",
+      "reason": "Preserve anchor gate."
+    },
+    {
+      "id": "07654",
+      "context": "message",
+      "original": "Well, it's just like Sean\\nsaid. The best we can do\\nis protect the deck.{end_wait}",
+      "revised": "Sean's right. We can\\nput fighters on deck\\nto defend the ship.{end_wait}",
+      "reason": "Keep proposed deck protection."
+    },
+    {
+      "id": "07659",
+      "context": "message",
+      "original": "Those warriors,\\nthat's who!{end_wait}",
+      "revised": "The warriors we saw\\nbelowdecks!{end_wait}",
+      "reason": "Retain party nomination."
+    },
+    {
+      "id": "07660",
+      "context": "message",
+      "original": "They may look young, but\\neach of them is a force\\nto be reckoned with.{end_wait}",
+      "revised": "Don't judge them by\\ntheir age. They look\\nready for a fight.{end_wait}",
+      "reason": "Sean's assessment remains an opinion."
+    },
+    {
+      "id": "07665",
+      "context": "message",
+      "original": "With you at our side,\\nwe'll be fine. I'm sure\\nyou can protect the ship.{end_wait}",
+      "revised": "I trust Sean's judgment.\\nWith your help we might\\nmake it across safely.{end_wait}",
+      "reason": "Conditional confidence instead of guaranteed safety."
+    },
+    {
+      "id": "07671",
+      "context": "message",
+      "original": "I need some volunteers to\\nhelp with the rowing...\\njust in case.{end_wait}",
+      "revised": "We need passengers who\\ncan take an oar if\\nanything happens.{end_wait}",
+      "reason": "Retain reserve rower mechanic."
+    },
+    {
+      "id": "07673",
+      "context": "message",
+      "original": "The ship won't move\\nwithout oarsmen, so...{end_wait}",
+      "revised": "If we lose our rowers,\\nwe lose the ship.{end_wait}",
+      "reason": "Convey stakes without changing mechanic."
+    },
+    {
+      "id": "07676",
+      "context": "message",
+      "original": "We'll need to ask the\\nother passengers.{end_wait}",
+      "revised": "The other passengers\\nwill have to help us.{end_wait}",
+      "reason": "Preserve solicitation of volunteers."
+    },
+    {
+      "id": "07733",
+      "context": "message",
+      "original": "Rowing requires teamwork.{page_break}Be sure to balance the\\ntwo teams.{end_wait}",
+      "revised": "Keep the two banks of\\noars in balance.{page_break}We need both teams\\nrowing together.{end_wait}",
+      "reason": "Preserve balance tutorial."
+    },
+    {
+      "id": "07734",
+      "context": "message",
+      "original": "That's right. If we're not\\nbalanced, we won't make\\nmuch progress.{end_wait}",
+      "revised": "Uneven teams slow the\\nship. Choose carefully.{end_wait}",
+      "reason": "Preserve gameplay advice."
+    },
+    {
+      "id": "07751",
+      "context": "message",
+      "original": "{actor_name:1}! Take care of\\nthese beasts and save\\nmy mates!{end_wait}",
+      "revised": "{actor_name:1}! Stop those\\nbeasts! We can't lose\\nour rowers!{end_wait}",
+      "reason": "Preserve battle call and runtime name."
+    },
+    {
+      "id": "07794",
+      "context": "message",
+      "original": "It looks like the sea\\nmonsters got one\\nof our rowers...{end_wait}",
+      "revised": "One of our rowers\\nwas hurt in the attack.{end_wait}",
+      "reason": "Retain consequence and avoid inventing death."
+    },
+    {
+      "id": "07798",
+      "context": "message",
+      "original": "Now, bring a passenger\\nwho can help row.{end_wait}",
+      "revised": "Find someone who can\\ntake his place at\\nthe oar.{end_wait}",
+      "reason": "Preserve replacement instruction."
     }
   ],
   "additions": [
