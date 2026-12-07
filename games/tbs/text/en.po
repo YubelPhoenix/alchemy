@@ -70580,7 +70580,7 @@ msgstr "This crate has a docket.\nMain wagons were given\npriority on the road.{
 
 msgctxt "MsgWeyardAltinSupplyThreat"
 msgid "12896"
-msgstr "Monsters are blocking\nthe way out. No relief\ncrew can pass.{end_wait}"
+msgstr "Thieves are blocking\nthe way out. They\nwant the relief cargo.{page_break}This looks planned.\nWe have to stop them.{end_wait}"
 
 msgctxt "MsgWeyardAltinSupplyClear"
 msgid "12897"

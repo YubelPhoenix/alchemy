@@ -146,7 +146,7 @@
   },
   {
    "id": "altin-supply-docket",
-   "summary": "The west tunnel relief route was cleared of scavengers; party copied the diverted-supply docket. This proves route priority, not the identity of whoever ordered it.",
+   "summary": "The west tunnel relief route was cleared of hired thieves; party copied the diverted-supply docket. Author canon: Aja hired this crew. The docket and confrontation do not yet prove her identity to Isaac; Goma looters remain independent.",
    "learned": [
     "FLAG_WEYARD_ALTIN_SUPPLY_CLEARED"
    ],

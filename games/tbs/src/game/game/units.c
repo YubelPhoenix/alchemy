@@ -114,7 +114,7 @@ const u8 *Enemy_GetDefinition(s32 selector) {
 #ifdef BUGFIX
   if (recordIndex > 164U && recordIndex != ENEMY_ROW_MENARDI_ATROPOS &&
       recordIndex != ENEMY_ROW_AJA && recordIndex != ENEMY_ROW_HEART_CAMPAIGN && recordIndex != ENEMY_ROW_KEGARE_CAMPAIGN && recordIndex != ENEMY_ROW_MYSTERY_CAMPAIGN && recordIndex != ENEMY_ROW_SURVEY_GOLEM && recordIndex != ENEMY_ROW_DUNE_SENTINEL &&
-      !(recordIndex >= ENEMY_ROW_BLIGHTCAP && recordIndex <= ENEMY_ROW_RITE_WARDEN)) {
+      !(recordIndex >= ENEMY_ROW_BLIGHTCAP && recordIndex <= ENEMY_ROW_LAST)) {
 #else
   if (recordIndex > ENEMY_ROW_LAST) {
 #endif

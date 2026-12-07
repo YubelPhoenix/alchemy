@@ -34,3 +34,14 @@ valid=1;AltinPeak_ChallengeSupplyGuard();assert(requests==2&&field.encounter==41
 ''')
  def test_filing_and_route(self):
   t=(SC/'altin_peak.c').read_text();k=(SC/'kalay.c').read_text();self.assertIn('if (AltinPeak_RemnantsVictory())',t);self.assertIn('GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_PENDING)',t);self.assertIn('GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_PENDING)',t);self.assertIn('TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING)',t);self.assertIn('FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&\n      !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)',k)
+
+ def test_hired_thief_formation(self):
+  formations=(ROOT/'games/tbs/src/battle/formations.c').read_text()
+  self.assertIn('.memberIds = {ENEMY_ROW_ALTIN_HIRED_THIEF, ENEMY_ROW_ALTIN_THIEF_CHIEF},\n        .minimumCounts = {2, 1},\n        .maximumCounts = {2, 1}',formations)
+  self.assertIn('.memberIds = {22, 110, 112}', formations)
+  enemies=(ROOT/'games/tbs/src/game/enemies.c').read_text()
+  self.assertIn('Row 179: Aja\'s Altin hired thief',enemies)
+  self.assertIn('Row 180: paid crew leader',enemies)
+  po=(ROOT/'games/tbs/text/en.po').read_text()
+  self.assertIn('Thieves are blocking',po)
+  self.assertNotIn('Monsters are blocking\\nthe way out. No relief',po)

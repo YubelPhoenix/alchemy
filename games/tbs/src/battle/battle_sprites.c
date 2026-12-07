@@ -1082,5 +1082,19 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .animation = 404,
         .palette = 2,
     },
+    // Enemy id 187: Altin hired thief, native hired-thief art.
+    {
+        .animation = 486,
+        .attackAnim = 1,
+        .palette = 4,
+        .defeatSound = 1,
+    },
+    // Enemy id 188: Altin thief chief, native chief art.
+    {
+        .animation = 486,
+        .attackAnim = 1,
+        .attackHop = 4,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

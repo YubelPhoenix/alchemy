@@ -15,3 +15,6 @@ Aja and Ash Jenna fill the antagonist absence, not by replacing Saturos/Menardi'
 ## Author reiteration — post-Mercury to Colosso
 
 This is the principal opportunity for Aja and Ash Jenna to carry the antagonist role. Introduce their influence after Vault and escalate it during the long original pursuit gap; develop mandatory gameplay and combat as well as local consequences. Existing Fuchin/Mogall, Xian, Altin/Lama, Lamakan, Kalay/Karagol, and Tolbi/Altmiller events remain in order. Never give the party a fresh encounter with Felix, Jenna, Kraden, Saturos or Menardi merely to fill the gap. Aja and Ash Jenna do not become allies or share culpability by default. Keep character knowledge separate from the player’s knowledge, and require earned event flags for every callback.
+
+## Author clarification — Altin relief crew
+Aja directly hired the thieves to seize Altin relief cargo. This is author-level fact, not party knowledge. Isaac witnesses the attempted robbery and obtains the route docket, not proof of the employer. Keep the independent Goma criminals separate. No premature Felix encounter or new protected dialogue.

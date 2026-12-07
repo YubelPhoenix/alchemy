@@ -1719,9 +1719,9 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
-    // 411: opportunistic mine scavengers on the diverted relief route.
+    // 411: Aja's hired relief-route thieves; employer unconfirmed to Isaac.
     {
-        .memberIds = {75, 40},
+        .memberIds = {ENEMY_ROW_ALTIN_HIRED_THIEF, ENEMY_ROW_ALTIN_THIEF_CHIEF},
         .minimumCounts = {2, 1},
         .maximumCounts = {2, 1},
     },
