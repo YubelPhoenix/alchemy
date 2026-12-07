@@ -1,0 +1,9 @@
+# Cross-world architectural fragments; composite palette packed by Map Factory.
+terrain	void	map_191	0	0	1	1	wall		0	void
+terrain	stone	map_191	5	5	1	1	floor		0	flagstone
+autotile	hall	map_191	2	2	15	15	border=2,hcol=3,vrow=5,floor=2:5		0	stone walls
+prefab	statue	map_191	5	6	1	2	monument		0	memorial
+prefab	spike	map_191	6	10	1	1	obstruction		0	fracture
+prefab	seal	map_191	18	6	4	3	fragment		0	Venus seal
+prefab	vale_study	map_005	2	1	12	15	fragment		0	Vale cottage study
+prefab	kalay_room	map_094	17	3	13	11	fragment		0	Kalay blue room

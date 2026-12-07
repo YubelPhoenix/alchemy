@@ -579,6 +579,12 @@ Resource_DirectoryTable:
 	resource Field_FabVeylanPilotHome, Field_FabVeylanPilotHome
 	resource UmbralThroneTilesA, Tileset_UmbralThroneTilesA
 	resource Field_FabRiftNexus, Field_FabRiftNexus
+	resource Field_FabRiftFractured, Field_FabRiftFractured
+	resource Field_FabRiftFractured_Palette, Field_FabRiftFractured_Palette
+	resource Field_FabRiftFractured_TilesA, Field_FabRiftFractured_TilesA
+	resource Field_FabRiftFractured_TilesB, Field_FabRiftFractured_TilesB
+	resource Field_FabRiftFractured_TilesC, Field_FabRiftFractured_TilesC
+	resource Field_FabRiftFractured_TilesD, Field_FabRiftFractured_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

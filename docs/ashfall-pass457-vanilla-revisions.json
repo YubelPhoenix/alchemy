@@ -1776,6 +1776,20 @@
       "original": "We will return to\nthe ship later.{end_wait}",
       "revised": "We must leave the ship.\nWe will return later.{end_wait}",
       "reason": "Preserve Iodem reclaiming the Black Orb and the later return; emphasize the forced departure from Babi’s ship."
+    },
+    {
+      "id": "09609",
+      "context": "message",
+      "original": "So{pause_20_skippable}, it's you...{end_wait}",
+      "revised": "So{pause_20_skippable}, you made it back...{end_wait}",
+      "reason": "Preserve the reunion and strained exchange at Kalay; retain pause and original event order."
+    },
+    {
+      "id": "09617",
+      "context": "message",
+      "original": "Layana,{pause_20_skippable} you shouldn't...{end_wait}",
+      "revised": "Layana,{pause_20_skippable} not in\nfront of them...{end_wait}",
+      "reason": "Preserve the reunion and strained exchange at Kalay; retain pause and original event order."
     }
   ],
   "additions": [
@@ -2580,6 +2594,26 @@
       "id": "12849",
       "context": "MsgRiftNexusGate",
       "reason": "Convergence Nexus local Reveal puzzle, no identity or destination revelations."
+    },
+    {
+      "id": "12850",
+      "context": "MsgRiftFracturedVale",
+      "reason": "Fractured Worlds exploration and gate; no new identity or origin claim."
+    },
+    {
+      "id": "12851",
+      "context": "MsgRiftFracturedKalay",
+      "reason": "Fractured Worlds exploration and gate; no new identity or origin claim."
+    },
+    {
+      "id": "12852",
+      "context": "MsgRiftFracturedRepeat",
+      "reason": "Fractured Worlds exploration and gate; no new identity or origin claim."
+    },
+    {
+      "id": "12853",
+      "context": "MsgRiftFracturedGate",
+      "reason": "Fractured Worlds exploration and gate; no new identity or origin claim."
     }
   ],
   "item_slot_allocations": [

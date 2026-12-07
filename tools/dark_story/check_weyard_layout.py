@@ -12,7 +12,7 @@ from dark_story_rewrite import decode_msgstr
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ashfall_devkit" / "quest"))
 from dialogue_pagination import END, issues, named_dialogue_issues
 
-CONTEXT = re.compile(r'^msgctxt "(MsgWeyard\w+|MsgAlderwatch\w+|MsgDarkRift(?:Pre|Post)\d+|MsgRiftNexus\w+)"\nmsgid "(\d+)"', re.M)
+CONTEXT = re.compile(r'^msgctxt "(MsgWeyard\w+|MsgAlderwatch\w+|MsgDarkRift(?:Pre|Post)\d+|MsgRift(?:Nexus|Fractured)\w+)"\nmsgid "(\d+)"', re.M)
 ANY_CONTEXT = re.compile(r'^msgctxt "([^"\n]+)"\nmsgid "(\d+)"', re.M)
 CONTROL = re.compile(r'\{[^{}]+\}')
 KNOWN = re.compile(r'\{(?:end_wait|end_now|end_keep|actor_name:\d+|protagonist_name|argument_actor_name(?::\d+)?|text_effect:\d+|reset_text_style)\}')

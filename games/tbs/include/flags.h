@@ -3355,3 +3355,7 @@
 /* GPT: independent local Reveal anchors in the Convergence Nexus. */
 #define FLAG_RIFT_NEXUS_WEST 0xb6e
 #define FLAG_RIFT_NEXUS_EAST 0xb6f
+
+/* GPT: independent Hall of Fractured Worlds discoveries. */
+#define FLAG_RIFT_FRACTURED_VALE 0xb70
+#define FLAG_RIFT_FRACTURED_KALAY 0xb71

@@ -53069,7 +53069,7 @@ msgstr "{actor_name:3}, there you are!\nAnd you've brought your\nfriends.{page_b
 
 msgctxt "message"
 msgid "09609"
-msgstr "So{pause_20_skippable}, it's you...{end_wait}"
+msgstr "So{pause_20_skippable}, you made it back...{end_wait}"
 
 msgctxt "message"
 msgid "09610"
@@ -53119,7 +53119,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "09617"
-msgstr "Layana,{pause_20_skippable} you shouldn't...{end_wait}"
+msgstr "Layana,{pause_20_skippable} not in\nfront of them...{end_wait}"
 
 msgctxt "message"
 msgid "09618"
@@ -70432,3 +70432,19 @@ msgstr "A fragment of a pier.\nThe light now holds\nsteady.{end_wait}"
 msgctxt "MsgRiftNexusGate"
 msgid "12849"
 msgstr "Two lights feed this\nseal. Use Reveal near\neach of them.{end_wait}"
+
+msgctxt "MsgRiftFracturedVale"
+msgid "12850"
+msgstr "A room like those in\nVale, but there is no\none left inside.{end_wait}"
+
+msgctxt "MsgRiftFracturedKalay"
+msgid "12851"
+msgstr "The room has been torn\nfrom its surroundings.\nThe light grows still.{end_wait}"
+
+msgctxt "MsgRiftFracturedRepeat"
+msgid "12852"
+msgstr "The light holds steady.\nThe silence remains.{end_wait}"
+
+msgctxt "MsgRiftFracturedGate"
+msgid "12853"
+msgstr "Two rooms hang in the\ndark. Approach the\nlight in each.{end_wait}"

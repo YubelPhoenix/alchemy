@@ -156,6 +156,13 @@ enum {
 /// before the beacon.
 enum { UMBRAL_BEACON_SIGHT_STEP = 0x20, UMBRAL_BEACON_STEP = 0x21 };
 
+// Appended intermediate chamber: old map/scene numbers and doorway positions stay stable.
+enum { UMBRAL_FRACTURED_FROM_MAZE = 1 };
+enum { UMBRAL_FRACTURED_TO_CROSSBONE = 1, UMBRAL_FRACTURED_TO_MAZE = 2,
+       UMBRAL_FRACTURED_VALE_STEP = 38, UMBRAL_FRACTURED_KALAY_STEP = 39,
+       UMBRAL_FRACTURED_GATE_STEP = 40 };
+enum { ACTOR_FRACTURED_VALE = ACTOR_FIRST_PLACED, ACTOR_FRACTURED_KALAY };
+
 // The Nexus is appended rather than renumbering old scenes and saved positions.
 enum { UMBRAL_NEXUS_FROM_BEACON = 1 };
 enum { UMBRAL_NEXUS_TO_CAUSEWAY = 1, UMBRAL_NEXUS_TO_BEACON = 2,
@@ -794,7 +801,7 @@ static u32 sUmbralThroneExits[] = {
     SCENE_EXIT(UMBRAL_FOUNTAIN_TO_RIGHT_ARCH, UmbralMemory, UMBRAL_MEMORY_FROM_STAIR),
     SCENE_EXIT(UMBRAL_FOUNTAIN_TO_CAUSEWAY, UmbralCauseway, ENTRANCE_DEFAULT),
     SCENE_EXITS(UmbralMaze),
-    SCENE_EXIT(UMBRAL_MAZE_TO_FOUNTAIN, UmbralCrossbone, UMBRAL_CROSSBONE_FROM_MAZE),
+    SCENE_EXIT(UMBRAL_MAZE_TO_FOUNTAIN, UmbralFractured, UMBRAL_FRACTURED_FROM_MAZE),
     SCENE_EXIT(UMBRAL_MAZE_TO_TOP_DOOR, UmbralMemory, ENTRANCE_DEFAULT),
     SCENE_EXIT(UMBRAL_MAZE_TO_RITUAL, UmbralRitual, ENTRANCE_DEFAULT),
     SCENE_EXIT(EDITOR_MAZE_TO_HARMEL_WEST, EditorExportTrial, ENTRANCE_DEFAULT),
@@ -812,7 +819,10 @@ static u32 sUmbralThroneExits[] = {
     SCENE_EXIT(UMBRAL_RITUAL_TO_MAZE, UmbralMaze, UMBRAL_MAZE_FROM_RITUAL),
     SCENE_EXITS(UmbralCrossbone),
     SCENE_EXIT(UMBRAL_CROSSBONE_TO_FOUNTAIN, UmbralFountain, UMBRAL_FOUNTAIN_FROM_LEFT_ARCH),
-    SCENE_EXIT(UMBRAL_CROSSBONE_TO_MAZE, UmbralMaze, ENTRANCE_DEFAULT),
+    SCENE_EXIT(UMBRAL_CROSSBONE_TO_MAZE, UmbralFractured, ENTRANCE_DEFAULT),
+    SCENE_EXITS(UmbralFractured),
+    SCENE_EXIT(UMBRAL_FRACTURED_TO_CROSSBONE, UmbralCrossbone, UMBRAL_CROSSBONE_FROM_MAZE),
+    SCENE_EXIT(UMBRAL_FRACTURED_TO_MAZE, UmbralMaze, ENTRANCE_DEFAULT),
     SCENE_EXITS(UmbralBeacon),
     SCENE_EXIT(UMBRAL_BEACON_TO_CAUSEWAY, UmbralNexus, UMBRAL_NEXUS_FROM_BEACON),
     SCENE_EXIT(UMBRAL_BEACON_TO_THRONE, UmbralThrone, ENTRANCE_DEFAULT),
@@ -1363,6 +1373,60 @@ static struct Trigger sUmbralNexusTriggers[] = {
     {TRIGGERS_END},
 };
 
+// Two inhabited-world fragments, preserved but emptied. No identity or world is disclosed.
+// A player can approach either light or speak to it; no PP or optional item is required.
+static void UmbralRift_FracturedRemember(s32 flag, s32 message) {
+  Event_Start();
+  if (!GameFlag_Get(flag)) {
+    GameFlag_Set(flag);
+    Sound_PlaySong(SE_WARP);
+    FieldMessage_Show(message, 1);
+  } else {
+    FieldMessage_Show(MsgRiftFracturedRepeat, 1);
+  }
+  Event_End();
+}
+static void UmbralRift_FracturedVale(void) {
+  UmbralRift_FracturedRemember(FLAG_RIFT_FRACTURED_VALE, MsgRiftFracturedVale);
+}
+static void UmbralRift_FracturedKalay(void) {
+  UmbralRift_FracturedRemember(FLAG_RIFT_FRACTURED_KALAY, MsgRiftFracturedKalay);
+}
+static void UmbralRift_FracturedGate(void) {
+  Event_Start();
+  // Previously reached Maze/Memory saves must retain their route.
+  if (GameFlag_Get(FLAG_DARK_RIFT_PAIR_MAZE) ||
+      GameFlag_Get(FLAG_DARK_RIFT_SHORTCUT_OPEN) ||
+      (GameFlag_Get(FLAG_RIFT_FRACTURED_VALE) && GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY))) {
+    Sound_PlaySong(SE_WARP);
+    Import_EventSetExitRequest(UMBRAL_FRACTURED_TO_MAZE);
+  } else {
+    FieldMessage_Show(MsgRiftFracturedGate, 1);
+  }
+  Event_End();
+}
+static struct SceneEntrance sUmbralFracturedEntrances[] = {
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 376, 0, 632, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {UMBRAL_FRACTURED_FROM_MAZE, CONDITION_ALWAYS, 376, 0, 120, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {SCENE_TABLE_END},
+};
+static struct ActorTemplate sUmbralFracturedActors[] = {
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(120), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(520), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+static struct Trigger sUmbralFracturedTriggers[] = {
+    {TRIGGER_EXIT, UMBRAL_FRACTURED_TO_CROSSBONE, CONDITION_ALWAYS, UMBRAL_FRACTURED_TO_CROSSBONE},
+    {TRIGGER_STEP, UMBRAL_FRACTURED_VALE_STEP, FLAG_RIFT_FRACTURED_VALE, EVENT(UmbralRift_FracturedVale)},
+    {TRIGGER_STEP, UMBRAL_FRACTURED_KALAY_STEP, FLAG_RIFT_FRACTURED_KALAY, EVENT(UmbralRift_FracturedKalay)},
+    {TRIGGER_TALK, ACTOR_FRACTURED_VALE, CONDITION_ALWAYS, EVENT(UmbralRift_FracturedVale)},
+    {TRIGGER_TALK, ACTOR_FRACTURED_KALAY, CONDITION_ALWAYS, EVENT(UmbralRift_FracturedKalay)},
+    {TRIGGER_STEP, UMBRAL_FRACTURED_GATE_STEP, CONDITION_ALWAYS, EVENT(UmbralRift_FracturedGate)},
+    {TRIGGERS_END},
+};
+
 #define UMBRAL_IN_NEXUS() ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralNexus)
 #define UMBRAL_IN_BEACON() ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralBeacon)
 
@@ -1381,6 +1445,7 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialEntrances;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualEntrances
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneEntrances
+         : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedEntrances
          : UMBRAL_IN_NEXUS()    ? sUmbralNexusEntrances
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconEntrances
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayEntrances
@@ -1398,6 +1463,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialActors;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualActorTemplates
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneActorTemplates
+         : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedActors
          : UMBRAL_IN_NEXUS()    ? sUmbralNexusActorTemplates
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconActorTemplates
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayActorTemplates
@@ -1412,6 +1478,7 @@ const struct Trigger *Scene_GetTriggers(void) {
   return UMBRAL_IN_RITUAL()      ? (UmbralRift_KarisRewardAvailable() ?
                                       sUmbralRitualRewardTriggers : sUmbralRitualTriggers)
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneTriggers
+         : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedTriggers
          : UMBRAL_IN_NEXUS()    ? sUmbralNexusTriggers
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconTriggers
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayTriggers
