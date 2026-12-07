@@ -103,6 +103,42 @@ def cmd_tile(a, cls, info):
     print(json.dumps(rep, indent=1))
 
 
+def cmd_continent(a, cls, info):
+    """Believable continental terrain on a placed candidate: Angara-measured geography, native patch quilting."""
+    from coast import render_words, NativeModel
+    from native import Angara
+    from geography import synthesize, Quilter, validate
+    from check import geography
+    src = json.loads((a.dir / 'manifest.json').read_text())
+    c = src['candidates'][a.index]
+    land, mt, fo = np.load(a.dir / f'candidate-{a.index}.npy')
+    pad = 4 * P.K
+    def cells(m):
+        m = np.pad(m, pad)
+        return m.reshape(m.shape[0] // P.K, P.K, m.shape[1] // P.K, P.K).mean((1, 3)) > 0.5
+    t = canon.Terrain(canon.ROOT)
+    cache = Path(a.cache) / 'angara.pkl'
+    A = pickle.loads(cache.read_bytes()) if cache.exists() else Angara(t, NativeModel(t))
+    if not cache.exists():
+        cache.write_bytes(pickle.dumps(A))
+    A._terrain = t
+    g = synthesize(cells(land), cells(mt), cells(fo), seed=a.seed)
+    q = Quilter(A)
+    lo, up, cur = q.tile(g, seed=a.seed)
+    stem = a.dir / f'candidate-{a.index}-continent-s{a.seed}'
+    render_words(t, lo, up, scale=2).save(f'{stem}.png')
+    np.save(f'{stem}-words.npy', np.stack([lo, up]))
+    np.save(f'{stem}-classes.npy', g)
+    c['landmass'] = P.Landmass(c['name'], land, mt, fo)
+    rep = dict(candidate=a.index, seed=a.seed, origin_px=[c['x'] - 4 * canon.CELL, c['z'] - 4 * canon.CELL],
+               geography=geography(cls, c, info['apojii']['bbox_px'][2], src['args'].get('clearance', 64)),
+               terrain=validate(A, g, lo, up, cur, q),
+               note='Words keep the attribute bits (high bits) of the Angara cells they were copied from; '
+                    'encounter/area attributes must be reassigned for Namaris before integration.')
+    Path(f'{stem}-report.json').write_text(json.dumps(rep, indent=1) + '\n')
+    print(json.dumps(rep, indent=1))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--cache', default='/tmp/worldforge', help='local cache dir (never commit)')
@@ -129,6 +165,11 @@ def main():
     s.add_argument('--pieces', type=int, default=4)
     s.add_argument('--channel', type=int, default=128)
     s.set_defaults(func=cmd_archipelago)
+    s = sub.add_parser('continent', help='believable continental terrain (Angara reference) on a candidate')
+    s.add_argument('--dir', type=Path, required=True)
+    s.add_argument('--index', type=int, default=0)
+    s.add_argument('--seed', type=int, default=0)
+    s.set_defaults(func=cmd_continent)
     s = sub.add_parser('tile')
     s.add_argument('--dir', type=Path, required=True)
     s.add_argument('--index', type=int, default=0)
