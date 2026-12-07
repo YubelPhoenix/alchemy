@@ -28,5 +28,5 @@ VeilrestGardenBasket();assert(items==1&&displayed==1&&msg==MsgVeilrestGardenRepe
 
 def test_map_examine_bindings():
     p=ROOT/'games/tbs/src/map/map_editor_veilrestexterior/map.txt'
-    r=p.read_text().splitlines(); expected={(15,15):'8194:33:0',(20,16):'8194:34:0',(13,17):'8015:35:0'}
+    r=p.read_text().splitlines(); expected={(15,15):'80d4:33:0',(20,16):'80d4:34:0',(13,17):'8015:35:0'}
     for (x,y),v in expected.items():assert r[y+1].split()[x]==v

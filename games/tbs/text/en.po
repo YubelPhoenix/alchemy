@@ -70295,3 +70295,23 @@ msgstr "I used to guide ships past\nthe rocks. Now the charts\nchange with every
 msgctxt "MsgVeylanResidentialPilotHomeThought"
 msgid "12781"
 msgstr "If the coast has shifted,\nthe old soundings may\nlead a crew to its death.{end_wait}"
+
+msgctxt "MsgVeilrestCaretakerAid"
+msgid "12782"
+msgstr "Please help the infirmary\nand the kitchen first.\nWe need both to tend this.{end_wait}"
+
+msgctxt "MsgVeilrestCaretakerTend"
+msgid "12783"
+msgstr "The mint is to the west.\nFever herbs grow east.\nTend both beds, please.{end_wait}"
+
+msgctxt "MsgVeilrestCaretakerPack"
+msgid "12784"
+msgstr "Both beds are ready.\nPack the herbs in the\nbasket by the west bed.{end_wait}"
+
+msgctxt "MsgVeilrestCaretakerAfter"
+msgid "12785"
+msgstr "Thank you. The infirmary\nwill have fresh herbs\nfor those who need them.{end_wait}"
+
+msgctxt "MsgVeilrestCaretakerMind"
+msgid "12786"
+msgstr "I used to grow flowers.\nNow I count the leaves\nthat might save a life.{end_wait}"
