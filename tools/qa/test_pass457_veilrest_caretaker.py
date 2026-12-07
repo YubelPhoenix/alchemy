@@ -25,7 +25,9 @@ for(int i=0;i<5;i++)assert(f[i]==((bits>>i)&1));
 def test_all_map_metadata_unchanged():
     rel='games/tbs/src/map/map_editor_veilrestexterior/map.txt'
     old=subprocess.check_output(['git','show','ba4ac17c2e:'+rel],cwd=ROOT,text=True).splitlines()
-    new=(ROOT/rel).read_text().splitlines()
+    # Check the historical caretaker edit against its actual commit; the
+    # subsequent courtyard test independently pins the new art transaction.
+    new=subprocess.check_output(['git','show','ca6bf6d209:'+rel],cwd=ROOT,text=True).splitlines()
     assert new[0]==old[0] and len(new)==len(old)
     changed=0
     for a,b in zip(old[1:],new[1:]):
