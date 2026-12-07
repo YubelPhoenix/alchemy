@@ -1580,6 +1580,27 @@
       "original": "This is a Lucky Medal,\\nso it should be OK\\nif I miss by a bit.{page_break}I need all the\\ngood luck I can get.{end_wait}",
       "revised": "A Lucky Medal should\\nforgive a poor throw.\\nThat's what I hope.{page_break}I could use a little\\nluck for once.{end_wait}",
       "reason": "Preserves the uncertain belief in a Lucky Medal and the desire for luck."
+    },
+    {
+      "id": "03640",
+      "context": "MsgTolbiSpringTolbiSpringHasMysteriousPowersStand",
+      "original": "Tolbi Spring has\\nmysterious powers.{page_break}Stand with your back to\\nthe spring, and throw\\na coin at the target!{end_wait}",
+      "revised": "They say the spring has\\nmysterious powers.{page_break}Turn your back to it.\\nThrow a coin and aim\\nfor the target.{end_wait}",
+      "reason": "Preserve aiming and coin instructions without promising luck."
+    },
+    {
+      "id": "03643",
+      "context": "message",
+      "original": "Hmm... If I were going\\nto try my luck, I'd want\\nto use a Lucky Medal.{end_wait}",
+      "revised": "If I were to risk a toss,\\nI'd use a Lucky Medal.\\nCoins are hard to spare.{end_wait}",
+      "reason": "Preserve the preference for medals."
+    },
+    {
+      "id": "03646",
+      "context": "message",
+      "original": "Oh, you don't?\\nWell, I'm just going to\\nkeep trying for a while.{end_wait}",
+      "revised": "No? I understand.\\nI'll try a little longer\\nbefore I go home.{end_wait}",
+      "reason": "Preserve refusal and continued play."
     }
   ],
   "additions": [
@@ -2104,6 +2125,16 @@
       "id": "12793",
       "context": "MsgWeyardHeartRoadWatchFollowup",
       "reason": "West guard follows up on the optional roadside warning; only when both contact and warning flags are set after the mandatory briefing."
+    },
+    {
+      "id": "12794",
+      "context": "MsgWeyardWorkshopJointAfter",
+      "reason": "Workshop acknowledges the earned joint review reward without implying the missing families died."
+    },
+    {
+      "id": "12795",
+      "context": "MsgWeyardWorkshopJointMind",
+      "reason": "Workshop acknowledges the earned joint review reward without implying the missing families died."
     }
   ],
   "item_slot_allocations": [

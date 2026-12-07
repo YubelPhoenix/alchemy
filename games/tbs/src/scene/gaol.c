@@ -587,7 +587,9 @@ static void WorkshopTalk(void) {
          GameFlag_Set(FLAG_MOURNHOLLOW_JOINT_REWARD);
          FieldMessage_Show(MsgWeyardMournhollowJointReward,1);
        }
-     } else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopRepeat);
+     } else if (GameFlag_Get(FLAG_MOURNHOLLOW_JOINT_REWARD))
+       BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardWorkshopJointAfter);
+     else BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopRepeat);
    } else {
      BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardMournhollowWorkshopOffer);
      if (PartyInventory_Add(ITEM_SMOKE_BOMB)==-1) {
@@ -603,7 +605,7 @@ static void WorkshopTalk(void) {
 static const struct SceneEntrance workshopEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 workshopExits[]={SCENE_EXITS(BlackmereWorkshop),SCENE_EXIT(1,Blackmere,6),SCENE_EXITS_END};
 static const struct ActorTemplate workshopActors[]={{SPRITE_STOUT_MAN,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(184),0,PIXELS(152),FACING_SOUTH,TALK_FACING_PARTY,0},{SCENE_TABLE_END}};
-static const struct Trigger workshopTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WorkshopTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_WORKSHOP_REWARD),MSGNO(MsgWeyardMournhollowWorkshopRewardMind)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopMind)},{TRIGGERS_END}};
+static const struct Trigger workshopTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(WorkshopTalk)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_JOINT_REWARD),MSGNO(MsgWeyardWorkshopJointMind)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_WORKSHOP_REWARD),MSGNO(MsgWeyardMournhollowWorkshopRewardMind)},{PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereWorkshopMind)},{TRIGGERS_END}};
 
 
 /* Mournhollow: abandoned settlement, no living resident actors. */
