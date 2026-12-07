@@ -45,6 +45,16 @@ def select(cells,w,h,i,mirror,band):
     if not candidates:raise ValueError((w,h,i,mirror,band))
     _,x,z=max(candidates,key=lambda s:(s[0],-s[2],-s[1]));return x*32,z*32,len(candidates)
 
+def extend_blocks(t):
+    # append 640 ext sectors + 2 sentinels (last row padded to 32 blocks)
+    for qrow in range(20,41):
+        row=[]
+        for q in range(qrow*32,qrow*32+32):
+            fill='0' if q<960 or q==1280 else 'c80' if q<1280 or q==1281 else '-'
+            row.extend([fill]*16)
+        t.blocks.extend([row.copy() for _ in range(16)])
+    return t
+
 class ExtendedTerrain(Terrain):
     def cell(self,x,z,l):
         if not (0<=x<EXTENT and 0<=z<EXTENT):raise ValueError('outside diagnostic grid')
@@ -57,13 +67,7 @@ def build(root=ROOT):
     t=ExtendedTerrain(root);base=payload(t.blocks);assert base==(root/TABLE).read_bytes();original=raster(t)
     v,k,*_=tla_decode(root);water=np.isin(v,[1,2,3,4]).reshape(512,8,512,8).all((1,3))&k
     cells=water[128:,128:].copy();cells[:256,:256]&=np.isin(original,[1,2,3,4]).reshape(256,8,256,8).all((1,3))
-    # append 640 ext sectors + 2 sentinels (last row padded to 32 blocks)
-    for qrow in range(20,41):
-        row=[]
-        for q in range(qrow*32,qrow*32+32):
-            fill='0' if q<960 or q==1280 else 'c80' if q<1280 or q==1281 else '-'
-            row.extend([fill]*16)
-        t.blocks.extend([row.copy() for _ in range(16)])
+    extend_blocks(t)
     donor=native_candidates(Terrain(root));masks=lookup(t);safe=maximum_filter((~cells).astype('uint8'),size=5,mode='constant',cval=1)==0;regions=[];edits=[]
     for name,w,h,i,mirror,band in SPECS:
         x0,z0,count=select(cells,w,h,i,mirror,band);f,m,forest=fields(w,h,i,mirror);ground=f>0;inland=distance_transform_edt(ground)*4>96;mountain=(m>0)&inland;trees=(forest>0)&inland&~mountain
