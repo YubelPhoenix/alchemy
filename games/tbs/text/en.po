@@ -43445,12 +43445,7 @@ msgstr ""
 
 msgctxt "MsgTolbiSpringYeahThatDiceGameLooksKinda"
 msgid "08092"
-msgstr ""
-"Yeah. That dice game\n"
-"looks kinda fun.{page_break}"
-"If you can enjoy playing\n"
-"a game AND win prizes,\n"
-"why not give it a try?{end_wait}"
+msgstr "Dice, eh?{page_break}A man could lose a day's\nwages there, or win\nenough to forget work.{end_wait}"
 
 msgctxt "MsgTolbiChildrenLoveSouvenirs"
 msgid "08093"
@@ -46171,10 +46166,7 @@ msgstr ""
 
 msgctxt "MsgColossoWallIHeardBabiGotTheLog"
 msgid "08517"
-msgstr ""
-"I heard Babi got the log-\n"
-"rolling idea from his\n"
-"trip to Kolima Forest.{end_wait}"
+msgstr "They say Babi saw the\nlogs in Kolima Forest.\nNow we roll them here.{end_wait}"
 
 msgctxt "MsgColossoLogTheStreetVendorsCornOnThe"
 msgid "08518"
@@ -70257,3 +70249,19 @@ msgstr "Use what I gave you.\nI will keep repairing\nwhat the roads break.{end_w
 msgctxt "MsgWeyardWorkshopJointMind"
 msgid "12795"
 msgstr "I can mend a broken cart.\nI wish I could help find\nthe missing families.{end_wait}"
+
+msgctxt "MsgWeyardAshCrewRoadThought"
+msgid "12796"
+msgstr "Why force the work to\nmove so quickly?{page_break}Perhaps Babi wants more\nthan a beacon. Perhaps\nhe seeks power at sea.{page_break}Those two stay together.\nPerhaps we should all\ndo the same.{end_wait}"
+
+msgctxt "MsgWeyardAshCrewStoneThought"
+msgid "12797"
+msgstr "Now that I remember,\nthere was a strange cave\nin the quarry.{page_break}One man cannot watch\nthe road and carry stone\nat the same time.{end_wait}"
+
+msgctxt "MsgWeyardAshCrewRoadTalk"
+msgid "12798"
+msgstr "If you hear a message\nfor one of us, bring it\nto the whole crew.{end_wait}"
+
+msgctxt "MsgWeyardAshCrewStoneTalk"
+msgid "12799"
+msgstr "We can finish the work\nwithout sending a man\nup the road alone.{end_wait}"

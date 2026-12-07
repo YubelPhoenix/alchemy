@@ -1650,6 +1650,20 @@
       "original": "So, there are good folk\\nlike {actor_name:1} and his\\ncompanions in Angara.{page_break}Ah... If only I were\\nyounger... I would travel\\nto Angara myself...{end_wait}",
       "revised": "Angara has good folk\nlike {actor_name:1} and his\ncompanions.{page_break}If I were younger,\nI would cross the sea\nand see it myself.{end_wait}",
       "reason": "Retain civilian duty and recognition of Angara while strengthening the post-crisis tone."
+    },
+    {
+      "id": "08092",
+      "context": "MsgTolbiSpringYeahThatDiceGameLooksKinda",
+      "original": "Yeah. That dice game\\nlooks kinda fun.{page_break}If you can enjoy playing\\na game AND win prizes,\\nwhy not give it a try?{end_wait}",
+      "revised": "Dice, eh?{page_break}A man could lose a day's\\nwages there, or win\\nenough to forget work.{end_wait}",
+      "reason": "Keeps dice-game attraction and prize temptation, grounded in ordinary wages."
+    },
+    {
+      "id": "08517",
+      "context": "MsgColossoWallIHeardBabiGotTheLog",
+      "original": "I heard Babi got the log-\\nrolling idea from his\\ntrip to Kolima Forest.{end_wait}",
+      "revised": "They say Babi saw the\\nlogs in Kolima Forest.\\nNow we roll them here.{end_wait}",
+      "reason": "Preserves Babi and Kolima origin of the log rolling event."
     }
   ],
   "additions": [
@@ -2184,6 +2198,26 @@
       "id": "12795",
       "context": "MsgWeyardWorkshopJointMind",
       "reason": "Workshop acknowledges the earned joint review reward without implying the missing families died."
+    },
+    {
+      "id": "12796",
+      "context": "MsgWeyardAshCrewRoadThought",
+      "reason": "Other lighthouse workers react only after warning was delivered."
+    },
+    {
+      "id": "12797",
+      "context": "MsgWeyardAshCrewStoneThought",
+      "reason": "Other lighthouse workers react only after warning was delivered."
+    },
+    {
+      "id": "12798",
+      "context": "MsgWeyardAshCrewRoadTalk",
+      "reason": "Other lighthouse workers react only after warning was delivered."
+    },
+    {
+      "id": "12799",
+      "context": "MsgWeyardAshCrewStoneTalk",
+      "reason": "Other lighthouse workers react only after warning was delivered."
     }
   ],
   "item_slot_allocations": [
