@@ -1,267 +1,279 @@
 {
- "id": "survey",
- "name": "Kalay Survey Cavern",
- "group": "Dungeons",
- "tracker_known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.; Pass384: 20-step winch crossing/return diagnostic passed on exact Pass383 ROM after correcting input; no geometry changed. New intake and downstream record comparison independent of previous quests; two separate 13-step diagnostic interactions passed on Pass384 candidate, each starting with other record read.; Pass394: sanctuary guardian isolated row 172 revised HP/PP/attack/defense/agility and ordered tactical sequence; native diagnostic approach, actual formation 396, four-member readback, Guard and Earthquake observed. Silt Boots Venus resistance raised 10 to 20 for pre-guardian preparation. Full victory, native equip effect, natural route and persistence unverified.; Pass399–401 (retail ROM/ELF identical to shared 11fe2f6d): 51-step release/winch/cache/save/reload/cross-back and 27-step actual alcove battle with both rewards and persistence passed; 19-step tools return paid 40 coins. Pass400 actual guardian victory/reward/reload passed. Pass401 96-step actual five-room entrance-to-guardian/reward/save/reload route and 49-step reverse route to Kalay Tunnel entrance 3 from that same cartridge save passed. Full-party bag prevented both alcove reward flags; guardian full-bag dialogue did not close in runner, unresolved. Six source maps rendered; static reachability of portals matches locked winch design. Diagnostic start, not natural campaign acceptance. Pass402: returning from the sanctuary, the tunnel watchman now accepts the same guardian report as the town watch; a new appended dialogue line avoids claiming the warning was read when it was not. Both share the original report flag. 62-step reverse route plus watch report and native save/reload passed from Pass401 native cartridge save; 46-step continued route from that new unmodified save re-entered the dungeon, recovered the tools, received exactly 40 coins, prevented repeat reward, and saved/reloaded. Diagnostic origin, not natural campaign acceptance.; Pass404: written collapse report no longer depends on Heart’s later private return; prior pair/tunnel encounter and independent record/winch still required. Separate diagnostic acceptance and palace delivery, repeat and save/reload passed, with Heart-return flag clear throughout.; Pass445 optional Ancient chamber Move counterweight and Elixir crate, two independent flags, final native diagnostics solve/reward/repeat/save/reload, full bag refusal, sign branches, unsolved reset and reciprocal sanctuary bypass. Earlier obstruction corrected by eastern relocation.",
- "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.; Complete continuous release/open, record discovery, guard/report/reward and natural five-room run, alternate branches and save/reload. Verify revised guardian using realistic party, all attack phases, actual victory and reward return; verify Silt Boots equipped resistance and route from alcove. No acceptance gate closed. Pass401 narrows remaining route work: natural Kalay arrival, early tools/record/guardian/report/worker in one continuous run, full-bag native retry (guardian prompt unresolved), representative party balance/equipment effects, detailed collision and visual sweep. Pass402 completes the linked guardian report and worker handover from a diagnostic-origin cartridge save. Remaining: natural campaign arrival, early discovery/records/disclosure in continuous route, town watch native alternate, native full-bag retries, representative party and detailed visual/collision review. Continuous physical record discovery through written delivery, native decline/retry and evidence disclosure still open; do not confuse written report with guardian/worker report.; Pass445 plate visibility, arbitrary pillar positions, full inventory retry and natural route remain open.",
- "purpose": "Abandoned survey operation and ancient guardian site.",
- "player_objective": "Explore the rooms, operate the winch, confront the guardian, report findings and return tools. Optional: move a pillar onto a plate to release the survey supply crate.",
- "why_the_party_visits": "Optional Kalay survey route; the abandoned crew and stone guardian provide a concrete investigation. The downstream record connects to Heart only if the relevant tunnel search was witnessed.",
- "entrances": "Kalay Tunnel Entrance exit 3 to Survey Cavern Entrance 1; reciprocal entrance 3 on return. Internal route: Entrance, Flooded, Excavation, Ancient, Sanctuary.",
- "exits": "South returns through each previous room to Kalay Tunnel Entrance; north progresses to next room. Sanctuary return is to Ancient. Ancient entrance 3 is the optional alcove battle return; Sanctuary entrance 3 is the guardian victory return.",
- "required_progression": "Release then operate excavation winch; examine downstream notice; explore Ancient and Sanctuary. Optional alcove and main guardian independently gated; report guardian defeat to Kalay watch to return the worker. Either watchman can now relay the guardian defeat; written survey report remains independent.",
- "quest_and_puzzle_dependencies": "Winch release and open flags; warning, guardian defeat and report are independently tracked. Crew tools may be recovered before reporting; handover requires worker return. Alcove battle requires exact three defeats at its return. Pass439 optional local Reveal near Flooded crate exposes latch; reward independent of winch and guardian. Pass445 Move to (23,12), flags 0xb20 solve and 0xb21 claim, independent of all mandatory routes.",
- "npc_interactions": "Excavation supply crate, cart, notice and worker; worker appears after report and has state-dependent Mind Read; Ancient warning sign; Sanctuary stone statue. Kalay soldier receives guardian report. Tunnel watchman can relay the guardian report once, using the same flag as the town soldier. Flooded east bank emergency sign and supply crate.",
- "encounters": "Sanctuary Golem and optional Ancient alcove formation 401; optional battle does not gate Sanctuary. No balance change in Pass380. Pass394: solo row 172, 1500 HP, 100 PP, ATK 155, DEF 70, AGI 53, two actions. Ordered Guard/Earthquake, Impair/Attack, Defend/Rockslide, Attack/Earthquake; native retry may skip invalid actions. Native entry and opening Guard/Earthquake observed, complete combat pending.",
- "rewards": "Excavation cache Psy Crystal, main Sanctuary Water of Life, Ancient alcove Silt Boots then Psy Crystal; each distinct flag. Worker handover 40 coins. Pass380 native one-free-slot diagnostic obtained boots, then left crystal unclaimed on repeat. Pass394: Silt Boots now grant +20 Venus and +10 Mercury resistance, intended for preparation against the sanctuary guardian; native equipped effect not yet measured. Existing reward placement and flags untouched. Pass439 one Vial from optional Flooded cache, distinct from winch cache. Pass445 one Elixir after the counterweight, inventory-safe and nonrepeatable.",
- "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
- "narrative_connections": "Abandoned crew, Kalay watch and downstream tunnel report; conditional connection to Heart preserves knowledge boundaries. Pass384: two physical survey records can be compared after witnessing fragment transfer; voluntary evidence sharing with ??? does not reveal Heart’s return or fragment origin. Pass404: written collapse report can be delivered before Heart’s private return; prior pair/tunnel encounter is still required, no fragment origin inferred.",
- "persistence": "OPEN: Pass376 early tools/reward isolated diagnostics; Pass380 one-slot alcove reward passed, but complete dungeon route and natural save/reload remain pending. Pass399 winch/cache and alcove both rewards persist; Pass400 guardian reward persists; Pass401 96-step route saves/reloads and 49-step return on unmodified cartridge. Full natural report/crew and record-disclosure persistence still pending. Pass401 full-party alcove refusal passed; guardian full-party attempt failed at free dialogue assertion (survey-guardian-full-party/report.json), not established as a gameplay defect; native retry still open. Follow-up screenshot showed the field Psynergy menu after A, so the failed full-bag test does not establish that the chest was actually activated; retry at (245,132) also failed dialogue-free assertion. Preserve both reports. Pass402 native report and worker save/reload, exact +40 coins and no duplicate verified, using two linked unmodified cartridge saves. Pass404 two separate diagnostic starts: accepted and delivered states respectively save/reload with Heart-return flag unset; continuous record-to-palace route and disclosure remain open. Pass439 native save and power cycle retain latch/claim and exactly one Vial; full bag leaves claim unset. Actual free-slot retry not tested. Pass445 solve/claim and one additional Elixir survive native power cycle; solved pillar respawns on plate; unsolved partial move resets on exit/re-entry.",
- "architecture_review": "OPEN: Pass401 static source review (all six map rows including earlier study row 204); five-room route proceeds from natural cave opening through water and excavation to constructed chamber and sanctuary. Static portal targets accessible except north excavation when winch locked. 96+49 native diagnostic-start route proves internal reciprocal route and return to Kalay. Detailed collision/visual and natural arrival remain pending.",
- "native_tests": [
-  {
-   "test": "natural arrival-to-completion playthrough, save and reload",
-   "kind": "natural",
-   "status": "pending",
-   "evidence": ""
-  },
-  {
-   "test": "Pass378 registered map resources and static graphics scan",
-   "kind": "static",
-   "status": "passed",
-   "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
-  },
-  {
-   "test": "Pass380 alcove post-victory one-free-slot, reward and repeat",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "survey-alcove-one-slot/report.json, exact candidate hash; actual inventory counts; not battle-to-reward or natural"
-  },
-  {
-   "test": "Pass383 winch crossing and return",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "survey-winch-cross-and-return{,-final,-retry}/report.json; final retry failed walk_to tolerance at (344.0,315.8), before winch interaction; not evidence of broken mechanism. Historical failure retained; superseding Pass399 51-step successful winch release/cross/cache/save/reload/return, exact same retail ROM/ELF as 11fe2f6d; Pass401 five-room outbound/return also passed."
-  },
-  {
-   "test": "Pass384 winch crossing and return (Pass383 ROM)",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "survey-winch-cross-and-return/report.json; diagnostic fixture, not natural completion."
-  },
-  {
-   "test": "Pass384 intake last comparison (Pass384 ROM)",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "survey-comparison-intake/report.json; diagnostic fixture, not natural completion."
-  },
-  {
-   "test": "Pass384 downstream last comparison (Pass384 ROM)",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "survey-comparison-drain/report.json; diagnostic fixture, not natural completion."
-  },
-  {
-   "test": "Pass384 continuous record acquisition, disclosure and reload",
-   "kind": "natural",
-   "status": "pending",
-   "evidence": ""
-  },
-  {
-   "test": "Pass394 sanctuary guardian entry and opening actions",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "survey-tactics/guardian-entry/report.json; guardian-round/report.json; guardian-actions/report.json; action-2.png. Same-ROM segmented diagnostic; not victory or natural progression."
-  },
-  {
-   "test": "Pass399 complete winch and cache persistence",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass399 survey-winch-continuous-pre-release/report.json (51 steps)"
-  },
-  {
-   "test": "Pass399 actual alcove battle and both rewards persistence",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass399 survey-alcove-battle-rewards-persistence-relative/report.json (27 steps); earlier absolute inventory expectation failed"
-  },
-  {
-   "test": "Pass400 guardian battle and reward persistence",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass400 survey-guardian-chest-save/report.json (24 steps); earlier weak fixture lost"
-  },
-  {
-   "test": "Pass401 five-room outbound guardian and cartridge reload",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass401 five-room/report.json (96 steps)"
-  },
-  {
-   "test": "Pass401 same-save five-room return",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass401 five-room-return/report.json (49 steps); return entrance 3, winch/victory/reward flags persisted"
-  },
-  {
-   "test": "Pass401 full-party inventory alcove",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass401 survey-alcove-full-party/report.json; both reward flags remain clear"
-  },
-  {
-   "test": "Pass402 linked five-room return, tunnel watch report and save/reload",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "return-report/report.json; 62 steps, unmodified native save from Pass401; candidate ROM hash 3dc48e62c8bbd1183f1ab7692cfb65b02847c90383b194bb60e0896989638d4a"
-  },
-  {
-   "test": "Pass402 re-entry, tools and worker reward, repeat and save/reload",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "worker-route/report.json; 46 steps from unmodified native save produced by return-report; +40 coins, 17636 to 17676, repeat/reload unchanged"
-  },
-  {
-   "test": "Pass432 six targeted Survey Cavern scenarios",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass432 survey-comparison-{intake,drain}, survey-crew-request, survey-winch-closed-control, survey-winch-open-forced-step, survey-ancient-warning-decline/report.json. Earlier winch-open skipped movement when already facing north; earlier warning did not decline alcove prompt. Both failures retained, no source changes or natural acceptance."
-  },
-  {
-   "test": "Pass439 optional Flooded cache, local Reveal, repeat, save/reload, full bag, bypass and four-party reciprocal route",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "Pass439 cache, distant, flood-sign, flood-full-bag, continuous-four-party-final, winch/report.json; failed solo Reveal and initial quantity assertion retained. No natural acceptance."
-  },
-  {
-   "test": "Pass445 counterweight continuous native Move, claim, repeat, save and power cycle",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "relocated-counterweight-move/report.json; exact final ROM 33eb1ad0; two actual casts and +1 Elixir; no natural acceptance"
-  },
-  {
-   "test": "Pass445 full bag, locked/solved sign and crate states, partial reset, unsolved and solved sanctuary bypass",
-   "kind": "diagnostic",
-   "status": "passed",
-   "evidence": "eight other relocated-counterweight-* reports; initial sign/route and fixture failures retained; no natural access or arbitrary position sweep"
+  "id": "survey",
+  "name": "Kalay Survey Cavern",
+  "group": "Dungeons",
+  "tracker_known": "Five rooms; equipment reward; Claude reports guardian/alcove victory; Pass376: Abandoned tools recoverable before guardian report or after it; original reward remains tied to return to owner; early discovery and repeat diagnostic passed on Pass376, no premature coins or return flag. Host test covers early/late recovery and exact 40-coin handover, duplicate prevention. Existing guardian and report prerequisites unchanged. Separate post-report/early-recovery diagnostic fixture awarded exactly 40 coins (100 to 140), repeat did not duplicate; not continuous with early recovery.; Pass380: alcove Silt Boots prioritized before Psy Crystal, both separate flags; older Psy Crystal claims retain eligibility. Native post-victory one-free-slot diagnostic awarded one pair and repeat kept crystal recoverable; no continuous battle route or save claim.; Pass384: 20-step winch crossing/return diagnostic passed on exact Pass383 ROM after correcting input; no geometry changed. New intake and downstream record comparison independent of previous quests; two separate 13-step diagnostic interactions passed on Pass384 candidate, each starting with other record read.; Pass394: sanctuary guardian isolated row 172 revised HP/PP/attack/defense/agility and ordered tactical sequence; native diagnostic approach, actual formation 396, four-member readback, Guard and Earthquake observed. Silt Boots Venus resistance raised 10 to 20 for pre-guardian preparation. Full victory, native equip effect, natural route and persistence unverified.; Pass399–401 (retail ROM/ELF identical to shared 11fe2f6d): 51-step release/winch/cache/save/reload/cross-back and 27-step actual alcove battle with both rewards and persistence passed; 19-step tools return paid 40 coins. Pass400 actual guardian victory/reward/reload passed. Pass401 96-step actual five-room entrance-to-guardian/reward/save/reload route and 49-step reverse route to Kalay Tunnel entrance 3 from that same cartridge save passed. Full-party bag prevented both alcove reward flags; guardian full-bag dialogue did not close in runner, unresolved. Six source maps rendered; static reachability of portals matches locked winch design. Diagnostic start, not natural campaign acceptance. Pass402: returning from the sanctuary, the tunnel watchman now accepts the same guardian report as the town watch; a new appended dialogue line avoids claiming the warning was read when it was not. Both share the original report flag. 62-step reverse route plus watch report and native save/reload passed from Pass401 native cartridge save; 46-step continued route from that new unmodified save re-entered the dungeon, recovered the tools, received exactly 40 coins, prevented repeat reward, and saved/reloaded. Diagnostic origin, not natural campaign acceptance.; Pass404: written collapse report no longer depends on Heart’s later private return; prior pair/tunnel encounter and independent record/winch still required. Separate diagnostic acceptance and palace delivery, repeat and save/reload passed, with Heart-return flag clear throughout.; Pass445 optional Ancient chamber Move counterweight and Elixir crate, two independent flags, final native diagnostics solve/reward/repeat/save/reload, full bag refusal, sign branches, unsolved reset and reciprocal sanctuary bypass. Earlier obstruction corrected by eastern relocation.; Pass457 final Kalay-docket ROM: Survey sanctuary reward full-bag diagnostic passed (735), chest remained unclaimed and no Water of Life added. Space-available claim succeeded (736), repeat failed due to facing/field menu; corrected repeat (737) retained exactly one Water of Life and claim flag, interrupted at native save. Independent seeded post-victory fixtures; no natural arrival, actual battle, same-session freed-slot retry or Save/Continue acceptance. 12 focused Survey/Ossuary host tests passed; no gameplay source changes.",
+  "tracker_next": "Full five-room winch/guardian progression, report and crew quest in one continuous run, architecture and persistence; prior evidence retained.; native retry after freeing a slot, save/reload both rewards. Pass383 winch diagnostic attempts failed on approach tolerance; retain all prior evidence and correct route before acceptance.; Complete continuous release/open, record discovery, guard/report/reward and natural five-room run, alternate branches and save/reload. Verify revised guardian using realistic party, all attack phases, actual victory and reward return; verify Silt Boots equipped resistance and route from alcove. No acceptance gate closed. Pass401 narrows remaining route work: natural Kalay arrival, early tools/record/guardian/report/worker in one continuous run, full-bag native retry (guardian prompt unresolved), representative party balance/equipment effects, detailed collision and visual sweep. Pass402 completes the linked guardian report and worker handover from a diagnostic-origin cartridge save. Remaining: natural campaign arrival, early discovery/records/disclosure in continuous route, town watch native alternate, native full-bag retries, representative party and detailed visual/collision review. Continuous physical record discovery through written delivery, native decline/retry and evidence disclosure still open; do not confuse written report with guardian/worker report.; Pass445 plate visibility, arbitrary pillar positions, full inventory retry and natural route remain open.; final build full-bag refusal and independent claim/repeat now verified; same-session freed-slot retry and current-build persistence open.",
+  "purpose": "Abandoned survey operation and ancient guardian site.",
+  "player_objective": "Explore the rooms, operate the winch, confront the guardian, report findings and return tools. Optional: move a pillar onto a plate to release the survey supply crate.",
+  "why_the_party_visits": "Optional Kalay survey route; the abandoned crew and stone guardian provide a concrete investigation. The downstream record connects to Heart only if the relevant tunnel search was witnessed.",
+  "entrances": "Kalay Tunnel Entrance exit 3 to Survey Cavern Entrance 1; reciprocal entrance 3 on return. Internal route: Entrance, Flooded, Excavation, Ancient, Sanctuary.",
+  "exits": "South returns through each previous room to Kalay Tunnel Entrance; north progresses to next room. Sanctuary return is to Ancient. Ancient entrance 3 is the optional alcove battle return; Sanctuary entrance 3 is the guardian victory return.",
+  "required_progression": "Release then operate excavation winch; examine downstream notice; explore Ancient and Sanctuary. Optional alcove and main guardian independently gated; report guardian defeat to Kalay watch to return the worker. Either watchman can now relay the guardian defeat; written survey report remains independent.",
+  "quest_and_puzzle_dependencies": "Winch release and open flags; warning, guardian defeat and report are independently tracked. Crew tools may be recovered before reporting; handover requires worker return. Alcove battle requires exact three defeats at its return. Pass439 optional local Reveal near Flooded crate exposes latch; reward independent of winch and guardian. Pass445 Move to (23,12), flags 0xb20 solve and 0xb21 claim, independent of all mandatory routes.",
+  "npc_interactions": "Excavation supply crate, cart, notice and worker; worker appears after report and has state-dependent Mind Read; Ancient warning sign; Sanctuary stone statue. Kalay soldier receives guardian report. Tunnel watchman can relay the guardian report once, using the same flag as the town soldier. Flooded east bank emergency sign and supply crate.",
+  "encounters": "Sanctuary Golem and optional Ancient alcove formation 401; optional battle does not gate Sanctuary. No balance change in Pass380. Pass394: solo row 172, 1500 HP, 100 PP, ATK 155, DEF 70, AGI 53, two actions. Ordered Guard/Earthquake, Impair/Attack, Defend/Rockslide, Attack/Earthquake; native retry may skip invalid actions. Native entry and opening Guard/Earthquake observed, complete combat pending.",
+  "rewards": "Excavation cache Psy Crystal, main Sanctuary Water of Life, Ancient alcove Silt Boots then Psy Crystal; each distinct flag. Worker handover 40 coins. Pass380 native one-free-slot diagnostic obtained boots, then left crystal unclaimed on repeat. Pass394: Silt Boots now grant +20 Venus and +10 Mercury resistance, intended for preparation against the sanctuary guardian; native equipped effect not yet measured. Existing reward placement and flags untouched. Pass439 one Vial from optional Flooded cache, distinct from winch cache. Pass445 one Elixir after the counterweight, inventory-safe and nonrepeatable.",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "Abandoned crew, Kalay watch and downstream tunnel report; conditional connection to Heart preserves knowledge boundaries. Pass384: two physical survey records can be compared after witnessing fragment transfer; voluntary evidence sharing with ??? does not reveal Heart’s return or fragment origin. Pass404: written collapse report can be delivered before Heart’s private return; prior pair/tunnel encounter is still required, no fragment origin inferred.",
+  "persistence": "OPEN: Pass376 early tools/reward isolated diagnostics; Pass380 one-slot alcove reward passed, but complete dungeon route and natural save/reload remain pending. Pass399 winch/cache and alcove both rewards persist; Pass400 guardian reward persists; Pass401 96-step route saves/reloads and 49-step return on unmodified cartridge. Full natural report/crew and record-disclosure persistence still pending. Pass401 full-party alcove refusal passed; guardian full-party attempt failed at free dialogue assertion (survey-guardian-full-party/report.json), not established as a gameplay defect; native retry still open. Follow-up screenshot showed the field Psynergy menu after A, so the failed full-bag test does not establish that the chest was actually activated; retry at (245,132) also failed dialogue-free assertion. Preserve both reports. Pass402 native report and worker save/reload, exact +40 coins and no duplicate verified, using two linked unmodified cartridge saves. Pass404 two separate diagnostic starts: accepted and delivered states respectively save/reload with Heart-return flag unset; continuous record-to-palace route and disclosure remain open. Pass439 native save and power cycle retain latch/claim and exactly one Vial; full bag leaves claim unset. Actual free-slot retry not tested. Pass445 solve/claim and one additional Elixir survive native power cycle; solved pillar respawns on plate; unsolved partial move resets on exit/re-entry.",
+  "architecture_review": "OPEN: Pass401 static source review (all six map rows including earlier study row 204); five-room route proceeds from natural cave opening through water and excavation to constructed chamber and sanctuary. Static portal targets accessible except north excavation when winch locked. 96+49 native diagnostic-start route proves internal reciprocal route and return to Kalay. Detailed collision/visual and natural arrival remain pending.",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass380 alcove post-victory one-free-slot, reward and repeat",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-alcove-one-slot/report.json, exact candidate hash; actual inventory counts; not battle-to-reward or natural"
+    },
+    {
+      "test": "Pass383 winch crossing and return",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-winch-cross-and-return{,-final,-retry}/report.json; final retry failed walk_to tolerance at (344.0,315.8), before winch interaction; not evidence of broken mechanism. Historical failure retained; superseding Pass399 51-step successful winch release/cross/cache/save/reload/return, exact same retail ROM/ELF as 11fe2f6d; Pass401 five-room outbound/return also passed."
+    },
+    {
+      "test": "Pass384 winch crossing and return (Pass383 ROM)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-winch-cross-and-return/report.json; diagnostic fixture, not natural completion."
+    },
+    {
+      "test": "Pass384 intake last comparison (Pass384 ROM)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-comparison-intake/report.json; diagnostic fixture, not natural completion."
+    },
+    {
+      "test": "Pass384 downstream last comparison (Pass384 ROM)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-comparison-drain/report.json; diagnostic fixture, not natural completion."
+    },
+    {
+      "test": "Pass384 continuous record acquisition, disclosure and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass394 sanctuary guardian entry and opening actions",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "survey-tactics/guardian-entry/report.json; guardian-round/report.json; guardian-actions/report.json; action-2.png. Same-ROM segmented diagnostic; not victory or natural progression."
+    },
+    {
+      "test": "Pass399 complete winch and cache persistence",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass399 survey-winch-continuous-pre-release/report.json (51 steps)"
+    },
+    {
+      "test": "Pass399 actual alcove battle and both rewards persistence",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass399 survey-alcove-battle-rewards-persistence-relative/report.json (27 steps); earlier absolute inventory expectation failed"
+    },
+    {
+      "test": "Pass400 guardian battle and reward persistence",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass400 survey-guardian-chest-save/report.json (24 steps); earlier weak fixture lost"
+    },
+    {
+      "test": "Pass401 five-room outbound guardian and cartridge reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass401 five-room/report.json (96 steps)"
+    },
+    {
+      "test": "Pass401 same-save five-room return",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass401 five-room-return/report.json (49 steps); return entrance 3, winch/victory/reward flags persisted"
+    },
+    {
+      "test": "Pass401 full-party inventory alcove",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass401 survey-alcove-full-party/report.json; both reward flags remain clear"
+    },
+    {
+      "test": "Pass402 linked five-room return, tunnel watch report and save/reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "return-report/report.json; 62 steps, unmodified native save from Pass401; candidate ROM hash 3dc48e62c8bbd1183f1ab7692cfb65b02847c90383b194bb60e0896989638d4a"
+    },
+    {
+      "test": "Pass402 re-entry, tools and worker reward, repeat and save/reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "worker-route/report.json; 46 steps from unmodified native save produced by return-report; +40 coins, 17636 to 17676, repeat/reload unchanged"
+    },
+    {
+      "test": "Pass432 six targeted Survey Cavern scenarios",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass432 survey-comparison-{intake,drain}, survey-crew-request, survey-winch-closed-control, survey-winch-open-forced-step, survey-ancient-warning-decline/report.json. Earlier winch-open skipped movement when already facing north; earlier warning did not decline alcove prompt. Both failures retained, no source changes or natural acceptance."
+    },
+    {
+      "test": "Pass439 optional Flooded cache, local Reveal, repeat, save/reload, full bag, bypass and four-party reciprocal route",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass439 cache, distant, flood-sign, flood-full-bag, continuous-four-party-final, winch/report.json; failed solo Reveal and initial quantity assertion retained. No natural acceptance."
+    },
+    {
+      "test": "Pass445 counterweight continuous native Move, claim, repeat, save and power cycle",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "relocated-counterweight-move/report.json; exact final ROM 33eb1ad0; two actual casts and +1 Elixir; no natural acceptance"
+    },
+    {
+      "test": "Pass445 full bag, locked/solved sign and crate states, partial reset, unsolved and solved sanctuary bypass",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "eight other relocated-counterweight-* reports; initial sign/route and fixture failures retained; no natural access or arbitrary position sweep"
+    },
+    {
+      "test": "Pass457 final Kalay-docket ROM sanctuary chest full-bag refusal",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "735"
+    },
+    {
+      "test": "Pass457 final Kalay-docket ROM sanctuary chest collection and duplicate prevention",
+      "kind": "diagnostic",
+      "status": "partial",
+      "evidence": "736–737; native save interrupted"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "Pass401 all six source map renders inspected; native environmental/animation sweep still outstanding.",
+      "status": "open",
+      "evidence": "Pass401 evidence/survey-review.png; map-204.png through map-209.png"
+    },
+    {
+      "finding": "Excavation wall boundary beside wood railing: one adjacency candidate; source crop shows no clear missing object; retain for visual review.",
+      "status": "open",
+      "evidence": "custom-visual-review/207-review.png"
+    },
+    {
+      "finding": "Collision review: 29 probable and 23 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    },
+    {
+      "finding": "Counterweight plate partly obscured by crate from some camera angles; verify clearer placement without blocking route",
+      "status": "open",
+      "evidence": "relocated-counterweight-move/before-move.png; first layout obstructed old route; eastern relocation passed"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 204,
+      "label": "Field_EditorKalaySurveyCavern",
+      "scenes": [
+        "KalaySurveyCavern"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveycavern/map.s"
+    },
+    {
+      "row": 205,
+      "label": "Field_EditorKalaySurveyEntranceStudy",
+      "scenes": [
+        "SurveyCavernEntrance"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyentrancestudy/map.s"
+    },
+    {
+      "row": 206,
+      "label": "Field_EditorKalaySurveyFloodedOriginal",
+      "scenes": [
+        "SurveyCavernFlooded"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyfloodedoriginal/map.s"
+    },
+    {
+      "row": 207,
+      "label": "Field_EditorKalaySurveyExcavationOriginal",
+      "scenes": [
+        "SurveyCavernExcavation"
+      ],
+      "graphics_candidates": 1,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal/map.s"
+    },
+    {
+      "row": 208,
+      "label": "Field_EditorKalaySurveyAncientChamber",
+      "scenes": [
+        "SurveyCavernAncient"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyancientchamber/map.s"
+    },
+    {
+      "row": 209,
+      "label": "Field_EditorKalaySurveyRiftGolemSanctuary",
+      "scenes": [
+        "SurveyCavernSanctuary"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 6,
+    "probable_candidates": 29,
+    "heuristic_candidates": 23,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 205,
+        "label": "Field_EditorKalaySurveyEntranceStudy",
+        "probable": 16
+      },
+      {
+        "row": 206,
+        "label": "Field_EditorKalaySurveyFloodedOriginal",
+        "probable": 11
+      },
+      {
+        "row": 208,
+        "label": "Field_EditorKalaySurveyAncientChamber",
+        "probable": 2
+      },
+      {
+        "row": 204,
+        "label": "Field_EditorKalaySurveyCavern",
+        "probable": 0
+      },
+      {
+        "row": 207,
+        "label": "Field_EditorKalaySurveyExcavationOriginal",
+        "probable": 0
+      },
+      {
+        "row": 209,
+        "label": "Field_EditorKalaySurveyRiftGolemSanctuary",
+        "probable": 0
+      }
+    ]
   }
- ],
- "visual_findings": [
-  {
-   "finding": "Pass401 all six source map renders inspected; native environmental/animation sweep still outstanding.",
-   "status": "open",
-   "evidence": "Pass401 evidence/survey-review.png; map-204.png through map-209.png"
-  },
-  {
-   "finding": "Excavation wall boundary beside wood railing: one adjacency candidate; source crop shows no clear missing object; retain for visual review.",
-   "status": "open",
-   "evidence": "custom-visual-review/207-review.png"
-  },
-  {
-   "finding": "Collision review: 29 probable and 23 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
-   "status": "open",
-   "evidence": "collision-original.json"
-  },
-  {
-   "finding": "Counterweight plate partly obscured by crate from some camera angles; verify clearer placement without blocking route",
-   "status": "open",
-   "evidence": "relocated-counterweight-move/before-move.png; first layout obstructed old route; eastern relocation passed"
-  }
- ],
- "map_inventory": [
-  {
-   "row": 204,
-   "label": "Field_EditorKalaySurveyCavern",
-   "scenes": [
-    "KalaySurveyCavern"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_kalaysurveycavern/map.s"
-  },
-  {
-   "row": 205,
-   "label": "Field_EditorKalaySurveyEntranceStudy",
-   "scenes": [
-    "SurveyCavernEntrance"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_kalaysurveyentrancestudy/map.s"
-  },
-  {
-   "row": 206,
-   "label": "Field_EditorKalaySurveyFloodedOriginal",
-   "scenes": [
-    "SurveyCavernFlooded"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_kalaysurveyfloodedoriginal/map.s"
-  },
-  {
-   "row": 207,
-   "label": "Field_EditorKalaySurveyExcavationOriginal",
-   "scenes": [
-    "SurveyCavernExcavation"
-   ],
-   "graphics_candidates": 1,
-   "source": "games/tbs/src/map/map_editor_kalaysurveyexcavationoriginal/map.s"
-  },
-  {
-   "row": 208,
-   "label": "Field_EditorKalaySurveyAncientChamber",
-   "scenes": [
-    "SurveyCavernAncient"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_kalaysurveyancientchamber/map.s"
-  },
-  {
-   "row": 209,
-   "label": "Field_EditorKalaySurveyRiftGolemSanctuary",
-   "scenes": [
-    "SurveyCavernSanctuary"
-   ],
-   "graphics_candidates": 0,
-   "source": "games/tbs/src/map/map_editor_kalaysurveyriftgolemsanctuary/map.s"
-  }
- ],
- "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
- "collision_audit": {
-  "scope": "Static terrain/art heuristics; no native collision acceptance",
-  "maps_checked": 6,
-  "probable_candidates": 29,
-  "heuristic_candidates": 23,
-  "report": "collision-original.json",
-  "priority_maps": [
-   {
-    "row": 205,
-    "label": "Field_EditorKalaySurveyEntranceStudy",
-    "probable": 16
-   },
-   {
-    "row": 206,
-    "label": "Field_EditorKalaySurveyFloodedOriginal",
-    "probable": 11
-   },
-   {
-    "row": 208,
-    "label": "Field_EditorKalaySurveyAncientChamber",
-    "probable": 2
-   },
-   {
-    "row": 204,
-    "label": "Field_EditorKalaySurveyCavern",
-    "probable": 0
-   },
-   {
-    "row": 207,
-    "label": "Field_EditorKalaySurveyExcavationOriginal",
-    "probable": 0
-   },
-   {
-    "row": 209,
-    "label": "Field_EditorKalaySurveyRiftGolemSanctuary",
-    "probable": 0
-   }
-  ]
- }
 }
