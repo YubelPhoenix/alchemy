@@ -1245,6 +1245,7 @@ static void Lalivero_SarahGaolReport(void) {
 }
 
 static void Lalivero_TalkToSarah(void) {
+  s32 returning = GameFlag_Get(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
   Event_Start();
   // Late delivery remains possible if Isaac already sparred in Tolbi.
   if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED) &&
@@ -1255,17 +1256,25 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahRoutePlan);
     GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
   }
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroGreet);
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroHome);
+  // Keep the investigation open when the player returns after declining.
+  if (!returning) {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroGreet);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroHome);
+  } else {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroReturn);
+  }
   /* The party only knows what it witnessed at Venus, not either fate.
    * Share the account once; older saves can still tell Sarah on return. */
   if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED)) {
     SARAH_ISAAC_SAYS(MsgWeyardSarahVenusFallReport);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahVenusFallReply);
+    SARAH_ISAAC_SAYS(MsgWeyardSarahFelixWitness);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahFelixReply);
     GameFlag_Set(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
   }
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
+  if (!returning)
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
   Lalivero_SarahReunionReport();
   if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED)) {
@@ -1312,8 +1321,12 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_ISAAC_SAYS(MsgWeyardSarahReliefIsaac);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahReliefAnswer);
   }
-  SARAH_ISAAC_SAYS(MsgDarkSarahLaliveroIsaac);
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroChallenge);
+  if (!returning) {
+    SARAH_ISAAC_SAYS(MsgDarkSarahLaliveroIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroChallenge);
+  } else {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroRetrySpar);
+  }
   Event_SetMessageId(MsgWeyardSarahSparChoice);
   FieldMessage_ShowAtActor(ACTOR_LALIVERO_SARAH, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
