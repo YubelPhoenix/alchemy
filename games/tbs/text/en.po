@@ -54343,9 +54343,7 @@ msgstr "I was wrong. The time\nhas not yet come.{page_break}We cannot linger her
 
 msgctxt "message"
 msgid "09801"
-msgstr ""
-"I will take that back{pause_20_skippable},\n"
-"for now.{end_wait}"
+msgstr "I will keep the Orb{pause_20_skippable},\nuntil we return.{end_wait}"
 
 msgctxt "message"
 msgid "09802"
@@ -54355,9 +54353,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "09803"
-msgstr ""
-"We will return to\n"
-"the ship later.{end_wait}"
+msgstr "We must leave the ship.\nWe will return later.{end_wait}"
 
 msgctxt "MsgWorldMapWreckageShipScuttledOffCoast"
 msgid "09804"

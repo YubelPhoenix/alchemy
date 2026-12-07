@@ -1,0 +1,61 @@
+{
+  "name": "harmel-atropos-staging",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HarmelChapel",
+    "entrance": 0,
+    "xz": [
+      128,
+      152
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": [
+      "0x91b",
+      "0x91c"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "altar"
+    },
+    {
+      "walk_to": [
+        128,
+        136
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.15
+    },
+    {
+      "press": "A",
+      "hold": 0.1,
+      "wait": 2
+    },
+    {
+      "shot": "challenge"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel"
+      }
+    }
+  ]
+}

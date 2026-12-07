@@ -31,7 +31,7 @@ static const struct ActorTemplate sHarmelChapelActors[] = {
     {SCENE_TABLE_END},
 };
 static const struct SceneEntrance sHarmelChapelEntrances[] = {
-    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 120, 0, 248, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 120, 0, 376, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {HARMEL_CHAPEL_FROM_ATROPOS, CONDITION_ALWAYS, 128, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
