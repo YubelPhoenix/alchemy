@@ -1404,6 +1404,16 @@
    "name": "FLAG_WEYARD_SHEBA_REQUEST_SHARED",
    "owner": "gpt",
    "state": "registered"
+  },
+  "0xb7a": {
+   "name": "FLAG_WEYARD_AJA_INDEPENDENT_ORDERS",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7b": {
+   "name": "FLAG_WEYARD_AJA_RELIEF_CLAIMED",
+   "owner": "gpt",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

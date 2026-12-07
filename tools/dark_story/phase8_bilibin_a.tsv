@@ -5,7 +5,7 @@
 05043	MsgBilibinDidSeeTreeAtEntrance	You saw the tree at the\nentrance, didn't you?{end_now}
 05046	MsgBilibinLordMccoyHasBeenQuiteFrightened	Lord McCoy hasn't been\nout in days.{page_break}We keep asking when\nthe road will reopen.\nNo one tells us anything.{end_wait}
 05047	MsgBilibinHaveTriedHeadingSoutheastFrom	Ever tried heading\nsoutheast from here?{end_now}
-05050	MsgBilibinTheRoadToKolimaIsBlocked	The road to Kolima\nis closed by order\nof Lord McCoy.{end_wait}
+05050	MsgBilibinTheRoadToKolimaIsBlocked	Lord McCoy closed the\nroad to Kolima. Who\nwill bring food now?{end_wait}
 05051	MsgBilibinEverSinceThatManTurnedInto	That man by the gate\nused to wave at me.{page_break}I saw his eyes move.\nNobody would help him.{end_wait}
 05052	MsgBilibinIsItTrueThatAMountain	Did Mt. Aleph really erupt?\nThe sky here was red\nthat night.{end_wait}
 05053	MsgBilibinTheresATowerAtTheTip	There's a lighthouse\nnear Imil.{page_break}No one I know\nhas been inside.{end_wait}
@@ -60,7 +60,7 @@
 05114	MsgBilibinIWentToLordMccoyLooking	I asked Lord McCoy\nfor work.{page_break}Now I'm afraid\nto take the job.{end_wait}
 05115	MsgBilibinIveHeardSongsThatTellOf	Old songs say ancient\ntrees can grow strange\npowers.{page_break}Maybe that power is what\ncaused{pause_20_skippable} the {text_effect:4}curse{reset_text_style}.{end_wait}
 05116	MsgBilibinIDontBelieveInCursesFrom	I don't believe\nin curses.{end_wait}
-05117	MsgBilibinAnyTravelersHeadingEastAreStuck	Travelers keep asking\nwhen the eastern road\nwill reopen.{page_break}The inn is full. I hope\nthey can afford to stay.{end_wait}
+05117	MsgBilibinAnyTravelersHeadingEastAreStuck	The inn is full. No one\ncan travel east. We need\nmore supplies soon.{end_wait}
 05118	MsgBilibinFatherMotherIHopeTheyreAll	Mother, Father...\nPlease be safe.{end_wait}
 05119	MsgBilibinShouldIJustForgetThatIm	Should I start cooking?\nI'm new here.{end_wait}
 05120	MsgBilibinIveHadAllTheCustomerComplaints	I've heard enough\ncomplaints for one day!{end_wait}

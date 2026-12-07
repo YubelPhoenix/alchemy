@@ -3371,3 +3371,7 @@
 /* GPT: consent-based Sheba request and Sarah report. */
 #define FLAG_WEYARD_SHEBA_REQUEST_TAKEN 0xb78
 #define FLAG_WEYARD_SHEBA_REQUEST_SHARED 0xb79
+
+/* GPT: independent reserve orders and one-time relief. */
+#define FLAG_WEYARD_AJA_INDEPENDENT_ORDERS 0xb7a
+#define FLAG_WEYARD_AJA_RELIEF_CLAIMED 0xb7b

@@ -1,0 +1,17 @@
+# Pursuit chronology and knowledge gate (author clarification, Dec 7)
+
+| Stage | Isaac can know | Restrictions |
+|---|---|---|
+| Sol Sanctum | Felix survived; captives taken; Stars stolen | No knowledge of later plans or meetings. |
+| Vault / Goma / Bilibin | Local witnesses, damaged cargo, own battles; Ivan rejoins at Goma | Neither Aja's culpability nor identity of cargo looters' employer is proven. Introduce Aja and Ash Jenna gradually. |
+| Mercury | Party saw Felix's group depart; fought Saturos | No later direct contact with Felix until Venus. |
+| Xian / Altin / Lama / Lamakan | Local aftermath and testimony; last confirmed sighting at Mercury | Do not grant knowledge of Felix's current location or motives. |
+| Tolbi palace | Sheba's captivity and her own private request | Sheba has not met Felix's party yet; Sarah's family relationship remains unconfirmed. |
+| Suhalla / Lalivero | Escort attack and capture only when witnessed or reported | No advance knowledge of Felix's defiance or Venus outcome. |
+| Venus | Direct confrontation and witnessed revelations | Post-Venus callbacks only when earned. |
+
+Aja and Ash Jenna fill the antagonist absence, not by replacing Saturos/Menardi's role, but by creating independent consequences. Goma cargo-looter fight: independent local criminals, not asserted agents of Aja. Three exact enemies, existing victory/defeat/retreat and legacy gates unchanged. Bilibin's earned cargo account remains independent of the reward. Aja's later access to patrol records and the independent reserve choice remain separately gated. No protected lines edited in this Goma round.
+
+## Author reiteration — post-Mercury to Colosso
+
+This is the principal opportunity for Aja and Ash Jenna to carry the antagonist role. Introduce their influence after Vault and escalate it during the long original pursuit gap; develop mandatory gameplay and combat as well as local consequences. Existing Fuchin/Mogall, Xian, Altin/Lama, Lamakan, Kalay/Karagol, and Tolbi/Altmiller events remain in order. Never give the party a fresh encounter with Felix, Jenna, Kraden, Saturos or Menardi merely to fill the gap. Aja and Ash Jenna do not become allies or share culpability by default. Keep character knowledge separate from the player’s knowledge, and require earned event flags for every callback.

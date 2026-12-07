@@ -96,6 +96,51 @@
     "MsgWeyardKegareRestoredAfterIsaac",
     "MsgWeyardKegareRestoredAfterMia"
    ]
+  },
+  {
+   "id": "aja-cargo-account-filed",
+   "summary": "The separate cargo loss account was filed with Kalay watch. It does not establish Aja as the culprit.",
+   "learned": [
+    "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED"
+   ],
+   "references": [
+    "MsgWeyardAjaReserveAccount",
+    "MsgWeyardAjaReserveProposal",
+    "MsgWeyardAjaReserveChoice"
+   ]
+  },
+  {
+   "id": "aja-independent-reserve-order",
+   "summary": "The party accepted Iodem’s separate reserve order. No implication about Ash Jenna’s optional encounter.",
+   "learned": [
+    "FLAG_WEYARD_AJA_INDEPENDENT_ORDERS"
+   ],
+   "references": [
+    "MsgWeyardAjaReserveGuard",
+    "MsgWeyardAjaReserveFull",
+    "MsgWeyardAjaReserveVial"
+   ]
+  },
+  {
+   "id": "sheba-private-request",
+   "summary": "The party accepted Sheba’s anonymous request in Babi palace before her capture. No testimony about Felix.",
+   "learned": [
+    "FLAG_WEYARD_SHEBA_REQUEST_TAKEN"
+   ],
+   "references": [
+    "MsgWeyardSarahShebaRequest",
+    "MsgWeyardSarahShebaRequestLate"
+   ]
+  },
+  {
+   "id": "sheba-request-shared",
+   "summary": "Sarah previously received the anonymous request; not evidence of a direct meeting.",
+   "learned": [
+    "FLAG_WEYARD_SHEBA_REQUEST_SHARED"
+   ],
+   "references": [
+    "MsgWeyardSarahShebaFallPromise"
+   ]
   }
  ],
  "revelations": {

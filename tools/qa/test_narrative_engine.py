@@ -331,3 +331,22 @@ def test_gate_blocks_promoted_and_reintroduced_findings():
     for status, cls in [('open', 'review'), ('open', 'mystery'), ('resolved', 'proven')]:
         assert new_proven_findings([finding], {'example': {'status': status, 'cls': cls}}) == [finding]
     assert not new_proven_findings([finding], {'example': {'status': 'open', 'cls': 'proven'}})
+
+
+def test_sarah_macro_knowledge_paths(tmp_path):
+    """The actual shared Sarah dialogue macros preserve gates and speaker."""
+    eng = make(tmp_path, scene=SCENE + '''
+static void Test_SarahEarned(void) {
+  if (GameFlag_Get(FLAG_TEST_MEDICINE)) {
+    SARAH_ISAAC_SAYS(MsgTestRecall);
+    SARAH_SAYS(ACTOR_DOUBLE, MsgTestRecallNext);
+  }
+}
+static void Test_SarahUnearned(void) {
+  SARAH_ISAAC_SAYS(MsgTestRecall);
+}
+''')
+    assert not any('Test_SarahEarned' in i for i in ids(eng))
+    assert 'NCE-unearned-MsgTestRecall-Test_SarahUnearned' in ids(eng)
+    assert any(ctx == 'MsgTestRecall' and d.func == 'Test_SarahEarned' and d.speaker == 'ACTOR_PARTY_LEADER' for ctx,d,_,_ in eng.shown)
+    assert any(ctx == 'MsgTestRecallNext' and d.func == 'Test_SarahEarned' and d.speaker == 'ACTOR_DOUBLE' for ctx,d,_,_ in eng.shown)

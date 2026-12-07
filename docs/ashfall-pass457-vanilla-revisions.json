@@ -1832,6 +1832,27 @@
       "original": "Hmph! I wish Colosso\\nwould hurry up and\\nend!{end_wait}",
       "revised": "I wish Colosso would\\nend. They promised me\\nI could go home.{end_wait}",
       "reason": "Sheba wants her freedom rather than the spectacle; preserve release chronology."
+    },
+    {
+      "id": "09831",
+      "context": "MsgSuhallaSendHelpFromTower",
+      "original": "Ohhh!{pause_20_skippable} It's no use...\\nI don't think I can\\nget up.{page_break}Send help once you\\nreach Babi Lighthouse.{end_wait}",
+      "revised": "Oh...{pause_20_skippable} I can't stand.\\nThe other men need\\nhelp as much as I do.{page_break}Please send help from\\nBabi Lighthouse when\\nyou reach it.{end_wait}",
+      "reason": "Injured guard emphasizes fellow soldiers and necessary relief, keeping Lighthouse direction and no new culprit claims."
+    },
+    {
+      "id": "05050",
+      "context": "MsgBilibinTheRoadToKolimaIsBlocked",
+      "original": "The road to Kolima\\nis blocked now, as per\\nLord McCoy's orders.{end_wait}",
+      "revised": "Lord McCoy closed the\nroad to Kolima. Who\nwill bring food now?{end_wait}",
+      "reason": "Post-Vault supply pressure; retain McCoy road closure and inn occupancy without blaming Aja before evidence."
+    },
+    {
+      "id": "05117",
+      "context": "MsgBilibinAnyTravelersHeadingEastAreStuck",
+      "original": "Any travelers heading\\neast are stuck here until\\nthe road opens up.{page_break}Until then, I'm gonna\\nmake lots of money!{end_wait}",
+      "revised": "The inn is full. No one\ncan travel east. We need\nmore supplies soon.{end_wait}",
+      "reason": "Post-Vault supply pressure; retain McCoy road closure and inn occupancy without blaming Aja before evidence."
     }
   ],
   "additions": [
@@ -2795,7 +2816,12 @@
     {
       "id": "12881",
       "context": "MsgWeyardSarahShebaRequestLate",
-      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives.",
+      "continuity_revision": {
+        "previous": "Before Colosso ended,\\na girl at the palace\\nasked us for help.{page_break}She asked us not to\\ngive her name.{end_wait}",
+        "revised": "While Babi held a girl\\nat the palace, she\\nasked us for help.{page_break}She asked us not to\\ngive her name.{end_wait}",
+        "reason": "Limit knowledge to prior witnessed events; preserve the long pursuit gap."
+      }
     },
     {
       "id": "12882",
@@ -2805,17 +2831,72 @@
     {
       "id": "12883",
       "context": "MsgWeyardAshFelixQuestion",
-      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives.",
+      "continuity_revision": {
+        "previous": "Felix is with Jenna.\\nWould you leave him\\nthere, too?{end_wait}",
+        "revised": "When I last saw Felix,\\nJenna was with him.\\nHave you seen them?{end_wait}",
+        "reason": "Limit knowledge to prior witnessed events; preserve the long pursuit gap."
+      }
     },
     {
       "id": "12884",
       "context": "MsgWeyardAshFelixLeverage",
-      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives.",
+      "continuity_revision": {
+        "previous": "He would see his sister\\nif I stood before him.{page_break}Think how easily I\\ncould make him hesitate.{end_wait}",
+        "revised": "You still think I will\\nlead you to them.{page_break}What if I sent you\\nin the wrong direction?\\nHow far would you go?{end_wait}",
+        "reason": "Limit knowledge to prior witnessed events; preserve the long pursuit gap."
+      }
     },
     {
       "id": "12885",
       "context": "MsgWeyardAshFelixAnswer",
-      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives."
+      "reason": "Consent-based Sheba investigation and Ash Jenna leverage over Felix; preserve established knowledge and character motives.",
+      "continuity_revision": {
+        "previous": "He would see your face.\\nThat does not mean\\nhe knows you.{end_wait}",
+        "revised": "I have no reason\\nto trust your word.\\nWe will find them.{end_wait}",
+        "reason": "Limit knowledge to prior witnessed events; preserve the long pursuit gap."
+      }
+    },
+    {
+      "id": "12886",
+      "context": "MsgWeyardAjaReserveAccount",
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+    },
+    {
+      "id": "12887",
+      "context": "MsgWeyardAjaReserveProposal",
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+    },
+    {
+      "id": "12888",
+      "context": "MsgWeyardAjaReserveChoice",
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+    },
+    {
+      "id": "12889",
+      "context": "MsgWeyardAjaReserveAccepted",
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+    },
+    {
+      "id": "12890",
+      "context": "MsgWeyardAjaReserveDeclined",
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+    },
+    {
+      "id": "12891",
+      "context": "MsgWeyardAjaReserveGuard",
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+    },
+    {
+      "id": "12892",
+      "context": "MsgWeyardAjaReserveFull",
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+    },
+    {
+      "id": "12893",
+      "context": "MsgWeyardAjaReserveVial",
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
     }
   ],
   "item_slot_allocations": [

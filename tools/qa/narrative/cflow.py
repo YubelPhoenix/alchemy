@@ -764,6 +764,19 @@ class Unit:
                 line = e[idx][1]
                 if tk == 'Event_SetMessageId' and args:
                     st.cursor = self._cursor_from(args[0], st.reach)
+                # These shared macros in games/tbs/include/sarah_fight.h
+                # set an explicit message, display it, and advance the cursor.
+                # SARAH_SAYS temporarily enables her portrait and clears the
+                # speaking flag before returning; that is not a story gate.
+                elif tk == 'SARAH_ISAAC_SAYS' and len(args) == 1:
+                    st.cursor = self._cursor_from(args[0], st.reach)
+                    self._show([[('ACTOR_PARTY_LEADER', line)]], st, line, 'line')
+                elif tk == 'SARAH_SAYS' and len(args) == 2:
+                    st.cursor = self._cursor_from(args[1], st.reach)
+                    self._show([args[0]], st, line, 'line')
+                    key = self.fkey('FLAG_DARK_SARAH_SPEAKING')
+                    st.reach = force(st.reach, key, False)
+                    st.cursor = [(sym, off, force(c, key, False)) for sym, off, c in st.cursor]
                 elif tk in SHOW and args:
                     self._show(args, st, line, 'line')
                 elif tk in ASK3 and args:

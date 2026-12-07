@@ -2301,6 +2301,23 @@ static void BabiPalace_MeetBabiAfterColosso(void) {
     Event_SetMessageId(MsgWeyardCampaignAjaOrders);
     Event_ShowMessageAndWait(ACTOR_IODEM, 0);
     GameFlag_Set(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS);
+    // Aja's possession of the patrol records is established by Iodem;
+    // the missing cargo account proves losses, not who caused them.
+    if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
+      Event_SetMessageId(MsgWeyardAjaReserveAccount);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardAjaReserveProposal);
+      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+      Event_SetMessageId(MsgWeyardAjaReserveChoice);
+      FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        GameFlag_Set(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS);
+        Event_SetMessageId(MsgWeyardAjaReserveAccepted);
+      } else {
+        Event_SetMessageId(MsgWeyardAjaReserveDeclined);
+      }
+      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    }
     gFieldWork->message = nextMessage;
     Actor_FaceDirection(ACTOR_IODEM, FACING_EAST, 0);
   }

@@ -558,8 +558,8 @@ static void LamakanDesert_AshJennaFinale(void) {
   Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
   Event_SetMessageId(MsgWeyardAshIsaacRefuses);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  // Felix is Jenna's brother. Ash Jenna treats the resemblance as leverage;
-  // no new claim about what happened to the Felix of her own world.
+  // Isaac recalls the last confirmed sighting; Ash Jenna exploits uncertainty.
+  // Neither knows or reveals the current location of Felix or Jenna here.
   Event_SetMessageId(MsgWeyardAshFelixQuestion);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardAshFelixLeverage);

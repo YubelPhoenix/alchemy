@@ -6,8 +6,8 @@
 12878	MsgWeyardShebaRequestRepeat	Please remember.\nNo names. I don't\nwant anyone hurt.{end_wait}
 12879	MsgWeyardSarahShebaRequest	A girl held at the\npalace asked for help.\nShe asked for no names.{end_wait}
 12880	MsgWeyardSarahShebaPromise	Then no names.\nI'll listen to the\npeople who came here.{page_break}No one should have\nto give up their home\nto be heard.{end_wait}
-12881	MsgWeyardSarahShebaRequestLate	Before Colosso ended,\na girl at the palace\nasked us for help.{page_break}She asked us not to\ngive her name.{end_wait}
+12881	MsgWeyardSarahShebaRequestLate	While Babi held a girl\nat the palace, she\nasked us for help.{page_break}She asked us not to\ngive her name.{end_wait}
 12882	MsgWeyardSarahShebaFallPromise	I will keep the search\ndiscreet. I have not\nforgotten her request.{end_wait}
-12883	MsgWeyardAshFelixQuestion	Felix is with Jenna.\nWould you leave him\nthere, too?{end_wait}
-12884	MsgWeyardAshFelixLeverage	He would see his sister\nif I stood before him.{page_break}Think how easily I\ncould make him hesitate.{end_wait}
-12885	MsgWeyardAshFelixAnswer	He would see your face.\nThat does not mean\nhe knows you.{end_wait}
+12883	MsgWeyardAshFelixQuestion	When I last saw Felix,\nJenna was with him.\nHave you seen them?{end_wait}
+12884	MsgWeyardAshFelixLeverage	You still think I will\nlead you to them.{page_break}What if I sent you\nin the wrong direction?\nHow far would you go?{end_wait}
+12885	MsgWeyardAshFelixAnswer	I have no reason\nto trust your word.\nWe will find them.{end_wait}

@@ -692,6 +692,22 @@ static void SuhallaGate_DeliverDressings(void) {
   GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED);
 }
 
+// The independent reserve is not the supplies destroyed by Ash Jenna.
+// A full bag leaves the reserve available; no duplicate on return visits.
+static void SuhallaGate_AjaReserveRelief(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS) ||
+      GameFlag_Get(FLAG_WEYARD_AJA_RELIEF_CLAIMED)) return;
+  Event_SetMessageId(MsgWeyardAjaReserveGuard);
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  if (PartyInventory_Add(ITEM_VIAL) == -1) {
+    Event_SetMessageId(MsgWeyardAjaReserveFull);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_AJA_RELIEF_CLAIMED);
+    Event_SetMessageId(MsgWeyardAjaReserveVial);
+  }
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+}
+
 static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
   Event_Start();
   Event_SetMessageId(MsgSuhallaSendHelpFromTower);
@@ -729,6 +745,7 @@ static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
     }
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
+  SuhallaGate_AjaReserveRelief();
   SuhallaGate_DispatchRelief();
   SuhallaGate_RequestDressings();
   Event_End();

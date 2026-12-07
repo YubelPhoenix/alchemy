@@ -24519,10 +24519,7 @@ msgstr "The road to\nKolima is blocked.{page_break}Lord McCoy ordered the\nbarri
 
 msgctxt "MsgBilibinTheRoadToKolimaIsBlocked"
 msgid "05050"
-msgstr ""
-"The road to Kolima\n"
-"is closed by order\n"
-"of Lord McCoy.{end_wait}"
+msgstr "Lord McCoy closed the\nroad to Kolima. Who\nwill bring food now?{end_wait}"
 
 msgctxt "MsgBilibinEverSinceThatManTurnedInto"
 msgid "05051"
@@ -24928,11 +24925,7 @@ msgstr ""
 
 msgctxt "MsgBilibinAnyTravelersHeadingEastAreStuck"
 msgid "05117"
-msgstr ""
-"Travelers keep asking\n"
-"when the eastern road\n"
-"will reopen.{page_break}The inn is full. I hope\n"
-"they can afford to stay.{end_wait}"
+msgstr "The inn is full. No one\ncan travel east. We need\nmore supplies soon.{end_wait}"
 
 msgctxt "MsgBilibinFatherMotherIHopeTheyreAll"
 msgid "05118"
@@ -54514,12 +54507,7 @@ msgstr ""
 
 msgctxt "MsgSuhallaSendHelpFromTower"
 msgid "09831"
-msgstr ""
-"Oh...{pause_20_skippable} There's no use.\n"
-"I don't think I can\n"
-"stand.{page_break}Please, send help from\n"
-"Babi Lighthouse when\n"
-"you reach it.{end_wait}"
+msgstr "Oh...{pause_20_skippable} I can't stand.\nThe other men need\nhelp as much as I do.{page_break}Please send help from\nBabi Lighthouse when\nyou reach it.{end_wait}"
 
 msgctxt "MsgSuhallaPityColossoVictor"
 msgid "09832"
@@ -67893,7 +67881,7 @@ msgstr "That bag is still aboard.\nHis name was struck off\nthe passenger roll.{
 
 msgctxt "MsgWeyardGomaBridgeGuard"
 msgid "12224"
-msgstr "Monsters are blocking\nthe bridge. We cannot\nreach Bilibin this way.{end_wait}"
+msgstr "Three men are blocking\nthe bridge. We cannot\nreach Bilibin this way.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereHomeNeed"
 msgid "12225"
@@ -68975,7 +68963,7 @@ msgstr "I hope so.\nThey needed medicine,\nnot proof of who I am.{end_wait}"
 
 msgctxt "MsgWeyardGomaBridgeChoice"
 msgid "12494"
-msgstr "Fight the monsters now?{end_now}"
+msgstr "Fight the looters now?{end_now}"
 
 msgctxt "MsgWeyardGomaBridgeRetreat"
 msgid "12495"
@@ -70540,7 +70528,7 @@ msgstr "Then no names.\nI'll listen to the\npeople who came here.{page_break}No 
 
 msgctxt "MsgWeyardSarahShebaRequestLate"
 msgid "12881"
-msgstr "Before Colosso ended,\na girl at the palace\nasked us for help.{page_break}She asked us not to\ngive her name.{end_wait}"
+msgstr "While Babi held a girl\nat the palace, she\nasked us for help.{page_break}She asked us not to\ngive her name.{end_wait}"
 
 msgctxt "MsgWeyardSarahShebaFallPromise"
 msgid "12882"
@@ -70548,12 +70536,44 @@ msgstr "I will keep the search\ndiscreet. I have not\nforgotten her request.{end
 
 msgctxt "MsgWeyardAshFelixQuestion"
 msgid "12883"
-msgstr "Felix is with Jenna.\nWould you leave him\nthere, too?{end_wait}"
+msgstr "When I last saw Felix,\nJenna was with him.\nHave you seen them?{end_wait}"
 
 msgctxt "MsgWeyardAshFelixLeverage"
 msgid "12884"
-msgstr "He would see his sister\nif I stood before him.{page_break}Think how easily I\ncould make him hesitate.{end_wait}"
+msgstr "You still think I will\nlead you to them.{page_break}What if I sent you\nin the wrong direction?\nHow far would you go?{end_wait}"
 
 msgctxt "MsgWeyardAshFelixAnswer"
 msgid "12885"
-msgstr "He would see your face.\nThat does not mean\nhe knows you.{end_wait}"
+msgstr "I have no reason\nto trust your word.\nWe will find them.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveAccount"
+msgid "12886"
+msgstr "Kalay keeps a separate\nrecord of lost cargo.\nWe still have a copy.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveProposal"
+msgid "12887"
+msgstr "We can send supplies\nunder a separate order,\nnot the old route lists.{page_break}Carry that order with\nyou to Suhalla. We can\nkeep a reserve there.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveChoice"
+msgid "12888"
+msgstr "Carry the reserve order\nto Suhalla Gate?{end_now}"
+
+msgctxt "MsgWeyardAjaReserveAccepted"
+msgid "12889"
+msgstr "Here. Show the order\nto the guard. Keep it\nout of the route books.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveDeclined"
+msgid "12890"
+msgstr "Then we will send word\nby our own messengers.\nGo with care.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveGuard"
+msgid "12891"
+msgstr "I see the separate\norder. The spare supply\nis still here.{page_break}We kept it apart from\nthe main supply. Take\nthis for your road.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveFull"
+msgid "12892"
+msgstr "Your bags are full.\nI will keep your share\nhere until you return.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveVial"
+msgid "12893"
+msgstr "Here is a Vial.\nNo merchant will take\nthis from us today.{end_wait}"

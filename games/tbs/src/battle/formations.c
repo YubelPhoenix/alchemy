@@ -1652,9 +1652,10 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
-    // 400: cave vermin, bat and wild mushroom at the eastern bridge.
+    // 400: three independent cargo looters at the eastern bridge.
+    // Early-game thieves: herb/defend pressure and Threaten, no boss drops.
     {
-        .memberIds = {2, 5, 8},
+        .memberIds = {22, 110, 112},
         .minimumCounts = {1, 1, 1},
         .maximumCounts = {1, 1, 1},
     },
