@@ -1601,6 +1601,41 @@
       "original": "Oh, you don't?\\nWell, I'm just going to\\nkeep trying for a while.{end_wait}",
       "revised": "No? I understand.\\nI'll try a little longer\\nbefore I go home.{end_wait}",
       "reason": "Preserve refusal and continued play."
+    },
+    {
+      "id": "09765",
+      "context": "message",
+      "original": "If you follow the northern\\nmountain, you can get\\nback to Tolbi.{page_break}I'm giving up, too...\\nLet's head back\\nthat way.{end_wait}",
+      "revised": "Follow the northern\\nmountain to Tolbi.\\nThe road is still open.{page_break}I have had enough.\\nWe should head back.{end_wait}",
+      "reason": "Keep the retreat route and the speaker’s decision after the storm."
+    },
+    {
+      "id": "09766",
+      "context": "message",
+      "original": "I set out for Babi\\nLighthouse to open\\na business there,{page_break}but then I was blown\\nback here again!{end_wait}",
+      "revised": "I was going to open\\na shop near Babi\\nLighthouse.{page_break}Then the storm threw\\nme back here. I have\\nlittle hope left.{end_wait}",
+      "reason": "Preserve the prospective business and storm displacement."
+    },
+    {
+      "id": "09780",
+      "context": "message",
+      "original": "I wonder what\\nhappened...{end_wait}",
+      "revised": "Where could the storm\\nhave carried her?{end_wait}",
+      "reason": "Maintain uncertainty about the missing companion."
+    },
+    {
+      "id": "09783",
+      "context": "message",
+      "original": "Ah, yes. I had forgotten\\nabout your foes...{end_wait}",
+      "revised": "Ah, yes. Your enemies\\nare still out there.{end_wait}",
+      "reason": "Iodem acknowledges the party’s foes without changing his orders."
+    },
+    {
+      "id": "09787",
+      "context": "message",
+      "original": "Well, perhaps we should\\nhead there first, then.{end_wait}",
+      "revised": "Then let us go to\\nthe gate first.{end_wait}",
+      "reason": "Preserve the agreed checkpoint route."
     }
   ],
   "additions": [

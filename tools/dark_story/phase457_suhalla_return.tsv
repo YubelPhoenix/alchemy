@@ -1,0 +1,6 @@
+# Suhalla retreat and search replacements; preserve routes and branch controls.
+09765	message	Follow the northern\nmountain to Tolbi.\nThe road is still open.{page_break}I have had enough.\nWe should head back.{end_wait}
+09766	message	I was going to open\na shop near Babi\nLighthouse.{page_break}Then the storm threw\nme back here. I have\nlittle hope left.{end_wait}
+09780	message	Where could the storm\nhave carried her?{end_wait}
+09783	message	Ah, yes. Your enemies\nare still out there.{end_wait}
+09787	message	Then let us go to\nthe gate first.{end_wait}
