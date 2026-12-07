@@ -11,6 +11,10 @@ import pass_gate as pg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = json.loads((ROOT / 'docs/ashfall-master-tracker.json').read_text())
+# Historical regression inputs, pinned to Claude's 17bbbd0bb7 tracker.
+# The live tracker changes as assignments progress; do not make those changes
+# invalidate the deliberately historical failure/recovery cases.
+PASS456 = json.loads((Path(__file__).parent / 'fixtures/pass456-tracker.json').read_text())
 
 
 def write_run(d, name, ok, exit_code, error=None, mode='diagnostic'):
@@ -83,26 +87,26 @@ def test_unrecorded_failure_blocks_post_gate(tmp_path):
 
 
 def test_failure_cleared_only_by_passing_rerun(tmp_path):
-    data = copy.deepcopy(DATA)
+    data = copy.deepcopy(PASS456)
     next(r for r in data['entries'] if r['id'] == 'gaol')['audit']['open_native_failures'] = []
-    errors, _, _ = pg.native_check(data, DATA, [str(tmp_path)])
+    errors, _, _ = pg.native_check(data, PASS456, [str(tmp_path)])
     assert any('gaol' in e and 'cleared without a passing run' in e for e in errors)
     write_run(tmp_path, 'gaol-report-decline-explicit-v3', True, 0)
     write_run(tmp_path, 'revised-gaol-report-decline-explicit-retry', True, 0)
-    errors, _, _ = pg.native_check(data, DATA, [str(tmp_path)])
+    errors, _, _ = pg.native_check(data, PASS456, [str(tmp_path)])
     assert any('not kept in audit.resolved_native_failures' in e for e in errors)   # history must survive the fix
     g = next(r for r in data['entries'] if r['id'] == 'gaol')
     g['audit']['resolved_native_failures'] = [dict(f, resolved_by='retry', resolved_pass=457) for f in
-                                              next(r for r in DATA['entries'] if r['id'] == 'gaol')['audit']['open_native_failures']]
-    errors, _, _ = pg.native_check(data, DATA, [str(tmp_path)])
+                                              next(r for r in PASS456['entries'] if r['id'] == 'gaol')['audit']['open_native_failures']]
+    errors, _, _ = pg.native_check(data, PASS456, [str(tmp_path)])
     assert not any('gaol' in e and 'cleared' in e for e in errors)
 
 
 # Defect 4: Sol and Bilibin showed Pass 443 from dialogue-only edits; Lamakan 426 from a rerun;
 # legacy-audit 456 from a catalogue registry edit. Such changes may not advance implementation.
 def test_dialogue_only_pass_cannot_advance_implementation():
-    base = copy.deepcopy(DATA)
-    data = copy.deepcopy(DATA)
+    base = copy.deepcopy(PASS456)
+    data = copy.deepcopy(PASS456)
     data['checkpoint'] = 457
     sol = next(r for r in data['entries'] if r['id'] == 'sol')
     sol['audit']['last_implementation_pass'] = 457
@@ -115,8 +119,8 @@ def test_dialogue_only_pass_cannot_advance_implementation():
 
 
 def test_last_known_cannot_move_without_implementation():
-    base = copy.deepcopy(DATA)
-    data = copy.deepcopy(DATA)
+    base = copy.deepcopy(PASS456)
+    data = copy.deepcopy(PASS456)
     next(r for r in data['entries'] if r['id'] == 'lamakan')['last_known_pass'] = 456
     errors, _ = pg.claims_check(data, base, impl_files=['x.c'], natural=set(), n=456)
     assert any('lamakan' in e and 'without an implementation pass' in e for e in errors)
@@ -155,7 +159,7 @@ def test_maritime_rows_and_pass_log_complete():
 
 
 def test_unaudited_date_mismatch_warns():
-    data = copy.deepcopy(DATA)
+    data = copy.deepcopy(PASS456)
     sol = next(r for r in data['entries'] if r['id'] == 'sol')
     del sol['audit']['date_finding']
     _, w = mt.neglect_audit(data)
@@ -164,12 +168,12 @@ def test_unaudited_date_mismatch_warns():
 
 # Neglect tiers.
 def test_neglect_tiers():
-    t = pg.tiers(DATA)
+    t = pg.tiers(PASS456)
     # The Aqueduct waited on a design decision (deferred) until the author approved its redesign on 2026-12-06;
     # since then its neglect counts like any other row's.
     assert t['tret'] == 'block' and t['aqueduct'] == 'block'
     assert t['observatory'] == 'review'                              # unknown history
-    data = copy.deepcopy(DATA)
+    data = copy.deepcopy(PASS456)
     for age, expect in ((5, None), (6, 'warn'), (10, 'escalate'), (15, 'review'), (20, 'block')):
         r = next(r for r in data['entries'] if r['id'] == 'kalay')
         r['audit']['last_implementation_pass'] = data['checkpoint'] - age
@@ -177,11 +181,11 @@ def test_neglect_tiers():
 
 
 def test_discretionary_expansion_blocked():
-    data = copy.deepcopy(DATA)
-    errors = pg.neglect_check(DATA, data, advanced=['parish'])
+    data = copy.deepcopy(PASS456)
+    errors = pg.neglect_check(PASS456, data, advanced=['parish'])
     assert errors and 'discretionary work' in errors[0]
-    assert not pg.neglect_check(DATA, data, advanced=['parish', 'tret'])
-    assert not pg.neglect_check(DATA, data, advanced=[])
+    assert not pg.neglect_check(PASS456, data, advanced=['parish', 'tret'])
+    assert not pg.neglect_check(PASS456, data, advanced=[])
 
 
 # Dialogue: genuine vanilla replacements separately from additions.
@@ -237,16 +241,16 @@ def test_periodic_reviews_required():
 
 # Refinements (Pass 456 follow-up).
 def test_block_allows_dependencies_and_regression_repairs():
-    data = copy.deepcopy(DATA)
-    assert not pg.neglect_check(DATA, data, advanced=['maritime-e1'])   # maritime-e2 waits on e1: dependency work
-    assert not pg.neglect_check(DATA, data, advanced=['tolbi'])         # tolbi has an open native failure: repair
-    assert pg.neglect_check(DATA, data, advanced=['parish'])            # discretionary: blocked
+    data = copy.deepcopy(PASS456)
+    assert not pg.neglect_check(PASS456, data, advanced=['maritime-e1'])   # maritime-e2 waits on e1: dependency work
+    assert not pg.neglect_check(PASS456, data, advanced=['tolbi'])         # tolbi has an open native failure: repair
+    assert pg.neglect_check(PASS456, data, advanced=['parish'])            # discretionary: blocked
 
 
 def test_block_not_satisfied_by_unrelated_source():
-    errors = pg.neglect_check(DATA, copy.deepcopy(DATA), advanced=['tret', 'parish'], impl_files=['games/tbs/src/scene/vale.c'])
+    errors = pg.neglect_check(PASS456, copy.deepcopy(PASS456), advanced=['tret', 'parish'], impl_files=['games/tbs/src/scene/vale.c'])
     assert any('tret' in e and 'superficial' in e for e in errors) and any('discretionary' in e for e in errors)
-    assert not pg.neglect_check(DATA, copy.deepcopy(DATA), advanced=['tret', 'parish'],
+    assert not pg.neglect_check(PASS456, copy.deepcopy(PASS456), advanced=['tret', 'parish'],
                                 impl_files=['games/tbs/src/scene/kolima.c'])
 
 
@@ -276,3 +280,23 @@ def test_handoff_comes_from_records(capsys):
     assert pg.main(['handoff']) == 0
     out = capsys.readouterr().out
     assert 'generated from repository records' in out and 'gaol-report-decline-explicit' in out
+
+
+def test_live_tracker_open_pass_not_a_completed_log_gap():
+    errors, warnings = mt.neglect_audit(DATA)
+    assert not errors
+    assert not any('pass log has no record' in w for w in warnings)
+    if DATA.get('open_pass'):
+        assert DATA['open_pass'] == DATA['checkpoint'] + 1
+        broken = copy.deepcopy(DATA)
+        missing = broken['checkpoint']
+        broken['passes'] = [p for p in broken['passes'] if p['pass'] != missing]
+        assert any('pass log has no record' in w and str(missing) in w
+                   for w in mt.neglect_audit(broken)[1])
+
+def test_live_concealed_character_names():
+    reg = json.loads((ROOT / 'docs/ashfall-canon-registry.json').read_text())
+    mystery = next(c for c in reg['original_characters'] if c['id'] == 'mystery')
+    assert mystery['name'] == '???'
+    assert next(r for r in DATA['entries'] if r['id'] == 'mystery')['name'] == '???'
+    assert next(r for r in DATA['entries'] if r['id'] == 'heart')['name'] == '??? Heart'

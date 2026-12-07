@@ -105,7 +105,7 @@ def neglect_audit(data):
     logged = {p['pass'] for p in log}
     reconciled = {g['pass'] for g in data.get('pass_log_gaps', [])}
     if log:
-        missing = [n for n in range(min(logged), cur + 1) if n not in logged and n not in reconciled]
+        missing = [n for n in range(min(logged), data['checkpoint'] + 1) if n not in logged and n not in reconciled]
         if missing:
             warnings.append(f'pass log has no record for passes {compress(missing)}; record them or explain in pass_log_gaps')
     last_logged = {}
