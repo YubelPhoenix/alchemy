@@ -11,7 +11,7 @@ no forge writes new lines on its own.
 | Forge | What it makes | State | Owner of next step |
 |---|---|---|---|
 | Worldforge | continents: terrain, rivers, coasts, passes, encounters | candidates frozen at d831b98306; beaches WIP | Claude, with Ayre/GPT on ships |
-| Dunforge | dungeon floors from native art (hall brush), mechanism states | Sol Sanctum and Mercury pass; Altin fails seams | Claude |
+| Dunforge | dungeon floors from native art (hall brush), mechanism states | all three styles pass | Claude |
 | Townforge | towns: terraces, houses, harbours | terraces north/south only | Claude |
 | Assetforge | props in rooms | **new, slice 1** | open |
 | Battleforge | enemies, formations, zones | **new, slice 1** | open; needs GPT's simulator |
@@ -32,19 +32,31 @@ mechanism states packed into GaolStrip tables and replayed exactly (statepack); 
 
 `python3 hallbrush.py validate STYLE`: seams must stay under 10 % (the native maps' own 90th percentile).
 
-| Style | Seams | Result |
-|---|---|---|
-| Sol Sanctum | 4.1–6.0 % | pass |
-| Mercury Lighthouse | 5.9–8.7 % | pass |
-| Altin Mines | 12.2–14.5 % | **fail** |
+| Style | Seams before | Seams now (Dec 8, 5 seeds) | Result |
+|---|---|---|---|
+| Sol Sanctum | 4.1–6.0 % | 1.2–2.0 % | pass |
+| Mercury Lighthouse | 5.9–8.7 % | 1.3–2.2 % | pass |
+| Altin Mines | 12.2–15.4 % | 7.9–9.7 % | **pass** |
 
-Altin diagnosis (seeds 0 and 1): about two thirds of the seams are wall against wall (a third of wall joins
-show one), most of the rest floor against floor (about one in five). Floor-to-wall edges are fine. Altin's rock
-faces are irregular and its ten source maps use many one-off wall pieces. Next: lay walls from larger native
-blocks that already join cleanly (as `Model.tileable` does for floors); failing that, learn from fewer maps whose
-walls match. Building the Altin model takes about 6 minutes: cache it first.
+All plans: 0 cells off the plan, 0 unreached, no warnings.
 
-Left: 1. Altin seams. 2. Stairs and ladders between floors. 3. Set-pieces and puzzles (switch, wheel, gauge,
+What changed in `hallbrush.py`:
+- **Wider candidates** (`EXTRA_LEVELS`): a cell is also offered the next narrower layout windows, weighted down.
+- **Native continuation** (`_continue`): a cell may take the picture that follows a neighbour's in the source
+  map, when its 3x3 layout matches the plan.
+- **Native blocks** (`_blocks`): 3x3 and 2x2 patches swapped for native blocks with the same layouts.
+- **Altin set-pieces** (`MINE_MAPS`): woodwork (rails, ladders, crates, beams) and lamp light are kept out of
+  brush pictures. They had been spread over floors as if they were ground.
+
+Altin note: the metric is strict on Altin because its source maps are mostly black outside. On drawn joins
+alone, the native maps exceed the threshold 30 % (floor) and 40 % (wall) of the time; the brush now does
+better than that. Left by eye: a few rail posts and dark notches along south walls, and stray corner pieces
+(hand touch-up).
+
+Rebuilding: the Aqueduct gallery output committed earlier is unchanged; rebuilding it with this brush would
+redraw its pictures (same collision and states), so do so only deliberately.
+
+Left: 1. ~~Altin seams~~ done. 2. Stairs and ladders between floors. 3. Set-pieces and puzzles (switch, wheel, gauge,
 push block) placed as pinned native pieces with their states through statepack. 4. Props (Assetforge).
 
 ## Townforge (`map_factory/townforge.py`)

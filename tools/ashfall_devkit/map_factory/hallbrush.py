@@ -36,6 +36,12 @@ SKIP = {
 }
 # Maps whose exposed pipes are excluded by their look (beige-grey cylinders on Mercury's cyan stone).
 PIPE_MAPS = {'map_054', 'map_055', 'map_056', 'map_057', 'map_058'}
+# Maps whose woodwork (rails, ladders, crates, beams) and lamp light are set-pieces, not brush pictures: Altin Mines.
+MINE_MAPS = {'map_077', 'map_078', 'map_079', 'map_080', 'map_081', 'map_082', 'map_083', 'map_084', 'map_085',
+             'map_087'}
+EXTRA_LEVELS = 2        # narrower layout windows also offered to a cell (Model.candidates)
+EXACT_BOOST = 4         # how much an exact layout match outweighs a narrower one in the rarity cost
+BLOCK_CAP = 60          # native blocks tried per place in the block pass
 RARITY = 0.04          # cost for a picture the sources use rarely in this layout (set-pieces, one-off details)
 SEAM_NATIVE = 0.0      # cost of a join the game makes itself
 NONNATIVE = 0.08       # extra cost of a join it never makes (on top of the art seam)
@@ -85,6 +91,10 @@ def looks(src):
                 elif src.ref in PIPE_MAPS and sum(1 for p in cells if p[0] > 140 and p[1] > 130 and p[2] > 100 and p[0] >= p[2] + 15
                          and abs(p[0] - p[1]) < 40) > len(cells) // 4:
                     out[x, y] = 'feature'   # exposed pipes (beige-grey on Mercury's cyan): never brush pictures
+                elif src.ref in MINE_MAPS and (
+                        sum(1 for p in cells if p[0] > 110 and p[0] > 1.45 * p[1] and p[0] > 1.8 * p[2]) > len(cells) // 12
+                        or sum(1 for p in cells if p[0] > 200 and p[1] > 190 and p[2] < 170) > len(cells) // 16):
+                    out[x, y] = 'feature'   # mine woodwork (rails, ladders, crates, beams) and lamp light
                 elif sum(1 for p in cells if p[2] > p[0] + 90 and p[2] > p[1] + 20) > len(cells) * 2 // 3:
                     out[x, y] = 'water'     # pools and channels: the party does not walk them
                 else:
@@ -325,12 +335,46 @@ class Model:
         out.sort()
         return out[:top] if top else out
 
-    def candidates(self, walk, x, y):
+    def candidates(self, walk, x, y, extra=None):
+        """Pictures for a cell: those of the widest layout window that matches, and (EXTRA_LEVELS) those of the
+        next narrower windows too, counted down by EXACT_BOOST so the rarity cost still prefers the exact match.
+        The wider pool lets the joins choose; it took Altin's seams from 12-15 % to 10-12 % on its own."""
+        extra = EXTRA_LEVELS if extra is None else extra
         for i, win in enumerate(WINDOWS):
             c = self.pics[i].get(key(walk, x, y, win))
             if c:
-                return i, c
+                if not extra:
+                    return i, c
+                out = Counter({p: n * EXACT_BOOST for p, n in c.items()})
+                for j in range(i + 1, min(i + 1 + extra, len(WINDOWS))):
+                    for p, n in self.pics[j].get(key(walk, x, y, WINDOWS[j]), {}).items():
+                        out[p] = max(out[p], n)
+                return i, out
         return len(WINDOWS), Counter()
+
+    def layout_keys(self, level=3):
+        """{picture: its native layout at window `level`} (3x3 by default): what a native continuation or a
+        native block must match in the plan to be used there."""
+        if getattr(self, '_lk', None) is None:
+            self._lk = {}
+            for k, c in self.pics[level].items():
+                for p in c:
+                    self._lk[p] = k
+        return self._lk
+
+    def blocks(self, bw, bh):
+        """{layouts of a bw x bh block: native top-left cells}: native blocks whose cells are all brush pictures."""
+        cache = self.__dict__.setdefault('_blocks', {})
+        if (bw, bh) not in cache:
+            lk = self.layout_keys()
+            idx = defaultdict(list)
+            for p in lk:
+                ref, x, y = p
+                cells = [(ref, x + i, y + j) for j in range(bh) for i in range(bw)]
+                if all(c in lk for c in cells):
+                    idx[tuple(lk[c] for c in cells)].append(p)
+            cache[bw, bh] = idx
+        return cache[bw, bh]
 
 
 def draw(model, mask, W, H, seed=0, rounds=12, pool=150, keep=None):
@@ -394,7 +438,84 @@ def draw(model, mask, W, H, seed=0, rounds=12, pool=150, keep=None):
                         moved += 1
         if not moved:
             break
+    if getattr(model, 'quilt', True):
+        want = {(x, y): key(walk, x, y, WINDOWS[3]) for y in range(H) for x in range(W)}
+        _continue(model, pics, want, keep, W, H)
+        for bw, bh in ((3, 3), (2, 2)):
+            _blocks(model, pics, want, keep, W, H, bw, bh)
+        _continue(model, pics, want, keep, W, H)
     return pics, level
+
+
+def _join_cost(model, pics, x, y, p):
+    return (model.seam(pics.get((x - 1, y)), p, True) + model.seam(p, pics.get((x + 1, y)), True) +
+            model.seam(pics.get((x, y - 1)), p, False) + model.seam(p, pics.get((x, y + 1)), False))
+
+
+def _continue(model, pics, want, keep, W, H, rounds=12):
+    """Native continuation: a cell may take the picture that natively follows a neighbour's (the cell east of
+    its west neighbour's source, and so on) when that picture's own 3x3 layout is the plan's here, so native
+    runs of rock grow instead of single pieces meeting."""
+    lk = model.layout_keys()
+    for _ in range(rounds):
+        moved = 0
+        for y in range(H):
+            for x in range(W):
+                cur = pics.get((x, y))
+                if cur is None or (x, y) in keep:
+                    continue
+                opts = set()
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    q = pics.get((x + dx, y + dy))
+                    if q is not None:
+                        p = (q[0], q[1] - dx, q[2] - dy)
+                        if lk.get(p) == want[x, y]:
+                            opts.add(p)
+                if not opts:
+                    continue
+                best = min(opts, key=lambda p: _join_cost(model, pics, x, y, p))
+                if _join_cost(model, pics, x, y, best) + 1e-9 < _join_cost(model, pics, x, y, cur):
+                    pics[x, y] = best
+                    moved += 1
+        if not moved:
+            break
+
+
+def _blocks(model, pics, want, keep, W, H, bw, bh, rounds=4):
+    """Native blocks: replace a bw x bh patch by a native block with the same 3x3 layouts when that lowers the
+    patch's joins (inside a native block every join is the game's own)."""
+    idx = model.blocks(bw, bh)
+
+    def total(cells, get):
+        s, cs = 0.0, set(cells)
+        for (x, y) in cells:
+            s += model.seam(get(x, y), get(x + 1, y), True) + model.seam(get(x, y), get(x, y + 1), False)
+            if (x - 1, y) not in cs:
+                s += model.seam(get(x - 1, y), get(x, y), True)
+            if (x, y - 1) not in cs:
+                s += model.seam(get(x, y - 1), get(x, y), False)
+        return s
+    for _ in range(rounds):
+        moved = 0
+        for y in range(H - bh + 1):
+            for x in range(W - bw + 1):
+                cells = [(x + i, y + j) for j in range(bh) for i in range(bw)]
+                if any(pics.get(c) is None or c in keep for c in cells):
+                    continue
+                opts = idx.get(tuple(want[c] for c in cells))
+                if not opts:
+                    continue
+                best, bc = None, total(cells, lambda a, b: pics.get((a, b)))
+                for ref, px, py in opts[:BLOCK_CAP]:
+                    new = {(x + i, y + j): (ref, px + i, py + j) for j in range(bh) for i in range(bw)}
+                    c = total(cells, lambda a, b, n=new: n.get((a, b), pics.get((a, b))))
+                    if c + 1e-9 < bc:
+                        best, bc = new, c
+                if best:
+                    pics.update(best)
+                    moved += 1
+        if not moved:
+            break
 
 
 def changed_cells(before, after, W, H):
