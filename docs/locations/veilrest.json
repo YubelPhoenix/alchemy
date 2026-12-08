@@ -66,6 +66,18 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "fresh/veilrest-garden-final/report.json; standard ROM 6ec21e8a…; prerequisites seeded at boot"
+    },
+    {
+      "test": "Pass457 caretaker all four Talk states, actual Mind Read and continuous garden circuit with duplicate prevention and native Save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "937–940, 948; exact ROM 8e2be4b5ec32; medicine and water earned flags seeded at boot"
+    },
+    {
+      "test": "Pass457 full inventory garden basket refusal and reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "945; 941–944, 946–947 retained failed approach/facing/menu attempts; actual slot-free retry open"
     }
   ],
   "visual_findings": [
