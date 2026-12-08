@@ -59934,12 +59934,7 @@ msgstr "Roast beef and peppers.\nThe smell is a relief\nafter all that flooding.
 
 msgctxt "MsgAltinHeIsMakingShrimpInA"
 msgid "10662"
-msgstr ""
-"He is making\n"
-"shrimp in a chili sauce.{page_break}"
-"The shrimp looks so\n"
-"scrumptious...\n"
-"My mouth is watering.{end_wait}"
+msgstr "Shrimp in chili sauce.\nThe cook has set aside\na little for later.{end_wait}"
 
 msgctxt "MsgAltinThereIsABookTitledAltin"
 msgid "10663"
@@ -70616,3 +70611,11 @@ msgstr "The guardian is still.\nKalay's watch should\nhear what happened.{end_wa
 msgctxt "MsgSurveyEntryCrew"
 msgid "12922"
 msgstr "The watch has our report.\nLet the crew decide\nwhen to return.{end_wait}"
+
+msgctxt "MsgWeyardGaolNeedLedger"
+msgid "12923"
+msgstr "We have an account.\nFind the ledger to\ncheck it against.{end_wait}"
+
+msgctxt "MsgWeyardGaolNeedAccount"
+msgid "12924"
+msgstr "The ledger is not enough.\nSpeak to the detainee\nor find a written account.{end_wait}"

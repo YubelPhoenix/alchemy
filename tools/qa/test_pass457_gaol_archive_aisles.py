@@ -22,7 +22,15 @@ def test_exact_shelf_relocation():
     assert sum(a!=b for r,t in zip(old,expected) for a,b in zip(r,t))==24
     assert not mapfab.project().render(s.row)[1]
     for f in ('games/tbs/src/scene/gaol.c','games/tbs/src/scene/gaol_strips.inc','games/tbs/src/game/item_table.c'):
-        assert (ROOT/f).read_bytes()==subprocess.check_output(['git','show',PARENT+':'+f],cwd=ROOT)
+        # The historical aisles-only commit did not alter these files. Later
+        # intake/ward feedback changes share gaol.c but must not alter Archive.
+        original=subprocess.check_output(['git','show',PARENT+':'+f],cwd=ROOT)
+        assert subprocess.check_output(['git','show','ec8512c436:'+f],cwd=ROOT)==original
+        current=(ROOT/f).read_bytes()
+        if f.endswith('/gaol.c'):
+            def archive(b): return b.split(b'/* Evidence archive:',1)[1].split(b'/* Ossuary:',1)[0]
+            assert archive(current)==archive(original)
+        else: assert current==original
 
 def test_archive_cross_aisles_and_approaches():
     m=core.Map(ROOT,'Field_EditorGaolArchive');seen,_=sim.reach(m,[(12,20)])

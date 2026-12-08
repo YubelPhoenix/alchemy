@@ -43,8 +43,9 @@ static void WardMarks(void) { Read(FLAG_GAOL_WARD_MARKS,MsgWeyardGaolWardMarks);
 static void IntakeLever(void) {
  Event_Start();
  if (GameFlag_Get(FLAG_GAOL_INTAKE_OPEN)) FieldMessage_Show(MsgWeyardGaolAlreadyOpen,1);
- else if (!GameFlag_Get(FLAG_GAOL_INTAKE_LEDGER) ||
-          (!GameFlag_Get(FLAG_GAOL_INTAKE_WITNESS) && !GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS))) FieldMessage_Show(MsgWeyardGaolNeedEvidence,1);
+ else if (!GameFlag_Get(FLAG_GAOL_INTAKE_LEDGER)) {
+   FieldMessage_Show((GameFlag_Get(FLAG_GAOL_INTAKE_WITNESS) || GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS)) ? MsgWeyardGaolNeedLedger : MsgWeyardGaolNeedEvidence,1);
+ } else if (!GameFlag_Get(FLAG_GAOL_INTAKE_WITNESS) && !GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS)) FieldMessage_Show(MsgWeyardGaolNeedAccount,1);
  else { Apply(sIntakeOpen); GameFlag_Set(FLAG_GAOL_INTAKE_OPEN); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardGaolOpened,1); }
  Event_End();
 }
@@ -60,8 +61,9 @@ static void WardSelector(void) {
 static void WardRelease(void) {
  Event_Start();
  if (GameFlag_Get(FLAG_GAOL_WARD_RELEASED)) FieldMessage_Show(MsgWeyardGaolAlreadyOpen,1);
- else if (!GameFlag_Get(FLAG_GAOL_WARD_LEDGER) ||
-          (!GameFlag_Get(FLAG_GAOL_WARD_WITNESS) && !GameFlag_Get(FLAG_GAOL_WARD_MARKS))) FieldMessage_Show(MsgWeyardGaolNeedEvidence,1);
+ else if (!GameFlag_Get(FLAG_GAOL_WARD_LEDGER)) {
+   FieldMessage_Show((GameFlag_Get(FLAG_GAOL_WARD_WITNESS) || GameFlag_Get(FLAG_GAOL_WARD_MARKS)) ? MsgWeyardGaolNeedLedger : MsgWeyardGaolNeedEvidence,1);
+ } else if (!GameFlag_Get(FLAG_GAOL_WARD_WITNESS) && !GameFlag_Get(FLAG_GAOL_WARD_MARKS)) FieldMessage_Show(MsgWeyardGaolNeedAccount,1);
  else { Apply(sWardRelease); Apply(sWardBoth); GameFlag_Set(FLAG_GAOL_WARD_RELEASED); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardGaolWardBothOpen,1); }
  Event_End();
 }

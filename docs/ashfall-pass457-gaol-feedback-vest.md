@@ -1,0 +1,9 @@
+# Pass 457 — Forgotten Gaol feedback and Warded Vest
+
+- Exact parent `faab9423240091fa9d75952b0e6cfd8d8399a848`. Official checkpoint 456; open 457. 62 assignments and 891 evidence references.
+- Intake and Ward: distinct feedback for missing ledger vs missing independent account. Original gate predicates retained. Two native cabinets added to Ward (four packed map cells, two new solid positions), no duplicate interaction triggers. Native collision approach and route passed; legacy save compatibility and author visual approval open.
+- Native Archive reward collection, repeat prevention, full inventory refusal and cartridge persistence passed. Full bag free-slot retry and natural quest route open.
+- Warded Vest on Isaac level 21/class 2: paired native equipped and removed cartridge readback yields +6 max PP, +5 DEF, +10 Jupiter resistance. Actual class-derived values, not base item table. No stat balancing performed. One wrong unequip input was a raw runner pass but rejected by readback. Earlier equip-only pass did not establish persistence.
+- 17 reports: 13 raw passed, 4 failed; of raw passes one rejected intended control, 12 valid diagnostic reports. Original raw bytes retained. Scenario files included only if their SHA matches the recorded scenario hash; otherwise executed steps remain in the report. 10 focused host tests; 17 tracker tests; 8244 static story contracts; 280 protected messages intact; 6758 TSV registrations. Native build passed after interruption; standalone narrative check exit 124 (timeout), no full CI approval.
+- Fresh vanilla #10662 (Altin kitchen) and new #12923/#12924; no new mandatory encounter, character event or combat balance changes. Local architecture improvement only. All six workstreams still active; next cycle needs substantial campaign/character and combat development.
+- No continental terrain, generator, music, remote branch or main changes. Claude cumulative base 688a071e72.

@@ -2007,6 +2007,13 @@
       "original": "There are medicinal\\nherbs.{page_break}They have special\\nscents.{end_wait}",
       "revised": "Medicinal herbs.\nSome bundles have been\nset aside for the road.{end_wait}",
       "reason": "Environmental clue to local preparation for travelers; does not assert delivery to Altin."
+    },
+    {
+      "id": "10662",
+      "context": "MsgAltinHeIsMakingShrimpInA",
+      "original": "He is making\\nshrimp in a chili sauce.{page_break}The shrimp looks so\\nscrumptious...\\nMy mouth is watering.{end_wait}",
+      "revised": "Shrimp in chili sauce.\nThe cook has set aside\na little for later.{end_wait}",
+      "reason": "Preserve the visible dish while grounding Altin’s household in careful use of supplies; no claim about the ambush or its outcome."
     }
   ],
   "additions": [
@@ -3205,6 +3212,18 @@
       "context": "MsgSurveyEntryCrew",
       "text": "The watch has our report.\nLet the crew decide\nwhen to return.{end_wait}",
       "reason": "State-aware entrance survey notice; no new persistent state or reward."
+    },
+    {
+      "id": "12923",
+      "context": "MsgWeyardGaolNeedLedger",
+      "text": "We have an account.\nFind the ledger to\ncheck it against.{end_wait}",
+      "reason": "State-aware Gaol gate feedback. Existing two independent evidence requirements and all persistent flags unchanged."
+    },
+    {
+      "id": "12924",
+      "context": "MsgWeyardGaolNeedAccount",
+      "text": "The ledger is not enough.\nSpeak to the detainee\nor find a written account.{end_wait}",
+      "reason": "State-aware Gaol gate feedback. Existing two independent evidence requirements and all persistent flags unchanged."
     }
   ],
   "item_slot_allocations": [

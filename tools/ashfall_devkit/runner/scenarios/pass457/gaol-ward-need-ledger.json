@@ -1,0 +1,84 @@
+{
+  "name": "gaol-ward-need-ledger",
+  "note": "Seeded local evidence state, native controller interaction, not natural arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolWard",
+    "entrance": 1,
+    "xz": [
+      264,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaaa"
+    ],
+    "clear": [
+      "0xa92",
+      "0xa93",
+      "0xa95",
+      "0xa94"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xa92": 0,
+          "0xa93": 0,
+          "0xaaa": 1,
+          "0xa95": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.35,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "gate-feedback"
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa92": 0,
+          "0xa93": 0,
+          "0xaaa": 1,
+          "0xa95": 0
+        }
+      },
+      "max": 12,
+      "wait": 1.0,
+      "shots": true,
+      "hold": 0.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xa92": 0,
+          "0xa93": 0,
+          "0xaaa": 1,
+          "0xa95": 0
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}
