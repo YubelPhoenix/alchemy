@@ -356,14 +356,38 @@ def pin_rect(model, ref, rect, at, classes=None):
     return pins
 
 
-def draw_states(model, plans, W, H, seed=0, pins=None):
+def tile_grate(ref, rim_left, rim_right, crossing, cols, rows, rect):
+    """Native grate floor tiled over a rectangle: rims at the ends, the source's period-4 interior between, its top,
+    middle and bottom rows (`rows` = source y of top, middle, bottom; `cols` = source x of the period)."""
+    x0, y0, w, h = rect
+    out = {}
+    for j in range(h):
+        sy = rows[0] if j == 0 else rows[2] if j == h - 1 else rows[1]
+        for i in range(w):
+            if i == 0:
+                sx = rim_left
+            elif i == w - 1:
+                sx = rim_right
+            elif i == w - 2:
+                sx = crossing
+            else:
+                sx = cols[(i - 1) % len(cols)]
+            out[x0 + i, y0 + j] = (ref, sx, sy)
+    return out
+
+
+def draw_states(model, plans, W, H, seed=0, pins=None, state_pins=None):
     """Mechanism states drawn in order: state 0 in full, each later state keeping the previous state's pictures
-    outside the cells its change reaches. `plans` are class maps; `pins` {(x, y): picture} hold in every state.
+    outside the cells its change reaches. `plans` are class maps; `pins` {(x, y): picture} hold in every state,
+    `state_pins` [{...}] per state (a set-piece that appears with that state, such as a drained grate).
     Returns [(pics, level, changed)]."""
-    pins = pins or {}
+    base_pins = pins or {}
     out = []
     prev_cls = prev_pics = None
     for k, cls in enumerate(plans):
+        pins = dict(base_pins)
+        if state_pins:
+            pins.update(state_pins[k])
         keep = dict(pins)
         changed = set(cls) if prev_cls is None else changed_cells(prev_cls, cls, W, H)
         if prev_pics is not None:
