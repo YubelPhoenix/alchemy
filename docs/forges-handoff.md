@@ -64,10 +64,18 @@ floor, and a second door goes far from the first. The door cells carry the exit 
 `b.hall[...]['doors']` gives each door's cells and the pixel where the party arrives. Static checks pass in all
 three styles: 0 off-plan, 0 unreached. Test: `test_native_doorways_become_exits`.
 
-Not yet: ladders (not set in a wall), wiring doors into `dunforge.py`'s multi-floor output (which still exits by
-corridors off the map edge), and native runs.
+Multi-floor (Dec 8): hall dungeons in `dunforge.py` use native doorways unless the dungeon's `hall` block sets
+`"stairs": false`:
+- Floors after the first are entered through a doorway (exit 1) in the entry room's north wall.
+- Every floor but the last is left through a doorway (exit 2) in the way-down room.
+- The first floor keeps its way in from the south edge.
+- Entrances are the cells below the doors, facing south, so the scene tables link both ways.
 
-Left: 1. ~~Altin seams~~ done. 2. ~~Doorways~~ done; ladders and Dunforge wiring left. 3. Set-pieces and puzzles (switch, wheel, gauge,
+`specs/dungeon_sanctum_demo.json`: report passed with no problems.
+
+Not yet: ladders (not set in a wall), and native runs.
+
+Left: 1. ~~Altin seams~~ done. 2. ~~Doorways and multi-floor stairs~~ done; ladders left. 3. Set-pieces and puzzles (switch, wheel, gauge,
 push block) placed as pinned native pieces with their states through statepack. 4. Props (Assetforge).
 
 ## Townforge (`map_factory/townforge.py`)
