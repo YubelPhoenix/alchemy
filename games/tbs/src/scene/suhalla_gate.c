@@ -569,6 +569,11 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
     Event_SetMessageId(MsgWeyardCampaignAjaGateResolve);
     Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    // Carrying Iodem's separate order preserves the independent reserve.
+    if (GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS)) {
+      Event_SetMessageId(MsgWeyardAjaGateReserveConfirmed);
+      Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+    }
   }
   if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK) ?

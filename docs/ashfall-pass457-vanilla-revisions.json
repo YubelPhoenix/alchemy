@@ -2021,6 +2021,13 @@
       "original": "Waah! She said that money\\nwas for both of us!{end_wait}",
       "revised": "Wait! Mama said to save\nenough for both of us.{end_wait}",
       "reason": "Preserve the siblings’ dispute while giving the money a concrete shared purpose."
+    },
+    {
+      "id": "09782",
+      "context": "message",
+      "original": "What do you say, {actor_name:1}?\\nShould we keep going?{end_now}",
+      "revised": "What do you say, {actor_name:1}?\nCan we leave the search\nfor now?{end_now}",
+      "reason": "Retain the original desert choice and actor token while emphasizing the unresolved search."
     }
   ],
   "additions": [
@@ -3249,6 +3256,12 @@
       "context": "MsgWeyardOssuaryVigilFull",
       "text": "A ring lies in a recess.\nOur bags are full.\nWe can return for it.{end_wait}",
       "reason": "Full inventory does not consume the optional reward."
+    },
+    {
+      "id": "12928",
+      "context": "MsgWeyardAjaGateReserveConfirmed",
+      "text": "We kept the reserve off\nthe old route lists.\nAsk me before you leave.{end_wait}",
+      "reason": "Earned independent reserve order is acknowledged during the mandatory guard briefing, without claiming reward or identifying the attackers."
     }
   ],
   "item_slot_allocations": [

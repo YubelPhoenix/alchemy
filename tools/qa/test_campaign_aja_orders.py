@@ -56,10 +56,11 @@ for(int cargo=0;cargo<2;cargo++)for(answer=0;answer<2;answer++){
  assert(flags[FLAG_WEYARD_AJA_SUPPLY_WITNESSED]==witness);
  assert(flags[FLAG_WEYARD_AJA_DOCKS_WITNESSED]==dock);
  assert(flags[FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED]==cargo);
- count=0;gate();assert(count==3);
+ count=0;gate();assert(count==3+(cargo&&!answer));
  assert(logbuf[0]==MsgWeyardCampaignAjaGateAsk&&speakers[0]==ACTOR_IODEM);
  assert(logbuf[1]==MsgWeyardCampaignAjaGateReply&&speakers[1]==ACTOR_WEST_GUARD);
  assert(logbuf[2]==MsgWeyardCampaignAjaGateResolve&&speakers[2]==ACTOR_IODEM);
+ if(cargo&&!answer)assert(logbuf[3]==MsgWeyardAjaGateReserveConfirmed&&speakers[3]==ACTOR_WEST_GUARD);
 }return 0;}
 '''
         with tempfile.TemporaryDirectory() as td:
