@@ -20,7 +20,14 @@
       "original_status": "FAILED",
       "nodeid": "tools/qa/test_pass297_routes.py::Pass297::test_ash_gate_request_and_victory",
       "current_status": "failed",
-      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpu0r1wgt4/test.c', '-o', '/tmp/tmpu0r1wgt4/test']' returned non-zero exit status 1."
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpu0r1wgt4/test.c', '-o', '/tmp/tmpu0r1wgt4/test']' returned non-zero exit status 1.",
+      "targeted_retests": [
+        {
+          "head": "787888b15e92c62efba038b0c2479eab36d3b46b",
+          "status": "passed",
+          "scope": "Exact-source harness extended to include existing testimony, finale and survey flags, 1024 battle-request cases and 32 aftermath cases; part of 10-test focused run."
+        }
+      ]
     },
     {
       "original_status": "FAILED",
@@ -598,5 +605,10 @@
       "current_status": "passed",
       "message": null
     }
-  ]
+  ],
+  "latest_known_counts": {
+    "passed": 52,
+    "failed": 46,
+    "scope": "Prior full exact-node rerun plus one individually rerun failed case; no new full suite result or waiver."
+  }
 }
