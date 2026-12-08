@@ -2161,6 +2161,13 @@
       "original": "There's a kimono.{page_break}It looks like a\\nnightgown for guests\\nstaying at the inn.{end_wait}",
       "revised": "A night robe for guests.\nThe sleeves have been\nmended more than once.{end_wait}",
       "reason": "Xian inn environmental detail: a guest robe repaired repeatedly, consistent with local recovery and no plot change."
+    },
+    {
+      "id": "10656",
+      "context": "MsgXianInteriorsThereAreManyChopsticksButNot",
+      "original": "There are many\\nchopsticks...{page_break}but not a single spoon\\ncan be seen.{end_wait}",
+      "revised": "Chopsticks, worn smooth.\nA few have been whittled\nfrom broken wood.{end_wait}",
+      "reason": "Xian kitchen material reuse and ordinary signs of wear; no claim about plot or named residents."
     }
   ],
   "additions": [

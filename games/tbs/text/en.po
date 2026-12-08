@@ -59849,11 +59849,7 @@ msgstr ""
 
 msgctxt "MsgXianInteriorsThereAreManyChopsticksButNot"
 msgid "10656"
-msgstr ""
-"There are many\n"
-"chopsticks...{page_break}"
-"but not a single spoon\n"
-"can be seen.{end_wait}"
+msgstr "Chopsticks, worn smooth.\nA few have been whittled\nfrom broken wood.{end_wait}"
 
 msgctxt "MsgXianInteriorsThereAreMedicinalHerbsTheyHave"
 msgid "10657"
