@@ -51,13 +51,49 @@ def void_triple(src):
     return _VOID[src.ref]
 
 
+_LOOK = {}
+
+
+def looks(src):
+    """Per cell: 'void' (black, or the map's outside picture), 'feature' (a strongly red or glowing set-piece:
+    Mercury's water-puzzle stones, lit orbs; never a brush picture) or 'plain', from the map as the game draws it."""
+    if src.ref not in _LOOK:
+        im, _ = mapfab.project().render(src.row)
+        px = im.convert('RGB').load()
+        vt = void_triple(src)
+        out = {}
+        bx, by = next(((x, y) for x in range(src.W) for y in (0, src.H - 1)
+                       if tuple(src.cell(li, x, y)[0] for li in range(3)) == vt), (0, 0))
+        border = [px[bx * 16 + i, by * 16 + j] for j in range(0, 16, 4) for i in range(0, 16, 4)]
+        black_outside = sum(sum(p) for p in border) / (3 * len(border)) < 14
+        for y in range(src.H):
+            for x in range(src.W):
+                cells = [px[x * 16 + i, y * 16 + j] for j in range(0, 16, 2) for i in range(0, 16, 2)]
+                mean = sum(sum(p) for p in cells) / (3 * len(cells))
+                red = sum(1 for p in cells if p[0] > 170 and p[1] < 80 and p[2] < 80)
+                if tuple(src.cell(li, x, y)[0] for li in range(3)) == vt:
+                    out[x, y] = 'void'
+                elif mean < 14:
+                    # Black is the outside where the outside is black (Altin draws it with many words); on a map
+                    # whose outside is another colour (Mercury's purple) a black panel is scratch, never a picture.
+                    out[x, y] = 'void' if black_outside else 'feature'
+                elif red > len(cells) // 10:
+                    out[x, y] = 'feature'
+                elif sum(1 for p in cells if p[2] > p[0] + 90 and p[2] > p[1] + 20) > len(cells) * 2 // 3:
+                    out[x, y] = 'water'     # pools and channels: the party does not walk them
+                else:
+                    out[x, y] = 'plain'
+        _LOOK[src.ref] = out
+    return _LOOK[src.ref]
+
+
 def walkable(src, x, y):
-    """Floor the party walks on at the ground level: not the outside picture, not a wall, flat at height 0.
+    """Floor the party walks on at the ground level: not the outside, not a wall, flat at height 0.
     (Raised rock round a mine floor and the void round a lighthouse floor are not floor even where the game
     gives them no wall behaviour.)"""
     if not (0 <= x < src.W and 0 <= y < src.H):
         return False
-    if tuple(src.cell(li, x, y)[0] for li in range(3)) == void_triple(src):
+    if looks(src)[x, y] in ('void', 'water'):
         return False
     _, b, z = src.cell(0, x, y)
     r = src.d['shapes'][z]
@@ -94,7 +130,7 @@ class Model:
                     p = (ref, x, y)
                     self.walk_of[p] = w(x, y)
                     self.edge[p] = self._edges(px, x, y)
-                    if (x, y) in skip:
+                    if (x, y) in skip or looks(src)[x, y] == 'feature':
                         continue
                     for i, win in enumerate(WINDOWS):
                         self.pics[i][key(w, x, y, win)][p] += 1
@@ -235,6 +271,66 @@ def selftest(ref):
                                                             for li in range(3)))
     return dict(map=ref, cells=src.W * src.H, identical_pictures=round(same / (src.W * src.H), 3),
                 backoff=dict(Counter(level.values())), **quality(m, pics, src.W, src.H))
+
+
+def contained(b, section):
+    """Collision check of a built hall: flood the built map's own collision (the QA simulator, static) from the
+    plan's cells; returns (cells reached off the plan, plan cells not reached from the first)."""
+    sys.path.insert(0, str(HERE.parents[1] / 'qa/collision'))
+    import sim
+    mask = {tuple(c) for c in b.hall[section]['mask']}
+    fm = mapfab.FabMap(b)
+    seen, _ = sim.reach(fm, [min(mask)])
+    seen = set(seen)
+    return sorted(seen - mask), sorted(mask - seen)
+
+
+def op_hall(b, sec, rect, i, op, rng):
+    """mapfab op "hall": draw the section rect from native built dungeons.
+
+    "maps": native maps of the spec's tileset to learn from (default the spec's tileset map);
+    "mask": rows over the rect, "." walkable floor, anything else not (walls and void follow from it), or
+    "plan": {"rooms": n, "loops": n, "seed": n} for a Dunforge floor plan. Every cell takes all three layers of a
+    native cell for the same layout; its collision (behaviour and shape) is that cell's own."""
+    x0, y0, w, h = rect
+    refs = op.get('maps') or [b.primary.ref]
+    m = _MODELS.get(tuple(refs)) or _MODELS.setdefault(tuple(refs), Model(refs))
+    mapfab.need(m.src[refs[0]].key == b.primary.key,
+                f'section {sec["name"]}: hall maps {refs} are not the spec tileset {b.primary.ref}')
+    if op.get('mask'):
+        rows = op['mask']
+        mask = {(x, y) for y, r in enumerate(rows[:h]) for x, ch in enumerate(r[:w]) if ch == '.'}
+    else:
+        import dunforge
+        pl = op.get('plan', {})
+        mask = dunforge.walk_mask({'rooms': pl.get('rooms', 5), 'loops': pl.get('loops', 1)}, w, h, pl.get('seed', 0))
+    pics, level = draw(m, mask, w, h, rng.randrange(1 << 30))
+    missing = 0
+    for (x, y), p in pics.items():
+        X, Y = x0 + x, y0 + y
+        if p is None:
+            missing += 1
+            continue
+        src = m.src[p[0]]
+        for li in range(3):
+            sc = src.cell(li, p[1], p[2])
+            c = b.fill[li] if li and src.transparent(li, sc[0] & 4095) else b.tables.adopt(src, sc, li)
+            b.m.layers[li][Y * b.m.W + X] = c
+        k = Y * b.m.W + X
+        if (x, y) not in mask:
+            # Native void is often plain ground the walls happen to enclose; here every cell off the plan is a
+            # wall outright (picture unchanged), so the plan is exactly what the party can walk.
+            w0, _, z0 = b.m.layers[0][k]
+            b.m.layers[0][k] = (w0, mapfab.MB_WALL, z0)
+        b.m.solid[k] = (x, y) not in mask
+        b.m.owner[k] = (sec['name'], i, 'hall')
+    b.hall = getattr(b, 'hall', {})
+    b.hall[sec['name']] = dict(mask=sorted((x0 + x, y0 + y) for x, y in mask), quality=quality(m, pics, w, h), backoff=dict(Counter(level.values())))
+    if missing:
+        b.warnings.append(f'section {sec["name"]}: hall left {missing} cells unpictured')
+
+
+_MODELS = {}
 
 
 def main(argv=None):

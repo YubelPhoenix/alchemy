@@ -16,3 +16,25 @@ def test_sol_sanctum_floor_plan_is_drawn_natively():
     q = hallbrush.quality(m, pics, 48, 40)
     assert q['native_joins'] > 0.5 and q['visible_seams'] < 0.05
     assert sum(v == 0 for v in level.values()) > 0.9 * len(level)   # the widest layout window almost everywhere
+
+
+def test_hall_section_collision_is_exactly_the_plan():
+    import json
+    import mapfab
+    spec = dict(id='hall_test', label='HallTest', library='sol_sanctum', tileset='map_009', size=[48, 40], seed=4,
+                sections=[dict(name='floor', ops=[dict(op='hall', maps=['map_009', 'map_012'],
+                                                       plan=dict(rooms=5, loops=1, seed=4))])])
+    b = mapfab.Builder(spec); b.build()
+    off, unreached = hallbrush.contained(b, 'floor')
+    assert off == [] and unreached == []          # the built collision walks the plan, nothing else
+    assert b.warnings == []
+
+
+def test_dunforge_dungeon_with_native_halls_is_solvable(tmp_path):
+    import json
+    d = json.loads((Path(__file__).resolve().parent / 'specs/dungeon_sanctum_demo.json').read_text())
+    dg = dunforge.Dungeon(d)
+    specs = [dg.floor_spec(k)[0] for k in range(len(dg.floors))]
+    rep = dg.report(specs)
+    assert rep['problems'] == [] and all(f['reachable_rooms'] == f['rooms'] for f in rep['floors'])
+    assert all(op['op'] == 'hall' for s in specs for op in s['sections'][0]['ops'][:1])

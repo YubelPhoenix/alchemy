@@ -404,7 +404,7 @@ def resolve_fill(primary):
 
 class Builder:
     OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace',
-           'waterfall', 'stash', 'cavern', 'overlay', 'bridge')
+           'waterfall', 'stash', 'cavern', 'overlay', 'bridge', 'hall')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
@@ -856,6 +856,11 @@ class Builder:
         """A natural cave learned from native cave maps (cavern.py has the parameters)."""
         import cavern
         cavern.op_cavern(self, sec, rect, i, op, rng)
+
+    def op_hall(self, sec, rect, i, op, rng):
+        """A built dungeon floor drawn from native dungeon maps (hallbrush.py has the parameters)."""
+        import hallbrush
+        hallbrush.op_hall(self, sec, rect, i, op, rng)
 
     def op_clear(self, sec, rect, i, op, rng):
         x0, y0, w, h = op['rect']
