@@ -302,6 +302,29 @@ class Model:
             self._period = (px, py)
         return self._paving
 
+    def tileable(self, sizes=((2, 2), (4, 2), (2, 4), (4, 4), (3, 3), (6, 2), (2, 6)), top=1):
+        """Native open-floor blocks that tile cleanly: for every block of plain stone floor in the sources (all its
+        cells floor with floor round them, no water showing), the art seam when it repeats (its right edge against
+        its left, its bottom against its top). Returns [(seam, ref, x, y, w, h)] best first: the paving for a large
+        open floor such as a drained reservoir bed, where the brush alone repeats single pieces into streaks."""
+        out = []
+        for ref in self.refs:
+            src, px_ = self.src[ref], self.render[ref].load()
+            def stone(x, y):
+                cells = [px_[x * 16 + i, y * 16 + j] for j in range(0, 16, 2) for i in range(0, 16, 2)]
+                return sum(p[2] > p[1] + 10 for p in cells) < len(cells) // 8
+            ok = {(x, y) for y in range(1, src.H - 1) for x in range(1, src.W - 1)
+                  if cell_class(src, x, y) == FLOOR and looks(src)[x, y] == 'plain' and stone(x, y)}
+            for bw, bh in sizes:
+                for (x, y) in ok:
+                    if not all((x + i, y + j) in ok for i in range(bw) for j in range(bh)):
+                        continue
+                    seam = sum(self.seam((ref, x + bw - 1, y + j), (ref, x, y + j), True) for j in range(bh)) / bh
+                    seam += sum(self.seam((ref, x + i, y + bh - 1), (ref, x + i, y), False) for i in range(bw)) / bw
+                    out.append((round(seam, 4), ref, x, y, bw, bh))
+        out.sort()
+        return out[:top] if top else out
+
     def candidates(self, walk, x, y):
         for i, win in enumerate(WINDOWS):
             c = self.pics[i].get(key(walk, x, y, win))
@@ -400,6 +423,13 @@ def pin_rect(model, ref, rect, at, classes=None):
             if classes is not None:
                 classes[ax + i, ay + j] = cell_class(src, sx + i, sy + j)
     return pins
+
+
+def pave(block, rect):
+    """A native block (ref, x, y, w, h) laid in phase over a rectangle: {(x, y): picture}."""
+    ref, bx, by, bw, bh = block
+    x0, y0, w, h = rect
+    return {(x0 + i, y0 + j): (ref, bx + i % bw, by + j % bh) for j in range(h) for i in range(w)}
 
 
 def tile_grate(ref, rim_left, rim_right, crossing, cols, rows, rect):
