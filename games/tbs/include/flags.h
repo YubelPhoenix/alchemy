@@ -3399,3 +3399,6 @@
 #define FLAG_WEYARD_AJA_RELIEF_DONATED 0xb85
 // The Tolbi merchant voluntarily entrusts his signed wage statement to Isaac.
 #define FLAG_WEYARD_AJA_WAGE_STATEMENT 0xb86
+
+// Witnessed Ash Jenna exploiting the harbor rumor before Colosso.
+#define FLAG_WEYARD_ASH_DOCKS_DECOY 0xb87

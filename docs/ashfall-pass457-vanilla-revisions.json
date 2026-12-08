@@ -2224,6 +2224,13 @@
       "original": "Your goal in this stage\\nis simple: find the\\nshortest path.{end_wait}",
       "revised": "Every moment counts.\nFind the shortest path\nthrough this stage.{end_wait}",
       "reason": "Reinforce timed-race pacing and the existing shortest-path hint."
+    },
+    {
+      "id": "08404",
+      "context": "MsgColossoAskAttendantsForExplanationsStages",
+      "original": "Ask the attendants for\\nexplanations of the\\nstages.{end_wait}",
+      "revised": "Ask the attendants about\nthe stages. Once you enter,\nthere is no time to ask.{end_wait}",
+      "reason": "Preserve the stage explanation hint while emphasizing Colosso preparation before the race."
     }
   ],
   "additions": [
@@ -3675,6 +3682,30 @@
       "context": "MsgRiftAtroposApproachChoice",
       "text": "Approach the figure\nat the altar?{end_now}",
       "reason": "Optional encounter confirmation before original introduction; no change to character knowledge or established dialogue."
+    },
+    {
+      "id": "12966",
+      "context": "MsgWeyardAshDockBait",
+      "text": "They say a red-haired\ngirl passed this way.\nDid you hear them, Isaac?{end_wait}",
+      "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
+    },
+    {
+      "id": "12967",
+      "context": "MsgWeyardAshDockIsaac",
+      "text": "You don't know where\nJenna is. You just want\nme to keep looking.{end_wait}",
+      "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
+    },
+    {
+      "id": "12968",
+      "context": "MsgWeyardAshDockThreat",
+      "text": "Go on. Ask everyone.\nEvery face you see might\nbe hers. Or none of them.{end_wait}",
+      "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
+    },
+    {
+      "id": "12969",
+      "context": "MsgWeyardAshDockResolve",
+      "text": "We can ask the sailors.\nThey might know where\nthis rumor began.{end_wait}",
+      "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
     }
   ],
   "item_slot_allocations": [

@@ -96,6 +96,7 @@
 #include "flags.h"
 #include "songs.h"
 #include "item_ids.h"
+#include "ash_warp.h"
 
 /// Kalay Docks' people, numbering the rows of
 /// gKalayTolbiDocks_KalayActorTemplates from ACTOR_FIRST_PLACED;
@@ -177,7 +178,8 @@ enum TolbiDocksActorId {
   /// (its render)
   ACTOR_SECOND_CRATES,
   ACTOR_DOCKS_AJA,
-  ACTOR_DOCKS_MERCHANT
+  ACTOR_DOCKS_MERCHANT,
+  ACTOR_DOCKS_ASH_DECOY
 };
 
 /// Tolbi Docks once the Colosso Tour's passengers are stranded there: the rows
@@ -343,6 +345,46 @@ const struct ActorTemplate *KalayTolbiDocks_GetActorTemplates(void) {
 
 static void KalayTolbiDocks_CheckJennaRumor(s32 actor);
 
+// Ash Jenna exploits an existing mistaken sighting rather than inventing
+// knowledge of Jenna's whereabouts. The original source and witness remain
+// independently available, and no search choice can block the road to Tolbi.
+static void KalayTolbiDocks_AshLandfallDecoy(void) {
+  if (!GameFlag_Get(FLAG_TOLBI_SHIP_REACHED_TOLBI) ||
+      !GameFlag_Get(FLAG_DARK_FINALE_DONE) ||
+      !GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED) ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_WEYARD_ASH_DOCKS_DECOY) ||
+      GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_SOURCE) ||
+      GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_WITNESS) ||
+      !Actor_GetById(ACTOR_DOCKS_ASH_DECOY)) return;
+  Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(392), PIXELS(280));
+  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DOCKS_ASH_DECOY, 0);
+  AshWarp_In(ACTOR_DOCKS_ASH_DECOY);
+  Actor_ConfigureSpriteColor(ACTOR_DOCKS_ASH_DECOY, SPRITE_COLOR_NORMAL);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_SetMessageId(MsgWeyardAshDockBait);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_ASH_DECOY, 0);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_SetMessageId(MsgWeyardAshDockIsaac);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_SetMessageId(MsgWeyardAshDockThreat);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_ASH_DECOY, 0);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  AshWarp_Out(ACTOR_DOCKS_ASH_DECOY);
+  Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(-64), PIXELS(-64));
+  GameFlag_Set(FLAG_WEYARD_ASH_DOCKS_DECOY);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
+  // The earlier detour still uniquely earns the immediate interview.
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) ||
+      !GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) ||
+      !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED)) {
+    Event_SetMessageId(MsgWeyardAshDockResolve);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
+}
+
 // A party that chose Ash Jenna's detour and recovered both traces can
 // question the source immediately, instead of chasing a second rumor.
 // This is an actual witness exchange, not automatic investigation credit.
@@ -390,6 +432,7 @@ static void KalayTolbiDocks_GreetArrivals(void) {
       Event_ShowMessageAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
     }
   }
+  KalayTolbiDocks_AshLandfallDecoy();
   KalayTolbiDocks_OfferTraceInquiry();
   // The missing passenger was accounted for before departure, not found.
   // Preserve the family's privacy and Sarah's independent investigation.
@@ -1599,6 +1642,8 @@ struct ActorTemplate gKalayTolbiDocks_TolbiActorTemplates[] = {
         PIXELS(160), 0, PIXELS(248), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_MAN_CARRYING_A_PACK, IF_FLAG_SET(FLAG_TOLBI_SHIP_REACHED_TOLBI), MOVEMENT_TYPE_STAND,
         PIXELS(136), 0, PIXELS(248), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { SPRITE_ASH_JENNA, FLAG_WEYARD_ASH_DOCKS_DECOY, MOVEMENT_TYPE_STAND,
+        PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 

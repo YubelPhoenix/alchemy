@@ -45359,10 +45359,7 @@ msgstr ""
 
 msgctxt "MsgColossoAskAttendantsForExplanationsStages"
 msgid "08404"
-msgstr ""
-"Ask the attendants for\n"
-"explanations of the\n"
-"stages.{end_wait}"
+msgstr "Ask the attendants about\nthe stages. Once you enter,\nthere is no time to ask.{end_wait}"
 
 msgctxt "MsgColossoWarriorsEnterFinalsWithoutAny"
 msgid "08405"
@@ -70709,3 +70706,20 @@ msgstr "The merchant signed\nthis account of unpaid\nwages at the docks.{page_br
 msgctxt "MsgRiftAtroposApproachChoice"
 msgid "12965"
 msgstr "Approach the figure\nat the altar?{end_now}"
+
+
+msgctxt "MsgWeyardAshDockBait"
+msgid "12966"
+msgstr "They say a red-haired\ngirl passed this way.\nDid you hear them, Isaac?{end_wait}"
+
+msgctxt "MsgWeyardAshDockIsaac"
+msgid "12967"
+msgstr "You don't know where\nJenna is. You just want\nme to keep looking.{end_wait}"
+
+msgctxt "MsgWeyardAshDockThreat"
+msgid "12968"
+msgstr "Go on. Ask everyone.\nEvery face you see might\nbe hers. Or none of them.{end_wait}"
+
+msgctxt "MsgWeyardAshDockResolve"
+msgid "12969"
+msgstr "We can ask the sailors.\nThey might know where\nthis rumor began.{end_wait}"
