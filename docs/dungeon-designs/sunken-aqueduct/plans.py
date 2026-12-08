@@ -77,14 +77,29 @@ def regulator(drained):
         rect(g, 29, 4, 1, 16, '~')
         put(g, 14, 10, '.'); put(g, 14, 11, '.')   # the balustrade gate and stairs down to the reservoir bed
         rect(g, 21, 20, 4, 3, '.')                 # the previously submerged passage (south wall)
-        rect(g, 20, 22, 6, 2, '.'); put(g, 22, 23, 'K')   # keeper's vault: record, ring and Vial
+        rect(g, 22, 23, 2, 1, 'D')                 # the arch: exit to the vault scene (proposed third scene)
     rect(g, 29, 20, 1, 4, '~'); put(g, 29, 23, '>')   # outfall leaving the map, always flowing
     return g
+
+# ---------------- Room 3 (proposed): the Submerged Vault, 24 x 20, a new scene reached through the arch.
+# 'B' guardian (one encounter, once), 'K' keeper's second record and the supply housing (Ring, Vial).
+def vault(cleared):
+    g = grid(24, 20)
+    rect(g, 10, 17, 4, 3, '.')                     # the arch from the reservoir bed (entrance, south)
+    rect(g, 7, 5, 10, 12, '.')                     # the vault floor: the keepers' sealed sluice hall
+    for x in (6, 17):                              # two seep channels from the old waterline, still trickling,
+        rect(g, x, 2, 1, 3, 'V'); rect(g, x, 5, 1, 12, '~'); put(g, x, 16, '>')   # into floor drains
+    rect(g, 7, 9, 10, 4, ',')                      # the drained sump the guardian rises from
+    if not cleared:
+        put(g, 11, 10, 'B'); put(g, 12, 10, 'B')
+    rect(g, 10, 3, 4, 2, '.'); put(g, 11, 3, 'K'); put(g, 12, 3, 'K')   # record and supply housing
+    return g
+
 
 def text(g):
     return '\n'.join(''.join(r) for r in g)
 
-COLOURS = {' ': (0, 0, 0), '#': (52, 60, 70), 'V': (170, 230, 255), '~': (40, 120, 220), '.': (196, 186, 160),
+COLOURS = {'B': (200, 60, 200), ' ': (0, 0, 0), '#': (52, 60, 70), 'V': (170, 230, 255), '~': (40, 120, 220), '.': (196, 186, 160),
            '=': (150, 140, 112), ',': (110, 104, 90), 'D': (240, 200, 60), 'S': (230, 90, 60), 'O': (230, 90, 60),
            'N': (250, 250, 250), 'G': (250, 160, 220), 'R': (230, 90, 60), 'K': (240, 200, 60), 'I': (250, 250, 250),
            '>': (120, 200, 255)}
@@ -98,7 +113,7 @@ def picture(g, path, label):
     for y, row in enumerate(g):
         for x, ch in enumerate(row):
             d.rectangle((x * c, 16 + y * c, x * c + c - 1, 16 + y * c + c - 1), fill=COLOURS[ch])
-            if ch in 'SONGRKIDV>':
+            if ch in 'SONGRKIDV>B':
                 d.text((x * c + 3, 16 + y * c), ch, fill='black')
     im.save(path)
     return im
@@ -117,10 +132,15 @@ if __name__ == '__main__':
         print(f'Regulator {"drained" if dr else "before drain"}\n{text(g)}\n')
         if out:
             ims.append(picture(g, f'{out}/regulator-{int(dr)}.png', f'Regulator: {"drained" if dr else "before drain"}'))
+    for cl in (False, True):
+        g = vault(cl)
+        print(f'Vault {"after the guardian" if cl else "on arrival"}\n{text(g)}\n')
+        if out:
+            ims.append(picture(g, f'{out}/vault-{int(cl)}.png', f'Vault (proposed): {"cleared" if cl else "on arrival"}'))
     if out:
         from PIL import Image
         W = sum(i.width for i in ims[:5]) + 40
-        sheet = Image.new('RGB', (W, ims[0].height + ims[5].height + 20), 'white')
+        sheet = Image.new('RGB', (W, ims[0].height + max(i.height for i in ims[5:]) + 20), 'white')
         x = 0
         for i in ims[:5]:
             sheet.paste(i, (x, 0)); x += i.width + 10

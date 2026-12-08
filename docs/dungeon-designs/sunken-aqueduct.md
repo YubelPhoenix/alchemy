@@ -5,7 +5,7 @@
 | Master tracker assignment | `docs/ashfall-master-tracker.json` entry `aqueduct` (Dungeons; status open; quality gates all `review_required`) |
 | Location manifest | `docs/locations/aqueduct.json` |
 | Earlier design records | `docs/ashfall-pass-372-aqueduct-design-review.md` (Pass 372 proposal, Pass 376 correction, Pass 377 implementation) |
-| Brief status | **Draft for author approval.** Nothing in section 9 is built. |
+| Brief status | **Draft for author approval**, revised with Ayre's recommendations of Dec 8 (third scene, guardian, second record, refusal wording), all still subject to Raven's approval. Nothing in section 9 is built. |
 | Owners | design decisions: Raven · brief, plans and later generation: Claude · native verification and tracker: GPT/Ayre |
 | Source checkout | Pass 457 at `688a071e72` (Claude's `d831b98306`). Ayre reports the location manifest and tracker at `8e7a67e3a9`; Claude has not received that commit, so anything that changed after `688a071e72` must be reconciled before implementation. |
 | Floor plans | `sunken-aqueduct/plans.py` (cell grids per state, `python3 plans.py OUTDIR`), `sunken-aqueduct/plans.png`, `sunken-aqueduct/plans.txt` |
@@ -63,8 +63,9 @@ isolated Mercury-resistance readback, and two Pass 456 failures kept as history.
    two more cascades fill. *Hand-designed composition, the balcony edge and reservoir hand-placed.*
 3. **The previously submerged passage (final reveal).** Releasing the regulator drains the reservoir while the
    cascades keep running in a channel round its edge. A gate in the balustrade opens to stairs down into the wet bed,
-   and an arch in the reservoir's south wall, under the old waterline, leads to the keeper's vault with the record,
-   the Ring and the Vial. *Hand-built; this room is the payoff and must not be generated.*
+   and an arch in the reservoir's south wall, under the old waterline, leads to the **Submerged Vault**: a new
+   third scene (Ayre's recommendation) holding the guardian, the keeper's second record, the Ring and the Vial.
+   *Hand-built; this is the payoff and must not be generated.*
 
 ## 5. Progression
 Each step keeps its existing flag. A stuck player always has the inscription and the visible water state to read.
@@ -78,7 +79,9 @@ Each step keeps its existing flag. A stuck player always has the inscription and
 | 4 | The inspection grate in the east bed | Inspects it | The culvert to the regulator is confirmed dry; the north passage opens | `INSPECTED 0xaf5` | |
 | 5 | Pressure gauge on the balcony | Reads it | nothing (information) | `GAUGE 0xaf6` | the regulator holds back the lower reservoir |
 | 6 | Regulator wheel | Turns it (refused before step 5) | The reservoir drains, the cascades keep running in an edge channel, and the balustrade gate and stairs open | `DRAINED 0xaf7` | **restore the outflow:** the final release |
-| 7 | The submerged passage | Walks down and in | The keeper's vault: record, Ring, Vial | `RING_CLAIMED 0xb3a`, `REWARD 0xaf8` | payoff and story |
+| 7 | The submerged arch | Walks down the stairs and through the arch | Enters the Submerged Vault (new scene) | none | the reveal |
+| 7a | Something stirs in the vault's sump | Approaches | The guardian rises: one encounter, once (proposed, section 8) | new: guardian defeated | the system's last defender |
+| 7b | The keeper's second record and the supply housing | Reads; opens | Second record; Ring and Vial (existing logic, new location) | `RING_CLAIMED 0xb3a`, `REWARD 0xaf8` | payoff and story |
 | 8 | Return through the gallery | | The restored downstream channel is visibly running; the Altin resident's callback | | closure |
 
 Safe retreat: the spine connects every state to the entrance; no state strands the party in a basin bed.
@@ -114,7 +117,8 @@ both regulator states are in `plans.txt` and `plans.png`.
 #########,,,###..###############
 #########,>,###..###############   entrance
 ```
-**Regulator, proposed 32 x 24 (from 24 x 20), drained state.** Entrance cell (9,18) unchanged.
+**Regulator, proposed 32 x 24 (from 24 x 20), drained state.** Entrance cell (9,18) unchanged. The arch `D` at the
+south of the bed is the exit to the vault.
 ```
 ################################
 ##################VV#####VV#####
@@ -129,7 +133,22 @@ both regulator states are in `plans.txt` and `plans.png`.
 #########..####,,,,,,,,,,,,,,~##
 #########..##########....####~##   the submerged arch
 #########..#########......###~##
-#########..#########..K...###>##   keeper's vault; outfall leaves the map
+#########..##########DD######>##   the arch: exit to the Submerged Vault; outfall leaves the map
+```
+**Submerged Vault (proposed third scene), 24 x 20, on arrival.** `B` guardian, `K` record and supply housing.
+```
+########################
+########################
+######V##########V######   seeps from the old waterline
+######V###.KK.###V######   keeper's second record, supply housing
+######V###....###V######
+######~..........~######
+   ...
+######~,,,,BB,,,,~######   the sump the guardian rises from
+   ...
+######>..........>######   seeps drain into floor grates
+##########....##########
+##########....##########   arch from the reservoir bed (entrance)
 ```
 These are cell layouts for approval, not tile geometry. After approval they become the walk masks that the hall
 brush draws with Mercury Lighthouse art. The set-pieces are then refined by hand, and every state is checked for
@@ -148,23 +167,42 @@ containment and reachability.
 
 ## 8. Rewards, encounters, guardians
 - **Kept:** Regulator Ring (0x0d) and Vial, with their separate flags and full-bag retry.
-- **Moved (proposed):** the supply housing moves from the regulator room into the keeper's vault behind the
-  submerged arch. Same trigger logic and flags.
-- **Encounters:** none, as now. Any random encounters or a guardian at the vault need design approval
-  (open question 3).
+- **Moved (proposed):** the supply housing moves from the regulator room into the Submerged Vault. Same trigger
+  logic and flags; the claims stay retryable when the bag is full.
+- **Guardian (proposed, Ayre's recommendation, needs author approval):** a creature that grew in the sealed lower
+  reservoir, living on the trapped water for as long as the keepers held it back. Draining the reservoir leaves it
+  stranded in the vault's sump, and it rises when the party enters. It belongs to the hydraulic story: the sealing
+  that saved the reservoir made it. Design limits:
+  - one fixed encounter, once, with its own defeated flag (new, needs allocation in the GPT/Claude flag ranges);
+  - an existing native enemy family suited to water (no new sprites unless approved), its formation and
+    stats chosen with Battleforge against the post-Hydros four-member fixture so it is a fair, memorable test,
+    not a wall;
+  - no instant-loss mechanics, and no dependence on Psynergy the party may lack;
+  - escape returns the party safely to the vault entrance; defeat follows the game's normal rule, with no extra penalty.
+  The Ring's Mercury resistance comes after the fight, so it is a reward, not a requirement.
+- **Random encounters:** none, as now.
 
 ## 9. Changes proposed (needs approval)
 1. **Rebuild the gallery layout** within 32x28 to the plan: a raised spine, two basins, two header pools with four
    cascades, a collector, a maintenance ledge and an outlet. Kept: scene, size, entrances, flags and their order,
    messages. Risk: the packed state strips must be regenerated for the new art (five states).
-2. **Enlarge the regulator scene** to 32x24 for the overlook and the vault, keeping entrance 1 at (152,296). Risk:
-   map resource size, regenerated state strips (two states), and the reward trigger's new position.
-   *Alternative:* a third scene for the vault reached through the arch. That needs a new scene, exits and
-   resources, so I recommend the enlargement.
-3. **Collector level marks** by the spine bridge, plus a clearer refusal for the east sluice before the outlet
-   (new message, for example "The collector is full. Open the outlet first."). Replaces the generic NeedWest line
-   for that case only. Dialogue changes need author approval.
-4. **Optional, not recommended for the first build:** a spillway control as a fourth wheel, for a stronger
+2. **Enlarge the regulator scene** to 32x24 for the overlook, keeping entrance 1 at (152,296). Risk: map
+   resource size, regenerated state strips (two states).
+3. **A third scene, the Submerged Vault** (Ayre's recommendation), reached through the arch once the reservoir is
+   drained: a new scene id, map resource, two exits (arch to the regulator bed and back), and a new guardian
+   defeated flag. Risk: scene and resource allocation (append-only), save compatibility (no existing save can be
+   inside it), and the exit only being active when `DRAINED 0xaf7` is set.
+4. **Collector level marks** by the spine bridge, plus a refusal for the east sluice before the outlet that
+   states the cause without instructing (Ayre). Draft: "The collector is / already full. / The water has nowhere
+   to go." Replaces the generic NeedWest line for that case only.
+5. **The keeper's second record** in the vault (Ayre): the cost of saving the reservoir. Draft, for the author to
+   rewrite or reject:
+   "The fields below dried / in the second summer. / We watched from the wall." {page} "Our cisterns stayed full. /
+   Our neighbours left. / Some never reached the road." {page} "We kept the water / and lost the valley. / Open
+   the gates, if you can."
+   It must not explain the Hydros flood or the desert, and the line about leaving must stay vague about who and
+   where.
+6. **Optional, not recommended for the first build:** a spillway control as a fourth wheel, for a stronger
    level-reasoning beat. It needs a new flag and changes the established order, so it is left out unless requested.
 
 ## 10. Old-save compatibility
@@ -179,24 +217,27 @@ The code enforces the order, so a save can only hold a prefix of the sequence. E
 | + DRAINED | 4 | drained (vault reachable) |
 | + REWARD and/or RING_CLAIMED | 4 | drained; claimed items stay claimed, an unclaimed Ring stays claimable |
 A save made inside the old regulator room loads at entrance-equivalent coordinates in the enlarged room. This must be
-checked with a cartridge save from the current build (gate 2).
+checked with a cartridge save from the current build (gate 2). No existing save can be inside the vault; a save with
+`DRAINED` and both rewards already claimed finds the vault's housing empty and the guardian absent only if its new
+flag is treated as set for such saves (decision needed: open question 6).
 
 ## 11. Acceptance criteria (tracker entry `aqueduct`)
-1. **Implementation (static).** Both rooms built from the approved plans. For every state: the built collision walks
+1. **Implementation (static).** All three rooms built from the approved plans. For every state: the built collision walks
    exactly the plan (hall brush containment), every control and exit is reachable, and no state traps the party. The
    quest solver proves the chain and that no step can be skipped. Every water tile is animated with a source and a
    destination. No pipes. Mechanism checker 0 errors.
 2. **Native verification (diagnostic).** Full four-member route in every state with Save/Continue. Waterfall and
    water animation captured in both rooms, including the regulator cascades still open. Old-save loads for each row of
-   the table in section 10. Reward, repeat and full-bag retry.
+   the table in section 10. Reward, repeat and full-bag retry. The guardian fight with the post-Hydros four-member
+   fixture: win, escape and defeat paths, each returning the party to a safe state.
 3. **Natural progression.** An unseeded campaign arrival after Hydros, completion, return, and the Altin callback,
    with the Lamakan bypass intact. A diagnostic run does not count for this gate.
 4. **Author approval.** Raven's visual and narrative sign-off, separately for each room.
 
 ## 12. Open questions for the author
-1. Which Psynergy does the party have at this point? (Required: none. Is an optional touch wanted?)
-2. Enlarge the regulator scene (recommended) or add a third scene for the vault?
-3. Should the vault have a guardian or encounter, or stay quiet as now?
-4. Should the keeper's record gain a second page at the vault (what the reservoir saved, and who was left below),
-   or stay as written?
-5. Approve the level-mark refusal message (section 9.3)?
+1. Which Psynergy does the party have at this point? (Required: none; water stays the signature mechanic.)
+2. Approve the third scene for the vault (Ayre recommends it) and the regulator enlargement for the overlook?
+3. Approve the guardian concept, and choose between candidate enemy families once Battleforge proposes them?
+4. Approve, rewrite or reject the keeper's second record (section 9.5)?
+5. Approve the collector refusal wording (section 9.4)?
+6. Old saves that already claimed both rewards: should the guardian still appear for them, or count as defeated?
