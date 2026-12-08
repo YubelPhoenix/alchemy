@@ -1,0 +1,463 @@
+{
+  "name": "Blackmere connected theft investigation via aunt, reclaim; actual saved first entrance",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Blackmere",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.4
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "coins": 70,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 0,
+          "0xb6a": 0,
+          "0xb6b": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        272,
+        264
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "free": true,
+      "wait": 1.1,
+      "max": 20,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb69": 1
+        },
+        "coins": 70
+      }
+    },
+    {
+      "shot": "witness-earned"
+    },
+    {
+      "walk_to": [
+        88,
+        344
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "until": {
+        "scene": "SceneId_BlackmereFamilyHome"
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.65,
+      "max": 12
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "walk_to": [
+        192,
+        168
+      ],
+      "tol": 2,
+      "budget": 80,
+      "map": "map_editor_blackmere_familyhome",
+      "avoid": [
+        [
+          152,
+          136
+        ],
+        [
+          200,
+          136
+        ],
+        [
+          104,
+          152
+        ],
+        [
+          232,
+          152
+        ],
+        [
+          152,
+          152
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_BlackmereFamilyHome"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "ration-slip"
+    },
+    {
+      "free": true,
+      "wait": 1.1,
+      "max": 12,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb6a": 1,
+          "0xb6b": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        176,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere_familyhome",
+      "avoid": [
+        [
+          152,
+          136
+        ],
+        [
+          200,
+          136
+        ],
+        [
+          104,
+          152
+        ],
+        [
+          232,
+          152
+        ],
+        [
+          152,
+          152
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_BlackmereFamilyHome"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "wait": 1.1,
+      "max": 20,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb6b": 1
+        }
+      }
+    },
+    {
+      "shot": "aunt-evidence-earned"
+    },
+    {
+      "walk_to": [
+        200,
+        160
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere_familyhome",
+      "avoid": [
+        [
+          152,
+          136
+        ],
+        [
+          200,
+          136
+        ],
+        [
+          104,
+          152
+        ],
+        [
+          232,
+          152
+        ],
+        [
+          152,
+          152
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_BlackmereFamilyHome"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "confession"
+    },
+    {
+      "free": true,
+      "wait": 1.1,
+      "max": 18,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereFamilyHome",
+        "coins": 120,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 1,
+          "0xb6d": 0,
+          "0xb3d": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "resolved"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "free": true,
+      "wait": 1.1,
+      "max": 12,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereFamilyHome",
+        "coins": 120,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 1,
+          "0xb6d": 0,
+          "0xb3d": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb68",
+          "0xb69",
+          "0xb6a",
+          "0xb6b",
+          "0xb6c",
+          "0xb6d",
+          "0xb3d"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_BlackmereFamilyHome",
+        "coins": 120,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 1,
+          "0xb6d": 0,
+          "0xb3d": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "resolved-continue"
+    }
+  ],
+  "note": "Use byte-exact native-save-9.sav from blackmere-first-visit-save as --base-save. No further flag or position edits."
+}
