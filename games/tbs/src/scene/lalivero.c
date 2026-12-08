@@ -1171,6 +1171,20 @@ const struct Trigger *Lalivero_GetTriggers(void) {
 
 /// Sarah in Lalivero, her last fight (stage 3, level 27): a battle Isaac can
 /// pick or leave. A defeat comes back here and she waits.
+/* Local relief and Kalay's registry can be established in either order.
+ * Only a witnessed resident handover authorizes Isaac to carry the list. */
+static void Lalivero_SarahReliefHandover(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_CARRIED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED)) return;
+  Event_SetMessageId(MsgWeyardSarahReliefNamesAfterDeparture);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
+  Event_SetMessageId(MsgWeyardSarahLaliveroNamesAccept);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
+  GameFlag_Set(FLAG_WEYARD_SARAH_RELIEF_CARRIED);
+}
+
 static void Lalivero_WomanAfterVenus(void) {
   Event_Start();
   Event_SetMessageId(MsgLaliveroTheExplosionInTheVenusRuins);
@@ -1197,10 +1211,6 @@ static void Lalivero_WomanAfterVenus(void) {
     FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardSarahLaliveroAccept);
     Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    if (GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE)) {
-      Event_SetMessageId(MsgWeyardSarahLaliveroNamesAccept);
-      Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    }
     GameFlag_Set(FLAG_WEYARD_SARAH_LALIVERO_RELIEF);
     Actor_FaceDirection(ACTOR_LALIVERO_SARAH, FACING_SOUTH, 0);
     Actor_FaceActor(ACTOR_WOMAN_TRUSTING_FARAN, ACTOR_PARTY_LEADER, 0);
@@ -1212,12 +1222,9 @@ static void Lalivero_WomanAfterVenus(void) {
   } else if (GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT)) {
     Event_SetMessageId(MsgWeyardSarahReliefAfterDeparture);
     Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    if (GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE)) {
-      Event_SetMessageId(MsgWeyardSarahReliefNamesAfterDeparture);
-      Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    }
     GameFlag_Set(FLAG_WEYARD_SARAH_LALIVERO_RELIEF);
   }
+  Lalivero_SarahReliefHandover();
   Event_End();
 }
 

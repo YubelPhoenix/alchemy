@@ -3387,3 +3387,7 @@
 
 /* GPT: firsthand freight testimony actually heard on a fresh Mogall escort. */
 #define FLAG_WEYARD_MOGALL_FREIGHT_HEARD 0xb81
+
+/* GPT: Sarah’s private relief list, physical courier handover. */
+#define FLAG_WEYARD_SARAH_RELIEF_CARRIED 0xb82
+#define FLAG_WEYARD_SARAH_RELIEF_DELIVERED 0xb83

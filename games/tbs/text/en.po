@@ -15607,9 +15607,7 @@ msgstr ""
 
 msgctxt "MsgTolbiSpringReadTheSignIfYaDont"
 msgid "03601"
-msgstr ""
-"Read the sign if ya\n"
-"don't know the rules.{end_wait}"
+msgstr "Read the rules first.\nDon't wager coins you\nneed for the road.{end_wait}"
 
 msgctxt "MsgTolbiYaDontEnough"
 msgid "03602"
@@ -65117,12 +65115,12 @@ msgstr "Good. A family needs\nto know who is safe,\nnot where to find them.{end_
 
 msgctxt "MsgWeyardSarahLaliveroSendNames"
 msgid "11617"
-msgstr "If anyone else goes\nmissing, send their\nname to Kalay.{page_break}The item merchant\nthere keeps a list\nfor their families.{end_wait}"
+msgstr "The merchant in Kalay\nkeeps a private list\nfor missing travelers.{page_break}Your list could help\nfamilies looking there.{end_wait}"
 
 
 msgctxt "MsgWeyardSarahLaliveroNamesAccept"
 msgid "11618"
-msgstr "The next trader can\ncarry word for us.\nWe can do that.{end_wait}"
+msgstr "Please give this to\nthe item merchant.\nNo names in the street.{end_wait}"
 
 
 msgctxt "MsgWeyardAshLeadConsequenceIsaac"
@@ -65172,7 +65170,7 @@ msgstr "Without my leave?{page_break}She should remember\nwhy she is still alive
 
 msgctxt "MsgWeyardKalayLaliveroReport"
 msgid "11628"
-msgstr "A trader from Lalivero\nleft me another list.\nSome of them are children.{page_break}I wish I had fewer names\nto write down. At least\nfamilies can ask here.{end_wait}"
+msgstr "You brought the list\nfrom Lalivero. Thank you.{page_break}I will keep it here.\nFamilies can ask me\nin private.{end_wait}"
 
 
 msgctxt "MsgWeyardAltinMedicineUsed"
@@ -65234,7 +65232,7 @@ msgstr "Sarah left the oil with\nus. She asked us to keep\nlanterns ready at nig
 
 msgctxt "MsgWeyardSarahReliefNamesAfterDeparture"
 msgid "11641"
-msgstr "She left word for the\nmerchant in Kalay, too.{page_break}The traders will carry\nour list.{end_wait}"
+msgstr "We have a list of those\nstill missing here.\nPlease take it to Kalay.{end_wait}"
 
 
 msgctxt "MsgWeyardAshWarningIsaac"

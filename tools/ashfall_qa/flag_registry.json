@@ -1444,6 +1444,16 @@
    "name": "FLAG_WEYARD_MOGALL_FREIGHT_HEARD",
    "owner": "gpt",
    "state": "registered"
+  },
+  "0xb82": {
+   "name": "FLAG_WEYARD_SARAH_RELIEF_CARRIED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb83": {
+   "name": "FLAG_WEYARD_SARAH_RELIEF_DELIVERED",
+   "owner": "gpt",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

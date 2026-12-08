@@ -1937,6 +1937,13 @@
       "original": "It's the Xian Gourmet,\\nthe best in the world!{page_break}It looks so appetizing,\\nit's hard to imagine\\nhow good it tastes.{end_wait}",
       "revised": "The Xian Gourmet.\\nThe smell fills the room.{page_break}For a moment, the road\\nseems far away.{end_wait}",
       "reason": "Fresh vanilla oven examination; a brief respite from the unsafe journey, retaining the native dish and adding no story knowledge or fact."
+    },
+    {
+      "id": "03601",
+      "context": "MsgTolbiSpringReadTheSignIfYaDont",
+      "original": "Read the sign if ya\\ndon't know the rules.{end_wait}",
+      "revised": "Read the rules first.\nDon't wager coins you\nneed for the road.{end_wait}",
+      "reason": "Preserve the dice rules reminder while acknowledging travel costs and desperation. Fresh vanilla replacement."
     }
   ],
   "additions": [
@@ -3117,6 +3124,34 @@
       "original": "Route lists again...\\nI will file a copy here.\\nKeep yours for the docks.{end_wait}",
       "revised": "A list does not feed\\na hungry family. I will\\nfile a copy here.{page_break}Keep yours for the docks.\\nThey need to see what\\nwas held back from Altin.{end_wait}",
       "reason": "Altin relief docket filing emphasizes its human consequences, without naming or proving the employer."
+    },
+    {
+      "id": "11617",
+      "context": "MsgWeyardSarahLaliveroSendNames",
+      "original": "If anyone else goes\\nmissing, send their\\nname to Kalay.{page_break}The item merchant\\nthere keeps a list\\nfor their families.{end_wait}",
+      "revised": "The merchant in Kalay\nkeeps a private list\nfor missing travelers.{page_break}Your list could help\nfamilies looking there.{end_wait}",
+      "reason": "Private witnessed courier handover, not an inferred offscreen shipment."
+    },
+    {
+      "id": "11618",
+      "context": "MsgWeyardSarahLaliveroNamesAccept",
+      "original": "The next trader can\\ncarry word for us.\\nWe can do that.{end_wait}",
+      "revised": "Please give this to\nthe item merchant.\nNo names in the street.{end_wait}",
+      "reason": "Private witnessed courier handover, not an inferred offscreen shipment."
+    },
+    {
+      "id": "11628",
+      "context": "MsgWeyardKalayLaliveroReport",
+      "original": "A trader from Lalivero\\nleft me another list.\\nSome of them are children.{page_break}I wish I had fewer names\\nto write down. At least\\nfamilies can ask here.{end_wait}",
+      "revised": "You brought the list\nfrom Lalivero. Thank you.{page_break}I will keep it here.\nFamilies can ask me\nin private.{end_wait}",
+      "reason": "Private witnessed courier handover, not an inferred offscreen shipment."
+    },
+    {
+      "id": "11641",
+      "context": "MsgWeyardSarahReliefNamesAfterDeparture",
+      "original": "She left word for the\\nmerchant in Kalay, too.{page_break}The traders will carry\\nour list.{end_wait}",
+      "revised": "We have a list of those\nstill missing here.\nPlease take it to Kalay.{end_wait}",
+      "reason": "Private witnessed courier handover, not an inferred offscreen shipment."
     }
   ]
 }

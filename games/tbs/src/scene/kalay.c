@@ -1402,6 +1402,18 @@ static void Kalay_RouteRelay(void) {
   Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
 }
 
+/* Never infer receipt from the two independent local arrangements. The
+ * resident must actually have entrusted the list to the party first. */
+static void Kalay_SarahReliefReceipt(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_CARRIED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED)) return;
+  Event_SetMessageId(MsgWeyardKalayLaliveroReport);
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+  GameFlag_Set(FLAG_WEYARD_SARAH_RELIEF_DELIVERED);
+}
+
 /// In Kalay, across the counter, the leader facing east, the item shop opens;
 /// from elsewhere the merchant praises Lady Layana.
 static void Kalay_TalkToItemMerchant(void) {
@@ -1429,12 +1441,7 @@ static void Kalay_TalkToItemMerchant(void) {
         Event_SetMessageId(MsgWeyardKalayListRepeat);
         Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
       }
-      // Sarah's Lalivero scene only promises to send names to Kalay if
-      // this list already existed. Both witnessed events are required.
-      if (GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF)) {
-        Event_SetMessageId(MsgWeyardKalayLaliveroReport);
-        Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
-      }
+      Kalay_SarahReliefReceipt();
     }
     Kalay_TravelerLead();
     Kalay_RouteRelay();
