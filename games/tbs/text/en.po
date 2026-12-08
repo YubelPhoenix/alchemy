@@ -59842,10 +59842,7 @@ msgstr ""
 
 msgctxt "MsgXianInteriorsHesMakingHotBeanCurdTastes"
 msgid "10655"
-msgstr ""
-"He's making\n"
-"hot bean curd.{page_break}"
-"Tastes good with rice...{end_wait}"
+msgstr "Hot bean curd.\nA little rice makes it\ngo further.{end_wait}"
 
 msgctxt "MsgXianInteriorsThereAreManyChopsticksButNot"
 msgid "10656"

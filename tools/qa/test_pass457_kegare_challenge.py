@@ -20,10 +20,13 @@ static void Event_ShowMessageAndWait(int a,int b){assert(message==MsgWeyardKegar
 static void Event_ShowMessageThenWait(int a,int b,int c){show();}
 static void Actor_FaceDirection(int a,int b,int c){}
 static void Actor_FaceActor(int a,int b,int c){}
+static int Lalivero_StageKegareMia(int a){return 1;}
+static void Lalivero_UnstageKegareMia(int a){assert(a==1);}
+static void Event_WaitFrames(int n){}
 static void Event_End(void){ended++;}
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){assert(f==FLAG_DARK_KEGARE_MET);flags[f]=1;}
-static void challenge(void){int actor=24;
+static void challenge(void){int actor=24,staged;
 '''+body+'''}
 int main(void){for(int mask=0;mask<(1<<NFLAGS);mask++)for(decision=0;decision<2;decision++){
 for(int f=0;f<NFLAGS;f++)flags[f]=(mask>>f)&1;

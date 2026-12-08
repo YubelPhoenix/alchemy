@@ -1419,6 +1419,89 @@ static s32 Lalivero_KegareNear(const struct Actor *a, const struct Actor *b) {
   return dx >= -72 && dx <= 72 && dz >= -48 && dz <= 48;
 }
 
+// Stage the actual party Mia, not a second NPC impersonating her. Only the
+// checked flat street approaches are supported; elsewhere keep the original
+// portrait-only dialogue. The later town already has a parked party actor.
+static struct ActorTemplate sLaliveroKegareMiaTemplates[] = {
+    { ACTOR_MIA, IF_FLAG_SET(FLAG_IN_PARTY(MIA)), MOVEMENT_TYPE_STAND,
+      0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+
+static s32 Lalivero_KegareMiaLaneClear(s32 actor, s32 x, s32 z) {
+  s32 i;
+  for (i = ACTOR_FIRST_PLACED; i <= ACTOR_LAST_ID; ++i) {
+    struct Actor *other = Actor_GetById(i);
+    if (i != actor && other && other->collisionFlags && other->layer == 0) {
+      s32 dx = other->x.part.pixel - x;
+      s32 dz = other->z.part.pixel - z;
+      if (dx >= -16 && dx <= 16 && dz >= -16 && dz <= 16)
+        return 0;
+    }
+  }
+  return 1;
+}
+
+static s32 Lalivero_StageKegareMia(s32 actor) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  struct Actor *doubleActor = Actor_GetById(actor);
+  struct Actor *mia = Actor_GetById(ACTOR_MIA);
+  s32 x, z, i, staged;
+  if (!GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      gSaveBlock.leaderActorId != ACTOR_PARTY_LEADER || !leader || !doubleActor ||
+      leader->layer != 0 || doubleActor->layer != 0 ||
+      leader->groundHeight != doubleActor->groundHeight ||
+      doubleActor->x.part.pixel != KEGARE_X || doubleActor->z.part.pixel != KEGARE_Z ||
+      leader->x.part.pixel < 384 || leader->x.part.pixel > 400)
+    return 0;
+  if (leader->z.part.pixel >= 320 && leader->z.part.pixel <= 344)
+    z = 328;
+  else if (leader->z.part.pixel >= 288 && leader->z.part.pixel <= 304)
+    z = 296;
+  else
+    return 0;
+  // Avoid moving a party actor already used by another event.
+  if (mia && (mia->x.fixed != 0 || mia->z.fixed != 0 || !mia->sprite)) return 0;
+  x = leader->x.part.pixel <= KEGARE_X ? 408 : 376;
+  if (!Lalivero_KegareMiaLaneClear(actor, x, z)) return 0;
+  staged = mia ? 2 : 1;
+  if (!mia) {
+    Event_CallWithLastActiveActorId(sLaliveroKegareMiaTemplates);
+    // The temporary actor is owned by this event, not by later Psynergy
+    // respawns. Keep the scene's other template registrations unchanged.
+    for (i = 1; i < 4; ++i) {
+      if (gFieldWork->tables[i] == sLaliveroKegareMiaTemplates) {
+        gFieldWork->tables[i] = 0;
+        break;
+      }
+    }
+    mia = Actor_GetById(ACTOR_MIA);
+    if (!mia || !mia->sprite) {
+      if (mia) Actor_ReleaseById(ACTOR_MIA);
+      return 0;
+    }
+  }
+  Actor_SetPosition(ACTOR_MIA, leader->x.fixed, leader->z.fixed);
+  Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_MIA, x, z);
+  Actor_FaceActor(ACTOR_MIA, actor, 0);
+  Actor_FaceActor(actor, ACTOR_MIA, 0);
+  Event_WaitFrames(12);
+  return staged;
+}
+
+static void Lalivero_UnstageKegareMia(s32 staged) {
+  struct Actor *leader;
+  if (!staged) return;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader)
+    Actor_WalkToAndWait(ACTOR_MIA, leader->x.part.pixel, leader->z.part.pixel);
+  if (staged == 1)
+    Actor_ReleaseById(ACTOR_MIA);
+  else
+    Actor_SetPosition(ACTOR_MIA, 0, 0);
+}
+
 // Optional conversation, separate from the battle and its aftermath.
 static void Lalivero_OldManAfterVenus(void) {
   s32 actor = ACTOR_KEGARE_AFTER_VENUS;
@@ -1485,7 +1568,7 @@ static void Lalivero_OldManAfterVenus(void) {
 /// Kegare's farewell after a successful battle.
 static void Lalivero_KegareAftermath(void) {
   s32 actor = Lalivero_KegareActor();
-  s32 beat;
+  s32 beat, staged;
   Event_Start();
   Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
   Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
@@ -1494,6 +1577,7 @@ static void Lalivero_KegareAftermath(void) {
   WaitFrames(1);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
+  staged = Lalivero_StageKegareMia(actor);
   Event_SetMessageId(MsgDarkKegareBeaten);
   Event_ShowMessageThenWait(actor, 0, 20);
   Event_SetMessageId(MsgDarkKegareMiaAfter);
@@ -1548,6 +1632,7 @@ static void Lalivero_KegareAftermath(void) {
     Event_SetMessageId(MsgWeyardKegareRestoredAfterMia);
     Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   }
+  Lalivero_UnstageKegareMia(staged);
   Event_End();
 }
 
@@ -1557,6 +1642,7 @@ static void Lalivero_KegareAftermath(void) {
 static void Lalivero_TalkToKegare(void) {
   s32 actor = Lalivero_KegareActor();
   s16 oldSpecial, oldMusic;
+  s32 staged;
   if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
       GameFlag_Get(FLAG_DARK_KEGARE_BEATEN) ||
       GameFlag_Get(FLAG_DARK_KEGARE_PENDING) ||
@@ -1577,6 +1663,7 @@ static void Lalivero_TalkToKegare(void) {
     Event_End();
     return;
   }
+  staged = Lalivero_StageKegareMia(actor);
   // The encounter memory means the first confrontation already happened.
   // Retrying must not introduce Kegare or recount earlier testimony again.
   if (GameFlag_Get(FLAG_DARK_KEGARE_MET)) {
@@ -1584,7 +1671,7 @@ static void Lalivero_TalkToKegare(void) {
     Event_ShowMessageThenWait(actor, 0, 20);
   } else {
     GameFlag_Set(FLAG_DARK_KEGARE_MET);
-    Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
+    if (!staged) Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
     if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
     Event_SetMessageId(MsgWeyardEarlyKegareRecall);
     Event_ShowMessageThenWait(actor, 0, 20);
@@ -1651,8 +1738,14 @@ static void Lalivero_TalkToKegare(void) {
   }
   Event_SetMessageId(MsgDarkKegareMiaResolves);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  if (staged) {
+    // Eventforge: Mia looks to Isaac before committing to the fight.
+    Actor_FaceActor(ACTOR_MIA, ACTOR_PARTY_LEADER, 0);
+    Event_WaitFrames(12);
+  }
   Event_SetMessageId(MsgDarkKegareIsaacReady);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Lalivero_UnstageKegareMia(staged);
   // Only a confirmed request for the single-enemy campaign formation may
   // own the aftermath. Preserve any unrelated battle already queued.
   if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||

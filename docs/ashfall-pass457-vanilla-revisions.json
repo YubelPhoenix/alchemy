@@ -2168,6 +2168,13 @@
       "original": "There are many\\nchopsticks...{page_break}but not a single spoon\\ncan be seen.{end_wait}",
       "revised": "Chopsticks, worn smooth.\nA few have been whittled\nfrom broken wood.{end_wait}",
       "reason": "Xian kitchen material reuse and ordinary signs of wear; no claim about plot or named residents."
+    },
+    {
+      "id": "10655",
+      "context": "MsgXianInteriorsHesMakingHotBeanCurdTastes",
+      "original": "He's making\\nhot bean curd.{page_break}Tastes good with rice...{end_wait}",
+      "revised": "Hot bean curd.\nA little rice makes it\ngo further.{end_wait}",
+      "reason": "Xian kitchen detail: retain bean curd and rice, convey ordinary thrift without inventing a new event."
     }
   ],
   "additions": [
