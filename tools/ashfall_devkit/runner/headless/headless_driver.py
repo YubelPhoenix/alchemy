@@ -35,6 +35,9 @@ class HeadlessSession:
         self.rom, self.work = Path(rom).resolve(), Path(work).resolve()
         self.save = Path(save).resolve() if save else None
         self.host = host or host_path(); self.p = None; self.x = None; self.frames = 0
+        # Every input change as [frame, key mask]: with the same ROM and cartridge the game is frame-exact, so this
+        # timeline replays the run exactly (Campaignforge recorded routes).
+        self.timeline = []; self._mask = 0
 
     def start(self):
         self.work.mkdir(parents=True, exist_ok=True)
@@ -68,11 +71,28 @@ class HeadlessSession:
     def advance(self, seconds):
         return self.run(max(1, round(seconds * FPS)))
 
+    def _keys(self, mask):
+        if mask != self._mask:
+            self.timeline.append([self.frames, mask]); self._mask = mask
+        self._cmd(f'keys {mask}')
+
     def hold(self, names, frames):
         mask = 0
         for n in names:
             mask |= KEYMASK[n.upper()]
-        self._cmd(f'keys {mask}'); self.run(max(1, frames)); self._cmd('keys 0')
+        self._keys(mask); self.run(max(1, frames)); self._keys(0)
+
+    def replay_until(self, timeline, frame, pos=0):
+        """Apply a recorded timeline from index `pos` up to session frame `frame`; returns the next index. Inputs go
+        through the same key register as live play; nothing else is set."""
+        while pos < len(timeline) and timeline[pos][0] <= frame:
+            at, mask = timeline[pos]
+            if at < self.frames:
+                raise HeadlessError(f'route event at frame {at} is behind the session (frame {self.frames})')
+            self.run(at - self.frames); self._keys(mask); pos += 1
+        if frame > self.frames:
+            self.run(frame - self.frames)
+        return pos
 
     def press(self, name, wait=0.5, hold=0.12):
         self.hold([name], round(hold * FPS)); self.advance(wait)

@@ -517,6 +517,7 @@ class Run:
         if s.backend == 'headless':
             from headless.headless_driver import HeadlessSession
             s.s = HeadlessSession(s.rom, s.out / f'session{getattr(s, "n", 0)}', save=save); s.n = getattr(s, 'n', 0) + 1; s.s.start()
+            s.sessions = getattr(s, 'sessions', []) + [dict(session=s.s, save_sha256=hashlib.sha256(Path(save).read_bytes()).hexdigest() if save else None)]
             s.g = s.s.gdb(); s.sleep(3.3); s.rep['focus'] = 'headless mgba_host (libmgba 0.10.5)'
             s.rep['evidence']['inputs'] = 'ordinary controller key presses through the core key register (headless libmgba 0.10.5), frame-exact game time'
             s.rep['evidence']['reads'] = 'read-only bus reads between frames (headless libmgba 0.10.5)'
@@ -536,6 +537,64 @@ class Run:
         tmp.write_text(json.dumps(s.rep, indent=2, default=str))
         tmp.replace(dest)
 
+    def write_route(s):
+        """route.json: this passed run's exact controller timeline per emulator session, with the state after every
+        scenario step, bound to the ROM, ELF, scenario and start save. `--replay` plays it back."""
+        route = dict(version=1, rom_sha256=s.rep.get('rom_sha256'), elf_sha256=s.rep.get('elf_sha256'),
+                     scenario_sha256=s.rep.get('scenario_sha256'), start=s.rep.get('start'),
+                     evidence=s.rep.get('evidence', {}).get('start'),
+                     sessions=[dict(save_sha256=x['save_sha256'], frames=x['session'].frames, timeline=x['session'].timeline)
+                               for x in s.sessions], boundaries=getattr(s, 'boundaries', []))
+        (s.out / 'route.json').write_text(json.dumps(route, separators=(',', ':')))
+        s.rep['route'] = dict(file='route.json', sha256=hashlib.sha256((s.out / 'route.json').read_bytes()).hexdigest(),
+                              inputs=sum(len(x['timeline']) for x in route['sessions']))
+
+    REPLAY_KEYS = ('scene', 'entrance', 'x', 'y', 'z', 'facing', 'coins', 'flags')
+
+    def go_replay(s, route):
+        """Play a recorded route instead of the scenario's live steps: the same inputs at the same frames, checking
+        the state after every scenario step against the recording and every `expect` step's own assertions. The
+        first difference stops the run as a route divergence (the game, the ROM or the start changed); nothing is
+        patched to make it match."""
+        s.rep['status'] = 'running'; s.rep['replay'] = dict(route_sha256=hashlib.sha256(json.dumps(route, sort_keys=True).encode()).hexdigest())
+        try:
+            if route.get('version') != 1:
+                raise Fail('unknown route version')
+            if route.get('scenario_sha256') != s.rep.get('scenario_sha256'):
+                raise Fail('route was recorded for a different version of this scenario')
+            if route.get('rom_sha256') != s.rep.get('rom_sha256'):
+                s.rep['replay']['rom_changed'] = True        # allowed, and said: the checks decide whether it still holds
+            s.make_save()
+            for k, sess in enumerate(route['sessions']):
+                save = s.save if k == 0 else s.next_save
+                s.start_session(save)
+                if s.sessions[-1]['save_sha256'] != sess['save_sha256']:
+                    raise Fail(f'route session {k}: start save differs from the recording')
+                pos = 0
+                for b in [b for b in route['boundaries'] if b['session'] == k]:
+                    pos = s.s.replay_until(sess['timeline'], b['frame'], pos)
+                    st = s.sc['steps'][b['index']]
+                    now = s.snap([int(f, 0) for f in b['state'].get('flags', {})])
+                    diff = {key: (b['state'].get(key), now.get(key)) for key in s.REPLAY_KEYS if b['state'].get(key) != now.get(key)}
+                    if diff:
+                        raise Fail(f'route diverged after step {b["index"]}: {diff}')
+                    if 'expect' in st:
+                        bad = s.check(st['expect'])
+                        if bad:
+                            raise Fail(f'step {b["index"]} expect failed on replay: {bad}')
+                    s.rep['last_completed'] = dict(index=b['index'], state=now); s.write_report()
+                s.s.replay_until(sess['timeline'], sess['frames'], pos)
+                s.s.sync_save(); s.next_save = s.out / f'replay-session-{k}.sav'
+                s.next_save.write_bytes((s.s.work / 'qa.sav').read_bytes()); s.s.stop()
+            s.rep['ok'] = True; s.rep['status'] = 'passed'
+            s.rep['evidence']['inputs'] = 'recorded controller route replayed frame-exact through the core key register (headless libmgba 0.10.5)'
+        except Fail as e: s.rep['error'] = str(e); s.rep['status'] = 'failed'; s.rep['failure_kind'] = 'route'
+        except Exception as e: s.rep['error'] = f'{type(e).__name__}: {e}'; s.rep['status'] = 'failed'; s.rep['failure_kind'] = 'harness'
+        finally:
+            s.write_report()
+            if s.s and getattr(s.s, 'p', None): s.s.stop()
+        return s.rep['ok']
+
     def go(s):
         miss = [n for n in s.sc.get('requires_symbols', []) if n not in s.sym]
         if miss: s.rep['error'] = f'ROM/ELF lacks required symbols {miss}: wrong build for this scenario'; (s.out / 'report.json').write_text(json.dumps(s.rep, indent=2)); return False
@@ -554,11 +613,15 @@ class Run:
                 s.step(i, st)
                 last_state = s.snap()
                 s.rep['last_completed'] = dict(index=i, state=last_state)
+                if s.backend == 'headless':
+                    s.boundaries = getattr(s, 'boundaries', []) + [dict(index=i, session=len(s.sessions) - 1, frame=s.s.frames, state=last_state)]
                 s.rep.pop('loop_progress', None)
                 s.write_report()
             s.rep['ok'] = True
             s.rep['status'] = 'passed'
             s.rep['current_step'] = None
+            if s.backend == 'headless':
+                s.write_route()
         except Fail as e: s.rep['error'] = str(e); s.rep['status'] = 'failed'
         except Exception as e: s.rep['error'] = f'{type(e).__name__}: {e}'; s.rep['status'] = 'failed'
         finally:
@@ -570,11 +633,15 @@ class Run:
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('scenario'); ap.add_argument('--rom'); ap.add_argument('--elf'); ap.add_argument('--appimage'); ap.add_argument('--out'); ap.add_argument('--base-save')
     ap.add_argument('--backend', choices=('qt', 'headless'), default=os.environ.get('ASHFALL_BACKEND', 'qt'), help='headless: libmgba via headless/mgba_host, game-time and parallel-safe')
+    ap.add_argument('--replay', help='headless only: play this recorded route.json instead of the live steps')
     a = ap.parse_args(); here = Path(__file__).resolve().parent; sc = json.loads(Path(a.scenario).read_text())
     env = lambda k, d: os.environ.get(k, d)
     rom = a.rom or env('ASHFALL_ROM', '/home/claude/native245/out/tbs-en/tbs-en.gba'); elf = a.elf or env('ASHFALL_ELF', str(Path(rom).with_name('tbs-en.elf')))
     app = a.appimage or env('ASHFALL_MGBA', '/home/claude/s/mgba/squashfs-root'); base = a.base_save or env('ASHFALL_BASE_SAVE', str(here / 'original.sav'))
     out = a.out or str(here / 'runs' / sc.get('name', 'run'))
-    ok = Run(sc, rom, elf, app, out, base, a.backend).go(); rep = json.loads((Path(out) / 'report.json').read_text())
+    r = Run(sc, rom, elf, app, out, base, 'headless' if a.replay else a.backend)
+    r.rep['scenario_file'] = str(Path(a.scenario).resolve())         # lets evidence_register read its assignments
+    ok = r.go_replay(json.loads(Path(a.replay).read_text())) if a.replay else r.go()
+    rep = json.loads((Path(out) / 'report.json').read_text())
     print(json.dumps({k: rep.get(k) for k in ('scenario', 'ok', 'error')}), '| start:', rep['evidence']['start']); sys.exit(0 if ok else 1)
 if __name__ == '__main__': main()

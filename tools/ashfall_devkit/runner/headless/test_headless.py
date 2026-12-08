@@ -100,3 +100,43 @@ class Headless(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)
+
+
+class _FakeHost:
+    """Stands in for mgba_host: counts frames and records the key register, nothing else."""
+    def __init__(self):
+        self.frame = 0; self.keys = []
+
+
+def _fake_session():
+    s = hd.HeadlessSession.__new__(hd.HeadlessSession)
+    s.frames = 0; s.timeline = []; s._mask = 0; host = _FakeHost(); s.host_fake = host
+
+    def cmd(line):
+        op, *arg = line.split()
+        if op == 'run':
+            host.frame += int(arg[0]); return str(host.frame)
+        if op == 'keys':
+            host.keys.append((host.frame, int(arg[0]))); return ''
+        raise AssertionError(line)
+    s._cmd = cmd
+    return s
+
+
+def test_recorded_timeline_replays_the_same_key_register():
+    live = _fake_session()
+    live.run(10); live.hold(['A'], 7); live.run(30); live.hold(['UP', 'B'], 3); live.run(5)
+    rec = list(live.timeline)
+    assert rec == [[10, 1], [17, 0], [47, 66], [50, 0]]
+    again = _fake_session()
+    pos = again.replay_until(rec, 20)
+    assert again.frames == 20 and pos == 2
+    again.replay_until(rec, live.frames, pos)
+    assert again.host_fake.keys == live.host_fake.keys and again.frames == live.frames
+
+
+def test_replay_refuses_a_route_behind_the_session():
+    import pytest
+    s = _fake_session(); s.run(100)
+    with pytest.raises(hd.HeadlessError):
+        s.replay_until([[50, 1]], 120)

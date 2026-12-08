@@ -56,6 +56,7 @@ jobs:
           tar -czf evidence/offline/mgba-0.10.5.tar.gz -C tools/ashfall_devkit/runner/headless/out --exclude=.git mgba-0.10.5
           cp tools/ashfall_devkit/runner/headless/out/mgba_host evidence/offline/
           (cd evidence/offline && sha256sum mgba-0.10.5.tar.gz mgba_host > SHA256SUMS && ldd mgba_host > mgba_host.ldd || true)
+          echo '--- offline files (for GPT) ---'; cat evidence/offline/SHA256SUMS; cat evidence/offline/mgba_host.ldd || true
       - name: Benchmark Vale prologue, current runner vs headless
         run: |
           set +e
@@ -64,6 +65,28 @@ jobs:
             natural-opening natural-storm-exit pass457-storm-west-waterfall-route
           echo "bench exit $?" | tee -a evidence/bench-exit.txt
           find evidence -name '*.sav' -delete
+      - name: Recorded routes, natural chains, checkpoints, evidence index
+        run: |
+          set +e
+          R=tools/ashfall_devkit/runner; ROM=out/tbs-en/tbs-en.gba; ELF=out/tbs-en/tbs-en.elf; E=evidence/milestone
+          mkdir -p $E
+          t() { local s=$(date +%s.%N); "$@"; local rc=$?; echo "TIME $(echo "$(date +%s.%N) - $s" | bc) s rc=$rc :: ${*: -1}"; }
+          for sc in natural-opening natural-storm-exit pass457/natural-storm-menu-save; do
+            n=$(basename $sc)
+            t python3 $R/ashfall_runner.py $R/scenarios/$sc.json --backend headless --rom $ROM --elf $ELF --out $E/live-$n > /dev/null
+            python3 -c "import json;r=json.load(open('$E/live-$n/report.json'));print('LIVE',r['status'],r.get('route'),r.get('error'))"
+            t python3 $R/ashfall_runner.py $R/scenarios/$sc.json --replay $E/live-$n/route.json --rom $ROM --elf $ELF --out $E/replay-$n > /dev/null
+            python3 -c "import json;r=json.load(open('$E/replay-$n/report.json'));print('REPLAY',r['status'],r.get('error'),r.get('replay'))"
+          done
+          for ch in storm-native-save storm-east-path storm-garet-join; do
+            t python3 $R/campaign_chain.py $R/chains/$ch.json --rom $ROM --elf $ELF --out $E/chain-$ch --library $E/library
+            python3 -c "import json;r=json.load(open('$E/chain-$ch/chain-report.json'));print('CHAIN',r['name'],r['status'],r.get('completed_segments'),r.get('error'),[ (s['scenario'],s['status']) for s in r['segments']])"
+          done
+          t python3 $R/campaign_chain.py $R/chains/storm-garet-join.json --rom $ROM --elf $ELF --out $E/chain-storm-garet-join-resumed --library $E/library --resume
+          python3 -c "import json;r=json.load(open('$E/chain-storm-garet-join-resumed/chain-report.json'));print('RESUMED',r['status'],r.get('resumed_from'),r.get('completed_segments'),r.get('error'))"
+          python3 $R/evidence_register.py evidence --out evidence
+          cat evidence/evidence-index.md
+          find evidence -name '*.sav' -path '*/library/*' -printf 'LIBRARY %p\n'
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

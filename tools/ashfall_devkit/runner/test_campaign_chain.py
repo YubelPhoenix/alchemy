@@ -1,7 +1,7 @@
 """Provenance guard tests, not emulator acceptance."""
 import tempfile,unittest,json
 from pathlib import Path
-from campaign_chain import ChainError,load_plan,validate_report,handoff,sha,scenario_hash,RUNNER
+from campaign_chain import ChainError,load_plan,validate_report,handoff,sha,scenario_hash,RUNNER,keep_checkpoint,latest_checkpoint
 class TestCampaignChain(unittest.TestCase):
  def setUp(self):
   self.t=tempfile.TemporaryDirectory();self.p=Path(self.t.name)
@@ -27,4 +27,31 @@ class TestCampaignChain(unittest.TestCase):
   r=self.report(self.b);r.update(source_save_sha256='s',boot_state={'scene':7});validate_report(r,self.b,'r','e','s',7);self.assertRaises(ChainError,validate_report,r,self.b,'r','e','other',7);self.assertRaises(ChainError,validate_report,r,self.b,'r','e','s',8)
  def test_native_save_readback(self):
   r=self.report(self.a);r['steps'][0]['saved_file']={'scene':7,'flags':{'0x1':1}};r['evidence']={'save':'NATIVE save through the game'};path=self.p/'native-save-0.sav';path.write_bytes(bytes(65536));self.assertEqual(handoff(r,self.a,self.p,{'0x1':1})[1],sha(path));self.assertRaises(ChainError,handoff,r,self.a,self.p,{'0x1':0})
+class TestCheckpointLibrary(unittest.TestCase):
+ """Campaignforge checkpoints: a handoff is kept with provenance and found again only for the same plan, ROM,
+ ELF and earlier segments."""
+ def setUp(self):
+  self.t=tempfile.TemporaryDirectory();self.p=Path(self.t.name);self.lib=self.p/'lib'
+  self.a={'name':'a','start':{'mode':'natural','scene':'SceneId_Vale'},'steps':[{'native_save':{'flags':['0x1']}}]}
+  self.b={'name':'b','start':{'mode':'existing-save','scene':'SceneId_Vale'},'steps':[{'expect':{'scene':'SceneId_Vale'}}]}
+  self.segs=[(None,self.a,{}),(None,self.b,{})]
+  self.save=self.p/'native-save-0.sav';self.save.write_bytes(bytes(65536))
+  self.rep={'name':'c','plan_sha256':'p'*64,'rom_sha256':'r'*64,'elf_sha256':'e'*64,'out':'run1',
+            'segments':[{'scenario_sha256':scenario_hash(self.a)}]}
+  self.rec={'scenario_sha256':scenario_hash(self.a),'input_save_sha256':None,'output_save_sha256':sha(self.save),'native_saved_file':{'scene':7}}
+ def tearDown(self):self.t.cleanup()
+ def test_kept_and_found(self):
+  m=json.loads(keep_checkpoint(self.lib,self.rep,0,self.a,self.rec,self.save).read_text())
+  self.assertEqual((m['kind'],m['segment'],m['earned_by']),('natural-chain-checkpoint',0,'run1'))
+  d,found=latest_checkpoint(self.lib,'p'*64,'r'*64,'e'*64,self.segs);self.assertEqual(found['save_sha256'],sha(self.save))
+ def test_other_rom_plan_or_segments_are_not_used(self):
+  keep_checkpoint(self.lib,self.rep,0,self.a,self.rec,self.save)
+  self.assertIsNone(latest_checkpoint(self.lib,'p'*64,'x'*64,'e'*64,self.segs))
+  self.assertIsNone(latest_checkpoint(self.lib,'q'*64,'r'*64,'e'*64,self.segs))
+  other=dict(self.a,name='changed');self.assertIsNone(latest_checkpoint(self.lib,'p'*64,'r'*64,'e'*64,[(None,other,{}),(None,self.b,{})]))
+ def test_tampered_save_is_not_used(self):
+  m=keep_checkpoint(self.lib,self.rep,0,self.a,self.rec,self.save);(m.parent/'cartridge.sav').write_bytes(b'x'*65536)
+  self.assertIsNone(latest_checkpoint(self.lib,'p'*64,'r'*64,'e'*64,self.segs))
+ def test_copy_must_match_the_handoff(self):
+  rec=dict(self.rec,output_save_sha256='0'*64);self.assertRaises(ChainError,keep_checkpoint,self.lib,self.rep,0,self.a,rec,self.save)
 if __name__=='__main__':unittest.main()
