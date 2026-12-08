@@ -2,7 +2,9 @@ name: Ashfall — Private Development Validation
 
 on:
   push:
-    branches: ['dev/pass-*']
+    branches: ['dev/pass-*', 'dev/integration', 'claude/**', 'gpt/**']
+  pull_request:
+    branches: ['dev/integration']
   workflow_dispatch:
 
 permissions:
@@ -14,8 +16,9 @@ concurrency:
 
 jobs:
   validate:
-    # This is not the official patch publication workflow. Never run on main.
-    if: startsWith(github.ref, 'refs/heads/dev/pass-')
+    # This is not the official patch publication workflow. Never run on main, nor on a pull request into main.
+    # Runs on development branches, the shared dev/integration branch and pull requests into it.
+    if: github.ref != 'refs/heads/main' && github.base_ref != 'main'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
