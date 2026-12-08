@@ -11,7 +11,7 @@ st = hallbrush.STYLES['mercury_lighthouse']
 m = hallbrush.Model(st['maps'])
 REF, RECT, AT = 'map_057', (3, 2, 31, 9), (0, 0)
 grate = lambda r: hallbrush.tile_grate('map_057', 5, 31, 30, (6, 7, 8, 9), (7, 8, 9), r)
-WEST, EAST = (4, 9, 8, 8), (20, 9, 8, 8)
+WEST, EAST = (4, 11, 8, 3), (20, 11, 8, 3)   # one native three-row drain grate across each drained basin
 cls, sp = [], []
 for s in range(5):
     c = hallbrush.plan_from_chars([''.join(r) for r in plans.gallery(s)], m.band())

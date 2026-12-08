@@ -32,6 +32,7 @@ WINDOWS = (((-1, 1), (-4, 2)), ((-1, 1), (-3, 1)), ((-1, 1), (-2, 1)), ((-1, 1),
 SKIP = {
     'map_012': [(30, 22, 3, 4)],
     'map_009': [(48, 0, 2, 32), (36, 26, 12, 6), (13, 8, 10, 5), (31, 6, 10, 6)],   # tile strip, effects, pit, crystal
+    'map_056': [(9, 16, 2, 3), (13, 16, 1, 3), (29, 2, 4, 3)],    # wall doorways and a water-jet ornament
 }
 # Maps whose exposed pipes are excluded by their look (beige-grey cylinders on Mercury's cyan stone).
 PIPE_MAPS = {'map_054', 'map_055', 'map_056', 'map_057', 'map_058'}
@@ -263,6 +264,44 @@ class Model:
             self._band = (med(runs['n'], 3), max(med(runs['w'], 1), med(runs['e'], 1)), med(runs['s'], 1))
         return self._band
 
+    def paving(self):
+        """The style's open-floor paving as one native block laid in phase: {(x % px, y % py): picture}, taken from
+        the source with the most open floor (a floor cell whose 3x3 neighbourhood is all floor), its period from
+        the ground layer (cavern.base_period). Open floor drawn this way never shows a seam between pavings."""
+        if getattr(self, '_paving', None) is None:
+            from cavern import base_period
+            best = None
+            def stone(ref, x, y):        # plain paving: no water showing through (a grate is floor too)
+                px_ = self.render[ref].load()
+                cells = [px_[x * 16 + i, y * 16 + j] for j in range(0, 16, 2) for i in range(0, 16, 2)]
+                return sum(p[2] > p[1] + 10 for p in cells) < len(cells) // 8
+            for ref in self.refs:
+                src = self.src[ref]
+                opn = [(x, y) for y in range(1, src.H - 1) for x in range(1, src.W - 1)
+                       if all(cell_class(src, x + dx, y + dy) == FLOOR for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                       and looks(src)[x, y] == 'plain' and stone(ref, x, y)]
+                if best is None or len(opn) > len(best[1]):
+                    best = (ref, opn)
+            ref, opn = best
+            src = self.src[ref]
+            px, py = base_period(src)
+            opn = set(opn)
+            # the most common open-floor block of one period, by its top-left cell's phase
+            blocks = Counter()
+            for (x, y) in opn:
+                if all((x + i, y + j) in opn for i in range(px) for j in range(py)):
+                    blocks[tuple(src.cell(0, x + i, y + j)[0] for j in range(py) for i in range(px)), x % px, y % py] += 1
+            if not blocks:
+                self._paving = {}
+                return self._paving
+            (words, ox, oy), _ = blocks.most_common(1)[0]
+            at = next((x, y) for (x, y) in sorted(opn) if x % px == ox and y % py == oy and
+                      tuple(src.cell(0, x + i, y + j)[0] for j in range(py) for i in range(px)) == words)
+            self._paving = {((at[0] + i) % px, (at[1] + j) % py): (ref, at[0] + i, at[1] + j)
+                            for j in range(py) for i in range(px)}
+            self._period = (px, py)
+        return self._paving
+
     def candidates(self, walk, x, y):
         for i, win in enumerate(WINDOWS):
             c = self.pics[i].get(key(walk, x, y, win))
@@ -271,7 +310,7 @@ class Model:
         return len(WINDOWS), Counter()
 
 
-def draw(model, mask, W, H, seed=0, rounds=6, pool=60, keep=None):
+def draw(model, mask, W, H, seed=0, rounds=12, pool=150, keep=None):
     """{(x, y): picture} for a walk mask (set of walkable cells), and the backoff level used per cell.
 
     `keep` {(x, y): picture} fixes cells: pinned native set-pieces, or (for a mechanism state) every cell of the
@@ -284,8 +323,15 @@ def draw(model, mask, W, H, seed=0, rounds=6, pool=60, keep=None):
     mask = {c for c, k in classes.items() if k == FLOOR}
     walk = lambda x, y: classes.get((x, y), VOID)  # noqa: E731
     cand, level = {}, {}
+    # Paving in phase suits styles whose open floor is one repeating block; Mercury's is not (its blocks carry
+    # inlay corners), so it is off unless the model asks for it.
+    pave = model.paving() if getattr(model, 'use_paving', False) else {}
+    px, py = getattr(model, '_period', (1, 1))
     for y in range(H):
         for x in range(W):
+            if (x, y) not in keep and pave and all(classes.get((x + dx, y + dy)) == FLOOR
+                                                   for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                keep = dict(keep); keep[x, y] = pave[x % px, y % py]   # open floor: the native paving, in phase
             if (x, y) in keep:
                 cand[x, y], level[x, y] = [(keep[x, y], 1)], -1
                 continue
