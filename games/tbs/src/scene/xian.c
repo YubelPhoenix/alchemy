@@ -381,6 +381,13 @@ static void Xian_TalkToReliefKegare(void) {
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardKegareXianAnswer);
     Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+    // Mia answers the impersonation herself; no speaker if the actor is absent.
+    if (GameFlag_Get(FLAG_IN_PARTY(MIA)) && Actor_GetById(ACTOR_MIA)) {
+      Event_SetMessageId(MsgWeyardXianMiaNameClaim);
+      Event_ShowMessageAndWait(ACTOR_MIA, 0);
+      Event_SetMessageId(MsgWeyardXianKegareNameClaim);
+      Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+    }
     GameFlag_Set(FLAG_WEYARD_KEGARE_XIAN_RELIEF);
   }
   Event_End();

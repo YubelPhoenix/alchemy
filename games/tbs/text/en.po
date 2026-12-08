@@ -35331,7 +35331,7 @@ msgstr ""
 
 msgctxt "MsgXianWarriorWelcome"
 msgid "06756"
-msgstr "Oh, warrior! Welcome!{end_wait}"
+msgstr "You came back. Come in.\nHsu is here.{end_wait}"
 
 msgctxt "message"
 msgid "06757"
@@ -70614,3 +70614,15 @@ msgstr "Here is the filed copy.\nAltin lost supplies\nwhen its route changed.{en
 msgctxt "MsgWeyardDockAltinDocketAccepted"
 msgid "12905"
 msgstr "We will count every crate.\nThe route list cannot\nreplace the cargo tally.{end_wait}"
+
+msgctxt "MsgWeyardMogallFreightPriority"
+msgid "12906"
+msgstr "The last freight clerk\ngave the marked wagons\nfirst claim on supplies.{page_break}Those without the right\npapers had to wait.{end_wait}"
+
+msgctxt "MsgWeyardXianMiaNameClaim"
+msgid "12907"
+msgstr "Helping them is good.\nBut you have no right\nto give them my name.{end_wait}"
+
+msgctxt "MsgWeyardXianKegareNameClaim"
+msgid "12908"
+msgstr "Then let them decide\nwhich of us they want\nto remember.{end_wait}"

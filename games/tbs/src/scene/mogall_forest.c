@@ -1470,6 +1470,8 @@ static void MogallForest_EscortTraveler(void) {
   if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_PENDING)) {
     MogallForest_RescueSay(MsgWeyardMogallEscortRecord);
   } else {
+    // Firsthand freight testimony, not proof of who arranged it.
+    MogallForest_RescueSay(MsgWeyardMogallFreightPriority);
     MogallForest_RescueSay(MsgWeyardMogallEscortDepart);
     Actor_SetSpeed(ACTOR_THIRD_AREA_STRANDED_TRAVELER, PIXELS(1), PIXELS(1)/2);
     Actor_WalkToAndWait(ACTOR_THIRD_AREA_STRANDED_TRAVELER, 136, 488);

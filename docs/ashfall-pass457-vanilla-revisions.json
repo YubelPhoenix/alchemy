@@ -1881,6 +1881,13 @@
       "original": "Bought tickets already?\\nGive them to the sailor at\\nthe plank.{end_wait}",
       "revised": "Have your tickets ready.\\nThe sailor at the plank\\nmust clear you to board.{end_wait}",
       "reason": "Dock worker directs player to clearance, consistent with mandatory manifest and earned Altin docket gate."
+    },
+    {
+      "id": "06756",
+      "context": "MsgXianWarriorWelcome",
+      "original": "Oh, warrior! Welcome!{end_wait}",
+      "revised": "You came back. Come in.\nHsu is here.{end_wait}",
+      "reason": "Feizhi welcomes the returning party after the rescue, preserving the original thanks and Hsu presence."
     }
   ],
   "additions": [
@@ -2990,6 +2997,21 @@
       "id": "12899",
       "context": "MsgWeyardAltinSupplyKalayReply",
       "reason": "Revision of original Ashfall line, filing a copy for port verification; not a vanilla replacement."
+    },
+    {
+      "id": "12906",
+      "context": "MsgWeyardMogallFreightPriority",
+      "reason": "Mandatory Mogall freight witness; no proof of Aja culpability."
+    },
+    {
+      "id": "12907",
+      "context": "MsgWeyardXianMiaNameClaim",
+      "reason": "Earned Xian relief completion; active Mia directly challenges impersonation, without revealing Kegare’s name."
+    },
+    {
+      "id": "12908",
+      "context": "MsgWeyardXianKegareNameClaim",
+      "reason": "Earned Xian relief completion; active Mia directly challenges impersonation, without revealing Kegare’s name."
     }
   ],
   "item_slot_allocations": [
