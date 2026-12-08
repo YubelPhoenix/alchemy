@@ -341,6 +341,24 @@ const struct ActorTemplate *KalayTolbiDocks_GetActorTemplates(void) {
   return gKalayTolbiDocks_NoActorTemplates;
 }
 
+static void KalayTolbiDocks_CheckJennaRumor(s32 actor);
+
+// A party that chose Ash Jenna's detour and recovered both traces can
+// question the source immediately, instead of chasing a second rumor.
+// This is an actual witness exchange, not automatic investigation credit.
+static void KalayTolbiDocks_OfferTraceInquiry(void) {
+  if (!GameFlag_Get(FLAG_DARK_FINALE_DONE) ||
+      !GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED) ||
+      !GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) ||
+      !GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) ||
+      !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) ||
+      GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_SOURCE)) return;
+  Event_SetMessageId(MsgWeyardDockTraceInquiry);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0)
+    KalayTolbiDocks_CheckJennaRumor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP);
+}
+
 /// Tolbi Docks, stepping off the ship (step trigger 20, until
 /// FLAG_TOLBI_DOCKS_ARRIVALS_GREETED, which coming off the ship by
 /// TOLBI_DOCKS_FROM_TOLBI_SHIP_DECK clears): the leader walks a few steps and
@@ -372,6 +390,7 @@ static void KalayTolbiDocks_GreetArrivals(void) {
       Event_ShowMessageAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
     }
   }
+  KalayTolbiDocks_OfferTraceInquiry();
   // The missing passenger was accounted for before departure, not found.
   // Preserve the family's privacy and Sarah's independent investigation.
   if (GameFlag_Get(FLAG_WEYARD_DOCK_MANIFEST_WORKER) &&

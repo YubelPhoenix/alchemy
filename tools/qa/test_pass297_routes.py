@@ -12,7 +12,7 @@ class Pass297(unittest.TestCase):
 #include <stdint.h>
 #include <string.h>
 typedef intptr_t s32;typedef short s16;
-enum{FLAG_DARK_ASH_GATE_PENDING,FLAG_DARK_ASH_GATE_FOUGHT,FLAG_LINK_BATTLE,FLAG_SUHALLA_GATE_ATTACK_SEEN,FLAG_DARK_FINALE_DONE,FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED,FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED,FLAG_KEEP_PARTY_POSITION};
+enum{FLAG_DARK_ASH_GATE_PENDING,FLAG_DARK_ASH_GATE_FOUGHT,FLAG_LINK_BATTLE,FLAG_SUHALLA_GATE_ATTACK_SEEN,FLAG_DARK_FINALE_DONE,FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED,FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED,FLAG_KEEP_PARTY_POSITION,FLAG_WEYARD_ASH_TESTIMONY_REPORTED};
 enum{ACTOR_PARTY_LEADER,ACTOR_ASH_JENNA,ACTOR_SYSTEM_MAP=8,ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI=105,BATTLE_TYPE_SCRIPTED=1};
 #define SCENE_TRANSITION(a,b) 17
 #define PIXELS(a) (a)
@@ -35,12 +35,16 @@ static void Actor_SetPosition(int a,int x,int z){assert(a==ACTOR_ASH_JENNA&&!x&&
 static void FieldCamera_MoveTo(int a,int b,int c,int d){assert(a==-1&&b==-1&&c==-1&&!d);}
 '''+ 'enum{'+','.join(msgs)+'};\n'+talk+'\nstatic void aftermath(void){\n'+end+'''
 int main(void){
-for(int p=0;p<2;p++)for(int done=0;done<2;done++)for(int link=0;link<2;link++)for(int mode=0;mode<2;mode++)for(int enc=0;enc<2;enc++)for(int seen=0;seen<2;seen++)for(int ok=0;ok<2;ok++){
- memset(f,0,sizeof(f)); f[FLAG_DARK_ASH_GATE_PENDING]=p;f[FLAG_DARK_ASH_GATE_FOUGHT]=done;f[FLAG_LINK_BATTLE]=link;f[FLAG_SUHALLA_GATE_ATTACK_SEEN]=seen;
+for(int p=0;p<2;p++)for(int done=0;done<2;done++)for(int link=0;link<2;link++)for(int mode=0;mode<2;mode++)for(int enc=0;enc<2;enc++)for(int seen=0;seen<2;seen++)for(int ok=0;ok<2;ok++)for(int clues=0;clues<8;clues++){
+ memset(f,0,sizeof(f)); f[FLAG_DARK_FINALE_DONE]=clues&1;f[FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED]=!!(clues&2);f[FLAG_WEYARD_ASH_TESTIMONY_REPORTED]=!!(clues&4); f[FLAG_DARK_ASH_GATE_PENDING]=p;f[FLAG_DARK_ASH_GATE_FOUGHT]=done;f[FLAG_LINK_BATTLE]=link;f[FLAG_SUHALLA_GATE_ATTACK_SEEN]=seen;
  field.mode=mode?8:0;field.encounter=enc;field.transition=0;gSaveBlock.special=12;gSaveBlock.battleMusic=15;gSaveBlock.sequenceResult=9;
  starts=ends=guard_calls=requests=after=defeat=btype=count=0;request_ok=ok;SuhallaGate_TalkToAshJenna();
  int valid=!p&&!done&&!link&&mode&&!enc,call=valid&&seen,accepted=call&&ok;
  assert(guard_calls==valid*!seen&&requests==call&&after==accepted&&defeat==accepted&&btype==accepted&&starts==ends&&starts==call);
+ int finale=!!(clues&1),survey=!!(clues&2),testimony=!!(clues&4);
+ assert(count==call*(3+2*finale+2*finale*survey+2*testimony));
+ if(call&&testimony)assert(logbuf[count-2]==MsgWeyardAshGateTestimonyIsaac&&logbuf[count-1]==MsgWeyardAshGateTestimonyReply);
+ if(call&&finale&&survey)assert(logbuf[5]==MsgWeyardAshGateSurveyIsaac&&logbuf[6]==MsgWeyardAshGateSurveyReply);
  assert(f[FLAG_DARK_ASH_GATE_PENDING]==(p||accepted));assert(f[FLAG_DARK_ASH_GATE_FOUGHT]==done);
  assert(gSaveBlock.sequenceResult==(accepted?0:9));assert(field.encounter==(accepted?387:enc));assert(gSaveBlock.special==(accepted?99:12)&&gSaveBlock.battleMusic==(accepted?99:15));
 }

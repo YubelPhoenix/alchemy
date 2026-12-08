@@ -42522,10 +42522,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "07958"
-msgstr ""
-"The sea was calm, but\n"
-"that monster sure gave\n"
-"them a rough ride.{end_wait}"
+msgstr "The sea was calm, but\nthat monster left them\nshaken all the same.{end_wait}"
 
 msgctxt "message"
 msgid "07959"
@@ -70631,3 +70628,7 @@ msgstr "A ring lies in a recess.\nOur bags are full.\nWe can return for it.{end_
 msgctxt "MsgWeyardAjaGateReserveConfirmed"
 msgid "12928"
 msgstr "We kept the reserve off\nthe old route lists.\nAsk me before you leave.{end_wait}"
+
+msgctxt "MsgWeyardDockTraceInquiry"
+msgid "12929"
+msgstr "We chased a false lead.\nAsk who started this\nrumor before we go?{end_now}"

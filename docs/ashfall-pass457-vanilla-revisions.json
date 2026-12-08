@@ -2028,6 +2028,13 @@
       "original": "What do you say, {actor_name:1}?\\nShould we keep going?{end_now}",
       "revised": "What do you say, {actor_name:1}?\nCan we leave the search\nfor now?{end_now}",
       "reason": "Retain the original desert choice and actor token while emphasizing the unresolved search."
+    },
+    {
+      "id": "07958",
+      "context": "message",
+      "original": "The sea was calm, but\\nthat monster sure gave\\nthem a rough ride.{end_wait}",
+      "revised": "The sea was calm, but\nthat monster left them\nshaken all the same.{end_wait}",
+      "reason": "Reframe the existing seasick-tourist answer around the danger of the actual crossing, preserving the original response branch."
     }
   ],
   "additions": [
@@ -3262,6 +3269,12 @@
       "context": "MsgWeyardAjaGateReserveConfirmed",
       "text": "We kept the reserve off\nthe old route lists.\nAsk me before you leave.{end_wait}",
       "reason": "Earned independent reserve order is acknowledged during the mandatory guard briefing, without claiming reward or identifying the attackers."
+    },
+    {
+      "id": "12929",
+      "context": "MsgWeyardDockTraceInquiry",
+      "text": "We chased a false lead.\nAsk who started this\nrumor before we go?{end_now}",
+      "reason": "Earned Lamakan detour disproof lets the player choose an actual independent witness interview at mandatory Tolbi landfall."
     }
   ],
   "item_slot_allocations": [
