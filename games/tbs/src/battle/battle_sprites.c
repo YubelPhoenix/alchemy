@@ -1096,5 +1096,16 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackHop = 4,
         .defeatSound = 1,
     },
+    // Enemy id 189: Ossuary Ghost, reuse native Ghost art.
+    {
+        .animation = 404,
+        .attackHop = 4,
+    },
+    // Enemy id 190: Ossuary Ghost Mage, native Ghost Mage palette.
+    {
+        .animation = 404,
+        .attackHop = 4,
+        .palette = 3,
+    },
 };
 // clang-format on

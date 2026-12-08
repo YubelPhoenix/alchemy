@@ -1683,11 +1683,11 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
-    // 405: Ossuary guardian, one Lich and two lesser Ghosts.
+    // 405: Ossuary guardian, Lich with independent defensive/disruptive escorts.
     {
-        .memberIds = {17, 14},
-        .minimumCounts = {1, 2},
-        .maximumCounts = {1, 2},
+        .memberIds = {17, ENEMY_ROW_OSSUARY_GHOST_GUARD, ENEMY_ROW_OSSUARY_GHOST_MAGE},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
     },
     // 406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.
     {

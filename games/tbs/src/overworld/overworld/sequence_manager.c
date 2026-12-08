@@ -172,6 +172,10 @@ void Scene_ReturnFromSequence(s32 result) {
     // The sanctuary guardian also returns to the last Sanctum on defeat.
     // Do not carry its armed victory state into a later encounter.
     GameFlag_ClearFar(FLAG_SURVEY_GOLEM_PENDING);
+    // Failed Ossuary/Altin battles must not consume a later battle result.
+    // Retain Altin's supply obligation and all earned clear/reward flags.
+    GameFlag_ClearFar(FLAG_OSSUARY_GUARDIAN_PENDING);
+    GameFlag_ClearFar(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
     // ... and Karis in her pentagram.
     if (GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN) == 0)
       GameFlag_ClearFar(FLAG_DARK_RIFT_KARIS_FOUGHT);

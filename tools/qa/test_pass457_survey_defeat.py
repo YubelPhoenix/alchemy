@@ -9,7 +9,9 @@ class SurveyDefeat(unittest.TestCase):
         code = 'void Scene_ReturnFromSequence(s32 result) {' + source.split('void Scene_ReturnFromSequence(s32 result) {', 1)[1].split('/// Returns the area', 1)[0]
         flag_names = sorted(set(re.findall(r'FLAG_[A-Z0-9_]+', code)) | {
             'FLAG_SURVEY_GOLEM_PENDING', 'FLAG_SURVEY_GOLEM_BEATEN', 'FLAG_SURVEY_GOLEM_CHEST',
-            'FLAG_SURVEY_ALCOVE_PENDING', 'FLAG_SURVEY_ALCOVE_CLEARED', 'FLAG_SURVEY_ALCOVE_REWARD', 'FLAG_SURVEY_ALCOVE_BOOTS'})
+            'FLAG_SURVEY_ALCOVE_PENDING', 'FLAG_SURVEY_ALCOVE_CLEARED', 'FLAG_SURVEY_ALCOVE_REWARD', 'FLAG_SURVEY_ALCOVE_BOOTS',
+            'FLAG_OSSUARY_GUARDIAN_CLEARED', 'FLAG_OSSUARY_GUARDIAN_REWARD', 'FLAG_WEYARD_ALTIN_SUPPLY_PENDING',
+            'FLAG_WEYARD_ALTIN_SUPPLY_CLEARED', 'FLAG_WEYARD_ALTIN_SUPPLY_FILED'})
         pre = '''#include <assert.h>
 #include <string.h>
 typedef int s32;
@@ -38,6 +40,13 @@ int main(void){
     flags[FLAG_SURVEY_ALCOVE_CLEARED]=old_alcove;
     flags[FLAG_SURVEY_ALCOVE_REWARD]=old_alcove;
     flags[FLAG_SURVEY_ALCOVE_BOOTS]=old_alcove;
+    flags[FLAG_OSSUARY_GUARDIAN_PENDING]=pending&1;
+    flags[FLAG_OSSUARY_GUARDIAN_CLEARED]=old_golem;
+    flags[FLAG_OSSUARY_GUARDIAN_REWARD]=old_golem;
+    flags[FLAG_WEYARD_ALTIN_SUPPLY_FIGHT]=(pending>>1)&1;
+    flags[FLAG_WEYARD_ALTIN_SUPPLY_PENDING]=!old_alcove;
+    flags[FLAG_WEYARD_ALTIN_SUPPLY_CLEARED]=old_alcove;
+    flags[FLAG_WEYARD_ALTIN_SUPPLY_FILED]=old_alcove;
     gSaveBlock.leaderActorId=0;gSaveBlock.restartScene=18;gSaveBlock.restartEntrance=2;
     gSaveBlock.defeatScene=-1;gSaveBlock.defeatEntrance=-1;
     gSaveBlock.afterBattleScene=225;gSaveBlock.afterBattleEntrance=3;
@@ -45,6 +54,10 @@ int main(void){
     assert(gSaveBlock.sequenceResult==result);
     if(result==-1){assert(!flags[FLAG_SURVEY_GOLEM_PENDING]);assert(!flags[FLAG_SURVEY_ALCOVE_PENDING]);assert(gSaveBlock.sceneId==18&&gSaveBlock.entrance==2&&units[0].hp==1);}
     else{assert(flags[FLAG_SURVEY_GOLEM_PENDING]==(pending&1));assert(flags[FLAG_SURVEY_ALCOVE_PENDING]==((pending>>1)&1));assert(gSaveBlock.sceneId==225&&gSaveBlock.entrance==3);}
+    assert(flags[FLAG_OSSUARY_GUARDIAN_PENDING]==(result==-1?0:pending&1));
+    assert(flags[FLAG_WEYARD_ALTIN_SUPPLY_FIGHT]==(result==-1?0:(pending>>1)&1));
+    assert(flags[FLAG_OSSUARY_GUARDIAN_CLEARED]==old_golem&&flags[FLAG_OSSUARY_GUARDIAN_REWARD]==old_golem);
+    assert(flags[FLAG_WEYARD_ALTIN_SUPPLY_PENDING]==!old_alcove&&flags[FLAG_WEYARD_ALTIN_SUPPLY_CLEARED]==old_alcove&&flags[FLAG_WEYARD_ALTIN_SUPPLY_FILED]==old_alcove);
     assert(flags[FLAG_SURVEY_GOLEM_BEATEN]==old_golem&&flags[FLAG_SURVEY_GOLEM_CHEST]==old_golem);
     assert(flags[FLAG_SURVEY_ALCOVE_CLEARED]==old_alcove&&flags[FLAG_SURVEY_ALCOVE_REWARD]==old_alcove&&flags[FLAG_SURVEY_ALCOVE_BOOTS]==old_alcove);
   }

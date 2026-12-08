@@ -3553,6 +3553,47 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 175,
         .experience = 135,
     },
+    // Row 181: Ossuary Ghost, protects the guardian and pressures physical attackers.
+    // Dedicated encounter row; the original level-5 Ghost remains unchanged.
+    {
+        .name = "              ",
+        .level = 15,
+        .hp = 112,
+        .pp = 24,
+        .atk = 83,
+        .def = 34,
+        .agi = 68,
+        .luck = 5,
+        .turns = 1,
+        .elementPreset = 15,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        // Guard, attack, Ward, attack. Defensive rather than lethal pressure.
+        .abilities = {106, ABILITY_ATTACK, 110, ABILITY_ATTACK, 106, ABILITY_ATTACK, 110, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
+        .coins = 42,
+        .experience = 50,
+    },
+    // Row 182: Ossuary Ghost Mage, disrupts defenses while the Lich attacks.
+    {
+        .name = "              ",
+        .level = 15,
+        .hp = 128,
+        .pp = 24,
+        .atk = 76,
+        .def = 27,
+        .agi = 61,
+        .luck = 6,
+        .turns = 1,
+        .elementPreset = 15,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .actionStrategy = ACTION_STRATEGY_IN_ORDER,
+        // Impair, Whirlwind, Weaken, attack; no extra instant-death or sleep.
+        .abilities = {108, ABILITY_WHIRLWIND, 112, ABILITY_ATTACK, 108, ABILITY_WHIRLWIND, 112, ABILITY_ATTACK},
+        .weakEffects = {ABILITY_EFFECT_SEAL, ABILITY_EFFECT_SEAL_2_TURNS},
+        .coins = 48,
+        .experience = 55,
+    },
     {
         .name = "\xff",
     },
