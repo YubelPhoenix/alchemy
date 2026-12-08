@@ -1,6 +1,9 @@
 # Headless mGBA host for the Ashfall runner: libmgba 0.10.5 (the version the Qt AppImage runs), no frontends.
 #   make -C tools/ashfall_devkit/runner/headless        -> out/mgba_host
-# Needs git, cmake, a C compiler, zlib and libpng development files. out/ is build output (ignored).
+# Needs cmake, a C compiler, zlib and libpng development files. out/ is build output (ignored).
+# Offline (no network): pass the mGBA 0.10.5 source as a tarball, e.g. the one CI publishes in the
+# campaignforge artifact:  make -C ... MGBA_TARBALL=/path/mgba-0.10.5.tar.gz  (checked against MGBA_SHA256 when set).
+# Online, the source is cloned at tag MGBA_TAG.
 MGBA_TAG ?= 0.10.5
 OUT := out
 SRC := $(OUT)/mgba-$(MGBA_TAG)
@@ -18,8 +21,15 @@ $(LIB): | $(SRC)
 	cmake -S $(SRC) -B $(OUT)/build $(CMAKE_FLAGS) >/dev/null
 	cmake --build $(OUT)/build -j4 >/dev/null
 
+MGBA_TARBALL ?=
+MGBA_SHA256 ?=
 $(SRC):
+ifneq ($(MGBA_TARBALL),)
+	@if [ -n "$(MGBA_SHA256)" ]; then echo "$(MGBA_SHA256)  $(MGBA_TARBALL)" | sha256sum -c -; fi
+	mkdir -p $@ && tar -xzf $(MGBA_TARBALL) -C $@ --strip-components=1
+else
 	git clone -q --depth 1 --branch $(MGBA_TAG) https://github.com/mgba-emu/mgba $@
+endif
 
 clean:
 	rm -rf $(OUT)

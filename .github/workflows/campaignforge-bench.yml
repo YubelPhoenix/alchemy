@@ -51,6 +51,11 @@ jobs:
           chmod +x mgba.appimage && ./mgba.appimage --appimage-extract >/dev/null
           mkdir -p tools/ashfall_devkit/runner/headless/out
           /usr/bin/time -f 'mgba_host build %e s' make -C tools/ashfall_devkit/runner/headless 2>&1 | tail -3
+          # For GPT's offline environment: the exact libmgba source and the built host, with hashes.
+          mkdir -p evidence/offline
+          tar -czf evidence/offline/mgba-0.10.5.tar.gz -C tools/ashfall_devkit/runner/headless/out --exclude=.git mgba-0.10.5
+          cp tools/ashfall_devkit/runner/headless/out/mgba_host evidence/offline/
+          (cd evidence/offline && sha256sum mgba-0.10.5.tar.gz mgba_host > SHA256SUMS && ldd mgba_host > mgba_host.ldd || true)
       - name: Benchmark Vale prologue, current runner vs headless
         run: |
           set +e
