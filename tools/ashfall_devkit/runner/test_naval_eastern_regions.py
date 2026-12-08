@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import json,unittest,hashlib
 from pathlib import Path
 import numpy as np
@@ -8,11 +9,11 @@ class EasternRegions(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.manifest=json.loads((Path(__file__).parent/'data/pass418_eastern_regions.json').read_text())
-        cls.report,cls.t,cls.b,cls.a,cls.k,cls.m=survey()
+        cls.report,cls.t,cls.b,cls.a,cls.k,cls.m=survey(stock_root())
     def test_exact_reproducibility_and_reversal(self):
         self.assertEqual(json.loads(json.dumps(self.report)),self.manifest)
         self.assertEqual(hashlib.sha256(payload(self.t)).hexdigest(),self.report['candidate_sha256'])
-        t=Terrain();apply_edits(t,self.manifest['edits']);apply_edits(t,self.manifest['edits'],True)
+        t=Terrain(stock_root());apply_edits(t,self.manifest['edits']);apply_edits(t,self.manifest['edits'],True)
         self.assertEqual(hashlib.sha256(payload(t)).hexdigest(),self.report['base_sha256'])
     def test_every_edited_cell_and_halo_safe(self):
         for x,z,*_ in self.manifest['edits']:

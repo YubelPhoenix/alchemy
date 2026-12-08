@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import unittest
 from naval_terrain import Terrain, water, land
 
@@ -5,7 +6,7 @@ from naval_terrain import Terrain, water, land
 class NavalTerrain(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t = Terrain()
+        cls.t = Terrain(stock_root())
 
     def test_native_collision_classes(self):
         self.assertEqual([x for x in range(16) if water(x)], [1,2,3,4,6])
@@ -25,7 +26,7 @@ class NavalTerrain(unittest.TestCase):
             with self.assertRaises(ValueError): t.collision(x,z)
         self.assertFalse(t.clearance(0,200,water))
         self.assertFalse(t.clearance(8190,200,water))
-        with self.assertRaises(ValueError): Terrain(overrides={256:0})
+        with self.assertRaises(ValueError): Terrain(stock_root(), overrides={256:0})
 
     def test_layer_precedence(self):
         t=self.t

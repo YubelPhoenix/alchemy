@@ -1,9 +1,8 @@
 """Run on default terrain: verify regenerated shoreline against the exact authored prototype."""
 import unittest
-import os
-from pathlib import Path
 import numpy as np
-from naval_terrain import Terrain, ROOT
+from naval_terrain import Terrain
+from stock_terrain_fixture import stock_root
 from naval_extended_world import build, payload
 from naval_extended_overview import extended_raster
 from naval_shoreline import retile, WATER, STRICT
@@ -12,11 +11,11 @@ from naval_continents import lookup
 class Shoreline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        root=Path(os.environ.get("ASHFALL_NAVAL_PRISTINE_ROOT",str(ROOT)))
+        root=stock_root()
         cls.original=Terrain(root)
         cls.t,cls.base,cls.before_bytes,cls.report,cls.cells=build(root)
         cls.before=extended_raster(cls.t)
-        cls.result=retile(cls.t,cls.original,cls.report,cls.cells)
+        cls.result=retile(cls.t,cls.original,cls.report,cls.cells,root=root)
         cls.after=extended_raster(cls.t)
     def test_exact_land_and_water_topology(self):
         m,n=self.before,self.after

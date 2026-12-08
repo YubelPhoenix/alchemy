@@ -6,7 +6,7 @@ import numpy as np
 from scipy.ndimage import label,minimum_filter,distance_transform_edt
 from skimage.graph import MCP
 from PIL import Image,ImageDraw,ImageFont
-from naval_extended_world import build,EXTENT
+from naval_extended_world import ROOT,build,EXTENT
 from naval_extended_overview import extended_raster
 from naval_campaign_ports import PORTS,land_route
 from naval_eastern_campaign import render,DIRS
@@ -54,8 +54,8 @@ def check_route(sea,points):
         frames+=4
     return dict(frames=frames,legs=legs,points=points)
 
-def audit():
-    t,_,_,report,cells=build();m,sea,land=masks(t,report,cells)
+def audit(root=ROOT):
+    t,_,_,report,cells=build(root);m,sea,land=masks(t,report,cells)
     xs,zs,grid,anchor=route_grid(sea);comp,_=label(grid);cid=int(comp[anchor]);assert cid,'anchor fails conservative five-pixel node policy'
     coarse,_=label(sea);coarse_id=coarse[ANCHOR[1]//4,ANCHOR[0]//4]
     regions=[];goals=[]

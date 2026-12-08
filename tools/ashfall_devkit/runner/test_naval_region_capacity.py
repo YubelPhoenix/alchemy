@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import unittest
 import numpy as np
 from naval_terrain import Terrain
@@ -7,7 +8,7 @@ from naval_region_capacity import candidates, SIZES, BUFFER
 class NavalRegionCapacityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.data=raster(Terrain())
+        cls.data=raster(Terrain(stock_root()))
         cls.results=candidates(cls.data)
 
     def test_sizes_and_capacity(self):

@@ -18,14 +18,14 @@ from naval_extended_world import address, payload, build, ExtendedTerrain
 WATER = [1,2,3,4,6]
 STRICT = [1,2,3,4]
 
-def art(t):
-    banks=[np.asarray(Image.open(ROOT/ART/f'tiles_{s}.png')) for s in 'ab']
+def art(t,root=ROOT):
+    banks=[np.asarray(Image.open(root/ART/f'tiles_{s}.png')) for s in 'ab']
     ts=np.concatenate([b.reshape(8,8,16,8).transpose(0,2,1,3).reshape(-1,8,8) for b in banks])
-    pal=np.asarray(Image.open(ROOT/ART/'palette_a.png').getpalette(),dtype=np.float32).reshape(-1,3)
+    pal=np.asarray(Image.open(root/ART/'palette_a.png').getpalette(),dtype=np.float32).reshape(-1,3)
     return pal[ts[np.asarray(t.metatiles)].reshape(-1,2,2,8,8).transpose(0,1,3,2,4).reshape(-1,16,16)]
 
-def retile(t, original, report, confirmed):
-    masks=lookup(original); rgb=art(original)
+def retile(t, original, report, confirmed, *, root=ROOT):
+    masks=lookup(original); rgb=art(original,root)
     water=np.isin(masks,WATER)
     seen=Counter(original.cell(x,z,0)&0xffff for z in range(0,8192,32) for x in range(0,8192,32) if original.cell(x,z,1)==0xc80)
     # Exclude unusual dark reef/rock art and event-specific high-ID variants from ocean donors.

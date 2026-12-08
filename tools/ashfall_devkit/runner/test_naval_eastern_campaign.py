@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import unittest
 import numpy as np
 from naval_eastern_campaign import audit
@@ -6,7 +7,7 @@ from naval_landmass import raster
 class EasternCampaign(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t,cls.report=audit();cls.m=raster(cls.t)
+        cls.t,cls.report=audit(stock_root());cls.m=raster(cls.t)
     def test_two_valid_docks(self):
         for r in self.report['regions']:
             self.assertTrue(self.t.dock(*r['water'],*r['direction']))

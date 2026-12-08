@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import unittest
 import numpy as np
 from naval_terrain import Terrain, ROOT
@@ -6,7 +7,7 @@ from tla_terrain_donor import donor_plan, palette_mapping, animation_slots, ANIM
 class DonorTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t=Terrain();cls.slots,cls.ids,cls.meta,cls.free=donor_plan(cls.t)
+        cls.t=Terrain(stock_root());cls.slots,cls.ids,cls.meta,cls.free=donor_plan(cls.t,stock_root())
 
     def test_palette_preserves_transparency_and_opaque_black(self):
         src=np.array([[0,0,0],[0,0,0],[31,31,31]])
@@ -16,7 +17,7 @@ class DonorTest(unittest.TestCase):
 
     def test_allocation_preserves_all_original_metatile_references(self):
         used={k for row in self.t.metatiles for k in row}
-        animated={v%256 for v in animation_slots(ROOT/ANIM)}
+        animated={v%256 for v in animation_slots(stock_root()/ANIM)}
         dest={s['slot'] for s in self.slots}
         self.assertEqual(len(dest),len(self.slots))
         self.assertFalse(dest&(used|animated|{0,10,11,12,26,27,28}))

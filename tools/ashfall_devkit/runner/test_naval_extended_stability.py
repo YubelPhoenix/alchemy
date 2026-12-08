@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import subprocess,tempfile,unittest
 from pathlib import Path
 from naval_extended_world import ROOT,build,payload,address
@@ -11,7 +12,7 @@ class ExtendedStability(unittest.TestCase):
             subprocess.run(['cc','-I',str(ROOT/'games/tbs/include'),str(p),'-o',str(exe)],check=True)
             subprocess.run([str(exe)],check=True)
     def test_disposable_pads_reversible(self):
-        t,base,candidate,report,cells=build();edits=add_pads(t,cells)
+        t,base,candidate,report,cells=build(stock_root());edits=add_pads(t,cells)
         self.assertEqual(set(name for name,*_ in edits),set(PADS))
         for name,(x0,z0,x1,z1) in PADS.items():
             for z in range(z0,z1,4):

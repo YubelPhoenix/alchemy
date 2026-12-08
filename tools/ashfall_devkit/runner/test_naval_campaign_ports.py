@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import unittest
 from naval_campaign_ports import audit, land_route
 from naval_terrain import Terrain, land
@@ -6,7 +7,7 @@ import numpy as np
 class CampaignPortsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t=Terrain(); cls.rows={p['id']:p for p in audit(cls.t)['ports']}
+        cls.t=Terrain(stock_root()); cls.rows={p['id']:p for p in audit(cls.t)['ports']}
     def test_candidate_clearance_and_paths(self):
         for key in ('tolbi','lalivero'):
             row=self.rows[key]; self.assertTrue(row['main_ocean'] and row['dock_clearance'])

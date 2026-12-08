@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import unittest
 import numpy as np
 from scipy.ndimage import label
@@ -7,7 +8,7 @@ from naval_extended_world import build,EXTENT
 class ExtendedPorts(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t,cls.r=audit();_,_,_,geometry,cells=build()
+        cls.t,cls.r=audit(stock_root());_,_,_,geometry,cells=build(stock_root())
         cls.m,cls.sea,cls.land=masks(cls.t,geometry,cells);cls.cells=cells
     def test_exact_cardinal_route_independent_hull_and_reverse(self):
         route=self.r['regions'][0]['route'];self.assertIsNotNone(route)

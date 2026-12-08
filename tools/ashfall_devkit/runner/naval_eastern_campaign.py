@@ -13,9 +13,9 @@ MANIFEST=Path(__file__).parent/'data/pass418_eastern_regions.json'
 ROLES=(('Harbor settlement','Capital','Outlying settlement','Royal palace','Mountain fortress','Prison archive'),('Harbor settlement','Ancient temple','Subterranean labyrinth','Sealed sanctuary'))
 DIRS=((1,0),(-1,0),(0,1),(0,-1))
 
-def audit():
-    manifest=json.loads(MANIFEST.read_text());t=Terrain();base=raster(t)
-    assert hashlib.sha256((ROOT/TABLE).read_bytes()).hexdigest()==manifest['base_sha256']
+def audit(root=ROOT):
+    manifest=json.loads(MANIFEST.read_text());t=Terrain(root);base=raster(t)
+    assert hashlib.sha256((root/TABLE).read_bytes()).hexdigest()==manifest['base_sha256']
     apply_edits(t,manifest['edits']);m=raster(t)
     sea,_=label(minimum_filter(np.isin(m,[1,2,3,4,6]),size=5,mode='constant',cval=0))
     _,main,_=PORTS['lalivero'];cid=sea[main[1]//4,main[0]//4];assert cid

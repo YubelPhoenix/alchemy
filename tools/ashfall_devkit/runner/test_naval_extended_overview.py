@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import subprocess,tempfile,unittest
 from pathlib import Path
 import numpy as np
@@ -7,7 +8,7 @@ from naval_extended_overview import transform,chart,extended_raster,LEFT,TOP,WID
 class ExtendedOverview(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t,_,_,cls.report,cls.cells=build()
+        cls.t,_,_,cls.report,cls.cells=build(stock_root())
     def test_exact_c_coordinates_all_world_pixels_and_edges(self):
         source='''#include <stdio.h>\n#include <limits.h>\n#include "ashfall_extended_world.h"\nint main(void){int i;for(i=0;i<ASHFALL_WORLD_PIXELS;i++)printf("%d %d\\n",Ashfall_OverviewX((i<<16)+65535),Ashfall_OverviewY((i<<16)+65535));printf("%d %d\\n",Ashfall_OverviewX(INT_MIN),Ashfall_OverviewY(INT_MIN));printf("%d %d\\n",Ashfall_OverviewX(INT_MAX),Ashfall_OverviewY(INT_MAX));return 0;}'''
         with tempfile.TemporaryDirectory() as d:

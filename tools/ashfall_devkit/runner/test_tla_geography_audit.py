@@ -1,10 +1,11 @@
+from stock_terrain_fixture import stock_root
 import unittest
 from tla_geography_audit import audit
 
 class GeographyAuditTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.report,cls.parts=audit()
+        cls.report,cls.parts=audit(stock_root())
 
     def test_registration(self):
         best=self.report['best_registration']

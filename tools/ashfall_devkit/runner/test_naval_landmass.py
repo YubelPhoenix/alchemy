@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import unittest
 import numpy as np
 from naval_terrain import Terrain
@@ -7,7 +8,7 @@ from naval_landmass import survey
 class LandmassSurveyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.t=Terrain()
+        cls.t=Terrain(stock_root())
         cls.data,cls.sea,_,cls.candidates,cls.report=survey(cls.t)
 
     def test_exact_raster(self):

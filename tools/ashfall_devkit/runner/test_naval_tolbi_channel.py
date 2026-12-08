@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import unittest
 import numpy as np
 from scipy.ndimage import label, minimum_filter
@@ -9,7 +10,7 @@ from naval_tolbi_channel import plan, START, BOUNDS
 class TolbiChannelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.terrain = Terrain()
+        cls.terrain = Terrain(stock_root())
         cls.route = plan(cls.terrain)
 
     def test_exact_cardinal_steps_and_reverse(self):

@@ -1,3 +1,4 @@
+from stock_terrain_fixture import stock_root
 import json,unittest,subprocess,tempfile
 from pathlib import Path
 import numpy as np
@@ -7,7 +8,7 @@ from naval_terrain import Terrain
 
 class ExtendedWorld(unittest.TestCase):
     @classmethod
-    def setUpClass(cls):cls.t,cls.base,cls.result,cls.report,cls.cells=build()
+    def setUpClass(cls):cls.t,cls.base,cls.result,cls.report,cls.cells=build(stock_root())
     def test_unique_sector_ids_and_original_layout(self):
         ids=[block_id(x,z,l) for l in (0,1) for z in range(24) for x in range(24)]
         self.assertEqual(len(set(ids)),1152);self.assertEqual(max(ids),1279)
@@ -17,7 +18,7 @@ class ExtendedWorld(unittest.TestCase):
             self.assertEqual(block_id(24,16,l),1280+l);self.assertEqual(block_id(-1,0,l),1280+l)
     def test_all_authored_cells_buffered_and_only_original_edits(self):
         safe=maximum_filter((~self.cells).astype('uint8'),size=5,mode='constant',cval=1)==0
-        old=Terrain();allowed={(x,z,l) for x,z,l,*_ in self.report['edits']}
+        old=Terrain(stock_root());allowed={(x,z,l) for x,z,l,*_ in self.report['edits']}
         for x,z,l,a,b in self.report['edits']:
             self.assertTrue(safe[z//32,x//32]);self.assertEqual(self.t.cell(x,z,l),b)
             if x<8192 and z<8192:self.assertEqual(old.cell(x,z,l),a)

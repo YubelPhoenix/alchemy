@@ -12,8 +12,8 @@ from tla_geography_audit import tla_decode,LAND
 
 SIZES=((1536,1536),(1280,1536),(1024,1536),(1024,1280),(1024,1024),(768,1280),(768,1024))
 
-def joint_water():
-    t=Terrain(); b=raster(t); v,k,*_=tla_decode(); a=v[1024:3072,1024:3072]; known=np.repeat(np.repeat(k[128:384,128:384],8,0),8,1)
+def joint_water(root=ROOT):
+    t=Terrain(root); b=raster(t); v,k,*_=tla_decode(root); a=v[1024:3072,1024:3072]; known=np.repeat(np.repeat(k[128:384,128:384],8,0),8,1)
     joint=np.isin(b,[1,2,3,4]) & known & np.isin(a,[1,2,3,4]); cells=joint.reshape(256,8,256,8).all((1,3))
     return t,b,a,known,joint,cells,v,k
 
@@ -35,8 +35,8 @@ def options(cells,w,h,i):
 
 def payload(t):return ('\n'.join('\t'.join(row) for row in t.blocks)+'\n').encode()
 
-def survey():
-    t,b,a,k,joint,cells,v,full_known=joint_water();counts=[];chosen=[]
+def survey(root=ROOT):
+    t,b,a,k,joint,cells,v,full_known=joint_water(root);counts=[];chosen=[]
     for w,h in SIZES:
         for i in (0,1):
             sites=options(cells,w,h,i);counts.append(dict(width=w,height=h,shape=i,count=len(sites),best=sites[0] if sites else None))
@@ -47,7 +47,7 @@ def survey():
             if any(not (x+w+128<=r[1][0] or x>=r[1][2]+128 or z+h+128<=r[1][1] or z>=r[1][3]+128) for r in chosen):continue
             chosen.append((name,(x,z,x+w,z+h)));break
         else:raise ValueError('no separated placement')
-    base_sha=hashlib.sha256((ROOT/TABLE).read_bytes()).hexdigest();assert hashlib.sha256(payload(t)).hexdigest()==base_sha
+    base_sha=hashlib.sha256((root/TABLE).read_bytes()).hexdigest();assert hashlib.sha256(payload(t)).hexdigest()==base_sha
     edits,regions=generate(t,chosen,require_rectangle=False); apply_edits(t,edits); m=raster(t);delta=m!=b
     # Every edited cell (including visual-only edits) must be joint strict water with a 64px square halo.
     buffered=maximum_filter((~cells).astype(np.uint8),size=5,mode='constant',cval=1)==0
