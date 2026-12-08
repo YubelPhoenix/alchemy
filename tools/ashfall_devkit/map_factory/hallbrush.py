@@ -518,6 +518,34 @@ def contained(b, section):
     return sorted(seen - mask), sorted(mask - seen)
 
 
+def write_pics(b, model, pics, mask, origin=(0, 0), flat=None, owner=None):
+    """Write chosen pictures into a builder's layers: all three layers of each native cell, plan cells flat floor
+    (behaviour 0, height 0), every other cell a wall. Returns the number of cells left unpictured."""
+    x0, y0 = origin
+    if flat is None:
+        flat = b.tables.shape(next(r for r in b.primary.d['shapes'] if (r[0] & 15) == 0 and r[1] == 0))
+    missing = 0
+    for (x, y), p in pics.items():
+        X, Y = x0 + x, y0 + y
+        if p is None:
+            missing += 1
+            continue
+        src = model.src[p[0]]
+        for li in range(3):
+            sc = src.cell(li, p[1], p[2])
+            c = b.fill[li] if li and src.transparent(li, sc[0] & 4095) else b.tables.adopt(src, sc, li)
+            b.m.layers[li][Y * b.m.W + X] = c
+        k = Y * b.m.W + X
+        w0 = b.m.layers[0][k][0]
+        # The plan decides where the party walks: plan cells are plain flat floor whatever height or slope the
+        # source cell had; native void is often plain ground the walls enclose, so every other cell is a wall.
+        b.m.layers[0][k] = (w0, 0, flat) if (x, y) in mask else (w0, mapfab.MB_WALL, b.m.layers[0][k][2])
+        b.m.solid[k] = (x, y) not in mask
+        if owner:
+            b.m.owner[k] = owner
+    return missing
+
+
 def op_hall(b, sec, rect, i, op, rng):
     """mapfab op "hall": draw the section rect from native built dungeons.
 
@@ -540,30 +568,7 @@ def op_hall(b, sec, rect, i, op, rng):
     pics, level = draw(m, mask, w, h, rng.randrange(1 << 30))
     flat_row = next(r for r in b.primary.d['shapes'] if (r[0] & 15) == 0 and r[1] == 0)
     flat = b.tables.shape(flat_row)
-    missing = 0
-    for (x, y), p in pics.items():
-        X, Y = x0 + x, y0 + y
-        if p is None:
-            missing += 1
-            continue
-        src = m.src[p[0]]
-        for li in range(3):
-            sc = src.cell(li, p[1], p[2])
-            c = b.fill[li] if li and src.transparent(li, sc[0] & 4095) else b.tables.adopt(src, sc, li)
-            b.m.layers[li][Y * b.m.W + X] = c
-        k = Y * b.m.W + X
-        if (x, y) in mask:
-            # The plan decides where the party walks: plan cells are plain flat floor at height 0 (behaviour 0),
-            # whatever height or slope the source cell had under its picture (Mercury, Altin floors are raised).
-            w0, _, _ = b.m.layers[0][k]
-            b.m.layers[0][k] = (w0, 0, flat)
-        else:
-            # Native void is often plain ground the walls happen to enclose; here every cell off the plan is a
-            # wall outright (picture unchanged), so the plan is exactly what the party can walk.
-            w0, _, z0 = b.m.layers[0][k]
-            b.m.layers[0][k] = (w0, mapfab.MB_WALL, z0)
-        b.m.solid[k] = (x, y) not in mask
-        b.m.owner[k] = (sec['name'], i, 'hall')
+    missing = write_pics(b, m, pics, mask, (x0, y0), flat, (sec['name'], i, 'hall'))
     b.hall = getattr(b, 'hall', {})
     b.hall[sec['name']] = dict(mask=sorted((x0 + x, y0 + y) for x, y in mask), quality=quality(m, pics, w, h), backoff=dict(Counter(level.values())))
     if missing:
