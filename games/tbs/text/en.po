@@ -59898,12 +59898,7 @@ msgstr "The cabbage is\nbeing stir-fried.{page_break}Even with so little on\nthe
 
 msgctxt "MsgXianInteriorsItsTheXianGourmetTheBest"
 msgid "10652"
-msgstr ""
-"It's the Xian Gourmet,\n"
-"the best in the world!{page_break}"
-"It looks so appetizing,\n"
-"it's hard to imagine\n"
-"how good it tastes.{end_wait}"
+msgstr "The Xian Gourmet.\nThe smell fills the room.{page_break}For a moment, the road\nseems far away.{end_wait}"
 
 msgctxt "MsgXianInteriorsTheyreSteamedDumplingsTheyreGreatPiping"
 msgid "10653"

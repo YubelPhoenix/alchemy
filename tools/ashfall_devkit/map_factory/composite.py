@@ -114,10 +114,10 @@ class Composite:
             self.tiles.append(pix); self.tile_index[pix] = t
         return t
 
-    def translate(self, src, li, row):
+    def translate(self, src, li, row, palette_scale=None):
         """A source metatile row (four tile words, as drawn on layer li of src) as composite words; until
         finalize() the words are placeholders (PLACEHOLDER | vtile << 2 | flips)."""
-        key = (src.ref, li, row)
+        key = (src.ref, li, row, palette_scale)
         if key in self.cache:
             return self.cache[key]
         import viewer
@@ -137,12 +137,17 @@ class Composite:
             pix = tuple(viewer.tile_pixels(art, a, 0, overrides))
             if pix == BLANK:
                 out.append(0); continue
-            vk = (src.dir, e >> 12); v = self.vrows.get(vk)
+            vk = (src.dir, e >> 12, palette_scale); v = self.vrows.get(vk)
             if v is None:
                 v = self.vrows[vk] = len(self.vrow_rgb)
                 row = [tuple(c) for c in src.d['palette'][(e >> 12) * 16:((e >> 12) + 1) * 16]]
                 if len(row) < 16:                      # a row past the map's 14 (the game fills it elsewhere)
                     self.short_rows = getattr(self, 'short_rows', 0) + 1; row += [(0, 0, 0)] * (16 - len(row))
+                if palette_scale is not None:
+                    # Map-local art variation; keep transparent index zero and
+                    # quantize the donor colours to native GBA channel steps.
+                    row = [row[0]] + [tuple(min(248, ((c * n + 400) // 800) * 8)
+                                           for c, n in zip(rgb, palette_scale)) for rgb in row[1:]]
                 self.vrow_rgb.append(row); self.vrow_used.append(set())
             self.vrow_used[v] |= {i for i in pix if i}
             if animated:

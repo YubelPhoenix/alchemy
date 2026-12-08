@@ -43,14 +43,61 @@ def test_redeveloped_shelves_and_exit():
     source = Source.get('fab_rift_archive')
     assert (source.W, source.H) == (38, 38)
     ops = spec['sections'][0]['ops']
-    shelves = [o['at'] for o in ops if o.get('prefab') == 'archive_shelves']
-    assert len(shelves) == 18
-    for x, y in shelves:
-        for dx in (0, 1):
-            assert source.grounded(0, x+dx, y, 0)[1] == 255
+    from mapfab import Library
+    lib = Library(spec['library'], mixed=True)
+    furniture = [o for o in ops if o.get('solid_base')]
+    assert sum(o['prefab'] == 'vault_bookcase' for o in furniture) == 8
+    assert sum(o['prefab'] == 'palace_reading_table' for o in furniture) == 2
+    assert sum(o['prefab'] == 'palace_cupboard' for o in furniture) == 1
+    footprints = set()
+    for o in furniture:
+        x, y = o['at']; w, h = lib.prefabs[o['prefab']]['rect'][2:]
+        for yy in range(y, y+h):
+            for xx in range(x, x+w):
+                assert (xx, yy) not in footprints
+                footprints.add((xx, yy))
+                assert source.grounded(0, xx, yy, 0)[1:] == (255 if yy == y+h-1 else 0, (0, 0, 0, 0))
+                assert source.cell(2, xx, yy)[1] == 0
+        for xx in range(x, x+w):
+            assert not source.transparent(2, source.cell(2, xx, y+h-1)[0] & 4095)
     for x, y in [(8, 17), (27, 13), (19, 7), (19, 35)]:
         assert source.grounded(0, x, y, 0)[1:] == (0, (0, 0, 0, 0))
     triggers = {(x, y, source.grounded(0, x, y, 0)[1])
                 for y in range(38) for x in range(38)
                 if 1 <= source.grounded(0, x, y, 0)[1] < 240}
     assert triggers == {(x, 37, 1) for x in range(17, 21)}
+
+
+def test_furniture_overlay_donor_and_overlap_guards():
+    import copy, json, sys, pytest
+    sys.path.insert(0, str(ROOT/'tools/ashfall_devkit/map_factory'))
+    import mapfab
+    spec = json.loads((ROOT/'docs/rift-redevelopment/archive-pass457.json').read_text())
+    good = mapfab.Builder(spec); good.build()
+    # Native floor is not replaced by donor room art. Only its blocking bit changes.
+    bare_spec = copy.deepcopy(spec)
+    bare_spec['sections'][0]['ops'] = [o for o in bare_spec['sections'][0]['ops'] if not o.get('solid_base')]
+    bare = mapfab.Builder(bare_spec); bare.build()
+    ga, ba = mapfab.scene_data(good), mapfab.scene_data(bare)
+    for op in spec['sections'][0]['ops']:
+        if not op.get('solid_base'): continue
+        x, y = op['at']; w, h = good.lib.prefabs[op['prefab']]['rect'][2:]
+        for yy in range(y, y+h):
+            for xx in range(x, x+w):
+                k = yy*good.m.W+xx
+                a = good.tables.mt[good.m.layers[0][k][0]&4095]
+                b = bare.tables.mt[bare.m.layers[0][k][0]&4095]
+                # Compare RGB pixels rather than local palette/tile indices.
+                import viewer
+                for e, f in zip(a,b):
+                    pa = viewer.tile_pixels(ga['art'],512+(e&1023),e)
+                    pb = viewer.tile_pixels(ba['art'],512+(f&1023),f)
+                    assert [ga['palette'][(e>>12)*16+i] for i in pa] == [ba['palette'][(f>>12)*16+i] for i in pb]
+    bad = copy.deepcopy(spec)
+    bad['sections'][0]['ops'].insert(-1, copy.deepcopy(next(o for o in bad['sections'][0]['ops'] if o.get('solid_base'))))
+    with pytest.raises(mapfab.FabError, match='overlaps'):
+        mapfab.Builder(bad).build()
+    bad = copy.deepcopy(spec)
+    next(o for o in bad['sections'][0]['ops'] if o.get('solid_base'))['palette_scale'] = [101, 50, 20]
+    with pytest.raises(mapfab.FabError, match='palette_scale'):
+        mapfab.Builder(bad).build()

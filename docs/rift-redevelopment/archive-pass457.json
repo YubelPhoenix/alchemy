@@ -78,168 +78,6 @@
         },
         {
           "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            5,
-            14
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            9,
-            14
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            5,
-            18
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            24,
-            9
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            28,
-            9
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            31,
-            14
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            23,
-            26
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            5,
-            23
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            9,
-            23
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            25,
-            19
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            29,
-            19
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            7,
-            14
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            11,
-            14
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            26,
-            9
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            30,
-            9
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            7,
-            23
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            27,
-            19
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
-          "prefab": "archive_shelves",
-          "at": [
-            25,
-            26
-          ],
-          "replace_upper": true
-        },
-        {
-          "op": "place",
           "prefab": "archive_cases",
           "at": [
             4,
@@ -375,6 +213,180 @@
           "at": [
             17,
             3
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "vault_bookcase",
+          "at": [
+            5,
+            12
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "vault_bookcase",
+          "at": [
+            9,
+            12
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "vault_bookcase",
+          "at": [
+            5,
+            16
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "vault_bookcase",
+          "at": [
+            9,
+            21
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "vault_bookcase",
+          "at": [
+            24,
+            7
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "vault_bookcase",
+          "at": [
+            28,
+            7
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "vault_bookcase",
+          "at": [
+            27,
+            17
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "vault_bookcase",
+          "at": [
+            23,
+            24
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_cupboard",
+          "at": [
+            30,
+            17
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            70,
+            48,
+            75
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "archive_cases",
+          "at": [
+            5,
+            23
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_cases",
+          "at": [
+            7,
+            23
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_cases",
+          "at": [
+            31,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_reading_table",
+          "at": [
+            12,
+            16
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            70,
+            48,
+            75
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_reading_table",
+          "at": [
+            23,
+            11
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            70,
+            48,
+            75
           ]
         },
         {

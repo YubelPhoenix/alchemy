@@ -1930,6 +1930,13 @@
       "original": "It's just a sales report.{page_break}It has lots of\\nnumbers in a line.\\nLooks boring.{end_wait}",
       "revised": "A sales report.\nThe same orders have been\ncarried over for weeks.{end_wait}",
       "reason": "Environmental evidence of trade delays visible from Xian; no culprit or unearned quest knowledge."
+    },
+    {
+      "id": "10652",
+      "context": "MsgXianInteriorsItsTheXianGourmetTheBest",
+      "original": "It's the Xian Gourmet,\\nthe best in the world!{page_break}It looks so appetizing,\\nit's hard to imagine\\nhow good it tastes.{end_wait}",
+      "revised": "The Xian Gourmet.\\nThe smell fills the room.{page_break}For a moment, the road\\nseems far away.{end_wait}",
+      "reason": "Fresh vanilla oven examination; a brief respite from the unsafe journey, retaining the native dish and adding no story knowledge or fact."
     }
   ],
   "additions": [

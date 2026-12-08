@@ -61,6 +61,11 @@ copy: quest_gen puzzles `growth_vine` (a sprout grows a vine over a face, cells 
 `frost_pillar` (a puddle freezes into a pillar, cells open) are written like Alpine Crossing's own events, restored on
 entry, and keyed to the quest's flag; `pillar_plate` (Move) as before.
 
+**Freestanding furniture:** `overlay` {prefab, at, layers:[2], solid_base:true} uses only transparent native object art,
+keeps the target floor, and blocks its bottom row. Rejects overlapping upper art, occupied/non-flat ground and off-section
+placement. Optional `palette_scale:[r,g,b]` (integer percentages 1–100) applies a localized, GBA-quantized colour variant
+only to composite furniture; the native donor's palette and pixels remain unchanged. No source triggers are imported.
+
 ## Integration plan (see `specs/demo_plan.json`)
 
 `owner`: explicit collaboration flag-range owner (`gpt` or `claude`) when integrating a quest.

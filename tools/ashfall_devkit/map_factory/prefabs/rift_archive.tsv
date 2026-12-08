@@ -7,3 +7,6 @@ prefab	seal	map_191	18	6	4	3	fragment		0	Venus seal
 prefab	books	map_005	4	3	3	2	fragment		0	Vale shelf
 prefab	archive_shelves	map_editor_gaolward	3	5	2	1	fragment		0	Native-compatible Gaol records shelves
 prefab	archive_cases	map_editor_gaolward	4	8	2	1	fragment		0	Wooden record cases
+prefab	vault_bookcase	map_018	4	4	3	3	furniture,archive		0	Vault full-height bookcase, transparent layer 2 only
+prefab	palace_cupboard	map_123	24	1	2	3	furniture,archive		0	Babi palace closed cabinet, transparent layer 2 only
+prefab	palace_reading_table	map_123	24	9	3	2	furniture,archive		0	Native plain wooden table, transparent layer 2 only

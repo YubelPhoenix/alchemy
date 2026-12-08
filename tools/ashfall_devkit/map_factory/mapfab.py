@@ -329,13 +329,13 @@ class Tables:
             self.shape_index.setdefault(r, i)
         self.primary = primary
 
-    def adopt(self, src, cell, li=0):
+    def adopt(self, src, cell, li=0, palette_scale=None):
         """Map a source cell into this map's tables. cell = (word, behavior, shape index or shape row); li is the
         layer it is drawn on (a composite renumbers tiles by the source layer's character base)."""
         p, b, z = cell
         row = tuple(src.d['mt'][p & 4095])
         if self.comp is not None:
-            row = self.comp.translate(src, li, row)
+            row = self.comp.translate(src, li, row, palette_scale)
         i = self.mt_index.get(row)
         if i is None:
             i = len(self.mt); need(i < 4095, 'metatile table full (4095)'); self.mt.append(row); self.mt_index[row] = i
@@ -855,20 +855,49 @@ class Builder:
 
     def op_overlay(self, sec, rect, i, op, rng):
         """Only some layers of a prefab (default the top one, 2) laid over what is there: props such as vines that
-        the source draws on an upper layer by themselves. Collision is left alone; cells the prefab leaves empty on
-        those layers keep what the map already has."""
+        the source draws on an upper layer by themselves. Collision is left alone unless solid_base is explicitly
+        requested for flat furniture; empty source cells keep what the map already has."""
         need(op['prefab'] in self.lib.prefabs, f'{sec["name"]} op {i}: unknown prefab {op["prefab"]}')
         src, cells = self.lib.prefab_cells(op['prefab']); x0, y0 = op['at']; layers = set(op.get('layers', [2]))
+        # Freestanding furniture uses its native transparent object art, never
+        # the donor's wall/floor or search trigger. Only the base is impassable.
+        solid_base = op.get('solid_base', False)
+        palette_scale = op.get('palette_scale')
+        if palette_scale is not None:
+            need(self.composite and solid_base and isinstance(palette_scale, list) and len(palette_scale) == 3
+                 and all(type(n) is int and 1 <= n <= 100 for n in palette_scale),
+                 'overlay palette_scale: composite furniture requires three channel percentages 1..100')
+            palette_scale = tuple(palette_scale)
+        w, h = self.lib.prefabs[op['prefab']]['rect'][2:]
+        if solid_base:
+            need(layers == {2} and not self.elev, 'overlay solid_base: flat top-layer furniture only')
+            for yy in range(y0, y0 + h):
+                for xx in range(x0, x0 + w):
+                    need(self.clip(rect, xx, yy), 'overlay solid_base: footprint outside section')
+                    k = yy * self.m.W + xx
+                    _, behavior, shape = self.m.layers[0][k]
+                    need(behavior == 0 and self.tables.shapes[shape] == (0, 0, 0, 0) and not self.m.solid[k],
+                         f'overlay solid_base: furniture overlaps occupied or non-flat ground at {xx},{yy}')
+                    need(self.m.layers[2][k][0] == self.fill[2][0],
+                         f'overlay solid_base: furniture overlaps upper art at {xx},{yy}')
+            need(all(any(dx == xx and dy == h - 1 and li == 2 and not src.transparent(li, c[0] & 4095)
+                         for dx, dy, li, c in cells) for xx in range(w)), 'overlay solid_base: empty base art')
         for dx, dy, li, c in cells:
             x, y = x0 + dx, y0 + dy
             if li not in layers or not self.m.inside(x, y) or src.transparent(li, c[0] & 4095):
                 continue
             if li == 1 and op.get('floor_only', True) and self.m.solid[y * self.m.W + x]:
                 continue        # a floor prop never covers a wall piece
-            cc = self.tables.adopt(src, c, li); k = y * self.m.W + x
+            if solid_base:
+                c = (c[0], 0, (0, 0, 0, 0))
+            cc = self.tables.adopt(src, c, li, palette_scale); k = y * self.m.W + x
             if li == 0:
                 _, b0, z0 = self.m.layers[0][k]; cc = (cc[0], b0, z0)
             self.m.layers[li][k] = cc
+        if solid_base:
+            for xx in range(x0, x0 + w):
+                self._collide(xx, y0 + h - 1, behavior=MB_WALL, solid=True)
+            self.m.placements.append(dict(section=sec['name'], op=i, prefab=op['prefab'], x=x0, y=y0, w=w, h=h, door=None))
 
     def op_cavern(self, sec, rect, i, op, rng):
         """A natural cave learned from native cave maps (cavern.py has the parameters)."""
