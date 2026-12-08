@@ -33,6 +33,13 @@ def test_exact_shelf_relocation():
             revised = b' if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||\n     GameFlag_Get(FLAG_GAOL_ARCHIVE_VEST)) return;\n if (!GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS)) {\n   FieldMessage_Show(GameFlag_Get(FLAG_GAOL_WARD_MARKS) ? MsgWeyardGaolLockerNumber : MsgWeyardGaolLockerBoth,1);\n   return;\n }\n if (!GameFlag_Get(FLAG_GAOL_WARD_MARKS)) {\n   FieldMessage_Show(MsgWeyardGaolLockerCode,1);\n   return;\n }'
             assert archive(original).count(old)==1
             assert archive(current)==archive(original).replace(old,revised)
+        elif f.endswith('/item_table.c'):
+            # Later approved Vigil Ring allocation is the only post-aisles
+            # item-table change. The archive reward row remains byte-exact.
+            later=subprocess.check_output(['git','show','c36001ed02:'+f],cwd=ROOT)
+            assert current==later
+            def vest(b): return b.split(b'// Warded Vest (0xfd)',1)[1].split(b'    // ',1)[0]
+            assert vest(later)==vest(original)
         else: assert current==original
 
 def test_archive_cross_aisles_and_approaches():

@@ -7,9 +7,9 @@ class Pass330(unittest.TestCase):
   code=section('babi_lighthouse.c','static void BabiLighthouse_RecordDoorWitness(s32 message) {','/// Finds the pushed actor')
   run_c('''#include <assert.h>
 typedef int s32;
-enum{FLAG_WEYARD_TRUTH_DOOR_WITNESS,FLAG_BABI_LIGHTHOUSE_DOOR_OPEN,FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN,MsgWeyardTruthDoorWitness,MsgWeyardTruthDoorWitnessMind,MsgWeyardTruthDoorNeedWitness,MsgFieldFlippedSwitch,MsgBabiTruthDoorOpenThoseSeeing,ACTOR_WITNESS,SE_SWITCH};
+enum{FLAG_WEYARD_TRUTH_DOOR_WITNESS,FLAG_BABI_LIGHTHOUSE_DOOR_OPEN,FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN,FLAG_BABI_LIGHTHOUSE_ASKED_TO_FOLLOW,MsgWeyardTruthDoorWitness,MsgWeyardTruthDoorWitnessMind,MsgWeyardTruthDoorNeedWitness,MsgFieldFlippedSwitch,MsgBabiTruthDoorOpenThoseSeeing,ACTOR_WITNESS,SE_SWITCH,ACTOR_FARAN,MsgBabiLighthouseIfYouCanOpenThisDoor,MsgWeyardBabiFaranRevealHint,MsgWeyardBabiFaranWitnessHint};
 struct FieldWork { int revealActive; }; static struct FieldWork work,*gFieldWork=&work;
-static int f[3],started,ended,opened,msg,copy,shown;
+static int f[4],started,ended,opened,msg,copy,shown;
 static int GameFlag_Get(int v){return f[v];}static void GameFlag_Set(int v){f[v]=1;}
 static void Event_Start(void){started++;}static void Event_End(void){ended++;}
 static void Event_SetMessageId(int m){msg=m;}
@@ -25,6 +25,11 @@ int main(void){for(int witness=0;witness<2;witness++)for(int legacy=0;legacy<2;l
  BabiLighthouse_InspectTruthDoorSwitch();assert(started==ended);assert(opened==(reveal&&!open&&(witness||legacy)));assert(copy==2*opened);
  if(reveal&&!open&&!witness&&!legacy)assert(msg==MsgWeyardTruthDoorNeedWitness);
  if(!reveal)assert(msg==MsgBabiTruthDoorOpenThoseSeeing);
+ }
+ for(int asked=0;asked<2;asked++)for(int witness=0;witness<2;witness++){
+ f[FLAG_BABI_LIGHTHOUSE_ASKED_TO_FOLLOW]=asked;f[FLAG_WEYARD_TRUTH_DOOR_WITNESS]=witness;
+ BabiLighthouse_FaranBeforeDoor();assert(msg==(!asked?MsgBabiLighthouseIfYouCanOpenThisDoor:witness?MsgWeyardBabiFaranRevealHint:MsgWeyardBabiFaranWitnessHint));
+ assert(f[FLAG_WEYARD_TRUTH_DOOR_WITNESS]==witness&&started==ended);
  }
  f[0]=0;BabiLighthouse_DoorWitnessTalk();assert(f[0]&&msg==MsgWeyardTruthDoorWitness);
  f[0]=0;BabiLighthouse_DoorWitnessMind();assert(f[0]&&msg==MsgWeyardTruthDoorWitnessMind);assert(started==ended);return 0;}
