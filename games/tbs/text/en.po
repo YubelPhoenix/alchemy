@@ -29266,7 +29266,7 @@ msgstr "I was here buying lumber\nwhen the curse struck.{page_break}The moment t
 
 msgctxt "MsgKolimaInteriorsTheVillageWasReallyBoomingWith"
 msgid "05819"
-msgstr "Everyone made good\nmoney when the\npalace work started.{page_break}Then Tret cursed us.\nWhat was any of it worth?{end_wait}"
+msgstr "The palace wages fed us.\nNow the work is gone.{page_break}Some families have\nonly winter stores left.\nWhat will we tell them?{end_wait}"
 
 msgctxt "MsgKolimaInteriorsRemainingAQuietVillageMeansRemaining"
 msgid "05820"

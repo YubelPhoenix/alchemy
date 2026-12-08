@@ -1,0 +1,14 @@
+{
+  "name": "Pass459 Parish imported TLA west court and stone well",
+  "note": "Diagnostic upper terrace start; native camera, movement and return to existing court. The well replaces an already blocked barrel/log pair.",
+  "start": {"mode":"diagnostic","scene":"SceneId_ForsakenParish","entrance":2,"xz":[120,184],"flags":["0x96f","0x89f","0x8e2","0x845"]},
+  "steps": [
+    {"wait":2},
+    {"expect":{"scene":"SceneId_ForsakenParish","near":[120,184,4]}},
+    {"shot":"tla-well-and-terrace"},
+    {"walk_to":[152,184],"tol":6,"budget":30},
+    {"shot":"west-court-walk"},
+    {"walk_to":[120,184],"tol":6,"budget":30},
+    {"expect":{"scene":"SceneId_ForsakenParish","near":[120,184,6]}}
+  ]
+}

@@ -606,5 +606,5 @@
     "dedicated_native_music",
     "author_approval"
   ],
-  "review_status": "pending; use Dunforge when ready; no map acceptance inferred"
+  "review_status": "pending; use Dunforge when ready; no map acceptance inferred; each map review must document relevant TBS/TLA asset cross-reference per tracker policy"
 }

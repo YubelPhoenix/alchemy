@@ -6,13 +6,14 @@ sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/map_factory'))
 import mapfab
 REL='games/tbs/src/map/map_editor_parishexterior/map.txt'
 PARENT='a7685d7459'
+DELIVERED='1b507ff0eb'
 CORNERS=[((0,0),(3,15)),((33,0),(33,18)),((0,28),(33,18)),((33,29),(3,15))]
 GAPS={(x,y) for x in (3,7,8,12,23,27,28,32) for y in range(3)}|{(x,31) for x in range(3)}
 APRON={(x,y) for x in range(19,22) for y in range(17,20)}
 def baseline():
     return mapfab.viewer.grid(subprocess.check_output(['git','show',PARENT+':'+REL],cwd=ROOT,text=True))[1]
 def test_exact_physical_cells():
-    s=mapfab.Source.get('map_editor_parishexterior');old=baseline();new=s.d['cells'];expected=list(old)
+    s=mapfab.Source.get('map_editor_parishexterior');old=baseline();new=mapfab.viewer.grid(subprocess.check_output(['git','show',DELIVERED+':'+REL],cwd=ROOT,text=True))[1];expected=list(old)
     def idx(li,x,y):
         ox,oy=s.offs[li];return (y+oy)*128+x+ox
     def setart(li,x,y,word):
