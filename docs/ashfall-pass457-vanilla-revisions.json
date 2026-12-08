@@ -2175,6 +2175,13 @@
       "original": "He's making\\nhot bean curd.{page_break}Tastes good with rice...{end_wait}",
       "revised": "Hot bean curd.\nA little rice makes it\ngo further.{end_wait}",
       "reason": "Xian kitchen detail: retain bean curd and rice, convey ordinary thrift without inventing a new event."
+    },
+    {
+      "id": "10654",
+      "context": "MsgXianInteriorsIsaacAndHisFriendsAreShocked",
+      "original": "{actor_name:1} and his friends\\nare shocked!{page_break}They've never seen\\ningredients like that!{end_wait}",
+      "revised": "{actor_name:1} and his friends\nstare at the ingredients.{page_break}They have never seen\nfood prepared this way.{end_wait}",
+      "reason": "Xian kitchen: preserve unfamiliar ingredients and party reaction without comic exaggeration."
     }
   ],
   "additions": [
@@ -3566,6 +3573,24 @@
       "context": "MsgVeilrestWaterHandoverDecline",
       "text": "Of course. Take it to\nthe cook yourself.\nShe is waiting for it.{end_wait}",
       "reason": "Optional earned water handover through the existing relief attendant."
+    },
+    {
+      "id": "12955",
+      "context": "MsgWeyardAltinTravelAllowance",
+      "text": "I can spare 100 coins\nfor your journey.\nWill you take them?{end_now}",
+      "reason": "One-time, optional travel allowance at earned Altin relief docket filing; refusal reserves funds for relief."
+    },
+    {
+      "id": "12956",
+      "context": "MsgWeyardAltinTravelAllowanceAccept",
+      "text": "Use what you can take\nfor your journey.\nThe supplies stay in Altin.{end_wait}",
+      "reason": "One-time, optional travel allowance at earned Altin relief docket filing; refusal reserves funds for relief."
+    },
+    {
+      "id": "12957",
+      "context": "MsgWeyardAltinTravelAllowanceLeave",
+      "text": "Then I will leave it\nwith the relief fund.{end_wait}",
+      "reason": "One-time, optional travel allowance at earned Altin relief docket filing; refusal reserves funds for relief."
     }
   ],
   "item_slot_allocations": [

@@ -77,4 +77,6 @@
 	.set import.Scene_PlayQueuedMusic, 1
 	.set import.Shop_Run, 1
 	.set import.Sound_PlaySong, 1
+	.set import.Party_AdjustCoins, 1
+	.set import.MessageArgument_Push, 1
 	.include "games/tbs/src/system/overlay.inc"

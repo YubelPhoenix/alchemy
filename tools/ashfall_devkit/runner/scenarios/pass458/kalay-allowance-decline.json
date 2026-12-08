@@ -1,0 +1,230 @@
+{
+  "name": "Pass458 Kalay travel allowance decline and save/repeat",
+  "note": "Seeded earned Altin victory, not natural arrival; no optional account flags.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 9,
+    "xz": [
+      199,
+      257
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xb7e"
+    ],
+    "clear": [
+      "0x950",
+      "0xb7f",
+      "0xb76",
+      "0xb77",
+      "0xa38"
+    ],
+    "shortcut_l": "0x88d",
+    "coins": 500
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "actor_xz": {
+          "18": [
+            199,
+            233
+          ]
+        },
+        "flags": {
+          "0xb7e": 1,
+          "0xb7f": 0,
+          "0xb76": 0,
+          "0xb77": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 18
+      }
+    },
+    {
+      "shot": "docket-filing"
+    },
+    {
+      "expect": {
+        "coins": 500,
+        "flags": {
+          "0xb7e": 1,
+          "0xb7f": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8
+    },
+    {
+      "shot": "advance-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8
+    },
+    {
+      "shot": "advance-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8
+    },
+    {
+      "shot": "advance-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8
+    },
+    {
+      "shot": "advance-4"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8
+    },
+    {
+      "shot": "advance-5"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.2
+    },
+    {
+      "shot": "allowance-choice"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "coins": 500,
+        "flags": {
+          "0xb7f": 0
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.2
+    },
+    {
+      "shot": "allowance-outcome"
+    },
+    {
+      "expect": {
+        "coins": 500,
+        "flags": {
+          "0xb7f": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 25,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "coins": 500,
+        "flags": {
+          "0xb7e": 1,
+          "0xb7f": 1,
+          "0xb76": 0,
+          "0xb77": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb7e",
+          "0xb7f"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "coins": 500,
+        "flags": {
+          "0xb7e": 1,
+          "0xb7f": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 18
+      }
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 25,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "coins": 500,
+        "flags": {
+          "0xb7e": 1,
+          "0xb7f": 1
+        }
+      }
+    },
+    {
+      "shot": "repeat-no-payment"
+    }
+  ]
+}

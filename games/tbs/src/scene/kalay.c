@@ -1212,6 +1212,37 @@ static void Kalay_AjaAccount(void) {
   Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
 }
 
+// The docket closes either way. The allowance comes from the merchant,
+// not from the relief cargo already left with the miners. No new save flag.
+static void Kalay_OfferReliefTravelAllowance(void) {
+  s32 before, received;
+  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) ||
+      GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) return;
+  // Legacy saves that first file after Colosso do not reopen the travel offer.
+  if (GameFlag_Get(FLAG_COLOSSO_OVER)) {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+    return;
+  }
+  Event_SetMessageId(MsgWeyardAltinTravelAllowance);
+  FieldMessage_ShowAtActor(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    before = gSaveBlock.coins;
+    // No yield between recording the filing and changing the wallet.
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+    Party_AdjustCoins(100);
+    received = gSaveBlock.coins - before;
+    if (received > 0) {
+      MessageArgument_Push(received, MESSAGE_ARGUMENT_NUMBER);
+      FieldMessage_Show(MsgGotCoins, 1);
+    }
+    Event_SetMessageId(MsgWeyardAltinTravelAllowanceAccept);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+    Event_SetMessageId(MsgWeyardAltinTravelAllowanceLeave);
+  }
+  Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+}
+
 static void Kalay_TalkAboutAjaRecords(void) {
   Event_Start();
   // Independent of the optional signed account and the Bilibin warning.
@@ -1225,7 +1256,7 @@ static void Kalay_TalkAboutAjaRecords(void) {
     }
     Event_SetMessageId(MsgWeyardAltinSupplyKalayReply);
     Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
-    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+    Kalay_OfferReliefTravelAllowance();
   }
   if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
     Event_SetMessageId(MsgKalayHammetBusinessSkill);

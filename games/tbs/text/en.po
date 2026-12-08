@@ -59834,11 +59834,7 @@ msgstr "They're steamed dumplings.{page_break}A hot meal feels like\na luxury on
 
 msgctxt "MsgXianInteriorsIsaacAndHisFriendsAreShocked"
 msgid "10654"
-msgstr ""
-"{actor_name:1} and his friends\n"
-"are shocked!{page_break}"
-"They've never seen\n"
-"ingredients like that!{end_wait}"
+msgstr "{actor_name:1} and his friends\nstare at the ingredients.{page_break}They have never seen\nfood prepared this way.{end_wait}"
 
 msgctxt "MsgXianInteriorsHesMakingHotBeanCurdTastes"
 msgid "10655"
@@ -70682,3 +70678,15 @@ msgstr "I will see it to the cook.\nThe host can prepare\nyour beds now.{end_wai
 msgctxt "MsgVeilrestWaterHandoverDecline"
 msgid "12954"
 msgstr "Of course. Take it to\nthe cook yourself.\nShe is waiting for it.{end_wait}"
+
+msgctxt "MsgWeyardAltinTravelAllowance"
+msgid "12955"
+msgstr "I can spare 100 coins\nfor your journey.\nWill you take them?{end_now}"
+
+msgctxt "MsgWeyardAltinTravelAllowanceAccept"
+msgid "12956"
+msgstr "Use what you can take\nfor your journey.\nThe supplies stay in Altin.{end_wait}"
+
+msgctxt "MsgWeyardAltinTravelAllowanceLeave"
+msgid "12957"
+msgstr "Then I will leave it\nwith the relief fund.{end_wait}"
