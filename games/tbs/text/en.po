@@ -47205,9 +47205,7 @@ msgstr ""
 
 msgctxt "MsgTolbiMamaWhyListen"
 msgid "08694"
-msgstr ""
-"Mama, why did you\n"
-"listen to my brother?{end_wait}"
+msgstr "Mama, why believe him?\nWe need the money\nfor our rent.{end_wait}"
 
 msgctxt "MsgTolbiWeCantSellAnythingOnceThe"
 msgid "08695"
@@ -70651,3 +70649,15 @@ msgstr "Three nights...{page_break}I'll tell the others.\nWe still don't know\nw
 msgctxt "MsgVeylanQuayNoticeRepeat"
 msgid "12940"
 msgstr "The lamp stays lit.\nAt least we know when\nthe boat left.{end_wait}"
+
+msgctxt "MsgWeyardLaliveroEarlyGrain"
+msgid "12941"
+msgstr "Sheba is not the only\nthing they took from us.\nThe soldiers took grain.{end_wait}"
+
+msgctxt "MsgWeyardLaliveroEarlyGrainChoice"
+msgid "12942"
+msgstr "Hear his account before\nwe go to the ruins?{end_now}"
+
+msgctxt "MsgWeyardLaliveroEarlyGrainLater"
+msgid "12943"
+msgstr "Go to the ruins, then.\nI will still be here\nwhen you return.{end_wait}"

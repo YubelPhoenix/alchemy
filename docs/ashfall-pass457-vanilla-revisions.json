@@ -2091,6 +2091,13 @@
       "original": "O, Master of the Sea,\\nprotect this ship...{end_wait}",
       "revised": "O, Master of the Sea,\nbring this ship and all\naboard safely home.{end_wait}",
       "reason": "The Karagol prayer emphasizes the people waiting for a safe return; original invocation and prayer preserved."
+    },
+    {
+      "id": "08694",
+      "context": "message",
+      "original": "Mama, why did you\\nlisten to my brother?{end_wait}",
+      "revised": "Mama, why believe him?\nWe need the money\nfor our rent.{end_wait}",
+      "reason": "Preserve the child’s reproach and connect the existing family gambling dispute to the rent explicitly established in the adjacent dialogue."
     }
   ],
   "additions": [
@@ -3398,6 +3405,24 @@
       "context": "MsgVeylanQuayNoticeRepeat",
       "text": "The lamp stays lit.\nAt least we know when\nthe boat left.{end_wait}",
       "reason": "Household follow-up after either delivery route."
+    },
+    {
+      "id": "12941",
+      "context": "MsgWeyardLaliveroEarlyGrain",
+      "text": "Sheba is not the only\nthing they took from us.\nThe soldiers took grain.{end_wait}",
+      "reason": "Early independent testimony opportunity; resident reports only what he saw."
+    },
+    {
+      "id": "12942",
+      "context": "MsgWeyardLaliveroEarlyGrainChoice",
+      "text": "Hear his account before\nwe go to the ruins?{end_now}",
+      "reason": "Optional early testimony without gating the pursuit."
+    },
+    {
+      "id": "12943",
+      "context": "MsgWeyardLaliveroEarlyGrainLater",
+      "text": "Go to the ruins, then.\nI will still be here\nwhen you return.{end_wait}",
+      "reason": "Decline retains normal post-Venus investigation."
     }
   ],
   "item_slot_allocations": [

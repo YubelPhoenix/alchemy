@@ -249,6 +249,33 @@ static void Lalivero_OrderSay(s32 actor, s32 msg) {
   Event_ShowMessageAndWait(actor, 0);
 }
 
+// A witness can speak before Venus, but the written order and local
+// revocation remain a post-lighthouse investigation. Never gate Sheba's pursuit.
+static void Lalivero_ResidentBeforeVenus(void) {
+  Event_Start();
+  Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgLaliveroThisAllHappenedBecauseTolbiTook);
+  if (GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) &&
+      GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN) &&
+      GameFlag_Get(FLAG_WEYARD_AJA_EXECUTION_WITNESSED) &&
+      !GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_REVOKED)) {
+    if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_WITNESS)) {
+      Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroOrderWitnessRepeat);
+    } else {
+      Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroEarlyGrain);
+      Event_SetMessageId(MsgWeyardLaliveroEarlyGrainChoice);
+      FieldMessage_ShowAtActor(ACTOR_PARTY_LEADER, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        Lalivero_OrderSay(ACTOR_PARTY_LEADER, MsgWeyardLaliveroOrderAskIndependent);
+        Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroOrderWitness);
+        GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_WITNESS);
+      } else {
+        Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroEarlyGrainLater);
+      }
+    }
+  }
+  Event_End();
+}
+
 static void Lalivero_WestSoldierAfterVenus(void) {
   Event_Start();
   Event_SetMessageId(MsgLaliveroHaHaIThoughtTheyHad);
@@ -272,6 +299,8 @@ static void Lalivero_WestSoldierAfterVenus(void) {
     } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_COPY)) {
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderFindWitness);
     } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_WITNESS)) {
+      // Early testimony does not imply the soldiers have received a request.
+      GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_REQUEST);
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderNeedCopy);
     } else {
       // Babi's warning at Suhalla has a concrete local consequence, but
@@ -2045,7 +2074,7 @@ struct Trigger gLaliveroTriggers[] = {
     { TRIGGER_TALK, ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheyWereTerribleWeWereNo) },
     { TRIGGER_TALK, ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, EVENT(Lalivero_TalkToVillagerTheyTookSheba) },
     { TRIGGER_TALK, ACTOR_WOMAN_OUR_ONLY_HOPE, CONDITION_ALWAYS, MSGNO(MsgLaliveroActorIsOurOnlyHopeIf) },
-    { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, MSGNO(MsgLaliveroThisAllHappenedBecauseTolbiTook) },
+    { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, EVENT(Lalivero_ResidentBeforeVenus) },
     { TRIGGER_TALK, ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, MSGNO(MsgLaliveroFaranFollowedActorImSureHell) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheRumblingAtTheRuinsMust) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroThereWasAnEarthquakeAtThe) },
