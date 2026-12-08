@@ -15,7 +15,15 @@ def test_map_registry_append_only():
     # Other Pass457 visual drafts may already change other rows. Preserve this
     # map's ID and both original interior rows, rather than asserting against
     # unrelated artwork updates.
-    assert len(old)==247 and len(cur)==251
+    # Three later registered maps follow the original Veylan additions:
+    # Convergence Nexus, Fractured Worlds, and Forsaken Archive. Keep the
+    # exact appended rows checked, rather than accepting arbitrary growth.
+    assert len(old)==247 and len(cur)==254
+    assert cur[251:254]==[
+        [925,698,910,911,912,913],
+        [926,927,928,929,930,931],
+        [932,933,934,935,936,937],
+    ]
     assert cur[247]==[920,876,816,817,818,819]
     assert [row[0] for row in cur[248:251]]==[921,922,923]
     assert cur[244][0]==old[244][0] and cur[245:247]==old[245:]
