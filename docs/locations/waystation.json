@@ -114,6 +114,18 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "Ashfall-Pass457-Waystation-Polish-Candidate.zip native/polish-*/report.json; exact ROM 181a56d28652aeb4d431b445cd724756d9598d9284768b178611bc97be52d981. First wood attempt failed due existing Nut; clean inventory diagnostic retry passed. No natural acceptance."
+    },
+    {
+      "test": "Pass459 connected doors, world entry and wood route initial inventory assertion",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "1170"
+    },
+    {
+      "test": "Pass459 connected 95-step doors, world re-entry, wood delivery, +1 Nut, repeat, Save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "1171"
     }
   ],
   "visual_findings": [
