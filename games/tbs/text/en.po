@@ -50397,9 +50397,7 @@ msgstr "You brought us here!\nOur families are waiting.\nYou owe us a way home.{
 
 msgctxt "message"
 msgid "09200"
-msgstr ""
-"Must you really resort\n"
-"to violence?{end_wait}"
+msgstr "They only want passage.\nMust there be violence\nas well?{end_wait}"
 
 msgctxt "message"
 msgid "09201"

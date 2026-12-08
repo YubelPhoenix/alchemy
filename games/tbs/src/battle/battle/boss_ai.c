@@ -592,8 +592,7 @@ STATIC_ASSERT((MYSTERY_ENRAGED & (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS |
                                   MYSTERY_BITS)) == 0);
 
 /// Count down tactical-move cooldowns once per round, not once per re-pick.
-static void BossAI_MysteryBeginRound(void) {
-  struct Unit *unit = BossAI_FindRow(ENEMY_ROW_MYSTERY_LEADER);
+static void BossAI_MysteryTickCooldowns(struct Unit *unit) {
   u32 memory;
   u32 glepnirWait;
   u32 vortexWait;
@@ -610,6 +609,12 @@ static void BossAI_MysteryBeginRound(void) {
   memory |= (glepnirWait << MYSTERY_GLEPNIR_WAIT_SHIFT) |
             (vortexWait << MYSTERY_VORTEX_WAIT_SHIFT);
   unit->aiActionIndex = memory;
+}
+
+static void BossAI_MysteryBeginRound(void) {
+  BossAI_MysteryTickCooldowns(BossAI_FindRow(ENEMY_ROW_MYSTERY_LEADER));
+  // The paired commander has her own cooldowns; never alias her to the solo duel.
+  BossAI_MysteryTickCooldowns(BossAI_FindRow(ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST));
 }
 
 /// Only a move that actually executes starts its cooldown.
@@ -716,6 +721,28 @@ static s32 BossAI_MysteryChooseSlot(struct Unit *unit,s32 slot,s32 firstPick) {
  if (roll<225) return MYSTERY_RANSNETZ;
  if (roll<245) return MYSTERY_EX_GOTTERKANONE;
  return MYSTERY_RANSNETZ;
+}
+
+/// The Rift commander supports Heart by dismantling group buffs while Heart
+/// is still standing. Rejected actions and unavailable utility fall back to
+/// an existing uncosted attack. The solo awakening and rescue never run here.
+static s32 BossAI_RiftCommanderChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
+  struct BossPartyView view;
+  struct Unit *heart;
+  u32 memory = unit->aiActionIndex;
+  s32 vortexReady = ((memory >> MYSTERY_VORTEX_WAIT_SHIFT) & 3) == 0;
+  s32 glepnirReady = ((memory >> MYSTERY_GLEPNIR_WAIT_SHIFT) & 3) == 0;
+  if (!firstPick)
+    return MYSTERY_RANSNETZ;
+  BossAI_ViewParty(&view);
+  heart = BossAI_FindRow(165);
+  if (heart != 0 && heart->hp > 0 && view.buffed >= 2 && vortexReady)
+    return MYSTERY_P_VORTEX;
+  if (slot == MYSTERY_P_VORTEX && (!view.buffed || !vortexReady))
+    return MYSTERY_RANSNETZ;
+  if (slot == MYSTERY_GLEPNIR && (view.pp < 16 || !glepnirReady))
+    return MYSTERY_RANSNETZ;
+  return slot;
 }
 
 /// The Wraith fights the full party alone. Slots match enemy row 166.
@@ -908,7 +935,7 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
     BossAI_AshNoteTurn(unit, request);
   else if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART || unit->id == ENEMY_ID_FIRST + 165))
     BossAI_HeartNoteTurn(unit, request);
-  else if (IS_MYSTERY_SOLO_ID(unit->id))
+  else if (IS_MYSTERY_SOLO_ID(unit->id) || unit->id == ENEMY_RIFT_MYSTERY_LEADER)
     BossAI_MysteryNoteTurn(unit, request);
   else if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH)
     BossAI_WraithNoteTurn(unit, request);
@@ -944,6 +971,8 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_AshChooseSlot(unit, slot, firstPick);
   if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART || unit->id == ENEMY_ID_FIRST + 165))
     return BossAI_HeartChooseSlot(unit, slot, firstPick);
+  if (unit->id == ENEMY_RIFT_MYSTERY_LEADER)
+    return BossAI_RiftCommanderChooseSlot(unit, slot, firstPick);
   if (IS_MYSTERY_SOLO_ID(unit->id))
     return BossAI_MysteryChooseSlot(unit, slot, firstPick);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH)
@@ -1036,6 +1065,9 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
       return BossAI_AimAtPp(unitIds, count, 0);
     return BossAI_AshChooseTarget(user, targetPositions, count);
   }
+  if (user->id == ENEMY_RIFT_MYSTERY_LEADER && userId > ALLY_MAX &&
+      action->effect == ABILITY_EFFECT_DRAIN_PP)
+    return BossAI_AimAtPp(unitIds, count, 0);
   if (IS_MYSTERY_SOLO_ID(user->id) &&
       userId > ALLY_MAX) {
     if (action->effect == ABILITY_EFFECT_DRAIN_PP ||

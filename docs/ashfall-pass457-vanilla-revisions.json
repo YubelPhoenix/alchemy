@@ -2063,6 +2063,13 @@
       "original": "I bet you are! Suhalla\\nis a small village...\\nOurs is the only shop!{page_break}We don't have anything\\ngreat, but feel free to\\nlook around.{end_wait}",
       "revised": "Suhalla is a small village.\nThis is our only shop.\nWe have little left.{page_break}But look around.\nWe keep what we can\nfor those who pass.{end_wait}",
       "reason": "Preserve the shop invitation and sole shop while emphasizing scarcity in Suhalla."
+    },
+    {
+      "id": "09200",
+      "context": "message",
+      "original": "Must you really resort\\nto violence?{end_wait}",
+      "revised": "They only want passage.\nMust there be violence\nas well?{end_wait}",
+      "reason": "Preserve objection to violence during the stranded passengers dispute; emphasize their practical need for passage."
     }
   ],
   "additions": [
