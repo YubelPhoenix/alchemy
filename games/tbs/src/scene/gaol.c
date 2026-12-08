@@ -833,9 +833,11 @@ static const struct SceneEntrance MournhollowHomeEntrances[]={{1,CONDITION_ALWAY
 static const u32 MournhollowHomeExits[]={SCENE_EXITS(MournhollowHome),SCENE_EXIT(1,Mournhollow,4),SCENE_EXITS_END};
 static const struct Trigger MournhollowHomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowHome)},{TRIGGERS_END}};
 static void ReadMournhollowProvisioner(void) { Read(FLAG_MOURNHOLLOW_PROVISIONER_READ,MsgWeyardMournhollowProvisioner); }
+/* Environmental inspection only; the manifest still supplies the sole provisioner clue. */
+static void MournhollowStockPile(void) { Event_Start(); FieldMessage_Show(MsgWeyardMournhollowStockPile,1); Event_End(); }
 static const struct SceneEntrance MournhollowProvisionerEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowProvisionerExits[]={SCENE_EXITS(MournhollowProvisioner),SCENE_EXIT(1,Mournhollow,5),SCENE_EXITS_END};
-static const struct Trigger MournhollowProvisionerTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowProvisioner)},{TRIGGERS_END}};
+static const struct Trigger MournhollowProvisionerTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowProvisioner)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowStockPile)},{TRIGGERS_END}};
 /* A furnished abandoned residence, not a fifth investigation clue. */
 static void MournhollowEastHomeTable(void) {
  Event_Start();

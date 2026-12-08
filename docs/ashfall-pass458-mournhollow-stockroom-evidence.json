@@ -1,0 +1,60 @@
+{
+  "prior_records": 1100,
+  "summary": {
+    "total": 1104,
+    "included_report_bytes": 850,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 802,
+      "failed": 275,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1101,
+      "sha256": "bdea7fc52b3348626b9c90c859800c8dc06f96ecc091b08a01cf1b01061b0d0c",
+      "scenario": "Pass458 Mournhollow stockroom inspection, annex traversal, reload and exit",
+      "historical_status": "failed",
+      "rom_sha256": "8193927a6bcc88a073a1f15cfe7a5bb8f03225a6cd3e1b334dd2e86e7b89a330",
+      "elf_sha256": "efa0f4ba808c3e5b19f5147e11b9fa180214679d0385a9aa6b07b6aa0ac3f33d",
+      "path": "pass458-evidence/mournhollow-provisioner/annex/report.json",
+      "error": "expect: leader facing 53248 != 49152",
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1102,
+      "sha256": "697354d7dce8871f3e1a65a582e93129e1410c2eba831a5b634c125b06b1a1ad",
+      "scenario": "Pass458 Mournhollow stockroom inspection, annex traversal, reload and exit",
+      "historical_status": "failed",
+      "rom_sha256": "8193927a6bcc88a073a1f15cfe7a5bb8f03225a6cd3e1b334dd2e86e7b89a330",
+      "elf_sha256": "efa0f4ba808c3e5b19f5147e11b9fa180214679d0385a9aa6b07b6aa0ac3f33d",
+      "path": "pass458-evidence/mournhollow-provisioner/annex-retry/report.json",
+      "error": "expect: leader facing 57344 != 49152",
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1103,
+      "sha256": "8bdbd1780025f6090e12262fe908a17477416eee5d776a2fdb4c7c223bb25ec2",
+      "scenario": "Pass458 Mournhollow stockroom inspection, annex traversal, reload and exit",
+      "historical_status": "passed",
+      "rom_sha256": "8193927a6bcc88a073a1f15cfe7a5bb8f03225a6cd3e1b334dd2e86e7b89a330",
+      "elf_sha256": "efa0f4ba808c3e5b19f5147e11b9fa180214679d0385a9aa6b07b6aa0ac3f33d",
+      "path": "pass458-evidence/mournhollow-provisioner/annex-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1104,
+      "sha256": "3ac3f0fc5ce6c63b187a8690998e328abe99e1f80198e117fb464bd48ac3e0c7",
+      "scenario": "mournhollow-full-investigation-path-retry",
+      "historical_status": "passed",
+      "rom_sha256": "8193927a6bcc88a073a1f15cfe7a5bb8f03225a6cd3e1b334dd2e86e7b89a330",
+      "elf_sha256": "efa0f4ba808c3e5b19f5147e11b9fa180214679d0385a9aa6b07b6aa0ac3f33d",
+      "path": "pass458-evidence/mournhollow-provisioner/full-investigation/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    }
+  ]
+}

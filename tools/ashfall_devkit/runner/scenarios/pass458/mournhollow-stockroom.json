@@ -1,0 +1,291 @@
+{
+  "name": "Pass458 Mournhollow stockroom inspection, annex traversal, reload and exit",
+  "note": "Diagnostic fixture; no clue flag is granted by the environmental stock inspection.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MournhollowProvisioner",
+    "entrance": 1,
+    "xz": [
+      152,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowProvisioner",
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        248,
+        216
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        248,
+        168
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        296,
+        168
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "shot": "stockroom-approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "near": [
+          296,
+          168,
+          12
+        ]
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "stock-inspection"
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 10
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        328,
+        168
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        328,
+        120
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        360,
+        120
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        360,
+        168
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "shot": "annex-east"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xadd",
+          "0xade",
+          "0xadf",
+          "0xae0",
+          "0xae1",
+          "0xae2",
+          "0xae3"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_MournhollowProvisioner",
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "near": [
+          360,
+          168,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "annex-after-continue"
+    },
+    {
+      "walk_to": [
+        328,
+        168
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        248,
+        168
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        248,
+        216
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "walk_to": [
+        152,
+        248
+      ],
+      "tol": 5,
+      "budget": 55,
+      "expect_scene": "SceneId_MournhollowProvisioner"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Mournhollow"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          408,
+          120,
+          16
+        ],
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "provisioner-return"
+    }
+  ]
+}

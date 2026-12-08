@@ -39123,12 +39123,7 @@ msgstr ""
 
 msgctxt "MsgVaultLatelyMyHusbandsBeenGoingOn"
 msgid "07379"
-msgstr ""
-"Lately, my husband's been\n"
-"going on and on about\n"
-"Colosso.{page_break}"
-"I wonder if he might\n"
-"take me this year...{end_wait}"
+msgstr "My husband keeps\nspeaking of Colosso.{page_break}I worry about the road.\nWill he take me this year?{end_wait}"
 
 msgctxt "MsgVaultIsaacYouveComeBackVault"
 msgid "07380"
@@ -70690,3 +70685,7 @@ msgstr "Use what you can take\nfor your journey.\nThe supplies stay in Altin.{en
 msgctxt "MsgWeyardAltinTravelAllowanceLeave"
 msgid "12957"
 msgstr "Then I will leave it\nwith the relief fund.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowStockPile"
+msgid "12958"
+msgstr "The packing crates\nare still here.\nThe labels have faded.{end_wait}"

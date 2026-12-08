@@ -2182,6 +2182,13 @@
       "original": "{actor_name:1} and his friends\\nare shocked!{page_break}They've never seen\\ningredients like that!{end_wait}",
       "revised": "{actor_name:1} and his friends\nstare at the ingredients.{page_break}They have never seen\nfood prepared this way.{end_wait}",
       "reason": "Xian kitchen: preserve unfamiliar ingredients and party reaction without comic exaggeration."
+    },
+    {
+      "id": "07379",
+      "context": "MsgVaultLatelyMyHusbandsBeenGoingOn",
+      "original": "Lately, my husband's been\\ngoing on and on about\\nColosso.{page_break}I wonder if he might\\ntake me this year...{end_wait}",
+      "revised": "My husband keeps\nspeaking of Colosso.{page_break}I worry about the road.\nWill he take me this year?{end_wait}",
+      "reason": "Retain the resident’s wish to attend Colosso while acknowledging travel apprehension."
     }
   ],
   "additions": [
