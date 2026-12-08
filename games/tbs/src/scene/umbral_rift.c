@@ -662,6 +662,12 @@ static void UmbralRift_TalkToMystery(void) {
   // Either actor can initiate the audience. Address the actual party position.
   Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 0);
+  // Eventforge: establishing shot; inline because this audience owns the event.
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(128), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(24);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  Event_WaitFrames(8);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
     UmbralRift_Say(MsgDarkRiftValeKnown, ACTOR_PARTY_LEADER);
   else

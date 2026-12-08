@@ -2147,6 +2147,13 @@
       "original": "I hope we don't get\\ntrapped by another\\nboulder!{end_wait}",
       "revised": "I was afraid we would\nnever get out of there.\nNo more boulders, please!{end_wait}",
       "reason": "Retain the rescued child’s fear of another boulder; express the experience without inventing an outcome."
+    },
+    {
+      "id": "10707",
+      "context": "MsgVaultTheresABookEntitledGemsOfAngara",
+      "original": "There's a book entitled\\n\"Gems of Angara.\"{end_wait}",
+      "revised": "A book: Gems of Angara.\nIts pages are worn where\nthe prices are listed.{end_wait}",
+      "reason": "Environmental detail on trade and the value of Angaran gems; no attribution of wrongdoing or change to the plot."
     }
   ],
   "additions": [

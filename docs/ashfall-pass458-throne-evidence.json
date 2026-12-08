@@ -1,0 +1,82 @@
+{
+  "prior_records": 1058,
+  "summary": {
+    "total": 1064,
+    "included_report_bytes": 810,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 768,
+      "failed": 269,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1059,
+      "sha256": "cd85c7f877170d99c230fbc454f7838c02b4ee09a343e61d511798c68e9234f6",
+      "scenario": "Pass458 throne arrival forecourt traversal, native save and return",
+      "historical_status": "passed",
+      "rom_sha256": "f9cfa4611e9938ed2256165d0b30d0880423e4f46b924018eeed08c9dc098337",
+      "elf_sha256": "9004bf5aa7ede88165fcbc2fa6422bffa7a12564cc1da39cc463e7084163c56b",
+      "path": "pass458-evidence/rift-forecourt/native-forecourt/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1060,
+      "sha256": "42ec52d9005e26259b7a1e007cadfa09578a660a9f845cfb84ec431e40b2371a",
+      "scenario": "throne-staging",
+      "historical_status": "passed",
+      "rom_sha256": "1a142ae22f9d011143986765d09a993b6139bd04a83d33a4b1209feabdce5250",
+      "elf_sha256": "3002d6b9da2e8c8bc7579b44bbcd6b3f2f327d59a78668d7c28a2281ece3a8c5",
+      "path": "pass458-evidence/rift-forecourt/throne-staging/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1061,
+      "sha256": "c8f23c015d84a7c5e50a2c17aeb3d85cca5db6047d7a83c88197e7f8e81b2ed9",
+      "scenario": "rift-throne-gallery-traversal",
+      "historical_status": "failed",
+      "rom_sha256": "1a142ae22f9d011143986765d09a993b6139bd04a83d33a4b1209feabdce5250",
+      "elf_sha256": "3002d6b9da2e8c8bc7579b44bbcd6b3f2f327d59a78668d7c28a2281ece3a8c5",
+      "path": "pass458-evidence/rift-forecourt/rift-throne-gallery-traversal/report.json",
+      "error": "walk_to did not reach (248,440) within 6: (263.1,443.3)",
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1062,
+      "sha256": "fb56d943c16cb1479febb450d6173025ce13fe0229c56da2b70a10e18ff2edd7",
+      "scenario": "Pass458 current throne galleries and central approach",
+      "historical_status": "passed",
+      "rom_sha256": "1a142ae22f9d011143986765d09a993b6139bd04a83d33a4b1209feabdce5250",
+      "elf_sha256": "3002d6b9da2e8c8bc7579b44bbcd6b3f2f327d59a78668d7c28a2281ece3a8c5",
+      "path": "pass458-evidence/rift-forecourt/throne-gallery-current-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1063,
+      "sha256": "6a7998e12a44d569223eac833c7026d004f4498df53b810b96f7678fe03a318c",
+      "scenario": "Pass458 throne arrival forecourt traversal, native save and return",
+      "historical_status": "passed",
+      "rom_sha256": "1a142ae22f9d011143986765d09a993b6139bd04a83d33a4b1209feabdce5250",
+      "elf_sha256": "3002d6b9da2e8c8bc7579b44bbcd6b3f2f327d59a78668d7c28a2281ece3a8c5",
+      "path": "pass458-evidence/rift-forecourt/throne-forecourt-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1064,
+      "sha256": "60d79df32cc5eb4eb140b2924b24b7f547884d0af182845cd7a29e54624f729f",
+      "scenario": "Pass457 throne audience facing and four-party defeat",
+      "historical_status": "passed",
+      "rom_sha256": "1a142ae22f9d011143986765d09a993b6139bd04a83d33a4b1209feabdce5250",
+      "elf_sha256": "3002d6b9da2e8c8bc7579b44bbcd6b3f2f327d59a78668d7c28a2281ece3a8c5",
+      "path": "pass458-evidence/rift-forecourt/throne-audience-full/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    }
+  ]
+}

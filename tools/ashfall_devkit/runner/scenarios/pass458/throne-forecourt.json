@@ -1,0 +1,101 @@
+{
+  "name": "Pass458 throne arrival forecourt traversal, native save and return",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralThrone",
+    "entrance": 0,
+    "xz": [
+      328,
+      616
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8dc",
+      "0xa0c"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralThrone"
+      }
+    },
+    {
+      "shot": "arrival"
+    },
+    {
+      "walk_to": [
+        440,
+        616
+      ],
+      "tol": 5,
+      "budget": 40
+    },
+    {
+      "shot": "east-forecourt"
+    },
+    {
+      "walk_to": [
+        440,
+        584
+      ],
+      "tol": 5,
+      "budget": 40
+    },
+    {
+      "shot": "east-north"
+    },
+    {
+      "native_save": {
+        "flags": []
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralThrone"
+      }
+    },
+    {
+      "shot": "east-after-continue"
+    },
+    {
+      "walk_to": [
+        328,
+        584
+      ],
+      "tol": 5,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        328,
+        616
+      ],
+      "tol": 5,
+      "budget": 40
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.6,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralBeacon"
+      }
+    },
+    {
+      "shot": "beacon-return"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "name": "Pass458 current throne galleries and central approach",
+  "note": "Routes updated for current existing wall/statue geometry; original stale route failure preserved.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralThrone",
+    "entrance": 0,
+    "xz": [
+      328,
+      616
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8dc",
+      "0xa0c"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_UmbralThrone"
+      }
+    },
+    {
+      "shot": "entrance"
+    },
+    {
+      "walk_to": [
+        328,
+        520
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        328,
+        360
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        168,
+        360
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        168,
+        280
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "shot": "west-gallery"
+    },
+    {
+      "walk_to": [
+        168,
+        360
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        328,
+        360
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        328,
+        504
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        504,
+        504
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "shot": "east-gallery"
+    },
+    {
+      "native_save": {
+        "flags": []
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralThrone"
+      }
+    },
+    {
+      "shot": "east-after-continue"
+    },
+    {
+      "walk_to": [
+        328,
+        504
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "walk_to": [
+        328,
+        200
+      ],
+      "tol": 6,
+      "budget": 60
+    },
+    {
+      "shot": "central-approach"
+    }
+  ]
+}
