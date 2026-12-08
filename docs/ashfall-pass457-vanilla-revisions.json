@@ -2231,6 +2231,13 @@
       "original": "Ask the attendants for\\nexplanations of the\\nstages.{end_wait}",
       "revised": "Ask the attendants about\nthe stages. Once you enter,\nthere is no time to ask.{end_wait}",
       "reason": "Preserve the stage explanation hint while emphasizing Colosso preparation before the race."
+    },
+    {
+      "id": "08515",
+      "context": "MsgColossoWallImAmazedPeopleCanActuallyCross",
+      "original": "I'm amazed people can\\nactually cross the logs\\nwithout falling in!{end_wait}",
+      "revised": "One slip on those logs,\nand the crowd will roar.\nI pity the contestants.{end_wait}",
+      "reason": "Preserve the log obstacle while giving the spectacle of Colosso a darker human reaction."
     }
   ],
   "additions": [
@@ -3706,6 +3713,24 @@
       "context": "MsgWeyardAshDockResolve",
       "text": "We can ask the sailors.\nThey might know where\nthis rumor began.{end_wait}",
       "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
+    },
+    {
+      "id": "12970",
+      "context": "MsgWeyardOssuaryCryptHint",
+      "text": "A note marks a recess\nin the eastern crypt.\nWe should examine it.{end_wait}",
+      "reason": "Connect the existing Vigil Ring to the eastern burial court without changing eligibility or adding loot."
+    },
+    {
+      "id": "12971",
+      "context": "MsgWeyardOssuaryCryptGuarded",
+      "text": "A narrow recess.\nSomething stirs nearby.\nThe guardian still waits.{end_wait}",
+      "reason": "Connect the existing Vigil Ring to the eastern burial court without changing eligibility or adding loot."
+    },
+    {
+      "id": "12972",
+      "context": "MsgWeyardOssuaryCryptEmpty",
+      "text": "The recess is empty.\nThe stone bears no name.{end_wait}",
+      "reason": "Connect the existing Vigil Ring to the eastern burial court without changing eligibility or adding loot."
     }
   ],
   "item_slot_allocations": [

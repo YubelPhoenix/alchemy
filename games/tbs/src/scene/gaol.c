@@ -564,10 +564,17 @@ static void OssuaryVigilReward(void) {
  }
  Event_End();
 }
+/* Keep the earned flag and existing reward; direct the party to the actual crypt. */
+static void OssuaryVigilHint(void) {
+ if (!GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED) ||
+     !GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED) ||
+     GameFlag_Get(FLAG_OSSUARY_VIGIL_CLAIMED)) return;
+ Event_Start(); FieldMessage_Show(MsgWeyardOssuaryCryptHint,1); Event_End();
+}
 static void OssuaryRegisterWithImpressions(void) {
  OssuaryRegister();
  if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED)) {
-   OssuaryVigilReward();
+   OssuaryVigilHint();
    return;
  }
  if (
@@ -578,7 +585,7 @@ static void OssuaryRegisterWithImpressions(void) {
    FieldMessage_Show(MsgWeyardOssuaryImpressionsCompared,1);
    GameFlag_Set(FLAG_OSSUARY_IMPRESSIONS_COMPARED);
    Event_End();
-   OssuaryVigilReward();
+   OssuaryVigilHint();
  } else if (GameFlag_Get(FLAG_OSSUARY_WEST_COPIED) ||
             GameFlag_Get(FLAG_OSSUARY_EAST_COPIED)) {
    Event_Start();
@@ -588,7 +595,19 @@ static void OssuaryRegisterWithImpressions(void) {
  }
 }
 static void OssuaryNamelessCrypt(void) {
- Event_Start(); FieldMessage_Show(MsgWeyardOssuaryNamelessCrypt,1); Event_End();
+ if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED) &&
+     GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED) &&
+     !GameFlag_Get(FLAG_OSSUARY_VIGIL_CLAIMED)) {
+   OssuaryVigilReward();
+   return;
+ }
+ Event_Start();
+ if (GameFlag_Get(FLAG_OSSUARY_VIGIL_CLAIMED))
+   FieldMessage_Show(MsgWeyardOssuaryCryptEmpty,1);
+ else if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED))
+   FieldMessage_Show(MsgWeyardOssuaryCryptGuarded,1);
+ else FieldMessage_Show(MsgWeyardOssuaryNamelessCrypt,1);
+ Event_End();
 }
 static const struct Trigger ossuaryVaultTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},

@@ -4,7 +4,7 @@ from test_pass295_continuity import ROOT, section, run_c
 from test_pass457_xian_aftercare import entries, validate
 
 def test_vigil_reward_matrix():
-    body=section('gaol.c','static void OssuaryVigilReward(void)','static void OssuaryRegisterWithImpressions(void)')
+    body=section('gaol.c','static void OssuaryVigilReward(void)','static void OssuaryVigilHint(void)')
     ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+|ITEM_\w+)',body)))
     run_c('#include <assert.h>\n#include <string.h>\nenum{'+','.join(ids)+',N};\n'+'''
 static int f[N],full,calls,depth,msg,items;

@@ -46058,10 +46058,7 @@ msgstr ""
 
 msgctxt "MsgColossoWallImAmazedPeopleCanActuallyCross"
 msgid "08515"
-msgstr ""
-"I'm amazed people can\n"
-"actually cross the logs\n"
-"without falling in!{end_wait}"
+msgstr "One slip on those logs,\nand the crowd will roar.\nI pity the contestants.{end_wait}"
 
 msgctxt "MsgColossoWallBoyThatBitOverThereMust"
 msgid "08516"
@@ -70723,3 +70720,15 @@ msgstr "Go on. Ask everyone.\nEvery face you see might\nbe hers. Or none of them
 msgctxt "MsgWeyardAshDockResolve"
 msgid "12969"
 msgstr "We can ask the sailors.\nThey might know where\nthis rumor began.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryCryptHint"
+msgid "12970"
+msgstr "A note marks a recess\nin the eastern crypt.\nWe should examine it.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryCryptGuarded"
+msgid "12971"
+msgstr "A narrow recess.\nSomething stirs nearby.\nThe guardian still waits.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryCryptEmpty"
+msgid "12972"
+msgstr "The recess is empty.\nThe stone bears no name.{end_wait}"
