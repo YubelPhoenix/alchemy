@@ -2189,6 +2189,13 @@
       "original": "Lately, my husband's been\\ngoing on and on about\\nColosso.{page_break}I wonder if he might\\ntake me this year...{end_wait}",
       "revised": "My husband keeps\nspeaking of Colosso.{page_break}I worry about the road.\nWill he take me this year?{end_wait}",
       "reason": "Retain the resident’s wish to attend Colosso while acknowledging travel apprehension."
+    },
+    {
+      "id": "07588",
+      "context": "MsgTolbiTolbiShipThenTheyAreDangerous",
+      "original": "That {text_effect:2}IS{reset_text_style} dangerous!{end_wait}",
+      "revised": "Then even the deck\\nis {text_effect:2}not safe{reset_text_style}.{end_wait}",
+      "reason": "Preserve the danger reaction while emphasizing that the ship deck offers no refuge."
     }
   ],
   "additions": [

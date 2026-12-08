@@ -1,0 +1,2 @@
+# Preserve the response to monsters boarding the ship.
+07588	MsgTolbiTolbiShipThenTheyAreDangerous	Then even the deck\nis {text_effect:2}not safe{reset_text_style}.{end_wait}

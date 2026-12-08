@@ -465,6 +465,64 @@ static s32 BossAI_AshChooseTarget(struct Unit *user, const s32 *targetPositions,
 #endif
 }
 
+/// Suhalla Ash Jenna (enemy row 0, formation 387), not the Vale superboss.
+/// Limit repeated area fire and repeated curses/debuffs per round. A refused
+/// or interrupted move spends no budget; all substitute moves are existing
+/// ordinary attacks. Keep the two actions, damage and stats unchanged.
+#define ASH_GATE_ROW 0
+#define ASH_GATE_AREA_USED (1u << 4)
+#define ASH_GATE_CURSE_USED (1u << 5)
+#define ASH_GATE_BREAK_USED (1u << 6)
+#define ASH_GATE_BITS (ASH_GATE_AREA_USED | ASH_GATE_CURSE_USED | ASH_GATE_BREAK_USED)
+STATIC_ASSERT((ASH_GATE_BITS & (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
+
+static u32 BossAI_AshGateSlotBit(s32 slot) {
+  switch (slot) {
+  case 0: return ASH_GATE_CURSE_USED; // Demon Fire
+  case 1: return ASH_GATE_BREAK_USED; // Meltdown
+  case 4: case 5: case 6: case 7:
+    return ASH_GATE_AREA_USED; // Eruption / Inferno / Pyroclasm / Fire Blessing
+  default: return 0;
+  }
+}
+
+static void BossAI_AshGateBeginRound(void) {
+  struct Unit *ash = BossAI_FindRow(ASH_GATE_ROW);
+  if (ash != 0) ash->aiActionIndex &= ~ASH_GATE_BITS;
+}
+
+static void BossAI_AshGateNoteTurn(struct Unit *unit, struct BattleAction *request) {
+  unit->aiActionIndex |= BossAI_AshGateSlotBit(BossAI_RequestSlot(unit, request));
+}
+
+static s32 BossAI_AshGateChooseSlot(struct Unit *unit, s32 slot) {
+  if (unit->aiActionIndex & BossAI_AshGateSlotBit(slot))
+    return 2; // plain Attack, even on a retry after a refused move
+  return slot;
+}
+
+/// She spreads Demon Fire's curse to another living, unguarded member;
+/// for plain attacks she follows an existing defense break. A guard or
+/// restored defense removes that preference. Never force a downed target.
+static s32 BossAI_AshGateChooseTarget(struct AbilityDefinition *action,
+                                     const s32 *unitIds, s32 count) {
+  s32 i;
+  s32 best = BOSS_AIM_STOCK;
+  if (action->range != 1 || action->targetMode != ABILITY_TARGET_FOES ||
+      (action->flags & ABILITY_FORMULA_MASK) != ABILITY_FORMULA_ATTACK)
+    return best;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_GetFar(unitIds[i]);
+    if (member->hp <= 0 || member->defendLevel) continue;
+    if (action->effect == ABILITY_EFFECT_HAUNT && !member->haunt)
+      return i;
+    if (action->effect == ABILITY_EFFECT_NONE && member->defenseStage < 0 &&
+        (best < 0 || member->defenseStage < Unit_GetFar(unitIds[best])->defenseStage))
+      best = i;
+  }
+  return best;
+}
+
 /// Heart: immediate pressure, no warning or payoff rounds.
 enum HeartSlot {
  HEART_DARK_BLESSING=0, HEART_AVALANCHE=1, HEART_DRAGON_DRIVER=2,
@@ -915,6 +973,7 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
 void BossAI_BeginRound(void) {
   BossAI_KegareBeginRound();
   BossAI_AshBeginRound();
+  BossAI_AshGateBeginRound();
   BossAI_HeartBeginRound();
   BossAI_MysteryBeginRound();
   BossAI_WraithBeginRound();
@@ -933,6 +992,8 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
   unit = Unit_GetFar(request->unitId);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
     BossAI_AshNoteTurn(unit, request);
+  else if (unit->id == ENEMY_ID_FIRST + ASH_GATE_ROW)
+    BossAI_AshGateNoteTurn(unit, request);
   else if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART || unit->id == ENEMY_ID_FIRST + 165))
     BossAI_HeartNoteTurn(unit, request);
   else if (IS_MYSTERY_SOLO_ID(unit->id) || unit->id == ENEMY_RIFT_MYSTERY_LEADER)
@@ -969,6 +1030,8 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_KegareChooseSlot(unit, slot, firstPick);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
     return BossAI_AshChooseSlot(unit, slot, firstPick);
+  if (unit->id == ENEMY_ID_FIRST + ASH_GATE_ROW)
+    return BossAI_AshGateChooseSlot(unit, slot);
   if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART || unit->id == ENEMY_ID_FIRST + 165))
     return BossAI_HeartChooseSlot(unit, slot, firstPick);
   if (unit->id == ENEMY_RIFT_MYSTERY_LEADER)
@@ -1119,6 +1182,8 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                             action->effect == ABILITY_EFFECT_SEAL);
     return BossAI_KegareChooseTarget(unitIds, targetPositions, count, userId);
   }
+  if (user->id == ENEMY_ID_FIRST + ASH_GATE_ROW && userId > ALLY_MAX)
+    return BossAI_AshGateChooseTarget(action, unitIds, count);
   if (user->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE &&
       userId > ALLY_MAX) {
     if (action->effect == ABILITY_EFFECT_DRAIN_PP)

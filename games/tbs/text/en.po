@@ -40291,7 +40291,7 @@ msgstr ""
 
 msgctxt "MsgTolbiTolbiShipThenTheyAreDangerous"
 msgid "07588"
-msgstr "That {text_effect:2}IS{reset_text_style} dangerous!{end_wait}"
+msgstr "Then even the deck\nis {text_effect:2}not safe{reset_text_style}.{end_wait}"
 
 msgctxt "message"
 msgid "07589"
