@@ -546,6 +546,81 @@ def pin_rect(model, ref, rect, at, classes=None):
     return pins
 
 
+def doorways(model, max_cells=2):
+    """Native doorways set in a north wall, found in the model's own maps: a trigger cell group (behaviour
+    1..239, at most `max_cells` wide, one row, off the map's edge) with floor south of it and wall north of it
+    and on both sides. Each: {'ref', 'rect': (x, y, w, h) from the frame's top to the door row, 'door': [(dx, dy)]
+    in the rect, 'trigger'}. Stairs, arches and mine-shaft frames all come out this way; ladders and edge exits
+    do not."""
+    out, seen = [], set()
+    for ref in model.refs:
+        src = model.src[ref]
+        groups = {}
+        for y in range(1, src.H - 1):
+            for x in range(1, src.W - 1):
+                b = src.cell(0, x, y)[1]
+                if 1 <= b <= 239:
+                    groups.setdefault(b, []).append((x, y))
+        for b, cells in groups.items():
+            ys = {y for _, y in cells}
+            xs = sorted(x for x, _ in cells)
+            if len(ys) != 1 or len(cells) > max_cells or xs[-1] - xs[0] + 1 != len(cells):
+                continue
+            y = ys.pop(); x0, x1 = xs[0], xs[-1]
+            cls = lambda x_, y_: cell_class(src, x_, y_)  # noqa: E731
+            if not all(cls(x, y + 1) == FLOOR and cls(x, y - 1) == WALL for x in range(x0, x1 + 1)):
+                continue
+            if cls(x0 - 1, y) != WALL or cls(x1 + 1, y) != WALL:
+                continue
+            top = y
+            while top - 1 >= 0 and y - top < 4 and any(cls(x, top - 1) == WALL for x in range(x0, x1 + 1)):
+                top -= 1
+            rect = (x0 - 1, top, x1 - x0 + 3, y - top + 1)
+            if rect[3] < 3:
+                continue                      # a frame needs its lintel: two rows is posts without a top
+            sig = tuple(src.cell(li, rect[0] + i, rect[1] + j)[0] & 4095 for li in range(3)
+                        for j in range(rect[3]) for i in range(rect[2]))
+            if sig in seen:
+                continue
+            seen.add(sig)
+            out.append(dict(ref=ref, rect=rect, door=[(x - rect[0], y - rect[1]) for x in range(x0, x1 + 1)], trigger=b))
+    return out
+
+
+def place_door(model, classes, piece, W, H, avoid=(), far_from=None):
+    """Pin a native doorway into a plan's north wall. Finds where the door cells sit in the wall band right
+    above plan floor, every other frame cell is wall or void in the plan, and nothing in `avoid` is touched;
+    picks the place farthest from `far_from` (or the northernmost). Updates `classes` (door cells become floor)
+    and returns (pins, door cells) or (None, None) when it does not fit."""
+    ref, (sx, sy, w, h), door = piece['ref'], piece['rect'], piece['door']
+    avoid = set(avoid)
+    best = None
+    for ay in range(0, H - h):
+        for ax in range(0, W - w + 1):
+            cells = [(ax + i, ay + j) for j in range(h) for i in range(w)]
+            dcells = [(ax + dx, ay + dy) for dx, dy in door]
+            if any(c in avoid for c in cells):
+                continue
+            if not all(classes.get((x, y + 1)) == FLOOR for x, y in dcells):
+                continue
+            if not all(classes.get(c, VOID) in (WALL, VOID) for c in cells):
+                continue
+            # the frame's own row beside the door must stand on wall or floor, never hang over void
+            if any(classes.get((x, ay + h), VOID) == VOID for x in range(ax, ax + w)):
+                continue
+            score = (-(ay) if far_from is None else
+                     abs(ax - far_from[0]) + abs(ay - far_from[1]))
+            if best is None or score > best[0]:
+                best = (score, ax, ay, dcells)
+    if best is None:
+        return None, None
+    _, ax, ay, dcells = best
+    pins = pin_rect(model, ref, (sx, sy, w, h), (ax, ay), classes)
+    for c in dcells:
+        classes[c] = FLOOR
+    return pins, dcells
+
+
 def pave(block, rect):
     """A native block (ref, x, y, w, h) laid in phase over a rectangle: {(x, y): picture}."""
     ref, bx, by, bw, bh = block
@@ -716,12 +791,39 @@ def op_hall(b, sec, rect, i, op, rng):
         import dunforge
         pl = op.get('plan', {})
         mask = dunforge.walk_mask({'rooms': pl.get('rooms', 5), 'loops': pl.get('loops', 1)}, w, h, pl.get('seed', 0))
-    pics, level = draw(m, mask, w, h, rng.randrange(1 << 30))
+    doors_out = []
+    if op.get('doors'):
+        # Native doorways (stairs, arches, shaft frames) pinned into the plan's north walls; each takes the exit
+        # id given, and the cell south of it is where the party arrives through it.
+        classes = plan_classes(mask, w, h, m.band())
+        pieces = doorways(m)
+        mapfab.need(pieces, f'section {sec["name"]}: no native doorway in {refs}')
+        keep, used, last = {}, set(), None
+        for d in op['doors']:
+            piece = pieces[d.get('piece', 0) % len(pieces)]
+            # a second door goes as far as it can from the first, so floors do not stack their ways in one room
+            pins, dcells = place_door(m, classes, piece, w, h, avoid=used, far_from=d.get('far_from', last))
+            mapfab.need(pins, f'section {sec["name"]}: no place in a north wall for doorway {piece["ref"]} {piece["rect"]}')
+            keep.update(pins)
+            used |= {(x + dx, y + dy) for (x, y) in pins for dx in (-2, -1, 0, 1, 2) for dy in (-1, 0, 1, 2)}
+            mask |= set(dcells)
+            last = dcells[0]
+            doors_out.append(dict(exit=d['exit'], cells=[(x0 + x, y0 + y) for x, y in dcells], piece=[piece['ref'], *piece['rect']],
+                                  arrive=[(x0 + dcells[0][0]) * 16 + 8 * len(dcells), (y0 + dcells[0][1] + 1) * 16 + 8]))
+        pics, level = draw(m, classes, w, h, rng.randrange(1 << 30), keep=keep)
+    else:
+        pics, level = draw(m, mask, w, h, rng.randrange(1 << 30))
     flat_row = next(r for r in b.primary.d['shapes'] if (r[0] & 15) == 0 and r[1] == 0)
     flat = b.tables.shape(flat_row)
     missing = write_pics(b, m, pics, mask, (x0, y0), flat, (sec['name'], i, 'hall'))
     b.hall = getattr(b, 'hall', {})
-    b.hall[sec['name']] = dict(mask=sorted((x0 + x, y0 + y) for x, y in mask), quality=quality(m, pics, w, h), backoff=dict(Counter(level.values())))
+    for d in doors_out:
+        for (X, Y) in d['cells']:
+            k = Y * b.m.W + X
+            b.m.layers[0][k] = (b.m.layers[0][k][0], d['exit'], b.m.layers[0][k][2])
+            b.m.reserved[k] = True
+    b.hall[sec['name']] = dict(mask=sorted((x0 + x, y0 + y) for x, y in mask), quality=quality(m, pics, w, h),
+                               backoff=dict(Counter(level.values())), doors=doors_out)
     if missing:
         b.warnings.append(f'section {sec["name"]}: hall left {missing} cells unpictured')
 
