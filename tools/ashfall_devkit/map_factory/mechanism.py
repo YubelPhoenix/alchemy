@@ -17,6 +17,10 @@ MECH.json:
               "need": "MsgWeyardAqueductNeedGauge", "repeat": "MsgWeyardAqueductRepeat",
               "at": [10, 6], "opens": [[16, 6, 13, 13]], "closes": []}]}
 
+A step may name its own "scene" (default the mechanism's), so one file can hold a whole dungeon's chain across
+its rooms; `c` then groups the re-apply by scene. A step with "kind": "battle" or "reward" is checked in the
+order but written by hand (a guardian battle, a chest): `c` leaves it out and says so.
+
 A step with a strip changes the map; on entering the scene again every strip whose step (and all the steps it
 needs) is done is applied in step order, so the room is as the party left it after Save/Continue. `opens` and
 `closes` ([x, y, w, h] cells) are what the strip does to walking, for the solvability check; `at` is the cell
@@ -85,12 +89,16 @@ def check(mech, flags=None, msgs=None):
         out.append('a mechanism needs at least one step')
     if len(set(names)) != len(names):
         out.append('step names must be unique')
-    trig = [s.get('trigger') for s in mech.get('steps', [])]
-    if len(set(trig)) != len(trig) or not all(isinstance(t, int) and 1 <= t <= 239 for t in trig):
-        out.append('each step needs its own trigger subject 1..239')
+    trig = [(s.get('scene', mech.get('scene')), s.get('trigger')) for s in mech.get('steps', [])]
+    if len(set(trig)) != len(trig) or not all(isinstance(t, int) and 1 <= t <= 239 for _, t in trig):
+        out.append('each step needs its own trigger subject 1..239 in its scene')
     if not re.fullmatch(r'[A-Z][A-Za-z0-9]*', mech.get('prefix', '')) or not re.fullmatch(r'[A-Z][A-Za-z0-9]*', mech.get('scene', '')):
         out.append('scene and prefix are PascalCase C names')
     for s in mech.get('steps', []):
+        if s.get('scene') and not re.fullmatch(r'[A-Z][A-Za-z0-9]*', s['scene']):
+            out.append(f'step {s.get("name")}: scene is a PascalCase scene name')
+        if s.get('kind', 'switch') not in ('switch', 'battle', 'reward'):
+            out.append(f'step {s.get("name")}: kind is switch, battle or reward')
         if not re.fullmatch(r'[A-Z][A-Za-z0-9]*', s.get('name', '')):
             out.append(f'step {s.get("name")!r}: name is PascalCase (it becomes {mech.get("prefix")}<Name>)')
         if s.get('flag') not in flags:
@@ -98,7 +106,7 @@ def check(mech, flags=None, msgs=None):
         for k in ('done', 'need', 'repeat'):
             if s.get(k) and msgs and s[k] not in msgs:
                 out.append(f'step {s["name"]}: message {s[k]} is not in text/en.po (dialogue is the author\'s)')
-        if s.get('requires') and not s.get('need'):
+        if s.get('requires') and not s.get('need') and s.get('kind', 'switch') == 'switch':
             out.append(f'step {s["name"]}: needs other steps, so it needs a "need" message for when they are not done')
         if s.get('strip') and not re.fullmatch(r's[A-Z]\w*', s['strip']):
             out.append(f'step {s["name"]}: strip is a statepack table name such as sAqueductWest')
@@ -114,8 +122,11 @@ def to_c(mech):
     (Apply() is the scene's strip copier, as gaol.c defines it)."""
     p, snd = mech['prefix'], mech.get('sound', 'SE_SWITCH')
     flag = {s['name']: s['flag'] for s in mech['steps']}
-    fns, rows = [], []
+    fns, rows, manual = [], [], []
     for s in order(mech):
+        if s.get('kind', 'switch') != 'switch':
+            manual.append(f'{s["name"]} ({s["kind"]}, {s.get("scene", mech["scene"])}): written by hand')
+            continue
         need = closure(mech, s['name'])
         lines = [f'/// {mech["scene"]}, trigger {s["trigger"]}: {s.get("doc", s["name"])} (Dunforge mechanism.py).',
                  f'static void {p}{s["name"]}(void) {{', ' Event_Start();']
@@ -137,14 +148,16 @@ def to_c(mech):
             lines.append(f' else {{ {body} }}')
         lines += [' Event_End();', '}']
         fns.append('\n'.join(lines))
-        rows.append(f' {{EXAMINE_TRIGGER(EXAMINE_SILENT),{s["trigger"]},CONDITION_ALWAYS,EVENT({p}{s["name"]})}},')
-    reapply = []
+        rows.append(f' /* {s.get("scene", mech["scene"])} */ {{EXAMINE_TRIGGER(EXAMINE_SILENT),{s["trigger"]},CONDITION_ALWAYS,EVENT({p}{s["name"]})}},'
+                    if s.get('scene') else
+                    f' {{EXAMINE_TRIGGER(EXAMINE_SILENT),{s["trigger"]},CONDITION_ALWAYS,EVENT({p}{s["name"]})}},')
+    reapply = {}
     for s in order(mech):
-        if s.get('strip'):
+        if s.get('strip') and s.get('kind', 'switch') == 'switch':
             cond = '&&'.join(f'GameFlag_Get({flag[n]})' for n in closure(mech, s['name']) + [s['name']])
-            reapply.append(f'if({cond})Apply({s["strip"]});')
-    entry = f' if(GAOL_IS({mech["scene"]})){{' + ''.join(reapply) + '}' if reapply else ''
-    return dict(functions='\n'.join(fns), trigger_rows='\n'.join(rows), on_entry=entry)
+            reapply.setdefault(s.get('scene', mech['scene']), []).append(f'if({cond})Apply({s["strip"]});')
+    entry = '\n'.join(f' if(GAOL_IS({sc})){{' + ''.join(r) + '}' for sc, r in reapply.items())
+    return dict(functions='\n'.join(fns), trigger_rows='\n'.join(rows), on_entry=entry, by_hand=manual)
 
 
 def solve_puzzles(mech, floor='f1'):
@@ -167,7 +180,10 @@ def main(argv=None):
         print('\n'.join('PROBLEM: ' + x for x in probs))
         return 1
     if a.cmd == 'check':
-        print('order: ' + ' -> '.join(s['name'] for s in order(mech)) + '; ok')
+        print('order: ' + ' -> '.join(f'{s["name"]} ({s.get("scene", mech["scene"])})' for s in order(mech)) + '; ok')
+        for s in order(mech):
+            if s.get('purpose'):
+                print(f'  {s["name"]}: {s["purpose"]}')
     elif a.cmd == 'c':
         c = to_c(mech)
         print(c['functions'] + '\n\n/* trigger rows */\n' + c['trigger_rows'] + '\n\n/* scene entry */\n' + c['on_entry'])
