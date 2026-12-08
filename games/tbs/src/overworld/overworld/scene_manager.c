@@ -314,8 +314,23 @@ s32 SceneManager_Run(s32 entrance) {
           }
           work->busy = 0;
           work->raisedTrigger = 0;
+        } else if (work->stepTrigger != 0) {
+          work->busy = 1;
+          Scene_RunStepTriggerOrExit(work->stepTrigger);
+          work->busy = 0;
+          work->stepTrigger = 0;
+        } else if (work->pushCell != 0) {
+          Field_RunPushCell(work->pushCell);
+          work->pushCell = 0;
         } else if (work->encounter != 0) {
           // A random encounter: save the actors and go to the battle.
+          // Ashfall (from The Lost Age's field_engine_run.c): handled after
+          // the step trigger and the push, so a battle never cuts into a
+          // pressure plate, a pushed pillar or a doorway taken on the same
+          // step. A battle a step trigger asks for still starts at once, on
+          // the next pass of this loop; one rolled on a step that takes an
+          // exit is dropped with the scene's other requests
+          // (Field_ClearRequests), as in The Lost Age.
           // Field_StartEncounterTransition closes the screen itself and
           // clears transitionActive, so the scene ends without another fade.
           Leader_StopMoving();
@@ -328,14 +343,6 @@ s32 SceneManager_Run(s32 entrance) {
           work->encounterBias = 0;
           work->encounter = 0;
           gSaveBlock.encounterSteps = 0;
-        } else if (work->stepTrigger != 0) {
-          work->busy = 1;
-          Scene_RunStepTriggerOrExit(work->stepTrigger);
-          work->busy = 0;
-          work->stepTrigger = 0;
-        } else if (work->pushCell != 0) {
-          Field_RunPushCell(work->pushCell);
-          work->pushCell = 0;
         } else if (work->aButton != 0) {
           // Examine the actor or cell ahead, or open the menu if neither
           // has an event.
