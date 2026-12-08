@@ -32510,10 +32510,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "06335"
-msgstr ""
-"We must look a\n"
-"lot like a coastal\n"
-"town, huh?{end_now}"
+msgstr "We used to have streets.\nNow we look like a coastal\ntown, don't we?{end_now}"
 
 msgctxt "message"
 msgid "06336"
@@ -70677,3 +70674,11 @@ msgstr "You helped them in Xian.\nBut you did it while\nwearing my face.{end_wai
 msgctxt "MsgWeyardKegareManifestUnrecordedAnswer"
 msgid "12949"
 msgstr "They needed food, Mia.\nDid it matter to them\nwhich of us they saw?{end_wait}"
+
+msgctxt "MsgWeyardAltinSupplyPrepare"
+msgid "12950"
+msgstr "Are we ready to face\nthe thieves?{end_now}"
+
+msgctxt "MsgWeyardAltinSupplyWithdraw"
+msgid "12951"
+msgstr "Back into the tunnel.\nWe will return when\nwe are ready.{end_wait}"

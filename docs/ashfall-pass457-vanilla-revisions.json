@@ -2126,6 +2126,13 @@
       "original": "We left your name off\\nthe record in Xian.\\nThat was my choice.{end_wait}",
       "revised": "We left my name off\nthe record in Xian.\nIt was not yours.{end_wait}",
       "reason": "Mia owns the name Kegare appropriated; do not credit Mia alone with Isaac’s choice."
+    },
+    {
+      "id": "06335",
+      "context": "message",
+      "original": "We must look a\\nlot like a coastal\\ntown, huh?{end_now}",
+      "revised": "We used to have streets.\nNow we look like a coastal\ntown, don't we?{end_now}",
+      "reason": "Preserve the flooded-town yes/no exchange while emphasizing loss of ordinary streets."
     }
   ],
   "additions": [
@@ -3487,6 +3494,18 @@
       "context": "MsgWeyardKegareManifestUnrecordedAnswer",
       "text": "They needed food, Mia.\nDid it matter to them\nwhich of us they saw?{end_wait}",
       "reason": "Kegare exploits the tension between aid and identity."
+    },
+    {
+      "id": "12950",
+      "context": "MsgWeyardAltinSupplyPrepare",
+      "text": "Are we ready to face\nthe thieves?{end_now}",
+      "reason": "Mandatory Altin relief ambush preparation and safe retreat, with pending flag intact."
+    },
+    {
+      "id": "12951",
+      "context": "MsgWeyardAltinSupplyWithdraw",
+      "text": "Back into the tunnel.\nWe will return when\nwe are ready.{end_wait}",
+      "reason": "Mandatory Altin relief ambush preparation and safe retreat, with pending flag intact."
     }
   ],
   "item_slot_allocations": [

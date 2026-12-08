@@ -228,6 +228,18 @@ static void AltinPeak_ChallengeSupplyGuard(void) {
   }
   Event_SetMessageId(MsgWeyardAltinSupplyThreat);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAltinSupplyPrepare);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardAltinSupplyWithdraw);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    // Retreat to the established tunnel entrance, north of exit trigger 4.
+    // The pending flag and the locked exit remain unchanged.
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 73, 190);
+    Event_End();
+    return;
+  }
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ALTIN_SUPPLY_GUARD, 0);

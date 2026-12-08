@@ -11,15 +11,20 @@ class AltinSupply(unittest.TestCase):
 typedef intptr_t s32;typedef short s16;
 static char SceneId_AltinPeakWestExit;
 enum{FLAG_WEYARD_ALTIN_SUPPLY_PENDING,FLAG_WEYARD_ALTIN_SUPPLY_CLEARED,FLAG_KALAY_REACHED,FLAG_COLOSSO_OVER,FLAG_WEYARD_ALTIN_SUPPLY_FIGHT,FLAG_KEEP_PARTY_POSITION,FLAG_LINK_BATTLE,FLAG_WEYARD_MOGALL_FREIGHT_HEARD};
-enum{ENTRANCE_AFTER_SUPPLY=95,ACTOR_SYSTEM_MAP=8,ENCOUNTER_ZONE_ALTIN_SUPPLY_GUARD=123,FORMATION_ALTIN_SUPPLY_GUARD=411,BATTLE_TYPE_SCRIPTED=1,MsgWeyardAltinSupplyDocket,MsgWeyardAltinSupplyThreat,MsgWeyardAltinFreightRecall,ACTOR_PARTY_LEADER};
-static int flags[8],recalls,valid,requests,starts,ends,after,defeat,btype;
+enum{ENTRANCE_AFTER_SUPPLY=95,ACTOR_SYSTEM_MAP=8,ENCOUNTER_ZONE_ALTIN_SUPPLY_GUARD=123,FORMATION_ALTIN_SUPPLY_GUARD=411,BATTLE_TYPE_SCRIPTED=1,MsgWeyardAltinSupplyDocket,MsgWeyardAltinSupplyThreat,MsgWeyardAltinFreightRecall,MsgWeyardAltinSupplyPrepare,MsgWeyardAltinSupplyWithdraw,ACTOR_PARTY_LEADER};
+static int flags[8],recalls,valid,requests,starts,ends,after,defeat,btype,refuse,retreats;
 static struct{int entrance,sequenceResult;s16 special,battleMusic;}gSaveBlock;
 static struct{int encounter,mode;}field,*gFieldWork=&field;
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){flags[f]=1;}
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
-static void Event_SetMessageId(int m){assert(m==MsgWeyardAltinSupplyDocket||m==MsgWeyardAltinSupplyThreat||m==MsgWeyardAltinFreightRecall);if(m==MsgWeyardAltinFreightRecall)recalls++;}
+static void Event_SetMessageId(int m){assert(m==MsgWeyardAltinSupplyDocket||m==MsgWeyardAltinSupplyThreat||m==MsgWeyardAltinFreightRecall||m==MsgWeyardAltinSupplyPrepare||m==MsgWeyardAltinSupplyWithdraw);if(m==MsgWeyardAltinFreightRecall)recalls++;}
 static void Event_ShowMessageAndWait(int a,int f){assert(a==ACTOR_PARTY_LEADER&&!f);}
+static void Event_OpenMessage(int a,int f){assert(a==ACTOR_PARTY_LEADER&&!f);}
+static int Event_AskYesNoWithActorAnimation(int a,int f){assert(a==ACTOR_PARTY_LEADER&&!f);return refuse;}
+#define PIXELS(x) ((x)*65536)
+static void Actor_SetSpeed(int a,int s,int t){assert(a==ACTOR_PARTY_LEADER&&s==PIXELS(1)&&t==PIXELS(1)/2);}
+static void Actor_WalkToAndWait(int a,int x,int z){assert(a==ACTOR_PARTY_LEADER&&x==73&&z==190);retreats++;}
 static void Field_RequestBattleFromEncounterTable(int z,int i){assert(z==123&&!i);requests++;field.encounter=valid?411:44;gSaveBlock.special=99;gSaveBlock.battleMusic=99;}
 static void Event_SetAfterBattleDestination(s32 s,int e){assert(s==(s32)&SceneId_AltinPeakWestExit&&e==95);after++;}
 static void Event_SetDefeatDestination(int s,int e){assert(s==-1&&e==-1);defeat++;}
@@ -30,6 +35,7 @@ for(int j=0;j<6;j++){flags[j]=(bits>>j)&1;}gSaveBlock.entrance=e?95:4;gSaveBlock
 int active=flags[0]&&!flags[1]&&!flags[2]&&!flags[3];assert(!!AltinPeak_SupplyActive()==active);assert(!!AltinPeak_SupplyVictory()==(active&&flags[4]&&!flags[5]&&e&&r==3));}
 memset(flags,0,sizeof(flags));field.mode=ACTOR_SYSTEM_MAP;gSaveBlock.special=12;gSaveBlock.battleMusic=15;gSaveBlock.sequenceResult=3;
 AltinPeak_ChallengeSupplyGuard();assert(!requests);flags[0]=1;AltinPeak_ChallengeSupplyGuard();assert(requests==1&&!field.encounter&&!flags[4]&&gSaveBlock.special==12&&gSaveBlock.battleMusic==15&&!after&&!recalls);
+refuse=1;AltinPeak_ChallengeSupplyGuard();assert(requests==1&&retreats==1&&flags[0]&&!flags[4]&&!flags[1]&&!field.encounter&&starts==ends);refuse=0;
 valid=1;flags[FLAG_WEYARD_MOGALL_FREIGHT_HEARD]=1;AltinPeak_ChallengeSupplyGuard();assert(requests==2&&field.encounter==411&&flags[4]&&gSaveBlock.sequenceResult==0&&after==1&&defeat==1&&btype==1&&starts==ends&&recalls==1);AltinPeak_ChallengeSupplyGuard();assert(requests==2);return 0;}
 ''')
  def test_filing_and_route(self):
