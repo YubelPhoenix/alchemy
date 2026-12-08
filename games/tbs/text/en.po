@@ -15692,9 +15692,7 @@ msgstr ""
 
 msgctxt "MsgTolbiSpringWhoaGettingTripleDigitsIsReal"
 msgid "03612"
-msgstr ""
-"Whoa! Getting triple\n"
-"digits is real tough!{end_wait}"
+msgstr "Three matching digits?\nI have spent my wages\ntrying to see that.{end_wait}"
 
 msgctxt "MsgTolbiSpringIDontWantToStopPlaying"
 msgid "03613"

@@ -2245,6 +2245,13 @@
       "original": "You were in the finals,\\nweren't you?{end_now}",
       "revised": "The crowd was ruthless.\nYou fought in the finals,\ndidn't you?{end_now}",
       "reason": "Preserve the post-Colosso yes/no question while reflecting the cruelty of the spectacle."
+    },
+    {
+      "id": "03612",
+      "context": "MsgTolbiSpringWhoaGettingTripleDigitsIsReal",
+      "original": "Whoa! Getting triple\\ndigits is real tough!{end_wait}",
+      "revised": "Three matching digits?\nI have spent my wages\ntrying to see that.{end_wait}",
+      "reason": "Preserve the triple-digit reaction and show the cost of Tolbi gambling."
     }
   ],
   "additions": [

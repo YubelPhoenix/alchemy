@@ -1,0 +1,76 @@
+{
+  "name": "wage-retry-unearned",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 2,
+    "xz": [
+      136,
+      268
+    ],
+    "flags": [
+      "0x93e",
+      "0x950",
+      "0x8aa",
+      "0x8ab"
+    ],
+    "clear": [
+      "0xa39",
+      "0xa8a",
+      "0xb86"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_TolbiDocks",
+        "dialogue": "closed",
+        "near": [
+          136,
+          268,
+          8
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.1
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "merchant"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa39": 0,
+          "0xa8a": 0,
+          "0xb86": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "outcome"
+    }
+  ]
+}

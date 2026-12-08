@@ -1126,31 +1126,30 @@ static void KalayTolbiDocks_PrepareTolbiDocks(void) {
 }
 
 // Only the merchant may volunteer this account. It is not proof of missing cargo.
-static void KalayTolbiDocks_OfferWageStatement(void) {
+static void KalayTolbiDocks_OfferWageStatement(s32 merchant) {
   if (!GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) ||
       GameFlag_Get(FLAG_WEYARD_AJA_WAGE_STATEMENT) ||
       GameFlag_Get(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS) ||
-      GameFlag_Get(FLAG_COLOSSO_OVER) ||
-      !Actor_GetById(ACTOR_DOCKS_MERCHANT)) return;
-  Actor_FaceActor(ACTOR_DOCKS_MERCHANT, ACTOR_PARTY_LEADER, 0);
+      !Actor_GetById(merchant)) return;
+  Actor_FaceActor(merchant, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardAjaWageOffer);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  Event_ShowMessageAndWait(merchant, 0);
   Event_SetMessageId(MsgWeyardAjaWageChoice);
-  FieldMessage_ShowAtActor(ACTOR_DOCKS_MERCHANT, 0);
+  FieldMessage_ShowAtActor(merchant, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
     GameFlag_Set(FLAG_WEYARD_AJA_WAGE_STATEMENT);
     Event_SetMessageId(MsgWeyardAjaWageAccepted);
   } else {
     Event_SetMessageId(MsgWeyardAjaWageDeclined);
   }
-  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  Event_ShowMessageAndWait(merchant, 0);
 }
 
 static void KalayTolbiDocks_TalkToWageMerchant(void) {
   Event_Start();
   Event_SetMessageId(MsgWeyardAjaDockMerchantAfter);
   Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
-  KalayTolbiDocks_OfferWageStatement();
+  KalayTolbiDocks_OfferWageStatement(ACTOR_DOCKS_MERCHANT);
   Event_End();
 }
 
@@ -1190,7 +1189,7 @@ static void KalayTolbiDocks_TalkToAja(void) {
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
   Actor_SetAnimationAndWait(ACTOR_DOCKS_MERCHANT, ANIM_NOD);
   GameFlag_Set(FLAG_WEYARD_AJA_DOCKS_WITNESSED);
-  KalayTolbiDocks_OfferWageStatement();
+  KalayTolbiDocks_OfferWageStatement(ACTOR_DOCKS_MERCHANT);
   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   Event_End();
 }
@@ -1951,6 +1950,8 @@ static void KalayTolbiDocks_AjaMerchantAfter(void) {
     Event_SetMessageId(MsgAjaDockMerchantWitnessRecall);
     Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO, 0);
   }
+  // The opportunity ends at Iodem's orders, not at the tournament.
+  KalayTolbiDocks_OfferWageStatement(ACTOR_DOCKS_MERCHANT_AFTER_COLOSSO);
   Event_End();
 }
 
