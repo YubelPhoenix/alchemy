@@ -2070,6 +2070,13 @@
       "original": "Must you really resort\\nto violence?{end_wait}",
       "revised": "They only want passage.\nMust there be violence\nas well?{end_wait}",
       "reason": "Preserve objection to violence during the stranded passengers dispute; emphasize their practical need for passage."
+    },
+    {
+      "id": "06722",
+      "context": "message",
+      "original": "It is not true?\\nBut why would Feizhi lie?{end_wait}",
+      "revised": "Then the story is false?\nWhy would Feizhi lie\nabout a town in danger?{end_wait}",
+      "reason": "Preserve the negative answer to the Xian resident’s question about Feizhi while emphasizing the stakes for Altin."
     }
   ],
   "additions": [
@@ -3473,8 +3480,8 @@
       "id": "12896",
       "context": "MsgWeyardAltinSupplyThreat",
       "original": "Thieves are blocking\\nthe way out. They\\nwant the relief cargo.{page_break}This looks planned.\\nWe have to stop them.{end_wait}",
-      "revised": "Thieves are blocking\nthe way out. They\nwant the relief cargo.{page_break}They knew which tunnel\nthe supplies would take.\nThis was no accident.{page_break}We cannot let them take\nwhat little Altin has.{end_wait}",
-      "reason": "Build the existing mandatory ambush into a deliberate attack on relief; Isaac infers planning, not the culprit."
+      "revised": "Thieves are blocking\nthe way out. They\nwant the relief cargo.{page_break}They knew which tunnel\nthe supplies would take.\nThis was no accident.{page_break}We cannot let them take\nwhat little Altin has.{page_break}Stay close. Guard if\nyou are wounded.\nBreak their formation.{end_wait}",
+      "reason": "Build the existing mandatory ambush into a deliberate attack on relief; Isaac infers planning, not the culprit. Pass457 later tactical clue: guard wounded allies and disrupt coordination."
     },
     {
       "id": "12897",

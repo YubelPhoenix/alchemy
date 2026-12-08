@@ -35128,9 +35128,7 @@ msgstr "Monsters flooded Altin?\nHow could they hold\nthat much water?{end_wait}
 
 msgctxt "message"
 msgid "06722"
-msgstr ""
-"It is not true?\n"
-"But why would Feizhi lie?{end_wait}"
+msgstr "Then the story is false?\nWhy would Feizhi lie\nabout a town in danger?{end_wait}"
 
 msgctxt "MsgXianInteriorsTheMineInAltinFilledWith"
 msgid "06723"
@@ -70483,7 +70481,7 @@ msgstr "This crate has a docket.\nMain wagons were given\npriority on the road.{
 
 msgctxt "MsgWeyardAltinSupplyThreat"
 msgid "12896"
-msgstr "Thieves are blocking\nthe way out. They\nwant the relief cargo.{page_break}They knew which tunnel\nthe supplies would take.\nThis was no accident.{page_break}We cannot let them take\nwhat little Altin has.{end_wait}"
+msgstr "Thieves are blocking\nthe way out. They\nwant the relief cargo.{page_break}They knew which tunnel\nthe supplies would take.\nThis was no accident.{page_break}We cannot let them take\nwhat little Altin has.{page_break}Stay close. Guard if\nyou are wounded.\nBreak their formation.{end_wait}"
 
 msgctxt "MsgWeyardAltinSupplyClear"
 msgid "12897"

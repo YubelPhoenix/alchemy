@@ -982,6 +982,28 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
   return slot;
 }
 
+/// Altin's hired crew exploits an exposed casualty while its leader can
+/// direct them. A defensive command, recovery or incapacitating the chief
+/// removes this preference. Never choose an invalid candidate or change the
+/// stock choice for other enemies, area abilities or non-damaging actions.
+static s32 BossAI_AltinCrewTarget(const s32 *unitIds, s32 count) {
+  struct Unit *chief = BossAI_FindRow(ENEMY_ROW_ALTIN_THIEF_CHIEF);
+  s32 best = BOSS_AIM_STOCK;
+  s32 i;
+  if (!chief || chief->hp <= 0 || chief->sleep || chief->stun)
+    return best;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_GetFar(unitIds[i]);
+    if (member->hp <= 0 || member->hpMax <= 0 || member->defendLevel ||
+        (member->hp * 2 > member->hpMax && member->defenseStage >= 0))
+      continue;
+    if (best < 0 || member->hp * Unit_GetFar(unitIds[best])->hpMax <
+        Unit_GetFar(unitIds[best])->hp * member->hpMax)
+      best = i;
+  }
+  return best;
+}
+
 /// A boss's aim at foes, from the candidates BattleAI_ChooseTarget settled.
 /// Returns the index to aim at, BOSS_AIM_STOCK for the stock random pick, or
 /// BOSS_AIM_NONE when no candidate is fit. Other units get BOSS_AIM_STOCK
@@ -991,6 +1013,15 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                         s32 count) {
   struct Unit *user = Unit_GetFar(userId);
   s32 i;
+
+  // The relief ambush uses dedicated row 179 with random stock targeting.
+  // Only single-target physical strikes are coordinated; other moves and
+  // other encounters use their existing rules.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_ALTIN_HIRED_THIEF &&
+      userId > ALLY_MAX && action->range == 1 &&
+      (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK &&
+      action->effect == ABILITY_EFFECT_NONE)
+    return BossAI_AltinCrewTarget(unitIds, count);
 
   // Suhalla's Heart uses a distinct ordered ability list. A direct strike
   // or Heartrender seeks Isaac, not a random party member. Candidates were
