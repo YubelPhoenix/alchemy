@@ -449,6 +449,13 @@ class Builder:
                 self.elev = elev if op['op'] != 'terrace' else 0
                 getattr(self, 'op_' + op['op'])(sec, rect, i, op, self.rng(sec, i))
             self.elev = 0
+        for c in self.spec.get('chests', []):
+            # A chest (Field_PlaceTreasureSpots): the cell's behaviour is the trigger subject, so examining it
+            # finds the scene's EXAMINE_CHEST row; the map's treasure spot list (map_asm) places the chest sprite.
+            x, y = c['at']; k = y * self.m.W + x
+            need(not self.m.solid[k], f'chest at {x},{y} stands on a blocked cell')
+            p, b, z = self.m.layers[0][k]; self.m.put(0, x, y, (p, c['id'], z))
+            self.m.reserved[k] = True
         self.tables.finalize(self.m.layers)
         self.fill = [self.tables.adopt(self.primary, f, li) for li, f in enumerate(resolve_fill(self.primary))]
         return self.m
@@ -969,7 +976,8 @@ class Builder:
 # --------------------------------------------------------------------------- spec
 
 SPEC_KEYS = {'id', 'label', 'library', 'tileset', 'size', 'seed', 'sections', 'entrances', 'npcs', 'targets',
-             'intended_unreachable', 'note', 'scene', 'full_table', 'composite', 'generator', 'locked', 'composite_blend'}
+             'intended_unreachable', 'note', 'scene', 'full_table', 'composite', 'generator', 'locked', 'composite_blend',
+             'chests'}
 
 
 def validate(spec):
@@ -997,6 +1005,11 @@ def validate(spec):
                  f'sections {an} and {bn} overlap')
     for e in spec.get('entrances', []):
         need({'id', 'x', 'y'} <= set(e), 'entrance needs id, x, y (cells)')
+    ids = [c.get('id') for c in spec.get('chests', [])]
+    need(all(isinstance(i, int) and 100 <= i <= 239 for i in ids) and len(set(ids)) == len(ids),
+         'chests: each needs a unique id 100..239 (the trigger subject its scene row names)')
+    for c in spec.get('chests', []):
+        need(isinstance(c.get('at'), list) and len(c['at']) == 2, 'chest needs "at": [x, y] (cells)')
 
 
 def load_spec(path):
@@ -1077,7 +1090,8 @@ def map_asm(spec, primary, extra):
     lines.append(f'\tmap_offset {L}, .L{L}_MARKERS')
     for k, f in parts + [o for o in opt if o[0] in extra]:
         lines += [f'.L{L}_{k}:', f'\t.incbin "{d}/{f}"', '\t.balign 4, 0']
-    lines += [f'.L{L}_MARKERS:', '\ttreasure_spots_end', '\t.balign 4, 0']
+    lines += [f'.L{L}_MARKERS:'] + [f'\ttreasure_spot {c["at"][0]}, {c["at"][1]}, {c["id"]}' for c in spec.get('chests', [])]
+    lines += ['\ttreasure_spots_end', '\t.balign 4, 0']
     if spec.get('composite'):
         for k, f in COMPOSITE_SHEETS:
             lines += [f'\t.global {L}_{k}', f'{L}_{k}:', f'\t.incbin "{d}/{f}"', '\t.balign 4, 0']

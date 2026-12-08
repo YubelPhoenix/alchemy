@@ -89,6 +89,23 @@ class Terrace(unittest.TestCase):
         self.assertNotIn((tr['stairs'][0], ey - 3), blocked, 'with the stairs closed the terrace is out of reach (retaining wall)')
 
 
+    def test_two_levels_step_up_from_the_harbor(self):
+        """"levels": 2: the middle band stands `lower` above the harbor and the north band `height` above it,
+        each behind its own retaining wall with stairs at the cross streets; every entrance is reached."""
+        import sim
+        town = dict(TOWN, id=TOWN['id'] + '_two', label=TOWN['label'] + 'Two', size=[48, 58],
+                    terrace=dict(TOWN['terrace'], levels=2, lower=4))
+        p = townforge.Plan(town).build(); spec = p.exterior_spec()
+        elev = {s['name']: s.get('elevation', 0) for s in spec['sections']}
+        self.assertEqual((elev['north'], elev['middle'], elev['harbor']), (8, 4, 0))
+        b = mapfab.Builder(spec); b.build(); fm = mapfab.FabMap(b); W = b.m.W; sh = b.tables.shapes
+        self.assertEqual(sh[b.m.layers[0][(p.edge2_y - 3) * W + 5][2]][1], 4, 'middle ground stands 4 higher')
+        self.assertEqual(sh[b.m.layers[0][(p.edge_y - 3) * W + 5][2]][1], 8, 'north ground stands 8 higher')
+        e = spec['entrances'][0]; seen, _ = sim.reach(fm, [(e['x'], e['y'])])
+        for x in spec['entrances']:
+            self.assertIn((x['x'], x['y']), seen, f'entrance {x["id"]} reached')
+
+
 class Styles(unittest.TestCase):
     def test_village_and_stucco_towns_generate_and_pass_qa(self):
         for name in ('town_village_demo.json', 'town_stucco_demo.json'):

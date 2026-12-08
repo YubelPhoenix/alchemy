@@ -12,7 +12,7 @@ no forge writes new lines on its own.
 |---|---|---|---|
 | Worldforge | continents: terrain, rivers, coasts, passes, encounters | candidates frozen at d831b98306; beaches WIP | Claude, with Ayre/GPT on ships |
 | Dunforge | dungeon floors from native art (hall brush), mechanism states | all three styles pass | Claude |
-| Townforge | towns: terraces, houses, harbours | terraces north/south only | Claude |
+| Townforge | towns: terraces, houses, harbours | two-level terraces; animated water on mixed tilesets | Claude |
 | Assetforge | props in rooms | **new, slice 1** | open |
 | Battleforge | enemies, formations, zones | **new, slice 1** | open; needs GPT's simulator |
 | Eventforge | cutscenes and scripted events | **new, slice 1** | open |
@@ -81,8 +81,18 @@ push block) placed as pinned native pieces with their states through statepack. 
 ## Townforge (`map_factory/townforge.py`)
 Done: north/south terraces that climb in game (32 px), walls blocking off-stair edges, terrace doors (CI run
 47612476003 as reported in Pass 435).
-Left: east/west terraces, more than one level, water animation on maps that mix tilesets, props and chests
-(Assetforge).
+
+Dec 8 review of the open items:
+- **Two levels: done.** Set `"terrace": {"levels": 2, "lower": 4}`. The middle band stands `lower` above the
+  harbor, behind its own retaining wall with stairs at the cross streets, and the north band stands `height`
+  above that. In the 48x58 demo, all 7 entrances are reached across both stairs.
+  Test: `test_two_levels_step_up_from_the_harbor`.
+- **Water animation on mixed tilesets: already done Dec 5** (`2446a71e61`, `composite.anim_script`, tested). The
+  README line saying it did not run was stale and is corrected.
+- **East/west terraces: in the op, not the generator.** `op_terrace` supports `side: east|west` with stairs
+  (SLOPE_X) and ladders (`test_elevation.py`). The town layout still raises bands north to south only; an east or
+  west district needs a layout change.
+- **Props and chests:** through Assetforge (below).
 
 ## Assetforge (`map_factory/assetforge.py`), new
 Slice 1:
@@ -103,11 +113,28 @@ Honest limits:
   A person must review the sheet and copy the real props into the library.
 - The placed Mercury candidates read as plain blocks; they are not yet good decoration.
 
+Curated Dec 8, by eye from each style's contact sheet:
+- `mercury_lighthouse`: 4 props (stone ornaments, a block) of 17 candidates.
+- `altin_mines`: 9 boulders of 100 candidates.
+- `sol_sanctum`: none, because its rooms have no free-standing objects; its decoration is built into the walls.
+
+`furnish` uses the curated props by default. Mercury seed 1: 7 props placed, 0 off the floor, 0 unreached.
+
+Chests (Dec 8):
+- A spec takes `"chests": [{"at": [x, y], "id": 100..239}]`. mapfab sets the cell's trigger subject and writes
+  `treasure_spot` lines into the map's marker list; that is what `Field_PlaceTreasureSpots` reads to place the
+  chest sprite.
+- `chest_sites` puts chests against a north wall, never where they would cut the floor in two.
+- `chest_c` writes the `flags.h` defines from free flags in Claude's range (0xd00–0xebf) and the scene's
+  `EXAMINE_CHEST` rows. It insists on one item per chest, because contents are a design choice.
+- Mercury seed 1: 2 chests, 0 cells cut off by them.
+- Not compiled natively yet.
+
 Next:
-1. Curate prop libraries per style.
+1. ~~Curate prop libraries per style~~ done for the three dungeon styles; towns next.
 2. Wall-mounted props (torches, banners, alcove statues against a north wall).
 3. Walk-over decals.
-4. Chests: a trigger and a flag from the agreed range, tied into Quest Factory.
+4. ~~Chests~~ done (static); tie them into Quest Factory.
 5. Measure seams round placed props.
 
 ## Battleforge (`tools/ashfall_devkit/battleforge/`), new
