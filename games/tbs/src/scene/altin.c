@@ -1464,8 +1464,11 @@ static void Altin_TalkToWomanAfterDrain(void) {
   Event_SetMessageId(MsgAltinOnceTheMineOpensAgainWell);
   Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
   if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
-    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
-        MsgWeyardAltinManifestAnonymous : MsgWeyardKegareXianAltin);
+    // An unrecorded delivery is not the same as a named or anonymous receipt.
+    Event_SetMessageId(!GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED) ?
+        MsgWeyardAltinManifestUnrecorded :
+        (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
+         MsgWeyardAltinManifestAnonymous : MsgWeyardKegareXianAltin));
     Event_ShowMessageAndWait(ACTOR_WOMAN_COATED_HOUSE, 0);
     if (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED) &&
         !GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS)) {

@@ -52,7 +52,7 @@ memset(f,0,sizeof(f));IntakeLedger();IntakeWitness();WardLedger();WardWitness();
 
  def test_story_callbacks(self):
   gate=section('suhalla_gate.c','  if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED)) {','  Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);')
-  kegare=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) &&','  Event_SetMessageId(MsgDarkKegareMiaRefutes);')
+  kegare=section('lalivero.c','  if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {','  Event_SetMessageId(MsgDarkKegareMiaRefutes);')
   symbols=sorted(set(re.findall(r'(?:FLAG_\w+|MsgWeyard\w+|ACTOR_\w+)',gate+kegare)))
   run_c('''#include <assert.h>
 #include <string.h>
@@ -64,5 +64,5 @@ static void Event_ShowMessageAndWait(int a,int b){(void)a;(void)b;logbuf[count++
 static void Event_ShowMessageThenWait(int a,int b,int c){(void)c;Event_ShowMessageAndWait(a,b);}
 static void gate(void){'''+gate+'''}
 static void kegare(int actor){'''+kegare+'''}
-int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++){count=0;f[FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED]=a;f[FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK]=b;gate();assert(count==2*a);if(a)assert(logbuf[0]==(b?MsgWeyardGateSearchCheck:MsgWeyardGateSearchUrgent)&&logbuf[1]==MsgWeyardGateSearchReply);for(int c=0;c<2;c++){count=0;f[FLAG_WEYARD_KEGARE_XIAN_RELIEF]=a;f[FLAG_WEYARD_XIAN_MANIFEST_DECIDED]=b;f[FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS]=c;kegare(99);assert(count==2*a*b);if(a&&b)assert(logbuf[0]==(c?MsgWeyardKegareManifestMia:MsgWeyardKegareManifestNamed)&&logbuf[1]==MsgWeyardKegareManifestAnswer);}}return 0;}
+int main(void){for(int a=0;a<2;a++)for(int b=0;b<2;b++){count=0;f[FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED]=a;f[FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK]=b;gate();assert(count==2*a);if(a)assert(logbuf[0]==(b?MsgWeyardGateSearchCheck:MsgWeyardGateSearchUrgent)&&logbuf[1]==MsgWeyardGateSearchReply);for(int c=0;c<2;c++){count=0;f[FLAG_WEYARD_KEGARE_XIAN_RELIEF]=a;f[FLAG_WEYARD_XIAN_MANIFEST_DECIDED]=b;f[FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS]=c;kegare(99);assert(count==2*a);if(a)assert(logbuf[0]==(!b?MsgWeyardKegareManifestUnrecorded:c?MsgWeyardKegareManifestMia:MsgWeyardKegareManifestNamed)&&logbuf[1]==(b?MsgWeyardKegareManifestAnswer:MsgWeyardKegareManifestUnrecordedAnswer));}}return 0;}
 ''')

@@ -49,8 +49,9 @@ else{
    if(HAS(FLAG_WEYARD_ALTIN_SHOP_CLEARED)){SAY(MsgWeyardKegareMinerMia);SAY(MsgWeyardKegareMinerAnswer);}
    if(HAS(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)){SAY(MsgWeyardKegareRestitutionMia);SAY(MsgWeyardKegareRestitutionAnswer);}
   }
-  if(HAS(FLAG_WEYARD_KEGARE_XIAN_RELIEF)&&HAS(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)){
-   SAY(HAS(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS)?MsgWeyardKegareManifestMia:MsgWeyardKegareManifestNamed);SAY(MsgWeyardKegareManifestAnswer);
+  if(HAS(FLAG_WEYARD_KEGARE_XIAN_RELIEF)){
+   if(HAS(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)){SAY(HAS(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS)?MsgWeyardKegareManifestMia:MsgWeyardKegareManifestNamed);SAY(MsgWeyardKegareManifestAnswer);}
+   else{SAY(MsgWeyardKegareManifestUnrecorded);SAY(MsgWeyardKegareManifestUnrecordedAnswer);}
   }
   SAY(MsgDarkKegareMiaRefutes);SAY(MsgDarkKegareThreatens);
  }

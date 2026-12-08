@@ -2112,6 +2112,20 @@
       "original": "Dust coats the table.\\nThe room is silent.{end_wait}",
       "revised": "An empty flour sack.\nThe provisioner may\nhave kept a record.{end_wait}",
       "reason": "Optional signpost to the existing provisioner clue, not independent evidence."
+    },
+    {
+      "id": "10653",
+      "context": "MsgXianInteriorsTheyreSteamedDumplingsTheyreGreatPiping",
+      "original": "They're steamed dumplings.{page_break}They're great piping\\nhot!{end_wait}",
+      "revised": "They're steamed dumplings.{page_break}A hot meal feels like\na luxury on the road.{end_wait}",
+      "reason": "Preserve the food examination; contrast a warm meal with the hardship of travel."
+    },
+    {
+      "id": "12161",
+      "context": "MsgWeyardKegareManifestMia",
+      "original": "We left your name off\\nthe record in Xian.\\nThat was my choice.{end_wait}",
+      "revised": "We left my name off\nthe record in Xian.\nIt was not yours.{end_wait}",
+      "reason": "Mia owns the name Kegare appropriated; do not credit Mia alone with Isaac’s choice."
     }
   ],
   "additions": [
@@ -3455,6 +3469,24 @@
       "context": "MsgWeyardMournhollowEastHomeAfter",
       "text": "We traced the deliveries.\nThe people who ate here\nare still unaccounted for.{end_wait}",
       "reason": "After reconstruction, preserve uncertainty about missing households."
+    },
+    {
+      "id": "12947",
+      "context": "MsgWeyardAltinManifestUnrecorded",
+      "text": "The food from Xian\nhelped us get by.\nWe owe them our thanks.{end_wait}",
+      "reason": "Relief earned, no manifest decision; no invented attribution."
+    },
+    {
+      "id": "12948",
+      "context": "MsgWeyardKegareManifestUnrecorded",
+      "text": "You helped them in Xian.\nBut you did it while\nwearing my face.{end_wait}",
+      "reason": "Recall witnessed aid even if no record choice was made."
+    },
+    {
+      "id": "12949",
+      "context": "MsgWeyardKegareManifestUnrecordedAnswer",
+      "text": "They needed food, Mia.\nDid it matter to them\nwhich of us they saw?{end_wait}",
+      "reason": "Kegare exploits the tension between aid and identity."
     }
   ],
   "item_slot_allocations": [

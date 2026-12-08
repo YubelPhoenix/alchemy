@@ -59838,10 +59838,7 @@ msgstr "The Xian Gourmet.\nThe smell fills the room.{page_break}For a moment, th
 
 msgctxt "MsgXianInteriorsTheyreSteamedDumplingsTheyreGreatPiping"
 msgid "10653"
-msgstr ""
-"They're steamed dumplings.{page_break}"
-"They're great piping\n"
-"hot!{end_wait}"
+msgstr "They're steamed dumplings.{page_break}A hot meal feels like\na luxury on the road.{end_wait}"
 
 msgctxt "MsgXianInteriorsIsaacAndHisFriendsAreShocked"
 msgid "10654"
@@ -67464,7 +67461,7 @@ msgstr "I will pass the word\nwhen we reach the post.{end_wait}"
 
 msgctxt "MsgWeyardKegareManifestMia"
 msgid "12161"
-msgstr "We left your name off\nthe record in Xian.\nThat was my choice.{end_wait}"
+msgstr "We left my name off\nthe record in Xian.\nIt was not yours.{end_wait}"
 
 msgctxt "MsgWeyardKegareManifestNamed"
 msgid "12162"
@@ -70668,3 +70665,15 @@ msgstr "We have all four clues.\nLet us return to\nthe memorial.{end_wait}"
 msgctxt "MsgWeyardMournhollowEastHomeAfter"
 msgid "12946"
 msgstr "We traced the deliveries.\nThe people who ate here\nare still unaccounted for.{end_wait}"
+
+msgctxt "MsgWeyardAltinManifestUnrecorded"
+msgid "12947"
+msgstr "The food from Xian\nhelped us get by.\nWe owe them our thanks.{end_wait}"
+
+msgctxt "MsgWeyardKegareManifestUnrecorded"
+msgid "12948"
+msgstr "You helped them in Xian.\nBut you did it while\nwearing my face.{end_wait}"
+
+msgctxt "MsgWeyardKegareManifestUnrecordedAnswer"
+msgid "12949"
+msgstr "They needed food, Mia.\nDid it matter to them\nwhich of us they saw?{end_wait}"

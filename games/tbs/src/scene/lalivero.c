@@ -1631,12 +1631,17 @@ static void Lalivero_TalkToKegare(void) {
         Event_ShowMessageThenWait(actor, 0, 20);
       }
     }
-    if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) &&
-        GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
-      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
-          MsgWeyardKegareManifestMia : MsgWeyardKegareManifestNamed);
-      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-      Event_SetMessageId(MsgWeyardKegareManifestAnswer);
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
+      if (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
+        Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
+            MsgWeyardKegareManifestMia : MsgWeyardKegareManifestNamed);
+        Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+        Event_SetMessageId(MsgWeyardKegareManifestAnswer);
+      } else {
+        Event_SetMessageId(MsgWeyardKegareManifestUnrecorded);
+        Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+        Event_SetMessageId(MsgWeyardKegareManifestUnrecordedAnswer);
+      }
       Event_ShowMessageThenWait(actor, 0, 20);
     }
     Event_SetMessageId(MsgDarkKegareMiaRefutes);
