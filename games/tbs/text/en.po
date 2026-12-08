@@ -59815,12 +59815,7 @@ msgstr "Fresh omelettes.{page_break}The cooks here gather\nwild mushrooms to mak
 
 msgctxt "MsgBilibinTheresABookEntitledAllAbout"
 msgid "10648"
-msgstr ""
-"There's a book\n"
-"entitled \"All About Items.\"{page_break}"
-"According to the book,\n"
-"there are many unknown\n"
-"items in the world.{end_wait}"
+msgstr "There's a book entitled\n\"All About Items.\"{page_break}It says many items in\nWeyard are still unknown.\nWhat else have we lost?{end_wait}"
 
 msgctxt "MsgImilItLooksLikePorridgeItIs"
 msgid "10649"
@@ -69827,7 +69822,7 @@ msgstr "I hope they never need\nthat smoke bomb.\nThe roads are cruel.{end_wait}
 
 msgctxt "MsgWeyardMournhollowEastHomeTable"
 msgid "12735"
-msgstr "Dust coats the table.\nThe room is silent.{end_wait}"
+msgstr "An empty flour sack.\nThe provisioner may\nhave kept a record.{end_wait}"
 
 msgctxt "MsgWeyardKegareChallengeReturn"
 msgid "12736"
@@ -70661,3 +70656,15 @@ msgstr "Hear his account before\nwe go to the ruins?{end_now}"
 msgctxt "MsgWeyardLaliveroEarlyGrainLater"
 msgid "12943"
 msgstr "Go to the ruins, then.\nI will still be here\nwhen you return.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowEastHomeCargo"
+msgid "12944"
+msgstr "The flour sack is empty.\nThe provisioner recorded\nthat the carts were sent{page_break}elsewhere. The other\nrecords may tell us more.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowEastHomeMemorial"
+msgid "12945"
+msgstr "We have all four clues.\nLet us return to\nthe memorial.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowEastHomeAfter"
+msgid "12946"
+msgstr "We traced the deliveries.\nThe people who ate here\nare still unaccounted for.{end_wait}"

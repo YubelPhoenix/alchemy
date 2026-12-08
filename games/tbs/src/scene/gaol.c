@@ -839,7 +839,17 @@ static const struct Trigger MournhollowProvisionerTriggers[]={{TRIGGER_EXIT,1,CO
 /* A furnished abandoned residence, not a fifth investigation clue. */
 static void MournhollowEastHomeTable(void) {
  Event_Start();
- FieldMessage_Show(MsgWeyardMournhollowEastHomeTable,1);
+ if (GameFlag_Get(FLAG_MOURNHOLLOW_RECONSTRUCTED))
+   FieldMessage_Show(MsgWeyardMournhollowEastHomeAfter,1);
+ else if (GameFlag_Get(FLAG_MOURNHOLLOW_RECORDS_READ) &&
+          GameFlag_Get(FLAG_MOURNHOLLOW_COTTAGE_READ) &&
+          GameFlag_Get(FLAG_MOURNHOLLOW_HOME_READ) &&
+          GameFlag_Get(FLAG_MOURNHOLLOW_PROVISIONER_READ))
+   FieldMessage_Show(MsgWeyardMournhollowEastHomeMemorial,1);
+ else if (GameFlag_Get(FLAG_MOURNHOLLOW_PROVISIONER_READ))
+   FieldMessage_Show(MsgWeyardMournhollowEastHomeCargo,1);
+ else
+   FieldMessage_Show(MsgWeyardMournhollowEastHomeTable,1);
  Event_End();
 }
 static const struct SceneEntrance MournhollowEastHomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};

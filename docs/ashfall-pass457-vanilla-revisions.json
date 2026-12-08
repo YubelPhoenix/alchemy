@@ -2098,6 +2098,20 @@
       "original": "Mama, why did you\\nlisten to my brother?{end_wait}",
       "revised": "Mama, why believe him?\nWe need the money\nfor our rent.{end_wait}",
       "reason": "Preserve the child’s reproach and connect the existing family gambling dispute to the rent explicitly established in the adjacent dialogue."
+    },
+    {
+      "id": "10648",
+      "context": "MsgBilibinTheresABookEntitledAllAbout",
+      "original": "There's a book\\nentitled \\\"All About Items.\\\"{page_break}According to the book,\\nthere are many unknown\\nitems in the world.{end_wait}",
+      "revised": "There's a book entitled\n\\\"All About Items.\\\"{page_break}It says many items in\nWeyard are still unknown.\nWhat else have we lost?{end_wait}",
+      "reason": "Stock book retains title and unknown-items statement; connects exploration to loss of old knowledge."
+    },
+    {
+      "id": "12735",
+      "context": "MsgWeyardMournhollowEastHomeTable",
+      "original": "Dust coats the table.\\nThe room is silent.{end_wait}",
+      "revised": "An empty flour sack.\nThe provisioner may\nhave kept a record.{end_wait}",
+      "reason": "Optional signpost to the existing provisioner clue, not independent evidence."
     }
   ],
   "additions": [
@@ -3423,6 +3437,24 @@
       "context": "MsgWeyardLaliveroEarlyGrainLater",
       "text": "Go to the ruins, then.\nI will still be here\nwhen you return.{end_wait}",
       "reason": "Decline retains normal post-Venus investigation."
+    },
+    {
+      "id": "12944",
+      "context": "MsgWeyardMournhollowEastHomeCargo",
+      "text": "The flour sack is empty.\nThe provisioner recorded\nthat the carts were sent{page_break}elsewhere. The other\nrecords may tell us more.{end_wait}",
+      "reason": "Hint after earned provisioner clue; no new evidence."
+    },
+    {
+      "id": "12945",
+      "context": "MsgWeyardMournhollowEastHomeMemorial",
+      "text": "We have all four clues.\nLet us return to\nthe memorial.{end_wait}",
+      "reason": "Signpost only after all four evidence flags."
+    },
+    {
+      "id": "12946",
+      "context": "MsgWeyardMournhollowEastHomeAfter",
+      "text": "We traced the deliveries.\nThe people who ate here\nare still unaccounted for.{end_wait}",
+      "reason": "After reconstruction, preserve uncertainty about missing households."
     }
   ],
   "item_slot_allocations": [
