@@ -1965,6 +1965,13 @@
       "original": "The people visiting from\\nthe east are all stuck at\\nKaragol Sea Port.{end_wait}",
       "revised": "The eastern travelers\nstill wait at Karagol\nSea Port for a way home.{end_wait}",
       "reason": "Fresh baseline-identical vanilla replacement; preserve travelers’ origin and location, foreground their inability to return home."
+    },
+    {
+      "id": "09199",
+      "context": "message",
+      "original": "You brought us all here!\\nTake responsibility for\\nit! Responsibility!{end_wait}",
+      "revised": "You brought us here!\nOur families are waiting.\nYou owe us a way home.{end_wait}",
+      "reason": "Fresh baseline-identical replacement in the post-Colosso stranded-tour-group confrontation at Tolbi docks. Keep the angry passenger’s demand for accountability and return home, rather than inventing a new cause or actor knowledge."
     }
   ],
   "additions": [

@@ -50418,10 +50418,7 @@ msgstr "The road is blocked.\nNo ship will take us.\nWe cannot get home.{end_wai
 
 msgctxt "message"
 msgid "09199"
-msgstr ""
-"You brought us all here!\n"
-"Take responsibility for\n"
-"it! Responsibility!{end_wait}"
+msgstr "You brought us here!\nOur families are waiting.\nYou owe us a way home.{end_wait}"
 
 msgctxt "message"
 msgid "09200"

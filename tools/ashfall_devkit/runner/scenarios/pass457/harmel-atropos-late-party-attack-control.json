@@ -1,0 +1,126 @@
+{
+  "name": "Pass457 Atropos late party attack-only negative tactical control",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HarmelChapel",
+    "entrance": 0,
+    "xz": [
+      128,
+      152
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": [
+      "0x91b",
+      "0x91c"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "altar"
+    },
+    {
+      "walk_to": [
+        128,
+        136
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.15
+    },
+    {
+      "press": "A",
+      "hold": 0.1,
+      "wait": 2
+    },
+    {
+      "shot": "challenge"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel"
+      }
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 391,
+        "sequence_result": 0,
+        "flags": {
+          "0x91b": 1,
+          "0x91c": 0
+        }
+      },
+      "press": "A",
+      "max": 160,
+      "wait": 0.6,
+      "hold": 0.12
+    },
+    {
+      "wait": 10
+    },
+    {
+      "shot": "atropos-initialized"
+    },
+    {
+      "battle_checkpoint": "atropos-cadence-start"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 60,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x91b": 0,
+          "0x91c": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x91b",
+          "0x91c"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": 88,
+        "flags": {
+          "0x91b": 0,
+          "0x91c": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-after-continue"
+    }
+  ]
+}
