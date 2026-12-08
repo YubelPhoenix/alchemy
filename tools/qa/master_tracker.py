@@ -43,17 +43,28 @@ def active_pass(data):
     """An explicitly open next pass may contain dated work, not a closed checkpoint."""
     current = data['checkpoint']
     pending = data.get('open_pass')
-    return pending if type(pending) is int and pending == current + 1 else current
+    if type(pending) is not int or pending != current + 1:
+        return current
+    working = data.get('working_pass', pending)
+    return working if type(working) is int and working >= pending else pending
 
 
 def audit(data):
     errors, warnings = [], []
     rows = data['entries']; current = active_pass(data)
     if 'open_pass' in data:
-        if current == data['checkpoint']:
+        if type(data['open_pass']) is not int or data['open_pass'] != data['checkpoint'] + 1:
             errors.append('open_pass must be exactly the next pass after the official checkpoint')
         else:
-            warnings.append(f'Pass {current} remains open; official checkpoint {data["checkpoint"]} unchanged')
+            warnings.append(f'Pass {data["open_pass"]} remains open; official checkpoint {data["checkpoint"]} unchanged')
+    if 'working_pass' in data:
+        working = data['working_pass']
+        if 'open_pass' not in data or type(working) is not int or working < data['checkpoint'] + 1:
+            errors.append('working_pass requires an open pass and cannot predate it')
+        elif current != working:
+            errors.append('working_pass requires a valid open pass')
+        elif working != data['open_pass']:
+            warnings.append(f'Working pass {working} records later development without closing the official open pass')
     ids = [row['id'] for row in rows]
     if len(ids) != len(set(ids)): errors.append('Duplicate tracker IDs')
     if REQUIRED-set(ids): errors.append('Missing required work: '+', '.join(sorted(REQUIRED-set(ids))))
@@ -377,7 +388,7 @@ def checkpoint(data, rev, evidence_dirs, out):
     stale = sorted(open_rows, key=lambda r: (r['last_known_pass'] is not None, r['last_known_pass'] or 0))
     deficit = sorted(data['policy']['allocation'], key=lambda w: -data['policy']['allocation'][w])
     record = dict(
-        commit=head, tree=tree, pass_=cur, open_pass=data.get("open_pass"), compared_with=rev,
+        commit=head, tree=tree, pass_=cur, open_pass=data.get("open_pass"), working_pass=data.get("working_pass"), compared_with=rev,
         worktree=dict(clean=not dirty, tracker_committed=tracker_committed, uncommitted=dirty[:50],
                       note='commit and tree describe HEAD; with uncommitted changes this checkpoint describes the '
                            'working tree on top of HEAD and must be regenerated after committing' if dirty else ''),
@@ -401,6 +412,7 @@ def checkpoint(data, rev, evidence_dirs, out):
     (out / 'checkpoint.json').write_text(json.dumps(record, indent=1) + '\n')
     md = [f'# Ashfall checkpoint, pass {cur}', '',
           *([f'- **OPEN development pass {data["open_pass"]}; not an official pass advancement**'] if 'open_pass' in data else []),
+          *([f'- Working development pass {data["working_pass"]} (not a closed checkpoint)'] if 'working_pass' in data else []),
           f'- commit `{head}`, tree `{tree}`, compared with `{rev}`',
           *([f'- **UNCOMMITTED**: {len(dirty)} tracked files differ from HEAD (tracker committed: {tracker_committed}); '
              'this describes the working tree on top of that commit. Regenerate after committing.'] if dirty else

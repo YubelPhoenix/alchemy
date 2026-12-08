@@ -3402,3 +3402,8 @@
 
 // Witnessed Ash Jenna exploiting the harbor rumor before Colosso.
 #define FLAG_WEYARD_ASH_DOCKS_DECOY 0xb87
+
+/* GPT: Kegare witness correction and Sarah relief return delivery. */
+#define FLAG_WEYARD_KEGARE_KALAY_CORRECTED 0xb88
+#define FLAG_WEYARD_SARAH_OIL_CARRIED 0xb89
+#define FLAG_WEYARD_SARAH_OIL_DELIVERED 0xb8a

@@ -83,7 +83,7 @@
 08704	MsgTolbiTodayIsABigDayFor	Today is a big day for\nus scalpers. Right,\nbuddy?{end_wait}
 09053	MsgTolbiWellThisYearsColossoHasEnded	Colosso's over\nfor this year.{page_break}Come back next year!\nWe'll be ready.{end_wait}
 09054	MsgTolbiItsBackToOurNormalQuiet	The streets are quiet\nwith Colosso over.{page_break}Funny. I already\nmiss the noise.{end_wait}
-09055	MsgTolbiFinalsWerent	You were in the finals,\nweren't you?{end_now}
+09055	MsgTolbiFinalsWerent	The crowd was ruthless.\nYou fought in the finals,\ndidn't you?{end_now}
 09056	message	I was moved by how\ndetermined you were, for\nsuch a small fighter.{end_wait}
 09057	message	You weren't? You look\njust like that warrior.{end_wait}
 09058	MsgTolbiWithAllThoseRevelersGoneThe	The crowds are gone.\nNow the streets\nfeel enormous.{page_break}I liked the festival.\nBut I like the quiet,\ntoo.{end_wait}

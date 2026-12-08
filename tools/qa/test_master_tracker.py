@@ -107,6 +107,13 @@ def test_checkpoint_generator(tmp_path):
 def test_open_pass_preserves_official_checkpoint():
     data = load()
     current = data['checkpoint']
+    data.pop('working_pass', None)
+    for r in data['entries']:
+        if r['last_known_pass'] is not None and r['last_known_pass'] > current + 1:
+            r['last_known_pass'] = current + 1
+        for k in ('last_implementation_pass', 'last_evidence_pass', 'last_text_pass'):
+            if r.get('audit', {}).get(k) is not None and r['audit'][k] > current + 1:
+                r['audit'][k] = current + 1
     data['open_pass'] = current + 1
     row = data['entries'][0]
     row['last_known_pass'] = current + 1
@@ -121,6 +128,13 @@ def test_open_pass_preserves_official_checkpoint():
 def test_open_pass_rejects_future_dates_and_skipped_pass():
     data = load()
     current = data['checkpoint']
+    data.pop('working_pass', None)
+    for r in data['entries']:
+        if r['last_known_pass'] is not None and r['last_known_pass'] > current + 1:
+            r['last_known_pass'] = current + 1
+        for k in ('last_implementation_pass', 'last_evidence_pass', 'last_text_pass'):
+            if r.get('audit', {}).get(k) is not None and r['audit'][k] > current + 1:
+                r['audit'][k] = current + 1
     data['open_pass'] = current + 2
     assert any('open_pass must' in e for e in mt.audit(data)[0])
     data['open_pass'] = current + 1
@@ -129,3 +143,15 @@ def test_open_pass_rejects_future_dates_and_skipped_pass():
     row['audit']['last_evidence_pass'] = current + 2
     assert any('invalid pass' in e for e in mt.audit(data)[0])
     assert any('last_evidence_pass invalid' in e for e in mt.neglect_audit(data)[0])
+
+
+def test_working_pass_does_not_close_official_pass():
+    data = load()
+    current = data['checkpoint']
+    data['open_pass'] = current + 1
+    data['working_pass'] = current + 3
+    assert mt.active_pass(data) == current + 3
+    assert not mt.audit(data)[0]
+    assert any('open development pass' in e for e in mt.evidence_audit(data, True)[0])
+    data['working_pass'] = current
+    assert any('working_pass' in e for e in mt.audit(data)[0])

@@ -2238,6 +2238,13 @@
       "original": "I'm amazed people can\\nactually cross the logs\\nwithout falling in!{end_wait}",
       "revised": "One slip on those logs,\nand the crowd will roar.\nI pity the contestants.{end_wait}",
       "reason": "Preserve the log obstacle while giving the spectacle of Colosso a darker human reaction."
+    },
+    {
+      "id": "09055",
+      "context": "MsgTolbiFinalsWerent",
+      "original": "You were in the finals,\\nweren't you?{end_now}",
+      "revised": "The crowd was ruthless.\nYou fought in the finals,\ndidn't you?{end_now}",
+      "reason": "Preserve the post-Colosso yes/no question while reflecting the cruelty of the spectacle."
     }
   ],
   "additions": [
@@ -3731,6 +3738,66 @@
       "context": "MsgWeyardOssuaryCryptEmpty",
       "text": "The recess is empty.\nThe stone bears no name.{end_wait}",
       "reason": "Connect the existing Vigil Ring to the eastern burial court without changing eligibility or adding loot."
+    },
+    {
+      "id": "12973",
+      "context": "MsgWeyardKegareKalayCorrectMia",
+      "text": "I fought my double.\nBut I can't undo what\nshe said in my name.{page_break}Please tell the others\nthat I never asked for\ntheir route.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12974",
+      "context": "MsgWeyardKegareKalayCorrectWitness",
+      "text": "I will set that right.\nI should have listened\nbefore I spoke.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12975",
+      "context": "MsgWeyardKegareKalayCorrectRepeat",
+      "text": "I've told the others\nwhat really happened.\nI'm sorry, Mia.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12976",
+      "context": "MsgWeyardKegareKalayCorrectThought",
+      "text": "A face is not proof.\nI won't forget that\nso easily again.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12977",
+      "context": "MsgWeyardSarahOilOffer",
+      "text": "The families can ask\nme about the list here.\nIt will stay private.{page_break}I have spare lamp oil.\nThe boatmen in Lalivero\ncould use it.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12978",
+      "context": "MsgWeyardSarahOilChoice",
+      "text": "Carry the sealed oil\nparcel to Lalivero?{end_now}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12979",
+      "context": "MsgWeyardSarahOilDefer",
+      "text": "I'll keep it here\nfor another journey.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12980",
+      "context": "MsgWeyardSarahOilAccept",
+      "text": "Take this sealed parcel.\nThere are no names\non the wrapping.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12981",
+      "context": "MsgWeyardSarahOilReceipt",
+      "text": "Oil from Kalay?\nWe'll keep the lamps lit\nlonger on the shore.{page_break}Tell the merchant\nwe're grateful for it.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
+    },
+    {
+      "id": "12982",
+      "context": "MsgWeyardSarahOilRepeat",
+      "text": "The oil is with the\nboatmen now. They'll\nkeep watch after dark.{end_wait}",
+      "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
     }
   ],
   "item_slot_allocations": [

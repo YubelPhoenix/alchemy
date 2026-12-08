@@ -49541,9 +49541,7 @@ msgstr ""
 
 msgctxt "MsgTolbiFinalsWerent"
 msgid "09055"
-msgstr ""
-"You were in the finals,\n"
-"weren't you?{end_now}"
+msgstr "The crowd was ruthless.\nYou fought in the finals,\ndidn't you?{end_now}"
 
 msgctxt "message"
 msgid "09056"
@@ -70732,3 +70730,43 @@ msgstr "A narrow recess.\nSomething stirs nearby.\nThe guardian still waits.{end
 msgctxt "MsgWeyardOssuaryCryptEmpty"
 msgid "12972"
 msgstr "The recess is empty.\nThe stone bears no name.{end_wait}"
+
+msgctxt "MsgWeyardKegareKalayCorrectMia"
+msgid "12973"
+msgstr "I fought my double.\nBut I can't undo what\nshe said in my name.{page_break}Please tell the others\nthat I never asked for\ntheir route.{end_wait}"
+
+msgctxt "MsgWeyardKegareKalayCorrectWitness"
+msgid "12974"
+msgstr "I will set that right.\nI should have listened\nbefore I spoke.{end_wait}"
+
+msgctxt "MsgWeyardKegareKalayCorrectRepeat"
+msgid "12975"
+msgstr "I've told the others\nwhat really happened.\nI'm sorry, Mia.{end_wait}"
+
+msgctxt "MsgWeyardKegareKalayCorrectThought"
+msgid "12976"
+msgstr "A face is not proof.\nI won't forget that\nso easily again.{end_wait}"
+
+msgctxt "MsgWeyardSarahOilOffer"
+msgid "12977"
+msgstr "The families can ask\nme about the list here.\nIt will stay private.{page_break}I have spare lamp oil.\nThe boatmen in Lalivero\ncould use it.{end_wait}"
+
+msgctxt "MsgWeyardSarahOilChoice"
+msgid "12978"
+msgstr "Carry the sealed oil\nparcel to Lalivero?{end_now}"
+
+msgctxt "MsgWeyardSarahOilDefer"
+msgid "12979"
+msgstr "I'll keep it here\nfor another journey.{end_wait}"
+
+msgctxt "MsgWeyardSarahOilAccept"
+msgid "12980"
+msgstr "Take this sealed parcel.\nThere are no names\non the wrapping.{end_wait}"
+
+msgctxt "MsgWeyardSarahOilReceipt"
+msgid "12981"
+msgstr "Oil from Kalay?\nWe'll keep the lamps lit\nlonger on the shore.{page_break}Tell the merchant\nwe're grateful for it.{end_wait}"
+
+msgctxt "MsgWeyardSarahOilRepeat"
+msgid "12982"
+msgstr "The oil is with the\nboatmen now. They'll\nkeep watch after dark.{end_wait}"

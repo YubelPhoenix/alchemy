@@ -1202,6 +1202,20 @@ const struct Trigger *Lalivero_GetTriggers(void) {
 /// pick or leave. A defeat comes back here and she waits.
 /* Local relief and Kalay's registry can be established in either order.
  * Only a witnessed resident handover authorizes Isaac to carry the list. */
+/* Complete the return delivery even if Sarah has already departed. */
+static void Lalivero_SarahOilReceipt(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_OIL_CARRIED)) return;
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_OIL_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardSarahOilRepeat);
+  } else {
+    Event_SetMessageId(MsgWeyardSarahOilReceipt);
+    GameFlag_Set(FLAG_WEYARD_SARAH_OIL_DELIVERED);
+  }
+  Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
+}
+
 static void Lalivero_SarahReliefHandover(void) {
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
       !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
@@ -1254,6 +1268,7 @@ static void Lalivero_WomanAfterVenus(void) {
     GameFlag_Set(FLAG_WEYARD_SARAH_LALIVERO_RELIEF);
   }
   Lalivero_SarahReliefHandover();
+  Lalivero_SarahOilReceipt();
   Event_End();
 }
 

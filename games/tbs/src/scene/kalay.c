@@ -1051,6 +1051,20 @@ static void Kalay_TalkAboutForeignTraveler(void) {
   Event_End();
 }
 
+/* Only Mia, after a confirmed victory, can correct this witness's account.
+ * Do not disclose Kegare's name or claim that all danger has ended. */
+static void Kalay_KegareWitnessCorrection(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED) ||
+      !GameFlag_Get(FLAG_DARK_KEGARE_WON) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_WEYARD_KEGARE_KALAY_CORRECTED)) return;
+  Event_SetMessageId(MsgWeyardKegareKalayCorrectMia);
+  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_SetMessageId(MsgWeyardKegareKalayCorrectWitness);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  GameFlag_Set(FLAG_WEYARD_KEGARE_KALAY_CORRECTED);
+}
+
 static void Kalay_MiaReputationFollowup(void) {
   // A party member need not have a visible field actor to speak.
   if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED) ||
@@ -1069,9 +1083,11 @@ static void Kalay_MiaReputationFollowup(void) {
 
 static void Kalay_RepeatMiaDouble(void) {
   Event_Start();
-  Event_SetMessageId(MsgWeyardKegareKalayRepeat);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_KEGARE_KALAY_CORRECTED) ?
+      MsgWeyardKegareKalayCorrectRepeat : MsgWeyardKegareKalayRepeat);
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
   Kalay_MiaReputationFollowup();
+  Kalay_KegareWitnessCorrection();
   Event_End();
 }
 
@@ -1104,6 +1120,7 @@ static void Kalay_WitnessMiaDouble(void) {
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
   Kalay_MiaReputationFollowup();
   GameFlag_Set(FLAG_WEYARD_MIA_DOUBLE_WITNESSED);
+  Kalay_KegareWitnessCorrection();
   Event_End();
 }
 
@@ -1443,6 +1460,27 @@ static void Kalay_RouteRelay(void) {
 
 /* Never infer receipt from the two independent local arrangements. The
  * resident must actually have entrusted the list to the party first. */
+/* A sealed parcel is quest cargo, not a party inventory item. The
+ * private list stays with the merchant; no names travel with the oil. */
+static void Kalay_SarahOilDispatch(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_CARRIED) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_OIL_CARRIED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_OIL_DELIVERED)) return;
+  Event_SetMessageId(MsgWeyardSarahOilOffer);
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+  Event_SetMessageId(MsgWeyardSarahOilChoice);
+  Event_OpenMessage(ACTOR_ITEM_MERCHANT, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardSarahOilDefer);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_SARAH_OIL_CARRIED);
+    Event_SetMessageId(MsgWeyardSarahOilAccept);
+  }
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+}
+
 static void Kalay_SarahReliefReceipt(void) {
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
       !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
@@ -1481,6 +1519,7 @@ static void Kalay_TalkToItemMerchant(void) {
         Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
       }
       Kalay_SarahReliefReceipt();
+      Kalay_SarahOilDispatch();
     }
     Kalay_TravelerLead();
     Kalay_RouteRelay();
@@ -3873,6 +3912,7 @@ struct Trigger gKalay_TownTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravanMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetCanBeRash) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersWentToVault) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_WEYARD_KEGARE_KALAY_CORRECTED), MSGNO(MsgWeyardKegareKalayCorrectThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_WEYARD_MIA_DOUBLE_WITNESSED), MSGNO(MsgWeyardKalayWitnessAfterThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_MIA_JOINED_PARTY), MSGNO(MsgWeyardKegareKalayThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, CONDITION_ALWAYS, MSGNO(MsgKalayStrangeEvents) },
