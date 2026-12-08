@@ -72,14 +72,14 @@ def looks(src):
             for x in range(src.W):
                 cells = [px[x * 16 + i, y * 16 + j] for j in range(0, 16, 2) for i in range(0, 16, 2)]
                 mean = sum(sum(p) for p in cells) / (3 * len(cells))
-                red = sum(1 for p in cells if p[0] > 170 and p[1] < 80 and p[2] < 80)
+                red = sum(1 for p in cells if p[0] > 100 and p[0] > 2 * p[1] and p[0] > 2 * p[2])
                 if tuple(src.cell(li, x, y)[0] for li in range(3)) == vt:
                     out[x, y] = 'void'
                 elif mean < 14:
                     # Black is the outside where the outside is black (Altin draws it with many words); on a map
                     # whose outside is another colour (Mercury's purple) a black panel is scratch, never a picture.
                     out[x, y] = 'void' if black_outside else 'feature'
-                elif red > len(cells) // 10:
+                elif red > len(cells) // 20:
                     out[x, y] = 'feature'
                 elif src.ref in PIPE_MAPS and sum(1 for p in cells if p[0] > 140 and p[1] > 130 and p[2] > 100 and p[0] >= p[2] + 15
                          and abs(p[0] - p[1]) < 40) > len(cells) // 4:
