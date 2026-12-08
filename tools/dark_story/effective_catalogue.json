@@ -199,6 +199,11 @@
       "context": "MsgKalayChildWantsFestival",
       "tsv": "I want to see Colosso one\\nday. Mother says I should\\nlearn to sit still first.{end_wait}",
       "effective": "I wanted to see Colosso.\\nMother says we need\\nthe money for food.{end_wait}"
+    },
+    "09100": {
+      "context": "MsgTolbiInteriorsEvenWithoutTheShipsICould",
+      "tsv": "I'd make enough if they\\nreopened Silk Road.{page_break}Until then, all my\\ngoods are stuck here.{end_wait}",
+      "effective": "If Silk Road reopened,\\nI could earn a living.{page_break}Until then, my goods sit\\nhere, unsold.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

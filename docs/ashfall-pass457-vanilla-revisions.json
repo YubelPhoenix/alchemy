@@ -1951,6 +1951,20 @@
       "original": "It's too bad you can't\\ngo back...{page_break}Looks like you're stuck\\nuntil the road is\\nrepaired.{end_wait}",
       "revised": "It's hard being stranded\nso far from home.{page_break}Until the road is repaired,\nthere's no way back.{end_wait}",
       "reason": "Preserve Tolbi road closure and the stranded eastern visitors; emphasize displacement instead of dismissing the traveler. Fresh vanilla replacement."
+    },
+    {
+      "id": "09100",
+      "context": "MsgTolbiInteriorsEvenWithoutTheShipsICould",
+      "original": "I'd make enough if they\\nreopened Silk Road.{page_break}Until then, all my\\ngoods are stuck here.{end_wait}",
+      "revised": "If Silk Road reopened,\nI could earn a living.{page_break}Until then, my goods sit\nhere, unsold.{end_wait}",
+      "reason": "Rework of previously revised merchant dialogue, not a fresh vanilla replacement; preserve the explicit dependence on Silk Road and stuck goods while making loss of livelihood concrete."
+    },
+    {
+      "id": "09099",
+      "context": "message",
+      "original": "The people visiting from\\nthe east are all stuck at\\nKaragol Sea Port.{end_wait}",
+      "revised": "The eastern travelers\nstill wait at Karagol\nSea Port for a way home.{end_wait}",
+      "reason": "Fresh baseline-identical vanilla replacement; preserve travelers’ origin and location, foreground their inability to return home."
     }
   ],
   "additions": [

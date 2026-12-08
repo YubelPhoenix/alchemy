@@ -23,8 +23,13 @@ def test_old_map_region_exact_except_new_gate_cells():
     assert all(s.cell(0,*xy)[1]==0 for xy in [(29,8),(29,18)])
 
 def test_existing_registry_and_new_palette_reuse():
-    p=mapfab.project(); rows=integrate.numeric_rows((ROOT/integrate.MAPS_C).read_text()); assert len(rows)==248
-    assert digest(rows[:247])=='7227eca62fe405bdad458bd2f6ba56a4dfe3d6c03eb97ba447d1cfb19cb39f41'
+    p=mapfab.project(); rows=integrate.numeric_rows((ROOT/integrate.MAPS_C).read_text()); assert len(rows)>=248
+    # Later append-only maps are legitimate. The only approved change to the
+    # original prefix is throne palette resource 924 (d7bafb0746).
+    prefix=[list(row) for row in rows[:247]]
+    assert prefix[186]==[684,686,924,57,58,59]
+    prefix[186]=[684,686,56,57,58,59]
+    assert digest(prefix)=='7227eca62fe405bdad458bd2f6ba56a4dfe3d6c03eb97ba447d1cfb19cb39f41'
     assert rows[247][1:]==rows[228][1:]
     assert 'MournhollowEastHome' in p.scenes[247]
     assert not p.render(225)[1] and not p.render(247)[1]

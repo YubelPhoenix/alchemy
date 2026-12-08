@@ -49844,14 +49844,11 @@ msgstr "It's hard being stranded\nso far from home.{page_break}Until the road is
 
 msgctxt "message"
 msgid "09099"
-msgstr ""
-"The people visiting from\n"
-"the east are all stuck at\n"
-"Karagol Sea Port.{end_wait}"
+msgstr "The eastern travelers\nstill wait at Karagol\nSea Port for a way home.{end_wait}"
 
 msgctxt "MsgTolbiInteriorsEvenWithoutTheShipsICould"
 msgid "09100"
-msgstr "I'd make enough if they\nreopened Silk Road.{page_break}Until then, all my\ngoods are stuck here.{end_wait}"
+msgstr "If Silk Road reopened,\nI could earn a living.{page_break}Until then, my goods sit\nhere, unsold.{end_wait}"
 
 msgctxt "MsgTolbiRightOneWell"
 msgid "09101"

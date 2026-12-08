@@ -41,8 +41,15 @@ return 0;}
 
 def test_family_branch_precedence():
     src=(ROOT/'games/tbs/src/scene/gaol.c').read_text()
-    for trig,old,new in [('TRIGGER_TALK','MsgWeyardBlackmereFamilyMarksTalk','MsgWeyardMournhollowJointFamily'),('PSYNERGY_ON_ACTOR(ABILITY_MIND_READ)','MsgWeyardBlackmereFamilyMarksMind','MsgWeyardMournhollowJointFamilyMind')]:
-        assert src.index(f'{trig},ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_JOINT_REVIEW),MSGNO({new})')<src.index(f'{trig},ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_OSSUARY_IMPRESSIONS_SHARED),MSGNO({old})')
+    # The aunt now uses a scripted event to retain the theft aftermath.
+    # Assert dispatch and the actual mutually exclusive branch ordering.
+    assert '{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(BlackmereFamilyTalk)}' in src
+    talk=section('gaol.c','static void BlackmereFamilyTalk(void) {','static void BlackmereTheftTalk(void)')
+    joint='if (GameFlag_Get(FLAG_MOURNHOLLOW_JOINT_REVIEW)) msg=MsgWeyardMournhollowJointFamily;'
+    marks='else if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_SHARED)) msg=MsgWeyardBlackmereFamilyMarksTalk;'
+    assert talk.index(joint)<talk.index(marks)<talk.index('BlackmereSay(ACTOR_FIRST_PLACED,msg);')
+    trig='PSYNERGY_ON_ACTOR(ABILITY_MIND_READ)'
+    assert src.index(f'{trig},ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_MOURNHOLLOW_JOINT_REVIEW),MSGNO(MsgWeyardMournhollowJointFamilyMind)')<src.index(f'{trig},ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_OSSUARY_IMPRESSIONS_SHARED),MSGNO(MsgWeyardBlackmereFamilyMarksMind)')
 
 def test_replacements_and_additions_registered():
     p='games/tbs/text/en.po';base=entries(subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True)); now=entries((ROOT/p).read_text());ledger=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text()); rows={r['id']:r for r in ledger['replacements']}
