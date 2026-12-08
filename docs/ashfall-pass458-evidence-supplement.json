@@ -1,0 +1,310 @@
+{
+  "development_pass": 458,
+  "official_checkpoint": 456,
+  "official_open_pass": 457,
+  "retained_assignments": 62,
+  "retained_original_maps": 68,
+  "prior_records": 1020,
+  "summary": {
+    "total": 1042,
+    "included_report_bytes": 788,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 749,
+      "failed": 266,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "supplement_1021_1042": [
+    {
+      "index": 1021,
+      "sha256": "852ee5afd1e71a75a1b238195e6d58e2fa8a5e0b62ab2f069a9b6cbb2cceefd2",
+      "scenario": "Pass457 Varethia beach landing 6516,3000 denied control",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/beach-6516-3000/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1022,
+      "sha256": "3a07b03b8566abbf7efbeec78a71d4694bee427fa89548f4d72e2b86fab6a010",
+      "scenario": "Pass457 Varethia beach landing 8972,5148",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/beach-8972-5148/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1023,
+      "sha256": "4e1a14f10c4de21573b8468ff4c80d507aad3783f965afed07cc2d0c8a344100",
+      "scenario": "Pass457 Varethia beach landing 9112,4084",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/beach-9112-4084/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1024,
+      "sha256": "2d8b77ee76abc781136db0eb095ad57c4bc47e8d19c4ed0cecf02a8386d50b7e",
+      "scenario": "Pass457 Varethia beach landing 9516,4440",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/beach-9516-4440/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1025,
+      "sha256": "0f92c1960163858f7bc295a7897ab2b19a9975044d9075794ebc00994eed0d10",
+      "scenario": "Blackmere connected theft investigation via aunt, mercy, original purse 0; actual saved first entrance",
+      "historical_status": "passed",
+      "rom_sha256": "1a22b38e2700d5ebd8c52a5b6e68fa3d197766c00c10d3642bc645a2bf6e91ff",
+      "elf_sha256": "26d5b691339a1d342bff127797871dab39e0aa7133356d94d2351276e8413bff",
+      "path": "pass458-evidence/blackmere-0-mercy/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1026,
+      "sha256": "2588982239c71c0afebadbb55f7311fd51a6488bad5931c0844607c45bc77c3a",
+      "scenario": "Blackmere connected theft investigation via aunt, reclaim, original purse 0; actual saved first entrance",
+      "historical_status": "passed",
+      "rom_sha256": "1a22b38e2700d5ebd8c52a5b6e68fa3d197766c00c10d3642bc645a2bf6e91ff",
+      "elf_sha256": "26d5b691339a1d342bff127797871dab39e0aa7133356d94d2351276e8413bff",
+      "path": "pass458-evidence/blackmere-0-reclaim/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1027,
+      "sha256": "e7d9ec1d9c92a11506ca4cb6fba73182db2f7bee01c6aef24f49354abbaedf67",
+      "scenario": "Blackmere connected theft investigation via aunt, mercy, original purse 23; actual saved first entrance",
+      "historical_status": "passed",
+      "rom_sha256": "1a22b38e2700d5ebd8c52a5b6e68fa3d197766c00c10d3642bc645a2bf6e91ff",
+      "elf_sha256": "26d5b691339a1d342bff127797871dab39e0aa7133356d94d2351276e8413bff",
+      "path": "pass458-evidence/blackmere-23-mercy/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1028,
+      "sha256": "5f3216f9dd39fefb2a7c9b440470838e6237dad8b3b6fa183a17cd65f2805dad",
+      "scenario": "Blackmere connected theft investigation via aunt, reclaim, original purse 23; actual saved first entrance",
+      "historical_status": "passed",
+      "rom_sha256": "1a22b38e2700d5ebd8c52a5b6e68fa3d197766c00c10d3642bc645a2bf6e91ff",
+      "elf_sha256": "26d5b691339a1d342bff127797871dab39e0aa7133356d94d2351276e8413bff",
+      "path": "pass458-evidence/blackmere-23-reclaim/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1029,
+      "sha256": "511dc06f90090c580c3b4a99d9ba00de17b13ebec084f254a14c4a7ed1e310c5",
+      "scenario": "Blackmere resolved mercy, native home exit, world exit, reentry and no duplicate theft",
+      "historical_status": "passed",
+      "rom_sha256": "1a22b38e2700d5ebd8c52a5b6e68fa3d197766c00c10d3642bc645a2bf6e91ff",
+      "elf_sha256": "26d5b691339a1d342bff127797871dab39e0aa7133356d94d2351276e8413bff",
+      "path": "pass458-evidence/blackmere-repeat/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1030,
+      "sha256": "52751690b2c4302533f7575e0c0f3c70ca7036f12aa4d284b5bfc7d0ddd722ed",
+      "scenario": "relief vessel native jump animation",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/boarding-pose-1/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1031,
+      "sha256": "bf7c1d135161777acaeb175dad78c0176d86c5b11f1b1e819e0e7226776556f9",
+      "scenario": "natural-storm-felix-central-detour",
+      "historical_status": "failed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/felix-central/report.json",
+      "error": "walk_to did not reach (328,920) within 6: (304.6,916.6)",
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1032,
+      "sha256": "5795454a1c760ca1ba3615884ed9c1503b3848e07ff7159cbbf3be83166fbeb0",
+      "scenario": "natural-storm-felix-east-detour",
+      "historical_status": "failed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/felix-east/report.json",
+      "error": "walk_to did not reach (440,760) within 6: (456.9,728.6)",
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1033,
+      "sha256": "adc99f2a15b37c9d0b1f29142c4eb03b4fa580a3080de55f22479e41094870ed",
+      "scenario": "ash-gate-testimony-earned",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/recheck-ash-gate-testimony-earned/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1034,
+      "sha256": "71c02e41513312934a79386db998b2d878cd206414820c27e61db087f788ba9a",
+      "scenario": "ash-gate-testimony-unearned",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/recheck-ash-gate-testimony-unearned/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1035,
+      "sha256": "3c49bc212adefe8c78a8f0413dfdb45afd0aa8ad3a3bca50d6d9cfe4aec84ca4",
+      "scenario": "sarah-relief-handover-sarah-present",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/recheck-sarah-relief-handover-sarah-present/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1036,
+      "sha256": "d9d9be348c85d3bb8940dd29bcaeaad688b7046d96c4bf5de32832045a688306",
+      "scenario": "sarah-relief-no-handover",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/recheck-sarah-relief-no-handover/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1037,
+      "sha256": "68f463762b7a136ec06a5e215fbb22d39c0028f787db600194d2562b20808229",
+      "scenario": "ship-chart",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/ship-chart/chart-report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1038,
+      "sha256": "5455b26562efcedef11e8e02944d96d89632b5ed7e8e11461b68d975b730edec",
+      "scenario": "natural-storm-menu-save",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/storm-felix-chain-3/000/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1039,
+      "sha256": "66a9fc72e88d828a56d09786235f8096447b62afbe26259c15f87d88aec49b39",
+      "scenario": "natural-storm-house-to-east-path",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/storm-felix-chain-3/001/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1040,
+      "sha256": "8303900f1c2283c2ab363029f7aa366a7adda39f7a09f4d1982f62ecd80e89b7",
+      "scenario": "natural-storm-garet-join-handoff",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/storm-felix-chain-3/002/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1041,
+      "sha256": "9aee9371eb583706dda7fcd31d5bc7044b1add2e113bcd3f520345aab6c243bb",
+      "scenario": "natural-storm-boulder-handoff",
+      "historical_status": "passed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/storm-felix-chain-3/003/report.json",
+      "error": null,
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    },
+    {
+      "index": 1042,
+      "sha256": "7cbc0eef51f5b64eb67339c7fd681844d65563dbbffa13b9a4e363c35bd60b15",
+      "scenario": "natural-storm-felix-rescue",
+      "historical_status": "failed",
+      "rom_sha256": "4de6e425e304762f413d0c1fca99365101ec0b8239d98a08707b827dc385e86b",
+      "elf_sha256": "a1b3c0fa581766604327c175876e884baf9ca5650355ab54e73889607357f00c",
+      "path": "pass458-evidence/storm-felix-chain-3/004/report.json",
+      "error": "walk_to did not reach (56,760) within 6: (60.6,640.8)",
+      "evidence_tier": "native diagnostic or chain segment; natural provenance only if explicitly established in report"
+    }
+  ],
+  "tracker_owner_updates": {
+    "maritime-e1": [
+      1021,
+      1022,
+      1023,
+      1024,
+      1030,
+      1037
+    ],
+    "maritime-e2": [
+      1030,
+      1037
+    ],
+    "maritime-e3": [
+      1037
+    ],
+    "maritime-e4": [
+      1022,
+      1023,
+      1024
+    ],
+    "blackmere": [
+      1025,
+      1026,
+      1027,
+      1028,
+      1029
+    ],
+    "ash-jenna": [
+      1033,
+      1034
+    ],
+    "sarah": [
+      1035,
+      1036
+    ],
+    "vale": [
+      1031,
+      1032,
+      1038,
+      1039,
+      1040,
+      1041,
+      1042
+    ]
+  },
+  "status": "Development evidence supplement; no release acceptance, no tracker dates advanced outside formal gate."
+}
