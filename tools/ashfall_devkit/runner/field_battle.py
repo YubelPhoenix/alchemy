@@ -144,13 +144,20 @@ def run(case, a):
                fixture=spec['fixture'], strategy=spec['strategy'], expect=spec['expect'])
     save = out / 'diagnostic.sav'
     rep['stamp'] = restamped_copy(Path(a.fixture_dir) / spec['fixture'], rom, sym, save)
-    s = Session(Path(a.appdir), rom, out / 'session', gdb=True, isolate=False, gdb_port=2345, save=save).start()
+    if getattr(a, 'backend', 'qt') == 'headless':
+        # Campaignforge: the same fight through libmgba 0.10.5 (headless/mgba_host); waits are game frames.
+        from headless.headless_driver import HeadlessSession
+        s = HeadlessSession(rom, out / 'session', save=save).start(); pause = s.advance
+        rep['backend'] = 'headless mgba_host (libmgba 0.10.5)'
+    else:
+        s = Session(Path(a.appdir), rom, out / 'session', gdb=True, isolate=False, gdb_port=2345, save=save).start()
+        pause = time.sleep
     try:
         # With its GDB stub on, mGBA waits for a debugger before running:
         # attach and resume first, then boot.
-        time.sleep(3)
+        pause(3)
         g = s.gdb(); g.resume(); f = Field(g, sym); reader = BattleReader(g, sym)
-        time.sleep(2)
+        pause(2)
         want_scene = sym[spec['scene']]
         # Press through the title and file screen only until the save's scene
         # is running; a stray A in the field would talk, examine or open the
@@ -159,9 +166,9 @@ def run(case, a):
             g.halt(); sc = f.scene(); g.resume()
             if sc == want_scene: break
             s.press(k, 0.4, 0.18)
-        time.sleep(3)
+        pause(3)
         for _ in range(4): s.press('B', 0.5, 0.12)
-        time.sleep(1)
+        pause(1)
         g.halt(); rep['field_start'] = dict(scene=f.scene(), entrance=f.entrance(), stale_result=f.sequence_result()); g.resume()
         s.frame(out / 'field-start.png')
         if rep['field_start']['scene'] != want_scene:
@@ -189,7 +196,7 @@ def run(case, a):
             s.press('A', 1.0)
         else:
             rep['error'] = f"battle did not start (leader at start {rep['field_start'].get('leader')}, after entry {rep.get('after_entry_leader')}, facing taps {[r and r['facing'] for r in rep.get('face', {}).get('readings', [])]})"; s.frame(out / 'no-battle.png'); return rep
-        time.sleep(3); first = reader.snapshot(); s.frame(out / 'battle.png')
+        pause(3); first = reader.snapshot(); s.frame(out / 'battle.png')
         rep['battle'] = dict(formation=first.get('formation'), enemies=[e['hp'] for e in first.get('enemies', [])],
                              party=[p['hp'] for p in first.get('party', [])])
         # Fight or flee until the scene is no longer the battle.
@@ -217,7 +224,7 @@ def run(case, a):
         rep['flee_attempts'] = fled_tries if spec['strategy'] == 'flee' else None
         if spec['strategy'] == 'plan': rep['commands_chosen'] = chosen
         # Back on the field: let return events run with no input, then read.
-        time.sleep(6); s.frame(out / 'after.png')
+        pause(6); s.frame(out / 'after.png')
         g.halt()
         try:
             rep['after'] = dict(scene=f.scene(), entrance=f.entrance(), sequence_result=f.sequence_result(),
@@ -239,10 +246,13 @@ def run(case, a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('case', choices=sorted(CASES)); ap.add_argument('--rom', required=True)
-    ap.add_argument('--elf', required=True); ap.add_argument('--appdir', required=True)
+    ap.add_argument('--elf', required=True); ap.add_argument('--appdir')
+    ap.add_argument('--backend', choices=('qt', 'headless'), default='qt')
     ap.add_argument('--fixture-dir', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--max-seconds', type=int, default=300)
     a = ap.parse_args()
+    if a.backend == 'qt' and not a.appdir:
+        ap.error('--appdir is required for the Qt backend')
     rep = run(a.case, a)
     rep.setdefault('passed', False)
     (Path(a.out) / 'report.json').write_text(json.dumps(rep, indent=1))
