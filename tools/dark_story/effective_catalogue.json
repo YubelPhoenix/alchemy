@@ -219,6 +219,11 @@
       "context": "MsgWeyardMournhollowEastHomeTable",
       "tsv": "Dust coats the table.\\nThe room is silent.{end_wait}",
       "effective": "An empty flour sack.\\nThe provisioner may\\nhave kept a record.{end_wait}"
+    },
+    "06335": {
+      "context": "message",
+      "tsv": "We must look a\\nlot like a coastal\\ntown, huh?{end_now}",
+      "effective": "We used to have streets.\\nNow we look like a coastal\\ntown, don't we?{end_now}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
