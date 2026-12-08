@@ -29250,7 +29250,7 @@ msgstr "McCoy stopped work\non his palace.{page_break}That means the hired\nlumb
 
 msgctxt "MsgKolimaInteriorsWithNoMoreWorkHereKolima"
 msgid "05816"
-msgstr "The palace work is over.{page_break}Maybe Kolima will be\nquiet again. I hope the\nshopkeepers can manage.{end_wait}"
+msgstr "The palace work is over.{page_break}Some shops may not last\nuntil the next harvest.\nWhat will we do then?{end_wait}"
 
 msgctxt "MsgKolimaInteriorsIveBeenALumberjackForYears"
 msgid "05817"
@@ -70770,3 +70770,11 @@ msgstr "Oil from Kalay?\nWe'll keep the lamps lit\nlonger on the shore.{page_bre
 msgctxt "MsgWeyardSarahOilRepeat"
 msgid "12982"
 msgstr "The oil is with the\nboatmen now. They'll\nkeep watch after dark.{end_wait}"
+
+msgctxt "MsgWeyardParishWitnessAfter"
+msgid "12983"
+msgstr "The children have a place\nto sleep in the hall.\nI should have spoken up.{end_wait}"
+
+msgctxt "MsgWeyardParishOrchardAfter"
+msgid "12984"
+msgstr "I used to leave fruit\nwhere no one could see.\nNow I can fill the hall.{end_wait}"

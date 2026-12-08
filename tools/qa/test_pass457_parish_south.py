@@ -6,6 +6,7 @@ import hashlib,json,sys,unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/map_factory'))
 import mapfab
+from test_pass459_parish import baseline
 
 def digest(cells):
  return hashlib.sha256(json.dumps(cells,separators=(',',':')).encode()).hexdigest()
@@ -13,7 +14,8 @@ class ParishSouth(unittest.TestCase):
  @classmethod
  def setUpClass(cls):cls.s=mapfab.Source.get('map_editor_parishexterior')
  def test_entire_grid_and_other_regions(self):
-  s=self.s;c=s.d['cells'];self.assertEqual(len(c),16384)
+  s=self.s;current=s.d['cells'];c=baseline();self.assertEqual(len(current),16384);self.assertEqual([x[1:] for x in current],[x[1:] for x in c])
+  # The later scoped art edit is independently pinned cell-for-cell by test_pass459_parish.
   allowed={(y+oy)*128+x+ox for ox,oy in s.offs for x in [*range(3,15),*range(22,33)] for y in range(28,32)}
   self.assertEqual(digest([list(x[1:]) for x in c]),'08d292b1e6f62cb60d53c9c48fc5a63948d30d48b911a30271484378fcc2eaf7')
   north={(y+dy+oy)*128+x+dx+ox for ox,oy in s.offs for x,y in [(4,0),(9,0),(24,0),(29,0),(33,26)] for dx in range(3) for dy in range(3)}

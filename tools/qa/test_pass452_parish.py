@@ -7,22 +7,22 @@ sys.path[:0]=[str(ROOT/'tools/ashfall_devkit/map_factory'),str(ROOT/'tools')]
 import mapfab
 from dark_story_rewrite import decode_msgstr
 BASE='9a6b39b293'
+DELIVERED='f884b3c1df'
 def before(p):return subprocess.check_output(['git','show',BASE+':'+p],cwd=ROOT,text=True)
+def delivered(p):return subprocess.check_output(['git','show',DELIVERED+':'+p],cwd=ROOT,text=True)
 class Pass452(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
   cls.m=mapfab.Source.get('map_editor_parishexterior');cls.rel='games/tbs/src/map/map_editor_parishexterior/map.txt';cls.old=mapfab.viewer.grid(before(cls.rel))[1];cls.c=(ROOT/'games/tbs/src/scene/gaol.c').read_text()
  def test_exact_collision_and_existing_art_preserved(self):
-  now=list(self.m.d['cells']);self.assertEqual(len(now),len(self.old))
-  # Pass457 adds two reciprocal overworld exit triggers to the existing road.
-  # Keep the Pass452 art/collision contract intact everywhere else.
-  for x in (17,18):
-   i=30*128+x;self.assertEqual(now[i],(0x419e,1,0));now[i]=(0x419e,0,0)
+  # This is the historical Pass452 artwork contract. Subsequent intentional
+  # Pass457/459 edits have separate exact-grid and live reachability tests.
+  now=mapfab.viewer.grid(delivered(self.rel))[1];self.assertEqual(len(now),len(self.old))
   changes=[i for i,(a,b) in enumerate(zip(self.old,now)) if a!=b];self.assertEqual(len(changes),79)
   for i in changes:
    x,y=i%128,i//128;self.assertTrue(x<36 and y<32);self.assertEqual(now[i][1:],self.old[i][1:]);self.assertIn(now[i][0],(0x419e,0x4337,0x833a,0x831b,0x8359))
   for f in ('map.s','metatiles.tsv'):
-   p='games/tbs/src/map/map_editor_parishexterior/'+f;self.assertEqual((ROOT/p).read_text(),before(p))
+   p='games/tbs/src/map/map_editor_parishexterior/'+f;self.assertEqual(delivered(p),before(p))
  def test_all_entrances_reachable_with_residents(self):
   m=self.m;blocked={(12,16),(27,14),(8,16),(11,23)};start=(17,29);seen={start};q=deque([start])
   while q:
@@ -36,7 +36,9 @@ class Pass452(unittest.TestCase):
  def test_hearing_and_resident_flags_unchanged(self):
   for function in ('ParishWitness','ParishPetitioner','ParishKeeper'):
    def body(t):return t.split('static void '+function+'(void)',1)[1].split('static void ',1)[0]
-   self.assertEqual(body(self.c),body(before('games/tbs/src/scene/gaol.c')))
+   self.assertEqual(body(delivered('games/tbs/src/scene/gaol.c')),body(before('games/tbs/src/scene/gaol.c')))
+   if function!='ParishWitness':self.assertEqual(body(self.c),body(delivered('games/tbs/src/scene/gaol.c')))
+   else:self.assertIn('else Witness(FLAG_PARISH_WITNESS,MsgWeyardParishWitness);',body(self.c))
   for function in ('ParishCourtResident','ParishAssemblyResident'):
    b=self.c.split('static void '+function+'(void)',1)[1].split('\n}',1)[0];self.assertIn('GameFlag_Get(FLAG_PARISH_HEARING)',b);self.assertNotIn('GameFlag_Set',b);self.assertNotIn('PartyInventory_',b)
  def test_vanilla_ledger(self):

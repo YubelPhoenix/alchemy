@@ -893,7 +893,16 @@ static const struct Trigger MournhollowTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALW
 
 /* Diagnostic settlement pairs: no public world-map route until all other
  * residences have reciprocal doors and collision acceptance. */
-static void ParishWitness(void) { Witness(FLAG_PARISH_WITNESS,MsgWeyardParishWitness); }
+static void ParishWitness(void) {
+ if (GameFlag_Get(FLAG_PARISH_HEARING)) {
+   Event_Start(); BlackmereSay(ACTOR_FIRST_PLACED,MsgWeyardParishWitnessAfter); Event_End();
+ } else Witness(FLAG_PARISH_WITNESS,MsgWeyardParishWitness);
+}
+static void ParishOrchardKeeper(void) {
+ Event_Start();
+ BlackmereSay(ACTOR_FIRST_PLACED+1,GameFlag_Get(FLAG_PARISH_HEARING)?MsgWeyardParishOrchardAfter:MsgWeyardParishOrchardKeeper);
+ Event_End();
+}
 static void ParishPetitioner(void) {
  Event_Start(); BlackmereSay(ACTOR_FIRST_PLACED+1,MsgWeyardParishPetitioner);
  GameFlag_Set(FLAG_PARISH_PETITION); Event_End();
@@ -1135,7 +1144,7 @@ static const struct Trigger parishTriggers[]={
  {TRIGGER_EXIT,3,CONDITION_ALWAYS,3},{TRIGGER_EXIT,4,CONDITION_ALWAYS,4},
  {TRIGGER_EXIT,2,CONDITION_ALWAYS,2},{TRIGGER_TALK,ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(ParishWitness)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardParishWitnessMind)},
- {TRIGGER_TALK,ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,MSGNO(MsgWeyardParishOrchardKeeper)},
+ {TRIGGER_TALK,ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,EVENT(ParishOrchardKeeper)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,MSGNO(MsgWeyardParishOrchardKeeperMind)},
  {TRIGGER_TALK,ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,EVENT(ParishCourtResident)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,MSGNO(MsgWeyardParishCourtMind)},
