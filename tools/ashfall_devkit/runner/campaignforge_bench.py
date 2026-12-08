@@ -30,8 +30,16 @@ def run(name, backend, a, tag):
     dt = time.monotonic() - t
     (out / 'runner.log').write_text(p.stdout + '\n--- stderr ---\n' + p.stderr)
     rep = next(out.rglob('report.json'), None)
-    status = json.loads(rep.read_text()).get('status') if rep else None
-    return dict(scenario=name, backend=backend, mode=tag, seconds=round(dt, 1), exit=p.returncode, status=status)
+    r = json.loads(rep.read_text()) if rep else {}
+    status = r.get('status')
+    # What the run actually did, so a fast pass can be checked: last state, steps done, failure text.
+    last = (r.get('last_completed') or {}).get('state') or {}
+    row = dict(scenario=name, backend=backend, mode=tag, seconds=round(dt, 1), exit=p.returncode, status=status,
+               steps=len(r.get('steps', []) or []), last_state={k: last[k] for k in list(last)[:12]},
+               failure=(r.get('error') or '')[:400])
+    if p.returncode != 0:
+        row['log_tail'] = (p.stdout + p.stderr)[-1200:]
+    return row
 
 
 def main(argv=None):
@@ -47,14 +55,14 @@ def main(argv=None):
                 rows.append(run(n, backend, a, f'{backend}-serial'))
             except subprocess.TimeoutExpired:
                 rows.append(dict(scenario=n, backend=backend, mode=f'{backend}-serial', seconds=a.timeout, exit='timeout', status=None))
-            print(rows[-1], flush=True)
+            print(json.dumps(rows[-1]), flush=True)
     t = time.monotonic()
     with ThreadPoolExecutor(len(a.scenarios)) as ex:
         par = list(ex.map(lambda n: run(n, 'headless', a, 'headless-parallel'), a.scenarios))
     wall = round(time.monotonic() - t, 1)
     rows += par
     for r in par:
-        print(r, flush=True)
+        print(json.dumps(r), flush=True)
     total = {m: round(sum(r['seconds'] for r in rows if r['mode'] == m), 1) for m in ('qt-serial', 'headless-serial')}
     res = dict(rom=a.rom, scenarios=a.scenarios, runs=rows, serial_total=total, headless_parallel_wall=wall,
                note='wall-clock on the CI runner; pass/fail is the runner\'s own report status')
