@@ -9,7 +9,12 @@ def test_reciprocal_and_label():
     assert 'msgid "12468"\nmsgstr "Sunken Aqueduct"' in text
     assert all(f'scene_name {room}, -1, {12468-2459}' in rules for room in ('AqueductGallery','AqueductRegulator'))
     lines=(ROOT/'src/map/map_editor_aqueductgallery/map.txt').read_text().splitlines()[1:]
-    for x in (15,16): assert tuple(int(v,16) for v in lines[27].split()[x].split(':'))[1:]==(1,1)
+    # Exit 1 cells: behaviour 1 on a flat shape. (Was "shape index 1": the rebuilt gallery's shape table numbers
+    # its flat shape 0; the requirement, a flat exit, is unchanged. Claude, Dec 8.)
+    shapes=[tuple(map(int,l.split('\t'))) for l in (ROOT/'src/map/map_editor_aqueductgallery/shapes.tsv').read_text().splitlines()[1:] if l.strip()]
+    for x in (15,16):
+        cell=tuple(int(v,16) for v in lines[27].split()[x].split(':'))
+        assert cell[1]==1 and shapes[cell[2]]==(0,0,0,0) and cell[0]!=0, cell
 def test_icon_gate():
     body=section('world_map.c','#define AQUEDUCT_ICON_X','/* Hidden until a resident of Xian')
     run_c('''#include <assert.h>\n#include <stddef.h>\n#define PIXELS(x) ((x)*65536)\nenum{FLAG_WORLD_MAP_ORDINARY_ACTORS,FLAG_HYDROS_STATUES_DEFEATED,ACTOR_TO_AQUEDUCT,WORLD_MAP_TO_AQUEDUCT,SE_MAP_EXIT};

@@ -56,6 +56,10 @@ def classes_for(s):
         for y in range(0, 7):
             for x in (15, 16):
                 c[x, y] = hallbrush.FLOOR
+    # The way in (exit 1 on the south edge) is floor the party stands on, drawn as floor: without this the brush
+    # drew its two cells as void (black) under the exit trigger (caught by test_pass457_aqueduct_access, Dec 8).
+    for x in (15, 16):
+        c[x, 27] = hallbrush.FLOOR
     return c, pins, extra
 
 
