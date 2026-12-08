@@ -96,10 +96,12 @@ jobs:
           cp "$RUNNER_TEMP"/fx/field359/*.sav "$RUNNER_TEMP/fx/field/"
           cd tools/ashfall_devkit/runner
           for case in goma-victory altin-flood-victory altin-flood-defeat altin-remnants-victory tret-strong-victory tret-control-victory fuchin-ape-victory lamakan-guard-victory survey-alcove-victory ossuary-guardian-victory; do
+            for rep in 1 2 3; do [ "$case" = tret-control-victory ] || [ $rep = 1 ] || continue
             s=$(date +%s.%N)
             python3 field_battle.py $case --backend headless --rom $GITHUB_WORKSPACE/out/tbs-en/tbs-en.gba --elf $GITHUB_WORKSPACE/out/tbs-en/tbs-en.elf \
-              --fixture-dir "$RUNNER_TEMP/fx/field" --out "$GITHUB_WORKSPACE/evidence/field-$case" | sed "s/^/FIELD $case /"
+              --fixture-dir "$RUNNER_TEMP/fx/field" --out "$GITHUB_WORKSPACE/evidence/field-$case-$rep" | sed "s/^/FIELD $case #$rep /"
             echo "FIELDTIME $case $(echo "$(date +%s.%N) - $s" | bc) s"
+            done
           done
           cd $GITHUB_WORKSPACE && find evidence -name diagnostic.sav -delete
           python3 tools/qa/evidence_summary.py evidence --title 'Field battles (headless)' | tail -15

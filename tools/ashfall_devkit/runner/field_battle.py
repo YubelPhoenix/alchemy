@@ -99,7 +99,9 @@ CASES = {
                                       flags={0xab9: 0, 0xaba: 1, 0xabb: 0, 0xac5: 0})),
     'ossuary-guardian-victory': dict(
         fixture='ossuary-guardian.sav', scene='SceneId_OssuaryVault',
-        entry=[('LEFT', 0.16, 0.8), ('A', 0.18, 1.2)],
+        # The guardian's examine cell (18,11) is directly left of the start (312,184): turn, do not step.
+        # A 0.16 s LEFT hold steps into that cell when input is frame-exact (headless), then A examines (17,11).
+        entry=[('FACE', 'LEFT', 32768), ('A', 0.18, 1.2)],
         strategy='fight', expect=dict(sequence_result=3, scene='SceneId_OssuaryVault', entrance=2,
                                       flags={0xad7: 0, 0xad8: 1, 0xad9: 0, 0xad2: 0})),
 }
