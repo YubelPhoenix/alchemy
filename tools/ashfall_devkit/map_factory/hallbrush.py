@@ -546,12 +546,13 @@ def pin_rect(model, ref, rect, at, classes=None):
     return pins
 
 
-def doorways(model, max_cells=2):
+def doorways(model, max_cells=2, ladders=False):
     """Native doorways set in a north wall, found in the model's own maps: a trigger cell group (behaviour
     1..239, at most `max_cells` wide, one row, off the map's edge) with floor south of it and wall north of it
     and on both sides. Each: {'ref', 'rect': (x, y, w, h) from the frame's top to the door row, 'door': [(dx, dy)]
-    in the rect, 'trigger'}. Stairs, arches and mine-shaft frames all come out this way; ladders and edge exits
-    do not."""
+    in the rect, 'trigger', 'kind'}. Stairs, arches and mine-shaft frames come out this way. With `ladders`, a
+    trigger one cell wide and up to two tall set in a north wall is taken too ('kind': 'ladder'): the climb out of
+    a mine shaft; its door cells are the trigger column. Edge exits never are."""
     out, seen = [], set()
     for ref in model.refs:
         src = model.src[ref]
@@ -562,18 +563,23 @@ def doorways(model, max_cells=2):
                 if 1 <= b <= 239:
                     groups.setdefault(b, []).append((x, y))
         for b, cells in groups.items():
-            ys = {y for _, y in cells}
-            xs = sorted(x for x, _ in cells)
-            if len(ys) != 1 or len(cells) > max_cells or xs[-1] - xs[0] + 1 != len(cells):
+            ys = sorted({y for _, y in cells})
+            xs = sorted({x for x, _ in cells})
+            kind = 'door'
+            if len(ys) == 1 and len(cells) <= max_cells and xs[-1] - xs[0] + 1 == len(cells):
+                y = ys[0]
+            elif ladders and len(xs) == 1 and len(cells) == 2 and ys[1] - ys[0] == 1:
+                y = ys[1]; kind = 'ladder'
+            else:
                 continue
-            y = ys.pop(); x0, x1 = xs[0], xs[-1]
+            x0, x1 = xs[0], xs[-1]; ytop = ys[0]
             cls = lambda x_, y_: cell_class(src, x_, y_)  # noqa: E731
-            if not all(cls(x, y + 1) == FLOOR and cls(x, y - 1) == WALL for x in range(x0, x1 + 1)):
+            if not all(cls(x, y + 1) == FLOOR and cls(x, ytop - 1) == WALL for x in range(x0, x1 + 1)):
                 continue
             if cls(x0 - 1, y) != WALL or cls(x1 + 1, y) != WALL:
                 continue
-            top = y
-            while top - 1 >= 0 and y - top < 4 and any(cls(x, top - 1) == WALL for x in range(x0, x1 + 1)):
+            top = ytop
+            while top - 1 >= 0 and y - top < 4 + (y - ytop) and any(cls(x, top - 1) == WALL for x in range(x0, x1 + 1)):
                 top -= 1
             rect = (x0 - 1, top, x1 - x0 + 3, y - top + 1)
             if rect[3] < 3:
@@ -583,8 +589,16 @@ def doorways(model, max_cells=2):
             if sig in seen:
                 continue
             seen.add(sig)
-            out.append(dict(ref=ref, rect=rect, door=[(x - rect[0], y - rect[1]) for x in range(x0, x1 + 1)], trigger=b))
+            door = [(x - rect[0], yy - rect[1]) for x in range(x0, x1 + 1) for yy in range(ytop, y + 1)]
+            out.append(dict(ref=ref, rect=rect, door=door, trigger=b, kind=kind))
     return out
+
+
+def _arrive(dcells, x0=0, y0=0):
+    """Where the party stands after coming through a door or down a ladder: below its bottom cells, centred."""
+    yb = max(y for _, y in dcells)
+    xs = [x for x, y in dcells if y == yb]
+    return [(x0 + min(xs)) * 16 + 8 * len(xs), (y0 + yb + 1) * 16 + 8]
 
 
 def place_door(model, classes, piece, W, H, avoid=(), far_from=None, within=None):
@@ -600,11 +614,12 @@ def place_door(model, classes, piece, W, H, avoid=(), far_from=None, within=None
         for ax in range(0, W - w + 1):
             cells = [(ax + i, ay + j) for j in range(h) for i in range(w)]
             dcells = [(ax + dx, ay + dy) for dx, dy in door]
+            bottom = [(x, y) for x, y in dcells if (x, y + 1) not in dcells]
             if any(c in avoid for c in cells):
                 continue
-            if not all(classes.get((x, y + 1)) == FLOOR for x, y in dcells):
+            if not all(classes.get((x, y + 1)) == FLOOR for x, y in bottom):
                 continue
-            if within is not None and not all((x, y + 1) in within for x, y in dcells):
+            if within is not None and not all((x, y + 1) in within for x, y in bottom):
                 continue
             if not all(classes.get(c, VOID) in (WALL, VOID) for c in cells):
                 continue
@@ -799,7 +814,9 @@ def op_hall(b, sec, rect, i, op, rng):
         # Native doorways (stairs, arches, shaft frames) pinned into the plan's north walls; each takes the exit
         # id given, and the cell south of it is where the party arrives through it.
         classes = plan_classes(mask, w, h, m.band())
-        pieces = doorways(m)
+        pieces = doorways(m, ladders=bool(op.get('ladders')))
+        if op.get('ladders') == 'only':
+            pieces = [pc for pc in pieces if pc['kind'] == 'ladder']
         mapfab.need(pieces, f'section {sec["name"]}: no native doorway in {refs}')
         if op.get('door_pieces'):
             pieces = [pieces[i % len(pieces)] for i in op['door_pieces']]
@@ -822,7 +839,7 @@ def op_hall(b, sec, rect, i, op, rng):
             mask |= set(dcells)
             last = dcells[0]
             doors_out.append(dict(exit=d['exit'], cells=[(x0 + x, y0 + y) for x, y in dcells], piece=[piece['ref'], *piece['rect']],
-                                  arrive=[(x0 + dcells[0][0]) * 16 + 8 * len(dcells), (y0 + dcells[0][1] + 1) * 16 + 8]))
+                                  arrive=_arrive(dcells, x0, y0)))
         pics, level = draw(m, classes, w, h, rng.randrange(1 << 30), keep=keep)
     else:
         pics, level = draw(m, mask, w, h, rng.randrange(1 << 30))
