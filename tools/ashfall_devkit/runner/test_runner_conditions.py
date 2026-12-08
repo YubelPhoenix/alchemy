@@ -266,7 +266,7 @@ class ActorPositionCondition(unittest.TestCase):
         r.g.put(actor+8,struct.pack('<iii',672<<16,0,128<<16))
         self.assertEqual(r.check({'actor_xz':{'9':[672,128]}},{}),[])
         self.assertTrue(r.check({'actor_xz':{'9':[672,176]}},{}))
-        with self.assertRaisesRegex(Fail,'absent or invalid'):r.actor_xz(10)
+        with self.assertRaisesRegex(Fail,'absent'):r.actor_xz(10)
         self.assertFalse(r.g.halted)
         with self.assertRaises(Fail):r.actor_xz(66)
 
@@ -279,3 +279,14 @@ class BattleReturnCondition(unittest.TestCase):
         for field, value in [('scene', 510), ('entrance', 99), ('sequence_result', -1), ('sequence_result', 1)]:
             self.assertTrue(run.check(want, dict(state, **{field:value})))
         self.assertTrue(run.check(want, {'scene': 86}))
+
+class ActorStageCondition(unittest.TestCase):
+    def test_tolerance_and_absence_distinct(self):
+        r = object.__new__(Run)
+        r.actor_position = lambda actor: [279.95,427.64] if actor == 3 else None
+        self.assertEqual(r.check({'actor_near': {'3':[280,428,1]}, 'actor_present': {'3':True,'4':False}}, {}), [])
+        self.assertTrue(r.check({'actor_near': {'3':[280,428,0]}}, {}))
+        self.assertTrue(r.check({'actor_near': {'4':[280,428,1]}}, {}))
+        self.assertTrue(r.check({'actor_present': {'3':False}}, {}))
+        with self.assertRaises(Fail): r.check({'actor_near': {'3':[280,428,17]}}, {})
+        with self.assertRaises(Fail): r.check({'actor_present': {'3':1}}, {})

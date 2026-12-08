@@ -19,6 +19,8 @@
 	.set import.Event_WaitFrames, 1
 	.set import.Event_Start, 1
 	.set import.Event_End, 1
+	.set import.Event_CallWithLastActiveActorId, 1
+	.set import.Actor_ReleaseById, 1
 	.set import.Actor_GetById, 1
 	.set import.Actor_SetSpeedParameters, 1
 	.set import.Actor_SetMovementTypeById, 1

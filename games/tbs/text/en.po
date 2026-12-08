@@ -31160,10 +31160,7 @@ msgstr "From Altin? Impossible.\nSilk Road is blocked.{page_break}No one has com
 
 msgctxt "MsgXianXianIsTheVillageOfKinu"
 msgid "06123"
-msgstr ""
-"Xian is known\n"
-"for its fine silk.{page_break}Our families have\n"
-"worked it for years.{end_wait}"
+msgstr "Xian is known for silk.\nOur families live by it.{page_break}When the roads close,\nour looms fall silent.{end_wait}"
 
 msgctxt "message"
 msgid "06124"

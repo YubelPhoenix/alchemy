@@ -1895,6 +1895,13 @@
       "original": "We should sell armor\\nto kung fu masters,\\nas well.{end_wait}",
       "revised": "Even merchants ask\nfor armor now. What\nhappened to our roads?{end_wait}",
       "reason": "Xian armor merchant’s private thought conveys the deterioration of trade roads, without asserting who is responsible."
+    },
+    {
+      "id": "06123",
+      "context": "MsgXianXianIsTheVillageOfKinu",
+      "original": "Xian is the village of\\nkinu. Kinu means silk.\\nSilk makes the best cloth.{end_wait}",
+      "revised": "Xian is known for silk.\nOur families live by it.{page_break}When the roads close,\nour looms fall silent.{end_wait}",
+      "reason": "Silk worker preserves Xian’s livelihood and makes the blocked trade route a tangible local cost without knowing the culprit."
     }
   ],
   "additions": [

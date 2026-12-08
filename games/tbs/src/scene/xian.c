@@ -360,7 +360,52 @@ static s32 Xian_ReliefCrateReady(void) {
   return column >= 16 && column <= 18 && (crate->z.fixed >> 20) == 25;
 }
 
+// Only Isaac is placed in the normal field. Bring the real Mia out of the
+// party for the confrontation, using the native party actor slot. The
+// eastern orchard lane is flat and clear; from other approaches the
+// engine can still show an unplaced party member's portrait and voice.
+static struct ActorTemplate sXianReliefMiaTemplates[] = {
+    // The party guard is in the caller. Once relief is completed this
+    // registered template must not respawn Mia during later field Psynergy.
+    { ACTOR_MIA, FLAG_WEYARD_KEGARE_XIAN_RELIEF, MOVEMENT_TYPE_STAND,
+      0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+
+static s32 Xian_StageReliefMia(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  struct Actor *mia;
+  struct Actor *crate = Actor_GetById(ACTOR_WEYARD_RELIEF_CRATES);
+  if (!leader || !crate || crate->x.part.pixel > 264 ||
+      leader->layer != 0 || Actor_GetById(ACTOR_MIA)) return 0;
+  if (leader->x.part.pixel < 268 || leader->x.part.pixel > 292 ||
+      leader->z.part.pixel < 402 || leader->z.part.pixel > 414) return 0;
+  Event_CallWithLastActiveActorId(sXianReliefMiaTemplates);
+  mia = Actor_GetById(ACTOR_MIA);
+  if (!mia || !mia->sprite) {
+    if (mia) Actor_ReleaseById(ACTOR_MIA);
+    return 0;
+  }
+  Actor_SetPosition(ACTOR_MIA, leader->x.fixed, leader->z.fixed);
+  Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_MIA, 300, 416);
+  Actor_FaceActor(ACTOR_MIA, ACTOR_WEYARD_KEGARE, 0);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_MIA, 0);
+  Event_WaitFrames(8);
+  return 1;
+}
+
+static void Xian_UnstageReliefMia(s32 staged) {
+  struct Actor *leader;
+  if (!staged) return;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader) Actor_WalkToAndWait(ACTOR_MIA, leader->x.part.pixel, leader->z.part.pixel);
+  Actor_ReleaseById(ACTOR_MIA);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 0);
+}
+
 static void Xian_TalkToReliefKegare(void) {
+  s32 staged;
   if (!Actor_GetById(ACTOR_WEYARD_KEGARE)) return;
   if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
     Event_Start();
@@ -381,12 +426,14 @@ static void Xian_TalkToReliefKegare(void) {
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardKegareXianAnswer);
     Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
-    // Mia answers the impersonation herself; no speaker if the actor is absent.
-    if (GameFlag_Get(FLAG_IN_PARTY(MIA)) && Actor_GetById(ACTOR_MIA)) {
+    // Party membership, not field-actor placement, determines who can speak.
+    if (GameFlag_Get(FLAG_IN_PARTY(MIA))) {
+      staged = Xian_StageReliefMia();
       Event_SetMessageId(MsgWeyardXianMiaNameClaim);
       Event_ShowMessageAndWait(ACTOR_MIA, 0);
       Event_SetMessageId(MsgWeyardXianKegareNameClaim);
       Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+      Xian_UnstageReliefMia(staged);
     }
     GameFlag_Set(FLAG_WEYARD_KEGARE_XIAN_RELIEF);
   }

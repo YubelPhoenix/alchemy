@@ -178,18 +178,23 @@ class Run:
                 raise Fail(f'invalid native rock state: {(rounds, phase, chosen)}')
             return dict(rounds=rounds, phase=phase, chosen=chosen)
         finally: s.g.resume()
-    def actor_xz(s, actor_id):
-        """Read an actor's position from FieldWork.actors (not the gActors slots)."""
+    def actor_position(s, actor_id):
+        """Return a live actor's coordinates or None for a null slot; reject corrupt pointers."""
         if not 0 <= actor_id < 66: raise Fail('actor ID outside FieldWork.actors')
         s.g.halt()
         try:
             fw = int.from_bytes(s.g.read(s.sym['gFieldWork'], 4), 'little')
             if not 0x02000000 <= fw <= 0x02040000 - 0x11c: raise Fail('invalid FieldWork pointer')
             ptr = int.from_bytes(s.g.read(fw + 0x14 + 4 * actor_id, 4), 'little')
-            if not 0x02000000 <= ptr <= 0x02040000 - 20: raise Fail(f'actor {actor_id} absent or invalid')
+            if ptr == 0: return None
+            if not 0x02000000 <= ptr <= 0x02040000 - 20: raise Fail(f'actor {actor_id} pointer invalid')
             x, _, z = struct.unpack('<iii', s.g.read(ptr + 8, 12))
             return [x / 65536, z / 65536]
         finally: s.g.resume()
+    def actor_xz(s, actor_id):
+        actual = s.actor_position(actor_id)
+        if actual is None: raise Fail(f'actor {actor_id} absent')
+        return actual
     def read_flags_halted(s, ids):
         """Coalesce adjacent flag bytes; caller keeps the CPU halted."""
         ids = sorted(set(ids))
@@ -266,6 +271,15 @@ class Run:
                 for actor_id, want in v.items():
                     actual = s.actor_xz(int(actor_id))
                     if actual != want: bad.append(f'actor {actor_id} position {actual} != {want}')
+            elif k in ('actor_near', 'actor_present'):
+                for actor_id, want in v.items():
+                    actual = s.actor_position(int(actor_id))
+                    if k == 'actor_present':
+                        if not isinstance(want, bool): raise Fail('actor_present requires a boolean')
+                        if (actual is not None) != want: bad.append(f'actor {actor_id} presence != {want}')
+                    else:
+                        if len(want) != 3 or not 0 <= want[2] <= 16: raise Fail('actor_near requires [x,z,tolerance 0..16]')
+                        if actual is None or any(abs(actual[i]-want[i]) > want[2] for i in (0,1)): bad.append(f'actor {actor_id} position {actual} not near {want}')
             elif k == 'item_count':
                 for item, want in v.items():
                     actual = s.item_count(int(str(item), 0))
@@ -390,6 +404,8 @@ class Run:
             rec['state'] = s.observe(st['expect']); bad = s.check(st['expect'], rec['state']); rec['ok'] = not bad
             if 'altmiller_rock_state' in st['expect']: rec['rock_state'] = s.altmiller_rock_state()
             if 'actor_xz' in st['expect']: rec['actor_xz'] = {a: s.actor_xz(int(a)) for a in st['expect']['actor_xz']}
+            for k in ('actor_near','actor_present'):
+                if k in st['expect']: rec[k] = {a: s.actor_position(int(a)) for a in st['expect'][k]}
             if bad: rec['file'] = s.shot(f'FAIL-{i}'); rec['bad'] = bad; s.rep['steps'].append(rec); raise Fail(f'{st.get("label", "expect")}: {"; ".join(bad)}')
         elif kind == 'free':        # advance dialogue with A ONLY while the message window is open (never blind-press after control returns)
             if st.get('or_battle'): from battle_controller import BattleReader; reader = BattleReader(s.g, s.sym)
