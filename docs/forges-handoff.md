@@ -56,7 +56,18 @@ better than that. Left by eye: a few rail posts and dark notches along south wal
 Rebuilding: the Aqueduct gallery output committed earlier is unchanged; rebuilding it with this brush would
 redraw its pictures (same collision and states), so do so only deliberately.
 
-Left: 1. ~~Altin seams~~ done. 2. Stairs and ladders between floors. 3. Set-pieces and puzzles (switch, wheel, gauge,
+Doorways (Dec 8): `hallbrush.doorways(model)` finds native north-wall doorways in a style's own maps: stair
+arches, gates and mine-shaft frames, with a lintel at least 3 cells tall. The counts are Sol Sanctum 4, Altin 6
+and Mercury 21. Mercury's list may include event spots shaped like doors: look before relying on a piece.
+`op_hall` takes `"doors": [{"exit": id, "piece": n}]`. Each door is pinned whole into a north wall above plan
+floor, and a second door goes far from the first. The door cells carry the exit id and are reserved;
+`b.hall[...]['doors']` gives each door's cells and the pixel where the party arrives. Static checks pass in all
+three styles: 0 off-plan, 0 unreached. Test: `test_native_doorways_become_exits`.
+
+Not yet: ladders (not set in a wall), wiring doors into `dunforge.py`'s multi-floor output (which still exits by
+corridors off the map edge), and native runs.
+
+Left: 1. ~~Altin seams~~ done. 2. ~~Doorways~~ done; ladders and Dunforge wiring left. 3. Set-pieces and puzzles (switch, wheel, gauge,
 push block) placed as pinned native pieces with their states through statepack. 4. Props (Assetforge).
 
 ## Townforge (`map_factory/townforge.py`)

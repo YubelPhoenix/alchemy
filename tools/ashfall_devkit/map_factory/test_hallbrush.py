@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import hallbrush  # noqa: E402
 import dunforge  # noqa: E402
+import mapfab  # noqa: E402
 
 
 def test_sol_sanctum_floor_plan_is_drawn_natively():
@@ -43,3 +44,22 @@ def test_dunforge_dungeon_with_native_halls_is_solvable(tmp_path):
 def test_mercury_lighthouse_plans_are_sealed_and_walkable():
     rep = hallbrush.validate('mercury_lighthouse', seeds=(1,))
     assert rep['ok'], rep
+
+
+def test_native_doorways_become_exits():
+    """Native north-wall doorways are found in the style's own maps and pinned into a plan as exits: the door
+    cells carry the exit id, are reachable, and the hall stays sealed."""
+    st = hallbrush.STYLES['sol_sanctum']
+    spec = dict(id='door_test', label='DoorTest', library=st['library'], tileset=st['tileset'], size=[48, 40], seed=3,
+                sections=[dict(name='floor', ops=[dict(op='hall', maps=st['maps'], plan=dict(rooms=5, loops=1, seed=3),
+                                                       doors=[dict(exit=2), dict(exit=3, piece=1)])])])
+    b = mapfab.Builder(spec); b.build()
+    doors = b.hall['floor']['doors']
+    assert [d['exit'] for d in doors] == [2, 3]
+    for d in doors:
+        for X, Y in d['cells']:
+            assert b.m.layers[0][Y * b.m.W + X][1] == d['exit']
+    off, unreached = hallbrush.contained(b, 'floor')
+    assert not off and not unreached
+    a, c = doors[0]['cells'][0], doors[1]['cells'][0]
+    assert abs(a[0] - c[0]) + abs(a[1] - c[1]) > 8          # spread apart, not stacked in one room
