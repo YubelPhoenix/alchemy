@@ -5,7 +5,7 @@ OAM entry and uploaded tile, not just a source coordinate calculation.
 """
 import argparse, json, struct
 from pathlib import Path
-from ashfall_runner import Run, Fail
+from ashfall_runner import Run
 import save_patch as sp
 
 MAIN_LAND=(6192,3000); MAIN_WATER=(6216,3000)
@@ -67,10 +67,10 @@ def main():
         # origin signpost slot and reserve IDs 64/65 for Aqueduct/Veylan.
         report['pier_slots']={}
         for i in range(8,66):
-            try: pos=r.actor_xz(i)
-            except Fail as e:
-                if 'absent or invalid' not in str(e): raise
-                continue
+            # A null slot is normal; actor_position still rejects corrupt
+            # pointers rather than hiding them as absent actors.
+            pos=r.actor_position(i)
+            if pos is None: continue
             if pos in ([6216,3020],[7896,3948]): report['pier_slots'][str(i)]=pos
         persist()
         assert list(report['pier_slots'].values()).count([6216,3020])==1,report['pier_slots']
