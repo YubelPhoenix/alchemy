@@ -105,3 +105,24 @@ rejected. All failed/incomplete reports remain in their original directories.
 The opening prefix ran successfully on the recovered revised candidate; the
 storm save attempt (`chains/storm-native-save.json`) failed before a native
 save was established. No two-segment save chain or full campaign is accepted.
+
+### Pass 457 regional voyage acceptance (Worldforge handoff)
+`python naval_region_acceptance.py --rom ROM --elf ELF --base-save FIXTURE --plan REVIEWED_ROUTE.json --out NEW_DIR`
+accepts a diagnostic start at a registered dock, then controller-only board,
+sail, land, inland walk and native Save/Continue operations. Pin all three
+artifact hashes; use `data/naval-region-mainland-control.json` as the tested
+schema and mainland positive control, not a Namaris route. Each movement leg
+specifies a cardinal key, frame count and verified destination. Optional
+`expected_flags` maps canonical lowercase ship flag hex IDs to 0/1; include
+beach flag and all 24 packed mooring bits when accepting a beach landing.
+Every step records actual scene, coordinate, mode, flags and a screenshot.
+Continue must preserve exact cartridge position, movement mode and ship flags.
+The last voyage must include a landing, actual inland movement and an ashore
+save. No terrain generated or modified, no guessed destination. This fixture
+seeds ownership/authorization, so it is not natural ship acquisition evidence.
+The current beach implementation is Varethia-specific; Namaris requires its
+approved terrain, reviewed route and matching landing support before this
+harness can certify an actual visit. Do not copy mainland coordinates into a
+Namaris plan. The prior 0.249-pixel walking mismatch is retained as a failed
+report; final walking tolerance is one pixel, with minimum actual movement and
+cardinal direction checks. Sailing and landing remain exact.

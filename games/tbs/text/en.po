@@ -31183,10 +31183,7 @@ msgstr ""
 
 msgctxt "MsgXianMartialArtsAreVeryPopularIn"
 msgid "06127"
-msgstr ""
-"Martial arts are\n"
-"a part of life\n"
-"in Xian.{end_wait}"
+msgstr "Martial arts keep us\nsafe in Xian. No one\ncan patrol every road.{end_wait}"
 
 msgctxt "MsgXianYouWarriorsShouldVisitMasterFehs"
 msgid "06128"

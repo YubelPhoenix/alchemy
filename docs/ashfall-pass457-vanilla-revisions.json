@@ -1902,6 +1902,13 @@
       "original": "Xian is the village of\\nkinu. Kinu means silk.\\nSilk makes the best cloth.{end_wait}",
       "revised": "Xian is known for silk.\nOur families live by it.{page_break}When the roads close,\nour looms fall silent.{end_wait}",
       "reason": "Silk worker preserves Xian’s livelihood and makes the blocked trade route a tangible local cost without knowing the culprit."
+    },
+    {
+      "id": "06127",
+      "context": "MsgXianMartialArtsAreVeryPopularIn",
+      "original": "Martial arts are very\\npopular in Xian.{page_break}All warriors should\\nlearn martial arts.{end_wait}",
+      "revised": "Martial arts keep us\nsafe in Xian. No one\ncan patrol every road.{end_wait}",
+      "reason": "Xian elder preserves martial arts culture while acknowledging the limits of local protection before revealing the Veilrest route; no culprit or future event asserted."
     }
   ],
   "additions": [

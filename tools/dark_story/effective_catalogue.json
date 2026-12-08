@@ -174,6 +174,11 @@
       "context": "MsgXianXianIsTheVillageOfKinu",
       "tsv": "Xian is known\\nfor its fine silk.{page_break}Our families have\\nworked it for years.{end_wait}",
       "effective": "Xian is known for silk.\\nOur families live by it.{page_break}When the roads close,\\nour looms fall silent.{end_wait}"
+    },
+    "06127": {
+      "context": "MsgXianMartialArtsAreVeryPopularIn",
+      "tsv": "Martial arts are\\na part of life\\nin Xian.{end_wait}",
+      "effective": "Martial arts keep us\\nsafe in Xian. No one\\ncan patrol every road.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
