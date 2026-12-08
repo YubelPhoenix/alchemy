@@ -2084,6 +2084,13 @@
       "original": "It'd be great if we\\ncould carry that block and\\ndrop it to the ground.{page_break}Can our Psynergy help\\nus at all?{end_wait}",
       "revised": "If we could move that\nblock and drop it below...{page_break}Can our Psynergy\nclear the way for us?{end_wait}",
       "reason": "Preserve the Babi Lighthouse movable block and drop hint while emphasizing the party clearing its route."
+    },
+    {
+      "id": "07714",
+      "context": "message",
+      "original": "O, Master of the Sea,\\nprotect this ship...{end_wait}",
+      "revised": "O, Master of the Sea,\nbring this ship and all\naboard safely home.{end_wait}",
+      "reason": "The Karagol prayer emphasizes the people waiting for a safe return; original invocation and prayer preserved."
     }
   ],
   "additions": [
@@ -3379,6 +3386,18 @@
       "context": "MsgWeyardAshWarningCaveReport",
       "text": "A girl in Lamakan sent\nus searching a cave.\nWe found no one there.{end_wait}",
       "reason": "Firsthand completed Lamakan search independently enables existing worker warning; no claim of Tolbi encounter."
+    },
+    {
+      "id": "12939",
+      "context": "MsgVeylanQuayNoticeDelivered",
+      "text": "Three nights...{page_break}I'll tell the others.\nWe still don't know\nwho was aboard.{end_wait}",
+      "reason": "Private delivery spreads the same verified date, not the crew identity."
+    },
+    {
+      "id": "12940",
+      "context": "MsgVeylanQuayNoticeRepeat",
+      "text": "The lamp stays lit.\nAt least we know when\nthe boat left.{end_wait}",
+      "reason": "Household follow-up after either delivery route."
     }
   ],
   "item_slot_allocations": [
@@ -3628,6 +3647,34 @@
       "original": "The records are already\\nin her hands. Change\\nthe patrol routes, Iodem.{end_wait}",
       "revised": "The records are already\nin her hands. Change\nthe patrol routes, Iodem.{page_break}No guard is to accept\norders carried by her men.\nThey answer to us.{end_wait}",
       "reason": "Mandatory audience now establishes the political response to compromised patrol routes."
+    },
+    {
+      "id": "12674",
+      "context": "MsgVeylanFamilyNoticeAccepted",
+      "original": "Tell the woman by the\\npier. Don't promise the\\nboats will return.{end_wait}",
+      "revised": "Tell the woman by the\npier or the mother in\nthe quay home.{page_break}Don't promise the\nboats will return.{end_wait}",
+      "reason": "Offer a private alternative to the existing pier notice."
+    },
+    {
+      "id": "12676",
+      "context": "MsgVeylanFamilyNoticeWaiting",
+      "original": "The woman by the pier\\nis still waiting for\\nnews of the grain boat.{end_wait}",
+      "revised": "The families by the\npier are still waiting\nfor news of the boat.{end_wait}",
+      "reason": "Reminder applies to either delivery location."
+    },
+    {
+      "id": "12678",
+      "context": "MsgVeylanFamilyNoticeRepeat",
+      "original": "We still wait for the\\nboat. Knowing the date\\nis better than rumors.{end_wait}",
+      "revised": "Word has reached us.\nKnowing the date is\nbetter than rumors.{end_wait}",
+      "reason": "Repeat must not imply Isaac personally spoke to the pier resident if the notice was delivered at the quay home."
+    },
+    {
+      "id": "12679",
+      "context": "MsgVeylanFamilyNoticeThanks",
+      "original": "Thank you for telling\\nher what we know,\\nnot what we hope.{end_wait}",
+      "revised": "Thank you for sharing\nwhat we know,\nnot what we hope.{end_wait}",
+      "reason": "Worker thanks either delivery route without assuming the recipient."
     }
   ]
 }

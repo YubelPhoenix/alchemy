@@ -9,7 +9,7 @@ BASE='f884b3c1df'
 def before(p):return subprocess.check_output(['git','show',BASE+':'+p],cwd=ROOT,text=True)
 class Pass453(unittest.TestCase):
  def test_native_quest_branches(self):
-  src=(ROOT/'games/tbs/src/scene/northroad.c').read_text(); body=src[src.index('static void Northroad_TalkVeylanWorker'):src.index('#include "northroad_scene_tables.inc"')]
+  src=(ROOT/'games/tbs/src/scene/northroad.c').read_text(); body=src[src.index('static void Northroad_TalkVeylanWorker'):src.index('/* An alternate, private delivery')]
   contexts=sorted(set(re.findall(r'Msg\w+',body)))
   run_c('''#include <assert.h>
 #include <string.h>

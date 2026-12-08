@@ -78,6 +78,21 @@ static void Northroad_TalkVeylanResident(void) {
     }
     Event_End();
 }
+/* An alternate, private delivery to the quay household. Same notice, no additional
+ * reward or claim about the missing crew. A later pier conversation is a repeat. */
+static void Northroad_TalkVeylanQuayHome(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED) ||
+        !GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanResidentialQuayHomeTalk);
+    } else if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanQuayNoticeRepeat);
+    } else {
+        QuestVeylanRegister_Say(8, MsgVeylanQuayNoticeDelivered);
+        GameFlag_Set(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED);
+    }
+    Event_End();
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"

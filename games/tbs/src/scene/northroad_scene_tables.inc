@@ -239,7 +239,7 @@ static struct ActorTemplate sNorthroadVeylanQuayHomeActors[] = {
 };
 static struct Trigger sNorthroadVeylanQuayHomeTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanResidentialQuayHomeTalk) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanQuayHome) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgVeylanResidentialQuayHomeThought) },
     { TRIGGERS_END },
 };

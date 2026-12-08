@@ -41028,9 +41028,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "07714"
-msgstr ""
-"O, Master of the Sea,\n"
-"protect this ship...{end_wait}"
+msgstr "O, Master of the Sea,\nbring this ship and all\naboard safely home.{end_wait}"
 
 msgctxt "MsgTolbiShipWatchSeasHelpKaja"
 msgid "07715"
@@ -69577,7 +69575,7 @@ msgstr "The families haven't\nheard what you found.\nWill you tell them?{end_now
 
 msgctxt "MsgVeylanFamilyNoticeAccepted"
 msgid "12674"
-msgstr "Tell the woman by the\npier. Don't promise the\nboats will return.{end_wait}"
+msgstr "Tell the woman by the\npier or the mother in\nthe quay home.{page_break}Don't promise the\nboats will return.{end_wait}"
 
 msgctxt "MsgVeylanFamilyNoticeDeclined"
 msgid "12675"
@@ -69585,7 +69583,7 @@ msgstr "I understand. It's a\nhard thing to tell\nsomeone.{end_wait}"
 
 msgctxt "MsgVeylanFamilyNoticeWaiting"
 msgid "12676"
-msgstr "The woman by the pier\nis still waiting for\nnews of the grain boat.{end_wait}"
+msgstr "The families by the\npier are still waiting\nfor news of the boat.{end_wait}"
 
 msgctxt "MsgVeylanFamilyNoticeDelivered"
 msgid "12677"
@@ -69593,11 +69591,11 @@ msgstr "Three nights...{page_break}At least we know when\nthey left. I'll tell\n
 
 msgctxt "MsgVeylanFamilyNoticeRepeat"
 msgid "12678"
-msgstr "We still wait for the\nboat. Knowing the date\nis better than rumors.{end_wait}"
+msgstr "Word has reached us.\nKnowing the date is\nbetter than rumors.{end_wait}"
 
 msgctxt "MsgVeylanFamilyNoticeThanks"
 msgid "12679"
-msgstr "Thank you for telling\nher what we know,\nnot what we hope.{end_wait}"
+msgstr "Thank you for sharing\nwhat we know,\nnot what we hope.{end_wait}"
 
 msgctxt "MsgVeylanFamilyNoticeThought"
 msgid "12680"
@@ -70645,3 +70643,11 @@ msgstr "Your Vial remains with\nthe wounded. We have\nnot forgotten your help.{e
 msgctxt "MsgWeyardAshWarningCaveReport"
 msgid "12938"
 msgstr "A girl in Lamakan sent\nus searching a cave.\nWe found no one there.{end_wait}"
+
+msgctxt "MsgVeylanQuayNoticeDelivered"
+msgid "12939"
+msgstr "Three nights...{page_break}I'll tell the others.\nWe still don't know\nwho was aboard.{end_wait}"
+
+msgctxt "MsgVeylanQuayNoticeRepeat"
+msgid "12940"
+msgstr "The lamp stays lit.\nAt least we know when\nthe boat left.{end_wait}"
