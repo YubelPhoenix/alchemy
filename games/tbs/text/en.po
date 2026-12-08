@@ -49840,12 +49840,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "09098"
-msgstr ""
-"It's too bad you can't\n"
-"go back...{page_break}"
-"Looks like you're stuck\n"
-"until the road is\n"
-"repaired.{end_wait}"
+msgstr "It's hard being stranded\nso far from home.{page_break}Until the road is repaired,\nthere's no way back.{end_wait}"
 
 msgctxt "message"
 msgid "09099"

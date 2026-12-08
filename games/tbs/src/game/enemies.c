@@ -3260,7 +3260,7 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
     {
         .name = "              ",
         .level = 50,
-        .hp = 10500,
+        .hp = 9999, // Native unit HP ceiling; previously clamped from 10500.
         .pp = 999,
         .atk = 620,
         .def = 175,

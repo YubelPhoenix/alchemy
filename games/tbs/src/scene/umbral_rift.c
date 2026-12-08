@@ -659,6 +659,9 @@ static void UmbralRift_TalkToMystery(void) {
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+  // Either actor can initiate the audience. Address the actual party position.
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 0);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
     UmbralRift_Say(MsgDarkRiftValeKnown, ACTOR_PARTY_LEADER);
   else
@@ -710,6 +713,8 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgRiftTraceMystery, ACTOR_RIFT_MYSTERY);
     UmbralRift_Say(MsgRiftTraceHeart, ACTOR_RIFT_HEART);
   }
+  // Heart confronts the face she recognizes, not the woman commanding her.
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 12);
   UmbralRift_Say(MsgDarkRiftPre023, ACTOR_RIFT_HEART);
   if (GameFlag_Get(FLAG_DARK_HEART_MET) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
     UmbralRift_Say(MsgDarkRiftHeartKnown, ACTOR_PARTY_LEADER);
@@ -718,6 +723,9 @@ static void UmbralRift_TalkToMystery(void) {
   else
     UmbralRift_Say(MsgDarkRiftPre024, ACTOR_PARTY_LEADER);
   UmbralRift_Say(MsgDarkRiftPre025, ACTOR_RIFT_HEART);
+  // The rebuke interrupts Heart and redirects their attention to one another.
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_RIFT_HEART, 8);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre028, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre029, ACTOR_RIFT_HEART);
   UmbralRift_Say(MsgDarkRiftPre030, ACTOR_RIFT_MYSTERY);
@@ -733,7 +741,7 @@ static void UmbralRift_TalkToMystery(void) {
   MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
   MapGrid_WaitForShakeToSettle();
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
-  Actor_FaceDirection(ACTOR_RIFT_HEART, FACING_NORTH, 12);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre039, ACTOR_RIFT_HEART);
   UmbralRift_Say(MsgDarkRiftPre040, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre041, ACTOR_RIFT_HEART);
@@ -757,8 +765,9 @@ static void UmbralRift_TalkToMystery(void) {
   UmbralRift_Say(MsgDarkRiftPre065, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre067, ACTOR_RIFT_MYSTERY);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
-  Actor_FaceDirection(ACTOR_RIFT_HEART, FACING_NORTH, 12);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre070, ACTOR_RIFT_HEART);
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 12);
   UmbralRift_Say(MsgDarkRiftPre080, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftPre081, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre011, ACTOR_IVAN);
@@ -771,8 +780,13 @@ static void UmbralRift_TalkToMystery(void) {
   UmbralRift_Say(MsgDarkRiftPre016, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre089, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre090, ACTOR_PARTY_LEADER);
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_RIFT_HEART, 8);
   UmbralRift_Say(MsgDarkRiftPre093, ACTOR_RIFT_MYSTERY);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 8);
   UmbralRift_Say(MsgDarkRiftPre094, ACTOR_RIFT_HEART);
+  // They face Isaac together only once the order has been accepted.
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 12);
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 7);

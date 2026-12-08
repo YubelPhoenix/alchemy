@@ -191,6 +191,17 @@ class Run:
             x, _, z = struct.unpack('<iii', s.g.read(ptr + 8, 12))
             return [x / 65536, z / 65536]
         finally: s.g.resume()
+    def actor_facing(s, actor_id):
+        """Read the 16-bit native Actor.facing at offset 6; never write RAM."""
+        if not 0 <= actor_id < 66: raise Fail('actor ID outside FieldWork.actors')
+        s.g.halt()
+        try:
+            fw = int.from_bytes(s.g.read(s.sym['gFieldWork'], 4), 'little')
+            if not 0x02000000 <= fw <= 0x02040000 - 0x11c: raise Fail('invalid FieldWork pointer')
+            ptr = int.from_bytes(s.g.read(fw + 0x14 + 4 * actor_id, 4), 'little')
+            if not 0x02000000 <= ptr <= 0x02040000 - 20: raise Fail(f'actor {actor_id} absent or pointer invalid')
+            return int.from_bytes(s.g.read(ptr + 6, 2), 'little')
+        finally: s.g.resume()
     def actor_xz(s, actor_id):
         actual = s.actor_position(actor_id)
         if actual is None: raise Fail(f'actor {actor_id} absent')
@@ -267,6 +278,11 @@ class Run:
                     actual = st.get('flags', {}).get(key)
                     if actual is None: actual = s.flag(int(str(n), 0))
                     if actual != int(want): bad.append(f'flag {n} != {want}')
+            elif k == 'actor_facing':
+                for actor_id, want in v.items():
+                    if not isinstance(want, int) or not 0 <= want <= 65535: raise Fail('actor_facing requires a native 16-bit angle')
+                    actual = s.actor_facing(int(actor_id))
+                    if actual != want: bad.append(f'actor {actor_id} facing {actual} != {want}')
             elif k == 'actor_xz':
                 for actor_id, want in v.items():
                     actual = s.actor_xz(int(actor_id))
@@ -404,6 +420,7 @@ class Run:
             rec['state'] = s.observe(st['expect']); bad = s.check(st['expect'], rec['state']); rec['ok'] = not bad
             if 'altmiller_rock_state' in st['expect']: rec['rock_state'] = s.altmiller_rock_state()
             if 'actor_xz' in st['expect']: rec['actor_xz'] = {a: s.actor_xz(int(a)) for a in st['expect']['actor_xz']}
+            if 'actor_facing' in st['expect']: rec['actor_facing'] = {a: s.actor_facing(int(a)) for a in st['expect']['actor_facing']}
             for k in ('actor_near','actor_present'):
                 if k in st['expect']: rec[k] = {a: s.actor_position(int(a)) for a in st['expect'][k]}
             if bad: rec['file'] = s.shot(f'FAIL-{i}'); rec['bad'] = bad; s.rep['steps'].append(rec); raise Fail(f'{st.get("label", "expect")}: {"; ".join(bad)}')

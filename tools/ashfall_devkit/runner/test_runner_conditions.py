@@ -9,6 +9,34 @@ class FacingCondition(unittest.TestCase):
         self.assertTrue(run.check({'facing': 0x8000}, {'facing': 0xc000}))
         self.assertTrue(run.check({'facing': 0x8000}, {'facing': None}))
 
+class ActorFacingCondition(unittest.TestCase):
+    def test_exact_placed_actor_angles(self):
+        run = object.__new__(Run)
+        run.actor_facing = lambda actor: {8: 0x2000, 9: 0xa000}[actor]
+        self.assertEqual(run.check({'actor_facing': {'8': 0x2000, '9': 0xa000}}, {}), [])
+        self.assertTrue(run.check({'actor_facing': {'9': 0xc000}}, {}))
+        with self.assertRaises(Fail): run.check({'actor_facing': {'9': -1}}, {})
+
+    def test_native_facing_offset_and_invalid_actor(self):
+        class Memory:
+            def __init__(self): self.data = {}; self.halted = False
+            def halt(self): self.halted = True
+            def resume(self): self.halted = False
+            def read(self, address, size):
+                assert self.halted
+                return bytes(self.data.get(address+i, 0) for i in range(size))
+            def put(self, address, value, size):
+                self.data.update((address+i,b) for i,b in enumerate(value.to_bytes(size,'little')))
+        r = object.__new__(Run); r.g = Memory(); r.sym = {'gFieldWork': 0x03000000}
+        r.g.put(0x03000000, 0x02001000, 4)
+        r.g.put(0x02001000+0x14+9*4, 0x02002000, 4)
+        r.g.put(0x02002006, 0xa000, 2)
+        self.assertEqual(r.actor_facing(9), 0xa000)
+        self.assertFalse(r.g.halted)
+        with self.assertRaises(Fail): r.actor_facing(8)
+        self.assertFalse(r.g.halted)
+        with self.assertRaises(Fail): r.actor_facing(66)
+
 class VoiceCondition(unittest.TestCase):
     def test_exact_voice(self):
         run = object.__new__(Run)

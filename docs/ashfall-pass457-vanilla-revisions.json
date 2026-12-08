@@ -1944,6 +1944,13 @@
       "original": "Read the sign if ya\\ndon't know the rules.{end_wait}",
       "revised": "Read the rules first.\nDon't wager coins you\nneed for the road.{end_wait}",
       "reason": "Preserve the dice rules reminder while acknowledging travel costs and desperation. Fresh vanilla replacement."
+    },
+    {
+      "id": "09098",
+      "context": "message",
+      "original": "It's too bad you can't\\ngo back...{page_break}Looks like you're stuck\\nuntil the road is\\nrepaired.{end_wait}",
+      "revised": "It's hard being stranded\nso far from home.{page_break}Until the road is repaired,\nthere's no way back.{end_wait}",
+      "reason": "Preserve Tolbi road closure and the stranded eastern visitors; emphasize displacement instead of dismissing the traveler. Fresh vanilla replacement."
     }
   ],
   "additions": [
