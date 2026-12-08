@@ -1972,6 +1972,13 @@
       "original": "You brought us all here!\\nTake responsibility for\\nit! Responsibility!{end_wait}",
       "revised": "You brought us here!\nOur families are waiting.\nYou owe us a way home.{end_wait}",
       "reason": "Fresh baseline-identical replacement in the post-Colosso stranded-tour-group confrontation at Tolbi docks. Keep the angry passenger’s demand for accountability and return home, rather than inventing a new cause or actor knowledge."
+    },
+    {
+      "id": "06496",
+      "context": "MsgAlpineCrossingLamaTempleYouWhoSpeakToMeI",
+      "original": "You who speak to me...\\nI sense great insecurity\\nand anxiety within you.{end_wait}",
+      "revised": "You who speak to me...\nYour mind is troubled.\nFear follows you here.{end_wait}",
+      "reason": "Fresh vanilla Lama Temple monk replacement: retain the monk’s perception of anxiety after Hsu’s rescue without giving him knowledge of Isaac’s pursuit."
     }
   ],
   "additions": [
@@ -3106,6 +3113,31 @@
       "id": "12910",
       "context": "MsgWeyardAltinFreightFiling",
       "reason": "Mogall testimony recalled only after it was earned; Altin relief evidence and filing, not proof of Aja or a Felix sighting."
+    },
+    {
+      "id": "12911",
+      "context": "MsgWeyardAqueductNeedOutlet",
+      "reason": "State-specific hydraulic guidance and repeat inspection; does not add a quest flag or alter progression."
+    },
+    {
+      "id": "12912",
+      "context": "MsgWeyardAqueductNeedEast",
+      "reason": "State-specific hydraulic guidance and repeat inspection; does not add a quest flag or alter progression."
+    },
+    {
+      "id": "12913",
+      "context": "MsgWeyardAqueductNeedInspection",
+      "reason": "State-specific hydraulic guidance and repeat inspection; does not add a quest flag or alter progression."
+    },
+    {
+      "id": "12914",
+      "context": "MsgWeyardAqueductRestoredNotice",
+      "reason": "State-specific hydraulic guidance and repeat inspection; does not add a quest flag or alter progression."
+    },
+    {
+      "id": "12915",
+      "context": "MsgWeyardAqueductPressureSafe",
+      "reason": "State-specific hydraulic guidance and repeat inspection; does not add a quest flag or alter progression."
     }
   ],
   "item_slot_allocations": [
@@ -3180,6 +3212,20 @@
       "original": "She left word for the\\nmerchant in Kalay, too.{page_break}The traders will carry\\nour list.{end_wait}",
       "revised": "We have a list of those\nstill missing here.\nPlease take it to Kalay.{end_wait}",
       "reason": "Private witnessed courier handover, not an inferred offscreen shipment."
+    },
+    {
+      "id": "12455",
+      "context": "MsgWeyardAqueductWest",
+      "original": "West inlet closed.\\nThe bypass takes the flow.\\nAn outlet is exposed.{end_wait}",
+      "revised": "West inlet is closed.\nThe bypass takes the flow.\nThe outlet lies exposed.{end_wait}",
+      "reason": "State-aware hydraulic control readback; valid after activation and on repeat examination."
+    },
+    {
+      "id": "12459",
+      "context": "MsgWeyardAqueductEast",
+      "original": "East inlet closed.\\nThe basin drains.\\nA passage opens.{end_wait}",
+      "revised": "East inlet is closed.\nThe basin is empty.\nCheck the east control.{end_wait}",
+      "reason": "State-aware hydraulic control readback; valid after activation and on repeat examination."
     }
   ]
 }

@@ -204,6 +204,11 @@
       "context": "MsgTolbiInteriorsEvenWithoutTheShipsICould",
       "tsv": "I'd make enough if they\\nreopened Silk Road.{page_break}Until then, all my\\ngoods are stuck here.{end_wait}",
       "effective": "If Silk Road reopened,\\nI could earn a living.{page_break}Until then, my goods sit\\nhere, unsold.{end_wait}"
+    },
+    "06496": {
+      "context": "MsgAlpineCrossingLamaTempleYouWhoSpeakToMeI",
+      "tsv": "You who speak to me...\\nI sense great insecurity\\nand anxiety within you.{end_wait}",
+      "effective": "You who speak to me...\\nYour mind is troubled.\\nFear follows you here.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

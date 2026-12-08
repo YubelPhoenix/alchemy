@@ -33672,10 +33672,7 @@ msgstr ""
 
 msgctxt "MsgAlpineCrossingLamaTempleYouWhoSpeakToMeI"
 msgid "06496"
-msgstr ""
-"You who speak to me...\n"
-"I sense great insecurity\n"
-"and anxiety within you.{end_wait}"
+msgstr "You who speak to me...\nYour mind is troubled.\nFear follows you here.{end_wait}"
 
 msgctxt "MsgMountainDidKnowMasterHamaGreatest"
 msgid "06497"
@@ -68746,7 +68743,7 @@ msgstr "They can burn the lists.\nThey cannot erase every\ncopy we keep.{end_wai
 
 msgctxt "MsgWeyardAqueductWest"
 msgid "12455"
-msgstr "West inlet closed.\nThe bypass takes the flow.\nAn outlet is exposed.{end_wait}"
+msgstr "West inlet is closed.\nThe bypass takes the flow.\nThe outlet lies exposed.{end_wait}"
 
 msgctxt "MsgWeyardAqueductRepeat"
 msgid "12456"
@@ -68762,7 +68759,7 @@ msgstr "Water flows downstream.\nThe east inlet can close.{end_wait}"
 
 msgctxt "MsgWeyardAqueductEast"
 msgid "12459"
-msgstr "East inlet closed.\nThe basin drains.\nA passage opens.{end_wait}"
+msgstr "East inlet is closed.\nThe basin is empty.\nCheck the east control.{end_wait}"
 
 msgctxt "MsgWeyardAqueductInspect"
 msgid "12460"
@@ -70584,3 +70581,23 @@ msgstr "The traveler in Mogall\nsaid marked wagons were\ngiven priority.{page_br
 msgctxt "MsgWeyardAltinFreightFiling"
 msgid "12910"
 msgstr "A traveler spoke of this\non the road through Mogall.\nNow we have a record.{end_wait}"
+
+msgctxt "MsgWeyardAqueductNeedOutlet"
+msgid "12911"
+msgstr "West inlet is closed.\nFind the exposed outlet\nin the western basin.{end_wait}"
+
+msgctxt "MsgWeyardAqueductNeedEast"
+msgid "12912"
+msgstr "The outflow is restored.\nClose the east inlet\nfrom the central walk.{end_wait}"
+
+msgctxt "MsgWeyardAqueductNeedInspection"
+msgid "12913"
+msgstr "The east basin is dry.\nInspect the eastern\nservice control.{end_wait}"
+
+msgctxt "MsgWeyardAqueductRestoredNotice"
+msgid "12914"
+msgstr "Both basins are drained.\nThe outflow is restored.\nThe regulator is open.{end_wait}"
+
+msgctxt "MsgWeyardAqueductPressureSafe"
+msgid "12915"
+msgstr "The pressure is low.\nThe lower cistern is dry.\nThe regulator is open.{end_wait}"

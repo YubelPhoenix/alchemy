@@ -1105,42 +1105,60 @@ static const u32 noExits[]={SCENE_EXITS_END};
  * Drain-only transitions replay the visual and collision strips on scene entry. */
 #include "aqueduct_strips.inc"
 static void AqueductNotice(void) {
- Event_Start(); FieldMessage_Show(MsgWeyardAqueductNeedWest,1); Event_End();
+ Event_Start();
+ if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
+ else if (!GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductNeedOutlet,1);
+ else if (!GameFlag_Get(FLAG_AQUEDUCT_EAST)) FieldMessage_Show(MsgWeyardAqueductNeedEast,1);
+ else if (!GameFlag_Get(FLAG_AQUEDUCT_INSPECTED)) FieldMessage_Show(MsgWeyardAqueductNeedInspection,1);
+ else if (!GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductInspect,1);
+ else FieldMessage_Show(MsgWeyardAqueductRestoredNotice,1);
+ Event_End();
 }
 static void AqueductWest(void) {
  Event_Start();
  if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) {
    Apply(sAqueductWest); GameFlag_Set(FLAG_AQUEDUCT_WEST); Event_PlaySong(SE_SWITCH);
    FieldMessage_Show(MsgWeyardAqueductWest,1);
- } else FieldMessage_Show(MsgWeyardAqueductRepeat,1);
+ } else FieldMessage_Show(MsgWeyardAqueductWest,1);
  Event_End();
 }
 static void AqueductOutlet(void) {
  Event_Start();
  if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
- else if (GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductRepeat,1);
+ else if (GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) {
+  if (GameFlag_Get(FLAG_AQUEDUCT_EAST)) FieldMessage_Show(MsgWeyardAqueductEast,1);
+  else FieldMessage_Show(MsgWeyardAqueductOutlet,1);
+ }
  else { Apply(sAqueductOutlet); GameFlag_Set(FLAG_AQUEDUCT_OUTLET); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardAqueductOutlet,1); }
  Event_End();
 }
 static void AqueductEast(void) {
  Event_Start();
- if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)||!GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
- else if (GameFlag_Get(FLAG_AQUEDUCT_EAST)) FieldMessage_Show(MsgWeyardAqueductRepeat,1);
+ if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
+ else if (!GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductNeedOutlet,1);
+ else if (GameFlag_Get(FLAG_AQUEDUCT_EAST)) FieldMessage_Show(GameFlag_Get(FLAG_AQUEDUCT_INSPECTED) ? MsgWeyardAqueductInspect : MsgWeyardAqueductEast,1);
  else { Apply(sAqueductEast); GameFlag_Set(FLAG_AQUEDUCT_EAST); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardAqueductEast,1); }
  Event_End();
 }
 static void AqueductInspect(void) {
  Event_Start();
  if (GameFlag_Get(FLAG_AQUEDUCT_EAST)) { GameFlag_Set(FLAG_AQUEDUCT_INSPECTED); FieldMessage_Show(MsgWeyardAqueductInspect,1); }
+ else if (!GameFlag_Get(FLAG_AQUEDUCT_WEST)) FieldMessage_Show(MsgWeyardAqueductNeedWest,1);
+ else if (!GameFlag_Get(FLAG_AQUEDUCT_OUTLET)) FieldMessage_Show(MsgWeyardAqueductNeedOutlet,1);
+ else FieldMessage_Show(MsgWeyardAqueductNeedEast,1);
  Event_End();
 }
 static void AqueductGauge(void) {
- Event_Start(); GameFlag_Set(FLAG_AQUEDUCT_GAUGE); FieldMessage_Show(MsgWeyardAqueductGauge,1); Event_End();
+ Event_Start();
+ GameFlag_Set(FLAG_AQUEDUCT_GAUGE);
+ if (GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductPressureSafe,1);
+ else FieldMessage_Show(MsgWeyardAqueductGauge,1);
+ Event_End();
 }
 static void AqueductDrain(void) {
  Event_Start();
  if (!GameFlag_Get(FLAG_AQUEDUCT_GAUGE)) FieldMessage_Show(MsgWeyardAqueductNeedGauge,1);
- else if (GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductRepeat,1);
+ else if (GameFlag_Get(FLAG_AQUEDUCT_DRAINED)) FieldMessage_Show(MsgWeyardAqueductPressureSafe,1);
  else { Apply(sAqueductRegulator); GameFlag_Set(FLAG_AQUEDUCT_DRAINED); Event_PlaySong(SE_SWITCH); FieldMessage_Show(MsgWeyardAqueductDrain,1); }
  Event_End();
 }
