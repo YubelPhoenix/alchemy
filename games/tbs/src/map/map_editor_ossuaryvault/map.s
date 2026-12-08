@@ -3,9 +3,9 @@
 	.balign 4
 	.global Field_EditorOssuaryVault
 Field_EditorOssuaryVault:
-	map_header 0, 0, 48, 40, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 68, 40, 3, 2, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 48, 0, 16, 16, 0, 0, 255, 255
+	map_layer 68, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 40, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorOssuaryVault, .LField_EditorOssuaryVault_METATILES
 	map_offset Field_EditorOssuaryVault, .LField_EditorOssuaryVault_SHAPES

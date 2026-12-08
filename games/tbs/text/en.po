@@ -26766,9 +26766,7 @@ msgstr "Please leave this place.\nI can't keep you safe\nwhile the curse lasts.{
 
 msgctxt "MsgKolimaDoNotTouchFloodgate"
 msgid "05414"
-msgstr ""
-"\"Do not touch\n"
-"Floodgate Switch!\"{end_wait}"
+msgstr "\"Do not touch the\nfloodgate switch.\nFlood risk!\"{end_wait}"
 
 msgctxt "message"
 msgid "05415"
@@ -70689,3 +70687,7 @@ msgstr "Then I will leave it\nwith the relief fund.{end_wait}"
 msgctxt "MsgWeyardMournhollowStockPile"
 msgid "12958"
 msgstr "The packing crates\nare still here.\nThe labels have faded.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryNamelessCrypt"
+msgid "12959"
+msgstr "The stone is worn smooth.\nNo name remains.{end_wait}"

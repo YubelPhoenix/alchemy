@@ -5,7 +5,7 @@ from test_pass358_mournhollow import reachable,adjacent,viewer
 class OssuaryImpressions(unittest.TestCase):
  def test_reveal_and_comparison(self):
   code=section('gaol.c','static void OssuaryRevealImpressions(void)','static const struct Trigger ossuaryGalleryTriggers[]')
-  code+=section('gaol.c','static void OssuaryVigilReward(void)','static const struct Trigger ossuaryVaultTriggers[]')
+  code+=section('gaol.c','static void OssuaryVigilReward(void)','static void OssuaryNamelessCrypt(void)')
   ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+)',code)))
   run_c('''#include <assert.h>
 #include <string.h>

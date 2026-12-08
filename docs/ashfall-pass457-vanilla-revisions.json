@@ -2196,6 +2196,13 @@
       "original": "That {text_effect:2}IS{reset_text_style} dangerous!{end_wait}",
       "revised": "Then even the deck\\nis {text_effect:2}not safe{reset_text_style}.{end_wait}",
       "reason": "Preserve the danger reaction while emphasizing that the ship deck offers no refuge."
+    },
+    {
+      "id": "05414",
+      "context": "MsgKolimaDoNotTouchFloodgate",
+      "original": "\\\"Do not touch\\nFloodgate Switch!\\\"{end_wait}",
+      "revised": "\\\"Do not touch the\nfloodgate switch.\nFlood risk!\\\"{end_wait}",
+      "reason": "Preserve the warning and identify the physical risk."
     }
   ],
   "additions": [
@@ -3605,6 +3612,12 @@
       "context": "MsgWeyardAltinTravelAllowanceLeave",
       "text": "Then I will leave it\nwith the relief fund.{end_wait}",
       "reason": "One-time, optional travel allowance at earned Altin relief docket filing; refusal reserves funds for relief."
+    },
+    {
+      "id": "12959",
+      "context": "MsgWeyardOssuaryNamelessCrypt",
+      "text": "The stone is worn smooth.\nNo name remains.{end_wait}",
+      "reason": "Optional environmental examination in the new burial court; no additional clue or identity."
     }
   ],
   "item_slot_allocations": [
