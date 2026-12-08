@@ -139,9 +139,34 @@ def walkable(src, x, y):
     return (x, y) in inside(src) and looks(src)[x, y] not in ('void', 'water')
 
 
-def key(walk, x, y, win):
+FLOOR, WALL, VOID = 'F', 'W', 'V'
+
+
+def cell_class(src, x, y):
+    """Floor (walkable inside), wall (drawn but not walkable: wall faces, rims, trims) or void (the outside)."""
+    if not (0 <= x < src.W and 0 <= y < src.H) or looks(src)[x, y] == 'void':
+        return VOID
+    return FLOOR if walkable(src, x, y) else WALL
+
+
+def key(cls, x, y, win):
     (x0, x1), (y0, y1) = win
-    return tuple(bool(walk(x + dx, y + dy)) for dy in range(y0, y1 + 1) for dx in range(x0, x1 + 1))
+    return tuple(cls(x + dx, y + dy) for dy in range(y0, y1 + 1) for dx in range(x0, x1 + 1))
+
+
+def plan_classes(mask, W, H, band):
+    """Classes for a walk mask: the wall band round the floor at the style's own native thickness (north face
+    height, side and south widths, corners included), void beyond. `band` = (north, side, south)."""
+    north, side, south = band
+    out = {}
+    for y in range(H):
+        for x in range(W):
+            if (x, y) in mask:
+                out[x, y] = FLOOR
+                continue
+            wall = any((x + dx, y + dy) in mask for dx in range(-side, side + 1) for dy in range(-south, north + 1))
+            out[x, y] = WALL if wall else VOID
+    return out
 
 
 class Model:
@@ -163,7 +188,7 @@ class Model:
             self.render[ref] = im
             px = im.load()
             skip = {(x, y) for fx, fy, fw, fh in SKIP.get(ref, ()) for x in range(fx, fx + fw) for y in range(fy, fy + fh)}
-            w = lambda x, y, s=src: walkable(s, x, y)  # noqa: E731
+            w = lambda x, y, s=src: cell_class(s, x, y)  # noqa: E731
             for y in range(src.H):
                 for x in range(src.W):
                     p = (ref, x, y)
@@ -196,6 +221,27 @@ class Model:
         d = sum(abs(u - v) for pa, pb in zip(ea, eb) for u, v in zip(pa, pb)) / 12
         return d + NONNATIVE
 
+    def band(self):
+        """The style's wall thickness round floor (north face height, side width, south width): medians over its
+        native floor edges of the run of wall cells before void."""
+        if getattr(self, '_band', None) is None:
+            runs = {'n': [], 's': [], 'w': [], 'e': []}
+            for ref in self.refs:
+                src = self.src[ref]
+                for y in range(src.H):
+                    for x in range(src.W):
+                        if cell_class(src, x, y) != FLOOR:
+                            continue
+                        for k, (dx, dy) in (('n', (0, -1)), ('s', (0, 1)), ('w', (-1, 0)), ('e', (1, 0))):
+                            n, cx, cy = 0, x + dx, y + dy
+                            while cell_class(src, cx, cy) == WALL and n < 8:
+                                n += 1; cx += dx; cy += dy
+                            if n and cell_class(src, cx, cy) == VOID:
+                                runs[k].append(n)
+            med = lambda v, d: sorted(v)[len(v) // 2] if v else d  # noqa: E731
+            self._band = (med(runs['n'], 3), max(med(runs['w'], 1), med(runs['e'], 1)), med(runs['s'], 1))
+        return self._band
+
     def candidates(self, walk, x, y):
         for i, win in enumerate(WINDOWS):
             c = self.pics[i].get(key(walk, x, y, win))
@@ -207,12 +253,13 @@ class Model:
 def draw(model, mask, W, H, seed=0, rounds=6, pool=60):
     """{(x, y): picture} for a walk mask (set of walkable cells), and the backoff level used per cell."""
     rng = random.Random(seed)
-    walk = lambda x, y: (x, y) in mask  # noqa: E731
+    classes = plan_classes(mask, W, H, model.band())
+    walk = lambda x, y: classes.get((x, y), VOID)  # noqa: E731
     cand, level = {}, {}
     for y in range(H):
         for x in range(W):
             lv, c = model.candidates(walk, x, y)
-            # The cell's own walkability must match: keep pictures whose source cell walks as the mask does.
+            # The cell's own class must match: floor where the plan walks, wall in the band, void beyond.
             ok = [(p, n) for p, n in c.most_common(pool) if model.walk_of[p] == walk(x, y)]
             cand[x, y], level[x, y] = ok, lv
     pics = {}
@@ -344,6 +391,8 @@ def op_hall(b, sec, rect, i, op, rng):
         pl = op.get('plan', {})
         mask = dunforge.walk_mask({'rooms': pl.get('rooms', 5), 'loops': pl.get('loops', 1)}, w, h, pl.get('seed', 0))
     pics, level = draw(m, mask, w, h, rng.randrange(1 << 30))
+    flat_row = next(r for r in b.primary.d['shapes'] if (r[0] & 15) == 0 and r[1] == 0)
+    flat = b.tables.shape(flat_row)
     missing = 0
     for (x, y), p in pics.items():
         X, Y = x0 + x, y0 + y
@@ -356,7 +405,12 @@ def op_hall(b, sec, rect, i, op, rng):
             c = b.fill[li] if li and src.transparent(li, sc[0] & 4095) else b.tables.adopt(src, sc, li)
             b.m.layers[li][Y * b.m.W + X] = c
         k = Y * b.m.W + X
-        if (x, y) not in mask:
+        if (x, y) in mask:
+            # The plan decides where the party walks: plan cells are plain flat floor at height 0 (behaviour 0),
+            # whatever height or slope the source cell had under its picture (Mercury, Altin floors are raised).
+            w0, _, _ = b.m.layers[0][k]
+            b.m.layers[0][k] = (w0, 0, flat)
+        else:
             # Native void is often plain ground the walls happen to enclose; here every cell off the plan is a
             # wall outright (picture unchanged), so the plan is exactly what the party can walk.
             w0, _, z0 = b.m.layers[0][k]
@@ -371,12 +425,48 @@ def op_hall(b, sec, rect, i, op, rng):
 
 _MODELS = {}
 
+# Styles the brush is validated on: library, tileset (a map with its own shapes table) and source maps.
+STYLES = {
+    'sol_sanctum': dict(library='sol_sanctum', tileset='map_009', maps=['map_009', 'map_012']),
+    'mercury_lighthouse': dict(library='mercury_lighthouse', tileset='map_054',
+                               maps=['map_054', 'map_055', 'map_056', 'map_057', 'map_058']),
+    'altin_mines': dict(library='altin_mines', tileset='map_080',
+                        maps=['map_077', 'map_078', 'map_079', 'map_080', 'map_081', 'map_082', 'map_083', 'map_084',
+                              'map_085', 'map_087']),
+}
+MAX_SEAMS = 0.10        # visible seams per join: the native maps' own share by definition (threshold = their p90 join)
+
+
+def validate(style, seeds=(0, 1, 2, 3, 4), size=(48, 40), rooms=5):
+    """Build Dunforge floor plans in a style as real maps and check each: the built collision walks exactly the
+    plan (no leak off it, every plan cell reached), every cell pictured, seams under MAX_SEAMS, and how many cells
+    needed a narrow layout window. Returns a report; `ok` is False on any failure."""
+    st = STYLES[style]
+    out = dict(style=style, plans=[], ok=True)
+    for seed in seeds:
+        spec = dict(id=f'hall_{style}_{seed}', label='HallValidate', library=st['library'], tileset=st['tileset'],
+                    size=list(size), seed=seed, sections=[dict(name='floor', ops=[dict(
+                        op='hall', maps=st['maps'], plan=dict(rooms=rooms, loops=1, seed=seed))])])
+        b = mapfab.Builder(spec); b.build()
+        off, unreached = contained(b, 'floor')
+        h = b.hall['floor']
+        narrow = sum(n for lv, n in h['backoff'].items() if int(lv) >= 3)
+        cells = size[0] * size[1]
+        r = dict(seed=seed, off_plan=len(off), unreached=len(unreached), warnings=b.warnings, **h['quality'],
+                 narrow_window_share=round(narrow / cells, 3))
+        r['ok'] = not off and not unreached and not b.warnings and h['quality']['visible_seams'] <= MAX_SEAMS
+        out['ok'] &= r['ok']
+        out['plans'].append(r)
+    return out
+
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest='cmd', required=True)
     a = sub.add_parser('learn'); a.add_argument('maps', nargs='+')
     a = sub.add_parser('selftest'); a.add_argument('map')
+    a = sub.add_parser('validate'); a.add_argument('styles', nargs='*', default=list(STYLES))
+    a.add_argument('--seeds', type=int, default=5)
     a = sub.add_parser('demo'); a.add_argument('maps', nargs='+'); a.add_argument('--png', required=True)
     a.add_argument('--seed', type=int, default=0); a.add_argument('--size', default='48,40')
     a.add_argument('--rooms', type=int, default=5)
@@ -387,6 +477,10 @@ def main(argv=None):
                           'native_seam_threshold': round(m.native_seam_threshold(), 4)}, indent=1))
     elif args.cmd == 'selftest':
         print(json.dumps(selftest(args.map), indent=1))
+    elif args.cmd == 'validate':
+        rep = [validate(s_, tuple(range(args.seeds))) for s_ in args.styles]
+        print(json.dumps(rep, indent=1))
+        sys.exit(0 if all(r['ok'] for r in rep) else 1)
     else:
         import dunforge
         W, H = (int(v) for v in args.size.split(','))

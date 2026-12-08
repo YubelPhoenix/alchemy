@@ -190,8 +190,17 @@ smaller windows, then pictures are re-chosen for joins the game makes. Cells off
 unchanged), so the built collision walks exactly the plan (`hallbrush.contained` checks it with the QA simulator).
 A dungeon gets native halls with `"hall": {"maps": [...], "tileset": "map_009"}` (specs/dungeon_sanctum_demo.json);
 its rooms then keep only their NPCs (furnishing from native libraries is the Assetforge step) and its Move puzzle is
-off. Styles: Sol Sanctum (map_009, map_012; library sol_sanctum) good; Altin mines (map_077-087; library
-altin_mines) good; Mercury Lighthouse (map_054-058) partial: corridors break, not for use yet.
+off. The plan has three classes: floor (the mask), a wall band round it at the style's own native thickness (north face
+height, side and south widths, learned from the source maps) and void beyond; floor is read from the game's
+movement model (QA simulator), not from one layer. Plan cells get flat floor collision, everything else is wall.
+
+`python3 hallbrush.py validate [STYLE...] [--seeds N]` builds Dunforge plans as real maps and checks each: nothing
+off the plan walkable, every plan cell reached, every cell pictured, visible seams at most the native maps' own
+share (10%, the threshold being their 90th-percentile join). Dec 8, five seeds each:
+- Sol Sanctum (map_009, map_012; library sol_sanctum): **passes** (seams 4.1-6.0%).
+- Mercury Lighthouse (map_054-058; library mercury_lighthouse): **passes** (seams 5.9-8.7%).
+- Altin mines (map_077-087; library altin_mines): sealed and walkable, but **fails** on seams (13.6-17.3%);
+  not for use yet.
 
 ```
 python3 hallbrush.py demo map_009 map_012 --png P [--seed N]     a Dunforge plan in that style (static preview)
