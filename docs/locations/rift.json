@@ -204,6 +204,18 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "712 26 steps; both flags and exact inventory quantity 1 after repeat"
+    },
+    {
+      "test": "Paired throne commander tactical group buff removal and stage cooldown",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "953: actual Forge (+2 Defense on four) then P-Vortex (all four stages cleared), cooldown 2; 950/952 failed test-driver assertions retained."
+    },
+    {
+      "test": "Paired throne commander full unbuffed guard round",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "954 exact linked ROM; no P-Vortex observed through first completed guard round, 951 earlier limited control."
     }
   ],
   "visual_findings": [
