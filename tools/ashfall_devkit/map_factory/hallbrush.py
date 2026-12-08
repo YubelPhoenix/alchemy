@@ -587,10 +587,11 @@ def doorways(model, max_cells=2):
     return out
 
 
-def place_door(model, classes, piece, W, H, avoid=(), far_from=None):
+def place_door(model, classes, piece, W, H, avoid=(), far_from=None, within=None):
     """Pin a native doorway into a plan's north wall. Finds where the door cells sit in the wall band right
     above plan floor, every other frame cell is wall or void in the plan, and nothing in `avoid` is touched;
-    picks the place farthest from `far_from` (or the northernmost). Updates `classes` (door cells become floor)
+    picks the place farthest from `far_from` (or the northernmost); `within` (a set of cells, a room) holds the
+    floor the door must open onto. Updates `classes` (door cells become floor)
     and returns (pins, door cells) or (None, None) when it does not fit."""
     ref, (sx, sy, w, h), door = piece['ref'], piece['rect'], piece['door']
     avoid = set(avoid)
@@ -602,6 +603,8 @@ def place_door(model, classes, piece, W, H, avoid=(), far_from=None):
             if any(c in avoid for c in cells):
                 continue
             if not all(classes.get((x, y + 1)) == FLOOR for x, y in dcells):
+                continue
+            if within is not None and not all((x, y + 1) in within for x, y in dcells):
                 continue
             if not all(classes.get(c, VOID) in (WALL, VOID) for c in cells):
                 continue
@@ -798,11 +801,21 @@ def op_hall(b, sec, rect, i, op, rng):
         classes = plan_classes(mask, w, h, m.band())
         pieces = doorways(m)
         mapfab.need(pieces, f'section {sec["name"]}: no native doorway in {refs}')
+        if op.get('door_pieces'):
+            pieces = [pieces[i % len(pieces)] for i in op['door_pieces']]
         keep, used, last = {}, set(), None
         for d in op['doors']:
             piece = pieces[d.get('piece', 0) % len(pieces)]
             # a second door goes as far as it can from the first, so floors do not stack their ways in one room
-            pins, dcells = place_door(m, classes, piece, w, h, avoid=used, far_from=d.get('far_from', last))
+            if d.get('at'):
+                # a place chosen beforehand (Dunforge plans its floors' doors so the scenes know the entrances)
+                ax, ay = d['at']
+                pins = pin_rect(m, piece['ref'], piece['rect'], (ax, ay), classes)
+                dcells = [(ax + dx, ay + dy) for dx, dy in piece['door']]
+                for c in dcells:
+                    classes[c] = FLOOR
+            else:
+                pins, dcells = place_door(m, classes, piece, w, h, avoid=used, far_from=d.get('far_from', last))
             mapfab.need(pins, f'section {sec["name"]}: no place in a north wall for doorway {piece["ref"]} {piece["rect"]}')
             keep.update(pins)
             used |= {(x + dx, y + dy) for (x, y) in pins for dx in (-2, -1, 0, 1, 2) for dy in (-1, 0, 1, 2)}
