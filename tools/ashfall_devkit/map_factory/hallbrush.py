@@ -341,6 +341,21 @@ def changed_cells(before, after, W, H):
     return out
 
 
+def pin_rect(model, ref, rect, at, classes=None):
+    """A native rectangle (x, y, w, h of map `ref`) placed at `at` in the plan: {(x, y): picture} to keep in every
+    state, and its cells' classes written into `classes` (so the brush draws round it as the source does)."""
+    src = model.src[ref]
+    sx, sy, w, h = rect
+    ax, ay = at
+    pins = {}
+    for j in range(h):
+        for i in range(w):
+            pins[ax + i, ay + j] = (ref, sx + i, sy + j)
+            if classes is not None:
+                classes[ax + i, ay + j] = cell_class(src, sx + i, sy + j)
+    return pins
+
+
 def draw_states(model, plans, W, H, seed=0, pins=None):
     """Mechanism states drawn in order: state 0 in full, each later state keeping the previous state's pictures
     outside the cells its change reaches. `plans` are class maps; `pins` {(x, y): picture} hold in every state.
