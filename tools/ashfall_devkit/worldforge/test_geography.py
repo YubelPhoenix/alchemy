@@ -126,3 +126,15 @@ def test_repair_and_passes_make_one_walkable_continent(angara):
     lo = neutral_encounters(lo)
     assert not (lo.astype(np.int64) & REGION_BITS).any()       # no encounter region inherited from Angara
 
+
+
+def test_varethia_candidate_keeps_coast_and_registered_points(tmp_path):
+    from naval_terrain import ROOT
+    import varethia
+    rep = varethia.run(stock_reference(), ROOT, tmp_path / 'v', seed=0)
+    assert all(p['ok'] and p['collision_unchanged'] for p in rep['registered_points'].values())
+    assert rep['gaia_gate'][0]['passes_boundary_gate'] and rep['gaia_gate'][0]['passes_buffer_gate']
+    assert rep['varethia_cut_off_regions'] == 0
+    assert rep['traversal_after']['landings'] == rep['traversal_before']['landings']   # every beach landing kept
+    assert rep['encounter_regions_after'] == [0]
+    assert (tmp_path / 'v' / 'blocks.candidate').read_bytes() != (ROOT / varethia.TABLE).read_bytes()

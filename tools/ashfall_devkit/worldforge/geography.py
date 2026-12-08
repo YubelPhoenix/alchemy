@@ -705,7 +705,7 @@ def _cell_steps(path):
     return steps
 
 
-def link_passes(A, cls, cur, min_samples=64, rounds=8, pool=800):
+def link_passes(A, cls, cur, min_samples=64, rounds=8, pool=800, frozen=None, ignore=None):
     """Open a walkable pass from every cut-off region of at least `min_samples` (4 px) to the main region.
 
     Route cells that were range become grass, river cells become bridge; every route cell is redrawn with the
@@ -727,14 +727,22 @@ def link_passes(A, cls, cur, min_samples=64, rounds=8, pool=800):
         sizes = np.bincount(lab.ravel())
         sizes[0] = 0
         main = sizes.argmax()
-        cut = [i for i in range(1, n + 1) if i != main and sizes[i] >= min_samples]
-        if not cut:
+        skip = set() if ignore is None else set(np.unique(lab[ignore & walk]))   # e.g. another island
+        cut = sorted((i for i in range(1, n + 1) if i != main and sizes[i] >= min_samples and i not in skip),
+                     key=lambda i: -sizes[i])
+        steps = None
+        for region in cut:          # the largest region an allowed route can open
+            path = _route_4px(col, cls, lab, main, region)
+            if path is None:
+                continue
+            st = _cell_steps(path)
+            if frozen is not None:
+                st = {c: e for c, e in st.items() if not frozen[c]}      # protected cells are never redrawn
+            if st:
+                steps = st
+                break
+        if steps is None:
             break
-        region = max(cut, key=lambda i: sizes[i])
-        path = _route_4px(col, cls, lab, main, region)
-        if path is None:
-            break
-        steps = _cell_steps(path)
         passes += 1
         for (z, x) in steps:
             if cls[z, x] == MOUNTAIN:

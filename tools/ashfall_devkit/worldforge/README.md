@@ -154,3 +154,16 @@ water samples) with 95% on the main region. Still open: upper layer 0.44 of land
 no visible seam: Namaris s0 grass 0.34 -> 0.43 (Angara 0.48), forest 0.63 -> 0.68 (0.69); land overall 0.44 ->
 0.48. The remaining gap to Angara's 0.58 is the class mix (large beaches, which carry almost no upper art in
 Angara either), not missing detail.
+
+## Varethia (candidate, not applied)
+
+`varethia.py --out D [--seed S]` redraws the interior of the established Varethia with the same pipeline
+(ranges, winding rivers, woodland, quilting, repair, 4 px passes, detail). The coast (cells within one cell of
+the sea, which covers the 24 px beach-landing probe) keeps its exact 4 px collision and may only swap to native
+stacks with identical collision; cells within 3 cells of Port Veylan (7912,3928), its east berth and GPT's
+beach fixtures, and the neighbouring island, keep every word. Gates (all raise): those words and all protected
+collision unchanged, nothing outside the Varethia rectangle changed, registered points walkable and on the main
+region (the berth stays water), the Gaia Falls interior-basin gate. Seed 0: 0 cut-off regions on Varethia,
+1,850 landings before and after, interior upper layer 0.0 -> 0.54, encounter region 0. Output: before/after
+pictures, report.json, edits.json, blocks.original/blocks.candidate. Applying it is GPT's and Raven's call.
+Open: rivers end at the protected coast (a river mouth would change the registered coastline).
