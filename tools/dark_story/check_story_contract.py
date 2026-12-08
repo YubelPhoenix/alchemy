@@ -300,8 +300,11 @@ def check_flags_and_quest_order() -> None:
                       r"LamakanDesert_AshJennaSays\(\);\s*"
                       r"Event_SetMessageId\(MsgWeyardAshCaveChoice\);\s*"
                       r"Event_OpenMessage\(ACTOR_PARTY_LEADER, 0\);\s*"
-                      r"if \(Event_AskYesNoWithActorAnimation\(ACTOR_PARTY_LEADER, 0\) == 0\)\s*"
-                      r"GameFlag_Set\(FLAG_WEYARD_ASH_CAVE_DETOUR\);\s*\}", finale) is not None and
+                      r"if \(Event_AskYesNoWithActorAnimation\(ACTOR_PARTY_LEADER, 0\) == 0\) \{\s*"
+                      r"GameFlag_Set\(FLAG_WEYARD_ASH_CAVE_DETOUR\);\s*"
+                      r"Event_SetMessageId\(MsgWeyardAshSearchAccepted\);\s*\} else \{\s*"
+                      r"Event_SetMessageId\(MsgWeyardAshSearchRefused\);\s*\}\s*"
+                      r"LamakanDesert_AshJennaSays\(\);\s*\}", finale) is not None and
             "FLAG_DARK_ASH_JENNA_ACCEPTED" not in finale and
             "FLAG_DARK_ASH_JENNA_REFUSED" not in finale,
             "Lamakan permits only the fresh-survey navigation choice, never recruitment")

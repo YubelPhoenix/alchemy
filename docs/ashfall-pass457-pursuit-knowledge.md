@@ -35,3 +35,6 @@ Xian staging follow-up: the real Mia is temporarily staged in the eastern orchar
 
 ### Lamakan / Kalay dock follow-up
 Ash Jenna knowingly exploits Isaac’s uncertainty; the optional upper passage yields no proof of Jenna’s whereabouts. Accepting requires its existing trace before departure, and ticket handover defensively checks pending survey objectives. Refusal imposes no upper search, legacy and already-boarded states are exempt. Kalay testimony establishes withheld relief, not Aja’s identity. Native seeded choice and ticket controls passed; continuous campaign route remains open.
+
+### Relief consequences and Lamakan replies
+The relief docket permits Isaac to infer a planned ambush and ask why relief took the unguarded tunnel. Kalay's representative explicitly cannot identify the culprit from that docket alone. The recovered miner can dispatch a crew after the earned victory; no claim that cargo has already arrived. Ash Jenna's different search-choice replies are manipulation, not testimony to Jenna's location. Existing gates and knowledge flags are unchanged.

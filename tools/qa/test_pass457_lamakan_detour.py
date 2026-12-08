@@ -19,7 +19,7 @@ static int f[COUNT],answer,asked,m,opened,shown,walks,leaves,start,end;
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;}
 static void Event_SetMessageId(int v){m=v;}
-static void LamakanDesert_AshJennaSays(void){assert(m==MsgWeyardAshCaveBait);shown++;}
+static void LamakanDesert_AshJennaSays(void){assert(m==(shown==0?MsgWeyardAshCaveBait:answer?MsgWeyardAshSearchRefused:MsgWeyardAshSearchAccepted));shown++;}
 static void Event_OpenMessage(int a,int b){assert(a==ACTOR_PARTY_LEADER&&!b&&m==MsgWeyardAshCaveChoice);opened++;}
 static int Event_AskYesNoWithActorAnimation(int a,int b){assert(a==ACTOR_PARTY_LEADER&&!b);asked++;return answer;}
 static void Event_Start(void){start++;}static void Event_End(void){end++;}
@@ -31,7 +31,7 @@ static void choose(void){'''+choice+'}\n'+upper+gate+'''
 int main(void){
 for(int p=0;p<2;p++)for(int a=0;a<2;a++){
  memset(f,0,sizeof(f)); f[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]=p; answer=a; asked=opened=shown=0;
- choose();assert(asked==p&&opened==p&&shown==p);assert(f[FLAG_WEYARD_ASH_CAVE_DETOUR]==(p&&!a));
+ choose();assert(asked==p&&opened==p&&shown==2*p);assert(f[FLAG_WEYARD_ASH_CAVE_DETOUR]==(p&&!a));
 }
 for(int bits=0;bits<128;bits++){
  memset(f,0,sizeof(f));int cave=bits&1, pending=(bits>>1)&1, chosen=(bits>>2)&1, preview=(bits>>3)&1, lower=(bits>>4)&1, upperDone=(bits>>5)&1, revealed=(bits>>6)&1;

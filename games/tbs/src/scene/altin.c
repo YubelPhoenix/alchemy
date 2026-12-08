@@ -1549,6 +1549,10 @@ static void Altin_TalkToRecoveredMiner(void) {
   Event_Start();
   Event_SetMessageId(MsgAltinTheVillageWentRightBackTo);
   Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED)) {
+    Event_SetMessageId(MsgWeyardAltinMinerReliefRoute);
+    Event_ShowMessageAndWait(ACTOR_MAN_WATERS_SUBSIDED, 0);
+  }
   Altin_RemnantsSupplies();
   Event_End();
 }

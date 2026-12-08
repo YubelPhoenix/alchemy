@@ -1979,6 +1979,13 @@
       "original": "You who speak to me...\\nI sense great insecurity\\nand anxiety within you.{end_wait}",
       "revised": "You who speak to me...\nYour mind is troubled.\nFear follows you here.{end_wait}",
       "reason": "Fresh vanilla Lama Temple monk replacement: retain the monk’s perception of anxiety after Hsu’s rescue without giving him knowledge of Isaac’s pursuit."
+    },
+    {
+      "id": "06739",
+      "context": "MsgXianInteriorsEatWarriorIWillAddMany",
+      "original": "Eat, warrior. I will add\\nmany hot peppers and\\nsavory spices.{end_wait}",
+      "revised": "The road is unsafe.\nFeed him while he is here.\nHe may not eat tomorrow.{end_wait}",
+      "reason": "Fresh vanilla Xian cook Mind Read: retain the impulse to feed travelers while grounding it in the unsafe roads."
     }
   ],
   "additions": [
@@ -3138,6 +3145,21 @@
       "id": "12915",
       "context": "MsgWeyardAqueductPressureSafe",
       "reason": "State-specific hydraulic guidance and repeat inspection; does not add a quest flag or alter progression."
+    },
+    {
+      "id": "12916",
+      "context": "MsgWeyardAshSearchAccepted",
+      "reason": "Earned choice response or relief victory aftermath; no new flag or knowledge disclosure."
+    },
+    {
+      "id": "12917",
+      "context": "MsgWeyardAshSearchRefused",
+      "reason": "Earned choice response or relief victory aftermath; no new flag or knowledge disclosure."
+    },
+    {
+      "id": "12918",
+      "context": "MsgWeyardAltinMinerReliefRoute",
+      "reason": "Earned choice response or relief victory aftermath; no new flag or knowledge disclosure."
     }
   ],
   "item_slot_allocations": [
@@ -3226,6 +3248,41 @@
       "original": "East inlet closed.\\nThe basin drains.\\nA passage opens.{end_wait}",
       "revised": "East inlet is closed.\nThe basin is empty.\nCheck the east control.{end_wait}",
       "reason": "State-aware hydraulic control readback; valid after activation and on repeat examination."
+    },
+    {
+      "id": "12895",
+      "context": "MsgWeyardAltinSupplyDocket",
+      "original": "This crate has a docket.\\nMain wagons were given\\npriority on the road.{page_break}Altin relief was sent\\nthrough the old tunnel.{end_wait}",
+      "revised": "This crate has a docket.\nMain wagons were given\npriority on the road.{page_break}Altin relief was sent\nthrough the old tunnel.{page_break}They have listed food\nand medicine by weight.\nNot a single name.{end_wait}",
+      "reason": "Isaac observes the existing docket and its impersonal cargo accounting; no employer identified."
+    },
+    {
+      "id": "12896",
+      "context": "MsgWeyardAltinSupplyThreat",
+      "original": "Thieves are blocking\\nthe way out. They\\nwant the relief cargo.{page_break}This looks planned.\\nWe have to stop them.{end_wait}",
+      "revised": "Thieves are blocking\nthe way out. They\nwant the relief cargo.{page_break}They knew which tunnel\nthe supplies would take.\nThis was no accident.{page_break}We cannot let them take\nwhat little Altin has.{end_wait}",
+      "reason": "Build the existing mandatory ambush into a deliberate attack on relief; Isaac infers planning, not the culprit."
+    },
+    {
+      "id": "12897",
+      "context": "MsgWeyardAltinSupplyClear",
+      "original": "The route is clear.\\nLeave the supplies for\\nthe miners.{page_break}Take a copy of the\\ndocket to Kalay.{end_wait}",
+      "revised": "The route is clear.\nLeave the supplies for\nthe miners.{page_break}Take a copy of the\ndocket to Kalay.{page_break}Someone there must answer\nfor sending relief down\nan unguarded road.{end_wait}",
+      "reason": "Isaac seeks accountability after victory, without attributing the robbery to Aja."
+    },
+    {
+      "id": "12898",
+      "context": "MsgWeyardAltinSupplyKalay",
+      "original": "Altin was sent to the\\nback of the queue.\\nHere is their docket.{end_wait}",
+      "revised": "We found this docket\nwith relief cargo in\nthe old Altin tunnel.{page_break}Thieves were waiting.\nWhy was the cargo sent\nalong that route?{end_wait}",
+      "reason": "Turn filing into an explicit inquiry about the witnessed ambush; no claim of proven employer."
+    },
+    {
+      "id": "12899",
+      "context": "MsgWeyardAltinSupplyKalayReply",
+      "original": "A list does not feed\\na hungry family. I will\\nfile a copy here.{page_break}Keep yours for the docks.\\nThey need to see what\\nwas held back from Altin.{end_wait}",
+      "revised": "A list does not feed\na hungry family. I will\nfile a copy here.{page_break}I cannot tell you who\nchanged the route from\nthis docket alone.{page_break}Keep yours for the docks.\nThey need to see what\nwas held back from Altin.{end_wait}",
+      "reason": "The clerk states the evidentiary limit before existing independent optional account."
     }
   ]
 }

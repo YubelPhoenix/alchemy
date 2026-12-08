@@ -35206,10 +35206,7 @@ msgstr "Lamakan is burning.\nThe merchants stay away.{page_break}How long can we
 
 msgctxt "MsgXianInteriorsEatWarriorIWillAddMany"
 msgid "06739"
-msgstr ""
-"Eat, warrior. I will add\n"
-"many hot peppers and\n"
-"savory spices.{end_wait}"
+msgstr "The road is unsafe.\nFeed him while he is here.\nHe may not eat tomorrow.{end_wait}"
 
 msgctxt "message"
 msgid "06740"
@@ -70520,23 +70517,23 @@ msgstr "Then no names.\nI will ask the people\nwho live here.{page_break}I will 
 
 msgctxt "MsgWeyardAltinSupplyDocket"
 msgid "12895"
-msgstr "This crate has a docket.\nMain wagons were given\npriority on the road.{page_break}Altin relief was sent\nthrough the old tunnel.{end_wait}"
+msgstr "This crate has a docket.\nMain wagons were given\npriority on the road.{page_break}Altin relief was sent\nthrough the old tunnel.{page_break}They have listed food\nand medicine by weight.\nNot a single name.{end_wait}"
 
 msgctxt "MsgWeyardAltinSupplyThreat"
 msgid "12896"
-msgstr "Thieves are blocking\nthe way out. They\nwant the relief cargo.{page_break}This looks planned.\nWe have to stop them.{end_wait}"
+msgstr "Thieves are blocking\nthe way out. They\nwant the relief cargo.{page_break}They knew which tunnel\nthe supplies would take.\nThis was no accident.{page_break}We cannot let them take\nwhat little Altin has.{end_wait}"
 
 msgctxt "MsgWeyardAltinSupplyClear"
 msgid "12897"
-msgstr "The route is clear.\nLeave the supplies for\nthe miners.{page_break}Take a copy of the\ndocket to Kalay.{end_wait}"
+msgstr "The route is clear.\nLeave the supplies for\nthe miners.{page_break}Take a copy of the\ndocket to Kalay.{page_break}Someone there must answer\nfor sending relief down\nan unguarded road.{end_wait}"
 
 msgctxt "MsgWeyardAltinSupplyKalay"
 msgid "12898"
-msgstr "Altin was sent to the\nback of the queue.\nHere is their docket.{end_wait}"
+msgstr "We found this docket\nwith relief cargo in\nthe old Altin tunnel.{page_break}Thieves were waiting.\nWhy was the cargo sent\nalong that route?{end_wait}"
 
 msgctxt "MsgWeyardAltinSupplyKalayReply"
 msgid "12899"
-msgstr "A list does not feed\na hungry family. I will\nfile a copy here.{page_break}Keep yours for the docks.\nThey need to see what\nwas held back from Altin.{end_wait}"
+msgstr "A list does not feed\na hungry family. I will\nfile a copy here.{page_break}I cannot tell you who\nchanged the route from\nthis docket alone.{page_break}Keep yours for the docks.\nThey need to see what\nwas held back from Altin.{end_wait}"
 
 msgctxt "MsgWeyardAshCaveBait"
 msgid "12900"
@@ -70601,3 +70598,15 @@ msgstr "Both basins are drained.\nThe outflow is restored.\nThe regulator is ope
 msgctxt "MsgWeyardAqueductPressureSafe"
 msgid "12915"
 msgstr "The pressure is low.\nThe lower cistern is dry.\nThe regulator is open.{end_wait}"
+
+msgctxt "MsgWeyardAshSearchAccepted"
+msgid "12916"
+msgstr "I knew you would.\nAll I had to do was ask\nin her voice.{page_break}How many empty caves\nwill it take before\nyou stop looking?{end_wait}"
+
+msgctxt "MsgWeyardAshSearchRefused"
+msgid "12917"
+msgstr "Then keep walking.\nIf she is waiting there,\nlet her wait.{page_break}You will wonder about it\nlong after you have\nforgotten this place.{end_wait}"
+
+msgctxt "MsgWeyardAltinMinerReliefRoute"
+msgid "12918"
+msgstr "The western tunnel is\nsafe again. We can send\na crew for the relief.{page_break}The road may be open,\nbut our families still\nhave to rebuild.{end_wait}"

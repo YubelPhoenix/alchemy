@@ -1,0 +1,94 @@
+{
+  "name": "ash-finale-accept",
+  "note": "Diagnostic: Manticore victory and fresh survey seeded; actual choice through ordinary controller, not natural Manticore battle.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertManticore",
+    "entrance": 4,
+    "xz": [
+      167,
+      136
+    ],
+    "flags": [
+      "0x881",
+      "0x90a",
+      "0xa04",
+      "0xa98",
+      "0x8b9"
+    ],
+    "clear": [
+      "0xa07",
+      "0xb80",
+      "0xa9a",
+      "0xa99",
+      "0xaca",
+      "0xacb",
+      "0xacc"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LamakanDesertManticore",
+        "dialogue": "open",
+        "flags": {
+          "0xa98": 1,
+          "0xa07": 0,
+          "0xb80": 0
+        }
+      }
+    },
+    {
+      "shot": "ash-jenna-intro"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb80": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8,
+      "max": 85,
+      "shots": true
+    },
+    {
+      "shot": "chosen-detour"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa07": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.14,
+      "wait": 0.8,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa07": 1,
+          "0xb80": 1,
+          "0xa98": 1
+        }
+      }
+    },
+    {
+      "shot": "acceptance-control-return"
+    }
+  ]
+}

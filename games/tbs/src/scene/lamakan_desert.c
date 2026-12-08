@@ -583,8 +583,13 @@ static void LamakanDesert_AshJennaFinale(void) {
     LamakanDesert_AshJennaSays();
     Event_SetMessageId(MsgWeyardAshCaveChoice);
     Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
-    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0)
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
       GameFlag_Set(FLAG_WEYARD_ASH_CAVE_DETOUR);
+      Event_SetMessageId(MsgWeyardAshSearchAccepted);
+    } else {
+      Event_SetMessageId(MsgWeyardAshSearchRefused);
+    }
+    LamakanDesert_AshJennaSays();
   }
   Event_SetMessageId(MsgDarkFinaleJennaCruel);
   LamakanDesert_AshJennaSays();
