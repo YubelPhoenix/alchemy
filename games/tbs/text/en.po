@@ -559,7 +559,7 @@ msgstr "Ring: PP and Mercury resist"
 
 msgctxt "message"
 msgid "00131"
-msgstr "?"
+msgstr "HP recovery; Earth resist"
 
 msgctxt "message"
 msgid "00132"
@@ -1636,7 +1636,7 @@ msgstr "{article_class:2}Regulator Ring"
 
 msgctxt "message"
 msgid "00400"
-msgstr "?"
+msgstr "{article_class:2}Vigil Ring"
 
 msgctxt "message"
 msgid "00401"
@@ -43357,9 +43357,7 @@ msgstr ""
 
 msgctxt "MsgTolbiWaahSaidMoney"
 msgid "08086"
-msgstr ""
-"Waah! She said that money\n"
-"was for both of us!{end_wait}"
+msgstr "Wait! Mama said to save\nenough for both of us.{end_wait}"
 
 msgctxt "MsgTolbiGetYourColossoSouvenirsTheyMake"
 msgid "08087"
@@ -64908,11 +64906,11 @@ msgstr "But you said you saw\nthe other girl yourself.\nWas that a lie?{end_wait
 
 msgctxt "MsgWeyardAshLeadReveal"
 msgid "11581"
-msgstr "You believed me at once.\nHow far would he have\ngone on your word?{end_wait}"
+msgstr "He was so eager to help.\nOne word from me, and\nhe sent you after a ghost.{page_break}Next time you hear news\nof Jenna, will you\nbelieve it?{end_wait}"
 
 msgctxt "MsgWeyardAshLeadIsaac"
 msgid "11582"
-msgstr "We aren't going. He was\ntrying to help us. Leave\nhim out of your games.{end_wait}"
+msgstr "He believed you because\nhe wanted to help.\nYou used that against him.{page_break}I won't blame him\nfor what you did.{end_wait}"
 
 msgctxt "MsgWeyardAshLeadRegret"
 msgid "11583"
@@ -67247,7 +67245,7 @@ msgstr "She knows their patrols.\nIf she moves her troops,\nwe may never see the
 
 msgctxt "MsgWeyardCampaignAjaBabi"
 msgid "12100"
-msgstr "The records are already\nin her hands. Change\nthe patrol routes, Iodem.{end_wait}"
+msgstr "The records are already\nin her hands. Change\nthe patrol routes, Iodem.{page_break}No guard is to accept\norders carried by her men.\nThey answer to us.{end_wait}"
 
 msgctxt "MsgWeyardCampaignAjaOrders"
 msgid "12101"
@@ -70619,3 +70617,15 @@ msgstr "We have an account.\nFind the ledger to\ncheck it against.{end_wait}"
 msgctxt "MsgWeyardGaolNeedAccount"
 msgid "12924"
 msgstr "The ledger is not enough.\nSpeak to the detainee\nor find a written account.{end_wait}"
+
+msgctxt "MsgWeyardCampaignAjaDockWitness"
+msgid "12925"
+msgstr "I saw her take a man's\ngrain at the docks.\nHe still owed his men pay.{page_break}She offered them work\nwhile he had no way\nto pay them.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryVigilRing"
+msgid "12926"
+msgstr "The keeper's register\nmarks a small recess.\nA ring lies inside.{page_break}Received the Vigil Ring.{end_wait}"
+
+msgctxt "MsgWeyardOssuaryVigilFull"
+msgid "12927"
+msgstr "A ring lies in a recess.\nOur bags are full.\nWe can return for it.{end_wait}"

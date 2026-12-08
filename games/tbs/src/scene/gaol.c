@@ -543,9 +543,28 @@ static void OssuaryGuardian(void) {
  }
  Event_End();
 }
+/* The extra reward is earned by both the optional research and the guardian.
+ * Old saves which already compared the marks may claim it without repeating combat. */
+static void OssuaryVigilReward(void) {
+ if (!GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED) ||
+     !GameFlag_Get(FLAG_OSSUARY_GUARDIAN_CLEARED) ||
+     GameFlag_Get(FLAG_OSSUARY_VIGIL_CLAIMED)) return;
+ Event_Start();
+ if (PartyInventory_Add(ITEM_VIGIL_RING)==-1)
+   FieldMessage_Show(MsgWeyardOssuaryVigilFull,1);
+ else {
+   GameFlag_Set(FLAG_OSSUARY_VIGIL_CLAIMED);
+   FieldMessage_Show(MsgWeyardOssuaryVigilRing,1);
+ }
+ Event_End();
+}
 static void OssuaryRegisterWithImpressions(void) {
  OssuaryRegister();
- if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED) ||
+ if (GameFlag_Get(FLAG_OSSUARY_IMPRESSIONS_COMPARED)) {
+   OssuaryVigilReward();
+   return;
+ }
+ if (
      !GameFlag_Get(FLAG_OSSUARY_WEST_READ) || !GameFlag_Get(FLAG_OSSUARY_EAST_READ)) return;
  if (GameFlag_Get(FLAG_OSSUARY_WEST_COPIED) &&
      GameFlag_Get(FLAG_OSSUARY_EAST_COPIED)) {
@@ -553,6 +572,7 @@ static void OssuaryRegisterWithImpressions(void) {
    FieldMessage_Show(MsgWeyardOssuaryImpressionsCompared,1);
    GameFlag_Set(FLAG_OSSUARY_IMPRESSIONS_COMPARED);
    Event_End();
+   OssuaryVigilReward();
  } else if (GameFlag_Get(FLAG_OSSUARY_WEST_COPIED) ||
             GameFlag_Get(FLAG_OSSUARY_EAST_COPIED)) {
    Event_Start();

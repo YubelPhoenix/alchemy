@@ -17,6 +17,7 @@ enum ItemId {
   /// Mia's own sword, which only she can equip; an unused row in the original.
   ITEM_TIDEGLASS_BLADE = 0x0c,
   ITEM_REGULATOR_RING = 0x0d,
+  ITEM_VIGIL_RING = 0x0e,
   ITEM_MACHETE = 0x0f,
   ITEM_SHORT_SWORD = 0x10,
   ITEM_HUNTERS_SWORD = 0x11,

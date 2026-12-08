@@ -5,12 +5,12 @@ from test_pass358_mournhollow import reachable,adjacent,viewer
 class OssuaryImpressions(unittest.TestCase):
  def test_reveal_and_comparison(self):
   code=section('gaol.c','static void OssuaryRevealImpressions(void)','static const struct Trigger ossuaryGalleryTriggers[]')
-  code+=section('gaol.c','static void OssuaryRegisterWithImpressions(void)','static const struct Trigger ossuaryVaultTriggers[]')
+  code+=section('gaol.c','static void OssuaryVigilReward(void)','static const struct Trigger ossuaryVaultTriggers[]')
   ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+)',code)))
   run_c('''#include <assert.h>
 #include <string.h>
 typedef int s32;
-enum{ACTOR_PARTY_LEADER};
+enum{ACTOR_PARTY_LEADER,ITEM_VIGIL_RING};
 '''+ 'enum{'+','.join(ids)+',N};\n'+'''
 static int f[N],last,depth,compares,register_calls,missing;
 struct Actor {struct{struct{int pixel;}part;}x,z;} actor;
@@ -19,6 +19,7 @@ static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]
 static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(depth--==1);}
 static void FieldMessage_Show(int m,int a){assert(a==1);last=m;compares+=m==MsgWeyardOssuaryImpressionsCompared;}
 static void OssuaryRegister(void){register_calls++;}
+static int PartyInventory_Add(int item){assert(item==ITEM_VIGIL_RING);assert(0);return -1;}
 '''+code+'''
 int main(void){for(int order=0;order<2;order++){
  memset(f,0,sizeof(f));compares=register_calls=0;

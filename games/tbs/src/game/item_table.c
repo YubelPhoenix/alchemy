@@ -160,8 +160,19 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
             {.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 15},
         },
     },
-    // ?
-    {0},
+    // Vigil Ring: recovered after comparing the Ossuary records and defeating its guardian.
+    {
+        .price = 1800,
+        .type = ITEM_TYPE_RING,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 171,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_HP_REGEN, .amount = 3},
+            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 10},
+        },
+    },
     // Machete
     {
         .price = 30,

@@ -2294,6 +2294,10 @@ static void BabiPalace_MeetBabiAfterColosso(void) {
       Event_SetMessageId(MsgWeyardCampaignAjaWitness);
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
+    if (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED)) {
+      Event_SetMessageId(MsgWeyardCampaignAjaDockWitness);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
     Event_SetMessageId(MsgWeyardCampaignAjaIvan);
     Event_ShowMessageAndWait(ACTOR_IVAN, 0);
     Event_SetMessageId(MsgWeyardCampaignAjaBabi);

@@ -1454,6 +1454,11 @@
    "name": "FLAG_WEYARD_SARAH_RELIEF_DELIVERED",
    "owner": "gpt",
    "state": "registered"
+  },
+  "0xb84": {
+   "name": "FLAG_OSSUARY_VIGIL_CLAIMED",
+   "owner": "gpt",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

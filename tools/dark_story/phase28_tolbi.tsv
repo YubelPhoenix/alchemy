@@ -12,7 +12,7 @@
 08083	message	Hmm. Babi is a lot older\nthan that. It worries me\nmore than the rain does.{end_wait}
 08084	message	Perhaps. Then what about\nBabi? He's got fifty years\non me, easily.{end_wait}
 08085	MsgTolbiWheeFestivalColosso	Whee! The festival!\nI want to see it all!{page_break}Mama gave us money.\nI want sweets!{end_wait}
-08086	MsgTolbiWaahSaidMoney	Waah! She said that money\nwas for both of us!{end_wait}
+08086	MsgTolbiWaahSaidMoney	Wait! Mama said to save\nenough for both of us.{end_wait}
 08087	MsgTolbiGetYourColossoSouvenirsTheyMake	Souvenirs!\nBring home a piece\nof Colosso!{end_wait}
 08088	MsgTolbiGetYourSnacksAndDrinksBefore	Snacks! Drinks!\nGet them before\nthey're all gone!{end_wait}
 08089	MsgTolbiIveDecidedNotToFightAt	I thought about\nentering Colosso.{page_break}Such huge fighters!\nMaybe next year...{end_wait}

@@ -2014,6 +2014,13 @@
       "original": "He is making\\nshrimp in a chili sauce.{page_break}The shrimp looks so\\nscrumptious...\\nMy mouth is watering.{end_wait}",
       "revised": "Shrimp in chili sauce.\nThe cook has set aside\na little for later.{end_wait}",
       "reason": "Preserve the visible dish while grounding Altin’s household in careful use of supplies; no claim about the ambush or its outcome."
+    },
+    {
+      "id": "08086",
+      "context": "MsgTolbiWaahSaidMoney",
+      "original": "Waah! She said that money\\nwas for both of us!{end_wait}",
+      "revised": "Wait! Mama said to save\nenough for both of us.{end_wait}",
+      "reason": "Preserve the siblings’ dispute while giving the money a concrete shared purpose."
     }
   ],
   "additions": [
@@ -3224,6 +3231,24 @@
       "context": "MsgWeyardGaolNeedAccount",
       "text": "The ledger is not enough.\nSpeak to the detainee\nor find a written account.{end_wait}",
       "reason": "State-aware Gaol gate feedback. Existing two independent evidence requirements and all persistent flags unchanged."
+    },
+    {
+      "id": "12925",
+      "context": "MsgWeyardCampaignAjaDockWitness",
+      "text": "I saw her take a man's\ngrain at the docks.\nHe still owed his men pay.{page_break}She offered them work\nwhile he had no way\nto pay them.{end_wait}",
+      "reason": "Optional dock witness callback during the mandatory audience. It proves recruitment leverage, not who hired Altin thieves."
+    },
+    {
+      "id": "12926",
+      "context": "MsgWeyardOssuaryVigilRing",
+      "text": "The keeper's register\nmarks a small recess.\nA ring lies inside.{page_break}Received the Vigil Ring.{end_wait}",
+      "reason": "Optional combined investigation and guardian victory reward, distinct from Spirit Armlet."
+    },
+    {
+      "id": "12927",
+      "context": "MsgWeyardOssuaryVigilFull",
+      "text": "A ring lies in a recess.\nOur bags are full.\nWe can return for it.{end_wait}",
+      "reason": "Full inventory does not consume the optional reward."
     }
   ],
   "item_slot_allocations": [
@@ -3240,6 +3265,20 @@
       "original": "?",
       "revised": "{article_class:2}Regulator Ring",
       "reason": "Previously unnamed item 0x0d; not a vanilla dialogue replacement."
+    },
+    {
+      "id": "00131",
+      "context": "message",
+      "original": "?",
+      "revised": "HP recovery; Earth resist",
+      "reason": "Previously unnamed 0x0e; not a vanilla story replacement."
+    },
+    {
+      "id": "00400",
+      "context": "message",
+      "original": "?",
+      "revised": "{article_class:2}Vigil Ring",
+      "reason": "Previously unnamed 0x0e; not a vanilla story replacement."
     }
   ],
   "original_ashfall_revisions": [
@@ -3438,6 +3477,27 @@
       "original": "A woman here mistook\\nsomeone else for me.\\nPlease be careful.{page_break}If anyone asks about\\nthe travelers, don't\\ntell them their routes.{end_wait}",
       "revised": "A woman here mistook\nsomeone else for me.\nA face proves nothing.{page_break}Keep the travelers'\nroutes to yourself,\neven if I ask again.{end_wait}",
       "reason": "Mia requests a concrete safeguard even against her own likeness."
+    },
+    {
+      "id": "11581",
+      "context": "MsgWeyardAshLeadReveal",
+      "original": "You believed me at once.\\nHow far would he have\\ngone on your word?{end_wait}",
+      "revised": "He was so eager to help.\nOne word from me, and\nhe sent you after a ghost.{page_break}Next time you hear news\nof Jenna, will you\nbelieve it?{end_wait}",
+      "reason": "Ash Jenna’s existing Tolbi deception deliberately poisons future trust; no claim that Isaac actually left town."
+    },
+    {
+      "id": "11582",
+      "context": "MsgWeyardAshLeadIsaac",
+      "original": "We aren't going. He was\\ntrying to help us. Leave\\nhim out of your games.{end_wait}",
+      "revised": "He believed you because\nhe wanted to help.\nYou used that against him.{page_break}I won't blame him\nfor what you did.{end_wait}",
+      "reason": "Isaac distinguishes the unwitting messenger from the antagonist; preserve refusal and later Lalivero callback."
+    },
+    {
+      "id": "12100",
+      "context": "MsgWeyardCampaignAjaBabi",
+      "original": "The records are already\\nin her hands. Change\\nthe patrol routes, Iodem.{end_wait}",
+      "revised": "The records are already\nin her hands. Change\nthe patrol routes, Iodem.{page_break}No guard is to accept\norders carried by her men.\nThey answer to us.{end_wait}",
+      "reason": "Mandatory audience now establishes the political response to compromised patrol routes."
     }
   ]
 }
