@@ -18,7 +18,7 @@ persistent menu cursors, timed buffs and debuffs) **are already in TBS**, and so
 |---|---|---|---|---|
 | 1 | **Steps and pushes before random battles.** TLA services step cues and push triggers before rolling a random encounter. | A battle never interrupts a pressure plate, a pushed pillar or a doorway mid-step. Matters most in puzzle rooms with encounters. | `tla/src/field/field_engine_run.c`: step cue (line 407) and push (413) before the encounter transition (425); TBS's `field_engine_run.c` runs the encounter (271) before the step cue (279) and push (285) | **Small, engine-level.** A reordering in the field tick. Needs native checks of every scene with step cues, pushes and encounters, plus Save/Continue. **Recommended.** |
 | 2 | **12 simultaneous windows in every edition.** TBS's international editions reduced it to 8. | Nothing directly; it allows denser UI (shops, multi-window dialogue) without running out of windows. | `tla/src/window/`; `docs/tla/ui.md` | **Medium, memory-level.** Only worth porting if an Ashfall feature needs more than 8 windows. Not recommended now. |
-| 3 | **Djinn announced as they come back in battle.** *(Read in full; see Battle below.)* | When a recovering Djinni is set again at a turn's end, TLA says "<name> is set to <Djinni>!", the owner raises a hand and glows in the element, with a high note. TBS sets it silently. | `tla/src/battle/battle_turn_end.c` `btDjinnRecoveryCountDownSide` (383–455); TBS `tbs/src/battle/battle_turn_end.c` `btDjinnRecoveryCountDown` (224) sets with no message | **Small, battle-only.** Uses the existing message, sound and glow. Needs the message string (dialogue: Raven's call) and a native battle check. **Recommended.** |
+| 3 | ~~Djinn announced as they come back in battle~~ **Withdrawn (Dec 8): TBS already does this.** | — | TBS `tbs/src/battle/battle_turn_end.c` (`PUSH_MESSAGE(MsgDjinnSet)`, line 323) announces each Djinni set at a round's end, with the same note, pose and glow. The audit had compared only TBS's field/tutorial countdown (`btDjinnRecoveryCountDown`), which is silent in both games. | Nothing to port. |
 
 Content and systems that are new in TLA but are features rather than QoL: eight-member party and reserve
 switching, the Lemurian Ship, 12 new field Psynergies (Lash, Pound, Burst, Sand, and others), General Stores,
@@ -34,7 +34,7 @@ of `games/*/src/battle` and `window/screens/battle_*`, then reading each candida
 
 | # | Change | What the player notices | Source | Port effort and risk |
 |---|---|---|---|---|
-| B1 | **Djinn set announcements** (row 3 above) | Knows exactly when a Djinni is back and on whom, without opening the Djinn menu | `tla/src/battle/battle_turn_end.c` 383–455 | Small. **Recommended.** |
+| B1 | ~~Djinn set announcements~~ **withdrawn: already in TBS** (`battle_turn_end.c` 323; Ashfall `battle/battle/turn_end.c` `Battle_ProcessRoundEnd`) | — | — | — |
 | B2 | **Four-page battle Status screen.** A turns pages: Stats, Psynergy (with descriptions), Djinn, Items, each with a cursor and help line. | Can read what a Psynergy does, which Djinn are set or recovering, and what a party member carries, mid-battle, before choosing a command | `tla/src/window/screens/battle_status.c` (`BATTLE_SUMMARY_PAGE`, A turns the page at 294); TBS's `battle_status.c` has one page: stats and conditions, A toggles between them | **Medium, UI.** About 600 more lines of window code; needs window/VRAM room and every page drawn in the English layout. Worth it for a harder game. **Recommended, second.** |
 
 **Same in both (no port needed)**
@@ -74,7 +74,7 @@ of `games/*/src/battle` and `window/screens/battle_*`, then reading each candida
 ## Recommendation
 1. Port **#1 (steps and pushes before random battles)** through a small brief. It is cheap and makes puzzle
    rooms such as the Sunken Aqueduct feel better.
-2. Port **B1 (Djinn set announcements)**: small, and a clear readability win in battle.
+2. ~~B1~~ withdrawn: TBS already announces Djinn set in battle.
 3. Consider **B2 (four-page battle Status)** as a second, larger brief.
 4. Ask Raven which specific conveniences he remembers from TLA; check each against both codebases and add the
    verified ones to this table.
