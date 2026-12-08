@@ -151,19 +151,19 @@ An optional flag makes an event run once.
 - walk targets must be on walkable cells of the given map (QA collision model)
 
 It also prints a beat sheet with estimated timing. Example: `scene/examples/eventforge_gallery_demo.json`
-(existing messages only, not wired into any scene). 5 unit tests.
+(existing messages only, not wired into any scene). 8 unit tests.
 
 Honest limits:
 - Generated C is **not yet compiled in the game**. The calls and argument shapes match existing scenes, but
   the first use must build and run natively.
-- Not covered yet: yes/no branches, several actors moving at once, screen transitions, starting battles,
+- Added Dec 8: yes/no branches (`ask` with `yes`/`no` beat lists, nested up to 3) and parallel walks
+  (`together`). Not covered yet: screen transitions, starting battles,
   NPC positions before the event.
 
 Next:
 1. Compile and run the demo in a scene.
-2. Branches.
-3. Simultaneous movement.
-4. Feed generated events through `scene_gen.py` so new scenes get them.
+2. ~~Branches~~ and ~~simultaneous movement~~ done (Dec 8).
+3. Feed generated events through `scene_gen.py` so new scenes get them.
 
 ## Tests
 ```

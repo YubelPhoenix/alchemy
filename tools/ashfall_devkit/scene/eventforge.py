@@ -20,7 +20,11 @@ An event file:
        {"anim": "ACTOR_PARTY_LEADER", "name": "NOD"},
        {"jump": "ACTOR_PARTY_LEADER"},
        {"song": "SONG_X"},
-       {"camera": "leader"}                            back to the leader (Event_End also does this)
+       {"camera": "leader"},                           back to the leader (Event_End also does this)
+       {"ask": "ACTOR_KEEPER", "msg": "MsgX",           a yes/no question; each answer is its own beat list
+        "yes": [...beats...], "no": [...beats...]},
+       {"together": [                                  several walks at once, then wait for all of them
+         {"walk": "ACTOR_A", "to": [100, 200]}, {"walk": "ACTOR_B", "to": [140, 200]}]}
      ]}
 
 What Eventforge guarantees (fail-closed): the event is wrapped in Event_Start/Event_End, so the player gets
@@ -28,7 +32,7 @@ control back and the camera returns to the leader on every path; every actor a b
 emotes and animations are names the game defines; messages exist in text/en.po; a flag exists in flags.h; walk
 targets lie on walkable cells of the map when one is given (QA collision model, STATIC evidence). It never edits
 games/: the C goes into a scene file by hand or through scene_gen, and an event is accepted only after a native
-run. Not covered yet: branching (yes/no), several actors moving at once, screen transitions, battles; see
+run. Not covered yet: screen transitions, battles, loops; see
 docs/forges-handoff.md.
 """
 import argparse
@@ -83,35 +87,62 @@ def check(ev, vocab=None, msgs=None, flagset=None, walkable=None):
     actors = set(ev.get('actors', [])) | {'ACTOR_PARTY_LEADER'}
     if ev.get('flag') and ev['flag'] not in flagset:
         out.append(f'flag {ev["flag"]} is not in flags.h (add it in your agreed range first)')
-    for i, b in enumerate(ev.get('beats', [])):
+    out += _check_beats(ev.get('beats', []), actors, vocab, msgs, walkable, 'beat ')
+    if not ev.get('beats'):
+        out.append('an event needs at least one beat')
+    return out
+
+
+def _check_beats(beats, actors, vocab, msgs, walkable, where, depth=0):
+    out = []
+    for i, b in enumerate(beats):
         kind = next((k for k in BEATS if k in b), None)
         if kind is None:
-            out.append(f'beat {i}: unknown beat {sorted(b)}'); continue
+            out.append(f'{where}{i}: unknown beat {sorted(b)}'); continue
         for k in ('say', 'face', 'emote', 'walk', 'anim', 'jump'):
             if k in b and b[k] not in actors:
-                out.append(f'beat {i}: actor {b[k]} is not declared in "actors"')
+                out.append(f'{where}{i}: actor {b[k]} is not declared in "actors"')
         if 'toward' in b and b['toward'] not in actors:
-            out.append(f'beat {i}: actor {b["toward"]} is not declared in "actors"')
+            out.append(f'{where}{i}: actor {b["toward"]} is not declared in "actors"')
         if kind == 'face' and 'toward' not in b and b.get('dir') not in vocab['facing']:
-            out.append(f'beat {i}: facing {b.get("dir")!r} is not one of {sorted(vocab["facing"])}')
+            out.append(f'{where}{i}: facing {b.get("dir")!r} is not one of {sorted(vocab["facing"])}')
         if kind == 'emote' and b.get('kind') not in vocab['emote']:
-            out.append(f'beat {i}: emote {b.get("kind")!r} is not one of {sorted(vocab["emote"])}')
+            out.append(f'{where}{i}: emote {b.get("kind")!r} is not one of {sorted(vocab["emote"])}')
         if kind == 'anim' and b.get('name') not in vocab['anim']:
-            out.append(f'beat {i}: animation {b.get("name")!r} is not one of {sorted(vocab["anim"])[:12]}...')
+            out.append(f'{where}{i}: animation {b.get("name")!r} is not one of {sorted(vocab["anim"])[:12]}...')
         if kind == 'say' and msgs and b.get('msg') not in msgs:
-            out.append(f'beat {i}: message {b.get("msg")} is not in text/en.po (write the line first; dialogue is the author\'s)')
+            out.append(f'{where}{i}: message {b.get("msg")} is not in text/en.po (write the line first; dialogue is the author\'s)')
         if kind == 'wait' and not (isinstance(b['wait'], int) and 0 < b['wait'] <= 600):
-            out.append(f'beat {i}: wait must be 1..600 frames')
+            out.append(f'{where}{i}: wait must be 1..600 frames')
         if kind == 'walk':
             to = b.get('to')
             if not (isinstance(to, list) and len(to) == 2 and all(isinstance(v, int) for v in to)):
-                out.append(f'beat {i}: walk needs "to": [x, z] in pixels')
+                out.append(f'{where}{i}: walk needs "to": [x, z] in pixels')
             elif walkable and not walkable(*to):
-                out.append(f'beat {i}: {b["walk"]} would end on a blocked cell at {to}')
+                out.append(f'{where}{i}: {b["walk"]} would end on a blocked cell at {to}')
         if kind == 'camera' and not (b['camera'] == 'leader' or (isinstance(b['camera'], list) and len(b['camera']) == 2)):
-            out.append(f'beat {i}: camera is [x, z] in pixels or "leader"')
-    if not ev.get('beats'):
-        out.append('an event needs at least one beat')
+            out.append(f'{where}{i}: camera is [x, z] in pixels or "leader"')
+        if kind == 'ask':
+            if b['ask'] not in actors:
+                out.append(f'{where}{i}: actor {b["ask"]} is not declared in "actors"')
+            if msgs and b.get('msg') not in msgs:
+                out.append(f'{where}{i}: message {b.get("msg")} is not in text/en.po')
+            if depth >= 3:
+                out.append(f'{where}{i}: questions nest at most three deep')
+            for ans in ('yes', 'no'):
+                if not isinstance(b.get(ans, []), list):
+                    out.append(f'{where}{i}: "{ans}" must be a list of beats')
+                else:
+                    out += _check_beats(b.get(ans, []), actors, vocab, msgs, walkable, f'{where}{i}.{ans}.', depth + 1)
+        if kind == 'together':
+            group = b['together']
+            if not (isinstance(group, list) and len(group) >= 2 and all('walk' in g for g in group)):
+                out.append(f'{where}{i}: "together" takes two or more walk beats')
+            else:
+                movers = [g['walk'] for g in group]
+                if len(set(movers)) != len(movers):
+                    out.append(f'{where}{i}: an actor walks twice in one "together"')
+                out += _check_beats(group, actors, vocab, msgs, walkable, f'{where}{i}.together.', depth)
     return out
 
 
@@ -137,6 +168,23 @@ def _c_beat(b, vocab):
         return [f'Actor_Jump({b["jump"]}, {b.get("height", 6)}, {b.get("frames", 0)});']
     if 'song' in b:
         return [f'Event_PlaySong({b["song"]});']
+    if 'ask' in b:
+        out = [f'Event_SetMessageId({b["msg"]});', f'Event_OpenMessage({b["ask"]}, 0);',
+               # 0 is Yes (timber_rooms_a.c and every other scene that asks)
+               'if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {']
+        out += ['  ' + ln for x in b.get('yes', []) for ln in _c_beat(x, vocab)]
+        out.append('} else {')
+        out += ['  ' + ln for x in b.get('no', []) for ln in _c_beat(x, vocab)]
+        out.append('}')
+        return out
+    if 'together' in b:
+        out = []
+        for g in b['together']:
+            if 'speed' in g:
+                out.append(f'Actor_SetSpeed({g["walk"]}, PIXELS({g["speed"]}), PIXELS({g["speed"]}) / 2);')
+            out.append(f'Actor_WalkTo({g["walk"]}, {g["to"][0]}, {g["to"][1]});')
+        out += [f'Actor_WaitForMoveById({g["walk"]});' for g in b['together']]
+        return out
     if 'camera' in b:
         if b['camera'] == 'leader':
             return ['FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);']
@@ -145,7 +193,7 @@ def _c_beat(b, vocab):
     raise EventError(f'unknown beat {b}')
 
 
-BEATS = ('wait', 'say', 'face', 'emote', 'walk', 'anim', 'jump', 'song', 'camera')
+BEATS = ('wait', 'say', 'face', 'emote', 'walk', 'anim', 'jump', 'song', 'camera', 'ask', 'together')
 
 
 def to_c(ev, vocab=None):
@@ -167,10 +215,11 @@ def to_c(ev, vocab=None):
     return '\n'.join(lines)
 
 
-def beat_sheet(ev):
+def beat_sheet(ev, pos=None):
     """(lines, frames): a readable timeline and the event's estimated length. Walk time from distance and
     speed; a message counts SAY_FRAMES."""
-    pos, t, out = {}, 0, []
+    pos = {} if pos is None else pos
+    t, out = 0, []
     for i, b in enumerate(ev['beats']):
         kind = next(k for k in BEATS if k in b)
         dur = 0
@@ -186,6 +235,19 @@ def beat_sheet(ev):
             pos[a] = to
         elif kind == 'camera':
             text = 'camera back to the leader' if b['camera'] == 'leader' else f'camera pans to {b["camera"]}'
+        elif kind == 'ask':
+            ys, yt = beat_sheet(dict(beats=b.get('yes', [])), dict(pos))
+            ns, nt = beat_sheet(dict(beats=b.get('no', [])), dict(pos))
+            dur = SAY_FRAMES + max(yt, nt)
+            text = f'{b["ask"]} asks {b["msg"]}: yes -> {len(b.get("yes", []))} beats, no -> {len(b.get("no", []))} beats (longer branch timed)'
+        elif kind == 'together':
+            durs = []
+            for g in b['together']:
+                a = g['walk']
+                durs.append(math.ceil(math.dist(pos[a], g['to']) / g.get('speed', DEFAULT_SPEED)) if a in pos else 0)
+                pos[a] = g['to']
+            dur = max(durs)
+            text = 'together: ' + ', '.join(f'{g["walk"]} to {g["to"]}' for g in b['together'])
         else:
             text = f'{kind} {b[kind]} ' + ' '.join(f'{k}={v}' for k, v in b.items() if k != kind)
         out.append(f'{t / FPS:6.1f}s  {text}')
