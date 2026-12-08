@@ -1,0 +1,142 @@
+# The forges: status and handoff (Dec 8)
+
+Branch `claude/forges-start`, cut from `claude/aqueduct-gallery` (16f4c1cd3c). It adds only tools, tests and this
+document. Nothing under `games/` changes, no ROM is built, and nothing here has native acceptance. Main is not
+touched. The 62 assignments and all earlier evidence stand.
+
+Rule for every forge: a forge **proposes**. It writes maps, C snippets or JSON for a person to review. A result
+counts only after a native run with ROM/ELF hashes recorded, and only Raven accepts content. Dialogue is Raven's:
+no forge writes new lines on its own.
+
+| Forge | What it makes | State | Owner of next step |
+|---|---|---|---|
+| Worldforge | continents: terrain, rivers, coasts, passes, encounters | candidates frozen at d831b98306; beaches WIP | Claude, with Ayre/GPT on ships |
+| Dunforge | dungeon floors from native art (hall brush), mechanism states | Sol Sanctum and Mercury pass; Altin fails seams | Claude |
+| Townforge | towns: terraces, houses, harbours | terraces north/south only | Claude |
+| Assetforge | props in rooms | **new, slice 1** | open |
+| Battleforge | enemies, formations, zones | **new, slice 1** | open; needs GPT's simulator |
+| Eventforge | cutscenes and scripted events | **new, slice 1** | open |
+
+## Worldforge (`tools/ashfall_devkit/worldforge/`)
+Done: Namaris and Varethia candidates (Angara native quilting, repair, passes, coast, shelf, detail, neutral
+encounters). Ayre asked to keep both exactly as of d831b98306; Varethia's river mouths and island stay unchanged.
+
+Left:
+1. Namaris beaches to Ayre's standard: usable beaches, connected approaches, boarding and landing both ways,
+   the ship staying where it was moored, native checks. WIP on `claude/worldforge-beaches` (a2683ff9e4,
+   static mirror of `NavalPilot_BeachLane`). Overlaps GPT's maritime tools: agree the split with Ayre first.
+
+## Dunforge (`map_factory/dunforge.py`, `hallbrush.py`, `statepack.py`)
+Done: floor plans; hall brush learning native pictures by walk layout; collision exact to the plan (validated);
+mechanism states packed into GaolStrip tables and replayed exactly (statepack); Sunken Aqueduct gallery in game.
+
+`python3 hallbrush.py validate STYLE`: seams must stay under 10 % (the native maps' own 90th percentile).
+
+| Style | Seams | Result |
+|---|---|---|
+| Sol Sanctum | 4.1–6.0 % | pass |
+| Mercury Lighthouse | 5.9–8.7 % | pass |
+| Altin Mines | 12.2–14.5 % | **fail** |
+
+Altin diagnosis (seeds 0 and 1): about two thirds of the seams are wall against wall (a third of wall joins
+show one), most of the rest floor against floor (about one in five). Floor-to-wall edges are fine. Altin's rock
+faces are irregular and its ten source maps use many one-off wall pieces. Next: lay walls from larger native
+blocks that already join cleanly (as `Model.tileable` does for floors); failing that, learn from fewer maps whose
+walls match. Building the Altin model takes about 6 minutes: cache it first.
+
+Left: 1. Altin seams. 2. Stairs and ladders between floors. 3. Set-pieces and puzzles (switch, wheel, gauge,
+push block) placed as pinned native pieces with their states through statepack. 4. Props (Assetforge).
+
+## Townforge (`map_factory/townforge.py`)
+Done: north/south terraces that climb in game (32 px), walls blocking off-stair edges, terrace doors (CI run
+47612476003 as reported in Pass 435).
+Left: east/west terraces, more than one level, water animation on maps that mix tilesets, props and chests
+(Assetforge).
+
+## Assetforge (`map_factory/assetforge.py`), new
+Slice 1:
+- `harvest MAP...` finds prop candidates: islands of blocked cells inside native rooms (by the game's movement
+  model) with floor all round, plus the top a tall object draws over the floor north of it. `--sheet` makes a
+  contact sheet, `--tsv` library lines.
+- `furnish()` places props on a built hall. Each prop sits on open floor with a ring of floor round it. Reserved
+  cells are never covered. Before each placement, the remaining floor must still be one connected region.
+- `library_props(style)` uses the props a person approved, as `prefab` lines tagged `prop` in
+  `prefabs/<style>.tsv`.
+
+Evidence (static): Mercury, seeds 0 and 1, 6 props placed each, 0 cells reached off the floor, 0 floor cells
+unreached (`hallbrush.contained`). 4 unit tests.
+
+Honest limits:
+- The island rule finds **candidates, not props**. In Altin and Mercury it also returns blocked rail pieces,
+  wall stubs and water ornaments. Sol Sanctum yields none, because its rooms have no free-standing objects.
+  A person must review the sheet and copy the real props into the library.
+- The placed Mercury candidates read as plain blocks; they are not yet good decoration.
+
+Next:
+1. Curate prop libraries per style.
+2. Wall-mounted props (torches, banners, alcove statues against a north wall).
+3. Walk-over decals.
+4. Chests: a trigger and a flag from the agreed range, tied into Quest Factory.
+5. Measure seams round placed props.
+
+## Battleforge (`tools/ashfall_devkit/battleforge/`), new
+Slice 1 reads the game's own C: `enemies.c` (183 rows; rows 0–163 vanilla, the sentinel row left out),
+`formations.c` (412) and `encounter_zones.c` (124).
+
+| Command | What it does |
+|---|---|
+| `allocate` | Lists Ashfall formations and enemy rows and the next free ids (formation 412, enemy row 183). Checks claims, slot limits and member rows. **0 problems today.** |
+| `curve` | Native stat growth fitted over 151 vanilla regular enemies. |
+| `propose BASE LEVEL --role regular\|elite\|boss` | A new enemy row scaled along that curve from a native one, as C. |
+| `formation` | Writes a formation as C. Refuses more than 6 enemies or 5 kinds. |
+| `estimate ROW --party FIXTURE.json` | Rounds to fell an enemy and the share of party HP it takes a round, from plain attacks only. |
+
+6 unit tests.
+
+Honest limits:
+- `estimate` is a rough first look, not balance. It leaves out Psynergy, Djinn, elements and AI.
+- Party fixtures must come from a native readback (GPT's `runner/battle_readback.py`).
+- Fights are accepted only through GPT's combat simulator (calibrated against mGBA) and a native battle.
+- Vanilla enemy names are only partly known (`enemy_ids.h` names about 70).
+
+Next:
+1. A post-Hydros party fixture from a native readback.
+2. Connect `estimate` to GPT's simulator.
+3. Zone generation within the claimed formation ranges.
+4. Aqueduct guardian candidates to show Raven: hydraulics-themed and fair for the post-Hydros four.
+5. TLA's multi-action AI and boss scripts as references (upstream pin, see upstream-reference.md).
+
+## Eventforge (`tools/ashfall_devkit/scene/eventforge.py`), new
+Slice 1 turns a beat list (JSON) into one event function in the game's event layer: wait, say, face (direction
+or toward an actor), emote, walk, animation, jump, song, camera pan and camera back. Events are always wrapped
+in `Event_Start` and `Event_End`; the game's `Event_End` gives control back and returns the camera to the leader.
+An optional flag makes an event run once.
+
+`check` fails closed:
+- every actor a beat uses must be declared
+- facings, emotes and animations are read from the game's headers
+- messages must exist in `text/en.po`, so dialogue stays Raven's
+- flags must exist in `flags.h`
+- walk targets must be on walkable cells of the given map (QA collision model)
+
+It also prints a beat sheet with estimated timing. Example: `scene/examples/eventforge_gallery_demo.json`
+(existing messages only, not wired into any scene). 5 unit tests.
+
+Honest limits:
+- Generated C is **not yet compiled in the game**. The calls and argument shapes match existing scenes, but
+  the first use must build and run natively.
+- Not covered yet: yes/no branches, several actors moving at once, screen transitions, starting battles,
+  NPC positions before the event.
+
+Next:
+1. Compile and run the demo in a scene.
+2. Branches.
+3. Simultaneous movement.
+4. Feed generated events through `scene_gen.py` so new scenes get them.
+
+## Tests
+```
+python3 -m pytest -q tools/ashfall_devkit/battleforge/test_battleforge.py \
+  tools/ashfall_devkit/scene/test_eventforge.py tools/ashfall_devkit/map_factory/test_assetforge.py
+```
+15 passed (Dec 8).
