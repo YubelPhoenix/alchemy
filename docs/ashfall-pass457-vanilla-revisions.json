@@ -2203,6 +2203,13 @@
       "original": "\\\"Do not touch\\nFloodgate Switch!\\\"{end_wait}",
       "revised": "\\\"Do not touch the\nfloodgate switch.\nFlood risk!\\\"{end_wait}",
       "reason": "Preserve the warning and identify the physical risk."
+    },
+    {
+      "id": "07908",
+      "context": "MsgTolbiShipLandHo",
+      "original": "Land ho!{end_wait}",
+      "revised": "Land ho!\nWe made it to Tolbi.{end_wait}",
+      "reason": "Give the dangerous Karagol crossing a moment of relief at landfall; preserve the captain’s land sighting."
     }
   ],
   "additions": [
@@ -3618,6 +3625,36 @@
       "context": "MsgWeyardOssuaryNamelessCrypt",
       "text": "The stone is worn smooth.\nNo name remains.{end_wait}",
       "reason": "Optional environmental examination in the new burial court; no additional clue or identity."
+    },
+    {
+      "id": "12960",
+      "context": "MsgWeyardAjaWageOffer",
+      "text": "I have a signed account\nof the wages I owe.\nI will not hide it.{page_break}Iodem should know what\nthat deed has cost us.{end_wait}",
+      "reason": "Voluntary Tolbi wage statement and earned Iodem response; no new cargo allegation."
+    },
+    {
+      "id": "12961",
+      "context": "MsgWeyardAjaWageChoice",
+      "text": "Will you take my\nstatement to Iodem?{end_now}",
+      "reason": "Voluntary Tolbi wage statement and earned Iodem response; no new cargo allegation."
+    },
+    {
+      "id": "12962",
+      "context": "MsgWeyardAjaWageAccepted",
+      "text": "Take it. Let him see\nwhat happened here.{end_wait}",
+      "reason": "Voluntary Tolbi wage statement and earned Iodem response; no new cargo allegation."
+    },
+    {
+      "id": "12963",
+      "context": "MsgWeyardAjaWageDeclined",
+      "text": "I understand.\nI'll keep it here\nif you change your mind.{end_wait}",
+      "reason": "Voluntary Tolbi wage statement and earned Iodem response; no new cargo allegation."
+    },
+    {
+      "id": "12964",
+      "context": "MsgWeyardAjaWageAudience",
+      "text": "The merchant signed\nthis account of unpaid\nwages at the docks.{page_break}Her deed left the men\nwithout their pay.{end_wait}",
+      "reason": "Voluntary Tolbi wage statement and earned Iodem response; no new cargo allegation."
     }
   ],
   "item_slot_allocations": [

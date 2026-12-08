@@ -42202,7 +42202,7 @@ msgstr ""
 
 msgctxt "MsgTolbiShipLandHo"
 msgid "07908"
-msgstr "Land ho!{end_wait}"
+msgstr "Land ho!\nWe made it to Tolbi.{end_wait}"
 
 msgctxt "MsgTolbiShipCanSeeLand"
 msgid "07909"
@@ -70691,3 +70691,23 @@ msgstr "The packing crates\nare still here.\nThe labels have faded.{end_wait}"
 msgctxt "MsgWeyardOssuaryNamelessCrypt"
 msgid "12959"
 msgstr "The stone is worn smooth.\nNo name remains.{end_wait}"
+
+msgctxt "MsgWeyardAjaWageOffer"
+msgid "12960"
+msgstr "I have a signed account\nof the wages I owe.\nI will not hide it.{page_break}Iodem should know what\nthat deed has cost us.{end_wait}"
+
+msgctxt "MsgWeyardAjaWageChoice"
+msgid "12961"
+msgstr "Will you take my\nstatement to Iodem?{end_now}"
+
+msgctxt "MsgWeyardAjaWageAccepted"
+msgid "12962"
+msgstr "Take it. Let him see\nwhat happened here.{end_wait}"
+
+msgctxt "MsgWeyardAjaWageDeclined"
+msgid "12963"
+msgstr "I understand.\nI'll keep it here\nif you change your mind.{end_wait}"
+
+msgctxt "MsgWeyardAjaWageAudience"
+msgid "12964"
+msgstr "The merchant signed\nthis account of unpaid\nwages at the docks.{page_break}Her deed left the men\nwithout their pay.{end_wait}"

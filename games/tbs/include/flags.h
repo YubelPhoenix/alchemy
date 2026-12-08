@@ -3397,3 +3397,5 @@
 
 /* GPT: independent reserve deliberately left for the injured. */
 #define FLAG_WEYARD_AJA_RELIEF_DONATED 0xb85
+// The Tolbi merchant voluntarily entrusts his signed wage statement to Isaac.
+#define FLAG_WEYARD_AJA_WAGE_STATEMENT 0xb86

@@ -1018,9 +1018,27 @@ static void KalayTolbiDocks_PrepareKalayDocks(void) {
 /// passenger who met the party stays beside the ship, and after the
 /// confrontation the guide, the bodyguard and the two passengers keep where it
 /// left them, the angry one still lying on the ground.
+enum { MB_TOLBI_AJA_APPROACH = 21 };
+
+static s32 KalayTolbiDocks_AjaApproachPending(void) {
+  return GameFlag_Get(FLAG_TOLBI_SHIP_REACHED_TOLBI) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      !GameFlag_Get(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS) &&
+      !GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED);
+}
+
 static void KalayTolbiDocks_PrepareTolbiDocks(void) {
   struct Actor *actor;
   u8 zero;
+  s32 z;
+
+  // Native walkable road cut; never overwrite an exit, crate or door cell.
+  if (KalayTolbiDocks_AjaApproachPending()) {
+    for (z = 13; z <= 19; z++) {
+      MapGrid_SetMetatileBehaviorAt(0, PIXELS(120), PIXELS(z * 16 + 8),
+                                    MB_TOLBI_AJA_APPROACH);
+    }
+  }
 
   KalayTolbiDocks_UpdateCrateCells();
   if (Event_GetFlag(FLAG_COLOSSO_OVER)) {
@@ -1064,6 +1082,35 @@ static void KalayTolbiDocks_PrepareTolbiDocks(void) {
   }
 }
 
+// Only the merchant may volunteer this account. It is not proof of missing cargo.
+static void KalayTolbiDocks_OfferWageStatement(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) ||
+      GameFlag_Get(FLAG_WEYARD_AJA_WAGE_STATEMENT) ||
+      GameFlag_Get(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS) ||
+      GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      !Actor_GetById(ACTOR_DOCKS_MERCHANT)) return;
+  Actor_FaceActor(ACTOR_DOCKS_MERCHANT, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAjaWageOffer);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  Event_SetMessageId(MsgWeyardAjaWageChoice);
+  FieldMessage_ShowAtActor(ACTOR_DOCKS_MERCHANT, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    GameFlag_Set(FLAG_WEYARD_AJA_WAGE_STATEMENT);
+    Event_SetMessageId(MsgWeyardAjaWageAccepted);
+  } else {
+    Event_SetMessageId(MsgWeyardAjaWageDeclined);
+  }
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+}
+
+static void KalayTolbiDocks_TalkToWageMerchant(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardAjaDockMerchantAfter);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  KalayTolbiDocks_OfferWageStatement();
+  Event_End();
+}
+
 // The signed agreement already exists when the party reaches Tolbi.
 // The witness event is one-shot; Aja leaves the docks on a later visit.
 static void KalayTolbiDocks_TalkToAja(void) {
@@ -1073,6 +1120,8 @@ static void KalayTolbiDocks_TalkToAja(void) {
       GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) ||
       !Actor_GetById(ACTOR_DOCKS_AJA) || !Actor_GetById(ACTOR_DOCKS_MERCHANT)) return;
   Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(148), -1, PIXELS(272), 1);
+  FieldCamera_WaitForArrival();
   Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_MERCHANT, 0);
   Actor_FaceActor(ACTOR_DOCKS_MERCHANT, ACTOR_DOCKS_AJA, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiMerchant01);
@@ -1098,6 +1147,8 @@ static void KalayTolbiDocks_TalkToAja(void) {
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
   Actor_SetAnimationAndWait(ACTOR_DOCKS_MERCHANT, ANIM_NOD);
   GameFlag_Set(FLAG_WEYARD_AJA_DOCKS_WITNESSED);
+  KalayTolbiDocks_OfferWageStatement();
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   Event_End();
 }
 
@@ -1772,7 +1823,7 @@ static void KalayTolbiDocks_TalkToStrandedWomanAfterList(void) {
 struct Trigger gKalayTolbiDocks_TolbiTriggers[] = {
     { TRIGGER_TALK, ACTOR_DOCKS_AJA, FLAG_WEYARD_AJA_DOCKS_WITNESSED, EVENT(KalayTolbiDocks_TalkToAja) },
     { TRIGGER_TALK, ACTOR_DOCKS_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaDockRepeat) },
-    { TRIGGER_TALK, ACTOR_DOCKS_MERCHANT, IF_FLAG_SET(FLAG_WEYARD_AJA_DOCKS_WITNESSED), MSGNO(MsgWeyardAjaDockMerchantAfter) },
+    { TRIGGER_TALK, ACTOR_DOCKS_MERCHANT, IF_FLAG_SET(FLAG_WEYARD_AJA_DOCKS_WITNESSED), EVENT(KalayTolbiDocks_TalkToWageMerchant) },
     { TRIGGER_TALK, ACTOR_DOCKS_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiMerchantTalk) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOCKS_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiAjaThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOCKS_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgWeyardAjaTolbiMerchantThought) },
@@ -1780,6 +1831,7 @@ struct Trigger gKalayTolbiDocks_TolbiTriggers[] = {
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, TOLBI_DOCKS_TO_TOLBI_SHIP_DECK },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 10, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_OpenDoorAndLeave) },
     { TRIGGER_STEP, 20, FLAG_TOLBI_DOCKS_ARRIVALS_GREETED, EVENT(KalayTolbiDocks_GreetArrivals) },
+    { TRIGGER_STEP, MB_TOLBI_AJA_APPROACH, FLAG_WEYARD_AJA_DOCKS_WITNESSED, EVENT(KalayTolbiDocks_TalkToAja) },
     { TRIGGER_TALK, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, CONDITION_ALWAYS, EVENT(KalayTolbiDocks_AskAboutRoughCrossing) },
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_SARAH_LIST_REQUEST), EVENT(KalayTolbiDocks_SarahListWitness) },
     { TRIGGER_TALK, ACTOR_MAN_DONE_SAILING, IF_FLAG_SET(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED), EVENT(KalayTolbiDocks_RumorSailor) },

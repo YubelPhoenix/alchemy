@@ -104,7 +104,17 @@
     "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED"
    ],
    "references": [
-    "MsgWeyardAjaReserveAccount",
+    "MsgWeyardAjaReserveAccount"
+   ]
+  },
+  {
+   "id": "aja-reserve-evidence",
+   "summary": "Either the independent Kalay cargo account or the signed Tolbi wage statement provides corroboration of supply hardship; neither proves missing cargo was stolen by Aja. Iodem independently establishes the compromised routes.",
+   "learned": [
+    "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED",
+    "FLAG_WEYARD_AJA_WAGE_STATEMENT"
+   ],
+   "references": [
     "MsgWeyardAjaReserveProposal",
     "MsgWeyardAjaReserveChoice"
    ]

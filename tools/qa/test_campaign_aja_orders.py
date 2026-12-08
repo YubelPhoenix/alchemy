@@ -31,14 +31,16 @@ static void Actor_FaceDirection(int a,int b,int w){(void)a;(void)b;(void)w;}
 '''
         tests='''int main(void){
 for(int witness=0;witness<2;witness++)for(int dock=0;dock<2;dock++)
-for(int cargo=0;cargo<2;cargo++)for(answer=0;answer<2;answer++){
+for(int cargo=0;cargo<2;cargo++)for(int wage=0;wage<2;wage++)for(answer=0;answer<2;answer++){
  memset(flags,0,sizeof(flags));count=prompts=0;field.message=42;
  gate();assert(!count&&field.message==42);
  flags[FLAG_WEYARD_AJA_SUPPLY_WITNESSED]=witness;
  flags[FLAG_WEYARD_AJA_DOCKS_WITNESSED]=dock;
  flags[FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED]=cargo;
+ flags[FLAG_WEYARD_AJA_WAGE_STATEMENT]=wage;
+ int eligible=cargo||(dock&&wage);
  audience();assert(flags[FLAG_WEYARD_CAMPAIGN_AJA_ORDERS]);
- assert(field.message==42&&prompts==cargo);
+ assert(field.message==42&&prompts==eligible);
  int n=0;
  assert(logbuf[n]==MsgWeyardCampaignAjaIodem&&speakers[n++]==ACTOR_IODEM);
  if(witness)assert(logbuf[n]==MsgWeyardCampaignAjaWitness&&speakers[n++]==ACTOR_PARTY_LEADER);
@@ -46,21 +48,21 @@ for(int cargo=0;cargo<2;cargo++)for(answer=0;answer<2;answer++){
  assert(logbuf[n]==MsgWeyardCampaignAjaIvan&&speakers[n++]==ACTOR_IVAN);
  assert(logbuf[n]==MsgWeyardCampaignAjaBabi&&speakers[n++]==ACTOR_BABI);
  assert(logbuf[n]==MsgWeyardCampaignAjaOrders&&speakers[n++]==ACTOR_IODEM);
- if(cargo){
-  assert(logbuf[n]==MsgWeyardAjaReserveAccount&&speakers[n++]==ACTOR_PARTY_LEADER);
+ if(eligible){
+  assert(logbuf[n]==(cargo?MsgWeyardAjaReserveAccount:MsgWeyardAjaWageAudience)&&speakers[n++]==ACTOR_PARTY_LEADER);
   assert(logbuf[n]==MsgWeyardAjaReserveProposal&&speakers[n++]==ACTOR_IODEM);
   assert(logbuf[n]==MsgWeyardAjaReserveChoice&&speakers[n++]==ACTOR_IODEM);
   assert(logbuf[n]==(answer?MsgWeyardAjaReserveDeclined:MsgWeyardAjaReserveAccepted)&&speakers[n++]==ACTOR_IODEM);
  }
- assert(count==n&&flags[FLAG_WEYARD_AJA_INDEPENDENT_ORDERS]==(cargo&&!answer));
+ assert(count==n&&flags[FLAG_WEYARD_AJA_INDEPENDENT_ORDERS]==(eligible&&!answer));
  assert(flags[FLAG_WEYARD_AJA_SUPPLY_WITNESSED]==witness);
  assert(flags[FLAG_WEYARD_AJA_DOCKS_WITNESSED]==dock);
  assert(flags[FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED]==cargo);
- count=0;gate();assert(count==3+(cargo&&!answer));
+ count=0;gate();assert(count==3+(eligible&&!answer));
  assert(logbuf[0]==MsgWeyardCampaignAjaGateAsk&&speakers[0]==ACTOR_IODEM);
  assert(logbuf[1]==MsgWeyardCampaignAjaGateReply&&speakers[1]==ACTOR_WEST_GUARD);
  assert(logbuf[2]==MsgWeyardCampaignAjaGateResolve&&speakers[2]==ACTOR_IODEM);
- if(cargo&&!answer)assert(logbuf[3]==MsgWeyardAjaGateReserveConfirmed&&speakers[3]==ACTOR_WEST_GUARD);
+ if(eligible&&!answer)assert(logbuf[3]==MsgWeyardAjaGateReserveConfirmed&&speakers[3]==ACTOR_WEST_GUARD);
 }return 0;}
 '''
         with tempfile.TemporaryDirectory() as td:
