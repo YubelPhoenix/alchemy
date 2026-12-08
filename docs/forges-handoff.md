@@ -73,7 +73,14 @@ Multi-floor (Dec 8): hall dungeons in `dunforge.py` use native doorways unless t
 
 `specs/dungeon_sanctum_demo.json`: report passed with no problems.
 
-Not yet: ladders (not set in a wall), and native runs.
+Ladders (Dec 8, experimental, off by default): `doorways(model, ladders=True)` and the op_hall option
+`"ladders": true|"only"` also take an exit one cell wide and two tall set in a north wall. In Altin this finds
+one piece only (map_083 at 8,4), and it is a two-row mine doorway, not a ladder. Placed, it draws its posts
+without the lintel. **Not usable yet.** Altin's real ladders climb cliff faces between heights, which is the
+terrace climb (`op_terrace` ladders, MB_CLIMB), not a wall exit. Next: harvest those ladders as terrace-climb
+pieces.
+
+Not yet: native runs.
 
 Mechanisms (Dec 8, `map_factory/mechanism.py`): the Aqueduct's switch pattern, written once. A step is a trigger
 cell, the steps it needs, the strip it applies, its flag and its messages. `check` refuses circles, unknown
@@ -83,7 +90,7 @@ scene entry, so a saved game reloads the room as left. `solve` writes the puzzle
 4 tests. Native mechanisms (Move/Pound pillars, Frost, Growth) are still per-puzzle scene code, as in
 `dunforge.py`'s Move puzzle.
 
-Left: 1. ~~Altin seams~~ done. 2. ~~Doorways and multi-floor stairs~~ done; ladders left. 3. ~~Switch/gauge/wheel
+Left: 1. ~~Altin seams~~ done. 2. ~~Doorways and multi-floor stairs~~ done; ladders experimental (see above). 3. ~~Switch/gauge/wheel
 mechanisms~~ done (mechanism.py); native Psynergy puzzles per design. 3b. Set-pieces and puzzles (switch, wheel, gauge,
 push block) placed as pinned native pieces with their states through statepack. 4. Props (Assetforge).
 
