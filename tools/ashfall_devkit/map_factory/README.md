@@ -99,7 +99,8 @@ regenerates one district (townforge's sections are its bands: `north`, `middle`,
   errors with numbers: 1024 tiles (sheets A and B, character base 1 on every layer), 14 palette rows. Each source
   row contributes only the colours its tiles draw and rows are packed together; if they still overflow, colours one
   to four GBA steps apart share a slot, and `colour_merge_steps` in the report says how far it went. Animated
-  tiles keep their first frame (the animation does not run); `animated_tiles_frozen` counts them.
+  tiles (water) keep running: each source's tileset animation is rewritten for the composite's own slots
+  (`composite.anim_script`, frames in sheet D; `test_composite_animation_rewritten`).
 - **Textures** (library kind `texture`): painted ground laid by position, so a cobble bond repeats exactly and
   several hand-painted patches under one name mix block by block.
 - **Halls** (bordered `autotile` with `border=N,hcol=,vrow=,floor=x:y`; op `slice`): rooms and corridors given as
@@ -168,10 +169,11 @@ rooms, `hr_f23_build.py`); libraries `hollow_roots` (floor 1, composite) and `ho
   read through its collision (`SHIFT`), but its generated rooms are patchy; Hollow Roots uses its native rooms.
 - A hidden alcove's open copy sits in a spare corner of the map: keep it where the camera does not show it.
 
-Generated ground is flat at height 0 (no cliffs or ledges generated; prefabs keep their own relief). Composite maps
-do not run tileset animations. Dungeon puzzles are quest progressions (talk, key flag, battle), not Move/Lift
-pillar mechanics: those need scene code per puzzle. Chests are not generated (they need treasure triggers in scene
-code). The Lost Age's maps are still assembly in recon/, so TLA assets cannot be harvested yet; composite.py takes
+Generated ground is flat at height 0 except where `terrace` ops raise it (any side, several levels with `base`;
+Townforge `"terrace": {"levels": 2, "lower": n}` steps a town up twice). Dungeon puzzles are quest progressions (talk, key flag, battle), not Move/Lift
+pillar mechanics: those need scene code per puzzle. Chests: a spec's `"chests": [{"at", "id"}]` sets the cell's
+trigger subject and the map's treasure spot list; the scene's EXAMINE_CHEST rows and flags come from
+`assetforge.chest_c` (what a chest holds is the designer's choice). The Lost Age's maps are still assembly in recon/, so TLA assets cannot be harvested yet; composite.py takes
 any source that exposes `d['art']`, `d['palette']` and `d['mt']`, which is the hook a TLA reader would fill.
 Scenes go into an existing overlay family through scene_gen.
 

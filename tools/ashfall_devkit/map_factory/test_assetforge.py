@@ -31,3 +31,31 @@ def test_connectivity_guard():
 def test_candidate_lines_are_library_prefabs():
     line = af.tsv_lines([dict(source='map_057', origin=(3, 4), w=1, h=2, uses=3)])[0].split('\t')
     assert line[:8] == ['prefab', 'prop_00', 'map_057', '3', '4', '1', '2', 'prop']
+
+
+def test_chest_sites_sit_against_a_north_wall_and_keep_the_floor_whole():
+    floor = room(9, 6)
+    sites = af.chest_sites(floor, 2, start=(4, 5))
+    assert len(sites) == 2
+    for x, y in sites:
+        assert y == 0 and (x - 1, y) in floor and (x + 1, y) in floor
+    assert abs(sites[0][0] - sites[1][0]) >= 4
+    corridor = {(x, 0) for x in range(6)}                   # a one-cell corridor has no place for a chest
+    assert af.chest_sites(corridor, 1) == []
+
+
+def test_chest_rows_need_an_item_each_and_use_free_flags():
+    import pytest
+    chests = [dict(at=[3, 4], id=100), dict(at=[9, 4], id=101)]
+    defines, rows = af.chest_c('AqueductVault', chests, ['ITEM_HERB', 'ITEM_ELIXIR'])
+    flags = [int(d.split()[-1], 16) for d in defines]
+    assert all(af.CLAUDE_FLAGS[0] <= f <= af.CLAUDE_FLAGS[1] for f in flags) and len(set(flags)) == 2
+    assert rows[0].startswith('    { EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_AQUEDUCTVAULT_CHEST_1, FIND_ITEM(ITEM_HERB)')
+    with pytest.raises(af.mapfab.FabError):
+        af.chest_c('X', chests, ['ITEM_HERB'])
+
+
+def test_map_carries_treasure_spots():
+    spec = dict(id='chest_asm', label='ChestAsm', size=[4, 4], chests=[dict(at=[1, 2], id=100)], library='x', sections=[])
+    text = af.mapfab.map_asm(spec, type('P', (), {'d': {'header': [0] * 12, 'layers': [[0] * 8] * 3}, 'dir': 'x'})(), ())
+    assert '\ttreasure_spot 1, 2, 100\n\ttreasure_spots_end' in text

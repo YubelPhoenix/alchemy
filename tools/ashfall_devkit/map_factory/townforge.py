@@ -88,8 +88,16 @@ class Plan:
         tallest = max(self.lib.prefabs[n]['rect'][3] for n in self.pool(mid))
         tallest_n = max(self.lib.prefabs[n]['rect'][3] for n in self.pool(north))
         tr = self.t.get('terrace')
-        self.elev = tr['height'] if tr else 0; self.shift = self.elev // 2
         self.cliff_rows = self.lib.prefabs[tr.get('cliff', 'cliff')]['rect'][3] if tr else 0
+        # Two levels ("levels": 2): the middle band stands `lower` above the harbor too, with its own retaining
+        # wall and stairs below the main street; the north band then stands `height` above the middle band.
+        self.lower = (tr.get('lower', tr['height']) if tr and tr.get('levels', 1) == 2 else 0)
+        if self.lower:
+            need(self.lower % 2 == 0 and self.lower > 0, 'terrace lower: an even height above the harbor')
+            self.main_y -= self.cliff_rows + 3                      # room below the main street for the lower wall
+            self.edge2_y = self.main_y + 1 + self.cliff_rows + 1
+            need(self.edge2_y < self.board_y - 1, 'map too short for two terrace levels')
+        self.elev = (tr['height'] + self.lower) if tr else 0; self.shift = self.elev // 2
         # with a terrace the north band stands `height` higher: below its street, two rows of ground and the
         # cliff (its last ground row is the retaining wall, `edge_y`), then the middle band
         self.upper_y = self.main_y - tallest - 3 - (self.cliff_rows + 1 if tr else 0) - 2   # upper street rows upper_y, upper_y + 1
@@ -100,8 +108,9 @@ class Plan:
             xs += [W // 5, W - W // 5 - 2]
         self.cross = sorted(xs)                                     # cross streets, 2 cells wide
         nb = (self.edge_y + 1) if tr else self.upper_y + 2
-        self.bands = dict(north=(0, 0, W, nb), middle=(0, nb, W, self.main_y + 2 - nb),
-                          harbor=(0, self.main_y + 2, W, self.water_y - self.main_y - 2))
+        mb = (self.edge2_y + 1) if self.lower else self.main_y + 2
+        self.bands = dict(north=(0, 0, W, nb), middle=(0, nb, W, mb - nb),
+                          harbor=(0, mb, W, self.water_y - mb))
         if wh:
             self.bands['water'] = (0, self.water_y, W, H - self.water_y)
 
@@ -117,6 +126,10 @@ class Plan:
                 top = max(y0, self.upper_y)
                 if self.elev:
                     bottom = self.edge_y                    # down to the stairs
+            if band == 'middle' and self.lower:
+                bottom = self.edge2_y                       # down to the lower stairs
+            if band == 'harbor' and self.lower:
+                top = max(y0, self.edge2_y + 1)
             if top <= bottom:
                 ops.append(dict(op='path', terrain=terrain, points=[[cx, top], [cx, bottom]], width=2, wobble=0.0))
         return ops
@@ -217,7 +230,8 @@ class Plan:
             elif band == 'harbor':
                 ops.append(dict(op='fill', terrain='planks', rect=[0, self.board_y, self.W, 2]))
                 ops.append(dict(op='clear', rect=[0, self.board_y, self.W, 2]))
-                yard = [0, self.main_y + 2, self.W, self.board_y - self.main_y - 2]
+                yt = (self.edge2_y + 1) if self.lower else self.main_y + 2
+                yard = [0, yt, self.W, self.board_y - yt]
                 ops += self.scatter_ops(yard, rng, clutter, ['crate', 'jar'], 6)
             if band != 'harbor':
                 ops += self.scatter_ops(rect, rng, veg, ['tree', 'bush'], 3)
@@ -227,7 +241,13 @@ class Plan:
                 tr = t['terrace']; sw = self.lib.prefabs[tr.get('stairs', 'stairs')]['rect'][2]
                 treads = tr.get('treads', [1, 2])
                 sec['elevation'] = self.elev
-                ops.append(dict(op='terrace', height=self.elev, edge_y=self.edge_y, cliff=tr.get('cliff', 'cliff'),
+                ops.append(dict(op='terrace', height=self.elev, base=self.lower, edge_y=self.edge_y,
+                                cliff=tr.get('cliff', 'cliff'), stairs_prefab=tr.get('stairs', 'stairs'), treads=treads,
+                                stairs=[c - treads[0] for c in self.cross]))
+            if band == 'middle' and self.lower:
+                tr = t['terrace']; treads = tr.get('treads', [1, 2])
+                sec['elevation'] = self.lower
+                ops.append(dict(op='terrace', height=self.lower, edge_y=self.edge2_y, cliff=tr.get('cliff', 'cliff'),
                                 stairs_prefab=tr.get('stairs', 'stairs'), treads=treads,
                                 stairs=[c - treads[0] for c in self.cross]))
             self.sections.append(sec)

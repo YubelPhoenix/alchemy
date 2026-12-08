@@ -1,3 +1,10 @@
 # Mercury Lighthouse native palette (map_054-058), for the hall brush (hallbrush.py).
 # kind	name	source	x	y	w	h	tags	mask	base	note
 terrain	void	map_054	0	0	1	1	wall		0	the purple outside
+# Props (Assetforge, curated Dec 8 by eye from `assetforge.py harvest map_054..058 --sheet`; 17 candidates).
+# Kept: free-standing ornaments on the lattice floor and a plain block. Left out: exposed pipes (author's
+# constraint), water-jet ornament (set-piece), wall stubs, floor patterns and a pedestal that carries a trigger.
+prefab	ornament_a	map_055	41	6	1	1	prop		0	stone ornament on the lattice, 5 native uses
+prefab	ornament_b	map_057	46	35	1	1	prop		0	stone ornament, 3 native uses
+prefab	ornament_c	map_056	12	33	1	1	prop		0	stone ornament, 2 native uses
+prefab	block	map_057	52	46	1	1	prop		0	plain sunken block
