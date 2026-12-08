@@ -23,7 +23,9 @@ static int Event_AskYesNoWithActorAnimation(int a,int b){asks++;return choice;}
 static void test(void){'''+code+'''(void)oldSpecial;(void)oldMusic;passed++;}
 int main(void){for(int blocked=0;blocked<6;blocked++)for(choice=0;choice<2;choice++){started=ended=asks=passed=0;flags[0]=blocked==1;flags[1]=blocked==2;flags[2]=blocked==3;field.encounter=blocked==4;field.mode=blocked==5;test();assert(started==(!blocked));assert(asks==(!blocked));assert(ended==(!blocked&&choice));assert(passed==(!blocked&&!choice));}return 0;}''')
     original=subprocess.check_output(['git','show',BASE+':games/tbs/src/scene/umbral_rift.c'],cwd=ROOT,text=True)
-    assert f[f.index('  UmbralRift_AtroposSay(MsgDarkAtroposIntro001'):]==original[original.index('  UmbralRift_AtroposSay(MsgDarkAtroposIntro001'):]
+    # Only the existing encounter body is protected by this comparison, not every subsequent function.
+    marker='  UmbralRift_AtroposSay(MsgDarkAtroposIntro001'
+    assert f[f.index(marker):].split('\n}',1)[0]==original[original.index(marker):].split('\n}',1)[0]
 
 def test_chapel_preserves_walkable_and_trigger_cells_and_native_art():
     p='games/tbs/src/map/map_harmel_chapel/map.txt';before=mapfab.viewer.grid(subprocess.check_output(['git','show',BASE+':'+p],cwd=ROOT,text=True))[1];s=mapfab.Source.get('map_harmel_chapel');after=s.d['cells']; assert len(before)==len(after)

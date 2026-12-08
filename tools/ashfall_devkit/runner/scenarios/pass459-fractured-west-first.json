@@ -1,0 +1,468 @@
+{
+  "name": "Pass459 Fractured Hall west-first bridge traversal and Save/Continue",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCrossbone",
+    "entrance": 1,
+    "xz": [
+      456,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": [
+      "0xb70",
+      "0xb71",
+      "0x8ef",
+      "0x8df"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.95,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0
+        }
+      }
+    },
+    {
+      "shot": "south-arrival"
+    },
+    {
+      "walk_to": [
+        344,
+        296
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 4,
+      "budget": 80,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "shot": "west-closed"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.65,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "x": {
+          "min": 335,
+          "max": 348
+        },
+        "flags": {
+          "0xb70": 0,
+          "0xb71": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        248
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 4,
+      "budget": 80,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 0
+        }
+      }
+    },
+    {
+      "shot": "vale-memory"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "walk_to": [
+        200,
+        296
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 4,
+      "budget": 80,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "shot": "west-formed"
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralFractured",
+        "x": {
+          "min": 264,
+          "max": 278
+        },
+        "z": {
+          "min": 290,
+          "max": 302
+        }
+      },
+      "press": "RIGHT",
+      "hold": 0.16,
+      "wait": 0.12,
+      "max": 25
+    },
+    {
+      "shot": "west-crossing"
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralFractured",
+        "x": {
+          "min": 335,
+          "max": 350
+        },
+        "z": {
+          "min": 290,
+          "max": 302
+        }
+      },
+      "press": "RIGHT",
+      "hold": 0.16,
+      "wait": 0.12,
+      "max": 25
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        392,
+        296
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 4,
+      "budget": 80,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.65,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "x": {
+          "min": 388,
+          "max": 400
+        },
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 0
+        }
+      }
+    },
+    {
+      "shot": "east-still-closed"
+    },
+    {
+      "walk_to": [
+        520,
+        248
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 4,
+      "budget": 80,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        }
+      }
+    },
+    {
+      "shot": "kalay-memory"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "walk_to": [
+        520,
+        296
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 4,
+      "budget": 80,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "shot": "east-formed"
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralFractured",
+        "x": {
+          "min": 445,
+          "max": 459
+        },
+        "z": {
+          "min": 290,
+          "max": 302
+        }
+      },
+      "press": "LEFT",
+      "hold": 0.16,
+      "wait": 0.12,
+      "max": 25
+    },
+    {
+      "shot": "east-crossing"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb70",
+          "0xb71"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        },
+        "x": {
+          "min": 440,
+          "max": 462
+        },
+        "z": {
+          "min": 288,
+          "max": 304
+        }
+      }
+    },
+    {
+      "shot": "east-bridge-after-continue"
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralFractured",
+        "x": {
+          "min": 383,
+          "max": 399
+        },
+        "z": {
+          "min": 290,
+          "max": 302
+        }
+      },
+      "press": "LEFT",
+      "hold": 0.16,
+      "wait": 0.12,
+      "max": 25
+    },
+    {
+      "walk_to": [
+        376,
+        120
+      ],
+      "map": "Field_FabRiftFractured",
+      "tol": 4,
+      "budget": 80,
+      "avoid": [
+        [
+          120,
+          232
+        ],
+        [
+          520,
+          232
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        40
+      ],
+      "expect_scene": "SceneId_UmbralFractured"
+    },
+    {
+      "press": "UP",
+      "hold": 1.15,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0xb70": 1,
+          "0xb71": 1
+        }
+      }
+    },
+    {
+      "shot": "maze-arrival"
+    }
+  ]
+}

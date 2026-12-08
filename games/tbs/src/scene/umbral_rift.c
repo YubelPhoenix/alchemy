@@ -452,6 +452,15 @@ static s32 UmbralRift_KarisRewardAvailable(void) {
        UmbralRift_KarisVictoryReturn());
 }
 
+// Fractured worlds: independently materialize the bridges from native state strips.
+// The two discovery flags are the sole saved state; no extra save bits needed.
+struct RiftStrip { s32 x, y, width, dx, dy; };
+#include "rift_fractured_strips.inc"
+static void UmbralRift_ApplyFracturedBridge(const struct RiftStrip *s) {
+  for (; s->x >= 0; ++s)
+    MapGrid_CopyMetatileCellsRect(s->x, s->y, s->width, 1, s->dx, s->dy);
+}
+
 s32 UmbralRift_Initialize(void) {
   if (UMBRAL_SCENE_IS(EditorExportTrial) || UMBRAL_SCENE_IS(HarmelChapel)) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
@@ -472,6 +481,13 @@ s32 UmbralRift_Initialize(void) {
       }
     } else Sound_PlaySong(MUS_UMBRAL_RIFT);
     return 0;
+  }
+  // Reconstruct earned bridges on every entry, including native Continue.
+  if (UMBRAL_SCENE_IS(UmbralFractured)) {
+    if (GameFlag_Get(FLAG_RIFT_FRACTURED_VALE))
+      UmbralRift_ApplyFracturedBridge(sFracturedWestBridge);
+    if (GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY))
+      UmbralRift_ApplyFracturedBridge(sFracturedEastBridge);
   }
   // Reaching the Memory Room by its front door (from the maze) opens the
   // Fountain Hall's right arch as the way back to it.
@@ -1433,8 +1449,24 @@ static void UmbralRift_FracturedRemember(s32 flag, s32 message) {
   Event_Start();
   if (!GameFlag_Get(flag)) {
     GameFlag_Set(flag);
-    Sound_PlaySong(SE_WARP);
     FieldMessage_Show(message, 1);
+    // Eventforge camera beats: frame the separated path, then let the
+    // donor world's floor materialize in the void. Original gates stay put.
+    if (flag == FLAG_RIFT_FRACTURED_VALE) {
+      FieldCamera_MoveWithinMapBounds(PIXELS(248), -1, PIXELS(304), 1);
+      FieldCamera_WaitForArrival();
+      Event_WaitFrames(12);
+      Sound_PlaySong(SE_WARP);
+      UmbralRift_ApplyFracturedBridge(sFracturedWestBridge);
+    } else {
+      FieldCamera_MoveWithinMapBounds(PIXELS(448), -1, PIXELS(304), 1);
+      FieldCamera_WaitForArrival();
+      Event_WaitFrames(12);
+      Sound_PlaySong(SE_WARP);
+      UmbralRift_ApplyFracturedBridge(sFracturedEastBridge);
+    }
+    Event_WaitFrames(48);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   } else {
     FieldMessage_Show(MsgRiftFracturedRepeat, 1);
   }
