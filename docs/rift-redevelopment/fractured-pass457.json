@@ -88,6 +88,10 @@
           "at": [
             4,
             3
+          ],
+          "replace_upper": true,
+          "omit_upper_layers": [
+            2
           ]
         },
         {
@@ -96,6 +100,10 @@
           "at": [
             25,
             7
+          ],
+          "replace_upper": true,
+          "omit_upper_layers": [
+            1
           ]
         },
         {
@@ -236,6 +244,160 @@
           "at": [
             33,
             26
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "vale_floor_b",
+          "at": [
+            7,
+            18
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "vale_floor_a",
+          "at": [
+            8,
+            18
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "vale_floor_d",
+          "at": [
+            7,
+            19
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "vale_floor_c",
+          "at": [
+            8,
+            19
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "vale_floor_a",
+          "at": [
+            8,
+            20
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "vale_floor_b",
+          "at": [
+            9,
+            20
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "vale_floor_c",
+          "at": [
+            8,
+            21
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "kalay_floor_0",
+          "at": [
+            32,
+            18
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "kalay_floor_1",
+          "at": [
+            33,
+            18
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "kalay_floor_2",
+          "at": [
+            32,
+            19
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "kalay_floor_3",
+          "at": [
+            33,
+            19
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "kalay_floor_1",
+          "at": [
+            33,
+            20
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "kalay_floor_2",
+          "at": [
+            34,
+            20
+          ],
+          "layers": [
+            0
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "kalay_floor_3",
+          "at": [
+            33,
+            21
+          ],
+          "layers": [
+            0
           ]
         },
         {

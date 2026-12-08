@@ -35397,10 +35397,7 @@ msgstr "Lava destroyed the\nnorthern bridge.{page_break}It's repaired now, but\n
 
 msgctxt "MsgKalayLamakanTrouble"
 msgid "06774"
-msgstr ""
-"Caravans coming from\n"
-"Lamakan have stopped. No\n"
-"one can tell us why.{end_wait}"
+msgstr "Caravans from Lamakan\nhave stopped coming.{page_break}Families wait at the gate.\nNo one brings them news.{end_wait}"
 
 msgctxt "MsgKalayElderTownNews"
 msgid "06775"

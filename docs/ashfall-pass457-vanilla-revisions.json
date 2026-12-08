@@ -1909,6 +1909,13 @@
       "original": "Martial arts are very\\npopular in Xian.{page_break}All warriors should\\nlearn martial arts.{end_wait}",
       "revised": "Martial arts keep us\nsafe in Xian. No one\ncan patrol every road.{end_wait}",
       "reason": "Xian elder preserves martial arts culture while acknowledging the limits of local protection before revealing the Veilrest route; no culprit or future event asserted."
+    },
+    {
+      "id": "06774",
+      "context": "MsgKalayLamakanTrouble",
+      "original": "I heard a rumor that\\nthere's trouble in\\nLamakan Desert.{end_wait}",
+      "revised": "Caravans from Lamakan\nhave stopped coming.{page_break}Families wait at the gate.\nNo one brings them news.{end_wait}",
+      "reason": "Kalay witness describes the human cost of interrupted caravan routes before recounting the Mia double, without claiming to know the culprit or the travellers’ fate."
     }
   ],
   "additions": [

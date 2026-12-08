@@ -179,6 +179,11 @@
       "context": "MsgXianMartialArtsAreVeryPopularIn",
       "tsv": "Martial arts are\\na part of life\\nin Xian.{end_wait}",
       "effective": "Martial arts keep us\\nsafe in Xian. No one\\ncan patrol every road.{end_wait}"
+    },
+    "06774": {
+      "context": "MsgKalayLamakanTrouble",
+      "tsv": "Caravans coming from\\nLamakan have stopped. No\\none can tell us why.{end_wait}",
+      "effective": "Caravans from Lamakan\\nhave stopped coming.{page_break}Families wait at the gate.\\nNo one brings them news.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

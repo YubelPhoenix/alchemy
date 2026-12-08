@@ -29,4 +29,6 @@
 .set import.Portrait_CloseWindow, 1
 .set import.MapGrid_CopyMetatileCellsRect, 1
 .set import.TreasureSpot_SetActorPosition, 1
+.set import.Actor_SetSpeedParameters, 1
+.set import.Actor_SetPositionAndReset, 1
 .include "games/tbs/src/system/overlay.inc"

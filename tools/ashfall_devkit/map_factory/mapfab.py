@@ -505,7 +505,7 @@ class Builder:
                 return s, c
         return s, variants[0][0]
 
-    def stamp(self, sec, rect, i, name, x0, y0, door=None, solid=True, triggers=None):
+    def stamp(self, sec, rect, i, name, x0, y0, door=None, solid=True, triggers=None, omit_upper_layers=()):
         """Place a prefab. Its source scene's trigger ids mean nothing here: `door` gives the doorway (the
         southernmost trigger of the prefab) this scene's exit id, `triggers` maps other old ids to new ones,
         and every other trigger cell becomes plain ground. Shared search spots (jar, barrel...) stay."""
@@ -516,6 +516,8 @@ class Builder:
             need(trig, f'{name}: door given but the prefab has no trigger cell')
             remap.setdefault(max(trig)[1], door)
         for dx, dy, li, c in cells:
+            if li in omit_upper_layers:
+                continue
             x, y = x0 + dx, y0 + dy
             if not self.clip(rect, x, y):
                 continue
@@ -537,7 +539,23 @@ class Builder:
 
     def op_place(self, sec, rect, i, op, rng):
         need(op['prefab'] in self.lib.prefabs, f'{sec["name"]} op {i}: unknown prefab {op["prefab"]}')
-        x, y = op['at']; self.stamp(sec, rect, i, op['prefab'], x, y, op.get('door'), triggers=op.get('triggers'))
+        x, y = op['at']
+        omit = op.get('omit_upper_layers', [])
+        need(isinstance(omit, list) and all(type(li) is int and li in (1, 2) for li in omit),
+             'place: omit_upper_layers can contain only layers 1 and 2')
+        need(not omit or op.get('replace_upper'), 'place: omitted upper layers require replace_upper')
+        # Donor rooms with incompatible native blend scripts need their lighting
+        # removed, not painted opaque over the target. Clear only the selected
+        # prefab footprint, not its collision layer or any neighbouring room.
+        if op.get('replace_upper'):
+            need(not self.elev, 'place: replace_upper currently requires ground elevation')
+            w, h = self.lib.prefabs[op['prefab']]['rect'][2:]
+            for yy in range(y, y + h):
+                for xx in range(x, x + w):
+                    if self.clip(rect, xx, yy):
+                        for li in (1, 2):
+                            self.m.put(li, xx, yy, self.fill[li])
+        self.stamp(sec, rect, i, op['prefab'], x, y, op.get('door'), triggers=op.get('triggers'), omit_upper_layers=omit)
 
     def op_tile(self, sec, rect, i, op, rng):
         r = tuple(op.get('rect') or rect); name = op['prefab']; w, h = self.lib.prefabs[name]['rect'][2:]

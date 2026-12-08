@@ -1428,6 +1428,10 @@ static void UmbralRift_FracturedGate(void) {
     Import_EventSetExitRequest(UMBRAL_FRACTURED_TO_MAZE);
   } else {
     FieldMessage_Show(MsgRiftFracturedGate, 1);
+    // Leave the step trigger before returning input. The safe retreat is the
+    // same flat tile used by the reciprocal Maze entrance, south of the seal.
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 376, 120);
   }
   Event_End();
 }
