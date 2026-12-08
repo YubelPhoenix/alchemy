@@ -43600,10 +43600,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "08124"
-msgstr ""
-"Actually, I'm sorry, but\n"
-"we're already full, and I\n"
-"don't have room for you.{end_wait}"
+msgstr "All our beds are taken.\nI am sorry. There is\nno room left for you.{end_wait}"
 
 msgctxt "message"
 msgid "08125"
@@ -70639,3 +70636,11 @@ msgstr "We have the code, but\nneed the locker number.\nSearch the intake room.{
 msgctxt "MsgWeyardGaolLockerCode"
 msgid "12932"
 msgstr "We have the number, but\nneed the locker code.\nSearch the ward.{end_wait}"
+
+msgctxt "MsgWeyardSarahTracksLateReply"
+msgid "12933"
+msgstr "I will ask the travelers\nwho came through Kalay.\nTracks alone tell little.{end_wait}"
+
+msgctxt "MsgWeyardSarahStrapLateReply"
+msgid "12934"
+msgstr "A strap from that cave?\nI will keep it in my notes.\nIt cannot name its owner.{end_wait}"

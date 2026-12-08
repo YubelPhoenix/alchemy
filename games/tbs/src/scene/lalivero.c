@@ -1251,6 +1251,27 @@ static void Lalivero_SarahGaolReport(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_GAOL_SHARED);
 }
 
+/* The last meeting still accepts newly earned evidence. A strap first
+ * reported here has not already been investigated by Sarah. */
+static void Lalivero_SarahLamakanReports(void) {
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahTracksIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahTracksLateReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahUpperTrace);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapLateReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
+    /* This is the final meeting: record the alternative disposition of
+     * the clue, not the earlier caravan interviews. */
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP);
+  }
+}
+
 static void Lalivero_TalkToSarah(void) {
   s32 returning = GameFlag_Get(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
   Event_Start();
@@ -1299,6 +1320,7 @@ static void Lalivero_TalkToSarah(void) {
     GameFlag_Set(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED);
   }
   Lalivero_SarahGaolReport();
+  Lalivero_SarahLamakanReports();
   if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP)) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapFollowup);

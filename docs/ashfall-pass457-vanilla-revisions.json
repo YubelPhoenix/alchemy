@@ -2049,6 +2049,13 @@
       "original": "Did the monsters in\\nAltin spit water?{end_now}",
       "revised": "Did the monsters in Altin\nspit all that water?\nIs Feizhi right?{end_now}",
       "reason": "Preserve the old man’s Yes/No question about Feizhi’s alarming account of the Altin water monsters and both response branches."
+    },
+    {
+      "id": "08124",
+      "context": "message",
+      "original": "Actually, I'm sorry, but\\nwe're already full, and I\\ndon't have room for you.{end_wait}",
+      "revised": "All our beds are taken.\nI am sorry. There is\nno room left for you.{end_wait}",
+      "reason": "Retain full inn response, emphasizing the scarcity of accommodation amid Colosso."
     }
   ],
   "additions": [
@@ -3307,6 +3314,18 @@
       "context": "MsgWeyardGaolLockerCode",
       "text": "We have the number, but\nneed the locker code.\nSearch the ward.{end_wait}",
       "reason": "Archive locker evidence feedback; no evidence or reward credited."
+    },
+    {
+      "id": "12933",
+      "context": "MsgWeyardSarahTracksLateReply",
+      "text": "I will ask the travelers\nwho came through Kalay.\nTracks alone tell little.{end_wait}",
+      "reason": "Late footprint report in Tolbi or Lalivero, preserving uncertainty."
+    },
+    {
+      "id": "12934",
+      "context": "MsgWeyardSarahStrapLateReply",
+      "text": "A strap from that cave?\nI will keep it in my notes.\nIt cannot name its owner.{end_wait}",
+      "reason": "Newly reported strap at final meeting gets an honest alternative to the earlier caravan interviews."
     }
   ],
   "item_slot_allocations": [

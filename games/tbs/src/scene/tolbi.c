@@ -615,6 +615,16 @@ static void Tolbi_SarahRouteRelay(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
 }
 
+/* A traveler may have bypassed Sarah in Kalay. Do not lose the first
+ * trail merely because her investigation has moved to Tolbi. */
+static void Tolbi_SarahTracks(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) return;
+  SARAH_ISAAC_SAYS(MsgWeyardSarahTracksIsaac);
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahTracksLateReply);
+  GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
+}
+
 /* Lamakan's second trail can be recovered after Sarah leaves Kalay.
  * Deliver the same evidence in Tolbi, before her list or sparring choices;
  * the Lalivero follow-up still reflects an investigation conducted earlier. */
@@ -649,6 +659,7 @@ static void Tolbi_SarahMogallReports(void) {
 static void Tolbi_TalkToSarah(void) {
   Event_Start();
   Tolbi_SarahRouteRelay();
+  Tolbi_SarahTracks();
   Tolbi_SarahUpperTrace();
   Tolbi_SarahMogallReports();
   if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN) &&
