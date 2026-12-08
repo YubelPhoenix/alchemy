@@ -1,0 +1,35 @@
+"""Preserve complete shelf art and collision, all puzzle metadata, and new routes."""
+from pathlib import Path
+import sys, subprocess
+ROOT=Path(__file__).resolve().parents[2]
+sys.path[:0]=[str(ROOT/'tools/ashfall_devkit/map_factory'),str(ROOT/'tools/qa/collision'),str(ROOT/'tools/qa/map_graphics')]
+import mapfab,core,sim
+REL='games/tbs/src/map/map_editor_gaolarchive/map.txt'
+PARENT='57ca0a99dd'
+MOVES=(((6,8),(3,14)),((6,11),(7,14)),((19,8),(19,14)))
+
+def test_exact_shelf_relocation():
+    before=subprocess.check_output(['git','show',PARENT+':'+REL],cwd=ROOT,text=True).splitlines()
+    after=(ROOT/REL).read_text().splitlines(); assert before[0]==after[0]
+    old=[r.split() for r in before[1:]]; expected=[r[:] for r in old]
+    s=mapfab.Source.get('map_editor_gaolarchive')
+    for (sx,sy),(dx,dy) in MOVES:
+        for j in range(2):
+            for layer in (0,2):
+                ox,oy=s.offs[layer]; x,y=sx+j+ox,sy+oy; u,v=dx+j+ox,dy+oy
+                expected[y][x],expected[v][u]=expected[v][u],expected[y][x]
+    assert expected==[r.split() for r in after[1:]]
+    assert sum(a!=b for r,t in zip(old,expected) for a,b in zip(r,t))==24
+    assert not mapfab.project().render(s.row)[1]
+    for f in ('games/tbs/src/scene/gaol.c','games/tbs/src/scene/gaol_strips.inc','games/tbs/src/game/item_table.c'):
+        assert (ROOT/f).read_bytes()==subprocess.check_output(['git','show',PARENT+':'+f],cwd=ROOT)
+
+def test_archive_cross_aisles_and_approaches():
+    m=core.Map(ROOT,'Field_EditorGaolArchive');seen,_=sim.reach(m,[(12,20)])
+    assert len(seen)==283
+    for x in (6,7): assert all(sim.edge(m,x,y,'S') for y in range(6,12))
+    assert all(sim.edge(m,20,y,'S') for y in range(6,10))
+    assert {(6,8),(7,8),(6,11),(7,11),(19,8),(20,8)}<=seen
+    for x,y in [(6,5),(19,11),(14,12)]:
+        assert any((x+dx,y+dy) in seen for _,dx,dy in sim.CARD.values())
+    assert not ({(x+j,y) for _,(x,y) in MOVES for j in range(2)} & seen)

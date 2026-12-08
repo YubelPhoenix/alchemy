@@ -17,7 +17,7 @@
   "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
   "narrative_connections": "Blackmere, Forgotten Gaol, Mournhollow and Ossuary existing regional investigation; anonymity preserved.",
   "persistence": "Native vest and Vial and archive flags persisted; diagnostic open archive.",
-  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review; Pass457 Gaol Archive: Map Factory native shelf pairs relocated (6,8)->(3,14), (6,11)->(7,14), (19,8)->(19,14), 24 packed cells changed (12 ground collision, 12 art), intact full two-cell art and all event/door/strip metadata. Strict terrain model retains 283 reachable cells, exchanges only six footprints for six newly traversable cells. West cross-aisle north/south and return pass exact-build native diagnostic 740 with puzzle flags clear. 8 focused tests pass. No scene/reward/gear stat changes. Vest diagnostic 741 wrong facing; retry 742 claimed exact one vest and vial, all flags set, then wrong item selection and interrupted; equip stats, natural entry, save and full route pending.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -54,6 +54,30 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "Pass457 Blackmere Ration Reconciliation supplement, reports 601"
+    },
+    {
+      "test": "Pass457 cross-aisle walk and return",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "740 exact-build native controller route"
+    },
+    {
+      "test": "Pass457 Warded Vest facing control",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "741"
+    },
+    {
+      "test": "Pass457 Warded Vest and Vial collection",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "742 steps 6 and 8 only"
+    },
+    {
+      "test": "Pass457 Warded Vest equip and stat readback",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "742 wrong menu item and interrupted; no equip acceptance"
     }
   ],
   "visual_findings": [
