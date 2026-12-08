@@ -1060,6 +1060,8 @@ static void KalayTolbiDocks_TalkToAja(void) {
   Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiAja01);
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DOCKS_AJA, 0);
+  Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_PARTY_LEADER, 0);
   if (GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE)) {
     Event_SetMessageId(MsgWeyardAjaTolbiIsaacKnown);
   } else {
@@ -1068,6 +1070,7 @@ static void KalayTolbiDocks_TalkToAja(void) {
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiAja02);
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_MERCHANT, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiMerchant02);
   Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiAja03);

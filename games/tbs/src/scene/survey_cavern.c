@@ -20,6 +20,40 @@
 #include "survey_port_tables.inc"
 #include "survey_excavation_scene.inc"
 #include "survey_sanctuary_scene.inc"
+/* A survey team's staging area is off the south-to-north passage. The
+ * notice reflects earned local progress; it introduces no new quest gate. */
+enum { SURVEY_ENTRY_NOTICE = ACTOR_FIRST_PLACED, SURVEY_ENTRY_CART, SURVEY_ENTRY_CRATES };
+static void SurveyEntrance_ReadNotice(void) {
+  Event_Start();
+  /* The written notice stays fixed. Only Isaac's assessment changes. */
+  FieldMessage_Show(MsgSurveyEntryNotice, 1);
+  if (GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
+    Event_SetMessageId(MsgSurveyEntryCrew);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  } else if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) {
+    Event_SetMessageId(MsgSurveyEntryReport);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  } else if (GameFlag_Get(FLAG_SURVEY_WINCH_OPEN)) {
+    Event_SetMessageId(MsgSurveyEntryOpen);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
+  Event_End();
+}
+static const struct ActorTemplate sSurveyEntranceActors[] = {
+  { SPRITE_SIGNPOST, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(120), 0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SPRITE_MINE_CART, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(88), 0, PIXELS(184), FACING_EAST, TALK_FACING_KEEP, 0 },
+  { SPRITE_CRATES, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+    PIXELS(120), 0, PIXELS(168), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+  { SCENE_TABLE_END },
+};
+static const struct Trigger sSurveyEntranceTriggers[] = {
+  { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+  { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+  { TRIGGER_TALK, SURVEY_ENTRY_NOTICE, CONDITION_ALWAYS, EVENT(SurveyEntrance_ReadNotice) },
+  { TRIGGERS_END },
+};
 /* Flooded chamber: a lost emergency supply crate lies off the main route.
  * Reveal exposes its buried latch only when cast beside the crate. Neither
  * discovery nor collection is needed to reach the excavation or sanctuary. */
@@ -176,6 +210,7 @@ const u32 *Scene_GetExits(void) { return SurveyCavern_GetExits(gSaveBlock.sceneI
 static const struct ActorTemplate sSurveyNoActors[] = {{SCENE_TABLE_END}};
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   const struct ActorTemplate *actors;
+  if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernEntrance) return sSurveyEntranceActors;
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernSanctuary) return SurveySanctuary_GetActors();
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernAncient) return sSurveyAncientActors;
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernFlooded) return sSurveyFloodedActors;
@@ -184,6 +219,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
 }
 const struct Trigger *Scene_GetTriggers(void) {
   const struct Trigger *t = SurveyExcavation_GetTriggers(gSaveBlock.sceneId);
+  if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernEntrance) return sSurveyEntranceTriggers;
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernSanctuary) return SurveySanctuary_GetTriggers();
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernAncient) return sSurveyAncientTriggers;
   if (gSaveBlock.sceneId == (s32)&SceneId_SurveyCavernFlooded) return sSurveyFloodedTriggers;

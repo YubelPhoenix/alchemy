@@ -1993,6 +1993,13 @@
       "original": "Young master... Was that{pause_20_skippable}\\nyour voice I heard\\nin my mind just now?{end_now}",
       "revised": "Was that your voice\ninside my thoughts?\nAnswer me, young master.{end_now}",
       "reason": "Fresh vanilla Nyunpa question retains choice and responds to intrusion of Mind Read."
+    },
+    {
+      "id": "06732",
+      "context": "message",
+      "original": "You are wise, warrior.\\nThe wise man knows to\\navoid danger.{end_wait}",
+      "revised": "You are wise, warrior.\nThere is no shame in\nturning back alive.{end_wait}",
+      "reason": "Fresh vanilla Xian dialogue preserves praise for avoiding danger, with a more grounded tone."
     }
   ],
   "additions": [
@@ -3167,6 +3174,30 @@
       "id": "12918",
       "context": "MsgWeyardAltinMinerReliefRoute",
       "reason": "Earned choice response or relief victory aftermath; no new flag or knowledge disclosure."
+    },
+    {
+      "id": "12919",
+      "context": "MsgSurveyEntryNotice",
+      "text": "Survey station:\nThe lower passage floods.\nCheck the tools ahead.{end_wait}",
+      "reason": "State-aware entrance survey notice; no new persistent state or reward."
+    },
+    {
+      "id": "12920",
+      "context": "MsgSurveyEntryOpen",
+      "text": "The old barrier is open.\nKeep clear of the stone\nfigure in the sanctuary.{end_wait}",
+      "reason": "State-aware entrance survey notice; no new persistent state or reward."
+    },
+    {
+      "id": "12921",
+      "context": "MsgSurveyEntryReport",
+      "text": "The guardian is still.\nKalay's watch should\nhear what happened.{end_wait}",
+      "reason": "State-aware entrance survey notice; no new persistent state or reward."
+    },
+    {
+      "id": "12922",
+      "context": "MsgSurveyEntryCrew",
+      "text": "The watch has our report.\nLet the crew decide\nwhen to return.{end_wait}",
+      "reason": "State-aware entrance survey notice; no new persistent state or reward."
     }
   ],
   "item_slot_allocations": [
@@ -3332,6 +3363,34 @@
       "original": "The woman with her gave\\nme a terrible feeling.\\nShe looked afraid.{end_wait}",
       "revised": "She obeyed at once.\nI wonder what would\nhappen if she refused.{end_wait}",
       "reason": "Mia infers coercion from the actual command, not hidden motives."
+    },
+    {
+      "id": "11376",
+      "context": "MsgWeyardAjaTolbiAja02",
+      "original": "The records from\\nKalay led me to the\\nmen he owes money to.{page_break}His storehouse, or\\na visit from all his\\ncreditors at once.{end_wait}",
+      "revised": "The records from Kalay\nled me to his creditors.\nI bought their claims.{page_break}They would have taken\nhis home as well.\nHe chose the storehouse.{end_wait}",
+      "reason": "Aja describes the coercive financial mechanism behind the existing signed deed; no assertion linking her to Altin."
+    },
+    {
+      "id": "11378",
+      "context": "MsgWeyardAjaTolbiAja03",
+      "original": "That was never part\\nof our agreement.\\nYou should have read it.{end_wait}",
+      "revised": "The deed says nothing\nabout wages. That is\nyour responsibility.{page_break}I have grain to move.\nMen who need work can\ncome to me instead.{end_wait}",
+      "reason": "Aja turns the existing seizure into recruitment leverage rather than a generic threat."
+    },
+    {
+      "id": "11382",
+      "context": "MsgWeyardAjaTolbiMerchantAfter",
+      "original": "She took the grain\\nand left. The men\\ncame for their pay.{page_break}I had to send them\\naway with nothing.\\nThey won't be back.{end_wait}",
+      "revised": "She took the grain.\nThe men came for pay.\nI had nothing for them.{page_break}Some asked where she\nwas hiring. What else\ncould I tell them?{end_wait}",
+      "reason": "Aftermath shows how Aja exploits workers’ dependence without asserting recruitment success."
+    },
+    {
+      "id": "11934",
+      "context": "MsgSurveyAncientWarning",
+      "original": "Survey team: stop here.\\nThe stone figure ahead\\nmoves when approached.{page_break}Its guard is hard to break.\\nDo not stand and trade\\nblows without a plan.{page_break}Report any change to the\\nKalay town watch.{end_wait}",
+      "revised": "Survey team: stop here.\nThe stone figure ahead\nmoves when approached.{page_break}Its guard is hard to break.\nWeaken its defenses\nbefore you strike.{page_break}Report any change to the\nKalay town watch.{end_wait}",
+      "reason": "Actual Rift Golem row is weak to both defense-down effects; useful tactical clue without changing encounter balance."
     }
   ]
 }

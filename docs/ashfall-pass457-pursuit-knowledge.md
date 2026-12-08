@@ -41,3 +41,6 @@ The relief docket permits Isaac to infer a planned ambush and ask why relief too
 
 ### Early pair command encounter
 The Fuchin contact and the Altin fallback share the earned introduction flag and the same expanded inquiry. Heart recalls what was taken from her upon seeing Isaac's face, without naming Matthew or claiming Isaac harmed her. ??? threatens Heart's continued usefulness and asks Isaac about his Psynergy; Isaac refuses. Mia later observes Heart's obedience; this does not establish hidden betrayal, destination or identity. No new knowledge flag, mandatory gate or change to the existing report choice.
+
+### Tolbi creditor scene and Survey staging candidate
+Aja claims she obtained the merchant's debt claims using Kalay's records and offers work to the men whose wages are now at risk; the merchant later reports that some asked where she was hiring. These are local witnessed statements, not independent proof of who hired Altin's thieves. Existing optional dock witness and known/unknown name branches remain unchanged. The fixed Survey entrance notice is distinct from Isaac's earned assessment of the winch, guardian and watch report; it adds no new evidence flag or obligation. Source-level candidate only until native build and validation.

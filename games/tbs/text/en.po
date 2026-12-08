@@ -35172,10 +35172,7 @@ msgstr "You will need strength\nto make the crossing.\nTake plenty of supplies.{
 
 msgctxt "message"
 msgid "06732"
-msgstr ""
-"You are wise, warrior.\n"
-"The wise man knows to\n"
-"avoid danger.{end_wait}"
+msgstr "You are wise, warrior.\nThere is no shame in\nturning back alive.{end_wait}"
 
 msgctxt "MsgXianInteriorsYouLoseStrengthInHeatUse"
 msgid "06733"
@@ -64021,7 +64018,7 @@ msgstr "What have you done\nto this man?{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiAja02"
 msgid "11376"
-msgstr "The records from\nKalay led me to the\nmen he owes money to.{page_break}His storehouse, or\na visit from all his\ncreditors at once.{end_wait}"
+msgstr "The records from Kalay\nled me to his creditors.\nI bought their claims.{page_break}They would have taken\nhis home as well.\nHe chose the storehouse.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiMerchant02"
 msgid "11377"
@@ -64029,7 +64026,7 @@ msgstr "I thought you'd let\nme keep enough to\npay the workers.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiAja03"
 msgid "11378"
-msgstr "That was never part\nof our agreement.\nYou should have read it.{end_wait}"
+msgstr "The deed says nothing\nabout wages. That is\nyour responsibility.{page_break}I have grain to move.\nMen who need work can\ncome to me instead.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiMerchantTalk"
 msgid "11379"
@@ -64045,7 +64042,7 @@ msgstr "How do I tell the\nmen? Some have been\nwith me for years.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiMerchantAfter"
 msgid "11382"
-msgstr "She took the grain\nand left. The men\ncame for their pay.{page_break}I had to send them\naway with nothing.\nThey won't be back.{end_wait}"
+msgstr "She took the grain.\nThe men came for pay.\nI had nothing for them.{page_break}Some asked where she\nwas hiring. What else\ncould I tell them?{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiMerchantAfterThought"
 msgid "11383"
@@ -66585,7 +66582,7 @@ msgstr "Someone went down there\nand brought back a report.{page_break}That's on
 
 msgctxt "MsgSurveyAncientWarning"
 msgid "11934"
-msgstr "Survey team: stop here.\nThe stone figure ahead\nmoves when approached.{page_break}Its guard is hard to break.\nDo not stand and trade\nblows without a plan.{page_break}Report any change to the\nKalay town watch.{end_wait}"
+msgstr "Survey team: stop here.\nThe stone figure ahead\nmoves when approached.{page_break}Its guard is hard to break.\nWeaken its defenses\nbefore you strike.{page_break}Report any change to the\nKalay town watch.{end_wait}"
 
 msgctxt "MsgSurveyGuardianIsaac"
 msgid "11935"
@@ -70607,3 +70604,19 @@ msgstr "Then keep walking.\nIf she is waiting there,\nlet her wait.{page_break}Y
 msgctxt "MsgWeyardAltinMinerReliefRoute"
 msgid "12918"
 msgstr "The western tunnel is\nsafe again. We can send\na crew for the relief.{page_break}The road may be open,\nbut our families still\nhave to rebuild.{end_wait}"
+
+msgctxt "MsgSurveyEntryNotice"
+msgid "12919"
+msgstr "Survey station:\nThe lower passage floods.\nCheck the tools ahead.{end_wait}"
+
+msgctxt "MsgSurveyEntryOpen"
+msgid "12920"
+msgstr "The old barrier is open.\nKeep clear of the stone\nfigure in the sanctuary.{end_wait}"
+
+msgctxt "MsgSurveyEntryReport"
+msgid "12921"
+msgstr "The guardian is still.\nKalay's watch should\nhear what happened.{end_wait}"
+
+msgctxt "MsgSurveyEntryCrew"
+msgid "12922"
+msgstr "The watch has our report.\nLet the crew decide\nwhen to return.{end_wait}"
