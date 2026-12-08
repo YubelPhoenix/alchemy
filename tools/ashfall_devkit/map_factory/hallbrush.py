@@ -1,0 +1,678 @@
+#!/usr/bin/env python3
+"""Hall brush: built dungeons (temples, towers, mines) drawn the way Golden Sun draws its own.
+
+    python3 hallbrush.py learn MAP [MAP...]                       what the model learned
+    python3 hallbrush.py selftest MAP                             redraw MAP from its own walk mask, leave-one-out
+    python3 hallbrush.py demo MAP [MAP...] --png OUT [--seed N]   a Dunforge floor plan drawn with those maps' art
+
+A built Golden Sun dungeon (Sol Sanctum map_012, Mercury Lighthouse map_056-058, Altin map_080/082) is a walk
+mask and nothing else: the tall carved north walls, their rims and torches, the side and south trims, the floor
+pattern and the void are all pictures the game chooses from where the walkable cells are. So the brush learns,
+for every source cell, its three-layer picture against the walk/blocked layout of a window round it (three
+columns, four rows north to two south, because walls are drawn north of the floor they bound), and draws a new
+mask by giving each cell a native picture for the same layout, backing off to smaller windows where the sources
+never showed that one. Pictures are then re-chosen cell by cell (checkerboard) to make the joins the game itself
+makes (exact source neighbours) or, failing that, the smallest art seam. Collision is the chosen source cell's own
+(behaviour and shape), so it always matches the mask. Doorway and set-piece cells (SKIP) are never brush pictures.
+
+Evidence: STATIC. Native tiles in native arrangements, native collision; not native play.
+"""
+import argparse, json, random, sys  # noqa: E401
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import mapfab  # noqa: E402
+
+# Windows from widest to narrowest: (dx range, dy range); they reach north because walls stand north of floors.
+WINDOWS = (((-1, 1), (-4, 2)), ((-1, 1), (-3, 1)), ((-1, 1), (-2, 1)), ((-1, 1), (-1, 1)), ((0, 0), (-1, 1)),
+           ((0, 0), (0, 0)))
+# Native cells that are set-pieces, not brush pictures: doorways, stairs, switches (screen cells x, y, w, h).
+SKIP = {
+    'map_012': [(30, 22, 3, 4)],
+    'map_009': [(48, 0, 2, 32), (36, 26, 12, 6), (13, 8, 10, 5), (31, 6, 10, 6)],   # tile strip, effects, pit, crystal
+    'map_056': [(9, 16, 2, 3), (13, 16, 1, 3), (29, 2, 4, 3)],    # wall doorways and a water-jet ornament
+}
+# Maps whose exposed pipes are excluded by their look (beige-grey cylinders on Mercury's cyan stone).
+PIPE_MAPS = {'map_054', 'map_055', 'map_056', 'map_057', 'map_058'}
+RARITY = 0.04          # cost for a picture the sources use rarely in this layout (set-pieces, one-off details)
+SEAM_NATIVE = 0.0      # cost of a join the game makes itself
+NONNATIVE = 0.08       # extra cost of a join it never makes (on top of the art seam)
+
+
+_VOID = {}
+
+
+def void_triple(src):
+    """The map's outside: the commonest three-layer picture along its border (black, or Mercury's purple)."""
+    if src.ref not in _VOID:
+        c = Counter(tuple(src.cell(li, x, y)[0] for li in range(3))
+                    for x in range(src.W) for y in (0, src.H - 1))
+        c.update(tuple(src.cell(li, x, y)[0] for li in range(3)) for y in range(src.H) for x in (0, src.W - 1))
+        _VOID[src.ref] = c.most_common(1)[0][0]
+    return _VOID[src.ref]
+
+
+_LOOK = {}
+
+
+def looks(src):
+    """Per cell: 'void' (black, or the map's outside picture), 'feature' (a strongly red or glowing set-piece:
+    Mercury's water-puzzle stones, lit orbs; never a brush picture) or 'plain', from the map as the game draws it."""
+    if src.ref not in _LOOK:
+        im, _ = mapfab.project().render(src.row)
+        px = im.convert('RGB').load()
+        vt = void_triple(src)
+        out = {}
+        bx, by = next(((x, y) for x in range(src.W) for y in (0, src.H - 1)
+                       if tuple(src.cell(li, x, y)[0] for li in range(3)) == vt), (0, 0))
+        border = [px[bx * 16 + i, by * 16 + j] for j in range(0, 16, 4) for i in range(0, 16, 4)]
+        black_outside = sum(sum(p) for p in border) / (3 * len(border)) < 14
+        for y in range(src.H):
+            for x in range(src.W):
+                cells = [px[x * 16 + i, y * 16 + j] for j in range(0, 16, 2) for i in range(0, 16, 2)]
+                mean = sum(sum(p) for p in cells) / (3 * len(cells))
+                red = sum(1 for p in cells if p[0] > 100 and p[0] > 2 * p[1] and p[0] > 2 * p[2])
+                if tuple(src.cell(li, x, y)[0] for li in range(3)) == vt:
+                    out[x, y] = 'void'
+                elif mean < 14:
+                    # Black is the outside where the outside is black (Altin draws it with many words); on a map
+                    # whose outside is another colour (Mercury's purple) a black panel is scratch, never a picture.
+                    out[x, y] = 'void' if black_outside else 'feature'
+                elif red > len(cells) // 20:
+                    out[x, y] = 'feature'
+                elif src.ref in PIPE_MAPS and sum(1 for p in cells if p[0] > 140 and p[1] > 130 and p[2] > 100 and p[0] >= p[2] + 15
+                         and abs(p[0] - p[1]) < 40) > len(cells) // 4:
+                    out[x, y] = 'feature'   # exposed pipes (beige-grey on Mercury's cyan): never brush pictures
+                elif sum(1 for p in cells if p[2] > p[0] + 90 and p[2] > p[1] + 20) > len(cells) * 2 // 3:
+                    out[x, y] = 'water'     # pools and channels: the party does not walk them
+                else:
+                    out[x, y] = 'plain'
+        _LOOK[src.ref] = out
+    return _LOOK[src.ref]
+
+
+_INSIDE = {}
+
+
+def inside(src):
+    """The cells of a native map the party can stand on inside its walls, from the game's own movement model (the
+    QA collision simulator, pinned to player_control.c): connected regions of walkable movement that
+    are not drawn mostly as the outside. The outside (black or coloured void) is often open ground the walls enclose, and some maps
+    keep their floor in behaviours other than 0 (Mercury Lighthouse: 240), so neither layer pictures nor one
+    behaviour value can say what is floor; movement can."""
+    if src.ref in _INSIDE:
+        return _INSIDE[src.ref]
+    sys.path.insert(0, str(HERE.parents[1] / 'qa/collision'))
+    import core
+    import sim
+    cm = core.Map(str(mapfab.ROOT), mapfab.project().rows[src.row][0])
+    grid = {}
+    for y in range(src.H):
+        for x in range(src.W):
+            g = cm.actor_cell(x * 16 + 8, y * 16 + 8)
+            if g is not None:
+                grid[x, y] = g
+    back = {g: c for c, g in grid.items()}
+    seen, out = set(), set()
+    for c0, g0 in grid.items():
+        if g0 in seen or cm.kind(cm.cell(*g0)) == 'blocked':
+            continue
+        comp, todo = {g0}, [g0]
+        while todo:
+            gx, gz = todo.pop()
+            for d, (_, dx, dz) in sim.CARD.items():
+                n = (gx + dx, gz + dz)
+                if n in comp or n not in back or not sim.edge(cm, gx, gz, d):
+                    continue
+                comp.add(n)
+                todo.append(n)
+        seen |= comp
+        cells = {back[g] for g in comp}
+        lk = looks(src)
+        void = sum(lk[c] == 'void' for c in cells)
+        if void * 2 < len(cells) and len(cells) >= 4:      # a region drawn mostly as the outside is the outside
+            out |= cells
+    _INSIDE[src.ref] = out
+    return out
+
+
+def walkable(src, x, y):
+    """Floor: inside the walls by the movement model, and not drawn as the outside or as water."""
+    if not (0 <= x < src.W and 0 <= y < src.H):
+        return False
+    return (x, y) in inside(src) and looks(src)[x, y] not in ('void', 'water')
+
+
+FLOOR, WALL, VOID, WATER = 'F', 'W', 'V', 'A'
+
+
+def cell_class(src, x, y):
+    """Floor (walkable inside), water (pools and channels), wall (drawn but not walkable: wall faces, rims,
+    trims) or void (the outside)."""
+    if not (0 <= x < src.W and 0 <= y < src.H) or looks(src)[x, y] == 'void':
+        return VOID
+    if looks(src)[x, y] == 'water':
+        return WATER
+    return FLOOR if walkable(src, x, y) else WALL
+
+
+def key(cls, x, y, win):
+    (x0, x1), (y0, y1) = win
+    return tuple(cls(x + dx, y + dy) for dy in range(y0, y1 + 1) for dx in range(x0, x1 + 1))
+
+
+def plan_classes(mask, W, H, band, water=()):
+    """Classes for a walk mask (and optional water cells): the wall band round floor and water at the style's own
+    native thickness (north face height, side and south widths, corners included), void beyond.
+    `band` = (north, side, south)."""
+    north, side, south = band
+    water = set(water)
+    inside = set(mask) | water
+    out = {}
+    for y in range(H):
+        for x in range(W):
+            if (x, y) in mask:
+                out[x, y] = FLOOR
+            elif (x, y) in water:
+                out[x, y] = WATER
+            else:
+                wall = any((x + dx, y + dy) in inside for dx in range(-side, side + 1) for dy in range(-south, north + 1))
+                out[x, y] = WALL if wall else VOID
+    return out
+
+
+def plan_from_chars(rows, band):
+    """A designer's character plan to classes: floor . = , and controls (S O N I G R K D B), water ~ and >,
+    anything else wall or void by the style's band (cascade mouths V are walls until a set-piece is pinned)."""
+    floor = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '.=,SONIGRKDB'}
+    water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '~>'}
+    return plan_classes(floor, len(rows[0]), len(rows), band, water)
+
+
+class Model:
+    """Native pictures by walk layout, their native neighbours, and their art edges."""
+
+    def __init__(self, refs):
+        self.refs = list(refs)
+        self.src = {r: mapfab.Source.get(r) for r in self.refs}
+        self.pics = [defaultdict(Counter) for _ in WINDOWS]
+        self.walk_of = {}
+        self.edge = {}
+        self.render = {}
+        tileset = {self.src[r].key for r in self.refs}
+        mapfab.need(len(tileset) == 1, f'hall brush: {self.refs} use different tilesets; learn one tileset at a time')
+        for ref in self.refs:
+            src = self.src[ref]
+            im, _ = mapfab.project().render(src.row)        # the map as the game draws it, no grid
+            im = im.convert('RGB')
+            self.render[ref] = im
+            px = im.load()
+            skip = {(x, y) for fx, fy, fw, fh in SKIP.get(ref, ()) for x in range(fx, fx + fw) for y in range(fy, fy + fh)}
+            w = lambda x, y, s=src: cell_class(s, x, y)  # noqa: E731
+            for y in range(src.H):
+                for x in range(src.W):
+                    p = (ref, x, y)
+                    self.walk_of[p] = w(x, y)
+                    self.edge[p] = self._edges(px, x, y)
+                    if (x, y) in skip or looks(src)[x, y] == 'feature':
+                        continue      # set-pieces are never brush pictures
+                    for i, win in enumerate(WINDOWS):
+                        self.pics[i][key(w, x, y, win)][p] += 1
+
+    @staticmethod
+    def _edges(px, x, y):
+        def strip(cells):
+            return [sum(px[a, b][c] for a, b in cells) / (len(cells) * 255) for c in range(3)]
+        X, Y = x * 16, y * 16
+        return dict(
+            l=[strip([(X, Y + j), (X + 1, Y + j)]) for j in range(0, 16, 4)],
+            r=[strip([(X + 14, Y + j), (X + 15, Y + j)]) for j in range(0, 16, 4)],
+            t=[strip([(X + j, Y), (X + j, Y + 1)]) for j in range(0, 16, 4)],
+            b=[strip([(X + j, Y + 14), (X + j, Y + 15)]) for j in range(0, 16, 4)])
+
+    def seam(self, a, b, horizontal):
+        """Join cost of picture a west of (or north of) picture b."""
+        if a is None or b is None:
+            return 0.0
+        if a[0] == b[0] and ((horizontal and b[1] == a[1] + 1 and b[2] == a[2]) or
+                             (not horizontal and b[2] == a[2] + 1 and b[1] == a[1])):
+            return SEAM_NATIVE
+        ea, eb = (self.edge[a]['r'], self.edge[b]['l']) if horizontal else (self.edge[a]['b'], self.edge[b]['t'])
+        d = sum(abs(u - v) for pa, pb in zip(ea, eb) for u, v in zip(pa, pb)) / 12
+        return d + NONNATIVE
+
+    def band(self):
+        """The style's wall thickness round floor (north face height, side width, south width): medians over its
+        native floor edges of the run of wall cells before void."""
+        if getattr(self, '_band', None) is None:
+            runs = {'n': [], 's': [], 'w': [], 'e': []}
+            for ref in self.refs:
+                src = self.src[ref]
+                for y in range(src.H):
+                    for x in range(src.W):
+                        if cell_class(src, x, y) != FLOOR:
+                            continue
+                        for k, (dx, dy) in (('n', (0, -1)), ('s', (0, 1)), ('w', (-1, 0)), ('e', (1, 0))):
+                            n, cx, cy = 0, x + dx, y + dy
+                            while cell_class(src, cx, cy) == WALL and n < 8:
+                                n += 1; cx += dx; cy += dy
+                            if n and cell_class(src, cx, cy) == VOID:
+                                runs[k].append(n)
+            med = lambda v, d: sorted(v)[len(v) // 2] if v else d  # noqa: E731
+            self._band = (med(runs['n'], 3), max(med(runs['w'], 1), med(runs['e'], 1)), med(runs['s'], 1))
+        return self._band
+
+    def paving(self):
+        """The style's open-floor paving as one native block laid in phase: {(x % px, y % py): picture}, taken from
+        the source with the most open floor (a floor cell whose 3x3 neighbourhood is all floor), its period from
+        the ground layer (cavern.base_period). Open floor drawn this way never shows a seam between pavings."""
+        if getattr(self, '_paving', None) is None:
+            from cavern import base_period
+            best = None
+            def stone(ref, x, y):        # plain paving: no water showing through (a grate is floor too)
+                px_ = self.render[ref].load()
+                cells = [px_[x * 16 + i, y * 16 + j] for j in range(0, 16, 2) for i in range(0, 16, 2)]
+                return sum(p[2] > p[1] + 10 for p in cells) < len(cells) // 8
+            for ref in self.refs:
+                src = self.src[ref]
+                opn = [(x, y) for y in range(1, src.H - 1) for x in range(1, src.W - 1)
+                       if all(cell_class(src, x + dx, y + dy) == FLOOR for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+                       and looks(src)[x, y] == 'plain' and stone(ref, x, y)]
+                if best is None or len(opn) > len(best[1]):
+                    best = (ref, opn)
+            ref, opn = best
+            src = self.src[ref]
+            px, py = base_period(src)
+            opn = set(opn)
+            # the most common open-floor block of one period, by its top-left cell's phase
+            blocks = Counter()
+            for (x, y) in opn:
+                if all((x + i, y + j) in opn for i in range(px) for j in range(py)):
+                    blocks[tuple(src.cell(0, x + i, y + j)[0] for j in range(py) for i in range(px)), x % px, y % py] += 1
+            if not blocks:
+                self._paving = {}
+                return self._paving
+            (words, ox, oy), _ = blocks.most_common(1)[0]
+            at = next((x, y) for (x, y) in sorted(opn) if x % px == ox and y % py == oy and
+                      tuple(src.cell(0, x + i, y + j)[0] for j in range(py) for i in range(px)) == words)
+            self._paving = {((at[0] + i) % px, (at[1] + j) % py): (ref, at[0] + i, at[1] + j)
+                            for j in range(py) for i in range(px)}
+            self._period = (px, py)
+        return self._paving
+
+    def tileable(self, sizes=((2, 2), (4, 2), (2, 4), (4, 4), (3, 3), (6, 2), (2, 6)), top=1):
+        """Native open-floor blocks that tile cleanly: for every block of plain stone floor in the sources (all its
+        cells floor with floor round them, no water showing), the art seam when it repeats (its right edge against
+        its left, its bottom against its top). Returns [(seam, ref, x, y, w, h)] best first: the paving for a large
+        open floor such as a drained reservoir bed, where the brush alone repeats single pieces into streaks."""
+        out = []
+        for ref in self.refs:
+            src, px_ = self.src[ref], self.render[ref].load()
+            def stone(x, y):
+                cells = [px_[x * 16 + i, y * 16 + j] for j in range(0, 16, 2) for i in range(0, 16, 2)]
+                return sum(p[2] > p[1] + 10 for p in cells) < len(cells) // 8
+            ok = {(x, y) for y in range(1, src.H - 1) for x in range(1, src.W - 1)
+                  if cell_class(src, x, y) == FLOOR and looks(src)[x, y] == 'plain' and stone(x, y)}
+            for bw, bh in sizes:
+                for (x, y) in ok:
+                    if not all((x + i, y + j) in ok for i in range(bw) for j in range(bh)):
+                        continue
+                    seam = sum(self.seam((ref, x + bw - 1, y + j), (ref, x, y + j), True) for j in range(bh)) / bh
+                    seam += sum(self.seam((ref, x + i, y + bh - 1), (ref, x + i, y), False) for i in range(bw)) / bw
+                    out.append((round(seam, 4), ref, x, y, bw, bh))
+        out.sort()
+        return out[:top] if top else out
+
+    def candidates(self, walk, x, y):
+        for i, win in enumerate(WINDOWS):
+            c = self.pics[i].get(key(walk, x, y, win))
+            if c:
+                return i, c
+        return len(WINDOWS), Counter()
+
+
+def draw(model, mask, W, H, seed=0, rounds=12, pool=150, keep=None):
+    """{(x, y): picture} for a walk mask (set of walkable cells), and the backoff level used per cell.
+
+    `keep` {(x, y): picture} fixes cells: pinned native set-pieces, or (for a mechanism state) every cell of the
+    previous state whose layout window did not change, so a state differs from the last only where water or
+    walls did (what the game's state strips can copy)."""
+    keep = keep or {}
+    rng = random.Random(seed)
+    # A plan is a set of walkable cells (walls and void follow) or a full class map {(x, y): F/W/V/A}.
+    classes = mask if isinstance(mask, dict) else plan_classes(mask, W, H, model.band())
+    mask = {c for c, k in classes.items() if k == FLOOR}
+    walk = lambda x, y: classes.get((x, y), VOID)  # noqa: E731
+    cand, level = {}, {}
+    # Paving in phase suits styles whose open floor is one repeating block; Mercury's is not (its blocks carry
+    # inlay corners), so it is off unless the model asks for it.
+    pave = model.paving() if getattr(model, 'use_paving', False) else {}
+    px, py = getattr(model, '_period', (1, 1))
+    for y in range(H):
+        for x in range(W):
+            if (x, y) not in keep and pave and all(classes.get((x + dx, y + dy)) == FLOOR
+                                                   for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                keep = dict(keep); keep[x, y] = pave[x % px, y % py]   # open floor: the native paving, in phase
+            if (x, y) in keep:
+                cand[x, y], level[x, y] = [(keep[x, y], 1)], -1
+                continue
+            lv, c = model.candidates(walk, x, y)
+            # The cell's own class must match: floor where the plan walks, wall in the band, void beyond.
+            ok = [(p, n) for p, n in c.most_common(pool) if model.walk_of[p] == walk(x, y)]
+            cand[x, y], level[x, y] = ok, lv
+    pics = {}
+    for y in range(H):
+        for x in range(W):
+            ok = cand[x, y]
+            if not ok:
+                pics[x, y] = None
+                continue
+            west, north = pics.get((x - 1, y)), pics.get((x, y - 1))
+            top = ok[0][1]
+            best = min(ok, key=lambda pn: model.seam(west, pn[0], True) + model.seam(north, pn[0], False)
+                       + RARITY * (1 - (pn[1] / top) ** 0.5) + 1e-6 * rng.random())
+            pics[x, y] = best[0]
+    rare = {(x, y): {p: RARITY * (1 - (n / cand[x, y][0][1]) ** 0.5) for p, n in cand[x, y]} for (x, y) in cand
+            if cand[x, y]}
+    for _ in range(rounds):
+        moved = 0
+        for parity in (0, 1):
+            for y in range(H):
+                for x in range(W):
+                    if (x + y) % 2 != parity or not cand[x, y] or (x, y) in keep:
+                        continue
+                    def cost(p):
+                        return (model.seam(pics.get((x - 1, y)), p, True) + model.seam(p, pics.get((x + 1, y)), True) +
+                                model.seam(pics.get((x, y - 1)), p, False) + model.seam(p, pics.get((x, y + 1)), False)
+                                + rare[x, y].get(p, RARITY))
+                    cur = pics[x, y]
+                    best = min((p for p, _ in cand[x, y]), key=cost)
+                    if cost(best) + 1e-9 < cost(cur):
+                        pics[x, y] = best
+                        moved += 1
+        if not moved:
+            break
+    return pics, level
+
+
+def changed_cells(before, after, W, H):
+    """Cells whose layout window (any window of the brush) differs between two class maps."""
+    (x0, x1), (y0, y1) = WINDOWS[0]
+    diff = {c for c in after if before.get(c) != after.get(c)}
+    out = set()
+    for (x, y) in diff:
+        for dy in range(-y1, -y0 + 1):
+            for dx in range(-x1, -x0 + 1):
+                if 0 <= x + dx < W and 0 <= y + dy < H:
+                    out.add((x + dx, y + dy))
+    return out
+
+
+def pin_rect(model, ref, rect, at, classes=None):
+    """A native rectangle (x, y, w, h of map `ref`) placed at `at` in the plan: {(x, y): picture} to keep in every
+    state, and its cells' classes written into `classes` (so the brush draws round it as the source does)."""
+    src = model.src[ref]
+    sx, sy, w, h = rect
+    ax, ay = at
+    pins = {}
+    for j in range(h):
+        for i in range(w):
+            pins[ax + i, ay + j] = (ref, sx + i, sy + j)
+            if classes is not None:
+                classes[ax + i, ay + j] = cell_class(src, sx + i, sy + j)
+    return pins
+
+
+def pave(block, rect):
+    """A native block (ref, x, y, w, h) laid in phase over a rectangle: {(x, y): picture}."""
+    ref, bx, by, bw, bh = block
+    x0, y0, w, h = rect
+    return {(x0 + i, y0 + j): (ref, bx + i % bw, by + j % bh) for j in range(h) for i in range(w)}
+
+
+def tile_grate(ref, rim_left, rim_right, crossing, cols, rows, rect):
+    """Native grate floor tiled over a rectangle: rims at the ends, the source's period-4 interior between, its top,
+    middle and bottom rows (`rows` = source y of top, middle, bottom; `cols` = source x of the period)."""
+    x0, y0, w, h = rect
+    out = {}
+    for j in range(h):
+        sy = rows[0] if j == 0 else rows[2] if j == h - 1 else rows[1]
+        for i in range(w):
+            if i == 0:
+                sx = rim_left
+            elif i == w - 1:
+                sx = rim_right
+            elif i == w - 2:
+                sx = crossing
+            else:
+                sx = cols[(i - 1) % len(cols)]
+            out[x0 + i, y0 + j] = (ref, sx, sy)
+    return out
+
+
+def draw_states(model, plans, W, H, seed=0, pins=None, state_pins=None):
+    """Mechanism states drawn in order: state 0 in full, each later state keeping the previous state's pictures
+    outside the cells its change reaches. `plans` are class maps; `pins` {(x, y): picture} hold in every state,
+    `state_pins` [{...}] per state (a set-piece that appears with that state, such as a drained grate).
+    Returns [(pics, level, changed)]."""
+    base_pins = pins or {}
+    out = []
+    prev_cls = prev_pics = None
+    for k, cls in enumerate(plans):
+        pins = dict(base_pins)
+        if state_pins:
+            pins.update(state_pins[k])
+        keep = dict(pins)
+        changed = set(cls) if prev_cls is None else changed_cells(prev_cls, cls, W, H)
+        if prev_pics is not None:
+            keep.update({c: p for c, p in prev_pics.items() if c not in changed and p is not None and c not in pins})
+        pics, level = draw(model, cls, W, H, seed + k, keep=keep)
+        out.append((pics, level, changed))
+        prev_cls, prev_pics = cls, pics
+    return out
+
+
+def quality(model, pics, W, H):
+    """Share of joins the game makes itself, and of visible seams (art jump above the native 90th percentile)."""
+    joins = native = seams = 0
+    thr = model.native_seam_threshold()
+    for y in range(H):
+        for x in range(W):
+            a = pics.get((x, y))
+            for b, hz in ((pics.get((x + 1, y)), True), (pics.get((x, y + 1)), False)):
+                if a is None or b is None:
+                    continue
+                joins += 1
+                s = model.seam(a, b, hz)
+                native += s == SEAM_NATIVE
+                seams += s - NONNATIVE > thr if s != SEAM_NATIVE else 0
+    return dict(joins=joins, native_joins=round(native / max(joins, 1), 3), visible_seams=round(seams / max(joins, 1), 4))
+
+
+def _native_seam_threshold(self, q=0.9):
+    if getattr(self, '_thr', None) is None:
+        vals = []
+        for ref in self.refs:
+            src = self.src[ref]
+            for y in range(src.H - 1):
+                for x in range(src.W - 1):
+                    a = (ref, x, y)
+                    for b, hz in (((ref, x + 1, y), True), ((ref, x, y + 1), False)):
+                        ea, eb = (self.edge[a]['r'], self.edge[b]['l']) if hz else (self.edge[a]['b'], self.edge[b]['t'])
+                        vals.append(sum(abs(u - v) for pa, pb in zip(ea, eb) for u, v in zip(pa, pb)) / 12)
+        vals.sort()
+        self._thr = vals[int(q * (len(vals) - 1))] if vals else 0.1
+    return self._thr
+
+
+Model.native_seam_threshold = _native_seam_threshold
+
+
+def preview(model, pics, W, H, out):
+    from PIL import Image
+    im = Image.new('RGB', (W * 16, H * 16))
+    for (x, y), p in pics.items():
+        if p is None:
+            im.paste((255, 0, 255), (x * 16, y * 16, x * 16 + 16, y * 16 + 16))
+            continue
+        ref, sx, sy = p
+        im.paste(model.render[ref].crop((sx * 16, sy * 16, sx * 16 + 16, sy * 16 + 16)), (x * 16, y * 16))
+    im.save(out)
+    return out
+
+
+def selftest(ref):
+    """Redraw a native map from its own walk mask. Pictures identical to the source, and the same with every
+    source cell barred from copying itself or its own 3x3 neighbourhood (a stricter, leave-one-out test)."""
+    m = Model([ref])
+    src = m.src[ref]
+    mask = {(x, y) for y in range(src.H) for x in range(src.W) if walkable(src, x, y)}
+    pics, level = draw(m, mask, src.W, src.H)
+    same = sum(1 for (x, y), p in pics.items() if p and all(src.cell(li, p[1], p[2])[0] == src.cell(li, x, y)[0]
+                                                            for li in range(3)))
+    return dict(map=ref, cells=src.W * src.H, identical_pictures=round(same / (src.W * src.H), 3),
+                backoff=dict(Counter(level.values())), **quality(m, pics, src.W, src.H))
+
+
+def contained(b, section):
+    """Collision check of a built hall: flood the built map's own collision (the QA simulator, static) from the
+    plan's cells; returns (cells reached off the plan, plan cells not reached from the first)."""
+    sys.path.insert(0, str(HERE.parents[1] / 'qa/collision'))
+    import sim
+    mask = {tuple(c) for c in b.hall[section]['mask']}
+    fm = mapfab.FabMap(b)
+    seen, _ = sim.reach(fm, [min(mask)])
+    seen = set(seen)
+    return sorted(seen - mask), sorted(mask - seen)
+
+
+def write_pics(b, model, pics, mask, origin=(0, 0), flat=None, owner=None):
+    """Write chosen pictures into a builder's layers: all three layers of each native cell, plan cells flat floor
+    (behaviour 0, height 0), every other cell a wall. Returns the number of cells left unpictured."""
+    x0, y0 = origin
+    if flat is None:
+        flat = b.tables.shape(next(r for r in b.primary.d['shapes'] if (r[0] & 15) == 0 and r[1] == 0))
+    missing = 0
+    for (x, y), p in pics.items():
+        X, Y = x0 + x, y0 + y
+        if p is None:
+            missing += 1
+            continue
+        src = model.src[p[0]]
+        for li in range(3):
+            sc = src.cell(li, p[1], p[2])
+            c = b.fill[li] if li and src.transparent(li, sc[0] & 4095) else b.tables.adopt(src, sc, li)
+            b.m.layers[li][Y * b.m.W + X] = c
+        k = Y * b.m.W + X
+        w0 = b.m.layers[0][k][0]
+        # The plan decides where the party walks: plan cells are plain flat floor whatever height or slope the
+        # source cell had; native void is often plain ground the walls enclose, so every other cell is a wall.
+        b.m.layers[0][k] = (w0, 0, flat) if (x, y) in mask else (w0, mapfab.MB_WALL, b.m.layers[0][k][2])
+        b.m.solid[k] = (x, y) not in mask
+        if owner:
+            b.m.owner[k] = owner
+    return missing
+
+
+def op_hall(b, sec, rect, i, op, rng):
+    """mapfab op "hall": draw the section rect from native built dungeons.
+
+    "maps": native maps of the spec's tileset to learn from (default the spec's tileset map);
+    "mask": rows over the rect, "." walkable floor, anything else not (walls and void follow from it), or
+    "plan": {"rooms": n, "loops": n, "seed": n} for a Dunforge floor plan. Every cell takes all three layers of a
+    native cell for the same layout; its collision (behaviour and shape) is that cell's own."""
+    x0, y0, w, h = rect
+    refs = op.get('maps') or [b.primary.ref]
+    m = _MODELS.get(tuple(refs)) or _MODELS.setdefault(tuple(refs), Model(refs))
+    mapfab.need(m.src[refs[0]].key == b.primary.key,
+                f'section {sec["name"]}: hall maps {refs} are not the spec tileset {b.primary.ref}')
+    if op.get('mask'):
+        rows = op['mask']
+        mask = {(x, y) for y, r in enumerate(rows[:h]) for x, ch in enumerate(r[:w]) if ch == '.'}
+    else:
+        import dunforge
+        pl = op.get('plan', {})
+        mask = dunforge.walk_mask({'rooms': pl.get('rooms', 5), 'loops': pl.get('loops', 1)}, w, h, pl.get('seed', 0))
+    pics, level = draw(m, mask, w, h, rng.randrange(1 << 30))
+    flat_row = next(r for r in b.primary.d['shapes'] if (r[0] & 15) == 0 and r[1] == 0)
+    flat = b.tables.shape(flat_row)
+    missing = write_pics(b, m, pics, mask, (x0, y0), flat, (sec['name'], i, 'hall'))
+    b.hall = getattr(b, 'hall', {})
+    b.hall[sec['name']] = dict(mask=sorted((x0 + x, y0 + y) for x, y in mask), quality=quality(m, pics, w, h), backoff=dict(Counter(level.values())))
+    if missing:
+        b.warnings.append(f'section {sec["name"]}: hall left {missing} cells unpictured')
+
+
+_MODELS = {}
+
+# Styles the brush is validated on: library, tileset (a map with its own shapes table) and source maps.
+STYLES = {
+    'sol_sanctum': dict(library='sol_sanctum', tileset='map_009', maps=['map_009', 'map_012']),
+    'mercury_lighthouse': dict(library='mercury_lighthouse', tileset='map_054',
+                               maps=['map_054', 'map_055', 'map_056', 'map_057', 'map_058']),
+    'altin_mines': dict(library='altin_mines', tileset='map_080',
+                        maps=['map_077', 'map_078', 'map_079', 'map_080', 'map_081', 'map_082', 'map_083', 'map_084',
+                              'map_085', 'map_087']),
+}
+MAX_SEAMS = 0.10        # visible seams per join: the native maps' own share by definition (threshold = their p90 join)
+
+
+def validate(style, seeds=(0, 1, 2, 3, 4), size=(48, 40), rooms=5):
+    """Build Dunforge floor plans in a style as real maps and check each: the built collision walks exactly the
+    plan (no leak off it, every plan cell reached), every cell pictured, seams under MAX_SEAMS, and how many cells
+    needed a narrow layout window. Returns a report; `ok` is False on any failure."""
+    st = STYLES[style]
+    out = dict(style=style, plans=[], ok=True)
+    for seed in seeds:
+        spec = dict(id=f'hall_{style}_{seed}', label='HallValidate', library=st['library'], tileset=st['tileset'],
+                    size=list(size), seed=seed, sections=[dict(name='floor', ops=[dict(
+                        op='hall', maps=st['maps'], plan=dict(rooms=rooms, loops=1, seed=seed))])])
+        b = mapfab.Builder(spec); b.build()
+        off, unreached = contained(b, 'floor')
+        h = b.hall['floor']
+        narrow = sum(n for lv, n in h['backoff'].items() if int(lv) >= 3)
+        cells = size[0] * size[1]
+        r = dict(seed=seed, off_plan=len(off), unreached=len(unreached), warnings=b.warnings, **h['quality'],
+                 narrow_window_share=round(narrow / cells, 3))
+        r['ok'] = not off and not unreached and not b.warnings and h['quality']['visible_seams'] <= MAX_SEAMS
+        out['ok'] &= r['ok']
+        out['plans'].append(r)
+    return out
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='cmd', required=True)
+    a = sub.add_parser('learn'); a.add_argument('maps', nargs='+')
+    a = sub.add_parser('selftest'); a.add_argument('map')
+    a = sub.add_parser('validate'); a.add_argument('styles', nargs='*', default=list(STYLES))
+    a.add_argument('--seeds', type=int, default=5)
+    a = sub.add_parser('demo'); a.add_argument('maps', nargs='+'); a.add_argument('--png', required=True)
+    a.add_argument('--seed', type=int, default=0); a.add_argument('--size', default='48,40')
+    a.add_argument('--rooms', type=int, default=5)
+    args = p.parse_args(argv)
+    if args.cmd == 'learn':
+        m = Model(args.maps)
+        print(json.dumps({'windows': [len(d) for d in m.pics], 'cells': len(m.walk_of),
+                          'native_seam_threshold': round(m.native_seam_threshold(), 4)}, indent=1))
+    elif args.cmd == 'selftest':
+        print(json.dumps(selftest(args.map), indent=1))
+    elif args.cmd == 'validate':
+        rep = [validate(s_, tuple(range(args.seeds))) for s_ in args.styles]
+        print(json.dumps(rep, indent=1))
+        sys.exit(0 if all(r['ok'] for r in rep) else 1)
+    else:
+        import dunforge
+        W, H = (int(v) for v in args.size.split(','))
+        m = Model(args.maps)
+        mask = dunforge.walk_mask({'rooms': args.rooms, 'loops': 1}, W, H, args.seed)
+        pics, level = draw(m, mask, W, H, args.seed)
+        preview(m, pics, W, H, args.png)
+        print(json.dumps(dict(png=args.png, backoff=dict(Counter(level.values())),
+                              missing=sum(v is None for v in pics.values()), **quality(m, pics, W, H)), indent=1))
+
+
+if __name__ == '__main__':
+    main()

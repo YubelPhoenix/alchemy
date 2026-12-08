@@ -11,7 +11,9 @@ import place as P  # noqa: E402
 from coast import NativeModel, target_classes, tile  # noqa: E402
 from check import geography, terrain  # noqa: E402
 
-REFERENCE = Path(os.environ.get("ASHFALL_WORLDFORGE_REFERENCE", canon.ROOT))
+from reference import stock_reference  # noqa: E402
+
+REFERENCE = stock_reference()   # stock table: env override, this checkout, or main from Git
 CLS, INFO = canon.classify(REFERENCE)
 APOJII_EAST = INFO['apojii']['bbox_px'][2]
 

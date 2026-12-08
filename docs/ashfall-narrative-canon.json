@@ -176,11 +176,11 @@
    {
     "term": "Empyror",
     "protects": "???'s identity",
-    "allowed": [],
-    "allowed_note": "Protected fight-together battle line; Claude proposed approved ambiguity. Preserve unchanged; classification pending explicit author confirmation.",
-    "pending_author_review": [
+    "allowed": [
      "MsgMysteryEnragedContinuation"
-    ]
+    ],
+    "allowed_note": "Protected fight-together battle line (boss_ai.c PartyJoin_SayKeyLine): \"You've earned a glimpse / of the Empyror's light.\" Authorized by the author 2026-12-07 as intentional foreshadowing; it is the only player-facing use of \"Empyror\". Keep unchanged; any further hint at ???'s identity needs the same authorization.",
+    "pending_author_review": []
    },
    {
     "term": "Chalice",

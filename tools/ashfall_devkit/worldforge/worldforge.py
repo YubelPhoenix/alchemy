@@ -106,7 +106,7 @@ def cmd_continent(a, cls, info):
     """Believable continental terrain on a placed candidate: Angara-measured geography, native patch quilting."""
     from coast import render_words, NativeModel
     from native import Angara
-    from geography import synthesize, Quilter, validate
+    from geography import synthesize, Quilter, validate, repair, link_passes, neutral_encounters, traversal, coast, shelf, detail
     from check import geography
     src = json.loads((a.dir / 'manifest.json').read_text())
     if src['canon_sha256'] != hashlib.sha256(cls.tobytes()).hexdigest():
@@ -127,15 +127,32 @@ def cmd_continent(a, cls, info):
     q = Quilter(A)
     lo, up, cur = q.tile(g, seed=a.seed)
     stem = a.dir / f'candidate-{a.index}-continent-s{a.seed}'
+    render_words(t, lo, up, scale=2).save(f'{stem}-quilt.png')
+    quilted = dict(terrain=validate(A, g, lo, up, cur, q), traversal=traversal(A, g, lo, up))
+    # Repair visible seams and features cut by the quilt, open passes in the drawn 4 px collision, and clear the
+    # encounter regions copied from Angara (bits 24-30) so Namaris gets its own provisional neutral value.
+    # Follow the design's 4 px shoreline and give the shelf a natural edge; repair leaves those cells alone.
+    land4 = np.pad(land, pad)
+    _, _, cur, frozen, cinfo = coast(A, g, cur.copy(), land4)
+    _, _, cur, fz, sinfo = shelf(A, g, cur, land4, frozen=frozen, seed=a.seed)
+    lo, up, cur, rinfo = repair(A, g, cur, frozen=frozen | fz)
+    lo, up, cur, dinfo = detail(A, g, cur, frozen=frozen | fz, seed=a.seed)   # upper-layer art to Angara's rate
+    rinfo.update(coast=cinfo, shelf=sinfo, detail=dinfo)
+    lo, up, g, cur, linfo = link_passes(A, g, cur)
+    lo = neutral_encounters(lo)
     render_words(t, lo, up, scale=2).save(f'{stem}.png')
     np.save(f'{stem}-words.npy', np.stack([lo, up]))
     np.save(f'{stem}-classes.npy', g)
     c['landmass'] = P.Landmass(c['name'], land, mt, fo)
     rep = dict(candidate=a.index, seed=a.seed, origin_px=[c['x'] - 4 * canon.CELL, c['z'] - 4 * canon.CELL],
+               reference_table_sha256=hashlib.sha256((Path(a.reference) / 'games/tbs/src/map/world/blocks.tsv')
+                                                     .read_bytes()).hexdigest(),
                geography=geography(cls, c, info['apojii']['bbox_px'][2], src['args'].get('clearance', 64)),
-               terrain=validate(A, g, lo, up, cur, q),
-               note='Words keep the attribute bits (high bits) of the Angara cells they were copied from; '
-                    'encounter/area attributes must be reassigned for Namaris before integration.')
+               quilted=quilted, repair=rinfo, passes=linfo,
+               terrain=validate(A, g, lo, up, cur, q), traversal=traversal(A, g, lo, up),
+               note='Encounter regions (lower-word bits 24-30) are cleared to 0, a provisional neutral value: no '
+                    'random battles until Namaris encounter rules are assigned. Bit 31 (battle backdrop bank) '
+                    'is kept from the copied Angara cell. Candidate only; nothing here edits games/.')
     Path(f'{stem}-report.json').write_text(json.dumps(rep, indent=1) + '\n')
     print(json.dumps(rep, indent=1))
 
@@ -143,7 +160,8 @@ def cmd_continent(a, cls, info):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--cache', default='/tmp/worldforge', help='compatibility argument; survey and model are rebuilt from source')
-    p.add_argument('--reference', type=Path, default=canon.ROOT, help='unextended native source checkout, required when running in naval workspace')
+    p.add_argument('--reference', type=Path, default=None,
+                   help='checkout with the stock (unextended) world table; default: this checkout or main from Git')
     sub = p.add_subparsers(required=True)
 
     def lm_args(s):
@@ -178,6 +196,9 @@ def main():
     s.add_argument('--seed', type=int, default=0)
     s.set_defaults(func=cmd_tile)
     a = p.parse_args()
+    if a.reference is None:
+        from reference import stock_reference
+        a.reference = stock_reference()
     Path(a.cache).mkdir(parents=True, exist_ok=True)
     out = getattr(a, 'out', None) or a.dir
     out.mkdir(parents=True, exist_ok=True)

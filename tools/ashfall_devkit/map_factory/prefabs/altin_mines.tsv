@@ -1,0 +1,3 @@
+# Altin mines native palette (map_077-087), for the hall brush (hallbrush.py).
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_080	0	0	1	1	wall		0	black outside the tunnels

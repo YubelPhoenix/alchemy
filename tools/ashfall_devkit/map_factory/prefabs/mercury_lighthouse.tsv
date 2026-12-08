@@ -1,0 +1,3 @@
+# Mercury Lighthouse native palette (map_054-058), for the hall brush (hallbrush.py).
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_054	0	0	1	1	wall		0	the purple outside

@@ -185,3 +185,29 @@ Scenes go into an existing overlay family through scene_gen.
 For a composite map that needs its primary map's original background-layer effect, add `"composite_blend": "primary"` to the map specification. The builder checks that the primary has a valid native blend script and exports it as `blend.tsv`, with the corresponding assembly offset. The static preview uses the same primary script's first-wait state; animation still uses the composite's remapped tiles. The setting is opt-in: removing it disables the composite blend and removes stale `blend.tsv` from the generated output. Non-composite maps continue to inherit their primary blend as before.
 
 **Review the whole map, not just water.** GBA blending affects entire background layers (and can interact with actors), not individual tiles. Mixed-set props on the same layer as a ripple effect may become translucent; for example, the Hollow Roots Floor 1 review shows that the Goma BG1 effect dims imported vines. No automatic relocation of props is performed. Inspect any affected artwork and verify the full blend cycle, animation and actor visibility in native gameplay before accepting the map. This option does not change collision or tile indices and does not integrate a scene. `test_composite_blend.py` covers the static export, default-off behavior and invalid requests.
+
+
+## Native halls (`hallbrush.py`, Dunforge)
+
+`hall` {maps, mask | plan} draws a built dungeon the way Golden Sun draws its own: every cell takes the three-layer
+picture of a native cell whose walk layout (three columns, four rows north to two south) matches, backing off to
+smaller windows, then pictures are re-chosen for joins the game makes. Cells off the walk mask become walls (picture
+unchanged), so the built collision walks exactly the plan (`hallbrush.contained` checks it with the QA simulator).
+A dungeon gets native halls with `"hall": {"maps": [...], "tileset": "map_009"}` (specs/dungeon_sanctum_demo.json);
+its rooms then keep only their NPCs (furnishing from native libraries is the Assetforge step) and its Move puzzle is
+off. The plan has three classes: floor (the mask), a wall band round it at the style's own native thickness (north face
+height, side and south widths, learned from the source maps) and void beyond; floor is read from the game's
+movement model (QA simulator), not from one layer. Plan cells get flat floor collision, everything else is wall.
+
+`python3 hallbrush.py validate [STYLE...] [--seeds N]` builds Dunforge plans as real maps and checks each: nothing
+off the plan walkable, every plan cell reached, every cell pictured, visible seams at most the native maps' own
+share (10%, the threshold being their 90th-percentile join). Dec 8, five seeds each:
+- Sol Sanctum (map_009, map_012; library sol_sanctum): **passes** (seams 4.1-6.0%).
+- Mercury Lighthouse (map_054-058; library mercury_lighthouse): **passes** (seams 5.9-8.7%).
+- Altin mines (map_077-087; library altin_mines): sealed and walkable, but **fails** on seams (13.6-17.3%);
+  not for use yet.
+
+```
+python3 hallbrush.py demo map_009 map_012 --png P [--seed N]     a Dunforge plan in that style (static preview)
+python3 hallbrush.py selftest MAP                                redraw a native map from its own walk mask
+```

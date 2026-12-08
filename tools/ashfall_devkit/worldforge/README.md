@@ -118,3 +118,52 @@ Cumulative integration retains the full Varethia reserve, two-bank collision mod
 In an extended maritime checkout, run stock-reference tests with
 `ASHFALL_WORLDFORGE_REFERENCE=/path/to/stock python -m pytest -q test_geography.py test_worldforge.py`.
 The two-bank correction changes measured Angara class proportions; the mountain-share assertion currently fails and must be reconciled, not waived. Do not apply continental candidates to the game before review.
+
+
+## Continent: repair, passes and encounters (2026-12-08)
+
+`worldforge.py continent --dir D --index I --seed S` now runs, after native quilting:
+
+0. `coast` redraws every cell the design's 4 px shoreline crosses (and its ring) with the native stack whose
+   own water/land pattern follows it (95% sample match), and `shelf` gives the shallow shelf a noisy natural
+   outer edge from Angara's light/deep water stacks. Both are frozen for the steps below.
+1. `repair` re-chooses native stacks where a join is worse than Angara's own 90th-percentile seam (0.1147),
+   where a cell's class was cut away (rivers, bridges, ranges), or where the engine's collision kind disagrees
+   with the geography (a river must be water, a range must block, a bridge or path must be walkable).
+2. `link_passes` routes every cut-off region (>= 64 samples at 4 px) to the main region and redraws the route
+   cells with stacks that open from entry side to exit side and share open samples with their neighbours.
+3. `neutral_encounters` clears lower-word bits 24-30 (World Map encounter region, terrain.c), the provisional
+   neutral value until Namaris encounter rules exist. Bit 31 (backdrop bank) is kept.
+
+The report keeps both stages (`quilted` and final `terrain`/`traversal`), all measured at the native 4 px
+collision. Namaris candidate 0, seed 0: visible seams 13.9% -> 8.5% (Angara 11.9%); main walkable share
+0.54 -> 0.993; cut-off regions 7 -> 0; bridges walkable 0.43 -> 0.83; landings on the main region 827/1509 ->
+1852/1934. Known gaps: non-native pairs rise 17% -> 31% (art seams win over exact Angara pairs), the upper layer
+covers 0.42 of land (Angara 0.58), and 27% of river samples are bank land.
+
+The reference is the stock table (`reference.py`): `--reference`, this checkout if still stock, or main
+exported read-only from Git. No ROM, emulator or games/ edit is involved; mGBA screenshots are GPT's step.
+
+Update, same day: with `coast`, `shelf` and winding rivers (synthesize descends around rough ground, `meander`),
+Namaris candidate 0 seed 0 reaches seams 7.8%, shoreline match 0.954, main walkable share 0.993, 0 cut-off
+regions; seeds 1-4: seams 7.4-7.7%, 0 cut-off regions. Landings fall to ~1,200 (the shore cells now carry real
+water samples) with 95% on the main region. Still open: upper layer 0.44 of land (Angara 0.58), non-native pairs
+30%, some straight river runs and a blocky outer shelf in sheltered bays.
+
+`detail` (run after repair) raises each class's upper-layer use to Angara's rate for that class where it costs
+no visible seam: Namaris s0 grass 0.34 -> 0.43 (Angara 0.48), forest 0.63 -> 0.68 (0.69); land overall 0.44 ->
+0.48. The remaining gap to Angara's 0.58 is the class mix (large beaches, which carry almost no upper art in
+Angara either), not missing detail.
+
+## Varethia (candidate, not applied)
+
+`varethia.py --out D [--seed S]` redraws the interior of the established Varethia with the same pipeline
+(ranges, winding rivers, woodland, quilting, repair, 4 px passes, detail). The coast (cells within one cell of
+the sea, which covers the 24 px beach-landing probe) keeps its exact 4 px collision and may only swap to native
+stacks with identical collision; cells within 3 cells of Port Veylan (7912,3928), its east berth and GPT's
+beach fixtures, and the neighbouring island, keep every word. Gates (all raise): those words and all protected
+collision unchanged, nothing outside the Varethia rectangle changed, registered points walkable and on the main
+region (the berth stays water), the Gaia Falls interior-basin gate. Seed 0: 0 cut-off regions on Varethia,
+1,850 landings before and after, interior upper layer 0.0 -> 0.54, encounter region 0. Output: before/after
+pictures, report.json, edits.json, blocks.original/blocks.candidate. Applying it is GPT's and Raven's call.
+Open: rivers end at the protected coast (a river mouth would change the registered coastline).
