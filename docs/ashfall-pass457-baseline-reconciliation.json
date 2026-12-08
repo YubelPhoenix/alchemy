@@ -1,0 +1,602 @@
+{
+  "original_source": "Claude 43f39bb834 step 7, Dec 8",
+  "original_list_sha256": "c97a30256b19e7e60d8166550dc2d3ac07ff5668fd7e3573be1a8e45e11d36e3",
+  "run_head": "bd99b818d3ed2bb1f0f25ad923ff746d956de1ca",
+  "scope": "Local exact-node rerun; not combined remote CI. No skips or waivers. Retain all original IDs and their original statuses on subsequent reruns.",
+  "counts": {
+    "original": 98,
+    "passed": 51,
+    "failed": 47,
+    "subtests_passed": 2
+  },
+  "cases": [
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_campaign_aja_orders.py::AjaOrders::test_orders_and_gate_callback",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass297_routes.py::Pass297::test_ash_gate_request_and_victory",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpu0r1wgt4/test.c', '-o', '/tmp/tmpu0r1wgt4/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass298_routes.py::Pass298::test_commander_request_and_public_report",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmplcezvxri/test.c', '-o', '/tmp/tmplcezvxri/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass298_routes.py::Pass298::test_ticket_recovery_and_purchase",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpx4acm5oo/test.c', '-o', '/tmp/tmpx4acm5oo/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass299_mogall.py::Mogall::test_trigger_and_callback",
+      "current_status": "failed",
+      "message": "ValueError: substring not found"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass307_blackmere.py::Pass307::test_blackmere_account",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmp2fagb4q6/test.c', '-o', '/tmp/tmp2fagb4q6/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass307_blackmere.py::Pass307::test_lalivero_report",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmppq54jcm0/test.c', '-o', '/tmp/tmppq54jcm0/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass329_continuity.py::Pass329::test_repeat_warning",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmprgjtl1mc/test.c', '-o', '/tmp/tmprgjtl1mc/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass330_routes.py::Pass330::test_truth_door",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpv50p45hw/test.c', '-o', '/tmp/tmpv50p45hw/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass339_survey.py::UpperTrace::test_two_point_preview",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpfv0frkv3/test.c', '-o', '/tmp/tmpfv0frkv3/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass340_formation.py::FormationBounds::test_limit_covers_all_table_rows",
+      "current_status": "failed",
+      "message": "AssertionError: 412 != 411"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass347_routes.py::Pass347::test_gaol_escort",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpjhhahows/test.c', '-o', '/tmp/tmpjhhahows/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass350_continuity.py::Pass350::test_sarah_evidence_orders",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpiw8p0159/test.c', '-o', '/tmp/tmpiw8p0159/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass359_exact_battles.py::ExactBattles::test_ape_and_tret_rows",
+      "current_status": "failed",
+      "message": "AssertionError: 412 != 406"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass361_dispatch_relief.py::DispatchRelief::test_relief_and_handover",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmprm9_19u7/test.c', '-o', '/tmp/tmprm9_19u7/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass362_settlements.py::Pass362::test_scene_routes",
+      "current_status": "failed",
+      "message": "AssertionError: ', ForsakenParish, 1)' unexpectedly found in '/// @file\\n/// The World Map (SceneId_WorldMap), the one perspective map (map/world)\\n/// that joins the areas, and the only scene of this overlay. Its code does\\n/// three kinds of work.\\n///\\n/// It lets the party into the areas. Each a"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass363_parish_trees.py::ParishTrees::test_complete_native_modules_and_collision",
+      "current_status": "failed",
+      "message": "AssertionError: Tuples differ: (255, 0) != (255, 1)\n\nFirst differing element 1:\n0\n1\n\n- (255, 0)\n?       ^\n\n+ (255, 1)\n?       ^"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass364_parish_gardens.py::ParishGardens::test_keeper_wiring",
+      "current_status": "failed",
+      "message": "AssertionError: 'PIXELS(440),0,PIXELS(232)' not found in '/* Blackmere and the Forgotten Gaol, with a reciprocal optional investigation route. */\\n#include \"event_layer.h\"\\n#include \"actor_script.h\"\\n#include \"actor.h\"\\n#include \"scene_tables.h\"\\n#include \"scene_ids.h\"\\n#include \"scene_exits.h\"\\n#in"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass364_parish_gardens.py::ParishGardens::test_native_orchard_and_routes",
+      "current_status": "failed",
+      "message": "AssertionError: (27, 14) not found in {(15, 21), (18, 17), (7, 17), (15, 30), (18, 26), (7, 26), (27, 4), (30, 9), (11, 5), (19, 18), (8, 18), (11, 23), (10, 27), (25, 25), (34, 3), (22, 10), (34, 12), (3, 6), (22, 19), (34, 21), (14, 15), (14, 24), (3, 24), (7, 3), (18, 3), (15, 16), (18, 12), (7, "
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass390_vault_preparation.py::VaultPreparation::test_crate_and_formation_scope",
+      "current_status": "failed",
+      "message": "AssertionError: Lists differ: [29, 400] != [29]\n\nFirst list contains 1 additional elements.\nFirst extra element 1:\n400\n\n- [29, 400]\n+ [29]"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass392_heart_combat.py::HeartCombat::test_campaign_aim_only",
+      "current_status": "failed",
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmp7i9esdyv/test.c', '-o', '/tmp/tmp7i9esdyv/test']' returned non-zero exit status 1."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass431_resident_relay.py::ResidentRelay::test_resident_priorities",
+      "current_status": "failed",
+      "message": "AssertionError: 4 != 3"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass432_town_consequences.py::TownConsequences::test_suhalla_priority",
+      "current_status": "failed",
+      "message": "AssertionError: 6 != 4"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass433_caravan.py::Caravan::test_trigger_priority",
+      "current_status": "failed",
+      "message": "AssertionError: 5 != 4"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass444_xian_manifest_consequence.py::XianManifestConsequence::test_genuine_vanilla_replacements_and_additions",
+      "current_status": "failed",
+      "message": "AssertionError: Items in the first set but not the second:\n'04909'\n'08997'\n'03618'\n'06745'\n'07375'\n'07624'\n'10484'\n'07609'\n'06266'\n'07618'\n'11934'\n'06761'\n'06727'\n'03643'\n'04827'\n'05050'\n'09784'\n'05949'\n'08036'\n'06769'\n'00130'\n'04639'\n'06122'\n'07654'\n'05704'\n'06766'\n'08811'\n'05117'\n'04847'\n'09808'\n'"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass449_crossbone.py::CrossboneCandidate::test_floor_and_both_routes",
+      "current_status": "failed",
+      "message": "AssertionError: 0 != 255 : (18, 5)"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass449_crossbone.py::CrossboneCandidate::test_preserved_scene_logic",
+      "current_status": "failed",
+      "message": "AssertionError: '/// [1429 chars] the cells at the hall\\'s south end, back to t[5477 chars]t.\\n' != '/// [1429 chars] the marked return seal at the hall\\'s south e[6471 chars]t.\\n'\nDiff is 8485 characters long. Set self.maxDiff to None to see it."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass450_maze.py::Maze::test_no_old_walkable_positions_removed",
+      "current_status": "failed",
+      "message": "AssertionError: Tuples differ: (0, 0) != (32, 0)\n\nFirst differing element 0:\n0\n32\n\n- (0, 0)\n?  ^\n\n+ (32, 0)\n?  ^^"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass450_maze.py::Maze::test_no_trigger_drift",
+      "current_status": "failed",
+      "message": "AssertionError: Items in the first set but not the second:\n(24, 32, 32)\n(24, 31, 32)\nItems in the second set but not the first:\n(22, 32, 32)\n(22, 31, 32)"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass451_harmel_sarah.py::Pass451::test_all_harmel_exit_and_scene_resources_unchanged",
+      "current_status": "failed",
+      "message": "AssertionError: '/* H[1983 chars], 0, 376, FACING_NORTH, 0, -1, -1, -1, -1, 0},[412 chars]if\\n' != '/* H[1983 chars], 0, 248, FACING_NORTH, 0, -1, -1, -1, -1, 0},[412 chars]if\\n'\nDiff is 2696 characters long. Set self.maxDiff to None to see it."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass452_parish.py::Pass452::test_exact_collision_and_existing_art_preserved",
+      "current_status": "failed",
+      "message": "AssertionError: 1563 != 79"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass453_maritime.py::Pass453::test_existing_travel_and_register_preserved",
+      "current_status": "failed",
+      "message": "AssertionError: '/// [14171 chars]dge\\n#if ASHFALL_NAVAL_CAMPAIGN_DRAFT\\n  ACTOR[183099 chars]};\\n' != '/// [14171 chars]dge\\n  ACTOR_TO_KOLIMA_BRIDGE = ACTOR_TO_KALAY[178633 chars]};\\n' : games/tbs/src/scene/world_map.c"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass454_continuity.py::Pass454::test_unchanged_sources",
+      "current_status": "failed",
+      "message": "AssertionError: '/// [37797 chars]ATEN) ||\\n      !Actor_GetById(ACTOR_DESERT_HE[26885 chars]};\\n' != '/// [37797 chars]ATEN))\\n    return;\\n  Event_Start();\\n  GameF[26625 chars]};\\n'\nDiff is 66364 characters long. Set self.maxDiff to None to see it. : games/tbs/src/scene/suhalla_desert.c"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass454_continuity.py::Pass454::test_vanilla",
+      "current_status": "failed",
+      "message": "AssertionError: 'Search the desert again,\\nor go on to Lalivero?\\nWe are losing time.{end_wait}' != 'Do we search the desert\\nonce more, or go on\\nto Lalivero?{end_wait}'\n- Search the desert again,\n- or go on to Lalivero?\n- We are losing time.{end_wait}\n+ Do we search the desert\n+ once more, or go o"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass455_convergence.py::Pass455::test_collision",
+      "current_status": "failed",
+      "message": "AssertionError: Lists differ: [('gr[4905 chars] (0, 255, 0), (0, 255, 0), (0, 255, 0), (0, 25[53988 chars] 0)]] != [('gr[4905 chars] (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), ([53950 chars] 0)]]\n\nFirst differing element 6:\n[(0, [207 chars] (0, 255, 0), (0, 255, 0), (0, 255, 0), (0, 25[615 chars], "
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass455_convergence.py::Pass455::test_resource_append",
+      "current_status": "failed",
+      "message": "AssertionError: '\\t.m[31574 chars]ing\\n@ Build timestamp: year, month, day, hour[478 chars] 4\\n' != '\\t.m[31574 chars]ing\\n\\tresource Tileset_EditorParishExteriorTi[2098 chars] 4\\n'\nDiff is 33736 characters long. Set self.maxDiff to None to see it."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass455_convergence.py::Pass455::test_unchanged_sources",
+      "current_status": "failed",
+      "message": "AssertionError: '/// [23169 chars]{\\n  // Do not allow an unfinished fresh Lamak[75446 chars]on\\n' != '/// [23169 chars]{\\n  if (!KalayTolbiDocks_ManifestRequired()) [72369 chars]on\\n' : games/tbs/src/scene/kalay_tolbi_docks.c"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass455_convergence.py::Pass455::test_vanilla",
+      "current_status": "failed",
+      "message": "AssertionError: Lists differ: ['msg[215583 chars]681\"'] != ['msg[215583 chars]681\"', 'msgid \"12682\"', 'msgid \"12683\"', 'msgi[4154 chars]28\"']\n\nSecond list contains 247 additional elements.\nFirst extra element 12682:\n'msgid \"12682\"'\n\nDiff is 258642 characters long. Set self.maxDiff to None to see it."
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_archive_wings.py::test_map_trigger_and_strip_invariance",
+      "current_status": "failed",
+      "message": "assert b'/* Blackmer...eturn 0;\\n}\\n' == b'/* Blackmer...eturn 0;\\n}\\n'\n  \n  At index 645 diff: b'i' != b'd'\n  \n  Full diff:\n    (b'/* Blackmere and the Forgotten Gaol, with a reciprocal optional investigatio'\n     b'n route. */\\n#include \"event_layer.h\"\\n#include \"actor_script.h\"\\n#include '\n     b"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_gate_rift_consequences.py::GateRiftConsequences::test_manifest",
+      "current_status": "failed",
+      "message": "AssertionError: 236 != 237"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_heart_gate_watch.py::test_vanilla_revisions_and_optional_route_invariance",
+      "current_status": "failed",
+      "message": "AssertionError: assert '  if (GameFl...S_END},\\n};\\n' == '  if (GameFl...S_END},\\n};\\n'\n  \n  Skipping 1205 identical leading characters in diff, use -v to show\n  + hallaGate_AjaReserveRelief();\n  - hallaGate_DispatchRelief();\n  +   SuhallaGate_DispatchRelief();\n  ? ++++\n      SuhallaGate_RequestDres"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_karagol_duty.py::KaragolDuty::test_original_scene_cursor_and_choice_logic_retained",
+      "current_status": "failed",
+      "message": "AssertionError: b'///[23500 chars]{\\n  // Do not allow an unfinished fresh Lamak[75446 chars]on\\n' != b'///[23500 chars]{\\n  if (!KalayTolbiDocks_ManifestRequired()) [73052 chars]on\\n'"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_maze_courts.py::test_courts_reference_native_static_floor_and_unused_palette_rows",
+      "current_status": "failed",
+      "message": "assert not ({4, 5} & {0, 1, 2, 3, 4, 5, ...})"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_maze_staging.py::test_echo_gate_precedes_fork_and_clear_arrival",
+      "current_status": "failed",
+      "message": "AssertionError: assert '\\n    SCENE_..._EXITS_END,\\n' == '\\n    SCENE_..._EXITS_END,\\n'\n  \n  Skipping 54 identical leading characters in diff, use -v to show\n  - THRONE_TO_FOUNTAIN, UmbralBeacon, UMBRAL_BEACON_FROM_THRONE),\n  ?           ^ -----\n  + THRONE_TO_BEACON, UmbralBeacon, UMBRAL_BEACON_FROM"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_mournhollow_east_home.py::test_existing_registry_and_new_palette_reuse",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_mournhollow_joint_review.py::test_family_branch_precedence",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_naval_ownership.py::test_no_geography_or_ending_changes",
+      "current_status": "failed",
+      "message": "assert b'/// @file L...g-format on\\n' == b'/// @file L...g-format on\\n'\n  \n  At index 50290 diff: b'/' != b's'\n  \n  Full diff:\n    (b'/// @file Lalivero, the town by Babi Lighthouse, one scene with the area nam'\n     b'e\\n/// Lalivero: SceneId_Lalivero. Its buildings are lalivero_interiors.c'\n     b"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_ossuary_access.py::test_vault_openings_preserve_every_event_and_entrance",
+      "current_status": "failed",
+      "message": "assert b'/* Blackmer...eturn 0;\\n}\\n' == b'/* Blackmer...eturn 0;\\n}\\n'\n  \n  At index 645 diff: b'i' != b'd'\n  \n  Full diff:\n    (b'/* Blackmere and the Forgotten Gaol, with a reciprocal optional investigatio'\n     b'n route. */\\n#include \"event_layer.h\"\\n#include \"actor_script.h\"\\n#include '\n     b"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_ossuary_escorts.py::test_existing_names_and_enemy_bounds",
+      "current_status": "failed",
+      "message": "assert '# Game text:...{end_wait}\"\\n' == '# Game text:...{end_wait}\"\\n'\n  \n  Skipping 8496 identical leading characters in diff, use -v to show\n    \"\n  - msgstr \"?\"\n  + msgstr \"HP recovery; Earth resist\"\n    \n    msgctxt \"message\"\n    msgid \"00132\"\n    msgstr \"Light Blade: Used for chores\"\n    \n    "
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_pass457_veylan.py::test_map_registry_append_only",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/qa/test_validators.py::test_unlinked_original_locations_found",
+      "current_status": "failed",
+      "message": "AssertionError: assert {'CONNECT-C5-...-C5-Veilrest'} <= {'CONNECT-C5-...-C5-MenuTest'}\n  \n  Extra items in the left set:\n  'CONNECT-C5-Veilrest'\n  'CONNECT-C5-AqueductGallery'\n  'CONNECT-C5-ForsakenParish'"
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_continents.py::Continents::test_exact_roundtrip",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_continents.py::Continents::test_no_story_alternates_and_collision",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_continents.py::Continents::test_reproducible_design",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_config.py::EasternConfig::test_exact_c_endpoints_and_persistence_flags",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "FAILED",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_stability.py::ExtendedStability::test_disposable_pads_reversible",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_campaign_ports.py::CampaignPortsTests::test_candidate_clearance_and_paths",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_campaign_ports.py::CampaignPortsTests::test_kalay_negative_control",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_campaign_ports.py::CampaignPortsTests::test_no_wrap_or_disconnected_route",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_departure_audit.py::DepartureAuditTests::test_d1_native_test_corridor",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_departure_audit.py::DepartureAuditTests::test_existing_candidates_not_kalay_connected",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_campaign.py::EasternCampaign::test_all_ten_sites_have_clear_walks",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_campaign.py::EasternCampaign::test_site_spacing_and_capital_clearance",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_campaign.py::EasternCampaign::test_two_valid_docks",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_regions.py::EasternRegions::test_distinct_connected_authored_land",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_regions.py::EasternRegions::test_every_edited_cell_and_halo_safe",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_eastern_regions.py::EasternRegions::test_exact_reproducibility_and_reversal",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_overview.py::ExtendedOverview::test_exact_c_coordinates_all_world_pixels_and_edges",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_overview.py::ExtendedOverview::test_picture_format_fixtures_and_unverified_terrain",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_overview.py::ExtendedOverview::test_raster_matches_scalar_in_all_quarters",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_ports.py::ExtendedPorts::test_disconnected_namaris_is_not_routed",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_ports.py::ExtendedPorts::test_docks_and_ten_destinations",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_ports.py::ExtendedPorts::test_exact_cardinal_route_independent_hull_and_reverse",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_ports.py::ExtendedPorts::test_reject_unsafe_route",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_world.py::ExtendedWorld::test_all_authored_cells_buffered_and_only_original_edits",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_world.py::ExtendedWorld::test_exact_native_selector_matches_host",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_world.py::ExtendedWorld::test_playable_extents_and_seam",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_extended_world.py::ExtendedWorld::test_unique_sector_ids_and_original_layout",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_landmass.py::LandmassSurveyTests::test_basin_distinct",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_landmass.py::LandmassSurveyTests::test_exact_raster",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_landmass.py::LandmassSurveyTests::test_sites_and_departures",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_region_capacity.py::NavalRegionCapacityTests::test_full_buffer_and_quarters",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_region_capacity.py::NavalRegionCapacityTests::test_sizes_and_capacity",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_shoreline.py::Shoreline::test_dock_keeps_visual_and_land_coordinates_distinct",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_shoreline.py::Shoreline::test_exact_land_and_water_topology",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_shoreline.py::Shoreline::test_protected_native_geography",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_terrain.py::NavalTerrain::test_boundaries_fail_closed",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_terrain.py::NavalTerrain::test_diagnostic_pair",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_terrain.py::NavalTerrain::test_layer_precedence",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_terrain.py::NavalTerrain::test_native_collision_classes",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_tolbi_channel.py::TolbiChannelTests::test_exact_cardinal_steps_and_reverse",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_naval_tolbi_channel.py::TolbiChannelTests::test_goal_in_main_ocean_and_wide_water",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_geography_audit.py::GeographyAuditTests::test_existing_prototype_conflicts",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_geography_audit.py::GeographyAuditTests::test_registration",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_geography_audit.py::GeographyAuditTests::test_water_envelopes",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_terrain_donor.py::DonorTest::test_allocation_preserves_all_original_metatile_references",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_terrain_donor.py::DonorTest::test_converted_art_indices_and_error_budget",
+      "current_status": "passed",
+      "message": null
+    },
+    {
+      "original_status": "ERROR",
+      "nodeid": "tools/ashfall_devkit/runner/test_tla_terrain_donor.py::DonorTest::test_palette_preserves_transparency_and_opaque_black",
+      "current_status": "passed",
+      "message": null
+    }
+  ]
+}
