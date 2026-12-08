@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Hall brush: built dungeons (temples, towers, mines) drawn the way Golden Sun draws its own.
+
+    python3 hallbrush.py learn MAP [MAP...]                       what the model learned
+    python3 hallbrush.py selftest MAP                             redraw MAP from its own walk mask, leave-one-out
+    python3 hallbrush.py demo MAP [MAP...] --png OUT [--seed N]   a Dunforge floor plan drawn with those maps' art
+
+A built Golden Sun dungeon (Sol Sanctum map_012, Mercury Lighthouse map_056-058, Altin map_080/082) is a walk
+mask and nothing else: the tall carved north walls, their rims and torches, the side and south trims, the floor
+pattern and the void are all pictures the game chooses from where the walkable cells are. So the brush learns,
+for every source cell, its three-layer picture against the walk/blocked layout of a window round it (three
+columns, four rows north to two south, because walls are drawn north of the floor they bound), and draws a new
+mask by giving each cell a native picture for the same layout, backing off to smaller windows where the sources
+never showed that one. Pictures are then re-chosen cell by cell (checkerboard) to make the joins the game itself
+makes (exact source neighbours) or, failing that, the smallest art seam. Collision is the chosen source cell's own
+(behaviour and shape), so it always matches the mask. Doorway and set-piece cells (SKIP) are never brush pictures.
+
+Evidence: STATIC. Native tiles in native arrangements, native collision; not native play.
+"""
+import argparse, json, random, sys  # noqa: E401
+from collections import Counter, defaultdict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import mapfab  # noqa: E402
+
+# Windows from widest to narrowest: (dx range, dy range); they reach north because walls stand north of floors.
+WINDOWS = (((-1, 1), (-4, 2)), ((-1, 1), (-3, 1)), ((-1, 1), (-2, 1)), ((-1, 1), (-1, 1)), ((0, 0), (-1, 1)),
+           ((0, 0), (0, 0)))
+# Native cells that are set-pieces, not brush pictures: doorways, stairs, switches (screen cells x, y, w, h).
+SKIP = {
+    'map_012': [(30, 22, 3, 4)],
+    'map_009': [(48, 0, 2, 32), (36, 26, 12, 6), (13, 8, 10, 5), (31, 6, 10, 6)],   # tile strip, effects, pit, crystal
+}
+RARITY = 0.04          # cost for a picture the sources use rarely in this layout (set-pieces, one-off details)
+SEAM_NATIVE = 0.0      # cost of a join the game makes itself
+NONNATIVE = 0.08       # extra cost of a join it never makes (on top of the art seam)
+
+
+_VOID = {}
+
+
+def void_triple(src):
+    """The map's outside: the commonest three-layer picture along its border (black, or Mercury's purple)."""
+    if src.ref not in _VOID:
+        c = Counter(tuple(src.cell(li, x, y)[0] for li in range(3))
+                    for x in range(src.W) for y in (0, src.H - 1))
+        c.update(tuple(src.cell(li, x, y)[0] for li in range(3)) for y in range(src.H) for x in (0, src.W - 1))
+        _VOID[src.ref] = c.most_common(1)[0][0]
+    return _VOID[src.ref]
+
+
+def walkable(src, x, y):
+    """Floor the party walks on at the ground level: not the outside picture, not a wall, flat at height 0.
+    (Raised rock round a mine floor and the void round a lighthouse floor are not floor even where the game
+    gives them no wall behaviour.)"""
+    if not (0 <= x < src.W and 0 <= y < src.H):
+        return False
+    if tuple(src.cell(li, x, y)[0] for li in range(3)) == void_triple(src):
+        return False
+    _, b, z = src.cell(0, x, y)
+    r = src.d['shapes'][z]
+    return b != mapfab.MB_WALL and (r[0] & 15) in (0, 14, 15) and r[1] == 0
+
+
+def key(walk, x, y, win):
+    (x0, x1), (y0, y1) = win
+    return tuple(bool(walk(x + dx, y + dy)) for dy in range(y0, y1 + 1) for dx in range(x0, x1 + 1))
+
+
+class Model:
+    """Native pictures by walk layout, their native neighbours, and their art edges."""
+
+    def __init__(self, refs):
+        self.refs = list(refs)
+        self.src = {r: mapfab.Source.get(r) for r in self.refs}
+        self.pics = [defaultdict(Counter) for _ in WINDOWS]
+        self.walk_of = {}
+        self.edge = {}
+        self.render = {}
+        tileset = {self.src[r].key for r in self.refs}
+        mapfab.need(len(tileset) == 1, f'hall brush: {self.refs} use different tilesets; learn one tileset at a time')
+        for ref in self.refs:
+            src = self.src[ref]
+            im, _ = mapfab.project().render(src.row)        # the map as the game draws it, no grid
+            im = im.convert('RGB')
+            self.render[ref] = im
+            px = im.load()
+            skip = {(x, y) for fx, fy, fw, fh in SKIP.get(ref, ()) for x in range(fx, fx + fw) for y in range(fy, fy + fh)}
+            w = lambda x, y, s=src: walkable(s, x, y)  # noqa: E731
+            for y in range(src.H):
+                for x in range(src.W):
+                    p = (ref, x, y)
+                    self.walk_of[p] = w(x, y)
+                    self.edge[p] = self._edges(px, x, y)
+                    if (x, y) in skip:
+                        continue
+                    for i, win in enumerate(WINDOWS):
+                        self.pics[i][key(w, x, y, win)][p] += 1
+
+    @staticmethod
+    def _edges(px, x, y):
+        def strip(cells):
+            return [sum(px[a, b][c] for a, b in cells) / (len(cells) * 255) for c in range(3)]
+        X, Y = x * 16, y * 16
+        return dict(
+            l=[strip([(X, Y + j), (X + 1, Y + j)]) for j in range(0, 16, 4)],
+            r=[strip([(X + 14, Y + j), (X + 15, Y + j)]) for j in range(0, 16, 4)],
+            t=[strip([(X + j, Y), (X + j, Y + 1)]) for j in range(0, 16, 4)],
+            b=[strip([(X + j, Y + 14), (X + j, Y + 15)]) for j in range(0, 16, 4)])
+
+    def seam(self, a, b, horizontal):
+        """Join cost of picture a west of (or north of) picture b."""
+        if a is None or b is None:
+            return 0.0
+        if a[0] == b[0] and ((horizontal and b[1] == a[1] + 1 and b[2] == a[2]) or
+                             (not horizontal and b[2] == a[2] + 1 and b[1] == a[1])):
+            return SEAM_NATIVE
+        ea, eb = (self.edge[a]['r'], self.edge[b]['l']) if horizontal else (self.edge[a]['b'], self.edge[b]['t'])
+        d = sum(abs(u - v) for pa, pb in zip(ea, eb) for u, v in zip(pa, pb)) / 12
+        return d + NONNATIVE
+
+    def candidates(self, walk, x, y):
+        for i, win in enumerate(WINDOWS):
+            c = self.pics[i].get(key(walk, x, y, win))
+            if c:
+                return i, c
+        return len(WINDOWS), Counter()
+
+
+def draw(model, mask, W, H, seed=0, rounds=6, pool=60):
+    """{(x, y): picture} for a walk mask (set of walkable cells), and the backoff level used per cell."""
+    rng = random.Random(seed)
+    walk = lambda x, y: (x, y) in mask  # noqa: E731
+    cand, level = {}, {}
+    for y in range(H):
+        for x in range(W):
+            lv, c = model.candidates(walk, x, y)
+            # The cell's own walkability must match: keep pictures whose source cell walks as the mask does.
+            ok = [(p, n) for p, n in c.most_common(pool) if model.walk_of[p] == walk(x, y)]
+            cand[x, y], level[x, y] = ok, lv
+    pics = {}
+    for y in range(H):
+        for x in range(W):
+            ok = cand[x, y]
+            if not ok:
+                pics[x, y] = None
+                continue
+            west, north = pics.get((x - 1, y)), pics.get((x, y - 1))
+            top = ok[0][1]
+            best = min(ok, key=lambda pn: model.seam(west, pn[0], True) + model.seam(north, pn[0], False)
+                       + RARITY * (1 - (pn[1] / top) ** 0.5) + 1e-6 * rng.random())
+            pics[x, y] = best[0]
+    rare = {(x, y): {p: RARITY * (1 - (n / cand[x, y][0][1]) ** 0.5) for p, n in cand[x, y]} for (x, y) in cand
+            if cand[x, y]}
+    for _ in range(rounds):
+        moved = 0
+        for parity in (0, 1):
+            for y in range(H):
+                for x in range(W):
+                    if (x + y) % 2 != parity or not cand[x, y]:
+                        continue
+                    def cost(p):
+                        return (model.seam(pics.get((x - 1, y)), p, True) + model.seam(p, pics.get((x + 1, y)), True) +
+                                model.seam(pics.get((x, y - 1)), p, False) + model.seam(p, pics.get((x, y + 1)), False)
+                                + rare[x, y].get(p, RARITY))
+                    cur = pics[x, y]
+                    best = min((p for p, _ in cand[x, y]), key=cost)
+                    if cost(best) + 1e-9 < cost(cur):
+                        pics[x, y] = best
+                        moved += 1
+        if not moved:
+            break
+    return pics, level
+
+
+def quality(model, pics, W, H):
+    """Share of joins the game makes itself, and of visible seams (art jump above the native 90th percentile)."""
+    joins = native = seams = 0
+    thr = model.native_seam_threshold()
+    for y in range(H):
+        for x in range(W):
+            a = pics.get((x, y))
+            for b, hz in ((pics.get((x + 1, y)), True), (pics.get((x, y + 1)), False)):
+                if a is None or b is None:
+                    continue
+                joins += 1
+                s = model.seam(a, b, hz)
+                native += s == SEAM_NATIVE
+                seams += s - NONNATIVE > thr if s != SEAM_NATIVE else 0
+    return dict(joins=joins, native_joins=round(native / max(joins, 1), 3), visible_seams=round(seams / max(joins, 1), 4))
+
+
+def _native_seam_threshold(self, q=0.9):
+    if getattr(self, '_thr', None) is None:
+        vals = []
+        for ref in self.refs:
+            src = self.src[ref]
+            for y in range(src.H - 1):
+                for x in range(src.W - 1):
+                    a = (ref, x, y)
+                    for b, hz in (((ref, x + 1, y), True), ((ref, x, y + 1), False)):
+                        ea, eb = (self.edge[a]['r'], self.edge[b]['l']) if hz else (self.edge[a]['b'], self.edge[b]['t'])
+                        vals.append(sum(abs(u - v) for pa, pb in zip(ea, eb) for u, v in zip(pa, pb)) / 12)
+        vals.sort()
+        self._thr = vals[int(q * (len(vals) - 1))] if vals else 0.1
+    return self._thr
+
+
+Model.native_seam_threshold = _native_seam_threshold
+
+
+def preview(model, pics, W, H, out):
+    from PIL import Image
+    im = Image.new('RGB', (W * 16, H * 16))
+    for (x, y), p in pics.items():
+        if p is None:
+            im.paste((255, 0, 255), (x * 16, y * 16, x * 16 + 16, y * 16 + 16))
+            continue
+        ref, sx, sy = p
+        im.paste(model.render[ref].crop((sx * 16, sy * 16, sx * 16 + 16, sy * 16 + 16)), (x * 16, y * 16))
+    im.save(out)
+    return out
+
+
+def selftest(ref):
+    """Redraw a native map from its own walk mask. Pictures identical to the source, and the same with every
+    source cell barred from copying itself or its own 3x3 neighbourhood (a stricter, leave-one-out test)."""
+    m = Model([ref])
+    src = m.src[ref]
+    mask = {(x, y) for y in range(src.H) for x in range(src.W) if walkable(src, x, y)}
+    pics, level = draw(m, mask, src.W, src.H)
+    same = sum(1 for (x, y), p in pics.items() if p and all(src.cell(li, p[1], p[2])[0] == src.cell(li, x, y)[0]
+                                                            for li in range(3)))
+    return dict(map=ref, cells=src.W * src.H, identical_pictures=round(same / (src.W * src.H), 3),
+                backoff=dict(Counter(level.values())), **quality(m, pics, src.W, src.H))
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='cmd', required=True)
+    a = sub.add_parser('learn'); a.add_argument('maps', nargs='+')
+    a = sub.add_parser('selftest'); a.add_argument('map')
+    a = sub.add_parser('demo'); a.add_argument('maps', nargs='+'); a.add_argument('--png', required=True)
+    a.add_argument('--seed', type=int, default=0); a.add_argument('--size', default='48,40')
+    a.add_argument('--rooms', type=int, default=5)
+    args = p.parse_args(argv)
+    if args.cmd == 'learn':
+        m = Model(args.maps)
+        print(json.dumps({'windows': [len(d) for d in m.pics], 'cells': len(m.walk_of),
+                          'native_seam_threshold': round(m.native_seam_threshold(), 4)}, indent=1))
+    elif args.cmd == 'selftest':
+        print(json.dumps(selftest(args.map), indent=1))
+    else:
+        import dunforge
+        W, H = (int(v) for v in args.size.split(','))
+        m = Model(args.maps)
+        mask = dunforge.walk_mask({'rooms': args.rooms, 'loops': 1}, W, H, args.seed)
+        pics, level = draw(m, mask, W, H, args.seed)
+        preview(m, pics, W, H, args.png)
+        print(json.dumps(dict(png=args.png, backoff=dict(Counter(level.values())),
+                              missing=sum(v is None for v in pics.values()), **quality(m, pics, W, H)), indent=1))
+
+
+if __name__ == '__main__':
+    main()

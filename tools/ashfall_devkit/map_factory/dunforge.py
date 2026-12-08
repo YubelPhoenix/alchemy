@@ -85,6 +85,17 @@ class Floor:
         return dist
 
 
+def walk_mask(d, W, H, seed=0, k=0):
+    """One floor's walkable cells (rooms, corridors, the way in from the south edge) as a set of (x, y):
+    the plan the hall brush draws (hallbrush.py). Same placement as the floor specs."""
+    f = Floor(d, k, random.Random(f'dunforge:{seed}:floor{k}'), W, H)
+    rects = list(f.rooms) + f.corridors()
+    ex, ey, ew, eh = f.rooms[0]
+    rects.append((ex + ew // 2, ey + eh, 2, H - ey - eh))
+    return {(x, y) for rx, ry, rw, rh in rects for x in range(rx, rx + rw) for y in range(ry, ry + rh)
+            if 0 <= x < W and 0 <= y < H - 1}
+
+
 class Dungeon:
     def __init__(self, d, seed=None):
         self.d = d; self.seed = d.get('seed', 0) if seed is None else seed
