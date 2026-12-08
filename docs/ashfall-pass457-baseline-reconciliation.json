@@ -69,7 +69,14 @@
       "original_status": "FAILED",
       "nodeid": "tools/qa/test_pass330_routes.py::Pass330::test_truth_door",
       "current_status": "failed",
-      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpv50p45hw/test.c', '-o', '/tmp/tmpv50p45hw/test']' returned non-zero exit status 1."
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpv50p45hw/test.c', '-o', '/tmp/tmpv50p45hw/test']' returned non-zero exit status 1.",
+      "targeted_retests": [
+        {
+          "head": "57c9d87f3daa6a0bae0dd426d000ae69807d7370",
+          "status": "passed",
+          "scope": "Existing Faran helper included in original extracted harness; all four asked/witness hint states tested, no witness granted; original truth-door assertions retained. 25 targeted tests passed."
+        }
+      ]
     },
     {
       "original_status": "FAILED",
@@ -607,8 +614,8 @@
     }
   ],
   "latest_known_counts": {
-    "passed": 52,
-    "failed": 46,
-    "scope": "Prior full exact-node rerun plus one individually rerun failed case; no new full suite result or waiver."
+    "passed": 53,
+    "failed": 45,
+    "scope": "Prior 98-case exact-node rerun plus two individually rerun failed cases; no new full suite result or waiver."
   }
 }
