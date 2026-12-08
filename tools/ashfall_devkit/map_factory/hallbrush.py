@@ -87,17 +87,56 @@ def looks(src):
     return _LOOK[src.ref]
 
 
+_INSIDE = {}
+
+
+def inside(src):
+    """The cells of a native map the party can stand on inside its walls, from the game's own movement model (the
+    QA collision simulator, pinned to player_control.c): connected regions of walkable movement that
+    are not drawn mostly as the outside. The outside (black or coloured void) is often open ground the walls enclose, and some maps
+    keep their floor in behaviours other than 0 (Mercury Lighthouse: 240), so neither layer pictures nor one
+    behaviour value can say what is floor; movement can."""
+    if src.ref in _INSIDE:
+        return _INSIDE[src.ref]
+    sys.path.insert(0, str(HERE.parents[1] / 'qa/collision'))
+    import core
+    import sim
+    cm = core.Map(str(mapfab.ROOT), mapfab.project().rows[src.row][0])
+    grid = {}
+    for y in range(src.H):
+        for x in range(src.W):
+            g = cm.actor_cell(x * 16 + 8, y * 16 + 8)
+            if g is not None:
+                grid[x, y] = g
+    back = {g: c for c, g in grid.items()}
+    seen, out = set(), set()
+    for c0, g0 in grid.items():
+        if g0 in seen or cm.kind(cm.cell(*g0)) == 'blocked':
+            continue
+        comp, todo = {g0}, [g0]
+        while todo:
+            gx, gz = todo.pop()
+            for d, (_, dx, dz) in sim.CARD.items():
+                n = (gx + dx, gz + dz)
+                if n in comp or n not in back or not sim.edge(cm, gx, gz, d):
+                    continue
+                comp.add(n)
+                todo.append(n)
+        seen |= comp
+        cells = {back[g] for g in comp}
+        lk = looks(src)
+        void = sum(lk[c] == 'void' for c in cells)
+        if void * 2 < len(cells) and len(cells) >= 4:      # a region drawn mostly as the outside is the outside
+            out |= cells
+    _INSIDE[src.ref] = out
+    return out
+
+
 def walkable(src, x, y):
-    """Floor the party walks on at the ground level: not the outside, not a wall, flat at height 0.
-    (Raised rock round a mine floor and the void round a lighthouse floor are not floor even where the game
-    gives them no wall behaviour.)"""
+    """Floor: inside the walls by the movement model, and not drawn as the outside or as water."""
     if not (0 <= x < src.W and 0 <= y < src.H):
         return False
-    if looks(src)[x, y] in ('void', 'water'):
-        return False
-    _, b, z = src.cell(0, x, y)
-    r = src.d['shapes'][z]
-    return b != mapfab.MB_WALL and (r[0] & 15) in (0, 14, 15) and r[1] == 0
+    return (x, y) in inside(src) and looks(src)[x, y] not in ('void', 'water')
 
 
 def key(walk, x, y, win):
@@ -130,8 +169,8 @@ class Model:
                     p = (ref, x, y)
                     self.walk_of[p] = w(x, y)
                     self.edge[p] = self._edges(px, x, y)
-                    if (x, y) in skip or looks(src)[x, y] == 'feature':
-                        continue
+                    if (x, y) in skip or looks(src)[x, y] in ('feature', 'water'):
+                        continue      # set-pieces and water are never brush pictures (a plan asks for water)
                     for i, win in enumerate(WINDOWS):
                         self.pics[i][key(w, x, y, win)][p] += 1
 
