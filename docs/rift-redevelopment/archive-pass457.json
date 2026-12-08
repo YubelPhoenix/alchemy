@@ -78,59 +78,192 @@
         },
         {
           "op": "place",
-          "prefab": "books",
+          "prefab": "archive_shelves",
           "at": [
             5,
             14
-          ]
+          ],
+          "replace_upper": true
         },
         {
           "op": "place",
-          "prefab": "books",
+          "prefab": "archive_shelves",
           "at": [
             9,
             14
-          ]
+          ],
+          "replace_upper": true
         },
         {
           "op": "place",
-          "prefab": "books",
+          "prefab": "archive_shelves",
           "at": [
             5,
             18
-          ]
+          ],
+          "replace_upper": true
         },
         {
           "op": "place",
-          "prefab": "books",
+          "prefab": "archive_shelves",
           "at": [
             24,
             9
-          ]
+          ],
+          "replace_upper": true
         },
         {
           "op": "place",
-          "prefab": "books",
+          "prefab": "archive_shelves",
           "at": [
             28,
             9
-          ]
+          ],
+          "replace_upper": true
         },
         {
           "op": "place",
-          "prefab": "books",
+          "prefab": "archive_shelves",
           "at": [
             31,
             14
-          ]
+          ],
+          "replace_upper": true
         },
         {
           "op": "place",
-          "prefab": "books",
+          "prefab": "archive_shelves",
           "at": [
             23,
             26
-          ]
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            5,
+            23
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            9,
+            23
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            25,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            29,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            7,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            11,
+            14
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            26,
+            9
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            30,
+            9
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            7,
+            23
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            27,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_shelves",
+          "at": [
+            25,
+            26
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_cases",
+          "at": [
+            4,
+            20
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_cases",
+          "at": [
+            30,
+            16
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "archive_cases",
+          "at": [
+            22,
+            27
+          ],
+          "replace_upper": true
         },
         {
           "op": "place",

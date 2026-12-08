@@ -59953,11 +59953,7 @@ msgstr ""
 
 msgctxt "MsgXianInteriorsItsJustASalesReportIt"
 msgid "10659"
-msgstr ""
-"It's just a sales report.{page_break}"
-"It has lots of\n"
-"numbers in a line.\n"
-"Looks boring.{end_wait}"
+msgstr "A sales report.\nThe same orders have been\ncarried over for weeks.{end_wait}"
 
 msgctxt "MsgAltinThePotsAndPansAreRusted"
 msgid "10660"

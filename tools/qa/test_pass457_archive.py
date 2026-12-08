@@ -32,3 +32,25 @@ static void Sound_PlaySong(int s){assert(s==SE_WARP);sounds++;}static void Impor
         self.assertIn('UMBRAL_SCENE_IS(UmbralMemory) && gSaveBlock.entrance == ENTRANCE_DEFAULT',s)
         self.assertIn('UMBRAL_MEMORY_FROM_ARCHIVE = 2',s)
 if __name__=='__main__':unittest.main()
+
+
+def test_redeveloped_shelves_and_exit():
+    """The actual registered map has solid shelves, not false decorative obstacles."""
+    import json, sys
+    sys.path.insert(0, str(ROOT/'tools/ashfall_devkit/map_factory'))
+    from mapfab import Source
+    spec = json.loads((ROOT/'docs/rift-redevelopment/archive-pass457.json').read_text())
+    source = Source.get('fab_rift_archive')
+    assert (source.W, source.H) == (38, 38)
+    ops = spec['sections'][0]['ops']
+    shelves = [o['at'] for o in ops if o.get('prefab') == 'archive_shelves']
+    assert len(shelves) == 18
+    for x, y in shelves:
+        for dx in (0, 1):
+            assert source.grounded(0, x+dx, y, 0)[1] == 255
+    for x, y in [(8, 17), (27, 13), (19, 7), (19, 35)]:
+        assert source.grounded(0, x, y, 0)[1:] == (0, (0, 0, 0, 0))
+    triggers = {(x, y, source.grounded(0, x, y, 0)[1])
+                for y in range(38) for x in range(38)
+                if 1 <= source.grounded(0, x, y, 0)[1] < 240}
+    assert triggers == {(x, 37, 1) for x in range(17, 21)}

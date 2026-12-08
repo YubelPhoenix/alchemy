@@ -1923,6 +1923,13 @@
       "original": "I hear Colosso is\\nincredible. I'd love to see\\nsuch a huge carnival.{end_wait}",
       "revised": "I wanted to see Colosso.\nMother says we need\nthe money for food.{end_wait}",
       "reason": "Kalay child retains desire to see Colosso while grounding the interrupted trade routes in household hardship."
+    },
+    {
+      "id": "10659",
+      "context": "MsgXianInteriorsItsJustASalesReportIt",
+      "original": "It's just a sales report.{page_break}It has lots of\\nnumbers in a line.\\nLooks boring.{end_wait}",
+      "revised": "A sales report.\nThe same orders have been\ncarried over for weeks.{end_wait}",
+      "reason": "Environmental evidence of trade delays visible from Xian; no culprit or unearned quest knowledge."
     }
   ],
   "additions": [
