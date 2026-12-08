@@ -93,6 +93,15 @@ def audit(tracker=None):
             errors.append(f"{row['id']}: manifest is not valid JSON: {e}"); continue
         e, o, _ = check_one(m, row)
         errors += e; open_items += o
+    # The author requires a review of every original addition after Dunforge.
+    # The inventory is a scope gate, not evidence of finished architecture.
+    import retrospective_locations as retrospective
+    try:
+        inventory = json.loads(retrospective.REVIEW.read_text())
+        errors += retrospective.check(inventory, retrospective.current_maps(),
+                                      {r['id'] for r in data['entries']})
+    except (OSError, ValueError, KeyError) as exc:
+        errors.append(f'retrospective review inventory unreadable: {exc}')
     return errors, open_items
 
 

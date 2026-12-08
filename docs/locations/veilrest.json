@@ -78,6 +78,12 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "945; 941–944, 946–947 retained failed approach/facing/menu attempts; actual slot-free retry open"
+    },
+    {
+      "test": "Pass457 full-bag deferred Vial recovered after consuming Herb through actual item menu and Save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "949; exact ROM 8e2be4b5ec32, existing diagnostic cartridge from report 945, 34 steps; natural aid chain and arrival open"
     }
   ],
   "visual_findings": [

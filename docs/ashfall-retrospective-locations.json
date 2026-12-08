@@ -1,0 +1,610 @@
+{
+  "source_checkpoint": "da4c6ddbbf97144f19d27fa44b79ca2741ff5ed0",
+  "scope": "All added registered field map rows; not visual or gameplay approval. EditorExportTrial is Harmel exterior. Reused vanilla maps and overworld features are separately reviewed. Re-run after every new registration.",
+  "registered_maps": [
+    {
+      "row": 186,
+      "scenes": [
+        "UmbralThrone"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 187,
+      "scenes": [
+        "UmbralFountain"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 188,
+      "scenes": [
+        "UmbralMaze"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 189,
+      "scenes": [
+        "UmbralMemory"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 190,
+      "scenes": [
+        "UmbralCauseway"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 191,
+      "scenes": [
+        "UmbralBeacon"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 192,
+      "scenes": [
+        "UmbralCrossbone"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 193,
+      "scenes": [
+        "UmbralRitual"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 194,
+      "scenes": [
+        "EditorExportTrial"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 195,
+      "scenes": [
+        "HarmelChapel"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 196,
+      "scenes": [
+        "Alderwatch"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required"
+    },
+    {
+      "row": 197,
+      "scenes": [
+        "AlderwatchInn"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required"
+    },
+    {
+      "row": 198,
+      "scenes": [
+        "AlderwatchItemShop"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required"
+    },
+    {
+      "row": 199,
+      "scenes": [
+        "AlderwatchHall"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required"
+    },
+    {
+      "row": 200,
+      "scenes": [
+        "AlderwatchWestHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required"
+    },
+    {
+      "row": 201,
+      "scenes": [
+        "AlderwatchWeaponShop"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required"
+    },
+    {
+      "row": 202,
+      "scenes": [
+        "AlderwatchEastHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required"
+    },
+    {
+      "row": 203,
+      "scenes": [
+        "AlderwatchSouthHome"
+      ],
+      "owner": "alderwatch",
+      "status": "review_required"
+    },
+    {
+      "row": 204,
+      "scenes": [
+        "KalaySurveyCavern"
+      ],
+      "owner": "survey",
+      "status": "review_required"
+    },
+    {
+      "row": 205,
+      "scenes": [
+        "SurveyCavernEntrance"
+      ],
+      "owner": "survey",
+      "status": "review_required"
+    },
+    {
+      "row": 206,
+      "scenes": [
+        "SurveyCavernFlooded"
+      ],
+      "owner": "survey",
+      "status": "review_required"
+    },
+    {
+      "row": 207,
+      "scenes": [
+        "SurveyCavernExcavation"
+      ],
+      "owner": "survey",
+      "status": "review_required"
+    },
+    {
+      "row": 208,
+      "scenes": [
+        "SurveyCavernAncient"
+      ],
+      "owner": "survey",
+      "status": "review_required"
+    },
+    {
+      "row": 209,
+      "scenes": [
+        "SurveyCavernSanctuary"
+      ],
+      "owner": "survey",
+      "status": "review_required"
+    },
+    {
+      "row": 210,
+      "scenes": [
+        "NorthroadWaystation"
+      ],
+      "owner": "waystation",
+      "status": "review_required"
+    },
+    {
+      "row": 211,
+      "scenes": [
+        "NorthroadRefuge"
+      ],
+      "owner": "waystation",
+      "status": "review_required"
+    },
+    {
+      "row": 212,
+      "scenes": [
+        "NorthroadStorehouse"
+      ],
+      "owner": "waystation",
+      "status": "review_required"
+    },
+    {
+      "row": 213,
+      "scenes": [
+        "NorthroadHome"
+      ],
+      "owner": "waystation",
+      "status": "review_required"
+    },
+    {
+      "row": 214,
+      "scenes": [
+        "GaolIntake"
+      ],
+      "owner": "gaol",
+      "status": "review_required"
+    },
+    {
+      "row": 215,
+      "scenes": [
+        "GaolWard"
+      ],
+      "owner": "gaol",
+      "status": "review_required"
+    },
+    {
+      "row": 216,
+      "scenes": [
+        "Blackmere"
+      ],
+      "owner": "blackmere",
+      "status": "review_required"
+    },
+    {
+      "row": 217,
+      "scenes": [
+        "BlackmereDepot"
+      ],
+      "owner": "blackmere",
+      "status": "review_required"
+    },
+    {
+      "row": 218,
+      "scenes": [
+        "BlackmereHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required"
+    },
+    {
+      "row": 219,
+      "scenes": [
+        "GaolArchive"
+      ],
+      "owner": "gaol",
+      "status": "review_required"
+    },
+    {
+      "row": 220,
+      "scenes": [
+        "OssuaryGallery"
+      ],
+      "owner": "ossuary",
+      "status": "review_required"
+    },
+    {
+      "row": 221,
+      "scenes": [
+        "OssuaryVault"
+      ],
+      "owner": "ossuary",
+      "status": "review_required"
+    },
+    {
+      "row": 222,
+      "scenes": [
+        "BlackmereClerkHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required"
+    },
+    {
+      "row": 223,
+      "scenes": [
+        "BlackmereFamilyHome"
+      ],
+      "owner": "blackmere",
+      "status": "review_required"
+    },
+    {
+      "row": 224,
+      "scenes": [
+        "BlackmereWorkshop"
+      ],
+      "owner": "blackmere",
+      "status": "review_required"
+    },
+    {
+      "row": 225,
+      "scenes": [
+        "Mournhollow"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required"
+    },
+    {
+      "row": 226,
+      "scenes": [
+        "MournhollowRecords"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required"
+    },
+    {
+      "row": 227,
+      "scenes": [
+        "MournhollowCottage"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required"
+    },
+    {
+      "row": 228,
+      "scenes": [
+        "MournhollowHome"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required"
+    },
+    {
+      "row": 229,
+      "scenes": [
+        "MournhollowProvisioner"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required"
+    },
+    {
+      "row": 230,
+      "scenes": [
+        "ForsakenParish"
+      ],
+      "owner": "parish",
+      "status": "review_required"
+    },
+    {
+      "row": 231,
+      "scenes": [
+        "ForsakenParishHall"
+      ],
+      "owner": "parish",
+      "status": "review_required"
+    },
+    {
+      "row": 232,
+      "scenes": [
+        "Veilrest"
+      ],
+      "owner": "veilrest",
+      "status": "review_required"
+    },
+    {
+      "row": 233,
+      "scenes": [
+        "VeilrestInfirmary"
+      ],
+      "owner": "veilrest",
+      "status": "review_required"
+    },
+    {
+      "row": 234,
+      "scenes": [
+        "ParishReaderHome"
+      ],
+      "owner": "parish",
+      "status": "review_required"
+    },
+    {
+      "row": 235,
+      "scenes": [
+        "ParishShelter"
+      ],
+      "owner": "parish",
+      "status": "review_required"
+    },
+    {
+      "row": 236,
+      "scenes": [
+        "AqueductGallery"
+      ],
+      "owner": "aqueduct",
+      "status": "review_required"
+    },
+    {
+      "row": 237,
+      "scenes": [
+        "AqueductRegulator"
+      ],
+      "owner": "aqueduct",
+      "status": "review_required"
+    },
+    {
+      "row": 238,
+      "scenes": [
+        "ParishMenderHome"
+      ],
+      "owner": "parish",
+      "status": "review_required"
+    },
+    {
+      "row": 239,
+      "scenes": [
+        "ParishPantry"
+      ],
+      "owner": "parish",
+      "status": "review_required"
+    },
+    {
+      "row": 240,
+      "scenes": [
+        "VeilrestFamilyHome"
+      ],
+      "owner": "veilrest",
+      "status": "review_required"
+    },
+    {
+      "row": 241,
+      "scenes": [
+        "VeilrestProvisioner"
+      ],
+      "owner": "veilrest",
+      "status": "review_required"
+    },
+    {
+      "row": 242,
+      "scenes": [
+        "VeilrestKitchen"
+      ],
+      "owner": "veilrest",
+      "status": "review_required"
+    },
+    {
+      "row": 243,
+      "scenes": [
+        "VeilrestLodging"
+      ],
+      "owner": "veilrest",
+      "status": "review_required"
+    },
+    {
+      "row": 244,
+      "scenes": [
+        "NorthroadPortVeylan"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required"
+    },
+    {
+      "row": 245,
+      "scenes": [
+        "NorthroadVeylanStorehouse"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required"
+    },
+    {
+      "row": 246,
+      "scenes": [
+        "NorthroadVeylanLodging"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required"
+    },
+    {
+      "row": 247,
+      "scenes": [
+        "MournhollowEastHome"
+      ],
+      "owner": "mournhollow",
+      "status": "review_required"
+    },
+    {
+      "row": 248,
+      "scenes": [
+        "NorthroadVeylanNetmaker"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required"
+    },
+    {
+      "row": 249,
+      "scenes": [
+        "NorthroadVeylanQuayHome"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required"
+    },
+    {
+      "row": 250,
+      "scenes": [
+        "NorthroadVeylanPilotHome"
+      ],
+      "owner": "maritime-e3",
+      "status": "review_required"
+    },
+    {
+      "row": 251,
+      "scenes": [
+        "UmbralNexus"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 252,
+      "scenes": [
+        "UmbralFractured"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    },
+    {
+      "row": 253,
+      "scenes": [
+        "UmbralArchive"
+      ],
+      "owner": "rift",
+      "status": "review_required"
+    }
+  ],
+  "additional_scope": [
+    {
+      "id": "maritime-e3",
+      "scope": "Port Veylan exterior, interiors, dock, berth, coastline and world link"
+    },
+    {
+      "id": "maritime-e4",
+      "scope": "Varethia and every registered or proposed settlement, route, beach, interior, encounter and region; distinguish installed content and candidates"
+    },
+    {
+      "id": "maritime-e5",
+      "scope": "Namaris and all candidate land and settlements; placement rejected; keep uninstalled pending Gaia Falls and access approval"
+    },
+    {
+      "id": "maritime-e6",
+      "scope": "extended overworld geography, connected ocean, Gaia Falls, Apojii, chart and collision"
+    },
+    {
+      "id": "maritime-e7",
+      "scope": "all maritime side quests and rewards"
+    },
+    {
+      "id": "maritime-e1",
+      "scope": "existing wharves and acquisition route, boarding/disembarkation"
+    },
+    {
+      "id": "maritime-e2",
+      "scope": "ownership, last dock, mooring marker and save transitions"
+    },
+    {
+      "id": "side-areas",
+      "scope": "modified vanilla optional maps, entrances and puzzles; do not treat as new original rooms"
+    },
+    {
+      "id": "architecture",
+      "scope": "enumerate modified vanilla campaign maps, original location extensions, and reused art/scene changes via diff and manifests"
+    },
+    {
+      "id": "observatory",
+      "scope": "historical reconciliation; do not invent or build pending design"
+    },
+    {
+      "id": "hollow-roots",
+      "scope": "historical reconciliation; do not invent or build pending design"
+    },
+    {
+      "id": "forbidden-sanctum",
+      "scope": "historical reconciliation; do not invent or build pending design"
+    }
+  ],
+  "review_gates": [
+    "architecture",
+    "visual_presentation",
+    "gameplay",
+    "narrative",
+    "native_verification",
+    "dedicated_native_music",
+    "author_approval"
+  ],
+  "review_status": "pending; use Dunforge when ready; no map acceptance inferred"
+}
