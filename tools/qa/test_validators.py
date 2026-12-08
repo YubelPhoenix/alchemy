@@ -38,8 +38,11 @@ def test_recorded_experiments_are_not_defects():
     assert 'CAMPAIGN-EXPERIMENTAL-FLAG_LAMAKAN_SENTINEL_PREVIEW' in ids(CAMP, 'CAMPAIGN-EXPERIMENTAL')
 
 
-def test_genuine_never_set_flag_still_found():
-    assert 'CAMPAIGN-NEVERSET-FLAG_ASHFALL_NAVAL_TRIAL' in ids(CAMP, 'CAMPAIGN-NEVERSET')
+def test_naval_authorization_setter_counts():
+    # The current campaign draft sets this at the Lalivero wharf guard.
+    assert 'CAMPAIGN-NEVERSET-FLAG_ASHFALL_NAVAL_TRIAL' not in ids(CAMP, 'CAMPAIGN-NEVERSET')
+    source = (cv.SCENES / 'lalivero.c').read_text()
+    assert 'GameFlag_Set(FLAG_ASHFALL_NAVAL_TRIAL)' in source
 
 
 def test_far_clears_are_seen():
@@ -87,5 +90,5 @@ def test_unlinked_original_locations_found():
     assert 'CONNECT-C5-Alderwatch' not in c5
 
 
-def test_naval_gate_reported():
-    assert any(f['id'] == 'CONNECT-C8-FLAG_ASHFALL_NAVAL_TRIAL' for f in CONN['findings'])
+def test_naval_gate_no_longer_never_set():
+    assert not any(f['id'] == 'CONNECT-C8-FLAG_ASHFALL_NAVAL_TRIAL' for f in CONN['findings'])

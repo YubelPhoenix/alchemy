@@ -1439,6 +1439,11 @@
    "name": "FLAG_WEYARD_ASH_CAVE_DETOUR",
    "owner": "gpt",
    "state": "registered"
+  },
+  "0xb81": {
+   "name": "FLAG_WEYARD_MOGALL_FREIGHT_HEARD",
+   "owner": "gpt",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

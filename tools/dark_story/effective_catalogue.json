@@ -164,6 +164,11 @@
       "context": "MsgKalayHaveTicketsGiveHim",
       "tsv": "Bought tickets already?\\nGive them to the sailor at\\nthe plank.{end_wait}",
       "effective": "Have your tickets ready.\\nThe sailor at the plank\\nmust clear you to board.{end_wait}"
+    },
+    "N1003": {
+      "context": "MsgDarkMysteryOthersUnknown",
+      "tsv": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}Ash Jenna lost everything.\\nShe's cruel, but she's\\nafraid of being left alone.{page_break}Sarah is searching for\\na lost family member.\\nShe follows every rumor.{page_break}And Kegare. A demon\\nwho borrows other faces.{page_break}She's lonely, too.\\nShe wants friends\\nand companionship.{page_break}I wonder which of them\\nwill find you next.{end_wait}",
+      "effective": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}One delights in making\\nothers suffer. Another\\nfollows every rumor.{page_break}And one hides behind\\nthe faces of others.{page_break}I wonder which of them\\nwill find you next.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

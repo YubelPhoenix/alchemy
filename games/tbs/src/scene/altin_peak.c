@@ -222,6 +222,10 @@ static void AltinPeak_ChallengeSupplyGuard(void) {
   Event_Start();
   Event_SetMessageId(MsgWeyardAltinSupplyDocket);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_FREIGHT_HEARD)) {
+    Event_SetMessageId(MsgWeyardAltinFreightRecall);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
   Event_SetMessageId(MsgWeyardAltinSupplyThreat);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   oldSpecial = gSaveBlock.special;
@@ -3398,7 +3402,9 @@ struct Trigger gAltinPeak_WestExitTriggers[] = {
     {TRIGGER_EXIT, 3, CONDITION_ALWAYS,
      ALTIN_PEAK_WEST_EXIT_CHEST_ROOM_TO_TUNNEL},
     {TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), EVENT(AltinPeak_ChallengeSupplyGuard)},
-    {TRIGGER_EXIT, 4, CONDITION_ALWAYS, ALTIN_PEAK_WEST_EXIT_TO_WORLD_MAP},
+    // A failed battle request must never silently let the relief theft be skipped.
+    // RestoreWestExitRoom clears obsolete pending bits and genuine victory opens the route.
+    {TRIGGER_EXIT, 4, FLAG_WEYARD_ALTIN_SUPPLY_PENDING, ALTIN_PEAK_WEST_EXIT_TO_WORLD_MAP},
     {PSYNERGY_ON_ACTOR(ABILITY_LIFT), ACTOR_WEST_EXIT_ROOM_BOULDER,
      CONDITION_ALWAYS, 0},
     {PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_WEST_EXIT_ROOM_PILLAR,

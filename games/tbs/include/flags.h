@@ -3384,3 +3384,6 @@
 
 /* GPT: earned Lamakan false-lead detour choice. */
 #define FLAG_WEYARD_ASH_CAVE_DETOUR 0xb80
+
+/* GPT: firsthand freight testimony actually heard on a fresh Mogall escort. */
+#define FLAG_WEYARD_MOGALL_FREIGHT_HEARD 0xb81

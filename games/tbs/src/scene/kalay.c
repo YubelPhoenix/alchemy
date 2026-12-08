@@ -1212,6 +1212,10 @@ static void Kalay_TalkAboutAjaRecords(void) {
       !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) {
     Event_SetMessageId(MsgWeyardAltinSupplyKalay);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    if (GameFlag_Get(FLAG_WEYARD_MOGALL_FREIGHT_HEARD)) {
+      Event_SetMessageId(MsgWeyardAltinFreightFiling);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
     Event_SetMessageId(MsgWeyardAltinSupplyKalayReply);
     Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
     GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);

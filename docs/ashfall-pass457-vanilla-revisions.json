@@ -1888,6 +1888,13 @@
       "original": "Oh, warrior! Welcome!{end_wait}",
       "revised": "You came back. Come in.\nHsu is here.{end_wait}",
       "reason": "Feizhi welcomes the returning party after the rescue, preserving the original thanks and Hsu presence."
+    },
+    {
+      "id": "06729",
+      "context": "MsgXianInteriorsWeShouldSellArmorToKung",
+      "original": "We should sell armor\\nto kung fu masters,\\nas well.{end_wait}",
+      "revised": "Even merchants ask\nfor armor now. What\nhappened to our roads?{end_wait}",
+      "reason": "Xian armor merchant’s private thought conveys the deterioration of trade roads, without asserting who is responsible."
     }
   ],
   "additions": [
@@ -3012,6 +3019,16 @@
       "id": "12908",
       "context": "MsgWeyardXianKegareNameClaim",
       "reason": "Earned Xian relief completion; active Mia directly challenges impersonation, without revealing Kegare’s name."
+    },
+    {
+      "id": "12909",
+      "context": "MsgWeyardAltinFreightRecall",
+      "reason": "Mogall testimony recalled only after it was earned; Altin relief evidence and filing, not proof of Aja or a Felix sighting."
+    },
+    {
+      "id": "12910",
+      "context": "MsgWeyardAltinFreightFiling",
+      "reason": "Mogall testimony recalled only after it was earned; Altin relief evidence and filing, not proof of Aja or a Felix sighting."
     }
   ],
   "item_slot_allocations": [
@@ -3028,6 +3045,15 @@
       "original": "?",
       "revised": "{article_class:2}Regulator Ring",
       "reason": "Previously unnamed item 0x0d; not a vanilla dialogue replacement."
+    }
+  ],
+  "original_ashfall_revisions": [
+    {
+      "id": "11258",
+      "context": "MsgDarkMysteryOthersUnknown",
+      "original": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}Ash Jenna lost everything.\\nShe's cruel, but she's\\nafraid of being left alone.{page_break}Sarah is searching for\\na lost family member.\\nShe follows every rumor.{page_break}And Kegare. A demon\\nwho borrows other faces.{page_break}She's lonely, too.\\nShe wants friends\\nand companionship.{page_break}I wonder which of them\\nwill find you next.{end_wait}",
+      "revised": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}One delights in making\\nothers suffer. Another\\nfollows every rumor.{page_break}And one hides behind\\nthe faces of others.{page_break}I wonder which of them\\nwill find you next.{end_wait}",
+      "reason": "Author explicitly permitted revision or removal Dec 7. Unknown branch removes all three unearned names and unsupported motive exposition; known branch unchanged."
     }
   ]
 }
