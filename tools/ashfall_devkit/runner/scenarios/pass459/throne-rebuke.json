@@ -1,0 +1,218 @@
+{
+  "name": "Pass459 Heart recoil and throne battle",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralThrone",
+    "entrance": 0,
+    "xz": [
+      328,
+      144
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8dc",
+      "0xa0c",
+      "0xa02"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralThrone"
+      }
+    },
+    {
+      "shot": "audience"
+    },
+    {
+      "walk_to": [
+        328,
+        128
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "shot": "dais-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "dialogue"
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralThrone",
+        "dialogue": "open",
+        "flags": {
+          "0xa02": 1
+        }
+      },
+      "press": "A",
+      "max": 65,
+      "wait": 0.6,
+      "hold": 0.12
+    },
+    {
+      "shot": "heart-recognizes-isaac"
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralThrone",
+        "dialogue": "open",
+        "flags": {
+          "0xa02": 1
+        },
+        "actor_facing": {
+          "8": 8192,
+          "9": 40960
+        }
+      },
+      "press": "A",
+      "max": 50,
+      "wait": 0.6,
+      "hold": 0.12
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "8": [
+            328,
+            104
+          ],
+          "9": [
+            376,
+            152
+          ]
+        },
+        "actor_facing": {
+          "8": 8192,
+          "9": 40960
+        }
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralThrone",
+        "actor_near": {
+          "9": [
+            392,
+            152,
+            2
+          ]
+        }
+      },
+      "press": "A",
+      "max": 65,
+      "wait": 0.1,
+      "hold": 0.05,
+      "shots": true
+    },
+    {
+      "shot": "heart-recoil"
+    },
+    {
+      "until": {
+        "scene": "SceneId_UmbralThrone",
+        "dialogue": "open",
+        "actor_near": {
+          "9": [
+            376,
+            152,
+            2
+          ]
+        }
+      },
+      "press": "A",
+      "max": 25,
+      "wait": 0.25,
+      "hold": 0.05
+    },
+    {
+      "shot": "heart-recovered"
+    },
+    {
+      "shot": "heart-addresses-mystery"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 389,
+        "flags": {
+          "0xa0c": 1,
+          "0x8dc": 0
+        },
+        "sequence_result": 0
+      },
+      "press": "A",
+      "max": 200,
+      "wait": 0.6,
+      "hold": 0.12
+    },
+    {
+      "wait": 10
+    },
+    {
+      "battle_checkpoint": "throne-pair-initialized"
+    },
+    {
+      "fight": {
+        "ending": "defeat",
+        "max_seconds": 90,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa0c": 0,
+          "0x8dc": 0,
+          "0xa02": 0
+        }
+      }
+    },
+    {
+      "shot": "throne-defeat-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa0c",
+          "0x8dc",
+          "0xa02"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": 88,
+        "flags": {
+          "0xa0c": 0,
+          "0x8dc": 0,
+          "0xa02": 0
+        }
+      }
+    },
+    {
+      "shot": "defeat-after-continue"
+    }
+  ]
+}

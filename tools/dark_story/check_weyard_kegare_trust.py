@@ -8,7 +8,7 @@ from check_weyard_payoff import run,block
 
 def verify():
     lal=scene('lalivero.c');code=function(lal,'Lalivero_OldManAfterVenus');near=re.search(r'static s32 Lalivero_KegareNear\(.*?\n}',lal,re.S).group()
-    ids=sorted(set(re.findall(r'\bMsg\w+',code)));flags=['FLAG_WEYARD_KEGARE_LALIVERO_TRUST','FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED','FLAG_COLOSSO_OVER','FLAG_MIA_JOINED_PARTY','FLAG_DARK_KEGARE_MET','FLAG_DARK_KEGARE_BEATEN','FLAG_DARK_KEGARE_PENDING','FLAG_DARK_KEGARE_WON'];defs='\n'.join(f'#define {m} {i+1}' for i,m in enumerate(ids))+'\n'+'\n'.join(f'#define {f} {i}' for i,f in enumerate(flags))
+    ids=sorted(set(re.findall(r'\bMsg\w+',code)));flags=['FLAG_WEYARD_KEGARE_LALIVERO_TRUST','FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED','FLAG_COLOSSO_OVER','FLAG_MIA_JOINED_PARTY','FLAG_DARK_KEGARE_MET','FLAG_DARK_KEGARE_BEATEN','FLAG_DARK_KEGARE_PENDING','FLAG_DARK_KEGARE_WON','FLAG_WEYARD_KEGARE_NAME_SHARED','MIA','IVAN'];defs='\n'.join(f'#define {m} {i+1}' for i,m in enumerate(ids))+'\n'+'\n'.join(f'#define {f} {i}' for i,f in enumerate(flags))
     c='''#include <stdio.h>
 #include <stdlib.h>
 #include <assert.h>
@@ -23,10 +23,11 @@ struct Actor { struct Coord x,z; int layer,groundHeight; };
 #define EMOTE_IN_FRONT 1
 #define EMOTE_QUESTION 2
 #define FACING_SOUTH 0
+#define FLAG_IN_PARTY(member) (member)
 int flags,mode,starts,ends,msg,writes;
 struct Actor actors[10];
 int GameFlag_Get(int f){return (flags>>f)&1;}
-void GameFlag_Set(int f){assert(f==0);flags|=1<<f;writes++;}
+void GameFlag_Set(int f){assert(f==0||f==8);flags|=1<<f;writes++;}
 struct Actor *Actor_GetById(int a){if(mode==1 && a==9)return NULL;if(mode==6 && a==4)return NULL;if(mode==7 && a==0)return NULL;return &actors[a];}
 void Event_Start(void){starts++;}
 void Event_End(void){ends++;}
@@ -47,15 +48,29 @@ event();printf("|%d:%d:%d:%d|",flags,writes,starts,ends);event();printf("|%d:%d:
     base=[('MsgLaliveroThePeninsulaBehindVenusLighthouseIs',4)];extra=[('MsgWeyardKegareTrust'+k,a) for k,a in [('Man',4),('Claim',9),('Mia',1),('Doubt',4),('Answer',9),('Ivan',2),('Refusal',9)]];n=0
     with tempfile.TemporaryDirectory() as tmp:
         p=Path(tmp)/'test.c';p.write_text(c);exe=p.with_suffix('');subprocess.run(['cc','-std=c99',str(p),'-o',str(exe)],check=True)
-        for bits in range(256):
-            for mode in range(9):
-                out=subprocess.check_output([str(exe),str(bits),str(mode)],text=True).split('|')
-                def parse(s):return [(ids[int(x.split(':')[0])-1],int(x.split(':')[1])) for x in s.strip(',').split(',')]
-                active=bits==14 and mode in (0,8);new=bits|int(active)
-                def repeat(b):return [('MsgWeyardKegareTrustAfterWin' if b&128 else 'MsgWeyardKegareTrustRepeat',4)] if b&1 else []
-                assert parse(out[0])==base+(extra if active else repeat(bits)),(bits,mode,out)
-                assert out[1]==f'{new}:{int(active)}:1:1';assert parse(out[2])==base+repeat(new);assert out[3]==f'{new}:{int(active)}:2:2';n+=2
-    k=function(lal,'Lalivero_TalkToKegare');intro=block(k,'  if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY))','  Event_SetMessageId(MsgDarkKegareName);');r=run(intro,['FLAG_WEYARD_KEGARE_EARLY','FLAG_WEYARD_KEGARE_LALIVERO_TRUST'],lambda early,trust:['MsgWeyardEarlyKegareRecall','MsgWeyardEarlyKegareRecallMia'] if early else ['MsgWeyardKegareTrustBattle'] if trust else ['MsgDarkKegareRise','MsgDarkKegareIsaac'])
+        # Sweep all original flag permutations with both party members present,
+        # then explicitly exercise missing members and remembered-name paths.
+        cases={(bits|1536,mode) for bits in range(256) for mode in range(9)}
+        cases.update((bits,mode) for bits in (14,14|512,14|1024,143,143|512,143|1024,143|1536,143|256|1536,1|256) for mode in range(9))
+        for bits,mode in sorted(cases):
+            out=subprocess.check_output([str(exe),str(bits),str(mode)],text=True).split('|')
+            def parse(s):return [(ids[int(x.split(':')[0])-1],int(x.split(':')[1])) for x in s.strip(',').split(',')]
+            def expected(b):
+                if b&1:
+                    if b&256:return [('MsgWeyardKegareNameRemembered',4)],b,0
+                    lines=[('MsgWeyardKegareTrustAfterWin' if b&128 else 'MsgWeyardKegareTrustRepeat',4)]
+                    if b&128 and b&8 and b&512:
+                        return lines+[('MsgWeyardKegareNameMia',1),('MsgWeyardKegareNameMan',4)],b|256,1
+                    return lines,b,0
+                if b&255==14 and b&1536==1536 and mode in (0,8):return extra,b|1,1
+                return [],b,0
+            lines,new,w=expected(bits)
+            assert parse(out[0])==base+lines,(bits,mode,out)
+            assert out[1]==f'{new}:{w}:1:1'
+            lines,final,w2=expected(new)
+            assert parse(out[2])==base+lines,(bits,mode,out)
+            assert out[3]==f'{final}:{w+w2}:2:2';n+=2
+    k=function(lal,'Lalivero_TalkToKegare');intro=block(k,'  if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY))','    Event_SetMessageId(MsgDarkKegareName);');r=run(intro,['FLAG_WEYARD_KEGARE_EARLY','FLAG_WEYARD_KEGARE_LALIVERO_TRUST'],lambda early,trust:['MsgWeyardEarlyKegareRecall','MsgWeyardEarlyKegareRecallMia'] if early else ['MsgWeyardKegareTrustBattle'] if trust else ['MsgDarkKegareRise','MsgDarkKegareIsaac'])
     assert 'Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 2)' in k and 'Field_RequestBattle' not in code
     assert lal.count('EVENT(Lalivero_OldManAfterVenus)')==1 and lal.index('MSGNO(MsgWeyardKegareTrustThought)')<lal.index('MSGNO(MsgLaliveroTheOceanIsSoRoughSince)')
     po=(ROOT/'games/tbs/text/en.po').read_text();names=('Man','Claim','Mia','Doubt','Answer','Ivan','Refusal','Repeat','AfterWin','Thought','Battle')

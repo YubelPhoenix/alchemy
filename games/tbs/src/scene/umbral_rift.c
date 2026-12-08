@@ -770,6 +770,21 @@ static void UmbralRift_TalkToMystery(void) {
   PaletteFade_StartInterpolation(16);
   MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
   MapGrid_WaitForShakeToSettle();
+  // Eventforge: the recoil stays on the lower floor. Skip the walk if Isaac
+  // approached from Heart's side, so the script never pushes through him.
+  if (Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel < 352 ||
+      Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel < 112 ||
+      Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel > 192) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(128), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_RIFT_HEART, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_RIFT_HEART, 392, 152);
+    Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 0);
+    Event_WaitFrames(12);
+    Actor_SetSpeed(ACTOR_RIFT_HEART, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_RIFT_HEART, 376, 152);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  }
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre039, ACTOR_RIFT_HEART);

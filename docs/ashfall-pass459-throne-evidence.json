@@ -1,0 +1,71 @@
+{
+  "prior_records": 1143,
+  "summary": {
+    "total": 1148,
+    "included_report_bytes": 894,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 838,
+      "failed": 283,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122\u20131129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130\u20131134: five native diagnostic reports; initial host compile failures retained separately. Pass459 character return 1135\u20131143: three fixture-start failure reports and six exact-build native diagnostic passes; three earlier ELF-path failures, two inherited host failures, and the initial duplicate catalogue registration retained as supplementary logs. Pass459 throne 1144\u20131148: one failed exact-coordinate intermediate test, two intermediate passes, two final corrected native passes. Earlier archives remain prerequisites. Initial bank check missing executable and interrupted corrected build retained as logs."
+  },
+  "new_records": [
+    {
+      "index": 1144,
+      "sha256": "6e3d91f7d9bcb3af161d5ec202f37723d8b0ec24dfab082758a7e316f5413366",
+      "scenario": "throne-rebuke",
+      "historical_status": "failed",
+      "rom_sha256": "582f1ff97357ae476af3c1d476ae133071ac2de0fafc7df423c15bff99831162",
+      "elf_sha256": "81de1637462afd6e7183f9654f1d2298800a25504674c76678e249b49124073f",
+      "path": "pass459-evidence/throne-rebuke/report.json",
+      "error": "until {'scene': 'SceneId_UmbralThrone', 'actor_xz': {'9': [392, 152]}} not reached in 35 presses: ['actor 9 position [376.00408935546875, 152.0] != [392, 152]']",
+      "evidence_tier": "diagnostic patched starting save; intermediate overlay export; not final acceptance; not natural campaign acceptance"
+    },
+    {
+      "index": 1145,
+      "sha256": "f1d9836a0a19dbad0d7aca4d4f5a4ba5b4207b97a3b0b9148c42f8efa0133b83",
+      "scenario": "throne-rebuke-final",
+      "historical_status": "passed",
+      "rom_sha256": "582f1ff97357ae476af3c1d476ae133071ac2de0fafc7df423c15bff99831162",
+      "elf_sha256": "81de1637462afd6e7183f9654f1d2298800a25504674c76678e249b49124073f",
+      "path": "pass459-evidence/throne-rebuke-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; intermediate overlay export; not final acceptance; not natural campaign acceptance"
+    },
+    {
+      "index": 1146,
+      "sha256": "c4497a289139daef5acb022e257e3fea3167172ecd20d111df37f5aac0b31666",
+      "scenario": "throne-heart-side-final",
+      "historical_status": "passed",
+      "rom_sha256": "582f1ff97357ae476af3c1d476ae133071ac2de0fafc7df423c15bff99831162",
+      "elf_sha256": "81de1637462afd6e7183f9654f1d2298800a25504674c76678e249b49124073f",
+      "path": "pass459-evidence/throne-heart-side-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; intermediate overlay export; not final acceptance; not natural campaign acceptance"
+    },
+    {
+      "index": 1147,
+      "sha256": "0de74be42b3d8bf25a838d93f302a67fb4f525dc29542d540291f7ba7f3e66d0",
+      "scenario": "throne-rebuke-exact",
+      "historical_status": "passed",
+      "rom_sha256": "1647bfa2839baed23a0243bab477121f7c5abb724378eec771ecaf081787f6ac",
+      "elf_sha256": "46142bdeec706fa7d767d643e6284ea19de76e5f853f12a3da95401f9f1ccda4",
+      "path": "pass459-evidence/throne-rebuke-exact/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; exact final build; not natural campaign acceptance"
+    },
+    {
+      "index": 1148,
+      "sha256": "7c50010cd81f4b9fad086fb7544a05ee7061a9269d6994e620596abc8858bfb1",
+      "scenario": "throne-heart-side-exact",
+      "historical_status": "passed",
+      "rom_sha256": "1647bfa2839baed23a0243bab477121f7c5abb724378eec771ecaf081787f6ac",
+      "elf_sha256": "46142bdeec706fa7d767d643e6284ea19de76e5f853f12a3da95401f9f1ccda4",
+      "path": "pass459-evidence/throne-heart-side-exact/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; exact final build; not natural campaign acceptance"
+    }
+  ]
+}
