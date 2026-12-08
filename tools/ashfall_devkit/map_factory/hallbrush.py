@@ -33,6 +33,8 @@ SKIP = {
     'map_012': [(30, 22, 3, 4)],
     'map_009': [(48, 0, 2, 32), (36, 26, 12, 6), (13, 8, 10, 5), (31, 6, 10, 6)],   # tile strip, effects, pit, crystal
 }
+# Maps whose exposed pipes are excluded by their look (beige-grey cylinders on Mercury's cyan stone).
+PIPE_MAPS = {'map_054', 'map_055', 'map_056', 'map_057', 'map_058'}
 RARITY = 0.04          # cost for a picture the sources use rarely in this layout (set-pieces, one-off details)
 SEAM_NATIVE = 0.0      # cost of a join the game makes itself
 NONNATIVE = 0.08       # extra cost of a join it never makes (on top of the art seam)
@@ -79,6 +81,9 @@ def looks(src):
                     out[x, y] = 'void' if black_outside else 'feature'
                 elif red > len(cells) // 10:
                     out[x, y] = 'feature'
+                elif src.ref in PIPE_MAPS and sum(1 for p in cells if p[0] > 140 and p[1] > 130 and p[2] > 100 and p[0] >= p[2] + 15
+                         and abs(p[0] - p[1]) < 40) > len(cells) // 4:
+                    out[x, y] = 'feature'   # exposed pipes (beige-grey on Mercury's cyan): never brush pictures
                 elif sum(1 for p in cells if p[2] > p[0] + 90 and p[2] > p[1] + 20) > len(cells) * 2 // 3:
                     out[x, y] = 'water'     # pools and channels: the party does not walk them
                 else:
@@ -139,13 +144,16 @@ def walkable(src, x, y):
     return (x, y) in inside(src) and looks(src)[x, y] not in ('void', 'water')
 
 
-FLOOR, WALL, VOID = 'F', 'W', 'V'
+FLOOR, WALL, VOID, WATER = 'F', 'W', 'V', 'A'
 
 
 def cell_class(src, x, y):
-    """Floor (walkable inside), wall (drawn but not walkable: wall faces, rims, trims) or void (the outside)."""
+    """Floor (walkable inside), water (pools and channels), wall (drawn but not walkable: wall faces, rims,
+    trims) or void (the outside)."""
     if not (0 <= x < src.W and 0 <= y < src.H) or looks(src)[x, y] == 'void':
         return VOID
+    if looks(src)[x, y] == 'water':
+        return WATER
     return FLOOR if walkable(src, x, y) else WALL
 
 
@@ -154,19 +162,32 @@ def key(cls, x, y, win):
     return tuple(cls(x + dx, y + dy) for dy in range(y0, y1 + 1) for dx in range(x0, x1 + 1))
 
 
-def plan_classes(mask, W, H, band):
-    """Classes for a walk mask: the wall band round the floor at the style's own native thickness (north face
-    height, side and south widths, corners included), void beyond. `band` = (north, side, south)."""
+def plan_classes(mask, W, H, band, water=()):
+    """Classes for a walk mask (and optional water cells): the wall band round floor and water at the style's own
+    native thickness (north face height, side and south widths, corners included), void beyond.
+    `band` = (north, side, south)."""
     north, side, south = band
+    water = set(water)
+    inside = set(mask) | water
     out = {}
     for y in range(H):
         for x in range(W):
             if (x, y) in mask:
                 out[x, y] = FLOOR
-                continue
-            wall = any((x + dx, y + dy) in mask for dx in range(-side, side + 1) for dy in range(-south, north + 1))
-            out[x, y] = WALL if wall else VOID
+            elif (x, y) in water:
+                out[x, y] = WATER
+            else:
+                wall = any((x + dx, y + dy) in inside for dx in range(-side, side + 1) for dy in range(-south, north + 1))
+                out[x, y] = WALL if wall else VOID
     return out
+
+
+def plan_from_chars(rows, band):
+    """A designer's character plan to classes: floor . = , and controls (S O N I G R K D B), water ~ and >,
+    anything else wall or void by the style's band (cascade mouths V are walls until a set-piece is pinned)."""
+    floor = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '.=,SONIGRKDB'}
+    water = {(x, y) for y, r in enumerate(rows) for x, ch in enumerate(r) if ch in '~>'}
+    return plan_classes(floor, len(rows[0]), len(rows), band, water)
 
 
 class Model:
@@ -194,8 +215,8 @@ class Model:
                     p = (ref, x, y)
                     self.walk_of[p] = w(x, y)
                     self.edge[p] = self._edges(px, x, y)
-                    if (x, y) in skip or looks(src)[x, y] in ('feature', 'water'):
-                        continue      # set-pieces and water are never brush pictures (a plan asks for water)
+                    if (x, y) in skip or looks(src)[x, y] == 'feature':
+                        continue      # set-pieces are never brush pictures
                     for i, win in enumerate(WINDOWS):
                         self.pics[i][key(w, x, y, win)][p] += 1
 
@@ -250,14 +271,24 @@ class Model:
         return len(WINDOWS), Counter()
 
 
-def draw(model, mask, W, H, seed=0, rounds=6, pool=60):
-    """{(x, y): picture} for a walk mask (set of walkable cells), and the backoff level used per cell."""
+def draw(model, mask, W, H, seed=0, rounds=6, pool=60, keep=None):
+    """{(x, y): picture} for a walk mask (set of walkable cells), and the backoff level used per cell.
+
+    `keep` {(x, y): picture} fixes cells: pinned native set-pieces, or (for a mechanism state) every cell of the
+    previous state whose layout window did not change, so a state differs from the last only where water or
+    walls did (what the game's state strips can copy)."""
+    keep = keep or {}
     rng = random.Random(seed)
-    classes = plan_classes(mask, W, H, model.band())
+    # A plan is a set of walkable cells (walls and void follow) or a full class map {(x, y): F/W/V/A}.
+    classes = mask if isinstance(mask, dict) else plan_classes(mask, W, H, model.band())
+    mask = {c for c, k in classes.items() if k == FLOOR}
     walk = lambda x, y: classes.get((x, y), VOID)  # noqa: E731
     cand, level = {}, {}
     for y in range(H):
         for x in range(W):
+            if (x, y) in keep:
+                cand[x, y], level[x, y] = [(keep[x, y], 1)], -1
+                continue
             lv, c = model.candidates(walk, x, y)
             # The cell's own class must match: floor where the plan walks, wall in the band, void beyond.
             ok = [(p, n) for p, n in c.most_common(pool) if model.walk_of[p] == walk(x, y)]
@@ -281,7 +312,7 @@ def draw(model, mask, W, H, seed=0, rounds=6, pool=60):
         for parity in (0, 1):
             for y in range(H):
                 for x in range(W):
-                    if (x + y) % 2 != parity or not cand[x, y]:
+                    if (x + y) % 2 != parity or not cand[x, y] or (x, y) in keep:
                         continue
                     def cost(p):
                         return (model.seam(pics.get((x - 1, y)), p, True) + model.seam(p, pics.get((x + 1, y)), True) +
@@ -295,6 +326,37 @@ def draw(model, mask, W, H, seed=0, rounds=6, pool=60):
         if not moved:
             break
     return pics, level
+
+
+def changed_cells(before, after, W, H):
+    """Cells whose layout window (any window of the brush) differs between two class maps."""
+    (x0, x1), (y0, y1) = WINDOWS[0]
+    diff = {c for c in after if before.get(c) != after.get(c)}
+    out = set()
+    for (x, y) in diff:
+        for dy in range(-y1, -y0 + 1):
+            for dx in range(-x1, -x0 + 1):
+                if 0 <= x + dx < W and 0 <= y + dy < H:
+                    out.add((x + dx, y + dy))
+    return out
+
+
+def draw_states(model, plans, W, H, seed=0, pins=None):
+    """Mechanism states drawn in order: state 0 in full, each later state keeping the previous state's pictures
+    outside the cells its change reaches. `plans` are class maps; `pins` {(x, y): picture} hold in every state.
+    Returns [(pics, level, changed)]."""
+    pins = pins or {}
+    out = []
+    prev_cls = prev_pics = None
+    for k, cls in enumerate(plans):
+        keep = dict(pins)
+        changed = set(cls) if prev_cls is None else changed_cells(prev_cls, cls, W, H)
+        if prev_pics is not None:
+            keep.update({c: p for c, p in prev_pics.items() if c not in changed and p is not None and c not in pins})
+        pics, level = draw(model, cls, W, H, seed + k, keep=keep)
+        out.append((pics, level, changed))
+        prev_cls, prev_pics = cls, pics
+    return out
 
 
 def quality(model, pics, W, H):
