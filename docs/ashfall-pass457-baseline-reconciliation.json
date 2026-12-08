@@ -148,7 +148,14 @@
       "original_status": "FAILED",
       "nodeid": "tools/qa/test_pass392_heart_combat.py::HeartCombat::test_campaign_aim_only",
       "current_status": "failed",
-      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmp7i9esdyv/test.c', '-o', '/tmp/tmp7i9esdyv/test']' returned non-zero exit status 1."
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmp7i9esdyv/test.c', '-o', '/tmp/tmp7i9esdyv/test']' returned non-zero exit status 1.",
+      "targeted_retests": [
+        {
+          "head": "9d70c1778918a5b80c26ad21e849e213c09fdfab",
+          "status": "passed",
+          "scope": "Historical Heart harness was extracting newly added Kegare branches with incompatible mock structs. Restrict exact source extraction to Heart; all original loops retained. Separate Kegare exact-source tests pass."
+        }
+      ]
     },
     {
       "original_status": "FAILED",
@@ -614,8 +621,8 @@
     }
   ],
   "latest_known_counts": {
-    "passed": 53,
-    "failed": 45,
-    "scope": "Prior 98-case exact-node rerun plus two individually rerun failed cases; no new full suite result or waiver."
+    "passed": 54,
+    "failed": 44,
+    "scope": "Prior 98-case exact-node rerun plus three individually rerun failed cases; no new full suite result or waiver."
   }
 }
