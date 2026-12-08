@@ -7,7 +7,7 @@ class HeartCombat(unittest.TestCase):
     def test_campaign_aim_only(self):
         s = (ROOT/'games/tbs/src/battle/battle/boss_ai.c').read_text()
         start = s.index('  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN &&')
-        branch = s[start:s.index('\n\n  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE)', start)]
+        branch = s[start:s.index('  // The campaign double follows', start)]
         run_c('''#include <assert.h>
 #include <stddef.h>
 enum {ISAAC=0, ALLY_MAX=7, ENEMY_ID_FIRST=8, ENEMY_ROW_HEART_CAMPAIGN=169};
