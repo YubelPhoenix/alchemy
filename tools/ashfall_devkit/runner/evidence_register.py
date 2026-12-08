@@ -8,8 +8,9 @@ Writes OUT/evidence-index.json and OUT/evidence-index.md (default OUT = RUNS_DIR
 needs to judge it: scenario, status (failures are kept, never dropped), the kind of start (natural, existing
 save, diagnostic), whether the inputs were live or a replayed route, ROM/ELF/scenario/route hashes, the
 checkpoints a chain kept, screenshots, the error and its kind. A record belongs to an assignment when the
-scenario lists it (`"assignments": ["alderwatch"]`) or, failing that, when the scenario name starts with the
-assignment id. Unlinked records are listed too.
+scenario lists it (`"assignments": ["alderwatch"]`), when a `--link PREFIX=ID` matches the start of its name
+(for the existing library, whose scenario files are not edited because their hashes are cited in evidence), or
+when the name starts with the assignment id. Unlinked records are listed too.
 
 The index is evidence, not a verdict: no assignment is marked complete here. Diagnostic and replayed evidence are
 labelled as such; only a natural start with live or replayed ordinary inputs counts toward natural acceptance,
@@ -63,16 +64,19 @@ def tracker_ids(tracker):
     return [e['id'] for e in d['entries']]
 
 
-def link(rec, scenario_json, ids):
+def link(rec, scenario_json, ids, links=()):
     named = (scenario_json or {}).get('assignments')
     if named:
         return [a for a in named if a in ids] or None
     name = (rec.get('scenario') or '').lower()
+    hit = sorted({i for pre, i in links if name.startswith(pre.lower()) and i in ids})
+    if hit:
+        return hit
     hit = [i for i in ids if name.startswith(i.lower() + '-') or name == i.lower()]
     return hit or None
 
 
-def build(runs, tracker):
+def build(runs, tracker, links=()):
     runs = Path(runs)
     ids = tracker_ids(tracker)
     records = []
@@ -91,7 +95,7 @@ def build(runs, tracker):
         scenario_file = r.get('scenario_file')
         if scenario_file and Path(scenario_file).is_file():
             sc = json.loads(Path(scenario_file).read_text())
-        r['assignments'] = link(r, sc, ids)
+        r['assignments'] = link(r, sc, ids, links)
     by = {}
     for r in records:
         for a in r['assignments'] or ['(unlinked)']:
@@ -111,9 +115,10 @@ def build(runs, tracker):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('runs'); ap.add_argument('--tracker', default=str(ROOT / 'docs/ashfall-master-tracker.json'))
-    ap.add_argument('--out')
+    ap.add_argument('--out'); ap.add_argument('--link', action='append', default=[], metavar='PREFIX=ID',
+                                               help='scenario or chain names starting with PREFIX belong to assignment ID')
     a = ap.parse_args(argv)
-    index, md = build(a.runs, a.tracker)
+    index, md = build(a.runs, a.tracker, [tuple(x.split('=', 1)) for x in a.link])
     out = Path(a.out or a.runs); out.mkdir(parents=True, exist_ok=True)
     (out / 'evidence-index.json').write_text(json.dumps(index, indent=1))
     (out / 'evidence-index.md').write_text(md)

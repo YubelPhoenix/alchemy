@@ -35,3 +35,13 @@ def test_index_links_labels_and_keeps_failures():
         assert recs['ch/chain-report.json']['segments'][0]['checkpoint'] == 'lib/000'
         assert 'no assignment is closed' in index['note'] and '(unlinked)' in index['by_assignment']
         assert tracker.read_text() == json.dumps({'entries': [{'id': 'alderwatch'}, {'id': 'vale'}]})   # untouched
+
+
+def test_link_prefixes_for_unedited_scenarios():
+    with tempfile.TemporaryDirectory() as t:
+        t = Path(t)
+        tracker = write(t / 'tracker.json', {'entries': [{'id': 'vale'}]})
+        write(t / 'runs/a/report.json', {'scenario': 'natural-storm-exit', 'status': 'passed', 'start': {'mode': 'natural'}})
+        write(t / 'runs/b/chain-report.json', {'name': 'Blank cartridge through Garet recruitment', 'status': 'passed', 'segments': []})
+        index, _ = er.build(t / 'runs', tracker, [('natural-storm', 'vale'), ('Blank cartridge', 'vale'), ('x', 'nowhere')])
+        assert all(r['assignments'] == ['vale'] for r in index['records'])

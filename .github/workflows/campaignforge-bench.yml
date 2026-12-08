@@ -84,7 +84,7 @@ jobs:
           done
           t python3 $R/campaign_chain.py $R/chains/storm-garet-join.json --rom $ROM --elf $ELF --out $E/chain-storm-garet-join-resumed --library $E/library --resume
           python3 -c "import json;r=json.load(open('$E/chain-storm-garet-join-resumed/chain-report.json'));print('RESUMED',r['status'],r.get('resumed_from'),r.get('completed_segments'),r.get('error'))"
-          python3 $R/evidence_register.py evidence --out evidence
+          python3 $R/evidence_register.py evidence --out evidence --link natural-=vale --link 'Blank cartridge=vale'
           cat evidence/evidence-index.md
           find evidence -name '*.sav' -path '*/library/*' -printf 'LIBRARY %p\n'
       - name: Upload evidence
