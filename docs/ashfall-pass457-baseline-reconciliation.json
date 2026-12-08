@@ -100,7 +100,14 @@
       "original_status": "FAILED",
       "nodeid": "tools/qa/test_pass350_continuity.py::Pass350::test_sarah_evidence_orders",
       "current_status": "failed",
-      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpiw8p0159/test.c', '-o', '/tmp/tmpiw8p0159/test']' returned non-zero exit status 1."
+      "message": "subprocess.CalledProcessError: Command '['cc', '-std=c99', '-Wall', '-Werror', '/tmp/tmpiw8p0159/test.c', '-o', '/tmp/tmpiw8p0159/test']' returned non-zero exit status 1.",
+      "targeted_retests": [
+        {
+          "head": "5623dd65b523a68938cb256f57d1883848820f6b",
+          "status": "passed",
+          "scope": "Historical Kalay evidence harness now includes all Msg symbols and sizes mock flags to extracted enum count; existing assertions and loops retained."
+        }
+      ]
     },
     {
       "original_status": "FAILED",
@@ -621,8 +628,8 @@
     }
   ],
   "latest_known_counts": {
-    "passed": 54,
-    "failed": 44,
-    "scope": "Prior 98-case exact-node rerun plus three individually rerun failed cases; no new full suite result or waiver."
+    "passed": 55,
+    "failed": 43,
+    "scope": "Prior 98-case exact-node rerun plus four individually rerun failed cases; no new full suite result or waiver."
   }
 }
