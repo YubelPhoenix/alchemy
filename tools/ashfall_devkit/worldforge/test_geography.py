@@ -94,3 +94,24 @@ def test_quilting_copies_native_patches(angara):
     assert share < 0.25
     land = ~np.isin(g, (OCEAN, SHALLOWS))
     assert ((up != 0xc80) & land).sum() / land.sum() > 0.3      # the upper layer is used
+
+
+def test_repair_and_passes_make_one_walkable_continent(angara):
+    from geography import repair, link_passes, neutral_encounters, traversal, REGION_BITS, stack_kind, needed_kind
+    q = Quilter(angara)
+    g = synthesize(disk(64, 26), seed=1)
+    lo, up, cur = q.tile(g, seed=1)
+    seams0 = q.seams(cur)[1]
+    lo, up, cur, info = repair(angara, g, cur.copy())
+    assert q.seams(cur)[1] < seams0                             # visible seams fall
+    # The engine's collision kind matches the geography: rivers are water, ranges block, bridges walk.
+    kind, need = stack_kind(angara)[cur], needed_kind(g)
+    land = ~np.isin(g, (OCEAN, SHALLOWS))
+    assert (kind == need)[land].mean() > 0.97
+    lo, up, g2, cur, passes = link_passes(angara, g, cur)
+    tr = traversal(angara, g2, lo, up)
+    assert tr['cut_off_regions'] == 0 and tr['main_region_share'] > 0.97
+    assert tr['bridges_walkable'] > 0.6 and tr['mountains_blocking'] > 0.8
+    assert tr['landings_on_main'] > 0.9 * tr['landings']
+    lo = neutral_encounters(lo)
+    assert not (lo.astype(np.int64) & REGION_BITS).any()       # no encounter region inherited from Angara

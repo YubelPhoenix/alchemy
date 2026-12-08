@@ -118,3 +118,25 @@ Cumulative integration retains the full Varethia reserve, two-bank collision mod
 In an extended maritime checkout, run stock-reference tests with
 `ASHFALL_WORLDFORGE_REFERENCE=/path/to/stock python -m pytest -q test_geography.py test_worldforge.py`.
 The two-bank correction changes measured Angara class proportions; the mountain-share assertion currently fails and must be reconciled, not waived. Do not apply continental candidates to the game before review.
+
+
+## Continent: repair, passes and encounters (2026-12-08)
+
+`worldforge.py continent --dir D --index I --seed S` now runs, after native quilting:
+
+1. `repair` re-chooses native stacks where a join is worse than Angara's own 90th-percentile seam (0.1147),
+   where a cell's class was cut away (rivers, bridges, ranges), or where the engine's collision kind disagrees
+   with the geography (a river must be water, a range must block, a bridge or path must be walkable).
+2. `link_passes` routes every cut-off region (>= 64 samples at 4 px) to the main region and redraws the route
+   cells with stacks that open from entry side to exit side and share open samples with their neighbours.
+3. `neutral_encounters` clears lower-word bits 24-30 (World Map encounter region, terrain.c), the provisional
+   neutral value until Namaris encounter rules exist. Bit 31 (backdrop bank) is kept.
+
+The report keeps both stages (`quilted` and final `terrain`/`traversal`), all measured at the native 4 px
+collision. Namaris candidate 0, seed 0: visible seams 13.9% -> 8.5% (Angara 11.9%); main walkable share
+0.54 -> 0.993; cut-off regions 7 -> 0; bridges walkable 0.43 -> 0.83; landings on the main region 827/1509 ->
+1852/1934. Known gaps: non-native pairs rise 17% -> 31% (art seams win over exact Angara pairs), the upper layer
+covers 0.42 of land (Angara 0.58), and 27% of river samples are bank land.
+
+The reference is the stock table (`reference.py`): `--reference`, this checkout if still stock, or main
+exported read-only from Git. No ROM, emulator or games/ edit is involved; mGBA screenshots are GPT's step.
