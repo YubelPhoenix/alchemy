@@ -2056,6 +2056,13 @@
       "original": "Actually, I'm sorry, but\\nwe're already full, and I\\ndon't have room for you.{end_wait}",
       "revised": "All our beds are taken.\nI am sorry. There is\nno room left for you.{end_wait}",
       "reason": "Retain full inn response, emphasizing the scarcity of accommodation amid Colosso."
+    },
+    {
+      "id": "09757",
+      "context": "message",
+      "original": "I bet you are! Suhalla\\nis a small village...\\nOurs is the only shop!{page_break}We don't have anything\\ngreat, but feel free to\\nlook around.{end_wait}",
+      "revised": "Suhalla is a small village.\nThis is our only shop.\nWe have little left.{page_break}But look around.\nWe keep what we can\nfor those who pass.{end_wait}",
+      "reason": "Preserve the shop invitation and sole shop while emphasizing scarcity in Suhalla."
     }
   ],
   "additions": [
@@ -3089,7 +3096,8 @@
     {
       "id": "12891",
       "context": "MsgWeyardAjaReserveGuard",
-      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla."
+      "reason": "Earned independent reserve order counters Aja trade pressure; practical relief at Suhalla.",
+      "text": "I see the separate\norder. The spare supply\nis still here.{page_break}We kept it apart from\nthe main supply. One Vial\nis set aside for you.{end_wait}"
     },
     {
       "id": "12892",
@@ -3326,6 +3334,24 @@
       "context": "MsgWeyardSarahStrapLateReply",
       "text": "A strap from that cave?\nI will keep it in my notes.\nIt cannot name its owner.{end_wait}",
       "reason": "Newly reported strap at final meeting gets an honest alternative to the earlier caravan interviews."
+    },
+    {
+      "id": "12935",
+      "context": "MsgWeyardAjaReserveTakeChoice",
+      "text": "Take the Vial?\nNo leaves it for\nthe wounded soldiers.{end_now}",
+      "reason": "Permanent player-directed independent reserve disposition, distinct from the dressing quest."
+    },
+    {
+      "id": "12936",
+      "context": "MsgWeyardAjaReserveDonated",
+      "text": "Thank you. We will keep\nit here for the injured.\nYour share is settled.{end_wait}",
+      "reason": "Permanent player-directed independent reserve disposition, distinct from the dressing quest."
+    },
+    {
+      "id": "12937",
+      "context": "MsgWeyardAjaReserveDonatedRepeat",
+      "text": "Your Vial remains with\nthe wounded. We have\nnot forgotten your help.{end_wait}",
+      "reason": "Permanent player-directed independent reserve disposition, distinct from the dressing quest."
     }
   ],
   "item_slot_allocations": [

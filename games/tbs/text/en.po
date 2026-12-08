@@ -54006,13 +54006,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "09757"
-msgstr ""
-"I bet you are! Suhalla\n"
-"is a small village...\n"
-"Ours is the only shop!{page_break}"
-"We don't have anything\n"
-"great, but feel free to\n"
-"look around.{end_wait}"
+msgstr "Suhalla is a small village.\nThis is our only shop.\nWe have little left.{page_break}But look around.\nWe keep what we can\nfor those who pass.{end_wait}"
 
 msgctxt "message"
 msgid "09758"
@@ -70471,7 +70465,7 @@ msgstr "Then we will send word\nby our own messengers.\nGo with care.{end_wait}"
 
 msgctxt "MsgWeyardAjaReserveGuard"
 msgid "12891"
-msgstr "I see the separate\norder. The spare supply\nis still here.{page_break}We kept it apart from\nthe main supply. Take\nthis for your road.{end_wait}"
+msgstr "I see the separate\norder. The spare supply\nis still here.{page_break}We kept it apart from\nthe main supply. One Vial\nis set aside for you.{end_wait}"
 
 msgctxt "MsgWeyardAjaReserveFull"
 msgid "12892"
@@ -70644,3 +70638,15 @@ msgstr "I will ask the travelers\nwho came through Kalay.\nTracks alone tell lit
 msgctxt "MsgWeyardSarahStrapLateReply"
 msgid "12934"
 msgstr "A strap from that cave?\nI will keep it in my notes.\nIt cannot name its owner.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveTakeChoice"
+msgid "12935"
+msgstr "Take the Vial?\nNo leaves it for\nthe wounded soldiers.{end_now}"
+
+msgctxt "MsgWeyardAjaReserveDonated"
+msgid "12936"
+msgstr "Thank you. We will keep\nit here for the injured.\nYour share is settled.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveDonatedRepeat"
+msgid "12937"
+msgstr "Your Vial remains with\nthe wounded. We have\nnot forgotten your help.{end_wait}"

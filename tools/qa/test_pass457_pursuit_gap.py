@@ -15,7 +15,7 @@ static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;}
 static void Event_SetMessageId(int m){msg=m;}
 static void Event_ShowMessageAndWait(int a,int b){}
-static void FieldMessage_ShowAtActor(int a,int b){assert(a==ACTOR_IODEM&&msg==MsgWeyardAjaReserveChoice);}
+static void FieldMessage_ShowAtActor(int a,int b){assert((a==ACTOR_IODEM&&msg==MsgWeyardAjaReserveChoice)||(a==ACTOR_WEST_GUARD&&msg==MsgWeyardAjaReserveTakeChoice));}
 static int Event_AskYesNoWithActorAnimation(int a,int b){asks++;return answer;}
 static int PartyInventory_Add(int item){assert(item==ITEM_VIAL);attempts++;if(full)return -1;items++;return 0;}
 static void choice(void){'''+choice+'''}\n'''+relief+'''
@@ -24,6 +24,14 @@ choice();SuhallaGate_AjaReserveRelief();assert(!asks&&!items&&!attempts);
 f[FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED]=1;answer=1;choice();assert(asks==1&&!f[FLAG_WEYARD_AJA_INDEPENDENT_ORDERS]);SuhallaGate_AjaReserveRelief();assert(!attempts);
 answer=0;choice();assert(asks==2&&f[FLAG_WEYARD_AJA_INDEPENDENT_ORDERS]);full=1;SuhallaGate_AjaReserveRelief();assert(attempts==1&&!items&&!f[FLAG_WEYARD_AJA_RELIEF_CLAIMED]&&msg==MsgWeyardAjaReserveFull);
 full=0;SuhallaGate_AjaReserveRelief();assert(items==1&&f[FLAG_WEYARD_AJA_RELIEF_CLAIMED]&&msg==MsgWeyardAjaReserveVial);SuhallaGate_AjaReserveRelief();assert(attempts==2&&items==1);
+assert(!f[FLAG_WEYARD_AJA_RELIEF_DONATED]);
+// A deliberate donation neither consumes a party item nor grants a reward.
+f[FLAG_WEYARD_AJA_RELIEF_CLAIMED]=0;answer=1;full=1;SuhallaGate_AjaReserveRelief();
+assert(f[FLAG_WEYARD_AJA_RELIEF_DONATED]&&!f[FLAG_WEYARD_AJA_RELIEF_CLAIMED]);assert(items==1&&attempts==2&&msg==MsgWeyardAjaReserveDonated);
+answer=0;full=0;SuhallaGate_AjaReserveRelief();assert(items==1&&attempts==2&&msg==MsgWeyardAjaReserveDonatedRepeat);
+// Earlier saves with a claimed reserve never reopen a disposition choice.
+f[FLAG_WEYARD_AJA_RELIEF_DONATED]=0;f[FLAG_WEYARD_AJA_RELIEF_CLAIMED]=1;int oldasks=asks;SuhallaGate_AjaReserveRelief();assert(asks==oldasks&&attempts==2);
+
 return 0;}
 ''')
 

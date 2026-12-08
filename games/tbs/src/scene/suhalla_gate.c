@@ -698,13 +698,24 @@ static void SuhallaGate_DeliverDressings(void) {
 }
 
 // The independent reserve is not the supplies destroyed by Ash Jenna.
-// A full bag leaves the reserve available; no duplicate on return visits.
+// A full bag leaves the reserve available. A deliberate donation or claim
+// closes the choice permanently, independently of the dressing quest.
 static void SuhallaGate_AjaReserveRelief(void) {
   if (!GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS) ||
       GameFlag_Get(FLAG_WEYARD_AJA_RELIEF_CLAIMED)) return;
+  if (GameFlag_Get(FLAG_WEYARD_AJA_RELIEF_DONATED)) {
+    Event_SetMessageId(MsgWeyardAjaReserveDonatedRepeat);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+    return;
+  }
   Event_SetMessageId(MsgWeyardAjaReserveGuard);
   Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
-  if (PartyInventory_Add(ITEM_VIAL) == -1) {
+  Event_SetMessageId(MsgWeyardAjaReserveTakeChoice);
+  FieldMessage_ShowAtActor(ACTOR_WEST_GUARD, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    GameFlag_Set(FLAG_WEYARD_AJA_RELIEF_DONATED);
+    Event_SetMessageId(MsgWeyardAjaReserveDonated);
+  } else if (PartyInventory_Add(ITEM_VIAL) == -1) {
     Event_SetMessageId(MsgWeyardAjaReserveFull);
   } else {
     GameFlag_Set(FLAG_WEYARD_AJA_RELIEF_CLAIMED);

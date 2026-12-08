@@ -4,6 +4,6 @@
 12888	MsgWeyardAjaReserveChoice	Carry the reserve order\nto Suhalla Gate?{end_now}
 12889	MsgWeyardAjaReserveAccepted	Here. Show the order\nto the guard. Keep it\nout of the route books.{end_wait}
 12890	MsgWeyardAjaReserveDeclined	Then we will send word\nby our own messengers.\nGo with care.{end_wait}
-12891	MsgWeyardAjaReserveGuard	I see the separate\norder. The spare supply\nis still here.{page_break}We kept it apart from\nthe main supply. Take\nthis for your road.{end_wait}
+12891	MsgWeyardAjaReserveGuard	I see the separate\norder. The spare supply\nis still here.{page_break}We kept it apart from\nthe main supply. One Vial\nis set aside for you.{end_wait}
 12892	MsgWeyardAjaReserveFull	Your bags are full.\nI will keep your share\nhere until you return.{end_wait}
 12893	MsgWeyardAjaReserveVial	Here is a Vial.\nNo merchant will take\nthis from us today.{end_wait}

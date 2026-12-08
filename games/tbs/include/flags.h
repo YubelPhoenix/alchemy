@@ -3394,3 +3394,6 @@
 
 /* GPT: optional Ossuary record comparison and guardian reward. */
 #define FLAG_OSSUARY_VIGIL_CLAIMED 0xb84
+
+/* GPT: independent reserve deliberately left for the injured. */
+#define FLAG_WEYARD_AJA_RELIEF_DONATED 0xb85
