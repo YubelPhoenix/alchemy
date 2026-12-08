@@ -1,0 +1,73 @@
+name: Campaignforge — runner benchmark (mGBA 0.10.5)
+
+# Campaignforge milestone 1, step 1 (Claude): build the branch's release ROM, then run the Vale prologue
+# scenarios natively twice -- the current Qt/Xvfb runner and the headless libmgba backend -- and time both.
+# Natural starts only (fresh cartridge, ordinary key input); never main; never publishes a ROM or patch.
+on:
+  push:
+    branches: ['claude/campaignforge']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bench:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          submodules: false
+      - run: git submodule update --init --recursive -- alchemy-gcc
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git curl patch binutils-arm-none-eabi pkg-config libpng-dev libutf8proc-dev python3-pil xvfb libxtst6 libx11-6 libgl1 libegl1 libfuse2 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxcb-xinerama0 libxcb-randr0 libxcb-render-util0 libxcb-image0 cmake zlib1g-dev
+      - name: Fetch GNU sources with mirror fallback
+        # ftp.gnu.org alone has stalled whole runs. Fill in the two archives the
+        # bootstrap downloads, checked against the SHA-256 the build pins.
+        run: |
+          fetch() {  # path sha256 gnu-path
+            mkdir -p "$(dirname "$1")"
+            for m in https://ftp.gnu.org/gnu https://ftpmirror.gnu.org/gnu https://mirrors.kernel.org/gnu https://mirror.csclub.uwaterloo.ca/gnu; do
+              curl -fsSL --connect-timeout 20 --max-time 300 --retry 2 -o "$1.part" "$m/$3" &&
+                echo "$2  $1.part" | sha256sum -c - && mv "$1.part" "$1" && return 0
+            done
+            return 1
+          }
+          fetch alchemy-gcc/arm/sources/gcc-2.95.2.tar.gz "$(sed -n 's/^SHA256 := //p' alchemy-gcc/arm/Makefile)" gcc/gcc-2.95.2.tar.gz
+          fetch tools/out/toolchain/binutils-2.10.tar.gz "$(sed -n 's/^GAS_SHA256 := //p' Makefile)" binutils/binutils-2.10.tar.gz
+      - name: Build the release ROM
+        run: |
+          make bootstrap CARGO=false
+          make -j2 tbs-en CARGO=false
+          mkdir -p evidence && sha256sum out/tbs-en/tbs-en.gba out/tbs-en/tbs-en.elf | tee evidence/rom.sha256
+          echo "commit $GITHUB_SHA tree $(git rev-parse HEAD^{tree})" > evidence/source.txt
+      - name: Fetch mGBA 0.10.5 (Qt AppImage) and build the headless host (libmgba 0.10.5)
+        run: |
+          curl -fsSL -o mgba.appimage https://github.com/mgba-emu/mgba/releases/download/0.10.5/mGBA-0.10.5-appimage-x64.appimage
+          chmod +x mgba.appimage && ./mgba.appimage --appimage-extract >/dev/null
+          mkdir -p tools/ashfall_devkit/runner/headless/out
+          /usr/bin/time -f 'mgba_host build %e s' make -C tools/ashfall_devkit/runner/headless 2>&1 | tail -3
+      - name: Benchmark Vale prologue, current runner vs headless
+        run: |
+          set +e
+          python3 tools/ashfall_devkit/runner/campaignforge_bench.py --rom out/tbs-en/tbs-en.gba --elf out/tbs-en/tbs-en.elf \
+            --appimage squashfs-root --out evidence/bench \
+            natural-opening natural-storm-exit pass457-storm-west-waterfall-route
+          echo "bench exit $?" | tee -a evidence/bench-exit.txt
+          find evidence -name '*.sav' -delete
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: evidence-campaignforge-bench-${{ github.sha }}
+          path: |
+            evidence
+            !evidence/**/*.gba
+            !evidence/**/*.elf
+            !evidence/**/*.ss[0-9]
+          retention-days: 14
+          if-no-files-found: warn
