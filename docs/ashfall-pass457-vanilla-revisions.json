@@ -2000,6 +2000,13 @@
       "original": "You are wise, warrior.\\nThe wise man knows to\\navoid danger.{end_wait}",
       "revised": "You are wise, warrior.\nThere is no shame in\nturning back alive.{end_wait}",
       "reason": "Fresh vanilla Xian dialogue preserves praise for avoiding danger, with a more grounded tone."
+    },
+    {
+      "id": "10657",
+      "context": "MsgXianInteriorsThereAreMedicinalHerbsTheyHave",
+      "original": "There are medicinal\\nherbs.{page_break}They have special\\nscents.{end_wait}",
+      "revised": "Medicinal herbs.\nSome bundles have been\nset aside for the road.{end_wait}",
+      "reason": "Environmental clue to local preparation for travelers; does not assert delivery to Altin."
     }
   ],
   "additions": [
@@ -3391,6 +3398,27 @@
       "original": "Survey team: stop here.\\nThe stone figure ahead\\nmoves when approached.{page_break}Its guard is hard to break.\\nDo not stand and trade\\nblows without a plan.{page_break}Report any change to the\\nKalay town watch.{end_wait}",
       "revised": "Survey team: stop here.\nThe stone figure ahead\nmoves when approached.{page_break}Its guard is hard to break.\nWeaken its defenses\nbefore you strike.{page_break}Report any change to the\nKalay town watch.{end_wait}",
       "reason": "Actual Rift Golem row is weak to both defense-down effects; useful tactical clue without changing encounter balance."
+    },
+    {
+      "id": "11479",
+      "context": "MsgWeyardKalayMiaProtect",
+      "original": "If she comes back, please\\ndon't tell her where\\nwe are going.{end_wait}",
+      "revised": "If she asks about us,\nplease send her away.\nDon't give her our route.{page_break}If I need your help,\nI'll tell you what we\nspoke about today.{end_wait}",
+      "reason": "Mia establishes a private verification phrase instead of trusting a familiar face; no new identity revelation."
+    },
+    {
+      "id": "11508",
+      "context": "MsgWeyardSarahKalayOthers",
+      "original": "Thank you. If a family\\ncomes asking, tell them\\nI'm still looking, too.{end_wait}",
+      "revised": "If a family comes,\nhear them out, please.\nDo not promise a return.{page_break}I know what it is\nto wait for someone\nwho never comes home.{end_wait}",
+      "reason": "Sarah's empathy for waiting families is rooted in her existing search; no relationship or death is confirmed."
+    },
+    {
+      "id": "11601",
+      "context": "MsgWeyardKalayListMiaWarning",
+      "original": "A woman here mistook\\nsomeone else for me.\\nPlease be careful.{page_break}If anyone asks about\\nthe travelers, don't\\ntell them their routes.{end_wait}",
+      "revised": "A woman here mistook\nsomeone else for me.\nA face proves nothing.{page_break}Keep the travelers'\nroutes to yourself,\neven if I ask again.{end_wait}",
+      "reason": "Mia requests a concrete safeguard even against her own likeness."
     }
   ]
 }

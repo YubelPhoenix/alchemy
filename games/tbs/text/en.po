@@ -59907,11 +59907,7 @@ msgstr ""
 
 msgctxt "MsgXianInteriorsThereAreMedicinalHerbsTheyHave"
 msgid "10657"
-msgstr ""
-"There are medicinal\n"
-"herbs.{page_break}"
-"They have special\n"
-"scents.{end_wait}"
+msgstr "Medicinal herbs.\nSome bundles have been\nset aside for the road.{end_wait}"
 
 msgctxt "MsgXianInteriorsTheresAKimonoItLooksLike"
 msgid "10658"
@@ -64430,7 +64426,7 @@ msgstr "It happened in Altin,\ntoo. Someone is asking\nabout us in my name.{end_
 
 msgctxt "MsgWeyardKalayMiaProtect"
 msgid "11479"
-msgstr "If she comes back, please\ndon't tell her where\nwe are going.{end_wait}"
+msgstr "If she asks about us,\nplease send her away.\nDon't give her our route.{page_break}If I need your help,\nI'll tell you what we\nspoke about today.{end_wait}"
 
 msgctxt "MsgWeyardKalayWitnessPromise"
 msgid "11480"
@@ -64557,7 +64553,7 @@ msgstr "Keep your money. I'll\nwrite their names down\nand ask the next caravan.
 
 msgctxt "MsgWeyardSarahKalayOthers"
 msgid "11508"
-msgstr "Thank you. If a family\ncomes asking, tell them\nI'm still looking, too.{end_wait}"
+msgstr "If a family comes,\nhear them out, please.\nDo not promise a return.{page_break}I know what it is\nto wait for someone\nwho never comes home.{end_wait}"
 
 msgctxt "MsgWeyardKalayMerchantNoticeRepeat"
 msgid "11509"
@@ -65012,7 +65008,7 @@ msgstr "Nothing I could use.\nPlease, Isaac. Do not\ntell her I went back.{end_w
 
 msgctxt "MsgWeyardKalayListMiaWarning"
 msgid "11601"
-msgstr "A woman here mistook\nsomeone else for me.\nPlease be careful.{page_break}If anyone asks about\nthe travelers, don't\ntell them their routes.{end_wait}"
+msgstr "A woman here mistook\nsomeone else for me.\nA face proves nothing.{page_break}Keep the travelers'\nroutes to yourself,\neven if I ask again.{end_wait}"
 
 
 msgctxt "MsgWeyardKalayListMerchant"

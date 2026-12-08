@@ -1,0 +1,103 @@
+{
+  "name": "kalay-privacy-active",
+  "note": "Seeded diagnostic of witnessed impersonation and Sarah registry; not natural arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 0,
+    "xz": [
+      278,
+      338
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x9a7",
+      "0x9ba",
+      "0xa25",
+      "0x873",
+      "0xa1c",
+      "0x3"
+    ],
+    "clear": [
+      "0xa4a",
+      "0xa7f",
+      "0xa2f",
+      "0x8e5",
+      "0x8e6",
+      "0xb83",
+      "0xa2a",
+      "0xb82"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.1
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa2f": 1
+        },
+        "dialogue": "closed"
+      },
+      "max": 30,
+      "wait": 0.8,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "flags": {
+          "0xa2f": 1,
+          "0x3": 1
+        }
+      }
+    },
+    {
+      "shot": "after"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa2f",
+          "0x3"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0xa2f": 1,
+          "0x3": 1
+        }
+      }
+    }
+  ]
+}

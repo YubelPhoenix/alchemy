@@ -1052,7 +1052,9 @@ static void Kalay_TalkAboutForeignTraveler(void) {
 }
 
 static void Kalay_MiaReputationFollowup(void) {
-  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED) || !Actor_GetById(ACTOR_MIA)) return;
+  // A party member need not have a visible field actor to speak.
+  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA))) return;
   Event_SetMessageId(MsgWeyardKalayMiaShopCleared);
   Event_ShowMessageAndWait(ACTOR_MIA, 0);
   Event_SetMessageId(MsgWeyardKalayWitnessShopCleared);
@@ -1077,6 +1079,11 @@ static void Kalay_WitnessMiaDouble(void) {
   Event_Start();
   Event_SetMessageId(MsgKalayLamakanTrouble);
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  // Joined-party history is not proof that Mia is currently available.
+  if (!GameFlag_Get(FLAG_IN_PARTY(MIA))) {
+    Event_End();
+    return;
+  }
   Event_SetMessageId(MsgWeyardKegareKalayWitness);
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
   Event_SetMessageId(MsgWeyardKegareKalayMia);
@@ -1360,6 +1367,7 @@ static s32 Kalay_MerchantPrivacyAvailable(void) {
   return GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
          GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED) &&
          GameFlag_Get(FLAG_MIA_JOINED_PARTY) &&
+         GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
          !GameFlag_Get(FLAG_WEYARD_KALAY_LIST_PRIVACY);
 }
 
