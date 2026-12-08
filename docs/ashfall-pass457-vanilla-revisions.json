@@ -1986,6 +1986,13 @@
       "original": "Eat, warrior. I will add\\nmany hot peppers and\\nsavory spices.{end_wait}",
       "revised": "The road is unsafe.\nFeed him while he is here.\nHe may not eat tomorrow.{end_wait}",
       "reason": "Fresh vanilla Xian cook Mind Read: retain the impulse to feed travelers while grounding it in the unsafe roads."
+    },
+    {
+      "id": "06048",
+      "context": "message",
+      "original": "Young master... Was that{pause_20_skippable}\\nyour voice I heard\\nin my mind just now?{end_now}",
+      "revised": "Was that your voice\ninside my thoughts?\nAnswer me, young master.{end_now}",
+      "reason": "Fresh vanilla Nyunpa question retains choice and responds to intrusion of Mind Read."
     }
   ],
   "additions": [
@@ -3283,6 +3290,48 @@
       "original": "A list does not feed\\na hungry family. I will\\nfile a copy here.{page_break}Keep yours for the docks.\\nThey need to see what\\nwas held back from Altin.{end_wait}",
       "revised": "A list does not feed\na hungry family. I will\nfile a copy here.{page_break}I cannot tell you who\nchanged the route from\nthis docket alone.{page_break}Keep yours for the docks.\nThey need to see what\nwas held back from Altin.{end_wait}",
       "reason": "The clerk states the evidentiary limit before existing independent optional account."
+    },
+    {
+      "id": "12082",
+      "context": "MsgWeyardCampaignHeartThreat",
+      "original": "I won't let you stand\\nin my way again.{end_wait}",
+      "revised": "Every time I see that\nface, I remember what\nwas taken from me.{end_wait}",
+      "reason": "Heart associates Isaac’s resemblance with her own injury, without naming Matthew or alleging Isaac injured her."
+    },
+    {
+      "id": "12083",
+      "context": "MsgWeyardCampaignMysteryRestraint",
+      "original": "You will do nothing to him\\nwithout my permission.{end_wait}",
+      "revised": "You are not here to\nsettle old grievances.\nHe is of use to me.{page_break}Do not forget why\nI let you live.{end_wait}",
+      "reason": "Coercive command and utility, without revealing betrayal or the commander’s identity."
+    },
+    {
+      "id": "12084",
+      "context": "MsgWeyardCampaignMysteryInquiry",
+      "original": "You have a curious gift.\\nTell me, what can you do\\nwith your Psynergy?{end_wait}",
+      "revised": "Tell me, Isaac.\nWhat are the limits\nof your Psynergy?{end_wait}",
+      "reason": "Uses the name Isaac supplied in the protected prior exchange; question does not assert knowledge."
+    },
+    {
+      "id": "12085",
+      "context": "MsgWeyardCampaignIsaacRefusal",
+      "original": "I don't know either of\\nyou. Why should I tell\\nyou anything?{end_wait}",
+      "revised": "You threaten me, then\nask about my Psynergy?\nI owe you no answer.{end_wait}",
+      "reason": "Isaac refuses to disclose his capabilities after Heart’s threat."
+    },
+    {
+      "id": "12086",
+      "context": "MsgWeyardCampaignMysteryDeparture",
+      "original": "Very well. We will learn\\nin our own time.{end_wait}",
+      "revised": "Very well. I will see\nwhat you can do when\nyou have no choice.{end_wait}",
+      "reason": "Foreshadows interest in Isaac under pressure, without naming future events or destination."
+    },
+    {
+      "id": "12088",
+      "context": "MsgWeyardCampaignHydrosMia",
+      "original": "The woman with her gave\\nme a terrible feeling.\\nShe looked afraid.{end_wait}",
+      "revised": "She obeyed at once.\nI wonder what would\nhappen if she refused.{end_wait}",
+      "reason": "Mia infers coercion from the actual command, not hidden motives."
     }
   ]
 }

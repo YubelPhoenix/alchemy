@@ -362,12 +362,14 @@ static void Altin_MeetEarlyPair(void) {
   Portrait_CloseWindow(1);
   GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_ALTIN, ACTOR_WEYARD_HEART_ALTIN, 0);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_ALTIN, ACTOR_WEYARD_MYSTERY_ALTIN, 0);
   Event_SetMessageId(MsgWeyardCampaignMysteryRestraint);
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
   Actor_SetAnimationAndWait(ACTOR_WEYARD_HEART_ALTIN, ANIM_NOD);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_ALTIN, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_ALTIN, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardCampaignMysteryInquiry);
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
   Portrait_CloseWindow(0);

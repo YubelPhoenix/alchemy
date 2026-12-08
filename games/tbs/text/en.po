@@ -30690,10 +30690,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "06048"
-msgstr ""
-"Young master... Was that{pause_20_skippable}\n"
-"your voice I heard\n"
-"in my mind just now?{end_now}"
+msgstr "Was that your voice\ninside my thoughts?\nAnswer me, young master.{end_now}"
 
 msgctxt "message"
 msgid "06049"
@@ -67189,23 +67186,23 @@ msgstr "I will ask the drivers\nwhat they saw, not who\nfirst raised the alarm.{
 
 msgctxt "MsgWeyardCampaignHeartThreat"
 msgid "12082"
-msgstr "I won't let you stand\nin my way again.{end_wait}"
+msgstr "Every time I see that\nface, I remember what\nwas taken from me.{end_wait}"
 
 msgctxt "MsgWeyardCampaignMysteryRestraint"
 msgid "12083"
-msgstr "You will do nothing to him\nwithout my permission.{end_wait}"
+msgstr "You are not here to\nsettle old grievances.\nHe is of use to me.{page_break}Do not forget why\nI let you live.{end_wait}"
 
 msgctxt "MsgWeyardCampaignMysteryInquiry"
 msgid "12084"
-msgstr "You have a curious gift.\nTell me, what can you do\nwith your Psynergy?{end_wait}"
+msgstr "Tell me, Isaac.\nWhat are the limits\nof your Psynergy?{end_wait}"
 
 msgctxt "MsgWeyardCampaignIsaacRefusal"
 msgid "12085"
-msgstr "I don't know either of\nyou. Why should I tell\nyou anything?{end_wait}"
+msgstr "You threaten me, then\nask about my Psynergy?\nI owe you no answer.{end_wait}"
 
 msgctxt "MsgWeyardCampaignMysteryDeparture"
 msgid "12086"
-msgstr "Very well. We will learn\nin our own time.{end_wait}"
+msgstr "Very well. I will see\nwhat you can do when\nyou have no choice.{end_wait}"
 
 msgctxt "MsgWeyardCampaignHydrosIvan"
 msgid "12087"
@@ -67213,7 +67210,7 @@ msgstr "Those two strangers...\nThey wanted to know what\nIsaac could do.{end_wa
 
 msgctxt "MsgWeyardCampaignHydrosMia"
 msgid "12088"
-msgstr "The woman with her gave\nme a terrible feeling.\nShe looked afraid.{end_wait}"
+msgstr "She obeyed at once.\nI wonder what would\nhappen if she refused.{end_wait}"
 
 msgctxt "MsgWeyardCampaignHydrosGaret"
 msgid "12089"

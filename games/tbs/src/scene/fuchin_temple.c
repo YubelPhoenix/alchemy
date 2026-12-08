@@ -372,12 +372,14 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   Portrait_CloseWindow(1);
   GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_EARLY, ACTOR_WEYARD_HEART_EARLY, 0);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_EARLY, ACTOR_WEYARD_MYSTERY_EARLY, 0);
   Event_SetMessageId(MsgWeyardCampaignMysteryRestraint);
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
   Actor_SetAnimationAndWait(ACTOR_WEYARD_HEART_EARLY, ANIM_NOD);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_EARLY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_EARLY, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardCampaignMysteryInquiry);
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);

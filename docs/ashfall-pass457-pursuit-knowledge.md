@@ -38,3 +38,6 @@ Ash Jenna knowingly exploits Isaac’s uncertainty; the optional upper passage y
 
 ### Relief consequences and Lamakan replies
 The relief docket permits Isaac to infer a planned ambush and ask why relief took the unguarded tunnel. Kalay's representative explicitly cannot identify the culprit from that docket alone. The recovered miner can dispatch a crew after the earned victory; no claim that cargo has already arrived. Ash Jenna's different search-choice replies are manipulation, not testimony to Jenna's location. Existing gates and knowledge flags are unchanged.
+
+### Early pair command encounter
+The Fuchin contact and the Altin fallback share the earned introduction flag and the same expanded inquiry. Heart recalls what was taken from her upon seeing Isaac's face, without naming Matthew or claiming Isaac harmed her. ??? threatens Heart's continued usefulness and asks Isaac about his Psynergy; Isaac refuses. Mia later observes Heart's obedience; this does not establish hidden betrayal, destination or identity. No new knowledge flag, mandatory gate or change to the existing report choice.
