@@ -149,3 +149,8 @@ Namaris candidate 0 seed 0 reaches seams 7.8%, shoreline match 0.954, main walka
 regions; seeds 1-4: seams 7.4-7.7%, 0 cut-off regions. Landings fall to ~1,200 (the shore cells now carry real
 water samples) with 95% on the main region. Still open: upper layer 0.44 of land (Angara 0.58), non-native pairs
 30%, some straight river runs and a blocky outer shelf in sheltered bays.
+
+`detail` (run after repair) raises each class's upper-layer use to Angara's rate for that class where it costs
+no visible seam: Namaris s0 grass 0.34 -> 0.43 (Angara 0.48), forest 0.63 -> 0.68 (0.69); land overall 0.44 ->
+0.48. The remaining gap to Angara's 0.58 is the class mix (large beaches, which carry almost no upper art in
+Angara either), not missing detail.

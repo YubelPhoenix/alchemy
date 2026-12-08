@@ -916,3 +916,64 @@ def shelf(A, cls, cur, land4, frozen=None, seed=0, width=2.5, wobble=1.2, rounds
             break
     fit = float((stack_light8(A)[cur[todo]] == blocks[todo]).mean()) if todo.any() else 1.0
     return A.lo[cur], A.up[cur], cur, todo, dict(cells=int(todo.sum()), changed=int(changed), shelf_match=round(fit, 4))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+def _join_cost(A, cur, z, x, cand, native_weight=0.03):
+    E = A.edge
+    h, w = cur.shape
+    cost = np.zeros(len(cand), np.float32)
+    for s, (dz, dx) in zip((N_, E_, S_, W_), ((-1, 0), (0, 1), (1, 0), (0, -1))):
+        nz, nx = z + dz, x + dx
+        if not (0 <= nz < h and 0 <= nx < w):
+            continue
+        nb = np.full(len(cand), cur[nz, nx])
+        if s == E_:
+            cost += _pair_err(E, cand, nb, True) + native_weight * ~A.h[cand, cur[nz, nx]]
+        elif s == W_:
+            cost += _pair_err(E, nb, cand, True) + native_weight * ~A.h[cur[nz, nx], cand]
+        elif s == S_:
+            cost += _pair_err(E, cand, nb, False) + native_weight * ~A.v[cand, cur[nz, nx]]
+        else:
+            cost += _pair_err(E, nb, cand, False) + native_weight * ~A.v[cur[nz, nx], cand]
+    return cost
+
+
+def detail(A, cls, cur, frozen=None, classes=(GRASS, FOREST, PATH), slack=0.03, pool=400, seed=0):
+    """Bring each class's upper-layer use (tufts, trees, rocks drawn over the ground) up to Angara's own rate for
+    that class: cells without upper art take the best-joining native stack of their class that has it, when its
+    joins cost at most `slack` more than the current stack's. Returns (lo, up, cur, report)."""
+    from native import EMPTY_UP
+    rng = np.random.default_rng(seed + 31)
+    sc = stack_class(A)
+    kind = stack_kind(A)
+    has_up = A.up != EMPTY_UP
+    m = A.authentic & (A.ix >= 0)
+    report = {}
+    for c in classes:
+        cells_c = (cls == c) & (np.ones_like(cls, bool) if frozen is None else ~frozen)
+        if not cells_c.any() or not (m & (A.cls == c)).any():
+            continue
+        rate = float(has_up[A.ix[m & (A.cls == c)]].mean())
+        cand = np.where((sc == c) & A.used & has_up & (kind == NEEDS.get(c, WALK_KIND)))[0]
+        cand = cand[np.argsort(-A.count[c, cand])[:pool]]
+        if not len(cand):
+            continue
+        need = int(rate * (cls == c).sum()) - int(has_up[cur[cls == c]].sum())
+        before = float(has_up[cur[cls == c]].mean())
+        zs, xs = np.where(cells_c & ~has_up[cur])
+        order = rng.permutation(len(zs))
+        done = 0
+        for i in order:
+            if done >= need:
+                break
+            z, x = zs[i], xs[i]
+            now = _join_cost(A, cur, z, x, np.array([cur[z, x]]))[0]
+            cost = _join_cost(A, cur, z, x, cand)
+            j = int(np.argmin(cost))
+            if cost[j] <= now + slack:
+                cur[z, x] = cand[j]
+                done += 1
+        report[CLASSES[c]] = dict(angara=round(rate, 3), before=round(before, 3),
+                                  after=round(float(has_up[cur[cls == c]].mean()), 3))
+    return A.lo[cur], A.up[cur], cur, report

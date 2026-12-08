@@ -109,6 +109,11 @@ def test_repair_and_passes_make_one_walkable_continent(angara):
     _, _, cur, fz, _ = shelf(angara, g, cur, land4, frozen=frozen, seed=1)
     lo, up, cur, info = repair(angara, g, cur, frozen=frozen | fz)
     assert q.seams(cur)[1] < seams0                             # visible seams fall
+    from geography import detail
+    s1 = q.seams(cur)[1]
+    lo, up, cur, rep = detail(angara, g, cur, frozen=frozen | fz, seed=1)
+    assert rep['grass']['after'] >= rep['grass']['before']      # more upper-layer art on open ground
+    assert q.seams(cur)[1] <= s1 + 0.01                         # without new seams
     # The engine's collision kind matches the geography: rivers are water, ranges block, bridges walk.
     kind, need = stack_kind(angara)[cur], needed_kind(g)
     land = ~np.isin(g, (OCEAN, SHALLOWS))

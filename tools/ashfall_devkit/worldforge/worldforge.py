@@ -106,7 +106,7 @@ def cmd_continent(a, cls, info):
     """Believable continental terrain on a placed candidate: Angara-measured geography, native patch quilting."""
     from coast import render_words, NativeModel
     from native import Angara
-    from geography import synthesize, Quilter, validate, repair, link_passes, neutral_encounters, traversal, coast, shelf
+    from geography import synthesize, Quilter, validate, repair, link_passes, neutral_encounters, traversal, coast, shelf, detail
     from check import geography
     src = json.loads((a.dir / 'manifest.json').read_text())
     if src['canon_sha256'] != hashlib.sha256(cls.tobytes()).hexdigest():
@@ -136,7 +136,8 @@ def cmd_continent(a, cls, info):
     _, _, cur, frozen, cinfo = coast(A, g, cur.copy(), land4)
     _, _, cur, fz, sinfo = shelf(A, g, cur, land4, frozen=frozen, seed=a.seed)
     lo, up, cur, rinfo = repair(A, g, cur, frozen=frozen | fz)
-    rinfo.update(coast=cinfo, shelf=sinfo)
+    lo, up, cur, dinfo = detail(A, g, cur, frozen=frozen | fz, seed=a.seed)   # upper-layer art to Angara's rate
+    rinfo.update(coast=cinfo, shelf=sinfo, detail=dinfo)
     lo, up, g, cur, linfo = link_passes(A, g, cur)
     lo = neutral_encounters(lo)
     render_words(t, lo, up, scale=2).save(f'{stem}.png')
