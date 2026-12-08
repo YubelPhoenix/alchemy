@@ -3,6 +3,7 @@
 #if ASHFALL_NAVAL_EASTERN
 #include "field_internal.h"
 #include "sprite_ids.h"
+#include "event_layer.h"
 #include "scene_exits.h"
 #include "naval_sailing_mask.inc"
 /* Shared by steering and native Continue; coordinates are signed Q16. */

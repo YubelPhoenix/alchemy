@@ -6,6 +6,7 @@
 #include "ashfall_naval_pilot.h"
 #if ASHFALL_NAVAL_PILOT
 #include "sprite_ids.h"
+#include "event_layer.h"
 #include "scene_exits.h"
 #endif
 

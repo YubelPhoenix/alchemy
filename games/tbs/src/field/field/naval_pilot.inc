@@ -191,7 +191,10 @@ static s32 NavalPilot_Transit(struct Actor *actor, s32 boarding) {
   actor->facing = (u16)(NAVAL_PILOT_DOCK_HEADING + (boarding ? 0 : 0x8000));
   actor->motionFlags = 0;
   Actor_SetPositionAndResetMotion(actor, x, height * Q16_ONE / 2, z);
-  Actor_SelectAnimation(actor, 2);
+  /* Native Isaac spring/leap poses, not a walk cycle across the water.
+   * Keep the existing 24-pixel lane and all ownership/collision gates. */
+  Actor_SelectAnimation(actor, (distance <= 4 || distance >= 20)
+                                 ? ANIM_LEADER_SPRING : ANIM_LEADER_LEAP);
   if (distance == (boarding ? 24 : 0)) {
     if (boarding && !NavalPilot_ReplaceSprite(actor, SPRITE_SHIP)) {
       x = NAVAL_PILOT_LAND_X * Q16_ONE;

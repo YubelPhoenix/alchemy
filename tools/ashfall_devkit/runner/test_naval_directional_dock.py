@@ -23,14 +23,16 @@ typedef int32_t s32; typedef uint16_t u16;
 #define ACTOR_FOLLOWS_TERRAIN 1
 #define ACTOR_FALLS 2
 #define SPRITE_SHIP 161
+#define ANIM_LEADER_SPRING 6
+#define ANIM_LEADER_LEAP 7
 struct Actor { struct {s32 fixed;} x,z; s32 y; u16 facing; s32 motionFlags; };
 struct {int movementMode;} gSaveBlock;
-static int fail, released;
+static int fail, released, pose;
 static struct Actor hull;
 static struct Actor *NavalPilot_ParkedHull(void){return &hull;}
 static void Actor_Release(struct Actor *a){assert(a==&hull);released++;}
 static int NavalPilot_ReplaceSprite(struct Actor *a,int id){assert(id==161);return !fail;}
-static void Actor_SelectAnimation(struct Actor *a,int anim){}
+static void Actor_SelectAnimation(struct Actor *a,int anim){pose=anim;}
 static void Actor_SetPositionAndResetMotion(struct Actor *a,s32 x,s32 y,s32 z){a->x.fixed=x;a->z.fixed=z;a->y=y;}
 '''
         main=r'''
@@ -45,6 +47,7 @@ int main(void){
   assert(a.facing==NAVAL_PILOT_DOCK_HEADING);
   assert(a.y==(i<12?i:24-i)*Q16_ONE/2);
   assert(gSaveBlock.movementMode==(i==24?3:4));
+  assert(pose==(i==24?1:(i<=4 || i>=20?6:7)));
  }
  assert(released==1);gSaveBlock.movementMode=5;
  for(i=23;i>=0;i--){
@@ -53,11 +56,12 @@ int main(void){
   assert(a.z.fixed==(NAVAL_PILOT_LAND_Z+NAVAL_PILOT_DZ/24*i)*Q16_ONE);
   assert(a.facing==(u16)(NAVAL_PILOT_DOCK_HEADING+0x8000));
   assert(gSaveBlock.movementMode==(i?5:0));
+  assert(pose==(i==0?1:(i<=4 || i>=20?6:7)));
  }
  fail=1;gSaveBlock.movementMode=4;
  for(i=0;i<24;i++)NavalPilot_Transit(&a,1);
  assert(a.x.fixed==NAVAL_PILOT_LAND_X*Q16_ONE && a.z.fixed==NAVAL_PILOT_LAND_Z*Q16_ONE);
- assert(a.y==0 && gSaveBlock.movementMode==0 && released==1);
+ assert(a.y==0 && gSaveBlock.movementMode==0 && released==1 && pose==1);
  return 0;
 }
 '''
