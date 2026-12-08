@@ -1,0 +1,49 @@
+{
+  "prior_records": 1115,
+  "summary": {
+    "total": 1118,
+    "included_report_bytes": 864,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 814,
+      "failed": 277,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately."
+  },
+  "new_records": [
+    {
+      "index": 1116,
+      "sha256": "26b6c4239931dea2071cb3900e7503be433bf8abc4790cecd4a0c15bb1ffcdf1",
+      "scenario": "Pass459 Harmel explicit acceptance and Atropos battle entry",
+      "historical_status": "passed",
+      "rom_sha256": "97308c6e3f0ae7913fecde23d5457fd890d28063ad16ad1822c4245f42de87cb",
+      "elf_sha256": "cd3cccfd3e2b48099850da09b10708f77fbaa333f975a2112ca08b4144c59499",
+      "path": "pass459-evidence/harmel/accept/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1117,
+      "sha256": "ad0666298e42e1b9192234455d09dcc185ed8ef257fe965d38a23b7c81d02fb8",
+      "scenario": "Pass459 Harmel chapel approach decline, repaired aisles and native Continue",
+      "historical_status": "passed",
+      "rom_sha256": "97308c6e3f0ae7913fecde23d5457fd890d28063ad16ad1822c4245f42de87cb",
+      "elf_sha256": "cd3cccfd3e2b48099850da09b10708f77fbaa333f975a2112ca08b4144c59499",
+      "path": "pass459-evidence/harmel/decline/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1118,
+      "sha256": "1050988c835c0f7eb692c662b02772f01886b0708590a1d60e88246961122748",
+      "scenario": "Pass459 Harmel continuous refusal, native Continue, retry and actual battle",
+      "historical_status": "passed",
+      "rom_sha256": "97308c6e3f0ae7913fecde23d5457fd890d28063ad16ad1822c4245f42de87cb",
+      "elf_sha256": "cd3cccfd3e2b48099850da09b10708f77fbaa333f975a2112ca08b4144c59499",
+      "path": "pass459-evidence/harmel/retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    }
+  ]
+}

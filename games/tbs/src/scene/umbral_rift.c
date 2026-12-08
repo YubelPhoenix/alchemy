@@ -336,6 +336,14 @@ static void UmbralRift_ChallengeAtropos(void) {
       gFieldWork->mode != ACTOR_SYSTEM_MAP)
     return;
   Event_Start();
+  // Approaching the altar is optional. Ask before the approved dialogue
+  // begins, so declining neither changes character knowledge nor starts a fight.
+  Event_SetMessageId(MsgRiftAtroposApproachChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_End();
+    return;
+  }
   UmbralRift_AtroposSay(MsgDarkAtroposIntro001, ACTOR_PARTY_LEADER);
   UmbralRift_AtroposSay(MsgDarkAtroposIntro002, ACTOR_HARMEL_ATROPOS);
   UmbralRift_AtroposSay(MsgDarkAtroposIntro003, ACTOR_GARET);

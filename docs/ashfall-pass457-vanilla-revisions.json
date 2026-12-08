@@ -2210,6 +2210,20 @@
       "original": "Land ho!{end_wait}",
       "revised": "Land ho!\nWe made it to Tolbi.{end_wait}",
       "reason": "Give the dangerous Karagol crossing a moment of relief at landfall; preserve the captain’s land sighting."
+    },
+    {
+      "id": "08405",
+      "context": "MsgColossoWarriorsEnterFinalsWithoutAny",
+      "original": "Warriors enter the finals\\nwithout any of their\\nown equipment.{end_wait}",
+      "revised": "No warrior may bring\npersonal equipment into\nthe finals.{end_wait}",
+      "reason": "Make the equipment restriction explicit before Colosso; no rule change."
+    },
+    {
+      "id": "08374",
+      "context": "MsgColossoYourGoalInStageSimple",
+      "original": "Your goal in this stage\\nis simple: find the\\nshortest path.{end_wait}",
+      "revised": "Every moment counts.\nFind the shortest path\nthrough this stage.{end_wait}",
+      "reason": "Reinforce timed-race pacing and the existing shortest-path hint."
     }
   ],
   "additions": [
@@ -3655,6 +3669,12 @@
       "context": "MsgWeyardAjaWageAudience",
       "text": "The merchant signed\nthis account of unpaid\nwages at the docks.{page_break}Her deed left the men\nwithout their pay.{end_wait}",
       "reason": "Voluntary Tolbi wage statement and earned Iodem response; no new cargo allegation."
+    },
+    {
+      "id": "12965",
+      "context": "MsgRiftAtroposApproachChoice",
+      "text": "Approach the figure\nat the altar?{end_now}",
+      "reason": "Optional encounter confirmation before original introduction; no change to character knowledge or established dialogue."
     }
   ],
   "item_slot_allocations": [
