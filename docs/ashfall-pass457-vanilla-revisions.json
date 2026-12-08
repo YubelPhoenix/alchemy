@@ -2077,6 +2077,13 @@
       "original": "It is not true?\\nBut why would Feizhi lie?{end_wait}",
       "revised": "Then the story is false?\nWhy would Feizhi lie\nabout a town in danger?{end_wait}",
       "reason": "Preserve the negative answer to the Xian resident’s question about Feizhi while emphasizing the stakes for Altin."
+    },
+    {
+      "id": "09874",
+      "context": "message",
+      "original": "It'd be great if we\\ncould carry that block and\\ndrop it to the ground.{page_break}Can our Psynergy help\\nus at all?{end_wait}",
+      "revised": "If we could move that\nblock and drop it below...{page_break}Can our Psynergy\nclear the way for us?{end_wait}",
+      "reason": "Preserve the Babi Lighthouse movable block and drop hint while emphasizing the party clearing its route."
     }
   ],
   "additions": [
@@ -3366,6 +3373,12 @@
       "context": "MsgWeyardAjaReserveDonatedRepeat",
       "text": "Your Vial remains with\nthe wounded. We have\nnot forgotten your help.{end_wait}",
       "reason": "Permanent player-directed independent reserve disposition, distinct from the dressing quest."
+    },
+    {
+      "id": "12938",
+      "context": "MsgWeyardAshWarningCaveReport",
+      "text": "A girl in Lamakan sent\nus searching a cave.\nWe found no one there.{end_wait}",
+      "reason": "Firsthand completed Lamakan search independently enables existing worker warning; no claim of Tolbi encounter."
     }
   ],
   "item_slot_allocations": [

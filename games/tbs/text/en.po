@@ -54735,12 +54735,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "09874"
-msgstr ""
-"It'd be great if we\n"
-"could carry that block and\n"
-"drop it to the ground.{page_break}"
-"Can our Psynergy help\n"
-"us at all?{end_wait}"
+msgstr "If we could move that\nblock and drop it below...{page_break}Can our Psynergy\nclear the way for us?{end_wait}"
 
 msgctxt "MsgBabiSeemsLocked"
 msgid "09875"
@@ -70646,3 +70641,7 @@ msgstr "Thank you. We will keep\nit here for the injured.\nYour share is settled
 msgctxt "MsgWeyardAjaReserveDonatedRepeat"
 msgid "12937"
 msgstr "Your Vial remains with\nthe wounded. We have\nnot forgotten your help.{end_wait}"
+
+msgctxt "MsgWeyardAshWarningCaveReport"
+msgid "12938"
+msgstr "A girl in Lamakan sent\nus searching a cave.\nWe found no one there.{end_wait}"

@@ -461,6 +461,39 @@ static void SuhallaGate_GuardsBlockPassage(void) {
   Event_End();
 }
 
+// A completed Lamakan detour is independent firsthand evidence. A strap
+// by itself, or a merely accepted search, is not a report of deception.
+static void SuhallaGate_OfferAshWarning(s32 firstBriefing) {
+  s32 tolbi = GameFlag_Get(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD);
+  s32 cave = GameFlag_Get(FLAG_DARK_FINALE_DONE) &&
+      GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
+      GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
+  if (!tolbi && !cave) return;
+  if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+    if (firstBriefing) return;
+    Event_SetMessageId(MsgWeyardAshWarningReturned);
+  } else if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_ACCEPTED)) {
+    if (firstBriefing) return;
+    Event_SetMessageId(MsgWeyardAshWarningReminder);
+  } else {
+    Event_SetMessageId(tolbi ? MsgWeyardAshWarningIsaac :
+        MsgWeyardAshWarningCaveReport);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAshWarningRequest);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+    Event_SetMessageId(MsgWeyardAshWarningChoice);
+    FieldMessage_ShowAtActor(ACTOR_WEST_GUARD, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_ASH_WARNING_ACCEPTED);
+      Event_SetMessageId(MsgWeyardAshWarningAccepted);
+    } else {
+      Event_SetMessageId(MsgWeyardAshWarningDeclined);
+    }
+  }
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+}
+
 /// In Suhalla Gate (SceneId_SuhallaGateCheckpoint) after Babi's audience, on
 /// reaching the passage (metatile behavior 10), once: Iodem steps out of the
 /// party and demands to know what happened. "What is the meaning of this!?" The
@@ -624,6 +657,7 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   }
   GameFlag_Set(FLAG_SUHALLA_GATE_ATTACK_SEEN);
+  SuhallaGate_OfferAshWarning(1);
   // After the report, Ash Jenna waits off the passage for optional talk.
   Actor_SetPosition(ACTOR_ASH_JENNA, PIXELS(184), PIXELS(388));
   Actor_ConfigureSpriteColor(ACTOR_ASH_JENNA, SPRITE_COLOR_NORMAL);
@@ -740,27 +774,7 @@ static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
         MsgWeyardGondowanGateNorth : MsgWeyardGondowanGateSouth);
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
-  if (GameFlag_Get(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD)) {
-    if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
-      Event_SetMessageId(MsgWeyardAshWarningReturned);
-    } else if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_ACCEPTED)) {
-      Event_SetMessageId(MsgWeyardAshWarningReminder);
-    } else {
-      Event_SetMessageId(MsgWeyardAshWarningIsaac);
-      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-      Event_SetMessageId(MsgWeyardAshWarningRequest);
-      Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
-      Event_SetMessageId(MsgWeyardAshWarningChoice);
-      FieldMessage_ShowAtActor(ACTOR_WEST_GUARD, 0);
-      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
-        GameFlag_Set(FLAG_WEYARD_ASH_WARNING_ACCEPTED);
-        Event_SetMessageId(MsgWeyardAshWarningAccepted);
-      } else {
-        Event_SetMessageId(MsgWeyardAshWarningDeclined);
-      }
-    }
-    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
-  }
+  SuhallaGate_OfferAshWarning(0);
   SuhallaGate_AjaReserveRelief();
   SuhallaGate_DispatchRelief();
   SuhallaGate_RequestDressings();
