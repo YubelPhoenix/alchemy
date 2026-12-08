@@ -1,0 +1,397 @@
+{
+  "name": "Pass459 Ossuary earned register to guardian and crypt rewards (byte-exact Continue)",
+  "note": "Diagnostic-origin prior actual register save, no state changes between segments. Ordinary input, not full natural campaign access.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_OssuaryVault",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xad0": 1,
+          "0xad1": 1,
+          "0xad6": 1,
+          "0xb06": 1,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb84": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0x8c",
+        "0x0e"
+      ]
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        120,
+        200
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        320,
+        200
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        320,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.16,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 32768
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "challenge"
+    },
+    {
+      "until": {
+        "scene": 510,
+        "entrance": 405,
+        "flags": {
+          "0xad7": 1,
+          "0xad8": 0,
+          "0xad9": 0
+        },
+        "sequence_result": 0
+      },
+      "press": "A",
+      "hold": 0.2,
+      "wait": 0.6,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "wait": 4
+    },
+    {
+      "battle_checkpoint": "ossuary-escort-battle"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 240,
+        "settle": 5
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad7": 0,
+          "0xad8": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "expect": {
+        "sequence_result": 3
+      }
+    },
+    {
+      "free": {
+        "max": 10,
+        "reject_menu": true
+      }
+    },
+    {
+      "shot": "victory-field"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad7": 0,
+          "0xad8": 1,
+          "0xad9": 0
+        },
+        "item_delta": {
+          "0x8c": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": {
+        "max": 20,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad8": 1,
+          "0xad9": 1
+        },
+        "item_delta": {
+          "0x8c": 1
+        }
+      }
+    },
+    {
+      "shot": "armlet-earned"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": {
+        "max": 10,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xad8": 1,
+          "0xad9": 1
+        },
+        "item_delta": {
+          "0x8c": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xad7",
+          "0xad8",
+          "0xad9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad7": 0,
+          "0xad8": 1,
+          "0xad9": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0x8c": 1
+        }
+      }
+    },
+    {
+      "shot": "armlet-after-continue"
+    },
+    {
+      "walk_to": [
+        328,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        360,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        424,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        424,
+        120
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "press": "UP",
+      "hold": 0.27,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "near": [
+          424,
+          108,
+          14
+        ],
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "crypt-first"
+    },
+    {
+      "free": {
+        "max": 22,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb06": 1,
+          "0xad8": 1,
+          "0xb84": 1
+        },
+        "dialogue": "closed",
+        "item_delta": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "crypt-repeat"
+    },
+    {
+      "free": {
+        "max": 22,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb06": 1,
+          "0xad8": 1,
+          "0xb84": 1
+        },
+        "dialogue": "closed",
+        "item_delta": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb06",
+          "0xad8",
+          "0xb84"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xb06": 1,
+          "0xad8": 1,
+          "0xb84": 1
+        },
+        "item_delta": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "shot": "crypt-continue"
+    }
+  ]
+}
