@@ -5,6 +5,6 @@ Dunforge, the hall brush and the quest solver then carry out the approved brief;
 
 | Dungeon | Brief | Tracker entry | Status |
 |---|---|---|---|
-| Sunken Aqueduct | [sunken-aqueduct.md](sunken-aqueduct.md) | `aqueduct` | draft for author approval |
+| Sunken Aqueduct | [sunken-aqueduct.md](sunken-aqueduct.md) | `aqueduct` | design approved Dec 8 (scope in section 13); not built |
 
 Start a new brief from [TEMPLATE.md](TEMPLATE.md).

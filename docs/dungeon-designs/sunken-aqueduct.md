@@ -5,7 +5,7 @@
 | Master tracker assignment | `docs/ashfall-master-tracker.json` entry `aqueduct` (Dungeons; status open; quality gates all `review_required`) |
 | Location manifest | `docs/locations/aqueduct.json` |
 | Earlier design records | `docs/ashfall-pass-372-aqueduct-design-review.md` (Pass 372 proposal, Pass 376 correction, Pass 377 implementation) |
-| Brief status | **Draft for author approval**, revised with Ayre's recommendations of Dec 8 (third scene, guardian, second record, refusal wording), all still subject to Raven's approval. Nothing in section 9 is built. |
+| Brief status | **Design approved by Raven, Dec 8** ("I approve anything", relayed in the Claude session; scope recorded in section 13). Not built. Visual and final acceptance (gate 4) remain open. |
 | Owners | design decisions: Raven · brief, plans and later generation: Claude · native verification and tracker: GPT/Ayre |
 | Source checkout | Pass 457 at `688a071e72` (Claude's `d831b98306`). Ayre reports the location manifest and tracker at `8e7a67e3a9`; Claude has not received that commit, so anything that changed after `688a071e72` must be reconciled before implementation. |
 | Floor plans | `sunken-aqueduct/plans.py` (cell grids per state, `python3 plans.py OUTDIR`), `sunken-aqueduct/plans.png`, `sunken-aqueduct/plans.txt` |
@@ -234,10 +234,23 @@ flag is treated as set for such saves (decision needed: open question 6).
    with the Lamakan bypass intact. A diagnostic run does not count for this gate.
 4. **Author approval.** Raven's visual and narrative sign-off, separately for each room.
 
-## 12. Open questions for the author
-1. Which Psynergy does the party have at this point? (Required: none; water stays the signature mechanic.)
-2. Approve the third scene for the vault (Ayre recommends it) and the regulator enlargement for the overlook?
-3. Approve the guardian concept, and choose between candidate enemy families once Battleforge proposes them?
-4. Approve, rewrite or reject the keeper's second record (section 9.5)?
-5. Approve the collector refusal wording (section 9.4)?
-6. Old saves that already claimed both rewards: should the guardian still appear for them, or count as defeated?
+## 12. Open questions (2-6 answered Dec 8, see section 13)
+1. Which Psynergy does the party have at this point? (Required: none; water stays the signature mechanic.) To confirm.
+2. Third scene and regulator enlargement: approved.
+3. Guardian concept: approved; the enemy family is to be chosen from Battleforge candidates and shown to the author.
+4. Keeper's second record: approved as drafted, open to the author's rewrite.
+5. Collector refusal wording: approved.
+6. Old saves with both rewards claimed: the guardian still appears once.
+
+## 13. Approval record
+Raven, Dec 8, in the Claude session: "I approve anything." Recorded as approval of this brief's design decisions:
+- section 9 changes 1-5: gallery rebuild within 32x28, regulator enlargement to 32x24, the Submerged Vault as a
+  third scene, collector level marks and the refusal wording, the keeper's second record as drafted (the author
+  may still rewrite it);
+- the guardian concept and limits in section 8 (enemy family, formation and stats still chosen with Battleforge
+  and shown to the author before implementation);
+- open question 6: the guardian appears once for every save, including old saves that already claimed both
+  rewards (its defeated flag starts clear).
+Not covered: change 6 (optional fourth wheel, still not planned), any merge into main (explicit authorization each
+time), and gate 4 visual and final acceptance, which needs the built rooms and native screenshots. Open question 1
+(Psynergy available at this point) is a fact to confirm, not a decision; the design requires none.
