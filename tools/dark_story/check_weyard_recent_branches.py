@@ -23,7 +23,7 @@ def verify():
     block(heart,r'if\s*\(GameFlag_Get\(FLAG_WEYARD_PAIR_KALAY\)\)',('MsgWeyardPairKalayDesertRecall',))
     block(heart,r'else if\s*\(GameFlag_Get\(FLAG_WEYARD_HEART_MAP_WITNESSED\)\)',('MsgWeyardHeartIsaacMap',))
     ash=function(scene('lamakan_desert.c'),'LamakanDesert_AshJennaFinale')
-    ordered(ash,'MsgWeyardAshLeaveJenna','ACTOR_LAMAKAN_ASH_JENNA','MsgWeyardAshIsaacRefuses','ACTOR_PARTY_LEADER','AshWarp_Out','GameFlag_Set(FLAG_DARK_FINALE_DONE)','Event_End();')
+    ordered(ash,'MsgWeyardAshLeaveJenna','LamakanDesert_AshJennaSays','MsgWeyardAshIsaacRefuses','ACTOR_PARTY_LEADER','AshWarp_Out','GameFlag_Set(FLAG_DARK_FINALE_DONE)','Event_End();')
     gate=function(scene('suhalla_gate.c'),'SuhallaGate_TalkToAshJenna')
     ordered(gate,'FLAG_SUHALLA_GATE_ATTACK_SEEN','SuhallaGate_IodemQuestionsGuards','return;','Event_Start();','FLAG_DARK_FINALE_DONE','MsgWeyardAshGateRecall','MsgWeyardAshGateDelay','GameFlag_Set(FLAG_DARK_ASH_GATE_PENDING)','Field_RequestBattleFromEncounterTable')
     block(gate,r'if\s*\(GameFlag_Get\(FLAG_DARK_FINALE_DONE\)\)',('MsgWeyardAshGateRecall','MsgWeyardAshGateDelay'))

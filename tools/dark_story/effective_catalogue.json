@@ -184,6 +184,21 @@
       "context": "MsgKalayLamakanTrouble",
       "tsv": "Caravans coming from\\nLamakan have stopped. No\\none can tell us why.{end_wait}",
       "effective": "Caravans from Lamakan\\nhave stopped coming.{page_break}Families wait at the gate.\\nNo one brings them news.{end_wait}"
+    },
+    "12900": {
+      "context": "MsgWeyardAshCaveBait",
+      "tsv": "Look in the upper passage.\\nYou might find the one\\nyou are looking for.{page_break}Or will you leave without\\neven looking?{end_wait}",
+      "effective": "Perhaps she is waiting\\nin the upper passage.\\nPerhaps not.{page_break}Go on. Leave her there.\\nYou can always tell her\\nyou did your best.{end_wait}"
+    },
+    "12902": {
+      "context": "MsgWeyardAshCaveDisproof",
+      "tsv": "A strap, not a sighting.\\nNothing here tells us\\nwhere Jenna is.{end_wait}",
+      "effective": "A strap. No sign of Jenna.\\nShe knew I would look.{page_break}I cannot let her decide\\nwhere we go next.{end_wait}"
+    },
+    "06777": {
+      "context": "MsgKalayChildWantsFestival",
+      "tsv": "I want to see Colosso one\\nday. Mother says I should\\nlearn to sit still first.{end_wait}",
+      "effective": "I wanted to see Colosso.\\nMother says we need\\nthe money for food.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

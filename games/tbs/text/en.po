@@ -35409,10 +35409,7 @@ msgstr "The inn is full of\nColosso tourists.{page_break}Good for business. I\nw
 
 msgctxt "MsgKalayChildWantsFestival"
 msgid "06777"
-msgstr ""
-"I want to see Colosso one\n"
-"day. Mother says I should\n"
-"learn to sit still first.{end_wait}"
+msgstr "I wanted to see Colosso.\nMother says we need\nthe money for food.{end_wait}"
 
 msgctxt "MsgKalayTraderTownNews"
 msgid "06778"
@@ -70564,11 +70561,11 @@ msgstr "Altin was sent to the\nback of the queue.\nHere is their docket.{end_wai
 
 msgctxt "MsgWeyardAltinSupplyKalayReply"
 msgid "12899"
-msgstr "Route lists again...\nI will file a copy here.\nKeep yours for the docks.{end_wait}"
+msgstr "A list does not feed\na hungry family. I will\nfile a copy here.{page_break}Keep yours for the docks.\nThey need to see what\nwas held back from Altin.{end_wait}"
 
 msgctxt "MsgWeyardAshCaveBait"
 msgid "12900"
-msgstr "Look in the upper passage.\nYou might find the one\nyou are looking for.{page_break}Or will you leave without\neven looking?{end_wait}"
+msgstr "Perhaps she is waiting\nin the upper passage.\nPerhaps not.{page_break}Go on. Leave her there.\nYou can always tell her\nyou did your best.{end_wait}"
 
 msgctxt "MsgWeyardAshCaveChoice"
 msgid "12901"
@@ -70576,7 +70573,7 @@ msgstr "Check the upper passage\nbefore leaving the cave?{end_now}"
 
 msgctxt "MsgWeyardAshCaveDisproof"
 msgid "12902"
-msgstr "A strap, not a sighting.\nNothing here tells us\nwhere Jenna is.{end_wait}"
+msgstr "A strap. No sign of Jenna.\nShe knew I would look.{page_break}I cannot let her decide\nwhere we go next.{end_wait}"
 
 msgctxt "MsgWeyardDockAltinDocketRequired"
 msgid "12903"

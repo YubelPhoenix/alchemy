@@ -485,6 +485,28 @@ static s32 KalayTolbiDocks_ManifestRequired(void) {
 }
 
 static s32 KalayTolbiDocks_ManifestReady(void) {
+  // Do not allow an unfinished fresh Lamakan survey to be bypassed by
+  // reaching the docks by another route. Refusing Ash Jenna's bait never
+  // creates an upper-passage obligation. Existing boarded saves stay valid.
+  if (GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_BOUGHT) &&
+      !GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_HANDED_OVER) &&
+      !GameFlag_Get(FLAG_COLOSSO_OVER) &&
+      GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING)) {
+    if (!GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED)) {
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_FOUND) ?
+          MsgWeyardLamakanSurveyInspect : MsgWeyardLamakanSurveyHint);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      return 0;
+    }
+    if ((GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) ||
+         GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW)) &&
+        !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED)) {
+      Event_SetMessageId(GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) ?
+          MsgWeyardLamakanUpperTraceInspect : MsgWeyardLamakanUpperTraceHint);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      return 0;
+    }
+  }
   // Only parties that actually recovered Altin relief owe its docket.
   // Never reopen an already boarded or completed crossing.
   if (GameFlag_Get(FLAG_KALAY_DOCKS_TICKET_BOUGHT) &&

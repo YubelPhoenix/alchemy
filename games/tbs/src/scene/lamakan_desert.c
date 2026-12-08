@@ -518,49 +518,55 @@ static void LamakanDesert_SayMia(void) {
 
 /// The automatic encounter after the Manticore, whether or not the first
 /// optional sighting was seen. No recruitment choice or miner callback.
+static void LamakanDesert_AshJennaSays(void) {
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+}
+
 static void LamakanDesert_AshJennaFinale(void) {
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_ASH_JENNA, SPRITE_COLOR_NORMAL);
   if (GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) != 0 ||
       GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
     Event_SetMessageId(MsgDarkFinaleJennaMet);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_SetMessageId(MsgDarkFinaleIsaacMet);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   } else {
     Event_SetMessageId(MsgDarkFinaleJenna1);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_SetMessageId(MsgDarkFinaleIsaac1);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   }
   Event_SetMessageId(MsgDarkFinaleJenna2);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleGaret);
   Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
   Event_SetMessageId(MsgDarkFinaleJenna3);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleIvan);
   Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Event_SetMessageId(MsgDarkFinaleMia);
   LamakanDesert_SayMia();
   Event_SetMessageId(MsgDarkFinaleJennaThreat);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   // Mia can recognize the thieves' description, but not prove who hired them.
   if (GameFlag_Get(FLAG_DARK_MIA_THIEVES_DONE) != 0) {
     Event_SetMessageId(MsgDarkFinaleMiaThieves);
     LamakanDesert_SayMia();
     Event_SetMessageId(MsgDarkFinaleJennaThieves);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_SetMessageId(MsgDarkFinaleMiaThievesQuestion);
     LamakanDesert_SayMia();
     Event_SetMessageId(MsgDarkFinaleJennaThievesAnswer);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
   }
   Event_SetMessageId(MsgDarkFinaleIsaacDemand);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   // Make her aim concrete without changing the party's objective or route.
   Event_SetMessageId(MsgWeyardAshLeaveJenna);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgWeyardAshIsaacRefuses);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   // Isaac recalls the last confirmed sighting; Ash Jenna exploits uncertainty.
@@ -568,34 +574,34 @@ static void LamakanDesert_AshJennaFinale(void) {
   Event_SetMessageId(MsgWeyardAshFelixQuestion);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardAshFelixLeverage);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgWeyardAshFelixAnswer);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   // Only fresh survey parties receive the choice. Older saves never acquire a new gate.
   if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING)) {
     Event_SetMessageId(MsgWeyardAshCaveBait);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_SetMessageId(MsgWeyardAshCaveChoice);
     Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
     if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0)
       GameFlag_Set(FLAG_WEYARD_ASH_CAVE_DETOUR);
   }
   Event_SetMessageId(MsgDarkFinaleJennaCruel);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleIvanLeave);
   Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Event_SetMessageId(MsgDarkFinaleJennaDismiss);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleIsaacWarning);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgDarkFinaleJennaParting);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleGaretEnough);
   Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
   Event_SetMessageId(MsgDarkFinaleMiaKeepMoving);
   LamakanDesert_SayMia();
   Event_SetMessageId(MsgDarkFinaleHook);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_EAST, 0);
   Event_WaitFrames(20);
   AshWarp_Out(ACTOR_LAMAKAN_ASH_JENNA);
@@ -616,17 +622,17 @@ static void LamakanDesert_AshJennaWatches(void) {
   Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_ASH_JENNA, SPRITE_COLOR_NORMAL);
   if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
   Event_SetMessageId(MsgWeyardEarlyAshRecall);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgWeyardEarlyAshRecallIsaac);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   } else {
     Event_SetMessageId(MsgDarkLamakanJennaWatch);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   }
   Event_SetMessageId(MsgDarkLamakanJennaUndo);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
+  LamakanDesert_AshJennaSays();
   Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_EAST, 0);
   Event_WaitFrames(20);
   AshWarp_Out(ACTOR_LAMAKAN_ASH_JENNA);
@@ -1468,13 +1474,19 @@ s32 LamakanDesert_Initialize(void) {
       GameFlag_Get(FLAG_DARK_FINALE_DONE) == 0) {
     if (GameFlag_Get(FLAG_DARK_MANTICORE_RETURN_SEEN) == 0)
       LamakanDesert_ManticoreAftermath();
-    // Put Ash Jenna ahead of Isaac, facing him, not behind his return spot.
+    // Stage Ash Jenna beside the battle return, outside the waterfall.
     {
       struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
-      Actor_SetPosition(ACTOR_LAMAKAN_ASH_JENNA, leader->x.fixed,
-                        leader->z.fixed - PIXELS(48));
-      Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_SOUTH, 0);
+      Actor_SetPosition(ACTOR_LAMAKAN_ASH_JENNA, leader->x.fixed + PIXELS(32),
+                        leader->z.fixed);
+      Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_WEST, 0);
       Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_LAMAKAN_ASH_JENNA, 0);
+    }
+    // Scene initialization runs before the manager's normal fade-in.
+    // Open the field here so the mandatory confrontation is visible.
+    if (!gFieldWork->transitionActive) {
+      Event_StartScreenTransition();
+      Event_WaitTransitionFrames();
     }
     LamakanDesert_AshJennaFinale();
   }

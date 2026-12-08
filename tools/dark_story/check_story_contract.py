@@ -297,7 +297,7 @@ def check_flags_and_quest_order() -> None:
     require(finale.count("Event_AskYesNo") == 1 and
             re.search(r"if \(GameFlag_Get\(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING\)\) \{\s*"
                       r"Event_SetMessageId\(MsgWeyardAshCaveBait\);\s*"
-                      r"Event_ShowMessageThenWait\(ACTOR_LAMAKAN_ASH_JENNA, 0, 20\);\s*"
+                      r"LamakanDesert_AshJennaSays\(\);\s*"
                       r"Event_SetMessageId\(MsgWeyardAshCaveChoice\);\s*"
                       r"Event_OpenMessage\(ACTOR_PARTY_LEADER, 0\);\s*"
                       r"if \(Event_AskYesNoWithActorAnimation\(ACTOR_PARTY_LEADER, 0\) == 0\)\s*"
@@ -305,7 +305,11 @@ def check_flags_and_quest_order() -> None:
             "FLAG_DARK_ASH_JENNA_ACCEPTED" not in finale and
             "FLAG_DARK_ASH_JENNA_REFUSED" not in finale,
             "Lamakan permits only the fresh-survey navigation choice, never recruitment")
-    assert_speaker(finale, "MsgDarkFinaleJenna2", "ACTOR_LAMAKAN_ASH_JENNA")
+    require(re.search(r"Event_SetMessageId\(MsgDarkFinaleJenna2\);\s*LamakanDesert_AshJennaSays\(\);", finale) is not None,
+            "Lamakan Jenna2 must use Ash Jenna speaking helper")
+    ash_says = function(scene("lamakan_desert.c"), "LamakanDesert_AshJennaSays")
+    require(re.search(r"GameFlag_Set\(FLAG_DARK_ASH_JENNA_SPEAKING\);\s*Event_ShowMessageThenWait\(ACTOR_LAMAKAN_ASH_JENNA, 0, 20\);\s*GameFlag_Clear\(FLAG_DARK_ASH_JENNA_SPEAKING\);", ash_says) is not None,
+            "Lamakan Ash Jenna speaker and portrait must be scoped")
     require("MsgDarkFinaleJennaThreat" in finale and
             "GameFlag_Set(FLAG_DARK_FINALE_DONE)" in finale,
             "The linear Lamakan scene must end cleanly")

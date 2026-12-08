@@ -1916,6 +1916,13 @@
       "original": "I heard a rumor that\\nthere's trouble in\\nLamakan Desert.{end_wait}",
       "revised": "Caravans from Lamakan\nhave stopped coming.{page_break}Families wait at the gate.\nNo one brings them news.{end_wait}",
       "reason": "Kalay witness describes the human cost of interrupted caravan routes before recounting the Mia double, without claiming to know the culprit or the travellers’ fate."
+    },
+    {
+      "id": "06777",
+      "context": "MsgKalayChildWantsFestival",
+      "original": "I hear Colosso is\\nincredible. I'd love to see\\nsuch a huge carnival.{end_wait}",
+      "revised": "I wanted to see Colosso.\nMother says we need\nthe money for food.{end_wait}",
+      "reason": "Kalay child retains desire to see Colosso while grounding the interrupted trade routes in household hardship."
     }
   ],
   "additions": [
@@ -3075,6 +3082,27 @@
       "original": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}Ash Jenna lost everything.\\nShe's cruel, but she's\\nafraid of being left alone.{page_break}Sarah is searching for\\na lost family member.\\nShe follows every rumor.{page_break}And Kegare. A demon\\nwho borrows other faces.{page_break}She's lonely, too.\\nShe wants friends\\nand companionship.{page_break}I wonder which of them\\nwill find you next.{end_wait}",
       "revised": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}One delights in making\\nothers suffer. Another\\nfollows every rumor.{page_break}And one hides behind\\nthe faces of others.{page_break}I wonder which of them\\nwill find you next.{end_wait}",
       "reason": "Author explicitly permitted revision or removal Dec 7. Unknown branch removes all three unearned names and unsupported motive exposition; known branch unchanged."
+    },
+    {
+      "id": "12900",
+      "context": "MsgWeyardAshCaveBait",
+      "original": "Look in the upper passage.\\nYou might find the one\\nyou are looking for.{page_break}Or will you leave without\\neven looking?{end_wait}",
+      "revised": "Perhaps she is waiting\\nin the upper passage.\\nPerhaps not.{page_break}Go on. Leave her there.\\nYou can always tell her\\nyou did your best.{end_wait}",
+      "reason": "Ash Jenna exploits uncertainty and Isaac's fear of leaving Jenna behind; no claim of firsthand knowledge."
+    },
+    {
+      "id": "12902",
+      "context": "MsgWeyardAshCaveDisproof",
+      "original": "A strap, not a sighting.\\nNothing here tells us\\nwhere Jenna is.{end_wait}",
+      "revised": "A strap. No sign of Jenna.\\nShe knew I would look.{page_break}I cannot let her decide\\nwhere we go next.{end_wait}",
+      "reason": "Earned chosen detour disproof; Isaac recognizes manipulation rather than inferring a sighting."
+    },
+    {
+      "id": "12899",
+      "context": "MsgWeyardAltinSupplyKalayReply",
+      "original": "Route lists again...\\nI will file a copy here.\\nKeep yours for the docks.{end_wait}",
+      "revised": "A list does not feed\\na hungry family. I will\\nfile a copy here.{page_break}Keep yours for the docks.\\nThey need to see what\\nwas held back from Altin.{end_wait}",
+      "reason": "Altin relief docket filing emphasizes its human consequences, without naming or proving the employer."
     }
   ]
 }

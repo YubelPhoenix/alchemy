@@ -19,7 +19,7 @@ static int f[COUNT],answer,asked,m,opened,shown,walks,leaves,start,end;
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;}
 static void Event_SetMessageId(int v){m=v;}
-static void Event_ShowMessageThenWait(int a,int b,int c){assert(a==ACTOR_LAMAKAN_ASH_JENNA&&b==0&&c==20&&m==MsgWeyardAshCaveBait);shown++;}
+static void LamakanDesert_AshJennaSays(void){assert(m==MsgWeyardAshCaveBait);shown++;}
 static void Event_OpenMessage(int a,int b){assert(a==ACTOR_PARTY_LEADER&&!b&&m==MsgWeyardAshCaveChoice);opened++;}
 static int Event_AskYesNoWithActorAnimation(int a,int b){assert(a==ACTOR_PARTY_LEADER&&!b);asked++;return answer;}
 static void Event_Start(void){start++;}static void Event_End(void){end++;}
@@ -49,3 +49,14 @@ def test_disproof_and_registration():
     assert 'if (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR))' in body
     f=(ROOT/'games/tbs/include/flags.h').read_text();assert len(re.findall(r'^#define FLAG_\w+ 0xb80\b',f,re.M))==1
     r=json.loads((ROOT/'tools/ashfall_qa/flag_registry.json').read_text());assert r['allocations']['0xb80']['name']=='FLAG_WEYARD_ASH_CAVE_DETOUR'
+
+
+def test_manticore_return_opens_field_before_confrontation():
+    init=section('lamakan_desert.c','s32 LamakanDesert_Initialize(void) {','/// Unused: the Manticore walks back')
+    assert init.index('if (!gFieldWork->transitionActive)') < init.index('Event_StartScreenTransition();') < init.index('Event_WaitTransitionFrames();') < init.index('LamakanDesert_AshJennaFinale();')
+    assert init.count('Event_StartScreenTransition();') == 1
+
+
+def test_ash_portrait_scope():
+    helper=section("lamakan_desert.c","static void LamakanDesert_AshJennaSays(void) {","static void LamakanDesert_AshJennaFinale(void) {")
+    assert helper.index("GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING)") < helper.index("Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20)") < helper.index("GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING)")

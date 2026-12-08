@@ -31,3 +31,7 @@ On the mandatory fresh rescue/escort route, the traveler reports a freight clerk
 Venus unknown branch #11258: author authorized revision/removal; the revised anonymous descriptions do not reveal Ash Jenna, Sarah, or Kegare by name. Isaac’s reply and the known branch are unchanged.
 
 Xian staging follow-up: the real Mia is temporarily staged in the eastern orchard lane when the crate and Isaac are in verified positions; otherwise the native unplaced-party portrait/voice path preserves her response. No new Kegare identity disclosure or mandatory receipt requirement. The stage expires at relief completion.
+
+
+### Lamakan / Kalay dock follow-up
+Ash Jenna knowingly exploits Isaac’s uncertainty; the optional upper passage yields no proof of Jenna’s whereabouts. Accepting requires its existing trace before departure, and ticket handover defensively checks pending survey objectives. Refusal imposes no upper search, legacy and already-boarded states are exempt. Kalay testimony establishes withheld relief, not Aja’s identity. Native seeded choice and ticket controls passed; continuous campaign route remains open.

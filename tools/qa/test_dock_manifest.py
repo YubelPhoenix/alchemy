@@ -78,6 +78,26 @@ for(int bits=0;bits<256;bits++){
  if(new_gate)assert(last==MsgWeyardDockAltinDocketRequired);
  assert(flags[FLAG_WEYARD_ALTIN_SUPPLY_FILED]==filed);
 }
+/* Lamakan check is independent of the docket and optional refusal stays optional. */
+for(int bits=0;bits<1024;bits++){
+ memset(flags,0,sizeof(flags));count=depth=0;
+ int bought=bits&1,handed=(bits>>1)&1,over=(bits>>2)&1,pending=(bits>>3)&1;
+ int found=(bits>>4)&1,recorded=(bits>>5)&1,chosen=(bits>>6)&1,preview=(bits>>7)&1;
+ int upper=(bits>>8)&1,done=(bits>>9)&1;
+ flags[FLAG_KALAY_DOCKS_TICKET_BOUGHT]=bought;flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]=handed;flags[FLAG_COLOSSO_OVER]=over;
+ flags[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]=pending;flags[FLAG_WEYARD_LAMAKAN_SURVEY_FOUND]=found;flags[FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED]=recorded;
+ flags[FLAG_WEYARD_ASH_CAVE_DETOUR]=chosen;flags[FLAG_LAMAKAN_SURVEY_PREVIEW]=preview;
+ flags[FLAG_LAMAKAN_UPPER_TRACE_FOUND]=upper;flags[FLAG_LAMAKAN_UPPER_TRACE_RECORDED]=done;
+ int active=bought&&!handed&&!over&&pending;
+ int lower_block=active&&!recorded;
+ int upper_block=active&&recorded&&(chosen||preview)&&!done;
+ assert(!!KalayTolbiDocks_ManifestReady()==!(lower_block||upper_block));
+ assert(count==(lower_block||upper_block));
+ if(lower_block)assert(last==(found?MsgWeyardLamakanSurveyInspect:MsgWeyardLamakanSurveyHint));
+ if(upper_block)assert(last==(upper?MsgWeyardLamakanUpperTraceInspect:MsgWeyardLamakanUpperTraceHint));
+ assert(flags[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]==pending&&flags[FLAG_WEYARD_ASH_CAVE_DETOUR]==chosen);
+ assert(flags[FLAG_KALAY_DOCKS_TICKET_HANDED_OVER]==handed);
+}
 return 0;}'''
         with tempfile.TemporaryDirectory() as td:
             src=Path(td)/'test.c';exe=Path(td)/'test'
