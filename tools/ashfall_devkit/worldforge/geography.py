@@ -24,7 +24,7 @@ from native import (CLASSES, OCEAN, SHALLOWS, RIVER, LAKE, BEACH, SAND, GRASS, P
 
 # Shares of land, measured from Angara (native.Angara.stats) unless the design asks otherwise.
 DEFAULTS = dict(mountain=0.24, forest=0.16, clearing=0.12, beach_coast=0.65, beach_depth=(2, 4),
-                river_per_land=0.06, lakes=1, paths=4, seed=0)
+                river_per_land=0.06, lakes=1, paths=4, meander=30.0, seed=0)
 
 
 def noise(shape, scale, seed, octaves=3):
@@ -113,10 +113,26 @@ def synthesize(land, mountain_hint=None, forest_hint=None, **kw):
     # -- elevation and rivers --------------------------------------------------------------------------------
     dmt = distance_transform_edt(~mt)
     elev = 0.45 * np.clip(dsea / max(dsea.max(), 1), 0, 1) + 0.4 * np.exp(-dmt / 4) + 0.15 * noise((h, w), 9, seed + 4)
-    cost = np.where(land, 1 + 6 * elev, np.inf)
+    # Rough ground (noise at ~5 cells) the river must go around: the cheapest descent bends instead of running
+    # ruler-straight to the sea.
+    rough = p['meander'] * np.maximum(noise((h, w), 5, seed + 5), 0) ** 2
+    cost = np.where(land, 1 + 6 * elev + rough, np.inf)
     cost[mt] = np.inf                                                    # rivers run between ranges, not over them
     sea = ~land
-    _, parent = _flood(cost, sea & binary_dilation(land))
+    acc, parent = _flood(cost, sea & binary_dilation(land))
+    # Rivers descend `acc` (always toward the sea), choosing among the downhill neighbours the one lowest in a
+    # smooth noise field, so they wander along its valleys instead of running ruler-straight.
+    valley = noise((h, w), 4, seed + 6)
+
+    def downhill(cz, cx):
+        best, bv = None, np.inf
+        for dz, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nz, nx = cz + dz, cx + dx
+            if 0 <= nz < h and 0 <= nx < w and acc[nz, nx] < acc[cz, cx]:
+                v = valley[nz, nx] * p['meander'] + (acc[nz, nx] - acc[cz, cx])
+                if v < bv:
+                    best, bv = (nz, nx), v
+        return best if best is not None else tuple(parent[cz, cx])
     rivers = np.zeros_like(land)
     target = p['river_per_land'] * n_land
     foot = land & ~mt & (dmt <= 2) & (dsea >= 6)
@@ -131,7 +147,7 @@ def synthesize(land, mountain_hint=None, forest_hint=None, **kw):
         cz, cx = z, x
         while 0 <= cz < h and 0 <= cx < w and land[cz, cx] and not rivers[cz, cx]:
             path.append((cz, cx))
-            pz, px = parent[cz, cx]
+            pz, px = downhill(cz, cx)
             if pz < 0:
                 break
             cz, cx = pz, px
@@ -477,7 +493,8 @@ def needed_kind(cls):
     return np.vectorize(lambda c: NEEDS.get(int(c), WALK_KIND))(cls)
 
 
-def repair(A, cls, cur, rounds=5, pool=500, class_weight=0.08, keep=0.01, threshold=None, native_weight=0.03):
+def repair(A, cls, cur, rounds=5, pool=500, class_weight=0.08, keep=0.01, threshold=None, native_weight=0.03,
+           frozen=None):
     """Re-choose native stacks where a quilting cut shows, and where a river, bridge or range was cut away.
 
     A cell is reconsidered when any of its four joins is worse than Angara's own 90th-percentile seam, or when
@@ -522,6 +539,8 @@ def repair(A, cls, cur, rounds=5, pool=500, class_weight=0.08, keep=0.01, thresh
                                      ((cls == BRIDGE) & np.isin(sc[cur], (BRIDGE, PATH))))
         wrong |= kind[cur] != need
         todo = ((worst > thr) | wrong) & ~np.isin(cls, (OCEAN, SHALLOWS))
+        if frozen is not None:
+            todo &= ~frozen
         for parity in (0, 1):
             zs, xs = np.where(todo & (((np.arange(h)[:, None] + np.arange(w)[None]) % 2) == parity))
             for z, x in zip(zs, xs):
@@ -755,3 +774,145 @@ def link_passes(A, cls, cur, min_samples=64, rounds=8, pool=800):
                     cur[z, x] = best
                     opened += 1
     return A.lo[cur], A.up[cur], cls, cur, dict(passes=passes, cells_redrawn=opened)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Coastline at 4 px. The class map is cell-aligned (32 px), so a coast drawn from it steps in 32 px squares and
+# can lose its surf. `coast` redraws every cell the design's 4 px shoreline crosses, and their neighbours, with
+# the native stack whose own water/land pattern best follows the design there, then joins best with its
+# neighbours' art and pairs Angara makes itself.
+def stack_water8(A):
+    if getattr(A, '_water8', None) is not None:
+        return A._water8
+    from native import cell_collision
+    col = cell_collision(A._terrain, A.lo[None], A.up[None])[0]          # k 8 8
+    A._water8 = np.isin(col, (1, 2, 3, 4, 6)).reshape(len(col), 64)
+    return A._water8
+
+
+def coast(A, cls, cur, land4, rounds=3, shape_weight=1.0, native_weight=0.03, ring=1):
+    """Follow the design's 4 px shoreline (`land4`, 8x8 samples per cell, aligned with `cls`) with native stacks.
+
+    Returns (lo, up, cur, frozen, report); `frozen` marks the redrawn cells so later repair keeps them."""
+    E = A.edge
+    h, w = cls.shape
+    water8 = stack_water8(A)
+    blocks = ~land4.reshape(h, 8, w, 8).transpose(0, 2, 1, 3).reshape(h, w, 64)   # target water pattern
+    frac = blocks.mean(-1)
+    mixed = (frac > 0) & (frac < 1)
+    # Keep inland water (rivers, lakes) and ranges out of it: the coast is sea against land.
+    sea = np.isin(cls, (OCEAN, SHALLOWS))
+    todo = binary_dilation(mixed, iterations=ring) & (sea | np.isin(cls, (BEACH, SAND, GRASS, PATH, DIRT, FOREST)))
+    todo &= binary_dilation(sea, iterations=ring + 1)
+    cand_all = np.where(A.used & ~np.isin(stack_class(A), (RIVER, LAKE, MOUNTAIN, BRIDGE, SNOW)))[0]
+    w8 = water8[cand_all]
+    kind = stack_kind(A)
+    changed = 0
+    for _ in range(rounds):
+        moved = 0
+        for parity in (0, 1):
+            zs, xs = np.where(todo & (((np.arange(h)[:, None] + np.arange(w)[None]) % 2) == parity))
+            for z, x in zip(zs, xs):
+                mis = (w8 != blocks[z, x]).mean(-1)
+                # Pure sea stays water and pure land stays walkable; mixed cells follow the pattern.
+                if frac[z, x] == 1:
+                    ok = kind[cand_all] == WATER_KIND
+                elif frac[z, x] == 0:
+                    ok = kind[cand_all] == WALK_KIND
+                else:
+                    ok = mis < 0.25
+                cand = cand_all[ok]
+                if not len(cand):
+                    continue
+                cost = shape_weight * mis[ok]
+                for s, (dz, dx) in zip((N_, E_, S_, W_), ((-1, 0), (0, 1), (1, 0), (0, -1))):
+                    nz, nx = z + dz, x + dx
+                    if not (0 <= nz < h and 0 <= nx < w):
+                        continue
+                    nb = np.full(len(cand), cur[nz, nx])
+                    if s == E_:
+                        cost += _pair_err(E, cand, nb, True) + native_weight * ~A.h[cand, cur[nz, nx]]
+                    elif s == W_:
+                        cost += _pair_err(E, nb, cand, True) + native_weight * ~A.h[cur[nz, nx], cand]
+                    elif s == S_:
+                        cost += _pair_err(E, cand, nb, False) + native_weight * ~A.v[cand, cur[nz, nx]]
+                    else:
+                        cost += _pair_err(E, nb, cand, False) + native_weight * ~A.v[cur[nz, nx], cand]
+                best = cand[int(np.argmin(cost))]
+                if best != cur[z, x]:
+                    cur[z, x] = best
+                    moved += 1
+        changed += moved
+        if not moved:
+            break
+    drawn = water8[cur[todo]]
+    fit = float((drawn == blocks[todo]).mean()) if todo.any() else 1.0
+    return A.lo[cur], A.up[cur], cur, todo, dict(cells=int(todo.sum()), changed=int(changed),
+                                                 shoreline_match=round(fit, 4))
+
+
+def stack_light8(A, deep_dist=0.15):
+    """Per Angara stack, 64 flags (one per 4 px sample): land, or water lighter than the open sea (surf, shelf)."""
+    if getattr(A, '_light8', None) is not None:
+        return A._light8
+    from coast import NativeModel
+
+    class _S:
+        lo, up = A.lo, A.up
+    rgb = NativeModel.art(_S, A._terrain)                                 # k 16 16 3
+    r8 = rgb.reshape(len(rgb), 8, 2, 8, 2, 3).mean((2, 4))
+    deep = r8[A.ocean].reshape(-1, 3).mean(0)
+    light = np.linalg.norm(r8 - deep, axis=-1) > deep_dist
+    A._light8 = (light.reshape(len(rgb), 64) | ~stack_water8(A))
+    return A._light8
+
+
+def shelf(A, cls, cur, land4, frozen=None, seed=0, width=2.5, wobble=1.2, rounds=3, native_weight=0.03,
+          shape_weight=0.3):
+    """Give the shallow shelf a natural outer edge: a 4 px target (sea within `width` cells of the design's
+    land, varied by `wobble` cells of noise) drawn by the water stacks whose light/deep pattern fits it best."""
+    E = A.edge
+    h, w = cls.shape
+    d = distance_transform_edt(~land4) / 8.0                              # cells from land, at 4 px
+    n = zoom(noise((max(h // 4, 2), max(w // 4, 2)), 1, seed + 77), (h * 8 / max(h // 4, 2), w * 8 / max(w // 4, 2)), order=1)
+    n = n[:h * 8, :w * 8]                                                   # in [-1, 1]
+    target = (d <= width + wobble * n) | land4
+    blocks = target.reshape(h, 8, w, 8).transpose(0, 2, 1, 3).reshape(h, w, 64)
+    frac = blocks.mean(-1)
+    sea = np.isin(cls, (OCEAN, SHALLOWS))
+    todo = sea & binary_dilation((frac > 0) & (frac < 1), iterations=1) & ~land4.reshape(h, 8, w, 8).any((1, 3))
+    if frozen is not None:
+        todo &= ~frozen
+    kind = stack_kind(A)
+    cand_all = np.where(A.used & (kind == WATER_KIND) & np.isin(stack_class(A), (OCEAN, SHALLOWS)))[0]
+    l8 = stack_light8(A)[cand_all]
+    changed = 0
+    for _ in range(rounds):
+        moved = 0
+        for parity in (0, 1):
+            zs, xs = np.where(todo & (((np.arange(h)[:, None] + np.arange(w)[None]) % 2) == parity))
+            for z, x in zip(zs, xs):
+                cand = cand_all
+                cost = shape_weight * (l8 != blocks[z, x]).mean(-1).astype(np.float32)
+                for s, (dz, dx) in zip((N_, E_, S_, W_), ((-1, 0), (0, 1), (1, 0), (0, -1))):
+                    nz, nx = z + dz, x + dx
+                    if not (0 <= nz < h and 0 <= nx < w):
+                        continue
+                    nb = np.full(len(cand), cur[nz, nx])
+                    if s == E_:
+                        cost += _pair_err(E, cand, nb, True) + native_weight * ~A.h[cand, cur[nz, nx]]
+                    elif s == W_:
+                        cost += _pair_err(E, nb, cand, True) + native_weight * ~A.h[cur[nz, nx], cand]
+                    elif s == S_:
+                        cost += _pair_err(E, cand, nb, False) + native_weight * ~A.v[cand, cur[nz, nx]]
+                    else:
+                        cost += _pair_err(E, nb, cand, False) + native_weight * ~A.v[cur[nz, nx], cand]
+                best = cand[int(np.argmin(cost))]
+                if best != cur[z, x]:
+                    cur[z, x] = best
+                    moved += 1
+        changed += moved
+        if not moved:
+            break
+    fit = float((stack_light8(A)[cur[todo]] == blocks[todo]).mean()) if todo.any() else 1.0
+    return A.lo[cur], A.up[cur], cur, todo, dict(cells=int(todo.sum()), changed=int(changed), shelf_match=round(fit, 4))

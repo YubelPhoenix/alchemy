@@ -102,7 +102,12 @@ def test_repair_and_passes_make_one_walkable_continent(angara):
     g = synthesize(disk(64, 26), seed=1)
     lo, up, cur = q.tile(g, seed=1)
     seams0 = q.seams(cur)[1]
-    lo, up, cur, info = repair(angara, g, cur.copy())
+    land4 = np.repeat(np.repeat(~np.isin(g, (OCEAN, SHALLOWS)), 8, 0), 8, 1)
+    from geography import coast, shelf
+    _, _, cur, frozen, cinfo = coast(angara, g, cur.copy(), land4)
+    assert cinfo['shoreline_match'] > 0.9                       # the drawn shore follows the 4 px design
+    _, _, cur, fz, _ = shelf(angara, g, cur, land4, frozen=frozen, seed=1)
+    lo, up, cur, info = repair(angara, g, cur, frozen=frozen | fz)
     assert q.seams(cur)[1] < seams0                             # visible seams fall
     # The engine's collision kind matches the geography: rivers are water, ranges block, bridges walk.
     kind, need = stack_kind(angara)[cur], needed_kind(g)
@@ -115,3 +120,4 @@ def test_repair_and_passes_make_one_walkable_continent(angara):
     assert tr['landings_on_main'] > 0.9 * tr['landings']
     lo = neutral_encounters(lo)
     assert not (lo.astype(np.int64) & REGION_BITS).any()       # no encounter region inherited from Angara
+

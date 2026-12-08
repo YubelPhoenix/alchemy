@@ -124,6 +124,9 @@ The two-bank correction changes measured Angara class proportions; the mountain-
 
 `worldforge.py continent --dir D --index I --seed S` now runs, after native quilting:
 
+0. `coast` redraws every cell the design's 4 px shoreline crosses (and its ring) with the native stack whose
+   own water/land pattern follows it (95% sample match), and `shelf` gives the shallow shelf a noisy natural
+   outer edge from Angara's light/deep water stacks. Both are frozen for the steps below.
 1. `repair` re-chooses native stacks where a join is worse than Angara's own 90th-percentile seam (0.1147),
    where a cell's class was cut away (rivers, bridges, ranges), or where the engine's collision kind disagrees
    with the geography (a river must be water, a range must block, a bridge or path must be walkable).
@@ -140,3 +143,9 @@ covers 0.42 of land (Angara 0.58), and 27% of river samples are bank land.
 
 The reference is the stock table (`reference.py`): `--reference`, this checkout if still stock, or main
 exported read-only from Git. No ROM, emulator or games/ edit is involved; mGBA screenshots are GPT's step.
+
+Update, same day: with `coast`, `shelf` and winding rivers (synthesize descends around rough ground, `meander`),
+Namaris candidate 0 seed 0 reaches seams 7.8%, shoreline match 0.954, main walkable share 0.993, 0 cut-off
+regions; seeds 1-4: seams 7.4-7.7%, 0 cut-off regions. Landings fall to ~1,200 (the shore cells now carry real
+water samples) with 95% on the main region. Still open: upper layer 0.44 of land (Angara 0.58), non-native pairs
+30%, some straight river runs and a blocky outer shelf in sheltered bays.

@@ -106,7 +106,7 @@ def cmd_continent(a, cls, info):
     """Believable continental terrain on a placed candidate: Angara-measured geography, native patch quilting."""
     from coast import render_words, NativeModel
     from native import Angara
-    from geography import synthesize, Quilter, validate, repair, link_passes, neutral_encounters, traversal
+    from geography import synthesize, Quilter, validate, repair, link_passes, neutral_encounters, traversal, coast, shelf
     from check import geography
     src = json.loads((a.dir / 'manifest.json').read_text())
     if src['canon_sha256'] != hashlib.sha256(cls.tobytes()).hexdigest():
@@ -131,7 +131,12 @@ def cmd_continent(a, cls, info):
     quilted = dict(terrain=validate(A, g, lo, up, cur, q), traversal=traversal(A, g, lo, up))
     # Repair visible seams and features cut by the quilt, open passes in the drawn 4 px collision, and clear the
     # encounter regions copied from Angara (bits 24-30) so Namaris gets its own provisional neutral value.
-    lo, up, cur, rinfo = repair(A, g, cur.copy())
+    # Follow the design's 4 px shoreline and give the shelf a natural edge; repair leaves those cells alone.
+    land4 = np.pad(land, pad)
+    _, _, cur, frozen, cinfo = coast(A, g, cur.copy(), land4)
+    _, _, cur, fz, sinfo = shelf(A, g, cur, land4, frozen=frozen, seed=a.seed)
+    lo, up, cur, rinfo = repair(A, g, cur, frozen=frozen | fz)
+    rinfo.update(coast=cinfo, shelf=sinfo)
     lo, up, g, cur, linfo = link_passes(A, g, cur)
     lo = neutral_encounters(lo)
     render_words(t, lo, up, scale=2).save(f'{stem}.png')
