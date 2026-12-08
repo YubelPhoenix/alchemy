@@ -59862,10 +59862,9 @@ msgstr "Medicinal herbs.\nSome bundles have been\nset aside for the road.{end_wa
 msgctxt "MsgXianInteriorsTheresAKimonoItLooksLike"
 msgid "10658"
 msgstr ""
-"There's a kimono.{page_break}"
-"It looks like a\n"
-"nightgown for guests\n"
-"staying at the inn.{end_wait}"
+"A night robe for guests.\n"
+"The sleeves have been\n"
+"mended more than once.{end_wait}"
 
 msgctxt "MsgXianInteriorsItsJustASalesReportIt"
 msgid "10659"

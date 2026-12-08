@@ -1,0 +1,6 @@
+{
+  "name": "LamakanDesert_AshAddressesGaret",
+  "doc": "Ash Jenna turns toward Garet after he challenges her identity. Existing caller owns the event and portrait-aware speech.",
+  "actors": ["ACTOR_LAMAKAN_ASH_JENNA", "ACTOR_GARET"],
+  "beats": [{"face": "ACTOR_LAMAKAN_ASH_JENNA", "toward": "ACTOR_GARET"}, {"wait": 12}]
+}

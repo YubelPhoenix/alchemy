@@ -115,7 +115,7 @@ enum LamakanDesertMetatileBehavior {
   MB_LAMAKAN_DESERT_SAND = 21, ///< sand, where each moving frame adds heat
   MB_LAMAKAN_DESERT_PIT = 22,  ///< by an Ant Lion's pit, under Reveal too
   MB_LAMAKAN_DESERT_SLOPE = 30, ///< sand that carries the leader south
-  MB_LAMAKAN_SURVEY_MARK = 55, // cave-only examine tile
+  MB_LAMAKAN_SURVEY_MARK = 55, // cave-only revealed trail (step or examine)
   MB_LAMAKAN_UPPER_TRACE = 56 // optional second examine tile
 };
 
@@ -543,6 +543,9 @@ static void LamakanDesert_AshJennaFinale(void) {
   LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleGaret);
   Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  // Eventforge: Ash Jenna addresses Garet (outer event owns control).
+  Actor_FaceActor(ACTOR_LAMAKAN_ASH_JENNA, ACTOR_GARET, 0);
+  Event_WaitFrames(12);
   Event_SetMessageId(MsgDarkFinaleJenna3);
   LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleIvan);
@@ -562,6 +565,9 @@ static void LamakanDesert_AshJennaFinale(void) {
     Event_SetMessageId(MsgDarkFinaleJennaThievesAnswer);
     LamakanDesert_AshJennaSays();
   }
+  // Eventforge: Ash Jenna addresses Isaac (outer event owns control).
+  Actor_FaceActor(ACTOR_LAMAKAN_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
+  Event_WaitFrames(10);
   Event_SetMessageId(MsgDarkFinaleIsaacDemand);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   // Make her aim concrete without changing the party's objective or route.
@@ -1844,6 +1850,8 @@ struct Trigger gLamakanDesertTriggers[] = {
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_PIT, FLAG_DESERT_EVENT_RUNNING, EVENT(LamakanDesert_FallIntoPit) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_SLOPE, CONDITION_ALWAYS, EVENT(LamakanDesert_SlideDownDune) },
     { TRIGGER_STEP, 40, CONDITION_ALWAYS, EVENT(LamakanDesert_MeetManticore) },
+    // Both direct approach and deliberate examination resolve the same revealed trail.
+    { TRIGGER_STEP, MB_LAMAKAN_SURVEY_MARK, IF_FLAG_SET(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING), EVENT(LamakanDesert_RecordSurvey) },
     { TRIGGER_STEP, MB_LAMAKAN_UPPER_TRACE, IF_FLAG_SET(FLAG_LAMAKAN_UPPER_TRACE_FOUND), EVENT(LamakanDesert_StepOnUpperTrace) },
     { TRIGGER_TALK, ACTOR_MANTICORE, FLAG_LAMAKAN_MANTICORE_BEATEN, EVENT(LamakanDesert_FightManticore) },
     { TRIGGER_TALK, ACTOR_SMOG, CONDITION_ALWAYS, EVENT(LamakanDesert_TalkToSmog) },

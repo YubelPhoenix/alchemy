@@ -2154,6 +2154,13 @@
       "original": "There's a book entitled\\n\"Gems of Angara.\"{end_wait}",
       "revised": "A book: Gems of Angara.\nIts pages are worn where\nthe prices are listed.{end_wait}",
       "reason": "Environmental detail on trade and the value of Angaran gems; no attribution of wrongdoing or change to the plot."
+    },
+    {
+      "id": "10658",
+      "context": "MsgXianInteriorsTheresAKimonoItLooksLike",
+      "original": "There's a kimono.{page_break}It looks like a\\nnightgown for guests\\nstaying at the inn.{end_wait}",
+      "revised": "A night robe for guests.\nThe sleeves have been\nmended more than once.{end_wait}",
+      "reason": "Xian inn environmental detail: a guest robe repaired repeatedly, consistent with local recovery and no plot change."
     }
   ],
   "additions": [
