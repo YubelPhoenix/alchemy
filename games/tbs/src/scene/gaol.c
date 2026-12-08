@@ -1076,7 +1076,19 @@ static void VeilrestGardenBasket(void) {
 }
 static void VeilrestReliefAttendant(void) {
  Event_Start();
- if (GameFlag_Get(FLAG_VEILREST_HERB_GIVEN) && GameFlag_Get(FLAG_VEILREST_WATER_DELIVERED))
+ /* The relief attendant carries supplies to the kitchen. An actual drawn
+  * bucket is required; declining preserves it for the original route. */
+ if (!GameFlag_Get(FLAG_VEILREST_WATER_DELIVERED) &&
+     GameFlag_Get(FLAG_VEILREST_WATER_REQUEST) &&
+     GameFlag_Get(FLAG_VEILREST_BUCKET_BORROWED) &&
+     GameFlag_Get(FLAG_VEILREST_WATER_DRAWN)) {
+   Event_SetMessageId(MsgVeilrestWaterHandoverChoice);
+   Event_OpenMessage(ACTOR_FIRST_PLACED+1,0);
+   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0)==0) {
+     GameFlag_Set(FLAG_VEILREST_WATER_DELIVERED);
+     BlackmereSay(ACTOR_FIRST_PLACED+1,MsgVeilrestWaterHandoverThanks);
+   } else BlackmereSay(ACTOR_FIRST_PLACED+1,MsgVeilrestWaterHandoverDecline);
+ } else if (GameFlag_Get(FLAG_VEILREST_HERB_GIVEN) && GameFlag_Get(FLAG_VEILREST_WATER_DELIVERED))
    BlackmereSay(ACTOR_FIRST_PLACED+1,MsgWeyardVeilrestReliefBoth);
  else if (GameFlag_Get(FLAG_VEILREST_HERB_GIVEN))
    BlackmereSay(ACTOR_FIRST_PLACED+1,MsgWeyardVeilrestReliefMedicine);

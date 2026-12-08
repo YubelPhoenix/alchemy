@@ -24416,10 +24416,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "05033"
-msgstr ""
-"I hope we don't get\n"
-"trapped by another\n"
-"boulder!{end_wait}"
+msgstr "I was afraid we would\nnever get out of there.\nNo more boulders, please!{end_wait}"
 
 msgctxt "message"
 msgid "05034"
@@ -70680,3 +70677,15 @@ msgstr "Are we ready to face\nthe thieves?{end_now}"
 msgctxt "MsgWeyardAltinSupplyWithdraw"
 msgid "12951"
 msgstr "Back into the tunnel.\nWe will return when\nwe are ready.{end_wait}"
+
+msgctxt "MsgVeilrestWaterHandoverChoice"
+msgid "12952"
+msgstr "I am going to the kitchen.\nShall I take that water\nwith me?{end_now}"
+
+msgctxt "MsgVeilrestWaterHandoverThanks"
+msgid "12953"
+msgstr "I will see it to the cook.\nThe host can prepare\nyour beds now.{end_wait}"
+
+msgctxt "MsgVeilrestWaterHandoverDecline"
+msgid "12954"
+msgstr "Of course. Take it to\nthe cook yourself.\nShe is waiting for it.{end_wait}"

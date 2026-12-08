@@ -31,9 +31,11 @@ class VeilrestRelief(unittest.TestCase):
     if n in seen or n in blocked or not(0<=n[0]<m.W and 0<=n[1]<m.H):continue
     if m.cell(0,*n)[1]==0:seen.add(n);q.append(n)
   for n in ((17,11),(7,13),(6,22),(24,11),(25,22),(17,21),(21,12)):self.assertIn(n,seen)
- def test_reaction_has_no_reward_or_mutation(self):
+ def test_reaction_has_only_earned_water_delivery_mutation(self):
   body=self.c.split('static void VeilrestReliefAttendant(void) {',1)[1].split('static const struct ActorTemplate',1)[0]
-  self.assertNotIn('GameFlag_Set',body);self.assertNotIn('PartyInventory_',body)
-  self.assertEqual(body.count('BlackmereSay('),4)
+  # Pass458: the attendant may accept an actual drawn bucket, never grant items.
+  self.assertEqual(body.count('GameFlag_Set('),1)
+  self.assertIn('GameFlag_Set(FLAG_VEILREST_WATER_DELIVERED)',body)
+  self.assertNotIn('PartyInventory_',body)
   self.assertIn('FLAG_VEILREST_HERB_GIVEN) && GameFlag_Get(FLAG_VEILREST_WATER_DELIVERED)',body)
 if __name__=='__main__':unittest.main()

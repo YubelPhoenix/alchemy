@@ -2140,6 +2140,13 @@
       "original": "Do you know what\\na mirage is?{end_now}",
       "revised": "Do you know how a mirage\ncan deceive the eye?{end_now}",
       "reason": "Hama’s existing mirage question: emphasize deceptive perception without changing choice or Reveal teaching."
+    },
+    {
+      "id": "05033",
+      "context": "message",
+      "original": "I hope we don't get\\ntrapped by another\\nboulder!{end_wait}",
+      "revised": "I was afraid we would\nnever get out of there.\nNo more boulders, please!{end_wait}",
+      "reason": "Retain the rescued child’s fear of another boulder; express the experience without inventing an outcome."
     }
   ],
   "additions": [
@@ -3513,6 +3520,24 @@
       "context": "MsgWeyardAltinSupplyWithdraw",
       "text": "Back into the tunnel.\nWe will return when\nwe are ready.{end_wait}",
       "reason": "Mandatory Altin relief ambush preparation and safe retreat, with pending flag intact."
+    },
+    {
+      "id": "12952",
+      "context": "MsgVeilrestWaterHandoverChoice",
+      "text": "I am going to the kitchen.\nShall I take that water\nwith me?{end_now}",
+      "reason": "Optional earned water handover through the existing relief attendant."
+    },
+    {
+      "id": "12953",
+      "context": "MsgVeilrestWaterHandoverThanks",
+      "text": "I will see it to the cook.\nThe host can prepare\nyour beds now.{end_wait}",
+      "reason": "Optional earned water handover through the existing relief attendant."
+    },
+    {
+      "id": "12954",
+      "context": "MsgVeilrestWaterHandoverDecline",
+      "text": "Of course. Take it to\nthe cook yourself.\nShe is waiting for it.{end_wait}",
+      "reason": "Optional earned water handover through the existing relief attendant."
     }
   ],
   "item_slot_allocations": [
