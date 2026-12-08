@@ -1,0 +1,139 @@
+[
+  {
+    "candidate": {
+      "row": 183,
+      "base_row": 93,
+      "role": "boss",
+      "name": "sluice_sentinel",
+      "fields": {
+        "name": "              ",
+        "level": 19,
+        "hp": 2349,
+        "atk": 272,
+        "def": 75,
+        "agi": 44,
+        "luck": 2,
+        "turns": 2,
+        "elementPreset": 23,
+        "abilities": [
+          473,
+          473,
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK"
+        ],
+        "weakEffects": [
+          "ABILITY_EFFECT_DEFENSE_DOWN_2",
+          "ABILITY_EFFECT_DEFENSE_DOWN"
+        ],
+        "coins": 1777,
+        "item": "ITEM_VIAL",
+        "itemChance": 7,
+        "experience": 1159
+      }
+    },
+    "estimate": {
+      "rounds_to_fell": 11.9,
+      "enemy_round_share_of_party_hp": 0.254,
+      "enemy_round_share_of_weakest": 1.599,
+      "members_faster": 4,
+      "note": "plain attacks only; confirm with the combat simulator and a native battle"
+    },
+    "status": "proposal only; inherited abilities, rewards, element, sprite, name and ID require review; row not allocated"
+  },
+  {
+    "candidate": {
+      "row": 183,
+      "base_row": 123,
+      "role": "regular",
+      "name": "reservoir_statue",
+      "fields": {
+        "name": "              ",
+        "level": 19,
+        "hp": 1300,
+        "pp": 80,
+        "atk": 156,
+        "def": 53,
+        "agi": 62,
+        "luck": 30,
+        "turns": 1,
+        "elementPreset": 25,
+        "targetStrategy": "TARGET_STRATEGY_RANDOM",
+        "actionStrategy": "ACTION_STRATEGY_FALLING",
+        "abilities": [
+          37,
+          100,
+          25,
+          424,
+          "ABILITY_ATTACK",
+          34,
+          28,
+          "ABILITY_ATTACK"
+        ],
+        "weakEffects": [
+          "ABILITY_EFFECT_RESISTANCE_DOWN_2",
+          "ABILITY_EFFECT_RESISTANCE_DOWN"
+        ],
+        "coins": 2400,
+        "item": "ITEM_LUCKY_MEDAL",
+        "itemChance": 1,
+        "experience": 496
+      }
+    },
+    "estimate": {
+      "rounds_to_fell": 5.4,
+      "enemy_round_share_of_party_hp": 0.05,
+      "enemy_round_share_of_weakest": 0.312,
+      "members_faster": 4,
+      "note": "plain attacks only; confirm with the combat simulator and a native battle"
+    },
+    "status": "proposal only; inherited abilities, rewards, element, sprite, name and ID require review; row not allocated"
+  },
+  {
+    "candidate": {
+      "row": 183,
+      "base_row": 55,
+      "role": "elite",
+      "name": "culvert_calamar",
+      "fields": {
+        "name": "              ",
+        "level": 19,
+        "hp": 470,
+        "atk": 238,
+        "def": 65,
+        "agi": 79,
+        "luck": 1,
+        "turns": 1,
+        "elementPreset": 24,
+        "abilities": [
+          466,
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK",
+          "ABILITY_ALLY_SEARCH",
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK",
+          "ABILITY_ATTACK"
+        ],
+        "weakEffects": [
+          "ABILITY_EFFECT_STUN"
+        ],
+        "coins": 428,
+        "item": "ITEM_ELIXIR",
+        "itemChance": 5,
+        "experience": 320
+      }
+    },
+    "estimate": {
+      "rounds_to_fell": 2.2,
+      "enemy_round_share_of_party_hp": 0.104,
+      "enemy_round_share_of_weakest": 0.657,
+      "members_faster": 4,
+      "note": "plain attacks only; confirm with the combat simulator and a native battle"
+    },
+    "status": "proposal only; inherited abilities, rewards, element, sprite, name and ID require review; row not allocated"
+  }
+]
