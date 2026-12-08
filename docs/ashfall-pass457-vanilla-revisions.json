@@ -2035,6 +2035,13 @@
       "original": "The sea was calm, but\\nthat monster sure gave\\nthem a rough ride.{end_wait}",
       "revised": "The sea was calm, but\nthat monster left them\nshaken all the same.{end_wait}",
       "reason": "Reframe the existing seasick-tourist answer around the danger of the actual crossing, preserving the original response branch."
+    },
+    {
+      "id": "07959",
+      "context": "message",
+      "original": "The ship was attacked by\\nmonsters? It came within\\ninches of sinking? Wow!{end_wait}",
+      "revised": "The ship nearly sank?\nThose passengers were\nlucky to reach shore.{end_wait}",
+      "reason": "Preserve the witnessed danger of the crossing while replacing flippant admiration with concern."
     }
   ],
   "additions": [
@@ -3275,6 +3282,24 @@
       "context": "MsgWeyardDockTraceInquiry",
       "text": "We chased a false lead.\nAsk who started this\nrumor before we go?{end_now}",
       "reason": "Earned Lamakan detour disproof lets the player choose an actual independent witness interview at mandatory Tolbi landfall."
+    },
+    {
+      "id": "12930",
+      "context": "MsgWeyardGaolLockerBoth",
+      "text": "A locker is listed, but\nwe lack its number and\ncode. Search both wards.{end_wait}",
+      "reason": "Archive locker evidence feedback; no evidence or reward credited."
+    },
+    {
+      "id": "12931",
+      "context": "MsgWeyardGaolLockerNumber",
+      "text": "We have the code, but\nneed the locker number.\nSearch the intake room.{end_wait}",
+      "reason": "Archive locker evidence feedback; no evidence or reward credited."
+    },
+    {
+      "id": "12932",
+      "context": "MsgWeyardGaolLockerCode",
+      "text": "We have the number, but\nneed the locker code.\nSearch the ward.{end_wait}",
+      "reason": "Archive locker evidence feedback; no evidence or reward credited."
     }
   ],
   "item_slot_allocations": [

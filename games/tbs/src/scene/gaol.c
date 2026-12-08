@@ -374,9 +374,15 @@ static void ArchiveLever(void) {
  * the archive investigation. A full bag leaves the reward recoverable. */
 static void ArchiveVest(void) {
  if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||
-     !GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS) ||
-     !GameFlag_Get(FLAG_GAOL_WARD_MARKS) ||
      GameFlag_Get(FLAG_GAOL_ARCHIVE_VEST)) return;
+ if (!GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS)) {
+   FieldMessage_Show(GameFlag_Get(FLAG_GAOL_WARD_MARKS) ? MsgWeyardGaolLockerNumber : MsgWeyardGaolLockerBoth,1);
+   return;
+ }
+ if (!GameFlag_Get(FLAG_GAOL_WARD_MARKS)) {
+   FieldMessage_Show(MsgWeyardGaolLockerCode,1);
+   return;
+ }
  if (PartyInventory_Add(ITEM_WARDED_VEST)==-1) {
    FieldMessage_Show(MsgWeyardGaolVestFull,1);
  } else {

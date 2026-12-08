@@ -42526,10 +42526,7 @@ msgstr "The sea was calm, but\nthat monster left them\nshaken all the same.{end_
 
 msgctxt "message"
 msgid "07959"
-msgstr ""
-"The ship was attacked by\n"
-"monsters? It came within\n"
-"inches of sinking? Wow!{end_wait}"
+msgstr "The ship nearly sank?\nThose passengers were\nlucky to reach shore.{end_wait}"
 
 msgctxt "MsgKalaySilkRoadBlocked"
 msgid "07960"
@@ -70632,3 +70629,15 @@ msgstr "We kept the reserve off\nthe old route lists.\nAsk me before you leave.{
 msgctxt "MsgWeyardDockTraceInquiry"
 msgid "12929"
 msgstr "We chased a false lead.\nAsk who started this\nrumor before we go?{end_now}"
+
+msgctxt "MsgWeyardGaolLockerBoth"
+msgid "12930"
+msgstr "A locker is listed, but\nwe lack its number and\ncode. Search both wards.{end_wait}"
+
+msgctxt "MsgWeyardGaolLockerNumber"
+msgid "12931"
+msgstr "We have the code, but\nneed the locker number.\nSearch the intake room.{end_wait}"
+
+msgctxt "MsgWeyardGaolLockerCode"
+msgid "12932"
+msgstr "We have the number, but\nneed the locker code.\nSearch the ward.{end_wait}"

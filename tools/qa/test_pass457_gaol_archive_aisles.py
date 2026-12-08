@@ -29,7 +29,10 @@ def test_exact_shelf_relocation():
         current=(ROOT/f).read_bytes()
         if f.endswith('/gaol.c'):
             def archive(b): return b.split(b'/* Evidence archive:',1)[1].split(b'/* Ossuary:',1)[0]
-            assert archive(current)==archive(original)
+            old = b' if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||\n     !GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS) ||\n     !GameFlag_Get(FLAG_GAOL_WARD_MARKS) ||\n     GameFlag_Get(FLAG_GAOL_ARCHIVE_VEST)) return;'
+            revised = b' if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||\n     GameFlag_Get(FLAG_GAOL_ARCHIVE_VEST)) return;\n if (!GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS)) {\n   FieldMessage_Show(GameFlag_Get(FLAG_GAOL_WARD_MARKS) ? MsgWeyardGaolLockerNumber : MsgWeyardGaolLockerBoth,1);\n   return;\n }\n if (!GameFlag_Get(FLAG_GAOL_WARD_MARKS)) {\n   FieldMessage_Show(MsgWeyardGaolLockerCode,1);\n   return;\n }'
+            assert archive(original).count(old)==1
+            assert archive(current)==archive(original).replace(old,revised)
         else: assert current==original
 
 def test_archive_cross_aisles_and_approaches():
