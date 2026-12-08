@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / 'runner'))
 from native import Angara, CLASSES, MOUNTAIN, RIVER, LAKE, BEACH, SAND, FOREST, OCEAN, SHALLOWS, BRIDGE, PLACEHOLDER  # noqa: E402
+from reference import stock_reference  # noqa: E402
 from geography import synthesize, Quilter, class_shares, noise  # noqa: E402
 
 
@@ -16,7 +17,7 @@ from geography import synthesize, Quilter, class_shares, noise  # noqa: E402
 def angara():
     from naval_terrain import Terrain, ROOT
     from coast import NativeModel
-    t = Terrain(Path(os.environ.get("ASHFALL_WORLDFORGE_REFERENCE", ROOT)))
+    t = Terrain(stock_reference())
     return Angara(t, NativeModel(t))
 
 
@@ -38,7 +39,8 @@ def test_angara_vocabulary_is_complete_and_excludes_placeholders(angara):
 
 def test_angara_classes_are_geographic(angara):
     s = angara.stats['class_share_of_land']
-    assert 0.2 < s['mountain'] < 0.35 and 0.4 < s['grass'] < 0.65 and s['river_and_lake_per_land'] > 0.1
+    # 0.355 with the engine's distinct upper collision bank (GPT, Pass 457); 0.33 with the old shared bank.
+    assert 0.2 < s['mountain'] < 0.4 and 0.4 < s['grass'] < 0.65 and s['river_and_lake_per_land'] > 0.1
     assert (angara.cls == LAKE).sum() > 50                     # the central Angara lake
 
 
