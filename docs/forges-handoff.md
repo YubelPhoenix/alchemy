@@ -75,7 +75,16 @@ Multi-floor (Dec 8): hall dungeons in `dunforge.py` use native doorways unless t
 
 Not yet: ladders (not set in a wall), and native runs.
 
-Left: 1. ~~Altin seams~~ done. 2. ~~Doorways and multi-floor stairs~~ done; ladders left. 3. Set-pieces and puzzles (switch, wheel, gauge,
+Mechanisms (Dec 8, `map_factory/mechanism.py`): the Aqueduct's switch pattern, written once. A step is a trigger
+cell, the steps it needs, the strip it applies, its flag and its messages. `check` refuses circles, unknown
+steps, unwritten messages and undefined flags. `c` writes the step events, trigger rows and the re-apply on
+scene entry, so a saved game reloads the room as left. `solve` writes the puzzles block for `quest/solve.py`.
+`specs/aqueduct/gallery_mechanism.json` and `regulator_mechanism.json` regenerate the logic gaol.c has by hand.
+4 tests. Native mechanisms (Move/Pound pillars, Frost, Growth) are still per-puzzle scene code, as in
+`dunforge.py`'s Move puzzle.
+
+Left: 1. ~~Altin seams~~ done. 2. ~~Doorways and multi-floor stairs~~ done; ladders left. 3. ~~Switch/gauge/wheel
+mechanisms~~ done (mechanism.py); native Psynergy puzzles per design. 3b. Set-pieces and puzzles (switch, wheel, gauge,
 push block) placed as pinned native pieces with their states through statepack. 4. Props (Assetforge).
 
 ## Townforge (`map_factory/townforge.py`)

@@ -1,0 +1,9 @@
+{"scene": "AqueductGallery", "prefix": "Aqueduct", "sound": "SE_SWITCH",
+ "note": "The gallery's three sluices as gaol.c has them (AqueductWest/Outlet/East): regenerates the same logic.",
+ "steps": [
+  {"name": "West", "trigger": 50, "flag": "FLAG_AQUEDUCT_WEST", "requires": [], "strip": "sAqueductWest",
+   "done": "MsgWeyardAqueductWest", "repeat": "MsgWeyardAqueductRepeat"},
+  {"name": "Outlet", "trigger": 51, "flag": "FLAG_AQUEDUCT_OUTLET", "requires": ["West"], "strip": "sAqueductOutlet",
+   "done": "MsgWeyardAqueductOutlet", "need": "MsgWeyardAqueductNeedWest", "repeat": "MsgWeyardAqueductRepeat"},
+  {"name": "East", "trigger": 52, "flag": "FLAG_AQUEDUCT_EAST", "requires": ["Outlet"], "strip": "sAqueductEast",
+   "done": "MsgWeyardAqueductEast", "need": "MsgWeyardAqueductNeedWest", "repeat": "MsgWeyardAqueductRepeat"}]}
