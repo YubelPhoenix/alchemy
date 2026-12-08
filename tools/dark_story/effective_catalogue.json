@@ -209,6 +209,11 @@
       "context": "MsgAlpineCrossingLamaTempleYouWhoSpeakToMeI",
       "tsv": "You who speak to me...\\nI sense great insecurity\\nand anxiety within you.{end_wait}",
       "effective": "You who speak to me...\\nYour mind is troubled.\\nFear follows you here.{end_wait}"
+    },
+    "08694": {
+      "context": "MsgTolbiMamaWhyListen",
+      "tsv": "Mama, why did you\nlisten to my brother?{end_wait}",
+      "effective": "Mama, why believe him?\nWe need the money\nfor our rent.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
