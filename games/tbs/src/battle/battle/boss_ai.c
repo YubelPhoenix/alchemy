@@ -985,8 +985,24 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
       action->effect != ABILITY_EFFECT_SEAL) {
     for (i = 0; i < count; i++) {
       struct Unit *member = Unit_GetFar(unitIds[i]);
-      if (unitIds[i] == MIA && member->hp > 0 && member->psySeal)
-        return i;
+      if (unitIds[i] == MIA && member->hp > 0 && member->psySeal) {
+        s32 j;
+        s32 best = -1;
+        // Defending the sealed healer counters the follow-up. If another
+        // exposed living foe is reachable, strike the most injured one.
+        if (member->defendLevel != 0) {
+          for (j = 0; j < count; j++) {
+            struct Unit *other = Unit_GetFar(unitIds[j]);
+            if (unitIds[j] == MIA || other->hp <= 0 || other->hpMax <= 0 ||
+                other->defendLevel != 0)
+              continue;
+            if (best < 0 || other->hp * Unit_GetFar(unitIds[best])->hpMax <
+                Unit_GetFar(unitIds[best])->hp * other->hpMax)
+              best = j;
+          }
+        }
+        return best >= 0 ? best : i;
+      }
     }
   }
 

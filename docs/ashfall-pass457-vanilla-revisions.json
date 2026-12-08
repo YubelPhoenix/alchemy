@@ -2042,6 +2042,13 @@
       "original": "The ship was attacked by\\nmonsters? It came within\\ninches of sinking? Wow!{end_wait}",
       "revised": "The ship nearly sank?\nThose passengers were\nlucky to reach shore.{end_wait}",
       "reason": "Preserve the witnessed danger of the crossing while replacing flippant admiration with concern."
+    },
+    {
+      "id": "06720",
+      "context": "MsgXianDidMonstersInAltinSpit",
+      "original": "Did the monsters in\\nAltin spit water?{end_now}",
+      "revised": "Did the monsters in Altin\nspit all that water?\nIs Feizhi right?{end_now}",
+      "reason": "Preserve the old man’s Yes/No question about Feizhi’s alarming account of the Altin water monsters and both response branches."
     }
   ],
   "additions": [

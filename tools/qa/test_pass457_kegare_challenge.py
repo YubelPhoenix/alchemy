@@ -65,11 +65,11 @@ def test_direct_attack_only_prioritizes_living_sealed_mia():
     run_c('''#include <assert.h>
 typedef int s32;
 enum{ENEMY_ID_FIRST=8,ENEMY_ROW_KEGARE_CAMPAIGN=170,ALLY_MAX=7,MIA=3,ABILITY_FORMULA_MASK=15,ABILITY_FORMULA_ATTACK=3,ABILITY_EFFECT_DRAIN_PP=1,ABILITY_EFFECT_SEAL=2,BOSS_AIM_STOCK=-1};
-struct Unit {int id,hp,psySeal;};struct AbilityDefinition {int range,flags,effect;};static struct Unit units[129];
+struct Unit {int id,hp,psySeal,hpMax,defendLevel;};struct AbilityDefinition {int range,flags,effect;};static struct Unit units[129];
 static struct Unit *Unit_GetFar(int i){return &units[i];}
 static int choose(int userId,struct AbilityDefinition *action,const int *unitIds,int count){int i;struct Unit *user=Unit_GetFar(userId);
 '''+code+'''return BOSS_AIM_STOCK;}
-int main(void){int ids[]={0,2,3};struct AbilityDefinition a={1,0x83,0};units[128].id=178;units[3].hp=100;units[3].psySeal=1;assert(choose(128,&a,ids,3)==2);assert(choose(128,&a,ids,2)==-1);units[3].psySeal=0;assert(choose(128,&a,ids,3)==-1);units[3].psySeal=1;units[3].hp=0;assert(choose(128,&a,ids,3)==-1);units[3].hp=100;a.range=3;assert(choose(128,&a,ids,3)==-1);a.range=1;a.flags=0x84;assert(choose(128,&a,ids,3)==-1);a.flags=0x83;a.effect=2;assert(choose(128,&a,ids,3)==-1);a.effect=1;assert(choose(128,&a,ids,3)==-1);a.effect=0;units[128].id=112;assert(choose(128,&a,ids,3)==-1);return 0;}
+int main(void){int ids[]={0,2,3};struct AbilityDefinition a={1,0x83,0};units[128].id=178;units[3].hp=100;units[3].psySeal=1;assert(choose(128,&a,ids,3)==2);assert(choose(128,&a,ids,2)==-1);units[3].psySeal=0;assert(choose(128,&a,ids,3)==-1);units[3].psySeal=1;units[3].hp=0;assert(choose(128,&a,ids,3)==-1);units[3].hp=100;a.range=3;assert(choose(128,&a,ids,3)==-1);a.range=1;a.flags=0x84;assert(choose(128,&a,ids,3)==-1);a.flags=0x83;a.effect=2;assert(choose(128,&a,ids,3)==-1);a.effect=1;assert(choose(128,&a,ids,3)==-1);a.effect=0;units[0].hp=40;units[0].hpMax=100;units[2].hp=100;units[2].hpMax=400;units[3].hpMax=200;units[3].defendLevel=1;assert(choose(128,&a,ids,3)==1);units[2].defendLevel=1;assert(choose(128,&a,ids,3)==0);units[0].hp=0;assert(choose(128,&a,ids,3)==2);units[0].hp=40;units[0].defendLevel=1;assert(choose(128,&a,ids,3)==2);units[3].defendLevel=0;assert(choose(128,&a,ids,3)==2);units[128].id=112;assert(choose(128,&a,ids,3)==-1);return 0;}
 ''')
 
 def test_dialogue_registration():

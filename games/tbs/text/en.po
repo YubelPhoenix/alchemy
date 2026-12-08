@@ -35120,9 +35120,7 @@ msgstr "Lamakan was always hot.\nNow I fear the heat\nwill kill anyone there.{en
 
 msgctxt "MsgXianDidMonstersInAltinSpit"
 msgid "06720"
-msgstr ""
-"Did the monsters in\n"
-"Altin spit water?{end_now}"
+msgstr "Did the monsters in Altin\nspit all that water?\nIs Feizhi right?{end_now}"
 
 msgctxt "message"
 msgid "06721"
