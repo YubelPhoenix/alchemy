@@ -6,11 +6,11 @@ class Pass350(unittest.TestCase):
  def test_sarah_evidence_orders(self):
   s=section('kalay.c','static void Kalay_TalkToSarah(void) {','  // This action is independent')
   code=s[s.index('  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED)'):]
-  symbols=sorted(set(re.findall(r'(?:FLAG_\w+|MsgWeyard\w+|ACTOR_PARTY_LEADER)',code)))
+  symbols=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+|ACTOR_PARTY_LEADER)',code)))
   run_c('''#include <assert.h>
 #include <string.h>
-'''+ 'enum{'+','.join(symbols)+'};\n'+'''
-static int f[32],msg,n,logbuf[16];
+'''+ 'enum{'+','.join(symbols)+',SYMBOL_COUNT};\n'+'''
+static int f[SYMBOL_COUNT],msg,n,logbuf[16];
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void Event_SetMessageId(int m){msg=m;}
 static void Event_ShowMessageThenWait(int a,int v,int t){assert(a==ACTOR_PARTY_LEADER&&!v&&t==2);logbuf[n++]=msg;}
