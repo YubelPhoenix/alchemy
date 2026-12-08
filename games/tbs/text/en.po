@@ -34070,9 +34070,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "06557"
-msgstr ""
-"Do you know what\n"
-"a mirage is?{end_now}"
+msgstr "Do you know how a mirage\ncan deceive the eye?{end_now}"
 
 msgctxt "message"
 msgid "06558"

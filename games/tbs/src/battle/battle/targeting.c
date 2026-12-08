@@ -410,6 +410,17 @@ s32 BattleAI_ChooseTarget(s32 userId, struct AbilityDefinition *action) {
   if (targetCount == 0)
     return TARGET_PICK_NONE;
 
+  // The relief chief otherwise returns from the stock weighted selector
+  // before the boss hook below is reached. Give only this dedicated row its
+  // earned coordination preference; keep the exact stock RNG fallback.
+  if (action->targetMode == ABILITY_TARGET_FOES && userId > ALLY_MAX &&
+      Unit_GetFar(userId)->id == ENEMY_ID_FIRST + ENEMY_ROW_ALTIN_THIEF_CHIEF) {
+    selected = BossAI_ChooseTarget(userId, action, unitIds, targetPositions,
+                                   targetCount);
+    if (selected == BOSS_AIM_NONE) return TARGET_PICK_NONE;
+    if (selected >= 0) return targetPositions[selected];
+  }
+
   if (action->targetMode == ABILITY_TARGET_FOES && action->range == 1 &&
       ((struct EnemyDefinition *)Enemy_GetDefinitionFar(
            Unit_GetFar(userId)->id))

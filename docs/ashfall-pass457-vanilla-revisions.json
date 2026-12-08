@@ -2133,6 +2133,13 @@
       "original": "We must look a\\nlot like a coastal\\ntown, huh?{end_now}",
       "revised": "We used to have streets.\nNow we look like a coastal\ntown, don't we?{end_now}",
       "reason": "Preserve the flooded-town yes/no exchange while emphasizing loss of ordinary streets."
+    },
+    {
+      "id": "06557",
+      "context": "message",
+      "original": "Do you know what\\na mirage is?{end_now}",
+      "revised": "Do you know how a mirage\ncan deceive the eye?{end_now}",
+      "reason": "Hama’s existing mirage question: emphasize deceptive perception without changing choice or Reveal teaching."
     }
   ],
   "additions": [

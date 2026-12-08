@@ -982,6 +982,23 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
   return slot;
 }
 
+/// The chief can coordinate a strike only while another hired thief can
+/// actually follow his orders. There are two copies of row 179 in this
+/// formation: scan all slots rather than asking FindRow for the first one.
+static s32 BossAI_AltinChiefHasCrew(void) {
+  s32 i;
+  for (i = 0; gBattleWork->enemyIds[i] != BATTLE_UNIT_LIST_END; i++) {
+    s32 id = gBattleWork->enemyIds[i];
+    struct Unit *member;
+    if (id == BATTLE_UNIT_REMOVED) continue;
+    member = Unit_GetFar(id);
+    if (member->id == ENEMY_ID_FIRST + ENEMY_ROW_ALTIN_HIRED_THIEF &&
+        member->hp > 0 && !member->sleep && !member->stun)
+      return 1;
+  }
+  return 0;
+}
+
 /// Altin's hired crew exploits an exposed casualty while its leader can
 /// direct them. A defensive command, recovery or incapacitating the chief
 /// removes this preference. Never choose an invalid candidate or change the
@@ -1013,6 +1030,18 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                         s32 count) {
   struct Unit *user = Unit_GetFar(userId);
   s32 i;
+
+  // The chief joins the crew's pressure with either a plain strike or his
+  // existing Slice. When both accomplices are down or disabled, his stock
+  // weighted choice returns. No ability, action count or damage is changed.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_ALTIN_THIEF_CHIEF &&
+      userId > ALLY_MAX && action->targetMode == ABILITY_TARGET_FOES &&
+      action->range == 1 && BossAI_AltinChiefHasCrew() &&
+      (((action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK &&
+        action->effect == ABILITY_EFFECT_NONE) ||
+       ((action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK_MULTIPLIED &&
+        action->effect == ABILITY_EFFECT_DOUBLE_BLOW_60)))
+    return BossAI_AltinCrewTarget(unitIds, count);
 
   // The relief ambush uses dedicated row 179 with random stock targeting.
   // Only single-target physical strikes are coordinated; other moves and
