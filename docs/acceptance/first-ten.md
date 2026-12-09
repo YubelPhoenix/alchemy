@@ -36,7 +36,7 @@ Remaining checklist (including newly resolved items):
 - [x] `sol-02` [N] Win Menardi duel with earned party. — passed; evidence: 1429
 - [x] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — passed; evidence: 1454, 1456, 1457
 - [x] `sol-04` [N] Leave Sol to adult Vale and keep native checkpoint. — passed; evidence: 1439, 1452, 1434, 1420, 1428, 1408, 1411, 1448
-- [ ] `sol-05` [R] Approve Sol Sanctum presentation and gameplay. — awaiting_author; evidence: pending
+- [x] `sol-05` [R] Approve Sol Sanctum presentation and gameplay. — passed; evidence: docs/acceptance/sol-author-approval.md
 
 ## vault
 
@@ -126,4 +126,4 @@ Remaining checklist (including newly resolved items):
 - [ ] `gondowan-04` [N] Natural testimony into battle. — open; evidence: pending
 - [ ] `gondowan-05` [R] Approve Gondowan campaign. — awaiting_author; evidence: pending
 
-Author sign-off: none. Sol Sanctum ready for review. All 62 remain open. No scope or main changes.
+Author sign-off: Sol Sanctum approved Dec 8, 2026. 1/62 accepted; 61 open. No scope or main changes.

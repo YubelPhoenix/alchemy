@@ -139,11 +139,13 @@
           "id": "sol-05",
           "kind": "R",
           "requirement": "Approve Sol Sanctum presentation and gameplay.",
-          "status": "awaiting_author",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            "docs/acceptance/sol-author-approval.md"
+          ]
         }
       ],
-      "author_signoff": null
+      "author_signoff": "Author approval, Dec 8 2026: I approve Sol Sanctum for assignment closure. Mark it complete and continue."
     },
     "vault": {
       "baseline_evidenced": [

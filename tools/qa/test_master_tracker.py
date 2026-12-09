@@ -98,7 +98,8 @@ def test_every_group_has_a_workstream():
 def test_checkpoint_generator(tmp_path):
     errors = mt.checkpoint(load(), None, [], tmp_path)
     record = json.loads((tmp_path / 'checkpoint.json').read_text())
-    assert record['tree'] and len(record['outstanding']) == len(load()['entries'])
+    assert record['tree']
+    assert {r['id'] for r in record['outstanding']} == {r['id'] for r in load()['entries'] if r['status'] != 'accepted'}
     assert set(record['allocation']['target']) == set(load()['policy']['allocation'])
     assert (tmp_path / 'CHECKPOINT.md').read_text().startswith('# Ashfall checkpoint')
     assert not errors
