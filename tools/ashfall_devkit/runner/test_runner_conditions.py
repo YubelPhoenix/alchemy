@@ -37,6 +37,35 @@ class ActorFacingCondition(unittest.TestCase):
         self.assertFalse(r.g.halted)
         with self.assertRaises(Fail): r.actor_facing(66)
 
+class ActorCollisionFlagsCondition(unittest.TestCase):
+    class Memory:
+        def __init__(self): self.data = {}; self.halted = False
+        def halt(self): self.halted = True
+        def resume(self): self.halted = False
+        def read(self, address, size):
+            assert self.halted
+            return bytes(self.data.get(address+i, 0) for i in range(size))
+        def put(self, address, value, size):
+            self.data.update((address+i,b) for i,b in enumerate(value.to_bytes(size,'little')))
+
+    def test_reads_collision_flags_at_native_actor_offset(self):
+        r = object.__new__(Run); r.g = self.Memory(); r.sym = {'gFieldWork': 0x03000000}
+        r.g.put(0x03000000, 0x02001000, 4)
+        r.g.put(0x02001000+0x14+10*4, 0x02002000, 4)
+        r.g.put(0x02002000+0x59, 0x11, 1)
+        self.assertEqual(r.actor_collision_flags(10), 0x11)
+        self.assertFalse(r.g.halted)
+
+    def test_rejects_bad_actor_ids_and_pointers_and_resumes(self):
+        r = object.__new__(Run); r.g = self.Memory(); r.sym = {'gFieldWork': 0x03000000}
+        with self.assertRaises(Fail): r.actor_collision_flags(66)
+        r.g.put(0x03000000, 0x02001000, 4)
+        with self.assertRaises(Fail): r.actor_collision_flags(9)
+        self.assertFalse(r.g.halted)
+        r.g.put(0x02001000+0x14+9*4, 0x01000000, 4)
+        with self.assertRaises(Fail): r.actor_collision_flags(9)
+        self.assertFalse(r.g.halted)
+
 class VoiceCondition(unittest.TestCase):
     def test_exact_voice(self):
         run = object.__new__(Run)

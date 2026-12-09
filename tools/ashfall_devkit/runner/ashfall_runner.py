@@ -206,6 +206,28 @@ class Run:
         actual = s.actor_position(actor_id)
         if actual is None: raise Fail(f'actor {actor_id} absent')
         return actual
+    def actor_collision_flags(s, actor_id):
+        """Read Actor.collisionFlags (offset 89) without changing game RAM."""
+        if not 0 <= actor_id < 66: raise Fail('actor ID outside FieldWork.actors')
+        s.g.halt()
+        try:
+            fw = int.from_bytes(s.g.read(s.sym['gFieldWork'], 4), 'little')
+            if not 0x02000000 <= fw <= 0x02040000 - 0x11c: raise Fail('invalid FieldWork pointer')
+            ptr = int.from_bytes(s.g.read(fw + 0x14 + 4 * actor_id, 4), 'little')
+            if not 0x02000000 <= ptr <= 0x02040000 - 90: raise Fail(f'actor {actor_id} pointer invalid')
+            return s.g.read(ptr + 89, 1)[0]
+        finally: s.g.resume()
+    def actor_y(s, actor_id):
+        """Read Actor.y (16.16 fixed-point) without changing game RAM."""
+        if not 0 <= actor_id < 66: raise Fail('actor ID outside FieldWork.actors')
+        s.g.halt()
+        try:
+            fw = int.from_bytes(s.g.read(s.sym['gFieldWork'], 4), 'little')
+            if not 0x02000000 <= fw <= 0x02040000 - 0x11c: raise Fail('invalid FieldWork pointer')
+            ptr = int.from_bytes(s.g.read(fw + 0x14 + 4 * actor_id, 4), 'little')
+            if not 0x02000000 <= ptr <= 0x02040000 - 16: raise Fail(f'actor {actor_id} pointer invalid')
+            return int.from_bytes(s.g.read(ptr + 12, 4), 'little', signed=True) / 65536
+        finally: s.g.resume()
     def read_flags_halted(s, ids):
         """Coalesce adjacent flag bytes; caller keeps the CPU halted."""
         ids = sorted(set(ids))
@@ -287,6 +309,14 @@ class Run:
                 for actor_id, want in v.items():
                     actual = s.actor_xz(int(actor_id))
                     if actual != want: bad.append(f'actor {actor_id} position {actual} != {want}')
+            elif k == 'actor_collision_flags':
+                for actor_id, want in v.items():
+                    actual = s.actor_collision_flags(int(actor_id))
+                    if actual != int(want): bad.append(f'actor {actor_id} collision flags {actual:#04x} != {int(want):#04x}')
+            elif k == 'actor_y':
+                for actor_id, want in v.items():
+                    actual = s.actor_y(int(actor_id))
+                    if actual != float(want): bad.append(f'actor {actor_id} height {actual} != {float(want)}')
             elif k in ('actor_near', 'actor_present'):
                 for actor_id, want in v.items():
                     actual = s.actor_position(int(actor_id))
@@ -460,6 +490,8 @@ class Run:
             rec['state'] = s.observe(st['expect']); bad = s.check(st['expect'], rec['state']); rec['ok'] = not bad
             if 'altmiller_rock_state' in st['expect']: rec['rock_state'] = s.altmiller_rock_state()
             if 'actor_xz' in st['expect']: rec['actor_xz'] = {a: s.actor_xz(int(a)) for a in st['expect']['actor_xz']}
+            if 'actor_collision_flags' in st['expect']: rec['actor_collision_flags'] = {a: s.actor_collision_flags(int(a)) for a in st['expect']['actor_collision_flags']}
+            if 'actor_y' in st['expect']: rec['actor_y'] = {a: s.actor_y(int(a)) for a in st['expect']['actor_y']}
             if 'actor_facing' in st['expect']: rec['actor_facing'] = {a: s.actor_facing(int(a)) for a in st['expect']['actor_facing']}
             for k in ('actor_near','actor_present'):
                 if k in st['expect']: rec[k] = {a: s.actor_position(int(a)) for a in st['expect'][k]}
