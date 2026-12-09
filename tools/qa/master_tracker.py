@@ -356,8 +356,40 @@ def manifest_audit(data):
                       f'--show-open); they block acceptance only'] if open_items else [])
 
 
+def finite_acceptance_audit(data):
+    """Frozen acceptance lists are mandatory for their assigned rows."""
+    errors = []
+    for row in data['entries']:
+        ref = row.get('acceptance_checklist')
+        if not ref:
+            continue
+        try:
+            path, ident = ref.split('#', 1)
+            if ident != row['id'] or path != 'docs/acceptance/first-ten.json':
+                raise ValueError('checklist reference mismatch')
+            a = json.loads((ROOT / path).read_text())['assignments'][ident]
+            items = a['items']
+            ids = [i['id'] for i in items]
+            if not items or len(ids) != len(set(ids)):
+                raise ValueError('empty or duplicate checklist items')
+            if any(i['status'] not in {'passed', 'open', 'awaiting_author'} or
+                   (i['status'] == 'passed' and not i['evidence']) for i in items):
+                raise ValueError('invalid checklist status or missing evidence')
+            remaining = [i['id'] for i in items if i['status'] != 'passed']
+            expected = dict(passed=len(items)-len(remaining), total=len(items),
+                            author_signoff=a['author_signoff'], remaining=remaining)
+            if row.get('acceptance_progress') != expected:
+                raise ValueError('tracker progress differs from frozen checklist')
+            if row['status'] == 'accepted' and (remaining or not a['author_signoff']):
+                raise ValueError('accepted before all checklist items and author sign-off')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append(f"{row['id']}: finite acceptance: {exc}")
+    return errors
+
+
 def full_audit(data, rev=None, release=False):
     errors, warnings = audit(data)
+    errors += finite_acceptance_audit(data)
     e, w = manifest_audit(data); errors += e; warnings += w
     for e, w in (neglect_audit(data), rotation_audit(data), evidence_audit(data, release),
                  history_audit(data, rev) if rev else ([], [])):

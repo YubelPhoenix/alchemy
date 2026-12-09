@@ -227,7 +227,8 @@
           "Closest settlement to acceptance (5 open manifest items: visual and natural only).",
           "Pass457: 23 native snow-path cells and two existing-art firewood overlay cells added to the exterior, all original per-layer collision, elevation, events, shapes and map IDs unchanged. Supplykeeper Mind Read now distinguishes road packs/reserve/undecided; resident responds to delivered wood. Existing flags and reward unchanged. Static map and focused host checks pass; new ROM not yet built or played.",
           "Pass457 author-requested exterior polish: 446 visible-layer art cells differ from pinned standard, all 2340 layer cells preserve original behavior, shape, event data and high bits. Four fragmented trees replaced by complete native stamps, six trees have completed native shadows, opaque snow-overlay gaps corrected, corners capped and snow variation added. Five exact-build diagnostic passes, 213 steps: all doors/world-map round trip, all five NPCs and Mind Read, continuous wood reward and save/Continue, road packs persistence and reserve allocation. One first wood attempt failed due pre-existing Nut in fixture; clean party inventory retry passed. Native and static pictures retained; full natural acceptance and further snow/architecture polish remain open.",
-          "Pass459 evidence 1170–1171: initial fixture already held one Nut, retained failed zero-count assertion; corrected 95-step diagnostic exterior start, all doors and world-map re-entry, wood acceptance/delivery, one additional Nut, repeat, cartridge Save/Continue. Natural start, full visual/animation approval and remaining branch checks open."
+          "Pass459 evidence 1170–1171: initial fixture already held one Nut, retained failed zero-count assertion; corrected 95-step diagnostic exterior start, all doors and world-map re-entry, wood acceptance/delivery, one additional Nut, repeat, cartridge Save/Continue. Natural start, full visual/animation approval and remaining branch checks open.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements."
         ],
         "open_native_failures": [
           {
@@ -239,6 +240,18 @@
           }
         ],
         "next_step": "Natural arrival and full natural playthrough; resolve 2 visual findings."
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#waystation",
+      "acceptance_progress": {
+        "passed": 0,
+        "total": 4,
+        "author_signoff": null,
+        "remaining": [
+          "waystation-01",
+          "waystation-02",
+          "waystation-03",
+          "waystation-04"
+        ]
       }
     },
     {
@@ -247,7 +260,7 @@
       "name": "Mournhollow",
       "last_known_pass": 457,
       "evidence_level": "diagnostic",
-      "known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.; Pass385: memorial now asks two evidence-based questions once all four physical clues have been read; wrong conclusions give specific feedback and are retryable, incomplete investigations show missing sources. Existing reconstructed saves skip the new questions. Final native diagnostic correct-answer and repeat test passed with all four clue flags supplied by the initial fixture; long wrong-answer run interrupted after both feedback screenshots. No continuous acquisition or save persistence proved. Pass442: additive abandoned freight point with conditional examination and overgrowth; native four independent clue/door trips, continuous four-clue collection, deductions, repeat and save/reload; wrong-answer retry passed separately. Diagnostic external start only.; Pass457 investigation: 31 worn-earth exterior layout cells improved without collision or trigger changes; diagnostic complete four-clue investigation, interiors, reconstruction and Save/Continue pass on current ROM.; Pass457 records: Records room now uses local storage art instead of duplicated bed, 27 layer edits; all prior reachable cells retained, four gained. Current-build full four-clue investigation and native reload passed.; Pass457: preliminary well-path art connection, architecture remains open.; Pass457: exact new-build diagnostic walked north well approach and southern route with axis-separated waypoints and five-pixel tolerance, resolving previous two route assertions without further map edits. Entire architecture and natural access open.; Pass457 fifth home: exterior expanded from 30x24 to 38x24; northern and southern lane entrances, original 376 reachable cells preserved, 455 connected now; 123 flat interior cells. Append-only scene 262/map 247, native facade and tree/room art, no extra investigation clue or reward. Exact-build diagnostic report 464 passed reciprocal doorway and interior traversal with all seven investigation flags unchanged. Earlier short exit holds, interrupted west-entrance loop, table menu mis-target and interrupted retry retained. Full loop, table readback, native in-room Save/Continue and natural world unlock outstanding. 52 focused host tests passed, 4 skipped, 7894 static story contracts, narrative gate zero new proven findings.; Pass457 Mournhollow/Ossuary: optional joint Blackmere records review requires prior clerk comparison and Ossuary impressions actually shared (0xb3e). Both accounts kept side by side without inventing identities or deaths. Family talk and Mind Read reflect the qualified conclusion. Existing Smoke Bomb preserved; separate one-time Hard Nut (0xc2, permanent defense-growth consumable) from workshop travel stores, flag 0xb3f after successful add only. Exact-build connected 37-step witness report-to-clerk-to-workshop-to-Save/Continue passes with earlier records seeded; earned/repeat/Continue, unearned and full-bag controls passed. Native family readback and full-bag clear/retry still open.; Combined build retains Mournhollow East Home and its reciprocal entry/exit.; Pass457 Blackmere workshop aftercare: distinct post-joint reward talk and Mind Read, existing separate rewards, order, full-inventory retry and no duplicate awards verified in exact-source host tests. No new flags or rewards.; Pass457 regional approaches: 34 local native grass/weed art edits narrow the eastern lane visually, retaining all original collision, triggers and shape data. Final 827 full 120-step four-clue investigation, reconstruction and Save/Continue; 829 eastern lane to East Home and return (18 steps), all seven clue/reconstruction flags remain clear. Natural unlock, table readback, complete architecture and visual approval still open.; Pass457 East Home table now offers an optional investigation signpost using existing clue and reconstruction flags. Four native controls 990–993 show correct text, unchanged flags and coins, all-clues in-room Save/Continue; four initial NPC-cursor assertion failures 986–989 retained. All 32 host states checked. No extra clue, reward or geometry changes; full natural access and retrospective visual review remain open.; Pass458: Mournhollow provisioner expanded 20×17 to 26×17, 109 to 171 flat floor cells; family home reconfigured 113 to 120; all 222 original flat walkable cells, old clues, entrance and exit preserved. New stock pile 51 is a solid inspectable prop (16px terrain height), no reward or flag; native correct dialogue, traversal, Save/Continue and reciprocal exit (1103) and full 120-step four-clue investigation/reconstruction/reload (1104) pass. Initial native facing assertion failures 1101–1102 retained. Formal visual acceptance and natural world unlock still pending; native diagnostic starts, not natural arrival. One vanilla replacement registered 07379.",
+      "known": "Five maps; four-clue investigation; first clue native; Pass379 source exterior visual candidate overlay inspected and manifest expanded; no geometry changed or new native acceptance.; Pass385: memorial now asks two evidence-based questions once all four physical clues have been read; wrong conclusions give specific feedback and are retryable, incomplete investigations show missing sources. Existing reconstructed saves skip the new questions. Final native diagnostic correct-answer and repeat test passed with all four clue flags supplied by the initial fixture; long wrong-answer run interrupted after both feedback screenshots. No continuous acquisition or save persistence proved. Pass442: additive abandoned freight point with conditional examination and overgrowth; native four independent clue/door trips, continuous four-clue collection, deductions, repeat and save/reload; wrong-answer retry passed separately. Diagnostic external start only.; Pass457 investigation: 31 worn-earth exterior layout cells improved without collision or trigger changes; diagnostic complete four-clue investigation, interiors, reconstruction and Save/Continue pass on current ROM.; Pass457 records: Records room now uses local storage art instead of duplicated bed, 27 layer edits; all prior reachable cells retained, four gained. Current-build full four-clue investigation and native reload passed.; Pass457: preliminary well-path art connection, architecture remains open.; Pass457: exact new-build diagnostic walked north well approach and southern route with axis-separated waypoints and five-pixel tolerance, resolving previous two route assertions without further map edits. Entire architecture and natural access open.; Pass457 fifth home: exterior expanded from 30x24 to 38x24; northern and southern lane entrances, original 376 reachable cells preserved, 455 connected now; 123 flat interior cells. Append-only scene 262/map 247, native facade and tree/room art, no extra investigation clue or reward. Exact-build diagnostic report 464 passed reciprocal doorway and interior traversal with all seven investigation flags unchanged. Earlier short exit holds, interrupted west-entrance loop, table menu mis-target and interrupted retry retained. Full loop, table readback, native in-room Save/Continue and natural world unlock outstanding. 52 focused host tests passed, 4 skipped, 7894 static story contracts, narrative gate zero new proven findings.; Pass457 Mournhollow/Ossuary: optional joint Blackmere records review requires prior clerk comparison and Ossuary impressions actually shared (0xb3e). Both accounts kept side by side without inventing identities or deaths. Family talk and Mind Read reflect the qualified conclusion. Existing Smoke Bomb preserved; separate one-time Hard Nut (0xc2, permanent defense-growth consumable) from workshop travel stores, flag 0xb3f after successful add only. Exact-build connected 37-step witness report-to-clerk-to-workshop-to-Save/Continue passes with earlier records seeded; earned/repeat/Continue, unearned and full-bag controls passed. Native family readback and full-bag clear/retry still open.; Combined build retains Mournhollow East Home and its reciprocal entry/exit.; Pass457 Blackmere workshop aftercare: distinct post-joint reward talk and Mind Read, existing separate rewards, order, full-inventory retry and no duplicate awards verified in exact-source host tests. No new flags or rewards.; Pass457 regional approaches: 34 local native grass/weed art edits narrow the eastern lane visually, retaining all original collision, triggers and shape data. Final 827 full 120-step four-clue investigation, reconstruction and Save/Continue; 829 eastern lane to East Home and return (18 steps), all seven clue/reconstruction flags remain clear. Natural unlock, table readback, complete architecture and visual approval still open.; Pass457 East Home table now offers an optional investigation signpost using existing clue and reconstruction flags. Four native controls 990–993 show correct text, unchanged flags and coins, all-clues in-room Save/Continue; four initial NPC-cursor assertion failures 986–989 retained. All 32 host states checked. No extra clue, reward or geometry changes; full natural access and retrospective visual review remain open.; Pass458: Mournhollow provisioner expanded 20×17 to 26×17, 109 to 171 flat floor cells; family home reconfigured 113 to 120; all 222 original flat walkable cells, old clues, entrance and exit preserved. New stock pile 51 is a solid inspectable prop (16px terrain height), no reward or flag; native correct dialogue, traversal, Save/Continue and reciprocal exit (1103) and full 120-step four-clue investigation/reconstruction/reload (1104) pass. Initial native facing assertion failures 1101–1102 retained. Formal visual acceptance and natural world unlock still pending; native diagnostic starts, not natural arrival. One vanilla replacement registered 07379.; Round9 targeted diagnostic native acceptance checks: [('mournhollow-east-home-loop-confirmation', 1333), ('mournhollow-family-joint-review-readback', 1334), ('mournhollow-hard-nut-full-bag-retry', 1335)]; see finite checklist. No runtime source changes.",
       "next": "Natural campaign and release profile verification.; Retrospective architecture and natural archive-to-village route; East Home table and in-room Save/Continue now diagnostically verified.; Review expanded interiors visually and confirm natural access; continue exterior and dedicated music.",
       "status": "open",
       "quality_gate": {
@@ -276,7 +289,7 @@
         "audited_pass": 456,
         "classification": "experimentally_verified",
         "last_implementation_pass": 457,
-        "last_evidence_pass": 457,
+        "last_evidence_pass": 459,
         "last_text_pass": 457,
         "blocked_by": [],
         "findings": [
@@ -294,7 +307,9 @@
           "Pass457 Blackmere workshop aftercare: distinct post-joint reward talk and Mind Read, existing separate rewards, order, full-inventory retry and no duplicate awards verified in exact-source host tests. No new flags or rewards.",
           "Pass457 regional approaches: 34 local native grass/weed art edits narrow the eastern lane visually, retaining all original collision, triggers and shape data. Final 827 full 120-step four-clue investigation, reconstruction and Save/Continue; 829 eastern lane to East Home and return (18 steps), all seven clue/reconstruction flags remain clear. Natural unlock, table readback, complete architecture and visual approval still open.",
           "Pass457 East Home table now offers an optional investigation signpost using existing clue and reconstruction flags. Four native controls 990–993 show correct text, unchanged flags and coins, all-clues in-room Save/Continue; four initial NPC-cursor assertion failures 986–989 retained. All 32 host states checked. No extra clue, reward or geometry changes; full natural access and retrospective visual review remain open.",
-          "Pass458: Mournhollow provisioner expanded 20×17 to 26×17, 109 to 171 flat floor cells; family home reconfigured 113 to 120; all 222 original flat walkable cells, old clues, entrance and exit preserved. New stock pile 51 is a solid inspectable prop (16px terrain height), no reward or flag; native correct dialogue, traversal, Save/Continue and reciprocal exit (1103) and full 120-step four-clue investigation/reconstruction/reload (1104) pass. Initial native facing assertion failures 1101–1102 retained. Formal visual acceptance and natural world unlock still pending; native diagnostic starts, not natural arrival. One vanilla replacement registered 07379."
+          "Pass458: Mournhollow provisioner expanded 20×17 to 26×17, 109 to 171 flat floor cells; family home reconfigured 113 to 120; all 222 original flat walkable cells, old clues, entrance and exit preserved. New stock pile 51 is a solid inspectable prop (16px terrain height), no reward or flag; native correct dialogue, traversal, Save/Continue and reciprocal exit (1103) and full 120-step four-clue investigation/reconstruction/reload (1104) pass. Initial native facing assertion failures 1101–1102 retained. Formal visual acceptance and natural world unlock still pending; native diagnostic starts, not natural arrival. One vanilla replacement registered 07379.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements.",
+          "Round9 targeted diagnostic native acceptance checks: [('mournhollow-east-home-loop-confirmation', 1333), ('mournhollow-family-joint-review-readback', 1334), ('mournhollow-hard-nut-full-bag-retry', 1335)]; see finite checklist. No runtime source changes."
         ],
         "open_native_failures": [
           {
@@ -361,6 +376,16 @@
             "resolved_pass": 457
           }
         ]
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#mournhollow",
+      "acceptance_progress": {
+        "passed": 3,
+        "total": 5,
+        "author_signoff": null,
+        "remaining": [
+          "mournhollow-04",
+          "mournhollow-05"
+        ]
       }
     },
     {
@@ -410,7 +435,8 @@
           "Pass457 native full-party inventory hearing: refusal, acceptance, repeated full-bag dialogue, no Vial or reward flag, hearing flag persists through native Continue (531). Space-clearing retry not yet verified.",
           "Pass459: repaired four complete corner tree modules and removed clipped intervening border fragments; added orchard-side paved approach. Exact Map Factory 180 changed art words; all 16,384 collision/shape records, five doors, terrace elevations and actor positions preserved. Witness and orchard keeper respond to accepted hearing (no new flags or rewards). Reports 1153–1157 pass: connected diagnostic world-map entry after Kolima, earned witness/petition, refusal and acceptance, exact +1 Vial, repeat guard and native Save/Continue; four corrected resident before/after tests. Four initial facing failures 1149–1152 retained. 28 focused host tests; natural campaign and full-bag slot-free retry still pending.",
           "Pass459 TLA local art: imported Daila well, three Izumo deciduous trees in two muted variants and Izumo retaining rock. 84 local character slots and 26 new metatiles, 259 art words changed; all 16,384 packed collision/shape records, five doors, stairs and shared art unchanged. Exact donor hashes recorded; latest pinned upstream commit not present locally. Reports 1158–1160: connected hearing with exact Vial reward, repeat and native Continue; west court and southern grove local traversal/captures. 30 focused host tests pass. Architectural approval and natural campaign remain open; only four conservatively unused character slots remain in local A sheet.",
-          "Round4 92-step exact baseline diagnostic full-party bag: refusal and acceptance of hearing, repeat leaves Vial unclaimed; actual native menu discards exactly one Herb, retry grants exactly one Vial, repeat guard and native Save/Continue. Evidence 1253; 1249 full-bag baseline passes; 1250–1251 are exploratory probes only and 1252 wrong menu confirmation fails, retained. No game source changes."
+          "Round4 92-step exact baseline diagnostic full-party bag: refusal and acceptance of hearing, repeat leaves Vial unclaimed; actual native menu discards exactly one Herb, retry grants exactly one Vial, repeat guard and native Save/Continue. Evidence 1253; 1249 full-bag baseline passes; 1250–1251 are exploratory probes only and 1252 wrong menu confirmation fails, retained. No game source changes.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements."
         ],
         "open_native_failures": [
           {
@@ -429,6 +455,16 @@
           "CONNECT-C5-ParishShelter",
           "CONNECT-C5-ParishMenderHome",
           "CONNECT-C5-ParishPantry"
+        ]
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#parish",
+      "acceptance_progress": {
+        "passed": 1,
+        "total": 3,
+        "author_signoff": null,
+        "remaining": [
+          "parish-02",
+          "parish-03"
         ]
       }
     },
@@ -804,7 +840,7 @@
       "name": "Ossuary",
       "last_known_pass": 459,
       "evidence_level": "diagnostic",
-      "known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.; Pass387: optional two-tomb Reveal/copy/register puzzle and Blackmere evidence report implemented; all four native diagnostics passed. Formation 405 battle with strong diagnostic party completed via ROM-bound checkpoint segments; exact result 3, vault entrance 2, one Spirit Armlet and repeat without duplication verified.; Pass443: repeat copied mark and direction-specific missing mark guidance. Four native diagnostic scenarios pass; no complete natural dungeon acceptance.; Pass444: continuous 76-step diagnostic, native Reveal and copy both marks, read both inscriptions, walk into vault, compare register, save and power-cycle. No natural access or guardian/reward acceptance; no substantive date reset.; Pass457 Ossuary: 234 original flat floor art cells redesigned across gallery/vault as burial courts and processional aisle; two complete native pillars added (12 layer edits, six solid footprints), all other previously connected cells remain reachable. Six final native diagnostics pass: west/east Reveal copy, register, guardian reward from prior victory, Blackmere report, pillar traversal and Save/Continue. Continuous second Reveal fails on intermediate build despite retry; no natural unlock or fresh combat claim.; Pass457 follow-up: 63-step two-tomb Reveal/copy/register diagnostic with four-person party completed and persisted on final build. Fresh guardian victory from that native register save, three enemies defeated, Spirit Armlet once and Continue verified. Earlier Isaac-only fixture and missing-host attempts retained; no natural world-map unlock or representative balance acceptance.; Pass457 current-build seven-position Ossuary pillar courts traversal, save and Continue (538). Existing implementation; no structural redesign.; Pass457 Ossuary: 40 layer edits using Map Factory and existing native stone pavement connect lower tomb courts as a continuous processional aisle; all 16,384 behavior/shape samples unchanged, no art resource errors. Full 81-step native diagnostic Gallery-to-Vault route earned both inscriptions and Reveal copies, compared records and persisted after native Save/Continue. First direct vault walk hit unchanged wall and is retained; mapped detour passed. Pass457 Mournhollow/Ossuary: optional joint Blackmere records review requires prior clerk comparison and Ossuary impressions actually shared (0xb3e). Both accounts kept side by side without inventing identities or deaths. Family talk and Mind Read reflect the qualified conclusion. Existing Smoke Bomb preserved; separate one-time Hard Nut (0xc2, permanent defense-growth consumable) from workshop travel stores, flag 0xb3f after successful add only. Exact-build connected 37-step witness report-to-clerk-to-workshop-to-Save/Continue passes with earlier records seeded; earned/repeat/Continue, unearned and full-bag controls passed. Native family readback and full-bag clear/retry still open.; Pass457: 24 terrain cells revised in the vault, including ten newly reachable cells. Direct side passages between register/guardian courts and a second route to the memorial. Exact event cells, scene source, rewards and battle return preserved. Eight focused host tests pass; source graphics encode and render pass. No fresh native acceptance.; Pass457 Ossuary formation 405: dedicated row 181 Ghost (level 15, 112 HP, 24 PP, 83 ATK, 34 DEF, 68 AGI) ordered Guard/attack/Ward/attack; row 182 Ghost Mage (level 15, 128 HP, 24 PP, 76 ATK, 27 DEF, 61 AGI) ordered Impair/Whirlwind/Weaken/attack; existing Lich unchanged (level 23, 900 HP). Native art/name mapping verified, no other enemy or formation row changed. Existing exact 3-defeat reward gate retained; source-only tactics, native actual ability selection not traced. New defeat handler clears Ossuary pending and Altin supply-fight marker, retaining supply obligation and earned flags. Native report 748 actual encounter entry verifies all 3 IDs/HP and pending flag; report 749 actual solo Isaac defeat, sequence result -1, pending/clear/reward flags 0, no armlet, 1 HP. Seeded last-sanctum scene 0, not representative arrival or return acceptance. 9 targeted host tests pass; initial parser failure retained. Representative 4-member balance, victory/reward/duplicate/save and actual Altin defeat remain open.; Pass457 final ROM native four-party diagnostic formation 405 actual victory count 3, Spirit Armlet reward exactly once and native Save/Continue pass.; Pass457: Vigil Ring (former unused item 0x0e; +3 HP regeneration/+10 Venus resistance in definition), optional one-time reward from comparison and exact guardian clear, full bag retains eligibility. Native seeded earned/legacy/unearned/full controls and eligible Save/Continue passed; four initial facing failures preserved. Equipped stat/actual regeneration, free-slot retry and natural route pending.; Pass458: Ossuary vault 24x20 to 34x20; retains 183 prior reachable floor cells, adds 107, preserves special cells and existing guardian/register/reward logic. Nameless crypt examination behavior 55, no new flag or reward. Native diagnostic failure 1110 (dialogue still open after max presses) retained; corrected interaction, traversal and Save/Continue 1111 and connected Gallery-to-Vault register investigation 1112 passed on identical ROM/ELF. 37 focused host tests; 8300 static contracts. No fresh guardian victory, natural access or visual acceptance.; Pass459: Existing Vigil Ring reward relocated from register to eastern nameless crypt, preserving comparison and guardian conditions, one-time flag, and inventory retry eligibility. Register directs eligible party east; 1130–1134 five exact-build native diagnostic passes (register no grant, eligible Save/Continue and repeat, unearned, full bag, claimed). No new reward or map; natural full route and fresh guardian victory on this build remain open.; Pass459 implementation/evidence date reconciled; five diagnostic crypt reports already retained.; Pass459 evidence 1176–1177: 63-step ordinary-input Gallery-to-register route from diagnostic entrance, earned both inscriptions and comparison, native save; byte-exact Continue from that save, 49 steps to actual guardian victory, +1 Spirit Armlet, +1 Vigil Ring at the eastern crypt, duplicate prevention and native Save/Continue. No intervening state patch. Natural world access, representative combat, actual freed-slot retry, equipment and visual/music acceptance remain open.; Round4 56-step exact baseline diagnostic post-guardian full-party bag: repeated full-bag refusal, actual item menu discards one Herb, eastern crypt grants exactly one Vigil Ring, no duplicate and native Save/Continue. Evidence 1254. Guardian victory and comparison were diagnostic prerequisites, not earned in this run.",
+      "known": "Guardian victory reported by Claude; Spirit Armlet isolated reward tested; Pass378: Resolved four false local-graphics errors by validating only the locally owned custom C sheet; linked resource row and all borrowed art matched compiled ROM. No art or location acceptance change.; Pass380: initial diagnostic field attempt never started battle (Psynergy menu); corrected known approach entered actual formation 405 with 56/56/900 HP enemies and intact four-party fixture. Attack-only loop exceeded 80 seconds; no victory/reward evidence. No gameplay or balance changes.; Pass387: optional two-tomb Reveal/copy/register puzzle and Blackmere evidence report implemented; all four native diagnostics passed. Formation 405 battle with strong diagnostic party completed via ROM-bound checkpoint segments; exact result 3, vault entrance 2, one Spirit Armlet and repeat without duplication verified.; Pass443: repeat copied mark and direction-specific missing mark guidance. Four native diagnostic scenarios pass; no complete natural dungeon acceptance.; Pass444: continuous 76-step diagnostic, native Reveal and copy both marks, read both inscriptions, walk into vault, compare register, save and power-cycle. No natural access or guardian/reward acceptance; no substantive date reset.; Pass457 Ossuary: 234 original flat floor art cells redesigned across gallery/vault as burial courts and processional aisle; two complete native pillars added (12 layer edits, six solid footprints), all other previously connected cells remain reachable. Six final native diagnostics pass: west/east Reveal copy, register, guardian reward from prior victory, Blackmere report, pillar traversal and Save/Continue. Continuous second Reveal fails on intermediate build despite retry; no natural unlock or fresh combat claim.; Pass457 follow-up: 63-step two-tomb Reveal/copy/register diagnostic with four-person party completed and persisted on final build. Fresh guardian victory from that native register save, three enemies defeated, Spirit Armlet once and Continue verified. Earlier Isaac-only fixture and missing-host attempts retained; no natural world-map unlock or representative balance acceptance.; Pass457 current-build seven-position Ossuary pillar courts traversal, save and Continue (538). Existing implementation; no structural redesign.; Pass457 Ossuary: 40 layer edits using Map Factory and existing native stone pavement connect lower tomb courts as a continuous processional aisle; all 16,384 behavior/shape samples unchanged, no art resource errors. Full 81-step native diagnostic Gallery-to-Vault route earned both inscriptions and Reveal copies, compared records and persisted after native Save/Continue. First direct vault walk hit unchanged wall and is retained; mapped detour passed. Pass457 Mournhollow/Ossuary: optional joint Blackmere records review requires prior clerk comparison and Ossuary impressions actually shared (0xb3e). Both accounts kept side by side without inventing identities or deaths. Family talk and Mind Read reflect the qualified conclusion. Existing Smoke Bomb preserved; separate one-time Hard Nut (0xc2, permanent defense-growth consumable) from workshop travel stores, flag 0xb3f after successful add only. Exact-build connected 37-step witness report-to-clerk-to-workshop-to-Save/Continue passes with earlier records seeded; earned/repeat/Continue, unearned and full-bag controls passed. Native family readback and full-bag clear/retry still open.; Pass457: 24 terrain cells revised in the vault, including ten newly reachable cells. Direct side passages between register/guardian courts and a second route to the memorial. Exact event cells, scene source, rewards and battle return preserved. Eight focused host tests pass; source graphics encode and render pass. No fresh native acceptance.; Pass457 Ossuary formation 405: dedicated row 181 Ghost (level 15, 112 HP, 24 PP, 83 ATK, 34 DEF, 68 AGI) ordered Guard/attack/Ward/attack; row 182 Ghost Mage (level 15, 128 HP, 24 PP, 76 ATK, 27 DEF, 61 AGI) ordered Impair/Whirlwind/Weaken/attack; existing Lich unchanged (level 23, 900 HP). Native art/name mapping verified, no other enemy or formation row changed. Existing exact 3-defeat reward gate retained; source-only tactics, native actual ability selection not traced. New defeat handler clears Ossuary pending and Altin supply-fight marker, retaining supply obligation and earned flags. Native report 748 actual encounter entry verifies all 3 IDs/HP and pending flag; report 749 actual solo Isaac defeat, sequence result -1, pending/clear/reward flags 0, no armlet, 1 HP. Seeded last-sanctum scene 0, not representative arrival or return acceptance. 9 targeted host tests pass; initial parser failure retained. Representative 4-member balance, victory/reward/duplicate/save and actual Altin defeat remain open.; Pass457 final ROM native four-party diagnostic formation 405 actual victory count 3, Spirit Armlet reward exactly once and native Save/Continue pass.; Pass457: Vigil Ring (former unused item 0x0e; +3 HP regeneration/+10 Venus resistance in definition), optional one-time reward from comparison and exact guardian clear, full bag retains eligibility. Native seeded earned/legacy/unearned/full controls and eligible Save/Continue passed; four initial facing failures preserved. Equipped stat/actual regeneration, free-slot retry and natural route pending.; Pass458: Ossuary vault 24x20 to 34x20; retains 183 prior reachable floor cells, adds 107, preserves special cells and existing guardian/register/reward logic. Nameless crypt examination behavior 55, no new flag or reward. Native diagnostic failure 1110 (dialogue still open after max presses) retained; corrected interaction, traversal and Save/Continue 1111 and connected Gallery-to-Vault register investigation 1112 passed on identical ROM/ELF. 37 focused host tests; 8300 static contracts. No fresh guardian victory, natural access or visual acceptance.; Pass459: Existing Vigil Ring reward relocated from register to eastern nameless crypt, preserving comparison and guardian conditions, one-time flag, and inventory retry eligibility. Register directs eligible party east; 1130–1134 five exact-build native diagnostic passes (register no grant, eligible Save/Continue and repeat, unearned, full bag, claimed). No new reward or map; natural full route and fresh guardian victory on this build remain open.; Pass459 implementation/evidence date reconciled; five diagnostic crypt reports already retained.; Pass459 evidence 1176–1177: 63-step ordinary-input Gallery-to-register route from diagnostic entrance, earned both inscriptions and comparison, native save; byte-exact Continue from that save, 49 steps to actual guardian victory, +1 Spirit Armlet, +1 Vigil Ring at the eastern crypt, duplicate prevention and native Save/Continue. No intervening state patch. Natural world access, representative combat, actual freed-slot retry, equipment and visual/music acceptance remain open.; Round4 56-step exact baseline diagnostic post-guardian full-party bag: repeated full-bag refusal, actual item menu discards one Herb, eastern crypt grants exactly one Vigil Ring, no duplicate and native Save/Continue. Evidence 1254. Guardian victory and comparison were diagnostic prerequisites, not earned in this run.; Round9 targeted diagnostic native acceptance checks: [('ossuary-continuous-reveal-confirmation', 1336)]; see finite checklist. No runtime source changes.",
       "next": "Natural world arrival, representative difficulty and AI selection, same-session full-bag freed-slot retry, memorial choice/reward, equipped Vigil Ring, final architecture/visual/animation review and dedicated soundtrack author approval.; Round4 update: Full-bag freed-slot retry verified diagnostically; natural arrival, representative combat/AI, equipment effect, memorial consequence, architecture, animation and music approval remain open.",
       "status": "open",
       "quality_gate": {
@@ -851,7 +887,10 @@
           "Pass459 evidence 1176–1177: 63-step ordinary-input Gallery-to-register route from diagnostic entrance, earned both inscriptions and comparison, native save; byte-exact Continue from that save, 49 steps to actual guardian victory, +1 Spirit Armlet, +1 Vigil Ring at the eastern crypt, duplicate prevention and native Save/Continue. No intervening state patch. Natural world access, representative combat, actual freed-slot retry, equipment and visual/music acceptance remain open.",
           "Pass459 local headless earned-register continuation passed guardian and both rewards on exact prior Pass459 ROM. Claude older fixture on a different CI ROM failed entry; comparison deferred to Claude; no assignment closure.",
           "Round3 corrected FACE entry from Claude 704c7ac6f4, diagnostic candidate guardian report 1238: formation 405, 3 defeated, all flags/scene/entrance pass. Natural arrival remains open.",
-          "Round4 56-step exact baseline diagnostic post-guardian full-party bag: repeated full-bag refusal, actual item menu discards one Herb, eastern crypt grants exactly one Vigil Ring, no duplicate and native Save/Continue. Evidence 1254. Guardian victory and comparison were diagnostic prerequisites, not earned in this run."
+          "Round4 56-step exact baseline diagnostic post-guardian full-party bag: repeated full-bag refusal, actual item menu discards one Herb, eastern crypt grants exactly one Vigil Ring, no duplicate and native Save/Continue. Evidence 1254. Guardian victory and comparison were diagnostic prerequisites, not earned in this run.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements.",
+          "Round9 report1176 raw proof independently hash-checked and repeated on exact primary ROM; east flag 0xb05 starts clear and sets after west Reveal, comparison/register/reload pass. Older continuous failures retained, no current reproduction.",
+          "Round9 targeted diagnostic native acceptance checks: [('ossuary-continuous-reveal-confirmation', 1336)]; see finite checklist. No runtime source changes."
         ],
         "open_native_failures": [
           {
@@ -870,19 +909,19 @@
             "run": "ossuary-continuous-aligned",
             "error": "expect: flag 0xb05 != 1",
             "pass": 457,
-            "triage": "Continuous headless second Reveal does not set east flag despite positioning and retry. Independent east/west casts pass. Cause unresolved; no map regression attribution."
+            "triage": "Continuous headless second Reveal does not set east flag despite positioning and retry. Independent east/west casts pass. Cause unresolved; no map regression attribution.; Later exact-build report1176 and Round9 1336 both pass same continuous mechanic; older failure retained as resolved for checklist, cause not established."
           },
           {
             "run": "ossuary-continuous-native",
             "error": "expect: flag 0xb05 != 1",
             "pass": 457,
-            "triage": "Continuous headless second Reveal does not set east flag despite positioning and retry. Independent east/west casts pass. Cause unresolved; no map regression attribution."
+            "triage": "Continuous headless second Reveal does not set east flag despite positioning and retry. Independent east/west casts pass. Cause unresolved; no map regression attribution.; Later exact-build report1176 and Round9 1336 both pass same continuous mechanic; older failure retained as resolved for checklist, cause not established."
           },
           {
             "run": "ossuary-continuous-retry",
             "error": "until {'flags': {'0xb05': 1}} not reached in 3 presses: ['flag 0xb05 != 1']",
             "pass": 457,
-            "triage": "Continuous headless second Reveal does not set east flag despite positioning and retry. Independent east/west casts pass. Cause unresolved; no map regression attribution."
+            "triage": "Continuous headless second Reveal does not set east flag despite positioning and retry. Independent east/west casts pass. Cause unresolved; no map regression attribution.; Later exact-build report1176 and Round9 1336 both pass same continuous mechanic; older failure retained as resolved for checklist, cause not established."
           },
           {
             "run": "ossuary-earned-register-recall",
@@ -904,6 +943,17 @@
           }
         ],
         "next_step": "Natural world arrival, representative difficulty and AI selection, same-session full-bag freed-slot retry, memorial choice/reward, equipped Vigil Ring, final architecture/visual/animation review and dedicated soundtrack author approval.; Round4 update: Full-bag freed-slot retry verified diagnostically; natural arrival, representative combat/AI, equipment effect, memorial consequence, architecture, animation and music approval remain open."
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#ossuary",
+      "acceptance_progress": {
+        "passed": 1,
+        "total": 4,
+        "author_signoff": null,
+        "remaining": [
+          "ossuary-02",
+          "ossuary-03",
+          "ossuary-04"
+        ]
       }
     },
     {
@@ -1584,7 +1634,8 @@
           "Round5: exact primary controller-only extensions 1260, 1261, 1264, 1270 reach mayor intervention (0x840), return to river, layer-1 boulder trigger (0x841), intended travelers formation 5 defeat and adult Vale free control (0x842), with native Save/Continue. Five separate extension handoffs including Round4 1256 verify byte-exact against the previous 10-segment chain; 15 segments and 14 native handoffs total, not a fresh single automated replay. No source gameplay changes. Gave-up survivor route only; successful survivor return, adult reward branch and revised dialogue readback still open. First failed plaza probe 1259 ran isolated bank candidate; not exact-primary evidence. Eight failed reports retained, corrected routes passed.",
           "Round6: alternate earned survivor rescue 1294 (first attempt 1293 failed) and south exit 1292; seven byte-exact linked replays through adult opening; parallel adult cottage and reward branches 1271–1274. Rescued branch receives exactly one Padded Gloves (0x7f), no duplicate and persists after native Continue; unrescued receives none. Diagnostic readbacks 07186 and 07219 1288/1291 visually match revised lines; extra seeded flag 0x20 retained, not natural late return. No full Vale acceptance.",
           "Round7 native reports 1295–1307: 8 passed, 5 failed. Both earned reward saves byte-exact to Kraden preparations 0x800/0x801/0x808 and preserved 0xb10/0xb11, native resave/Continue; diagnostic actor 14 inn #04522 readback, both first-choice routes and second choice probes retained; natural return remains open.",
-          "Round8 native reports 1308–1332: 6 passed, 19 failed. Both earned Kraden branches through guard warning, patrol evasion, Sol Entrance, west stairs, Sol Sanctum introduction, native resave/Continue. All six source save hashes independently matched; no patches/restamping. Failed route probes retained."
+          "Round8 native reports 1308–1332: 6 passed, 19 failed. Both earned Kraden branches through guard warning, patrol evasion, Sol Entrance, west stairs, Sol Sanctum introduction, native resave/Continue. All six source save hashes independently matched; no patches/restamping. Failed route probes retained.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements."
         ],
         "open_native_failures": [
           {
@@ -1795,6 +1846,16 @@
             "pass": 459
           }
         ]
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#vale",
+      "acceptance_progress": {
+        "passed": 2,
+        "total": 4,
+        "author_signoff": null,
+        "remaining": [
+          "vale-03",
+          "vale-04"
+        ]
       }
     },
     {
@@ -1818,12 +1879,26 @@
           "Date showed 443 from a dialogue-only revision (superficial reset).",
           "Two genuine baseline Vale dialogue replacements 07186 and 07219; updated existing Kraden 04112/04114 and Tret hint 12271; one new conditional Laurel thought 12741. Claude pagination used. 137 targeted vanilla replacements, 60 additions. 280 protected messages zero violations; 1471 named layout messages, 1789 pages, max 27 chars. Kraden now explicitly accepts responsibility for the Sol Sanctum seal puzzle; native readback pending.",
           "Round7 native reports 1295–1307: 8 passed, 5 failed. Both earned reward saves byte-exact to Kraden preparations 0x800/0x801/0x808 and preserved 0xb10/0xb11, native resave/Continue; diagnostic actor 14 inn #04522 readback, both first-choice routes and second choice probes retained; natural return remains open.",
-          "Round8 native reports 1308–1332: 6 passed, 19 failed. Both earned Kraden branches through guard warning, patrol evasion, Sol Entrance, west stairs, Sol Sanctum introduction, native resave/Continue. All six source save hashes independently matched; no patches/restamping. Failed route probes retained."
+          "Round8 native reports 1308–1332: 6 passed, 19 failed. Both earned Kraden branches through guard warning, patrol evasion, Sol Entrance, west stairs, Sol Sanctum introduction, native resave/Continue. All six source save hashes independently matched; no patches/restamping. Failed route probes retained.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements."
         ],
         "open_native_failures": [],
         "next_step": "Verify existing seal puzzle and Kraden revised lines in native progression.; Round7: From earned Kraden preparation checkpoint reach northern Sol Entrance by normal travel; complete existing puzzles and natural route.; Round8: Resume directly from round8/sol-entry-west-stair{,-rescued}/native-save-14.sav; solve existing dungeon puzzles and verify story progression.",
         "tool_findings": [
           "CAMPAIGN-VANILLA-sol"
+        ]
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#sol",
+      "acceptance_progress": {
+        "passed": 0,
+        "total": 5,
+        "author_signoff": null,
+        "remaining": [
+          "sol-01",
+          "sol-02",
+          "sol-03",
+          "sol-04",
+          "sol-05"
         ]
       }
     },
@@ -1833,7 +1908,7 @@
       "name": "Vault",
       "last_known_pass": 452,
       "evidence_level": "diagnostic",
-      "known": "Sarah introduction; early campaign; Pass390: optional supply confiscation after Move or re-examining shifted crate, one Smoke Bomb and persistent 0xb0d; leader loses his bomb at battle construction when secured. Rebalanced mandatory three-thief battle with distinct leader/accomplice roles. Native shifted-crate reward and exact inventory passed on final ROM; actual Move and live combat not verified.; Pass400 exact retail ROM/ELF, later rebuilt identically at 11fe2f6d: 11-step Smoke Bomb acquisition/persistence passed, exact one bomb and flag 0xb0d set; retry attempt failed. Actual Move and complete thieves fight still open.; Pass443: baseline-identical welcome dialogue revised to reflect theft crisis; native diagnostic talk screenshot passed.; Pass452: five baseline-identical revisit dialogue replacements; three visually verified in native LogRoomsB; two wandering boy lines pending.; Pass457: native actual Move changes crate actor26 from (692,411) to (676,411), one Smoke Bomb acquired, both flags and item persist through native cartridge Save/Continue on d70852f73cfc. Separate seeded early-party prepared/unprepared battles defeat all three, award 110 coins and reach jail flag 0x855; first-round readback confirms unprepared bomb consumed, prepared Herb consumed. Natural crate-to-loft arrival and uninterrupted campaign, full aftermath control, defeat/retry, native decline/full-bag remain open.; Pass457 witness: Existing 04718 Mind Read dialogue rewritten to emphasize evidence before accusation; registered.; Pass457 completion: Four untouched vanilla lines 04634,04635,04723,04882 registered and guard passed. Exact-ROM caravan native diagnostic passed.; Pass457 throne: Four existing revisit lines revised and registered, preserve cat uncertainty, theft regret, welcome and urn viewing/security. Native individual lines not yet verified.; Pass457 records: Four genuine original Djinni clue lines rewritten, preserving fight, flight, local hiding and return.; Pass457: two genuine vanilla Vault revisit IDs 07387 and 07393 registered; native mayor’s wife conversation and festival girl Mind Read pass on exact candidate. Urn first attempt missed actor and opened menu, corrected start/approach passes; both raw reports retained. No mandatory quest progression change.; Pass457 source-only: 18 exact vanilla Vault exchanges revised for shared Mind Read, Ivan’s breached promise, Hammet’s ransom and the party’s competing obligations. Event code unchanged. Static catalogue, story-contract, layout and protected text guards passed; native readback and natural progression pending.; Round7 regression now checks intentional Goma row 400 separately while preserving exact unique Vault row 29; 4 targeted Vault tests pass. No gameplay changes.",
+      "known": "Sarah introduction; early campaign; Pass390: optional supply confiscation after Move or re-examining shifted crate, one Smoke Bomb and persistent 0xb0d; leader loses his bomb at battle construction when secured. Rebalanced mandatory three-thief battle with distinct leader/accomplice roles. Native shifted-crate reward and exact inventory passed on final ROM; actual Move and live combat not verified.; Pass400 exact retail ROM/ELF, later rebuilt identically at 11fe2f6d: 11-step Smoke Bomb acquisition/persistence passed, exact one bomb and flag 0xb0d set; retry attempt failed. Actual Move and complete thieves fight still open.; Pass443: baseline-identical welcome dialogue revised to reflect theft crisis; native diagnostic talk screenshot passed.; Pass452: five baseline-identical revisit dialogue replacements; three visually verified in native LogRoomsB; two wandering boy lines pending.; Pass457: native actual Move changes crate actor26 from (692,411) to (676,411), one Smoke Bomb acquired, both flags and item persist through native cartridge Save/Continue on d70852f73cfc. Separate seeded early-party prepared/unprepared battles defeat all three, award 110 coins and reach jail flag 0x855; first-round readback confirms unprepared bomb consumed, prepared Herb consumed. Natural crate-to-loft arrival and uninterrupted campaign, full aftermath control, defeat/retry, native decline/full-bag remain open.; Pass457 witness: Existing 04718 Mind Read dialogue rewritten to emphasize evidence before accusation; registered.; Pass457 completion: Four untouched vanilla lines 04634,04635,04723,04882 registered and guard passed. Exact-ROM caravan native diagnostic passed.; Pass457 throne: Four existing revisit lines revised and registered, preserve cat uncertainty, theft regret, welcome and urn viewing/security. Native individual lines not yet verified.; Pass457 records: Four genuine original Djinni clue lines rewritten, preserving fight, flight, local hiding and return.; Pass457: two genuine vanilla Vault revisit IDs 07387 and 07393 registered; native mayor’s wife conversation and festival girl Mind Read pass on exact candidate. Urn first attempt missed actor and opened menu, corrected start/approach passes; both raw reports retained. No mandatory quest progression change.; Pass457 source-only: 18 exact vanilla Vault exchanges revised for shared Mind Read, Ivan’s breached promise, Hammet’s ransom and the party’s competing obligations. Event code unchanged. Static catalogue, story-contract, layout and protected text guards passed; native readback and natural progression pending.; Round7 regression now checks intentional Goma row 400 separately while preserving exact unique Vault row 29; 4 targeted Vault tests pass. No gameplay changes.; Round9 targeted diagnostic native acceptance checks: [('vault-move-supply-persistence-acceptance', 1337), ('vault-smoke-bomb-full-bag-retry', 1338), ('vault-smoke-bomb-full-bag-retry-aligned', 1339)]; see finite checklist. No runtime source changes.",
       "next": "Native verification of revised lines and natural Vault progression.; Round7: Natural progression and existing Vault requirements remain open.",
       "status": "open",
       "audit": {
@@ -1854,7 +1929,9 @@
           "Pass457 records: Four genuine original Djinni clue lines rewritten, preserving fight, flight, local hiding and return.",
           "Pass457: two genuine vanilla Vault revisit IDs 07387 and 07393 registered; native mayor’s wife conversation and festival girl Mind Read pass on exact candidate. Urn first attempt missed actor and opened menu, corrected start/approach passes; both raw reports retained. No mandatory quest progression change.",
           "Pass457 Sarah-return follow-up: existing Sarah encounter uses dedicated battle return entrance 93; current exact-ROM stale-state diagnostic passes. No mandatory route acceptance.",
-          "Round7 regression now checks intentional Goma row 400 separately while preserving exact unique Vault row 29; 4 targeted Vault tests pass. No gameplay changes."
+          "Round7 regression now checks intentional Goma row 400 separately while preserving exact unique Vault row 29; 4 targeted Vault tests pass. No gameplay changes.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements.",
+          "Round9 targeted diagnostic native acceptance checks: [('vault-move-supply-persistence-acceptance', 1337), ('vault-smoke-bomb-full-bag-retry', 1338), ('vault-smoke-bomb-full-bag-retry-aligned', 1339)]; see finite checklist. No runtime source changes."
         ],
         "open_native_failures": [],
         "next_step": "Native verification of revised lines and natural Vault progression.; Round7: Natural progression and existing Vault requirements remain open.",
@@ -1869,6 +1946,17 @@
             "resolved_by": "pass457-vault-urn-revisit-retry; corrected diagnostic fixture and approach, exact same ROM and intended talk actor; first raw report retained",
             "resolved_pass": 457
           }
+        ]
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#vault",
+      "acceptance_progress": {
+        "passed": 1,
+        "total": 4,
+        "author_signoff": null,
+        "remaining": [
+          "vault-01",
+          "vault-03",
+          "vault-04"
         ]
       }
     },
@@ -2072,7 +2160,8 @@
           "Tret native direct item route: real formation 402 victory, exact sequence result 3, entrance 3; pending cleared without premature cure; second use restores forest, consumes Hermes Water and returns one Empty Bottle; native Save/Continue retains cure and inventory. Actual refusal and missing-clue branches preserve water and pending state. Diagnostic starting fixture only, not natural campaign progression. 5 valid exact-build reports, 1 partial raw pass, 2 rejected raw passes, 3 failed/incomplete raw reports. All 11 reports retained. No source gameplay or dialogue changes in this completion-verification round.",
           "Pass457 Tret/Aja: Post-root victory requires a second Laurel Mind Read (0xb75), legacy completed saves not gated. Actual native diagnostic 713 verifies confirmation clear; exact C tests verify exact battle result, water gate and legacy branch.",
           "Round3 control report 1239: formation 402, enemy HP 109/85/85, party HP 117/100/48; defeat -1 on relocated candidate; strong report 1240 passes. No difficulty approval.",
-          "Round6: primary tactical field case 1285 wins formation 402 with Earthquake, Flare Wall, Ray, exact return and victory flags. Independent tactical primary/bank runs 1284/1283 pass. No formation/difficulty change. Old attack-only defeat 1239 remains evidence; tactics solve the observed control-party loss, not a proof of natural progression."
+          "Round6: primary tactical field case 1285 wins formation 402 with Earthquake, Flare Wall, Ray, exact return and victory flags. Independent tactical primary/bank runs 1284/1283 pass. No formation/difficulty change. Old attack-only defeat 1239 remains evidence; tactics solve the observed control-party loss, not a proof of natural progression.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements."
         ],
         "open_native_failures": [
           {
@@ -2085,6 +2174,17 @@
         "next_step": "Natural root victory→premature water refusal→Laurel→actual Hermes Water consumption/cure, native save and defeat/retry; full campaign route. Prior outstanding next step (retained): Run connected natural campaign from Vale to Tret and difficulty-appropriate party; verify defeat/retry and no duplicate cure.; Round6 update: Natural campaign root victory, defeat/retry, clue and cure sequence still required; no difficulty reduction based on attack-only loss.",
         "tool_findings": [
           "CAMPAIGN-VANILLA-tret"
+        ]
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#tret",
+      "acceptance_progress": {
+        "passed": 0,
+        "total": 3,
+        "author_signoff": null,
+        "remaining": [
+          "tret-01",
+          "tret-02",
+          "tret-03"
         ]
       }
     },
@@ -2230,7 +2330,8 @@
           "Pass457 existing formation 411 tactical revision and pre-battle advice. Seeded native approach and two actual phase-10 plain attack targets 959–960 passed with Isaac/Mia alternating guard. No fresh full victory, defeat, save or continuous natural route acceptance.",
           "Pass457 unrecorded aid now acknowledges Xian without inventing a named receipt; named and anonymous paths preserved. Native 1006–1009 pass, 1006 Save/Continue, eight failed Altin driver starts retained (994–997,1002–1005). No new reward or quest flags.",
           "Pass457 mandatory relief ambush now offers preparation and safe withdrawal to (73,190), keeps pending and locked world exit, and reoffers on approach. Native report 1010 verifies refusal, native Save/Continue, reapproach and formation 411 victory, exactly three defeats, final Save/Continue and normal world exit. Seeded post-Remnants diagnostic, not natural arrival; other approach alignments still untested.",
-          "Pass458 Kalay relief docket: optional 100-coin travel allowance from the existing merchant, after earned Altin relief; either choice files docket, no new flags, legacy-filed and late post-Colosso saves no reward. Native accept/decline save and repeat, unearned/legacy/late controls, and saved wallet outcomes used at relocated ticket-office diagnostics; accepted 600 purchased, declined 500 could not. Eight diagnostic reports (1093–1100), not natural travel or balance approval. No attribution of the hijack to Aja from the docket alone."
+          "Pass458 Kalay relief docket: optional 100-coin travel allowance from the existing merchant, after earned Altin relief; either choice files docket, no new flags, legacy-filed and late post-Colosso saves no reward. Native accept/decline save and repeat, unearned/legacy/late controls, and saved wallet outcomes used at relocated ticket-office diagnostics; accepted 600 purchased, declined 500 could not. Eight diagnostic reports (1093–1100), not natural travel or balance approval. No attribution of the hijack to Aja from the docket alone.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements."
         ],
         "open_native_failures": [
           {
@@ -2263,6 +2364,18 @@
           "remaining": "Representative Altin actual victory/defeat, unpatched connected route, native purchase, remaining filing dialogue, save/Continue and actual crossing.",
           "evidence": "Separate seeded exact-ROM diagnostic starts; item manually inserted offline."
         }
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#altin",
+      "acceptance_progress": {
+        "passed": 0,
+        "total": 4,
+        "author_signoff": null,
+        "remaining": [
+          "altin-01",
+          "altin-02",
+          "altin-03",
+          "altin-04"
+        ]
       }
     },
     {
@@ -2624,10 +2737,24 @@
           "Pass457: original desert decision retained; mandatory West Guard confirms independent reserve only when both orders flags set. Host checks passed, native scene readback outstanding.",
           "Pass457 protected reserve disposition at existing West Guard, distinct from Ash Jenna’s ruined dressings. Native 932–936 passed including older claimed save, full inventory and unearned control.",
           "Pass457: mandatory briefing offers previously optional worker warning based on earned Lamakan or Tolbi testimony; no mandatory delivery or new exit gate. Native 965–966 accept/refuse and Save/Continue, 963–964 controls; prior completed saves not reopened.",
-          "Round8 dispatch relief regression bounded before independent reserve code; original assertion passed. No runtime change."
+          "Round8 dispatch relief regression bounded before independent reserve code; original assertion passed. No runtime change.",
+          "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements."
         ],
         "open_native_failures": [],
         "next_step": "Native actual Suhalla battle outcome and naturally chained testimony.; Round8: Remaining acceptance requirements unchanged."
+      },
+      "acceptance_checklist": "docs/acceptance/first-ten.json#gondowan",
+      "acceptance_progress": {
+        "passed": 0,
+        "total": 5,
+        "author_signoff": null,
+        "remaining": [
+          "gondowan-01",
+          "gondowan-02",
+          "gondowan-03",
+          "gondowan-04",
+          "gondowan-05"
+        ]
       }
     },
     {
@@ -2988,7 +3115,7 @@
       "last_known_pass": 449,
       "evidence_level": "diagnostic",
       "known": "Aja 64px native; Kegare exact Mia portrait; Claude eyes/motion on main; Pass440: native four-member samples at six-frame intervals cover multiple Aja techniques and Mia attack sequence; no obvious persistent corruption in reviewed frames, not exhaustive. HD path remains disabled; no sprite change.; Native throne dialogue opening on prior exact build report 472 passed; not Heart portrait or voice acceptance. New exact build report 473 interrupted before Heart live assertion; existing source portrait routing retained, full live visual/voice QA pending.; Pass457 Heart presentation: narrowly scoped Event_ShowMessageAndWait change defers Heart portrait close until message acknowledgement, timeout or fast-forward completion; ordinary speakers retain prior behavior. Exact-source host test covers eight combinations of speaker flag, timeout and fast-forward. Native 480 prior-build throne captured Heart dark mugshot and voice_sound 268; failed assertion used scripted_voice_sound while conversation active. New-build 481 interrupted before reaching Heart. New-build 482 Fuchin interaction passed: flag set, voice 268, dark mugshot visible after 3.5 seconds; A advances, flag clears, next portrait and voice 276. Prior-build control 483 also passed and reading screenshots byte-identical; this does not prove a visible improvement or the reported missing-portrait root cause. Scoped source change is a candidate only, not full character/Throne acceptance. Full native later dialogue, aftermath, audio and natural arrival remain open.",
-      "next": "Verify Heart Throne later lines and aftermath, decide whether to retain scoped lifetime change based on differentiating native evidence, complete character outcomes with checkpoint segmentation; rotate substantial mandatory campaign, dungeon/settlement architecture and independent naval disembarkation. Preserve all Claude assignments, no new scope.",
+      "next": "Complete native Aja and Kegare sprite/portrait/voice audit, Heart portrait lifecycle and ??? presentation; verify elderly NPC voice routing, animations, and known sprite issues against registered canon and author approval. Historical misassigned Heart-only wording retained in audit.",
       "status": "open",
       "audit": {
         "audited_pass": 456,
@@ -3023,7 +3150,8 @@
             "triage": "New exact ROM: throne replay opens conversation with voice_sound 272; interrupted during advancement to Heart, no throne acceptance."
           }
         ],
-        "next_step": "Verify Heart Throne later lines and aftermath, decide whether to retain scoped lifetime change based on differentiating native evidence, complete character outcomes with checkpoint segmentation; rotate substantial mandatory campaign, dungeon/settlement architecture and independent naval disembarkation. Preserve all Claude assignments, no new scope."
+        "next_step": "Complete native Aja and Kegare sprite/portrait/voice audit, Heart portrait lifecycle and ??? presentation; verify elderly NPC voice routing, animations, and known sprite issues against registered canon and author approval. Historical misassigned Heart-only wording retained in audit.",
+        "historical_next_before_correction": "Verify Heart Throne later lines and aftermath, decide whether to retain scoped lifetime change based on differentiating native evidence, complete character outcomes with checkpoint segmentation; rotate substantial mandatory campaign, dungeon/settlement architecture and independent naval disembarkation. Preserve all Claude assignments, no new scope."
       }
     },
     {
@@ -4381,7 +4509,8 @@
           "Pass457 native Ritual Room Wraith actual defeat from diagnostic four-party 1 HP save: formation 390, 9000 HP, result -1, returned and pending/victory flags clear (508). Victory and environmental redesign remain open.",
           "Pass457 Wraith: strong diagnostic party with 1200 HP and 650 Attack at battle entry still defeated using basic attacks; victory and ritual reward remain open. No Wraith balance change; investigate tactical strategy and elemental/status pressure before tuning.",
           "Pass457 Wraith pacing candidate: after a staged Annihilation or Death Size, reserve the next round for the other six existing techniques; preserve alternating death-strike choice, one-per-round cap, one-survivor protection, reserved bits, 9000 HP, three actions, existing damage, encounter, protected revelation and Mystery Blade gate. Exact-source host checks 8/8; new ROM linked and capacity checks passed. Native attempts both interrupted before boot (namespace failure, then single-session timeout); no balance, victory, chest claim or save persistence acceptance.",
-          "Round7 exact-source extraction restricted to two intended functions rather than unrelated new Fractured bridge code; 7 Rift tests pass. No runtime change or new native Wraith victory."
+          "Round7 exact-source extraction restricted to two intended functions rather than unrelated new Fractured bridge code; 7 Rift tests pass. No runtime change or new native Wraith victory.",
+          "Round9 checked older tracker corruption claim: current Round8 next is Wraith-specific, not Formations; retained unchanged."
         ],
         "open_native_failures": [
           {

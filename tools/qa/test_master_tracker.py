@@ -155,3 +155,14 @@ def test_working_pass_does_not_close_official_pass():
     assert any('open development pass' in e for e in mt.evidence_audit(data, True)[0])
     data['working_pass'] = current
     assert any('working_pass' in e for e in mt.audit(data)[0])
+
+
+def test_finite_acceptance_guard():
+    data = load()
+    row = next(r for r in data['entries'] if r['id'] == 'vale')
+    assert not mt.finite_acceptance_audit(data)
+    row['status'] = 'accepted'
+    assert any('accepted before' in e for e in mt.finite_acceptance_audit(data))
+    row['status'] = 'open'
+    row['acceptance_progress']['passed'] += 1
+    assert any('differs' in e for e in mt.finite_acceptance_audit(data))

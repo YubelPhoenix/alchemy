@@ -1,0 +1,172 @@
+{
+  "name": "mournhollow-east-home-loop-confirmation",
+  "note": "Diagnostic start on southern lane; native traversal and reciprocal doorway; no clue flag acquired. Not natural world arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "xz": [
+      504,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow"
+      }
+    },
+    {
+      "shot": "south-lane"
+    },
+    {
+      "walk_to": [
+        504,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "walk_to": [
+        552,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "shot": "east-lane"
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MournhollowEastHome",
+        "near": [
+          152,
+          216,
+          12
+        ],
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "east-home"
+    },
+    {
+      "walk_to": [
+        168,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_MournhollowEastHome",
+      "map": "map_editor_mournholloweasthome"
+    },
+    {
+      "shot": "table-approach"
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_MournhollowEastHome"
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.15,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "east-return"
+    },
+    {
+      "walk_to": [
+        504,
+        136
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "walk_to": [
+        504,
+        296
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "expect": {
+        "near": [
+          504,
+          296,
+          7
+        ],
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0,
+          "0xae2": 0,
+          "0xae3": 0
+        }
+      }
+    },
+    {
+      "shot": "south-return"
+    }
+  ]
+}

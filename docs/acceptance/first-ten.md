@@ -1,0 +1,129 @@
+# First ten — approved finite acceptance checklist
+
+Claude 5a94a98051 docs/acceptance/first-ten.md; user approved continuation after GPT reconciled Round8 5961e8582b.
+
+Two extra grouped items preserve already required later Vale return and Ossuary equipment/AI/memorial criteria; Altin relief→Kalay→boarding included in natural item; no new gameplay scope. Parish static repair credited separately from author review.
+
+## Shared rules
+- Finite agreed checklist; all items green and author signs before assignment accepted. New ideas backlog only; real regression reopens with documented reason.
+- Natural means ordinary input from genuinely earned checkpoint with byte-exact ancestry; one natural arrival per location suffices.
+- Diagnostic mechanics need no duplicate natural test unless campaign-state dependent.
+- Music deferred, not discarded; release profile remains release assignment.
+- Revised dialogue one native readback per line; batch with protected dialogue static guard.
+- Retain all failures; fixed, explained by corrected harness rerun, or explicitly open.
+- Alderwatch standard: render set and one native screenshot per map, author approval.
+- No scope expansion; all 62 assignments required before advancement or authorized main merge.
+
+## vale
+
+Previously evidenced:
+- Both naturally earned branches blank cartridge to Sol Sanctum: 1322–1323 and complete byte-exact lineage in checkpoint library.
+- Survivor gift: 1272,1274; protected text/layout Pass457.
+
+Remaining checklist (including newly resolved items):
+- [x] `vale-01` [D] Read back revised lines 07186 and 07219. — passed; evidence: 1288, 1291
+- [x] `vale-02` [N] Preserve both earned Vale→Sol checkpoints in the Campaignforge recovery library. — passed; evidence: library/index.json, 1322, 1323
+- [ ] `vale-03` [R] Approve storm prologue and adult Vale presentation. — awaiting_author; evidence: pending
+- [ ] `vale-04` [N+D] Preserve current tracker requirement: ordinary post-departure inn and late Kalay-return dialogue, including 04522 responses, on earned return route. Credit diagnostic readbacks already captured; no repeated reads unless missing response. — open; evidence: 1288, 1291, 1301, 1302, 1303, 1304, 1306, 1307
+
+## sol
+
+Previously evidenced:
+- Pass393–394 diagnostic Menardi duel pattern/victory/return/Star Room; guarded Kraden responsibility and restricted-access text.
+
+Remaining checklist (including newly resolved items):
+- [ ] `sol-01` [N] Solve seal puzzle from earned Sol checkpoint. — open; evidence: pending
+- [ ] `sol-02` [N] Win Menardi duel with earned party. — open; evidence: pending
+- [ ] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — open; evidence: pending
+- [ ] `sol-04` [N] Leave Sol to adult Vale and keep native checkpoint. — open; evidence: pending
+- [ ] `sol-05` [R] Approve Sol Sanctum presentation and gameplay. — awaiting_author; evidence: pending
+
+## vault
+
+Previously evidenced:
+- Pass457 diagnostic Move, prepared/unprepared thieves victory, jail/110 coins; mayor wife/festival Mind Read; registered dialogue guards.
+
+Remaining checklist (including newly resolved items):
+- [ ] `vault-01` [D] Native readback of remaining registered revised Vault lines. — open; evidence: pending
+- [x] `vault-02` [D] Resolve Smoke Bomb retry: full-bag refusal, discard and retry, exactly one bomb, persisted. — passed; evidence: 1337, 1339
+- [ ] `vault-03` [N] Natural arrival and thieves sequence in campaign order. — open; evidence: pending
+- [ ] `vault-04` [R] Approve Vault and fight. — awaiting_author; evidence: pending
+
+## tret
+
+Previously evidenced:
+- Pass457 root defense, refusal, Hermes Water→Empty Bottle once, native persistence; second Laurel flag/legacy control (713); tactical control victory 1285.
+
+Remaining checklist (including newly resolved items):
+- [ ] `tret-01` [N] From earned chain both clues → root defense won → second Laurel confirmation → cure; no duplicate. — open; evidence: pending
+- [ ] `tret-02` [D] Defeat then retry: no premature cure or duplicated water use. — open; evidence: pending
+- [ ] `tret-03` [R] Approve representative party difficulty. — awaiting_author; evidence: pending
+
+## waystation
+
+Previously evidenced:
+- Pass396/398/425 inn, supplies, full bag refusal, firewood/reward, five NPCs and Mind Read, reciprocal exits and reload; terrain 22 targets; report1171 connected doors and wood quest.
+
+Remaining checklist (including newly resolved items):
+- [ ] `waystation-01` [D] Read back Pass457 snow path, firewood overlay, supplykeeper Mind Read states and delivered-wood response. — open; evidence: 1171
+- [ ] `waystation-02` [D] Native collision sweep: all doors, both exits and 22 targets. Credit door traversal already proven; Claude handles remaining sweep. — open; evidence: 1171
+- [ ] `waystation-03` [N] Earned world-map arrival. — open; evidence: pending
+- [ ] `waystation-04` [R] Approve four maps at Alderwatch quality including narrative and animation. — awaiting_author; evidence: pending
+
+## parish
+
+Previously evidenced:
+- 1153–1160 hearing, refusal/accept, Vial, repeat, gated diagnostic world round trip, traversal and resident dialogue; 1253 full bag retry/save.
+
+Remaining checklist (including newly resolved items):
+- [x] `parish-01` [S] Repair clipped border fragments without collision regression; author visual check in parish-03. — passed; evidence: docs/ashfall-pass459-parish.md, docs/ashfall-pass459-parish-tla.md, 1153, 1158, 1159, 1160
+- [ ] `parish-02` [N] Natural post-Kolima arrival through gated icon. — open; evidence: pending
+- [ ] `parish-03` [R] Approve all six maps, border and terraces, narrative, animation, and presentation at Alderwatch quality. — awaiting_author; evidence: pending
+
+## ossuary
+
+Previously evidenced:
+- Pass457 guardian victory/defeat, impressions and pillar; 1176→1177 connected register-to-guardian and both rewards; 1254 full bag slot-free retry.
+
+Remaining checklist (including newly resolved items):
+- [x] `ossuary-01` [D] Continuous visit: both Reveals and east flag 0xb05. Reconcile retained older failures with current passing rerun. — passed; evidence: 1176, 1336
+- [ ] `ossuary-02` [N] Natural arrival and return to Blackmere, memorial/report consequence on earned route. — open; evidence: pending
+- [ ] `ossuary-03` [R] Approve gallery/vault burial courts and aisle, animation and representative guardian difficulty. — awaiting_author; evidence: pending
+- [ ] `ossuary-04` [D] Preserve current tracker requirement: equip Vigil Ring and verify its stated effects; confirm representative native ability selection and memorial reward/choice. — open; evidence: 1177, 1254
+
+## mournhollow
+
+Previously evidenced:
+- Pass457 reconstruction choices and 16 clue combinations; 37-step connected report→clerk→workshop; 1103/1104 expanded interiors and complete investigation.
+
+Remaining checklist (including newly resolved items):
+- [x] `mournhollow-01` [D] Family joint-review talk and Mind Read native readback. — passed; evidence: 1334
+- [x] `mournhollow-02` [D] Full-bag Hard Nut refusal, free slot, retry, duplicate guard and Continue. — passed; evidence: 1335
+- [x] `mournhollow-03` [D] East home reciprocal lane/door loop and contextual table controls/Continue; retain prior failures. — passed; evidence: 829, 990, 991, 992, 993, 1333
+- [ ] `mournhollow-04` [N] Natural archive-to-village arrival. — open; evidence: pending
+- [ ] `mournhollow-05` [R] Approve all six maps and architecture, narrative and animation. — awaiting_author; evidence: pending
+
+## altin
+
+Previously evidenced:
+- Pass457 Hsu differentiated thoughts, miner testimony, Xian fixture reruns; 1043–1045 chief support tactics; 1093–1100 allowance and ticket controls.
+
+Remaining checklist (including newly resolved items):
+- [ ] `altin-01` [D] Post-Hydros independent supply reward without Kegare, claim/full-bag retry/repeat/Continue. — open; evidence: pending
+- [ ] `altin-02` [D] Actual supply-fight defeat: obligation retained, no reward. — open; evidence: pending
+- [ ] `altin-03` [N] Natural arrival and uninterrupted relief → Kalay filing → ticket purchase → boarding, per current tracker. — open; evidence: pending
+- [ ] `altin-04` [R] Approve Altin and representative allowance/battle balance. — awaiting_author; evidence: pending
+
+## gondowan
+
+Previously evidenced:
+- Pass457 Suhalla testimony earned/unearned to formation387, storm answers09693/09694, independent reserve and optional warning controls.
+
+Remaining checklist (including newly resolved items):
+- [ ] `gondowan-01` [D] Suhalla battle victory and defeat outcome. — open; evidence: pending
+- [ ] `gondowan-02` [D] Read back 09781 and 09784–09786. — open; evidence: pending
+- [ ] `gondowan-03` [D] Heart gate watch acknowledgement with and without warning. — open; evidence: pending
+- [ ] `gondowan-04` [N] Natural testimony into battle. — open; evidence: pending
+- [ ] `gondowan-05` [R] Approve Gondowan campaign. — awaiting_author; evidence: pending
+
+Author sign-off: none. All 62 remain open. No scope or main changes.

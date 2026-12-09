@@ -1,0 +1,433 @@
+{
+  "source": "Claude 5a94a98051 docs/acceptance/first-ten.md; user approved continuation after GPT reconciled Round8 5961e8582b.",
+  "rules": [
+    "Finite agreed checklist; all items green and author signs before assignment accepted. New ideas backlog only; real regression reopens with documented reason.",
+    "Natural means ordinary input from genuinely earned checkpoint with byte-exact ancestry; one natural arrival per location suffices.",
+    "Diagnostic mechanics need no duplicate natural test unless campaign-state dependent.",
+    "Music deferred, not discarded; release profile remains release assignment.",
+    "Revised dialogue one native readback per line; batch with protected dialogue static guard.",
+    "Retain all failures; fixed, explained by corrected harness rerun, or explicitly open.",
+    "Alderwatch standard: render set and one native screenshot per map, author approval.",
+    "No scope expansion; all 62 assignments required before advancement or authorized main merge."
+  ],
+  "baseline_open_items": 39,
+  "reconciliation": "Two extra grouped items preserve already required later Vale return and Ossuary equipment/AI/memorial criteria; Altin relief→Kalay→boarding included in natural item; no new gameplay scope. Parish static repair credited separately from author review.",
+  "assignments": {
+    "vale": {
+      "baseline_evidenced": [
+        "Both naturally earned branches blank cartridge to Sol Sanctum: 1322–1323 and complete byte-exact lineage in checkpoint library.",
+        "Survivor gift: 1272,1274; protected text/layout Pass457."
+      ],
+      "items": [
+        {
+          "id": "vale-01",
+          "kind": "D",
+          "requirement": "Read back revised lines 07186 and 07219.",
+          "status": "passed",
+          "evidence": [
+            1288,
+            1291
+          ]
+        },
+        {
+          "id": "vale-02",
+          "kind": "N",
+          "requirement": "Preserve both earned Vale→Sol checkpoints in the Campaignforge recovery library.",
+          "status": "passed",
+          "evidence": [
+            "library/index.json",
+            1322,
+            1323
+          ]
+        },
+        {
+          "id": "vale-03",
+          "kind": "R",
+          "requirement": "Approve storm prologue and adult Vale presentation.",
+          "status": "awaiting_author",
+          "evidence": []
+        },
+        {
+          "id": "vale-04",
+          "kind": "N+D",
+          "requirement": "Preserve current tracker requirement: ordinary post-departure inn and late Kalay-return dialogue, including 04522 responses, on earned return route. Credit diagnostic readbacks already captured; no repeated reads unless missing response.",
+          "status": "open",
+          "evidence": [
+            1288,
+            1291,
+            1301,
+            1302,
+            1303,
+            1304,
+            1306,
+            1307
+          ]
+        }
+      ],
+      "author_signoff": null
+    },
+    "sol": {
+      "baseline_evidenced": [
+        "Pass393–394 diagnostic Menardi duel pattern/victory/return/Star Room; guarded Kraden responsibility and restricted-access text."
+      ],
+      "items": [
+        {
+          "id": "sol-01",
+          "kind": "N",
+          "requirement": "Solve seal puzzle from earned Sol checkpoint.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "sol-02",
+          "kind": "N",
+          "requirement": "Win Menardi duel with earned party.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "sol-03",
+          "kind": "D",
+          "requirement": "Read back 04112/04114 and two Pass443 lines.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "sol-04",
+          "kind": "N",
+          "requirement": "Leave Sol to adult Vale and keep native checkpoint.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "sol-05",
+          "kind": "R",
+          "requirement": "Approve Sol Sanctum presentation and gameplay.",
+          "status": "awaiting_author",
+          "evidence": []
+        }
+      ],
+      "author_signoff": null
+    },
+    "vault": {
+      "baseline_evidenced": [
+        "Pass457 diagnostic Move, prepared/unprepared thieves victory, jail/110 coins; mayor wife/festival Mind Read; registered dialogue guards."
+      ],
+      "items": [
+        {
+          "id": "vault-01",
+          "kind": "D",
+          "requirement": "Native readback of remaining registered revised Vault lines.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "vault-02",
+          "kind": "D",
+          "requirement": "Resolve Smoke Bomb retry: full-bag refusal, discard and retry, exactly one bomb, persisted.",
+          "status": "passed",
+          "evidence": [
+            1337,
+            1339
+          ]
+        },
+        {
+          "id": "vault-03",
+          "kind": "N",
+          "requirement": "Natural arrival and thieves sequence in campaign order.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "vault-04",
+          "kind": "R",
+          "requirement": "Approve Vault and fight.",
+          "status": "awaiting_author",
+          "evidence": []
+        }
+      ],
+      "author_signoff": null
+    },
+    "tret": {
+      "baseline_evidenced": [
+        "Pass457 root defense, refusal, Hermes Water→Empty Bottle once, native persistence; second Laurel flag/legacy control (713); tactical control victory 1285."
+      ],
+      "items": [
+        {
+          "id": "tret-01",
+          "kind": "N",
+          "requirement": "From earned chain both clues → root defense won → second Laurel confirmation → cure; no duplicate.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "tret-02",
+          "kind": "D",
+          "requirement": "Defeat then retry: no premature cure or duplicated water use.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "tret-03",
+          "kind": "R",
+          "requirement": "Approve representative party difficulty.",
+          "status": "awaiting_author",
+          "evidence": []
+        }
+      ],
+      "author_signoff": null
+    },
+    "waystation": {
+      "baseline_evidenced": [
+        "Pass396/398/425 inn, supplies, full bag refusal, firewood/reward, five NPCs and Mind Read, reciprocal exits and reload; terrain 22 targets; report1171 connected doors and wood quest."
+      ],
+      "items": [
+        {
+          "id": "waystation-01",
+          "kind": "D",
+          "requirement": "Read back Pass457 snow path, firewood overlay, supplykeeper Mind Read states and delivered-wood response.",
+          "status": "open",
+          "evidence": [
+            1171
+          ]
+        },
+        {
+          "id": "waystation-02",
+          "kind": "D",
+          "requirement": "Native collision sweep: all doors, both exits and 22 targets. Credit door traversal already proven; Claude handles remaining sweep.",
+          "status": "open",
+          "evidence": [
+            1171
+          ]
+        },
+        {
+          "id": "waystation-03",
+          "kind": "N",
+          "requirement": "Earned world-map arrival.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "waystation-04",
+          "kind": "R",
+          "requirement": "Approve four maps at Alderwatch quality including narrative and animation.",
+          "status": "awaiting_author",
+          "evidence": []
+        }
+      ],
+      "author_signoff": null
+    },
+    "parish": {
+      "baseline_evidenced": [
+        "1153–1160 hearing, refusal/accept, Vial, repeat, gated diagnostic world round trip, traversal and resident dialogue; 1253 full bag retry/save."
+      ],
+      "items": [
+        {
+          "id": "parish-01",
+          "kind": "S",
+          "requirement": "Repair clipped border fragments without collision regression; author visual check in parish-03.",
+          "status": "passed",
+          "evidence": [
+            "docs/ashfall-pass459-parish.md",
+            "docs/ashfall-pass459-parish-tla.md",
+            1153,
+            1158,
+            1159,
+            1160
+          ]
+        },
+        {
+          "id": "parish-02",
+          "kind": "N",
+          "requirement": "Natural post-Kolima arrival through gated icon.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "parish-03",
+          "kind": "R",
+          "requirement": "Approve all six maps, border and terraces, narrative, animation, and presentation at Alderwatch quality.",
+          "status": "awaiting_author",
+          "evidence": []
+        }
+      ],
+      "author_signoff": null
+    },
+    "ossuary": {
+      "baseline_evidenced": [
+        "Pass457 guardian victory/defeat, impressions and pillar; 1176→1177 connected register-to-guardian and both rewards; 1254 full bag slot-free retry."
+      ],
+      "items": [
+        {
+          "id": "ossuary-01",
+          "kind": "D",
+          "requirement": "Continuous visit: both Reveals and east flag 0xb05. Reconcile retained older failures with current passing rerun.",
+          "status": "passed",
+          "evidence": [
+            1176,
+            1336
+          ]
+        },
+        {
+          "id": "ossuary-02",
+          "kind": "N",
+          "requirement": "Natural arrival and return to Blackmere, memorial/report consequence on earned route.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "ossuary-03",
+          "kind": "R",
+          "requirement": "Approve gallery/vault burial courts and aisle, animation and representative guardian difficulty.",
+          "status": "awaiting_author",
+          "evidence": []
+        },
+        {
+          "id": "ossuary-04",
+          "kind": "D",
+          "requirement": "Preserve current tracker requirement: equip Vigil Ring and verify its stated effects; confirm representative native ability selection and memorial reward/choice.",
+          "status": "open",
+          "evidence": [
+            1177,
+            1254
+          ]
+        }
+      ],
+      "author_signoff": null
+    },
+    "mournhollow": {
+      "baseline_evidenced": [
+        "Pass457 reconstruction choices and 16 clue combinations; 37-step connected report→clerk→workshop; 1103/1104 expanded interiors and complete investigation."
+      ],
+      "items": [
+        {
+          "id": "mournhollow-01",
+          "kind": "D",
+          "requirement": "Family joint-review talk and Mind Read native readback.",
+          "status": "passed",
+          "evidence": [
+            1334
+          ]
+        },
+        {
+          "id": "mournhollow-02",
+          "kind": "D",
+          "requirement": "Full-bag Hard Nut refusal, free slot, retry, duplicate guard and Continue.",
+          "status": "passed",
+          "evidence": [
+            1335
+          ]
+        },
+        {
+          "id": "mournhollow-03",
+          "kind": "D",
+          "requirement": "East home reciprocal lane/door loop and contextual table controls/Continue; retain prior failures.",
+          "status": "passed",
+          "evidence": [
+            829,
+            990,
+            991,
+            992,
+            993,
+            1333
+          ]
+        },
+        {
+          "id": "mournhollow-04",
+          "kind": "N",
+          "requirement": "Natural archive-to-village arrival.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "mournhollow-05",
+          "kind": "R",
+          "requirement": "Approve all six maps and architecture, narrative and animation.",
+          "status": "awaiting_author",
+          "evidence": []
+        }
+      ],
+      "author_signoff": null
+    },
+    "altin": {
+      "baseline_evidenced": [
+        "Pass457 Hsu differentiated thoughts, miner testimony, Xian fixture reruns; 1043–1045 chief support tactics; 1093–1100 allowance and ticket controls."
+      ],
+      "items": [
+        {
+          "id": "altin-01",
+          "kind": "D",
+          "requirement": "Post-Hydros independent supply reward without Kegare, claim/full-bag retry/repeat/Continue.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "altin-02",
+          "kind": "D",
+          "requirement": "Actual supply-fight defeat: obligation retained, no reward.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "altin-03",
+          "kind": "N",
+          "requirement": "Natural arrival and uninterrupted relief → Kalay filing → ticket purchase → boarding, per current tracker.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "altin-04",
+          "kind": "R",
+          "requirement": "Approve Altin and representative allowance/battle balance.",
+          "status": "awaiting_author",
+          "evidence": []
+        }
+      ],
+      "author_signoff": null
+    },
+    "gondowan": {
+      "baseline_evidenced": [
+        "Pass457 Suhalla testimony earned/unearned to formation387, storm answers09693/09694, independent reserve and optional warning controls."
+      ],
+      "items": [
+        {
+          "id": "gondowan-01",
+          "kind": "D",
+          "requirement": "Suhalla battle victory and defeat outcome.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "gondowan-02",
+          "kind": "D",
+          "requirement": "Read back 09781 and 09784–09786.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "gondowan-03",
+          "kind": "D",
+          "requirement": "Heart gate watch acknowledgement with and without warning.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "gondowan-04",
+          "kind": "N",
+          "requirement": "Natural testimony into battle.",
+          "status": "open",
+          "evidence": []
+        },
+        {
+          "id": "gondowan-05",
+          "kind": "R",
+          "requirement": "Approve Gondowan campaign.",
+          "status": "awaiting_author",
+          "evidence": []
+        }
+      ],
+      "author_signoff": null
+    }
+  },
+  "deferred": "Music remains its own assignment and requires author instruction; no main merge."
+}
