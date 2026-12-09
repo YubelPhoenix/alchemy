@@ -186,9 +186,13 @@
           "id": "waystation-01",
           "kind": "D",
           "requirement": "Read back Pass457 snow path, firewood overlay, supplykeeper Mind Read states and delivered-wood response.",
-          "status": "open",
+          "status": "passed",
           "evidence": [
-            1171
+            1171,
+            1354,
+            1356,
+            1358,
+            1360
           ]
         },
         {
@@ -358,15 +362,20 @@
           "id": "altin-01",
           "kind": "D",
           "requirement": "Post-Hydros independent supply reward without Kegare, claim/full-bag retry/repeat/Continue.",
-          "status": "open",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            1341,
+            1343
+          ]
         },
         {
           "id": "altin-02",
           "kind": "D",
           "requirement": "Actual supply-fight defeat: obligation retained, no reward.",
-          "status": "open",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            1347
+          ]
         },
         {
           "id": "altin-03",
@@ -395,7 +404,10 @@
           "kind": "D",
           "requirement": "Suhalla battle victory and defeat outcome.",
           "status": "open",
-          "evidence": []
+          "evidence": [
+            1348,
+            1349
+          ]
         },
         {
           "id": "gondowan-02",
@@ -408,8 +420,12 @@
           "id": "gondowan-03",
           "kind": "D",
           "requirement": "Heart gate watch acknowledgement with and without warning.",
-          "status": "open",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            1350,
+            1351,
+            1352
+          ]
         },
         {
           "id": "gondowan-04",

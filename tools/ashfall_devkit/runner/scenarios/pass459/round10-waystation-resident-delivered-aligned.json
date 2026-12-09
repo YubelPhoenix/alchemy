@@ -1,0 +1,69 @@
+{
+  "name": "waystation-resident-delivered-aligned",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadWaystation",
+    "entrance": 1,
+    "xz": [
+      184,
+      320
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab6",
+      "0xab7"
+    ],
+    "clear": [],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadWaystation",
+        "flags": {
+          "0xab6": 1,
+          "0xab7": 1
+        }
+      }
+    },
+    {
+      "shot": "native-terrain"
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12
+      }
+    },
+    {
+      "shot": "readback"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

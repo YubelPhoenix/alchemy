@@ -65,7 +65,7 @@ Previously evidenced:
 - Pass396/398/425 inn, supplies, full bag refusal, firewood/reward, five NPCs and Mind Read, reciprocal exits and reload; terrain 22 targets; report1171 connected doors and wood quest.
 
 Remaining checklist (including newly resolved items):
-- [ ] `waystation-01` [D] Read back Pass457 snow path, firewood overlay, supplykeeper Mind Read states and delivered-wood response. — open; evidence: 1171
+- [x] `waystation-01` [D] Read back Pass457 snow path, firewood overlay, supplykeeper Mind Read states and delivered-wood response. — passed; evidence: 1171, 1354, 1356, 1358, 1360
 - [ ] `waystation-02` [D] Native collision sweep: all doors, both exits and 22 targets. Credit door traversal already proven; Claude handles remaining sweep. — open; evidence: 1171
 - [ ] `waystation-03` [N] Earned world-map arrival. — open; evidence: pending
 - [ ] `waystation-04` [R] Approve four maps at Alderwatch quality including narrative and animation. — awaiting_author; evidence: pending
@@ -109,8 +109,8 @@ Previously evidenced:
 - Pass457 Hsu differentiated thoughts, miner testimony, Xian fixture reruns; 1043–1045 chief support tactics; 1093–1100 allowance and ticket controls.
 
 Remaining checklist (including newly resolved items):
-- [ ] `altin-01` [D] Post-Hydros independent supply reward without Kegare, claim/full-bag retry/repeat/Continue. — open; evidence: pending
-- [ ] `altin-02` [D] Actual supply-fight defeat: obligation retained, no reward. — open; evidence: pending
+- [x] `altin-01` [D] Post-Hydros independent supply reward without Kegare, claim/full-bag retry/repeat/Continue. — passed; evidence: 1341, 1343
+- [x] `altin-02` [D] Actual supply-fight defeat: obligation retained, no reward. — passed; evidence: 1347
 - [ ] `altin-03` [N] Natural arrival and uninterrupted relief → Kalay filing → ticket purchase → boarding, per current tracker. — open; evidence: pending
 - [ ] `altin-04` [R] Approve Altin and representative allowance/battle balance. — awaiting_author; evidence: pending
 
@@ -120,9 +120,9 @@ Previously evidenced:
 - Pass457 Suhalla testimony earned/unearned to formation387, storm answers09693/09694, independent reserve and optional warning controls.
 
 Remaining checklist (including newly resolved items):
-- [ ] `gondowan-01` [D] Suhalla battle victory and defeat outcome. — open; evidence: pending
+- [ ] `gondowan-01` [D] Suhalla battle victory and defeat outcome. — open; evidence: 1348, 1349
 - [ ] `gondowan-02` [D] Read back 09781 and 09784–09786. — open; evidence: pending
-- [ ] `gondowan-03` [D] Heart gate watch acknowledgement with and without warning. — open; evidence: pending
+- [x] `gondowan-03` [D] Heart gate watch acknowledgement with and without warning. — passed; evidence: 1350, 1351, 1352
 - [ ] `gondowan-04` [N] Natural testimony into battle. — open; evidence: pending
 - [ ] `gondowan-05` [R] Approve Gondowan campaign. — awaiting_author; evidence: pending
 
