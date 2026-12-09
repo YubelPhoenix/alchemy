@@ -137,14 +137,14 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 40,
         .level = 7,
-        .enemies = {196, 70, 102, 99, 106, 103, 95, 24},
+        .enemies = {196, 70, 102, 99, FORMATION_TRET_BRANCH_INFESTATION, 103, 95, 24},
         .weights = {1, 2, 4, 6, 8, 8, 4, 2},
     },
     // Tret Tree Branch (entrances 1 to 3)
     {
         .rate = 45,
         .level = 7,
-        .enemies = {74, 78, 98, 35, 96, 106, 70, 132},
+        .enemies = {74, 78, 98, 35, 96, FORMATION_TRET_BRANCH_INFESTATION, 70, 132},
         .weights = {2, 2, 6, 2, 4, 6, 3, 1},
     },
     // Tret Tree Interiors (entrances 1, 11, 16, 21 to 29)
@@ -158,7 +158,7 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 45,
         .level = 8,
-        .enemies = {148, 62, 106, 32, 54, 31, 144, 132},
+        .enemies = {148, 62, FORMATION_TRET_BRANCH_INFESTATION, 32, 54, 31, 144, 132},
         .weights = {1, 2, 4, 6, 6, 4, 3, 2},
     },
     // Tret Tree Branch (any entrance)
@@ -289,7 +289,7 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 38,
         .level = 11,
-        .enemies = {106, 186, 166, 86, 81, 104, 145, 92},
+        .enemies = {FORMATION_FUCHIN_SPIRIT_GROUP, 186, 166, 86, 81, 104, 145, 92},
         .weights = {1, 1, 2, 3, 4, 4, 6, 8},
     },
     // MogallForestSign

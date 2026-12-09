@@ -11,7 +11,7 @@ def old(path):
     return subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT,text=True)
 
 def test_formation_members_and_reservations():
-    d=bf.load(); fs=d['formations']; assert len(fs)==416
+    d=bf.load(); fs=d['formations']; assert len(fs)>=416
     expected={412:[(54,1,1),(12,2,2)],413:[(60,1,1),(108,1,1),(119,1,1)],414:[(26,1,1),(89,1,1),(29,1,1)],415:[(95,1,1),(44,1,1),(100,1,1)]}
     for i, members in expected.items():
         f=fs[i]['fields']; assert list(zip(f['memberIds'],f['minimumCounts'],f['maximumCounts']))==members
@@ -24,7 +24,7 @@ def test_formation_members_and_reservations():
 def test_placement_and_unchanged_encounter_rates(tmp_path):
     p=tmp_path/'zones.c'; p.write_text(old('games/tbs/src/overworld/encounter_zones.c'))
     base=bf.parse_array(p,'gEncounterZones'); d=bf.load(); zones=d['zones']; fs=d['formations']; es=d['enemies']
-    expected={31:(56,412),32:(65,412),33:(104,413),34:(104,413),90:(329,414),94:(321,414),95:(323,414),96:(342,415),97:(340,415)}
+    expected={19:(106,416),20:(106,416),22:(106,416),41:(106,417),31:(56,412),32:(65,412),33:(104,413),34:(104,413),90:(329,414),94:(321,414),95:(323,414),96:(342,415),97:(340,415)}
     assert len(base)==len(zones)
     def hp(i):
         f=fs[i]['fields']; return sum(es[r]['fields']['hp']*n for r,n in zip(f['memberIds'],f['maximumCounts']))

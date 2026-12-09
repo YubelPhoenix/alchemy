@@ -36,7 +36,8 @@ SLOTS = 6                   # sprite slots a battle holds (battle_formation.h)
 FORMATION_CLAIMS = {402: 'Tret root defense', 406: 'Hollow Roots', 407: 'Hollow Roots', 408: 'Hollow Roots',
                     409: 'Buried Observatory', 410: 'Forbidden Sanctum',
                     412: 'Mercury Cuttle group', 413: 'Mercury Spirit group',
-                    414: 'Venus ward group', 415: 'Venus golem group'}
+                    414: 'Venus ward group', 415: 'Venus golem group',
+                    416: 'Tret branch infestation', 417: 'Fuchin spirit group'}
 FLAG_RANGES = {'GPT': (0xb13, 0xcff), 'Claude': (0xd00, 0xebf)}
 
 STATS = ('hp', 'pp', 'atk', 'def', 'agi')
