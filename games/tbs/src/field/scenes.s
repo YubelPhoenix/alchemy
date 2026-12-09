@@ -293,6 +293,8 @@ gScenes:
 	scene UmbralFractured, 0x3d5, 0x47, 1, 0xfc
 	scene UmbralArchive, 0x3d5, 0x47, 1, 0xfd
 	scene ForbiddenSanctum, 0x3d5, 0x47, 1, 0xfe
+	scene ObservatoryHall, 0x3c0, 0x32, 1, 0xff
+	scene ObservatorySummit, 0x3c0, 0x32, 1, 0x100
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

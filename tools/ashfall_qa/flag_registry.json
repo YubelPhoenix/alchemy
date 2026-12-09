@@ -1459,6 +1459,31 @@
    "name": "FLAG_OSSUARY_VIGIL_CLAIMED",
    "owner": "gpt",
    "state": "registered"
+  },
+  "0xce7": {
+   "name": "FLAG_OBSERVATORY_MOVE",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xce8": {
+   "name": "FLAG_OBSERVATORY_FORCE",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xce9": {
+   "name": "FLAG_OBSERVATORY_REVEAL",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xcea": {
+   "name": "FLAG_OBSERVATORY_ALIGNED",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xceb": {
+   "name": "FLAG_OBSERVATORY_REWARD",
+   "owner": "GPT Observatory",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -1114,3 +1114,5 @@ main	rom_tail_02	games/tbs/src/map/fab_rift_nexus/map
 main	rom_tail_02	games/tbs/src/map/fab_rift_fractured/map
 main	rom_tail_02	games/tbs/src/map/fab_rift_archive/map
 main	rom_tail_02	games/tbs/src/map/fab_forbidden_sanctum/map
+main	rom_tail_02	games/tbs/src/map/fab_observatory_desert_hall/map
+main	rom_tail_02	games/tbs/src/map/fab_observatory_desert_summit/map

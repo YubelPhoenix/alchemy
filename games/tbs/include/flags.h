@@ -3416,3 +3416,10 @@
 #define FLAG_FORBIDDEN_PENDING 0xce4
 #define FLAG_FORBIDDEN_WON 0xce5
 #define FLAG_FORBIDDEN_REWARD 0xce6
+
+/* GPT Pass459: Observatory lens arrays and one-time summit treasure. */
+#define FLAG_OBSERVATORY_MOVE 0xce7
+#define FLAG_OBSERVATORY_FORCE 0xce8
+#define FLAG_OBSERVATORY_REVEAL 0xce9
+#define FLAG_OBSERVATORY_ALIGNED 0xcea
+#define FLAG_OBSERVATORY_REWARD 0xceb

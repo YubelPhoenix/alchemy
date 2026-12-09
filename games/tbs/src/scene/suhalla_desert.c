@@ -140,7 +140,8 @@ enum {
   /// In the second scene, the Mars Djinni.
   /// ★ Named from the game: "Flash" (MsgDjinnName)
   ACTOR_FLASH,
-  ACTOR_DESERT_HEART
+  ACTOR_DESERT_HEART,
+  ACTOR_OBSERVATORY_MARKER
 };
 
 enum { SUHALLA_FROM_HEART_BATTLE = 5, HEART_X = 424, HEART_Z = 1176,
@@ -248,9 +249,13 @@ static s32 SuhallaDesert_ToggleActorActive(struct Actor *interpreter) {
   return 1;
 }
 
+#include "observatory_desert.inc"
+
 const struct SceneEntrance *Scene_GetEntrances(void) {
   s16 selector = gSaveBlock.sceneId;
 
+  if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallEntrances;
+  if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitEntrances;
   if (selector == (s32)&SceneId_SuhallaDesertNorth) {
     return gSuhallaDesertNorthEntrances;
   }
@@ -271,6 +276,8 @@ const u32 *Scene_GetExits(void) { return gSuhallaDesertExits; }
 /// The storms, Iodem, and in the second scene Flash and what Reveal shows.
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   s16 selector = gSaveBlock.sceneId;
+  if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallActors;
+  if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitActors;
 
   if (selector == (s32)&SceneId_SuhallaDesertNorth) {
     return gSuhallaDesertNorthActorTemplates;
@@ -861,6 +868,8 @@ static s32 SuhallaDesert_RevealStarts(void) {
 /// The third scene's exits, or the storms, Iodem, treasure and Reveal of the
 /// first two.
 const struct Trigger *Scene_GetTriggers(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall) return sObservatoryHallTriggers;
+  if (gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) return sObservatorySummitTriggers;
   if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertCaves) {
     return gSuhallaDesertCavesTriggers;
   }
@@ -1069,6 +1078,11 @@ static void SuhallaDesert_SetupHeart(void) {
 s32 Scene_Initialize(void) {
   struct MapGridScrollAnimView *gridState;
 
+  if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall ||
+      gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) {
+    Sound_PlaySong(MUS_DUNGEON);
+    return 0;
+  }
   gridState = HEAP_SLOT_BLOCK(HEAP_SLOT_MAP_GRID);
   ((struct FieldWork *)HEAP_SLOT_BLOCK(HEAP_SLOT_FIELD))->transition =
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_SHAPE);
@@ -1258,6 +1272,7 @@ struct SceneEntrance gSuhallaDesertSouthEntrances[] = {
      0, 624, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SUHALLA_FROM_HEART_BATTLE, CONDITION_ALWAYS, HEART_X, 0, HEART_RETURN_Z,
      FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {6, CONDITION_ALWAYS, 456, 0, 1192, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1301,6 +1316,11 @@ u32 gSuhallaDesertExits[] = {
     SCENE_EXIT(SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_EAST,
                SuhallaDesertSouth,
                SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_EAST),
+    SCENE_EXITS(ObservatoryHall),
+    SCENE_EXIT(1, SuhallaDesertSouth, 6),
+    SCENE_EXIT(2, ObservatorySummit, 1),
+    SCENE_EXITS(ObservatorySummit),
+    SCENE_EXIT(1, ObservatoryHall, 2),
     SCENE_EXITS_END,
 };
 
@@ -1344,6 +1364,8 @@ struct ActorTemplate gSuhallaDesertSouthActorTemplates[] = {
         PIXELS(72), 0, PIXELS(696), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     {SPRITE_WOMAN_WITH_PURPLE_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
      PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_STONE_PILLAR, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), MOVEMENT_TYPE_STAND,
+     PIXELS(456), 0, PIXELS(1176), FACING_SOUTH, TALK_FACING_KEEP, 0},
     { SCENE_TABLE_END },
 };
 
@@ -1361,6 +1383,7 @@ s32 gSuhallaDesertChaseScript[] = {
 /// SUHALLA_DESERT_NORTH_TO_WORLD_MAP in the first and
 /// SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_NORTH in the second.
 struct Trigger gSuhallaDesertTriggersOther[] = {
+    {TRIGGER_TALK, ACTOR_OBSERVATORY_MARKER, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), EVENT(Observatory_DesertEnter)},
     {TRIGGER_TALK, ACTOR_DESERT_HEART, FLAG_DARK_HEART_BEATEN,
      EVENT(SuhallaDesert_TalkToHeart)},
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },

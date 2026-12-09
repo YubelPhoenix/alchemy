@@ -2,8 +2,8 @@
  "id": "observatory",
  "name": "Buried Observatory",
  "group": "Dungeons",
- "tracker_known": "Previously established design; current readiness not independently confirmed",
- "tracker_next": "Recover and inspect actual assets, implement/verify native progression",
+ "tracker_known": "Pass459 desert candidate: two registered maps, compiled ROM, diagnostic native summit reward and duplicate prevention passed; no natural completion acceptance.",
+ "tracker_next": "Polish architecture and real elevation, complete physical lens puzzles and guardian, verify natural entry and transitions, equipment and persistence.",
  "purpose": "OPEN: build and verify the approved design (2026-12-06): Alchemy-era instrument that tracked the lighthouses' light, half buried in the Suhalla Desert",
  "player_objective": "OPEN: build and verify the approved design (2026-12-06): Realign three lens arrays (one per room) to open the central dome and read where the light was sent",
  "why_the_party_visits": "OPEN: build and verify the approved design (2026-12-06): Found near the site of Heart's battle in the Suhalla Desert, after that battle",
@@ -24,6 +24,12 @@
    "kind": "natural",
    "status": "pending",
    "evidence": ""
+  },
+  {
+   "test": "summit chest award and repeated interaction (diagnostic start)",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "observatory-native-final/report.json; ROM SHA256 74206eb235414484ef39f7d52cc3a83e99cf6fd58f581619224c6df8f49d35ef"
   }
  ],
  "visual_findings": [
@@ -36,8 +42,16 @@
    "finding": "No matching native map registration located by name in current source; recover actual historical design before expanding.",
    "status": "open",
    "evidence": "Pass378 map registry inventory; absence of name is not proof no assets exist elsewhere."
+  },
+  {
+   "finding": "Ankohl donor masonry and Suhalla sand; flat composite architecture still needs proper elevation, visual polish and native ascent testing.",
+   "status": "open",
+   "evidence": "Pass459-Observatory-Hall.png; Pass459-Observatory-Summit.png"
   }
  ],
- "map_inventory": [],
+ "map_inventory": [
+  "fab_observatory_desert_hall (36x32)",
+  "fab_observatory_desert_summit (32x24)"
+ ],
  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval."
 }

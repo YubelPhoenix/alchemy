@@ -1522,8 +1522,20 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .abilityId = 116,
     },
-    // ?
-    {0},
+    // Astral Circlet (0xac): Buried Observatory summit reward candidate.
+    {
+        .price = 8200,
+        .type = ITEM_TYPE_HELM,
+        .flags = ITEM_RARE,
+        .equipMask = 0x2c,
+        .icon = 116,
+        .secondaryBonus = 32,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP, .amount = 12},
+            {.kind = EQUIP_EFFECT_ADD_JUPITER_POWER, .amount = 15},
+        },
+    },
     // ?
     {0},
     // ?

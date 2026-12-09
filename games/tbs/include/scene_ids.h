@@ -470,6 +470,8 @@ extern char SceneId_SuhallaDesertNorth;
 /// ★ Named from what the player sees: the southern half of the desert, whose
 /// way out leads on toward Suhalla Gate (its render)
 extern char SceneId_SuhallaDesertSouth;
+extern char SceneId_ObservatoryHall;
+extern char SceneId_ObservatorySummit;
 /// ★ Named from what the player sees: two caves under the desert, reached
 /// through its two cave mouths (its render)
 extern char SceneId_SuhallaDesertCaves;

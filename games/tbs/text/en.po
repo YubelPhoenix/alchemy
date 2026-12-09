@@ -1191,7 +1191,7 @@ msgstr "Circlet: Prevents delusions"
 
 msgctxt "message"
 msgid "00289"
-msgstr "?"
+msgstr "Circlet: Boosts PP, Jupiter"
 
 msgctxt "message"
 msgid "00290"
@@ -2268,7 +2268,7 @@ msgstr "{article_class:2}Glittering Tiara"
 
 msgctxt "message"
 msgid "00558"
-msgstr "?"
+msgstr "{article_class:3}Astral Circlet"
 
 msgctxt "message"
 msgid "00559"
@@ -70533,3 +70533,23 @@ msgstr "You have too little.\nKeep what you have.\nThe route is still open.{end_
 msgctxt "MsgWeyardAjaReserveFundPaid"
 msgid "13018"
 msgstr "These funds will stay\nout of her accounts.\nTake this separate order.{end_wait}"
+
+msgctxt "MsgObservatoryDesertEntry"
+msgid "13019"
+msgstr "A stair lies beneath\nthe broken stone.\nEnter the ruins?{end_now}"
+
+msgctxt "MsgObservatoryLensHint"
+msgid "13020"
+msgstr "Move the western lens.\nStrike the eastern lens.\nReveal the hidden marks.{end_wait}"
+
+msgctxt "MsgObservatoryLensSet"
+msgid "13021"
+msgstr "The lens responds.\nLight stirs in the stone.{end_wait}"
+
+msgctxt "MsgObservatoryLensesOpen"
+msgid "13022"
+msgstr "All three lenses align.\nThe northern stair\nis now open.{end_wait}"
+
+msgctxt "MsgObservatoryRecord"
+msgid "13023"
+msgstr "The record describes\nseveral instruments.\nThe Apollo Lens is one.{page_break}They watched the light\nof the distant towers.\nThe last mark is fresh.{end_wait}"
