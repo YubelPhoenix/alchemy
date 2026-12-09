@@ -109,10 +109,11 @@
   },
   {
    "id": "aja-reserve-evidence",
-   "summary": "Either the independent Kalay cargo account or the signed Tolbi wage statement provides corroboration of supply hardship; neither proves missing cargo was stolen by Aja. Iodem independently establishes the compromised routes.",
+   "summary": "The independent Kalay cargo account, signed Tolbi wage statement, or cleared and filed Altin relief docket provides corroboration of supply hardship; none proves Aja stole missing cargo. Iodem independently establishes the compromised routes. The Altin scene requires both CLEARED and FILED; FILED records the completed route.",
    "learned": [
     "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED",
-    "FLAG_WEYARD_AJA_WAGE_STATEMENT"
+    "FLAG_WEYARD_AJA_WAGE_STATEMENT",
+    "FLAG_WEYARD_ALTIN_SUPPLY_FILED"
    ],
    "references": [
     "MsgWeyardAjaReserveProposal",

@@ -24,8 +24,11 @@ assert(!memcmp(before,f,sizeof f));}return 0;}
 
 def test_manifest_dialogue_provenance():
     p='games/tbs/text/en.po';old=entries(subprocess.check_output(['git','show','0679d7d08a:'+p],cwd=ROOT,text=True));stock=entries(subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True));new=entries((ROOT/p).read_text());ledger=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text());revs={x['id']:x for x in ledger['replacements']};adds={x['id']:x for x in ledger['additions']}
-    assert stock['10653']==old['10653'];assert old['10653']!=new['10653']
-    for i in ('10653','12161'):
+    restored={r['id']:r for r in ledger['restored_vanilla']}
+    assert stock['10653']==old['10653']==new['10653']
+    assert restored['10653']['restored']==new['10653'][1]
+    assert restored['10653']['revised'].replace('\n',r'\n')!=new['10653'][1]
+    for i in ('12161',):
         row=revs[i];assert old[i]==(row['context'],row['original']);assert new[i]==(row['context'],row['revised'].replace('\n',r'\n'));validate(i,old[i][1],new[i][1])
     for i in ('12947','12948','12949'):
         row=adds[i];assert i not in old;assert new[i]==(row['context'],row['text'].replace('\n',r'\n'));validate(i,new[i][1],new[i][1])

@@ -1652,13 +1652,6 @@
       "reason": "Retain civilian duty and recognition of Angara while strengthening the post-crisis tone."
     },
     {
-      "id": "08092",
-      "context": "MsgTolbiSpringYeahThatDiceGameLooksKinda",
-      "original": "Yeah. That dice game\\nlooks kinda fun.{page_break}If you can enjoy playing\\na game AND win prizes,\\nwhy not give it a try?{end_wait}",
-      "revised": "Dice, eh?{page_break}A man could lose a day's\\nwages there, or win\\nenough to forget work.{end_wait}",
-      "reason": "Keeps dice-game attraction and prize temptation, grounded in ordinary wages."
-    },
-    {
       "id": "08517",
       "context": "MsgColossoWallIHeardBabiGotTheLog",
       "original": "I heard Babi got the log-\\nrolling idea from his\\ntrip to Kolima Forest.{end_wait}",
@@ -1932,13 +1925,6 @@
       "reason": "Environmental evidence of trade delays visible from Xian; no culprit or unearned quest knowledge."
     },
     {
-      "id": "10652",
-      "context": "MsgXianInteriorsItsTheXianGourmetTheBest",
-      "original": "It's the Xian Gourmet,\\nthe best in the world!{page_break}It looks so appetizing,\\nit's hard to imagine\\nhow good it tastes.{end_wait}",
-      "revised": "The Xian Gourmet.\\nThe smell fills the room.{page_break}For a moment, the road\\nseems far away.{end_wait}",
-      "reason": "Fresh vanilla oven examination; a brief respite from the unsafe journey, retaining the native dish and adding no story knowledge or fact."
-    },
-    {
       "id": "03601",
       "context": "MsgTolbiSpringReadTheSignIfYaDont",
       "original": "Read the sign if ya\\ndon't know the rules.{end_wait}",
@@ -2093,13 +2079,6 @@
       "reason": "The Karagol prayer emphasizes the people waiting for a safe return; original invocation and prayer preserved."
     },
     {
-      "id": "08694",
-      "context": "message",
-      "original": "Mama, why did you\\nlisten to my brother?{end_wait}",
-      "revised": "Mama, why believe him?\nWe need the money\nfor our rent.{end_wait}",
-      "reason": "Preserve the child’s reproach and connect the existing family gambling dispute to the rent explicitly established in the adjacent dialogue."
-    },
-    {
       "id": "10648",
       "context": "MsgBilibinTheresABookEntitledAllAbout",
       "original": "There's a book\\nentitled \\\"All About Items.\\\"{page_break}According to the book,\\nthere are many unknown\\nitems in the world.{end_wait}",
@@ -2112,13 +2091,6 @@
       "original": "Dust coats the table.\\nThe room is silent.{end_wait}",
       "revised": "An empty flour sack.\nThe provisioner may\nhave kept a record.{end_wait}",
       "reason": "Optional signpost to the existing provisioner clue, not independent evidence."
-    },
-    {
-      "id": "10653",
-      "context": "MsgXianInteriorsTheyreSteamedDumplingsTheyreGreatPiping",
-      "original": "They're steamed dumplings.{page_break}They're great piping\\nhot!{end_wait}",
-      "revised": "They're steamed dumplings.{page_break}A hot meal feels like\na luxury on the road.{end_wait}",
-      "reason": "Preserve the food examination; contrast a warm meal with the hardship of travel."
     },
     {
       "id": "12161",
@@ -2161,27 +2133,6 @@
       "original": "There's a kimono.{page_break}It looks like a\\nnightgown for guests\\nstaying at the inn.{end_wait}",
       "revised": "A night robe for guests.\nThe sleeves have been\nmended more than once.{end_wait}",
       "reason": "Xian inn environmental detail: a guest robe repaired repeatedly, consistent with local recovery and no plot change."
-    },
-    {
-      "id": "10656",
-      "context": "MsgXianInteriorsThereAreManyChopsticksButNot",
-      "original": "There are many\\nchopsticks...{page_break}but not a single spoon\\ncan be seen.{end_wait}",
-      "revised": "Chopsticks, worn smooth.\nA few have been whittled\nfrom broken wood.{end_wait}",
-      "reason": "Xian kitchen material reuse and ordinary signs of wear; no claim about plot or named residents."
-    },
-    {
-      "id": "10655",
-      "context": "MsgXianInteriorsHesMakingHotBeanCurdTastes",
-      "original": "He's making\\nhot bean curd.{page_break}Tastes good with rice...{end_wait}",
-      "revised": "Hot bean curd.\nA little rice makes it\ngo further.{end_wait}",
-      "reason": "Xian kitchen detail: retain bean curd and rice, convey ordinary thrift without inventing a new event."
-    },
-    {
-      "id": "10654",
-      "context": "MsgXianInteriorsIsaacAndHisFriendsAreShocked",
-      "original": "{actor_name:1} and his friends\\nare shocked!{page_break}They've never seen\\ningredients like that!{end_wait}",
-      "revised": "{actor_name:1} and his friends\nstare at the ingredients.{page_break}They have never seen\nfood prepared this way.{end_wait}",
-      "reason": "Xian kitchen: preserve unfamiliar ingredients and party reaction without comic exaggeration."
     },
     {
       "id": "07379",
@@ -2245,13 +2196,6 @@
       "original": "You were in the finals,\\nweren't you?{end_now}",
       "revised": "The crowd was ruthless.\nYou fought in the finals,\ndidn't you?{end_now}",
       "reason": "Preserve the post-Colosso yes/no question while reflecting the cruelty of the spectacle."
-    },
-    {
-      "id": "03612",
-      "context": "MsgTolbiSpringWhoaGettingTripleDigitsIsReal",
-      "original": "Whoa! Getting triple\\ndigits is real tough!{end_wait}",
-      "revised": "Three matching digits?\nI have spent my wages\ntrying to see that.{end_wait}",
-      "reason": "Preserve the triple-digit reaction and show the cost of Tolbi gambling."
     },
     {
       "id": "09845",
@@ -3486,7 +3430,8 @@
     {
       "id": "12916",
       "context": "MsgWeyardAshSearchAccepted",
-      "reason": "Earned choice response or relief victory aftermath; no new flag or knowledge disclosure."
+      "reason": "Earned choice response or relief victory aftermath; no new flag or knowledge disclosure.",
+      "text": "I knew you would.\\nAll I had to do was\\nsay her name.{page_break}How many empty caves\\nwill it take before\\nyou stop looking?{end_wait}"
     },
     {
       "id": "12917",
@@ -3597,7 +3542,7 @@
     {
       "id": "12935",
       "context": "MsgWeyardAjaReserveTakeChoice",
-      "text": "Take the Vial?\nNo leaves it for\nthe wounded soldiers.{end_now}",
+      "text": "Take the Vial?\\nChoose No to leave it\\nfor the wounded.{end_now}",
       "reason": "Permanent player-directed independent reserve disposition, distinct from the dressing quest."
     },
     {
@@ -3723,7 +3668,7 @@
     {
       "id": "12956",
       "context": "MsgWeyardAltinTravelAllowanceAccept",
-      "text": "Use what you can take\nfor your journey.\nThe supplies stay in Altin.{end_wait}",
+      "text": "Use it well on the road.\\nThe relief stays in Altin.{end_wait}",
       "reason": "One-time, optional travel allowance at earned Altin relief docket filing; refusal reserves funds for relief."
     },
     {
@@ -3837,7 +3782,7 @@
     {
       "id": "12976",
       "context": "MsgWeyardKegareKalayCorrectThought",
-      "text": "A face is not proof.\nI won't forget that\nso easily again.{end_wait}",
+      "text": "Poor Mia. I should\\nhave let her explain.{end_wait}",
       "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
     },
     {
@@ -4473,6 +4418,103 @@
       "original": "It's a long way out.\\nWe'll stay together.\\nLet's go.{end_wait}",
       "revised": "We still owe Babi\nour word. We must\nlook for Lemuria too.{end_wait}",
       "reason": "Ivan preserves the Lemuria obligation alongside the search."
+    }
+  ],
+  "restored_vanilla": [
+    {
+      "id": "10652",
+      "context": "MsgXianInteriorsItsTheXianGourmetTheBest",
+      "original": "It's the Xian Gourmet,\\nthe best in the world!{page_break}It looks so appetizing,\\nit's hard to imagine\\nhow good it tastes.{end_wait}",
+      "revised": "The Xian Gourmet.\\nThe smell fills the room.{page_break}For a moment, the road\\nseems far away.{end_wait}",
+      "reason": "Fresh vanilla oven examination; a brief respite from the unsafe journey, retaining the native dish and adding no story knowledge or fact.",
+      "restored": "It's the Xian Gourmet,\\nthe best in the world!{page_break}It looks so appetizing,\\nit's hard to imagine\\nhow good it tastes.{end_wait}",
+      "reason_restored": "Dec 9 narrative review: retain native humor, food culture and festival atmosphere; no story dependency."
+    },
+    {
+      "id": "10653",
+      "context": "MsgXianInteriorsTheyreSteamedDumplingsTheyreGreatPiping",
+      "original": "They're steamed dumplings.{page_break}They're great piping\\nhot!{end_wait}",
+      "revised": "They're steamed dumplings.{page_break}A hot meal feels like\na luxury on the road.{end_wait}",
+      "reason": "Preserve the food examination; contrast a warm meal with the hardship of travel.",
+      "restored": "They're steamed dumplings.{page_break}They're great piping\\nhot!{end_wait}",
+      "reason_restored": "Dec 9 narrative review: retain native humor, food culture and festival atmosphere; no story dependency."
+    },
+    {
+      "id": "10654",
+      "context": "MsgXianInteriorsIsaacAndHisFriendsAreShocked",
+      "original": "{actor_name:1} and his friends\\nare shocked!{page_break}They've never seen\\ningredients like that!{end_wait}",
+      "revised": "{actor_name:1} and his friends\nstare at the ingredients.{page_break}They have never seen\nfood prepared this way.{end_wait}",
+      "reason": "Xian kitchen: preserve unfamiliar ingredients and party reaction without comic exaggeration.",
+      "restored": "{actor_name:1} and his friends\\nare shocked!{page_break}They've never seen\\ningredients like that!{end_wait}",
+      "reason_restored": "Dec 9 narrative review: retain native humor, food culture and festival atmosphere; no story dependency."
+    },
+    {
+      "id": "10655",
+      "context": "MsgXianInteriorsHesMakingHotBeanCurdTastes",
+      "original": "He's making\\nhot bean curd.{page_break}Tastes good with rice...{end_wait}",
+      "revised": "Hot bean curd.\nA little rice makes it\ngo further.{end_wait}",
+      "reason": "Xian kitchen detail: retain bean curd and rice, convey ordinary thrift without inventing a new event.",
+      "restored": "He's making\\nhot bean curd.{page_break}Tastes good with rice...{end_wait}",
+      "reason_restored": "Dec 9 narrative review: retain native humor, food culture and festival atmosphere; no story dependency."
+    },
+    {
+      "id": "10656",
+      "context": "MsgXianInteriorsThereAreManyChopsticksButNot",
+      "original": "There are many\\nchopsticks...{page_break}but not a single spoon\\ncan be seen.{end_wait}",
+      "revised": "Chopsticks, worn smooth.\nA few have been whittled\nfrom broken wood.{end_wait}",
+      "reason": "Xian kitchen material reuse and ordinary signs of wear; no claim about plot or named residents.",
+      "restored": "There are many\\nchopsticks...{page_break}but not a single spoon\\ncan be seen.{end_wait}",
+      "reason_restored": "Dec 9 narrative review: retain native humor, food culture and festival atmosphere; no story dependency."
+    },
+    {
+      "id": "03612",
+      "context": "MsgTolbiSpringWhoaGettingTripleDigitsIsReal",
+      "original": "Whoa! Getting triple\\ndigits is real tough!{end_wait}",
+      "revised": "Three matching digits?\nI have spent my wages\ntrying to see that.{end_wait}",
+      "reason": "Preserve the triple-digit reaction and show the cost of Tolbi gambling.",
+      "restored": "Whoa! Getting triple\\ndigits is real tough!{end_wait}",
+      "reason_restored": "Dec 9 narrative review: retain native humor, food culture and festival atmosphere; no story dependency."
+    },
+    {
+      "id": "08092",
+      "context": "MsgTolbiSpringYeahThatDiceGameLooksKinda",
+      "original": "Yeah. That dice game\\nlooks kinda fun.{page_break}If you can enjoy playing\\na game AND win prizes,\\nwhy not give it a try?{end_wait}",
+      "revised": "Dice, eh?{page_break}A man could lose a day's\\nwages there, or win\\nenough to forget work.{end_wait}",
+      "reason": "Keeps dice-game attraction and prize temptation, grounded in ordinary wages.",
+      "restored": "Yeah. That dice game\\nlooks kinda fun.{page_break}If you can enjoy playing\\na game AND win prizes,\\nwhy not give it a try?{end_wait}",
+      "reason_restored": "Dec 9 narrative review: retain native humor, food culture and festival atmosphere; no story dependency."
+    },
+    {
+      "id": "08694",
+      "context": "message",
+      "original": "Mama, why did you\\nlisten to my brother?{end_wait}",
+      "revised": "Mama, why believe him?\nWe need the money\nfor our rent.{end_wait}",
+      "reason": "Preserve the child’s reproach and connect the existing family gambling dispute to the rent explicitly established in the adjacent dialogue.",
+      "restored": "Mama, why did you\\nlisten to my brother?{end_wait}",
+      "reason_restored": "Dec 9 narrative review: restore the child’s own reaction; the adjacent adult dialogue already establishes the financial stakes."
+    }
+  ],
+  "editorial_corrections": [
+    {
+      "id": "12935",
+      "context": "MsgWeyardAjaReserveTakeChoice",
+      "previous": "Take the Vial?\\nNo leaves it for\\nthe wounded soldiers.{end_now}",
+      "revised": "Take the Vial?\\nChoose No to leave it\\nfor the wounded.{end_now}",
+      "reason": "Claude narrative scan: clarity and consistency"
+    },
+    {
+      "id": "12956",
+      "context": "MsgWeyardAltinTravelAllowanceAccept",
+      "previous": "Use what you can take\\nfor your journey.\\nThe supplies stay in Altin.{end_wait}",
+      "revised": "Use it well on the road.\\nThe relief stays in Altin.{end_wait}",
+      "reason": "Claude narrative scan: clarity and consistency"
+    },
+    {
+      "id": "13023",
+      "context": "MsgObservatoryRecord",
+      "previous": "The record describes\\nseveral instruments.\\nThe Apollo Lens is one.{page_break}They watched the light\\nof the distant towers.\\nThe last mark is fresh.{end_wait}",
+      "revised": "The record describes\\nseveral instruments.\\nOne was a great lens.{page_break}They watched the light\\nof the distant towers.\\nThe last mark is fresh.{end_wait}",
+      "reason": "Claude narrative scan findings; Observatory wording provisional pending author review"
     }
   ]
 }

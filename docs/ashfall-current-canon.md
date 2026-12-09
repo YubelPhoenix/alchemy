@@ -73,3 +73,7 @@ Isaac remains behind Saturos and Menardi; after the departure from Mercury the p
 ## Pass 457 freight and Venus follow-up
 
 Author approved revision/removal of #11258. Unknown Venus branch uses anonymous behavioral foreshadowing, not character names; known branch and other protected messages unchanged. Mogall eyewitness freight testimony is remembered by 0xb81 only after the actual testimony. It is not proof of Aja’s responsibility. Altin docket remains independently sufficient; old saves need not replay Mogall.
+
+## Author clarification — December 9: editorial authority
+
+The author granted full authority to correct Claude's narrative findings and address tonal sameness, repeated moralizing, character voice, and redundant quest writing. This supersedes the requirement for individual approval of routine dialogue/scene corrections (including the existing Lamakan cave-search, Tolbi docks decoy and Lalivero lead lines reviewed in Claude's scan of 1414ebb111). Preserve foundational character identities/motives, protected phase files, the pursuit gap, approved superboss locations and original ending; do not invent major identity revelations or answers to deliberately unresolved lore. The compact working reference is `ashfall-story-spine.md`. The user has not authorized a main merge.

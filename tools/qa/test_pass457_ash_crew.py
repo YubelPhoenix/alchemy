@@ -39,7 +39,10 @@ def test_exact_condition_priority_and_single_writer():
 
 def test_preserved_thoughts_and_registered_vanilla():
     p='games/tbs/text/en.po';old=entries(subprocess.check_output(['git','show','09c1b067e4:'+p],cwd=ROOT,text=True));new=entries((ROOT/p).read_text());ledger=json.loads((ROOT/'docs/ashfall-pass457-vanilla-revisions.json').read_text());rows={r['id']:r for r in ledger['replacements']}
-    for i in ('08092','08517'):
+    restored={r['id']:r for r in ledger['restored_vanilla']}
+    assert new['08092']==old['08092']==(restored['08092']['context'],restored['08092']['restored'])
+    assert restored['08092']['revised'].replace('\n',r'\n')!=new['08092'][1]
+    for i in ('08517',):
         r=rows[i];assert old[i]==(r['context'],r['original']);assert new[i]==(r['context'],r['revised']);validate(i,old[i][1],new[i][1])
     for prior,addition in [('09927','12796'),('09928','12797')]:
         assert new[addition][1].startswith(new[prior][1].removesuffix('{end_wait}')+'{page_break}')

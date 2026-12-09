@@ -210,11 +210,6 @@
       "tsv": "You who speak to me...\\nI sense great insecurity\\nand anxiety within you.{end_wait}",
       "effective": "You who speak to me...\\nYour mind is troubled.\\nFear follows you here.{end_wait}"
     },
-    "08694": {
-      "context": "MsgTolbiMamaWhyListen",
-      "tsv": "Mama, why did you\\nlisten to my brother?{end_wait}",
-      "effective": "Mama, why believe him?\\nWe need the money\\nfor our rent.{end_wait}"
-    },
     "12735": {
       "context": "MsgWeyardMournhollowEastHomeTable",
       "tsv": "Dust coats the table.\\nThe room is silent.{end_wait}",

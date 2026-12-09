@@ -15692,7 +15692,9 @@ msgstr ""
 
 msgctxt "MsgTolbiSpringWhoaGettingTripleDigitsIsReal"
 msgid "03612"
-msgstr "Three matching digits?\nI have spent my wages\ntrying to see that.{end_wait}"
+msgstr ""
+"Whoa! Getting triple\n"
+"digits is real tough!{end_wait}"
 
 msgctxt "MsgTolbiSpringIDontWantToStopPlaying"
 msgid "03613"
@@ -43361,7 +43363,12 @@ msgstr ""
 
 msgctxt "MsgTolbiSpringYeahThatDiceGameLooksKinda"
 msgid "08092"
-msgstr "Dice, eh?{page_break}A man could lose a day's\nwages there, or win\nenough to forget work.{end_wait}"
+msgstr ""
+"Yeah. That dice game\n"
+"looks kinda fun.{page_break}"
+"If you can enjoy playing\n"
+"a game AND win prizes,\n"
+"why not give it a try?{end_wait}"
 
 msgctxt "MsgTolbiChildrenLoveSouvenirs"
 msgid "08093"
@@ -47171,7 +47178,7 @@ msgstr ""
 
 msgctxt "MsgTolbiMamaWhyListen"
 msgid "08694"
-msgstr "Mama, why believe him?\nWe need the money\nfor our rent.{end_wait}"
+msgstr "Mama, why did you\nlisten to my brother?{end_wait}"
 
 msgctxt "MsgTolbiWeCantSellAnythingOnceThe"
 msgid "08695"
@@ -59766,23 +59773,42 @@ msgstr "The cabbage is\nbeing stir-fried.{page_break}Even with so little on\nthe
 
 msgctxt "MsgXianInteriorsItsTheXianGourmetTheBest"
 msgid "10652"
-msgstr "The Xian Gourmet.\nThe smell fills the room.{page_break}For a moment, the road\nseems far away.{end_wait}"
+msgstr ""
+"It's the Xian Gourmet,\n"
+"the best in the world!{page_break}"
+"It looks so appetizing,\n"
+"it's hard to imagine\n"
+"how good it tastes.{end_wait}"
 
 msgctxt "MsgXianInteriorsTheyreSteamedDumplingsTheyreGreatPiping"
 msgid "10653"
-msgstr "They're steamed dumplings.{page_break}A hot meal feels like\na luxury on the road.{end_wait}"
+msgstr ""
+"They're steamed dumplings.{page_break}"
+"They're great piping\n"
+"hot!{end_wait}"
 
 msgctxt "MsgXianInteriorsIsaacAndHisFriendsAreShocked"
 msgid "10654"
-msgstr "{actor_name:1} and his friends\nstare at the ingredients.{page_break}They have never seen\nfood prepared this way.{end_wait}"
+msgstr ""
+"{actor_name:1} and his friends\n"
+"are shocked!{page_break}"
+"They've never seen\n"
+"ingredients like that!{end_wait}"
 
 msgctxt "MsgXianInteriorsHesMakingHotBeanCurdTastes"
 msgid "10655"
-msgstr "Hot bean curd.\nA little rice makes it\ngo further.{end_wait}"
+msgstr ""
+"He's making\n"
+"hot bean curd.{page_break}"
+"Tastes good with rice...{end_wait}"
 
 msgctxt "MsgXianInteriorsThereAreManyChopsticksButNot"
 msgid "10656"
-msgstr "Chopsticks, worn smooth.\nA few have been whittled\nfrom broken wood.{end_wait}"
+msgstr ""
+"There are many\n"
+"chopsticks...{page_break}"
+"but not a single spoon\n"
+"can be seen.{end_wait}"
 
 msgctxt "MsgXianInteriorsThereAreMedicinalHerbsTheyHave"
 msgid "10657"
@@ -64788,7 +64814,7 @@ msgstr "Nothing I could use.\nPlease, Isaac. Do not\ntell her I went back.{end_w
 
 msgctxt "MsgWeyardKalayListMiaWarning"
 msgid "11601"
-msgstr "A woman here mistook\nsomeone else for me.\nA face proves nothing.{page_break}Keep the travelers'\nroutes to yourself,\neven if I ask again.{end_wait}"
+msgstr "A woman here mistook\nsomeone else for me.\nPlease be careful.{page_break}Keep the travelers'\nroutes to yourself,\neven if I ask again.{end_wait}"
 
 msgctxt "MsgWeyardKalayListMerchant"
 msgid "11602"
@@ -70115,7 +70141,7 @@ msgstr "The pressure is low.\nThe lower cistern is dry.\nThe regulator is open.{
 
 msgctxt "MsgWeyardAshSearchAccepted"
 msgid "12916"
-msgstr "I knew you would.\nAll I had to do was ask\nin her voice.{page_break}How many empty caves\nwill it take before\nyou stop looking?{end_wait}"
+msgstr "I knew you would.\nAll I had to do was\nsay her name.{page_break}How many empty caves\nwill it take before\nyou stop looking?{end_wait}"
 
 msgctxt "MsgWeyardAshSearchRefused"
 msgid "12917"
@@ -70191,7 +70217,7 @@ msgstr "A strap from that cave?\nI will keep it in my notes.\nIt cannot name its
 
 msgctxt "MsgWeyardAjaReserveTakeChoice"
 msgid "12935"
-msgstr "Take the Vial?\nNo leaves it for\nthe wounded soldiers.{end_now}"
+msgstr "Take the Vial?\nChoose No to leave it\nfor the wounded.{end_now}"
 
 msgctxt "MsgWeyardAjaReserveDonated"
 msgid "12936"
@@ -70275,7 +70301,7 @@ msgstr "I can spare 100 coins\nfor your journey.\nWill you take them?{end_now}"
 
 msgctxt "MsgWeyardAltinTravelAllowanceAccept"
 msgid "12956"
-msgstr "Use what you can take\nfor your journey.\nThe supplies stay in Altin.{end_wait}"
+msgstr "Use it well on the road.\nThe relief stays in Altin.{end_wait}"
 
 msgctxt "MsgWeyardAltinTravelAllowanceLeave"
 msgid "12957"
@@ -70355,7 +70381,7 @@ msgstr "I've told the others\nwhat really happened.\nI'm sorry, Mia.{end_wait}"
 
 msgctxt "MsgWeyardKegareKalayCorrectThought"
 msgid "12976"
-msgstr "A face is not proof.\nI won't forget that\nso easily again.{end_wait}"
+msgstr "Poor Mia. I should\nhave let her explain.{end_wait}"
 
 msgctxt "MsgWeyardSarahOilOffer"
 msgid "12977"
@@ -70543,7 +70569,7 @@ msgstr "All three lenses align.\nThe northern stair\nis now open.{end_wait}"
 
 msgctxt "MsgObservatoryRecord"
 msgid "13023"
-msgstr "The record describes\nseveral instruments.\nThe Apollo Lens is one.{page_break}They watched the light\nof the distant towers.\nThe last mark is fresh.{end_wait}"
+msgstr "The record describes\nseveral instruments.\nOne was a great lens.{page_break}They watched the light\nof the distant towers.\nThe last mark is fresh.{end_wait}"
 
 msgctxt "MsgWeyardKegareRouteOffer"
 msgid "13024"
@@ -70575,15 +70601,15 @@ msgstr "We check each request now.\nNo route leaves this place\nwithout a second
 
 msgctxt "MsgWeyardKegareRouteThought"
 msgid "13031"
-msgstr "I thought a familiar face\nmeant safety. I must\nremember this warning.{end_wait}"
+msgstr "If she comes back,\nI will send for the\nother traders first.{end_wait}"
 
 msgctxt "MsgWeyardKegareRouteMia"
 msgid "13032"
-msgstr "We warned the traders\nin Kalay. My face is not\na reason to trust you.{end_wait}"
+msgstr "They know what you did\nin Kalay. You will not\nget another route.{end_wait}"
 
 msgctxt "MsgWeyardKegareRouteAnswer"
 msgid "13033"
-msgstr "You think a warning\ncan teach them trust?\nHow little you know.{end_wait}"
+msgstr "Oh, Mia.\nYou spoil all my fun.{end_wait}"
 
 msgctxt "MsgSarahShoreRewardGiven"
 msgid "13034"
