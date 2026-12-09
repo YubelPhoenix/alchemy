@@ -105,7 +105,8 @@ CASES = {
                                       flags={0xab9: 0, 0xaba: 1, 0xabb: 0, 0xac5: 0})),
     'ossuary-guardian-victory': dict(
         fixture='ossuary-guardian.sav', scene='SceneId_OssuaryVault',
-        entry=[('LEFT', 0.16, 0.8), ('A', 0.18, 1.2)],
+        # Claude 704c7ac6f4: turn to examine (18,11) from (312,184); do not step onto it.
+        entry=[('FACE', 'LEFT', 32768), ('A', 0.18, 1.2)],
         strategy='fight', expect=dict(sequence_result=3, scene='SceneId_OssuaryVault', entrance=2,
                                       flags={0xad7: 0, 0xad8: 1, 0xad9: 0, 0xad2: 0})),
 }
