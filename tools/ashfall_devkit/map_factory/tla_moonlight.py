@@ -43,21 +43,22 @@ def plane(path):
     return out
 
 
-def load():
+def load(map_id=55):
+    map_dir = TLA / f"map/map_{map_id:03d}"
     rows = list(csv.reader((TLA/'field/common/map/layered.tsv').open(), delimiter='\t'))[1:]
     entries = viewer.directory((TLA/'system/resource/directory.s').read_text())
     first = entries.index('Field_Map000')
     row = next([entries[first+int(x,0)] for x in r] for r in rows
-               if entries[first+int(r[0],0)] == 'Field_Map055')
+               if entries[first+int(r[0],0)] == f'Field_Map{map_id:03d}')
     labels = {}
     for p in (TLA/'graphics/tileset').rglob('*.s'):
         for k, v in re.findall(r'^(\w+):\s*\n\s*\.incbin\s+"([^"\n]+)"', p.read_text(), re.M):
             labels[k] = ROOT / re.sub(r'\.(?:gbapal\.lz|4bpp\.mtf)$','.png',v)
-    s = (MAP/'map.s').read_text()
+    s = (map_dir/'map.s').read_text()
     hd = [int(x,0) for x in re.search(r'map_header ([^\n]+)',s)[1].split(',')]
     layers = [[int(x,0) for x in v.split(',')] for v in re.findall(r'map_layer ([^\n]+)',s)]
-    mt = viewer.table((MAP/'metatiles.tsv').read_text(),['u16']*4)
-    q = plane(MAP/'grid_metatile.tsv')
+    mt = viewer.table((map_dir/'metatiles.tsv').read_text(),['u16']*4)
+    q = plane(map_dir/'grid_metatile.tsv')
     n = 0
     for k,v in enumerate(q):
         if v & 4095 == 4095:
@@ -68,7 +69,7 @@ def load():
     for label in row[2:5]:
         with Image.open(labels[label]) as im:
             art.append((im.width, [v&15 for v in im.getdata()]))
-    anim = (MAP/'animation.tsv').read_text()
+    anim = (map_dir/'animation.tsv').read_text()
     dest = set()
     for line in anim.splitlines():
         p = line.split('\t')
