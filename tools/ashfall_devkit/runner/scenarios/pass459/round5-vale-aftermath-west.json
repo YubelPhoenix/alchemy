@@ -1,0 +1,182 @@
+{
+  "name": "Vale earned aftermath, west of strongman",
+  "note": "Byte-exact continuation of earned native Felix-to-plaza route, real mayor/strongman/Jenna sequence. No patched state.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x841": 1,
+          "0x842": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        164,
+        1276
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        164,
+        1329
+      ],
+      "tol": 4,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        179,
+        1361
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        179,
+        1398
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        154,
+        1430
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        83,
+        1427
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        95,
+        1416
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        114,
+        1416
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        137,
+        1379
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        152,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        296,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        312,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        448,
+        1393
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 2
+    },
+    {
+      "until": {
+        "scene": 510,
+        "flags": {
+          "0x842": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2,
+      "max": 100,
+      "shots": true
+    },
+    {
+      "shot": "travelers-battle-earned"
+    },
+    {
+      "battle_checkpoint": "travelers-battle-start"
+    }
+  ]
+}

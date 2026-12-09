@@ -1,0 +1,121 @@
+{
+  "name": "Vale earned return through boulder disaster",
+  "note": "Byte-exact continuation of earned native Felix-to-plaza route, real mayor/strongman/Jenna sequence. No patched state.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x840": 1,
+          "0x841": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        320,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.4,
+      "wait": 3
+    },
+    {
+      "shot": "impact-approach"
+    },
+    {
+      "until": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x841": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.5,
+      "max": 130,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "free": true,
+      "max": 30,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x840": 1,
+          "0x841": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "impact-aftermath"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x840",
+          "0x841"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x840": 1,
+          "0x841": 1
+        }
+      }
+    }
+  ]
+}
