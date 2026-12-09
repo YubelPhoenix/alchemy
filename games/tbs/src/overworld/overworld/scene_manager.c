@@ -6,6 +6,7 @@
 #include "world_state.h"
 #include "ashfall_naval_pilot.h"
 #include "ashfall_extended_world.h"
+#include "ashfall_day_night.h"
 #if ASHFALL_NAVAL_PILOT || ASHFALL_EXTENDED_WORLD
 #include "scene_exits.h"
 #endif
@@ -484,6 +485,23 @@ s32 SceneManager_Run(s32 entrance) {
       do {
         WaitFrames(1);
         actor = work->actors[gSaveBlock.leaderActorId];
+#if ASHFALL_DAY_NIGHT
+        /* Only the player-control loop advances the clock. Requests, dialogue,
+         * battles and scripted scenes leave this loop; never fight a fade. */
+        if (actor && Field_CountRequests() == 0 && !work->busy &&
+            !work->revealActive && !GameFlag_GetFar(FLAG_MENU_OPEN) &&
+            !gScreenFadeFrames && !gScreenFadeTargetLevel) {
+          gSaveBlock.ashfallDayClock =
+              AshfallClock_Advance(gSaveBlock.ashfallDayClock);
+          if (work->mode == ACTOR_SYSTEM_WORLD_MAP) {
+            // TLA Kibombo: BG1-3 only; neither sprites nor UI.
+            REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 |
+                         BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_DARKEN |
+                         BLDCNT_TGT2_ALL;
+            REG_BLDY = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+          }
+        }
+#endif
         if (gDebugMode == 0 || GameFlag_GetFar(FLAG_DEBUG_STEPS_OFF) == 0)
           Field_UpdateWalking(actor->layer, actor->x.fixed, actor->y.fixed,
                               actor->z.fixed);
