@@ -70,7 +70,7 @@
         ],
         "actors": [
           {
-            "sprite": "SPRITE_WOMAN_IN_GREEN_HEADSCARF",
+            "sprite": "SPRITE_WOMAN_WITH_PONYTAIL",
             "x": 120,
             "z": 88,
             "say": "quay_home_talk"
