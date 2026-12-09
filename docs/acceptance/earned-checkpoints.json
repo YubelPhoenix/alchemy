@@ -4250,6 +4250,116 @@
           "mode": "existing-save"
         }
       ]
+    },
+    {
+      "id": "goma-cave-entrance-east-pillar-approach",
+      "file": "docs/acceptance/library/goma-cave-entrance-east-pillar-approach.sav",
+      "sha256": "3930680b14f11cf5afc18e8e24d2703b725cf3c43c04b8e03850f52094eb2464",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "origin": "Blank-cartridge natural chain from the earned post-Mia unrescued checkpoint; all segments use ordinary controller input and byte-exact native saves. No state patches.",
+      "status": "earned checkpoint; Goma Cave Entrance east-pillar puzzle remains unfinished",
+      "segments": [
+        {
+          "scenario": "worldmap-goma-west-valley-1",
+          "report": "pass459-round19/worldmap-goma-west-valley-1/report.json",
+          "report_sha256": "498df9359124f6a44f7f9d21e8b0fec313d83440532552687490d68d9e6ecabc",
+          "save": "pass459-round19/worldmap-goma-west-valley-1/native-save-5.sav",
+          "save_sha256": "31b5da6a6d7406fe19f8a32ab0c403de6a4e235dc6b71bacf47a06c21f527eb6",
+          "source_save_sha256": "9417b658a79d2b9fc55ff081f52f75e31e77b1ea65d4399c74a800fbf67315d6",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "worldmap-goma-valley-2",
+          "report": "pass459-round19/worldmap-goma-valley-2/report.json",
+          "report_sha256": "ce11840bb0f711ed3750ff4631ddb8bf0c7d7409a20da591d7d0e40203083ed7",
+          "save": "pass459-round19/worldmap-goma-valley-2/native-save-4.sav",
+          "save_sha256": "15be21ec196525e0a3c64ce132aa8097485589db56f7a41f0ea29406c8f11ebc",
+          "source_save_sha256": "31b5da6a6d7406fe19f8a32ab0c403de6a4e235dc6b71bacf47a06c21f527eb6",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "worldmap-goma-valley-3",
+          "report": "pass459-round19/worldmap-goma-valley-3/report.json",
+          "report_sha256": "376a934db21a29198f934077b2a15fa438c78635dac002412d00c07996728345",
+          "save": "pass459-round19/worldmap-goma-valley-3/native-save-4.sav",
+          "save_sha256": "bacdc0c6349f5a3dbc648e44243480e83a5de60af046655b989e5aa9371a0cbd",
+          "source_save_sha256": "15be21ec196525e0a3c64ce132aa8097485589db56f7a41f0ea29406c8f11ebc",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "round19-worldmap-goma-diagonal-approach",
+          "report": "pass459-round19/round19-worldmap-goma-diagonal-approach/report.json",
+          "report_sha256": "3633000de5cbcd8a1853e7145b30f519ab04ae0f9a9758eb20841edc0fec414b",
+          "save": "pass459-round19/round19-worldmap-goma-diagonal-approach/native-save-5.sav",
+          "save_sha256": "fa8acabc7ca161465aa1776cb3209b3c974cd54bbb45b755eb9750d1523c09bf",
+          "source_save_sha256": "bacdc0c6349f5a3dbc648e44243480e83a5de60af046655b989e5aa9371a0cbd",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "round19-worldmap-goma-north-bank",
+          "report": "pass459-round19/round19-worldmap-goma-north-bank/report.json",
+          "report_sha256": "bc05b86b45f814501774dc565936b292e12ae397f47a7d758233974fa8f45dc8",
+          "save": "pass459-round19/round19-worldmap-goma-north-bank/native-save-4.sav",
+          "save_sha256": "f85c1bf7ff3c3f22db6740edd21235dbaaf75b526892a685afb5c3c3fd63cf35",
+          "source_save_sha256": "fa8acabc7ca161465aa1776cb3209b3c974cd54bbb45b755eb9750d1523c09bf",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "round19-worldmap-goma-pre-entrance-checkpoint",
+          "report": "pass459-round19/round19-worldmap-goma-pre-entrance-checkpoint/report.json",
+          "report_sha256": "78b35d64f6d64663a758ec3640854da256cb1156c1e9578918df00e57d586682",
+          "save": "pass459-round19/round19-worldmap-goma-pre-entrance-checkpoint/native-save-7.sav",
+          "save_sha256": "1bd653da4a7f7d64f2d304c231066c14df8c93041d692c1463ae8ad4f329f6b3",
+          "source_save_sha256": "f85c1bf7ff3c3f22db6740edd21235dbaaf75b526892a685afb5c3c3fd63cf35",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "round19-worldmap-goma-cave-entry-settled",
+          "report": "pass459-round19/round19-worldmap-goma-cave-entry-settled/report.json",
+          "report_sha256": "b26bbbcca920ad76f25f2d6e71b779b80337159fa4efdb7a627af627e543267d",
+          "save": "pass459-round19/round19-worldmap-goma-cave-entry-settled/native-save-6.sav",
+          "save_sha256": "a876572dc237683e131f356839cfbde615a5f1f1de9a06c746115a7a2685e7bb",
+          "source_save_sha256": "1bd653da4a7f7d64f2d304c231066c14df8c93041d692c1463ae8ad4f329f6b3",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "round19-goma-entrance-jump-bridge-corrected",
+          "report": "pass459-round19/round19-goma-entrance-jump-bridge-corrected/report.json",
+          "report_sha256": "a58b83d7f24ea05009e6183a8152ff3b4b600b875d5ddf95c5923e56bd2ed220",
+          "save": "pass459-round19/round19-goma-entrance-jump-bridge-corrected/native-save-10.sav",
+          "save_sha256": "6095620916748e4c02996e88ab0b470921d0e9f698edb6530a8c0afb01ecf014",
+          "source_save_sha256": "a876572dc237683e131f356839cfbde615a5f1f1de9a06c746115a7a2685e7bb",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "round19-goma-entrance-west-pillar-first-push-verified",
+          "report": "pass459-round19/round19-goma-entrance-west-pillar-first-push-verified/report.json",
+          "report_sha256": "d0c14a1c6c86bdaa0ff54181749c68af4d65c2f54887ab83ac510b42a476bd25",
+          "save": "pass459-round19/round19-goma-entrance-west-pillar-first-push-verified/native-save-7.sav",
+          "save_sha256": "f176c3f07c8cf2adb993486746846bc3e1d452c7e692a05bad294e6754f81564",
+          "source_save_sha256": "6095620916748e4c02996e88ab0b470921d0e9f698edb6530a8c0afb01ecf014",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "round19-goma-entrance-west-pillar-second-push-verified",
+          "report": "pass459-round19/round19-goma-entrance-west-pillar-second-push-verified/report.json",
+          "report_sha256": "2307ceefe0f750ee4013714d8a929b2570a1d5d93929e592277bbbd0dcd2bbd4",
+          "save": "pass459-round19/round19-goma-entrance-west-pillar-second-push-verified/native-save-7.sav",
+          "save_sha256": "bca2280a8de5a058f8837531b4f2a91e1041774ca9774f296aa0bcc061a74011",
+          "source_save_sha256": "f176c3f07c8cf2adb993486746846bc3e1d452c7e692a05bad294e6754f81564",
+          "mode": "existing-save"
+        },
+        {
+          "scenario": "round19-goma-entrance-east-pillar-approach",
+          "report": "pass459-round19/round19-goma-entrance-east-pillar-approach/report.json",
+          "report_sha256": "61759b827f76c5d3df782dbe2bc85ce00f36e7ed7180ee47e21c2bbc79975db9",
+          "save": "pass459-round19/round19-goma-entrance-east-pillar-approach/native-save-5.sav",
+          "save_sha256": "3930680b14f11cf5afc18e8e24d2703b725cf3c43c04b8e03850f52094eb2464",
+          "source_save_sha256": "bca2280a8de5a058f8837531b4f2a91e1041774ca9774f296aa0bcc061a74011",
+          "mode": "existing-save"
+        }
+      ]
     }
   ]
 }
