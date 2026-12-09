@@ -58,5 +58,26 @@ class BattleControllerTest(unittest.TestCase):
         _, r = self.run_battle(result=-1)
         self.assertEqual(r['ending'], 'inconsistent_result')
 
+    def test_explicit_plan_uses_existing_command_selector(self):
+        s = Session(); r = Reader(s, exit_frame=180)
+        # Keep the mock menu open for the initial Fight and one member command.
+        def command(session, entry):
+            session.press('A', 0.6)
+            return entry
+        with tempfile.TemporaryDirectory() as d, patch('battle_controller.menu_up', side_effect=[True, True, False, False, False]), patch('battle_controller.choose', side_effect=command) as choose:
+            # Keep the enemy alive until the first member has acted.
+            def snapshot():
+                return {'active': s.frames < 160, 'formation': 2, 'sequence_result': 1,
+                        'party': [{'hp': 20}], 'enemies': [{'hp': 0 if s.frames >= 110 else 5}]}
+            r.snapshot = snapshot
+            result = fight(s, r, Path(d), max_seconds=10, plan=['psy:1'])
+        self.assertEqual(result['ending'], 'victory')
+        choose.assert_called_once_with(s, 'psy:1')
+        self.assertEqual(result['commands'][0]['actual'], 'psy:1')
+    def test_empty_plan_rejected(self):
+        s = Session()
+        with tempfile.TemporaryDirectory() as d, self.assertRaises(ValueError):
+            fight(s, Reader(s), Path(d), plan=[])
+
 
 if __name__ == '__main__': unittest.main()

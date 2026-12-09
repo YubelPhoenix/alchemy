@@ -488,7 +488,8 @@ class Run:
                 s.sleep(0.5)
             else:
                 rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail('fight: no battle started')
-            r = fight_battle(s.s, reader, s.out, max_seconds=f.get('max_seconds', 300), log=lambda *a: None)
+            r = fight_battle(s.s, reader, s.out, max_seconds=f.get('max_seconds', 300), log=lambda *a: None, plan=f.get('plan'))
+            (s.out / f'fight-{i}.json').write_text(json.dumps(r, indent=2, default=str))
             rec['battle'] = {k: r.get(k) for k in ('ending', 'sequence_result', 'formation', 'seconds', 'game_seconds', 'result_before', 'return_scene')}
             s.sleep(f.get('settle', 6))
             if r.get('ending') != f.get('ending', 'victory'):

@@ -96,7 +96,7 @@ def game_wait(session, seconds):
     else: time.sleep(seconds)
 
 
-def fight(session, reader, out, strategy='attack', max_seconds=240, log=print):
+def fight(session, reader, out, strategy='attack', max_seconds=240, log=print, plan=None):
     """Drive one battle to its end. Never wait for a result *value change*:
     Scene_ReturnFromSequence writes the result before changing sceneId, and
     two consecutive victories can produce the same count. Use scene exit as
@@ -106,6 +106,11 @@ def fight(session, reader, out, strategy='attack', max_seconds=240, log=print):
     wall_start = time.monotonic(); start = game_clock(session)
     first = None; last_menu = start - 1; shots = 0; next_shot = start
     field_battle = False; observed_outcome = None
+    if plan is not None:
+        if not isinstance(plan, list) or not plan or any(not isinstance(x, str) or x.partition(':')[0] not in COMMANDS for x in plan):
+            raise ValueError('plan must contain supported battle commands')
+        report.update(strategy='plan', plan=plan, commands=[])
+    at_fight_menu = True; member = 0
     while game_clock(session) - start < max_seconds:
         scene = reader.scene()
         if first is not None and field_battle and scene != 0x1fe:
@@ -134,8 +139,21 @@ def fight(session, reader, out, strategy='attack', max_seconds=240, log=print):
         if observed_outcome is None and menu_up(session):
             if game_clock(session) - last_menu > 0.3 and snap.get('active'):
                 report['snapshots'].append(dict(t=round(game_clock(session) - start, 1), **{k: snap[k] for k in ('party', 'enemies')}))
-            session.press('A', 0.45); last_menu = game_clock(session)
+            if plan is not None:
+                if at_fight_menu:
+                    session.press('A', 1.0); at_fight_menu = False; member = 0
+                else:
+                    requested = plan[member % len(plan)]
+                    session.frame(out / f'command-{len(report["commands"]):02}-before.png')
+                    actual = choose(session, requested)
+                    report['commands'].append(dict(requested=requested, actual=actual, snapshot=snap))
+                    session.frame(out / f'command-{len(report["commands"])-1:02}-after.png')
+                    member += 1
+            else:
+                session.press('A', 0.45)
+            last_menu = game_clock(session)
         else:
+            at_fight_menu = True; member = 0
             session.press('A', 0.9)
         if shots < 40 and game_clock(session) >= next_shot:
             session.frame(out / f'b{shots:02d}.png'); shots += 1; next_shot += 6

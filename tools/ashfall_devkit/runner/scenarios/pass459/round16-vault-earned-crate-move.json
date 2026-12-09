@@ -1,0 +1,131 @@
+{
+  "name": "vault-earned-crate-move",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.2,
+      "wait": 0.4,
+      "times": 1
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 1
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 1
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 1
+    },
+    {
+      "shot": "psynergy-list"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.25,
+      "times": 2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "shot": "move-target"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.4,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x859": 1
+        },
+        "actor_xz": {
+          "26": [
+            676,
+            411
+          ]
+        }
+      }
+    },
+    {
+      "shot": "crate-moved"
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.5,
+      "times": 3
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x859": 1
+        }
+      }
+    }
+  ]
+}

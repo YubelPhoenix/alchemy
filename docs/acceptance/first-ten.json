@@ -173,7 +173,7 @@
           "id": "vault-03",
           "kind": "N",
           "requirement": "Natural arrival and thieves sequence in campaign order.",
-          "status": "open",
+          "status": "passed",
           "evidence": [
             1473,
             1464,
@@ -181,7 +181,17 @@
             1472,
             1459,
             1462,
-            1460
+            1460,
+            1491,
+            1490,
+            1486,
+            1489,
+            1477,
+            1487,
+            1492,
+            1481,
+            1484,
+            1502
           ]
         },
         {
