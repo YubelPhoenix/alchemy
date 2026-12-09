@@ -1,5 +1,6 @@
 """Static source acceptance for the linked moonlight village."""
 import sys,tempfile,unittest
+from PIL import Image
 from pathlib import Path
 from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[2]
@@ -17,6 +18,8 @@ class Village(unittest.TestCase):
         r=self.d['report'];self.assertLessEqual(r['tiles'],1024);self.assertLessEqual(r['palette_rows'],14)
         self.assertLessEqual(r['animation_frames_in_sheet_d'],512);self.assertEqual(r['unresolved_tile_words'],0)
         self.assertEqual(r['colour_merge_steps'],0)
+        with Image.open(self.out/'palette.png') as im:
+            self.assertTrue(all(c%8==0 for c in im.getpalette()))
     def test_bg2_exclusivity(self):
         px,py,pw,ph=v.POND
         for y,row in enumerate(self.d['metatile_words'][1]):
@@ -24,13 +27,28 @@ class Village(unittest.TestCase):
                 if not(px<=x<px+pw and py<=y<py+ph):self.assertFalse(any(words))
         self.assertTrue(any(any(w) for row in self.d['metatile_words'][1] for w in row))
     def test_waterfall_import_and_collision(self):
-        self.assertIn('tbs/map_060',self.d['source_maps'])
+        self.assertIn('tbs/map_020',self.d['source_maps'])
         self.assertEqual(self.d['waterfall'],list(v.WATERFALL))
         self.assertGreater(self.d['report']['animation_frames_in_sheet_d'],111)
         blocked=set(map(tuple,self.d['blocked']))
         self.assertTrue({(x,y) for x in range(15,20) for y in range(15,20)} <= blocked)
         self.assertFalse(blocked & v.VIEWPOINTS)
         self.assertTrue((self.out/'tileset_anims.tsv').read_text().count('frame')>0)
+    def test_spring_water_and_cascade_have_real_animation_targets(self):
+        ux,uy,uw,uh=v.SPRING
+        self.assertEqual(self.d['spring'],list(v.SPRING))
+        blocked=set(map(tuple,self.d['blocked']))
+        self.assertTrue({(x,v.ground_y(y)) for x in range(ux,ux+uw) for y in range(uy,uy+uh)} <= blocked)
+        frames={}
+        for line in (self.out/'tileset_anims.tsv').read_text().splitlines():
+            f=line.split('\t')
+            if f[0]=='frame':frames.setdefault(int(f[3],0),set()).add(int(f[1],0))
+        moving={dst for dst,src in frames.items() if len(src)>1}
+        for rect in (v.SPRING,(v.WATERFALL[4],v.WATERFALL[5],v.WATERFALL[2],v.WATERFALL[3])):
+            x,y,w,h=rect
+            words={word&1023 for li in (0,2) for row in self.d['metatile_words'][li][y:y+h] for cell in row[x:x+w] for word in cell}
+            self.assertTrue(words & moving,rect)
+        self.assertEqual(uy+uh,v.WATERFALL[-1])
     def test_native_movement(self):
         # Use the actual encoded-source grid, not the design BFS.
         _,cells,_=viewer.grid((self.out/'map.txt').read_text())

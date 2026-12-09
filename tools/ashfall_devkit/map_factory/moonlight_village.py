@@ -7,6 +7,7 @@ from collections import deque
 from PIL import Image
 from tla_moonlight import load,night_palette,metatile,first_frames,Composite, PIN
 import mapfab
+import viewer
 
 W,H=36,32
 # Graphics coordinates (screen cells) are distinct from ground coordinates.
@@ -21,17 +22,31 @@ BUILDINGS=[('keeper_home',(12,18,5,5),(4,5)),('inn',(19,20,7,5),(25,4)),
 DOORS={'keeper_home':(6,13),'inn':(27,12),'western_home':(6,26),'eastern_home':(28,26),'meeting_house':(17,11)}
 DOOR_IDS={name: i for i,name in enumerate(('keeper_home','inn','western_home','eastern_home','meeting_house'),2)}
 POND=(15,20,5,5)
-NPCS=[(10,12),(23,11),(13,19),(21,25),(17,13),(7,28),(27,19),(22,28)]
+NPCS=[(10,12),(23,11),(13,19),(21,25),(22,13),(7,28),(27,19),(22,28)]
 ENTRY=(18,31)
 VIEWPOINTS={(17,25),(14,22),(20,22),(14,19)}
-# Source Fuchin waterfall (map_060), four central water columns plus banks.
+# Source Goma waterfall, from the Map Factory goma prefab library.
 # The cascade descends from the terrace to the northern lip of the pond.
-WATERFALL=(6,2,6,7,14,13)
+WATERFALL=(5,2,6,7,14,13)
 # Fit the source lip, falling water, spray and outflow to the original height.
-WATERFALL_ROWS=(13,14,15,17,6,7,8)
+WATERFALL_ROWS=(12,13,14,15,16,16,16)
+# Upper spring is a real water body at terrace height, not a cliff decal.
+SPRING=(14,10,6,3)
 
 def ground_y(y):
     return y+HEIGHT//2 if y<EDGE-HEIGHT//2+1 else y
+
+
+def nocturnal_terrain(palette):
+    """Use a limited moonlit ramp; preserve green foliage hue without
+    expanding the composite's palette beyond the native bank budget."""
+    result=[]
+    for r,g,b in palette:
+        lum=(2*(r//8)+4*(g//8)+b//8)*1024//96
+        # All other colors retain the original donor's established night ramp.
+        scales=(5,7,9) if g>r and g>b+40 else (5,6,12)
+        result.append(tuple(min(31,lum*t//1024)*8 for t in scales))
+    return result
 
 
 def build(out):
@@ -40,6 +55,16 @@ def build(out):
     # The village donor shares its graphics palette with the path. Do not
     # preserve the path's moon shades on ordinary village art.
     vpal=night_palette(village['palette'])
+    # Garoh's path-transition bank duplicates the grassy RGB values. Recolor
+    # all exact copies together so the donor's organic path edges blend.
+    grass_rgb={tuple(village['palette'][i]) for i in (8,9,10,11,79)}
+    earth_rgb={tuple(village['palette'][i]) for i in (65,66,67,68,69,76)}
+    for i,rgb in enumerate(village['palette']):
+        if tuple(rgb) in grass_rgb:
+            vpal[i]=nocturnal_terrain([rgb])[0]
+        elif tuple(rgb) in earth_rgb:
+            r,g,b=rgb; lum=(2*(r//8)+4*(g//8)+b//8)*1024//96
+            vpal[i]=tuple(min(31,lum*t//1024)*8 for t in (6,6,9))
     # Override only the village's lit-window color as the original scene does.
     vpal[30]=(216,200,160)
     # No moon accent colors on the village donor: use the same night formula.
@@ -63,8 +88,6 @@ def build(out):
             cells[0][y][x]=layers[0]; cells[1][y][x]=blank
             cells[2][y][x]=layers[1]
     v,p=srcs
-    grass=[(18,26),(23,19),(17,18)]
-    path=[(14,17),(18,19)]
     # A bent lower approach forks around the pond. Upper footpaths connect
     # the two stairways with homes and the meeting house, not a town-wide grid.
     path_cells=set()
@@ -76,11 +99,38 @@ def build(out):
                     for dx in range(w if x0==x1 else 1):path_cells.add((x+dx,y+dy))
     for seg in [(18,27,18,31),(6,26,28,26),(12,18,12,26),(23,17,23,26),
                 (9,17,12,17),(23,17,25,17),(6,10,28,10),(9,10,9,13),(25,9,25,13),
-                (17,8,17,10),(27,9,27,10),(12,19,23,19),(14,25,20,25)]:lane(*seg)
+                (12,8,23,8),(12,8,12,10),(22,8,22,10),(17,8,17,9),(27,9,27,10),(12,19,23,19),(14,25,20,25)]:lane(*seg)
+    # Map Factory composite: harvest complete Garoh ground metatiles whose
+    # pixels are only the native grass/path colors. Match their quadrant
+    # coverage to the local path mask, so paths use native irregular edges
+    # instead of an abrupt rectangular grass/dirt boundary.
+    ground_candidates=[]; known=set()
+    for sy in range(2,30):
+        for sx in range(2,30):
+            words=metatile(village,0,sx,sy)
+            if words in known: continue
+            known.add(words)
+            if any(not e or (e>>12) not in (0,4) for e in words): continue
+            coverage=[]
+            for e in words:
+                pix=viewer.tile_pixels(village['art'],village['header'][7]*512+(e&1023),e)
+                rgb=[tuple(village['palette'][(e>>12)*16+i]) for i in pix]
+                if any(c not in grass_rgb|earth_rgb for c in rgb):break
+                coverage.append(sum(c in earth_rgb for c in rgb)/64.0)
+            if len(coverage)==4:ground_candidates.append((tuple(coverage),words))
+    assert len(ground_candidates)>20, len(ground_candidates)
     for y in range(H):
         for x in range(W):
-            # Select only clean ground variants, never cliff or object fragments.
-            sx,sy=rng.choice(path if (x,y) in path_cells else grass);stamp(v,sx,sy,x,y)
+            center=(x,y) in path_cells
+            coverage=[]
+            for dx,dy in ((-1,-1),(1,-1),(-1,1),(1,1)):
+                h=(x+dx,y) in path_cells; v_=(x,y+dy) in path_cells
+                diagonal=(x+dx,y+dy) in path_cells
+                if center: coverage.append(1.0 if h and v_ else .73 if h or v_ else .35)
+                else: coverage.append(.30 if h and v_ else .09 if h or v_ or diagonal else 0.0)
+            scores=[sum((a-b)**2 for a,b in zip(coverage,cov)) for cov,_ in ground_candidates]
+            best=min(scores); choices=[row for (_,row),score in zip(ground_candidates,scores) if score<=best+.015]
+            cells[0][y][x]=tuple(comp.translate(v,0,rng.choice(choices)))
     for name,(sx,sy,w,h),(dx,dy) in BUILDINGS:
         for yy in range(h):
             for xx in range(w):
@@ -121,36 +171,62 @@ def build(out):
             for k in range(3):
                 y=EDGE-2+k
                 blocked.discard((x,y));shapes[x,y]=(2,HEIGHT-2*k,HEIGHT-2*(k+1),0)
-    # Fuchin's actual animated waterfall: import its cliff and water crop
+    # Goma's actual animated waterfall: import its cliff and water crop
     # into the village's static ground/foreground, not the reflection plane.
     # The donor's darker RGB555 palette is local; Garoh's moon is untouched.
-    falls=mapfab.Source.get('map_060'); fpal=[]
+    falls=mapfab.Source.get('map_020'); fpal=[]
     for r,g,b in falls.d['palette']:
         lum=(2*(r//8)+4*(g//8)+b//8)//7
         # One authored 8-shade waterfall ramp, before palette packing.
         shade=(lum*7+15)//31
-        fpal.append((shade*8,shade*16,shade*24))
-    fs=SimpleNamespace(ref='moonlight_waterfall',dir='tbs/map_060',d=dict(falls.d,palette=fpal))
+        if b>r+24 and b>g-40:
+            fpal.append((shade*8,shade*24,min(248,shade*32)))
+        elif g>r+20 and g>b+30:
+            fpal.append(nocturnal_terrain([(r,g,b)])[0])
+        else:
+            fpal.append(((shade*12)&~7,(shade*12)&~7,shade*24))
+    fs=SimpleNamespace(ref='moonlight_waterfall',dir='tbs/map_020',d=dict(falls.d,palette=fpal))
     sx,sy,fw,fh,dx,dy=WATERFALL
     waterfall_cells={(dx+xx,dy+yy) for yy in range(fh) for xx in range(fw)}
     for yy in range(fh):
         for xx in range(fw):
             x,y=dx+xx,dy+yy
             source_y=WATERFALL_ROWS[yy]
-            source_x=sx+xx+(1 if yy<4 else 0)
+            source_x=sx+xx
             ground=tuple(comp.translate(fs,0,tuple(falls.d['mt'][falls.cell(0,source_x,source_y)[0]&4095])))
             upper=blank
             for li in (2,1):
                 row=tuple(comp.translate(fs,li,tuple(falls.d['mt'][falls.cell(li,source_x,source_y)[0]&4095])))
                 upper=tuple(a or b for a,b in zip(row,upper))
             cells[0][y][x]=ground;cells[2][y][x]=upper
+    # Upper spring: use Goma's real water/lip tiles, with a stone bank
+    # across the head of the basin. Match the exact waterfall channel width.
+    # Cap the north half of the source with the adjacent cliff's stone,
+    # not a black void or unrelated pond reflection.
+    ux,uy,uw,uh=SPRING
+    def fall_row(x,y,li):
+        return tuple(comp.translate(fs,li,tuple(falls.d['mt'][falls.cell(li,x,y)[0]&4095])))
+    for yy in range(uh):
+        for xx in range(uw):
+            x,y=ux+xx,uy+yy
+            waterfall_cells.add((x,y));blocked.add((x,ground_y(y)))
+            donor_x=5+xx
+            donor_y=11
+            ground=fall_row(donor_x,donor_y,0)
+            upper=tuple(a or b for a,b in zip(fall_row(donor_x,donor_y,1),fall_row(donor_x,donor_y,2)))
+            if yy==0:
+                # The north bank is a complete horizontal half-metatile
+                # of the waterfall's own rock texture, feeding the spring.
+                rock=fall_row(5 if xx<3 else 10,3,0)
+                ground=rock[:2]+ground[2:]; upper=(0,0)+upper[2:]
+            cells[0][y][x]=ground;cells[2][y][x]=upper
     # Open a narrow channel in the northern rock lip of the Garoh pond.
     # The reflected moon remains on its independent BG2 layer, untouched.
-    for x in range(16,19):
-        source_x=x-8
+    for x in range(15,19):
+        source_x=x-9
         for li in (0,2):
             donor_li=0 if li==0 else 1
-            row=tuple(comp.translate(fs,donor_li,tuple(falls.d['mt'][falls.cell(donor_li,source_x,8)[0]&4095])))
+            row=tuple(comp.translate(fs,donor_li,tuple(falls.d['mt'][falls.cell(donor_li,source_x,16)[0]&4095])))
             cells[li][20][x]=row
     # All cascade art is off-limits; the western bank still permits viewing.
     blocked.update((x,y) for x in range(15,20) for y in range(15,20))
@@ -215,6 +291,19 @@ def build(out):
                     row=tuple(tbs.d['mt'][tbs.cell(li,sx+xx,sy+yy)[0]&4095])
                     cells[2][y][x]=tuple(a or b for a,b in zip(comp.translate(ts,li,row),cells[2][y][x]))
         blocked.update(footprint)
+    # Bilibin's harvested flower-meadow texture, used as garden beds near
+    # the houses and along the square. No donor triggers or collision imported.
+    garden_sites=[(2,7),(27,1),(24,15),(2,23),(24,28),(8,29),(30,24),(12,4)]
+    for dx,dy in garden_sites:
+        for yy in range(2):
+            for xx in range(4):
+                x,y=dx+xx,dy+yy
+                if not(0<x<W-1 and 0<=y<H-1):continue
+                if (x,ground_y(y)) in blocked|targets or (x,y) in path_cells|waterfall_cells:continue
+                if EDGE-HEIGHT//2+1<=y<=EDGE or (px<=x<px+pw and py<=y<py+ph):continue
+                if any(cells[2][y][x]):continue
+                row=tuple(tbs.d['mt'][tbs.cell(0,0,30)[0]&4095])
+                cells[0][y][x]=tuple(comp.translate(ts,0,row))
     # Check every reserved approach, NPC stand and pond viewing edge.
     targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS
     assert not (blocked & targets), blocked & targets
@@ -227,7 +316,7 @@ def build(out):
     assert set(DOORS.values())|VIEWPOINTS <= seen
     assert all(any((x+dx,y+dy) in seen for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))) for x,y in NPCS)
     comp.finalize(); out.mkdir(parents=True,exist_ok=True);comp.write(out)
-    data=dict(size=[W,H],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_060'],waterfall=list(WATERFALL),layers=['BG3','BG2','BG1'],priority=[2,3,1],
+    data=dict(size=[W,H],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020'],waterfall=list(WATERFALL),spring=list(SPRING),layers=['BG3','BG2','BG1'],priority=[2,3,1],
         metatile_words=[[[[comp.final_word(e) for e in cell] for cell in row] for row in layer] for layer in cells],
         blocked=sorted(blocked),height=HEIGHT,terrace_edge=EDGE,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=True)
     write_native_tables(data,out)
@@ -246,7 +335,7 @@ def build(out):
                     tile=Image.new('RGBA',(8,8));tile.putdata(pixels);overlay.paste(tile,(x*16+k%2*8,y*16+k//2*8))
         im.alpha_composite(overlay)
     # Preview the actual imported cloak, not a drawn stand-in. These are
-    # planned actor positions; no scene registration or NPC events yet.
+    # registered actor positions; preview is artwork, not emulator evidence.
     sprite=Image.open(mapfab.ROOT/'games/tbs/src/graphics/sprite/spr_449.png').crop((0,0,32,32))
     rgb=sprite.convert('RGBA'); rgb.putalpha(Image.frombytes('L',sprite.size,bytes(255 if i else 0 for i in sprite.getdata())))
     for x,y in NPCS: im.alpha_composite(rgb,(x*16-8,(y-(HEIGHT//2 if y<=EDGE else 0))*16-16))

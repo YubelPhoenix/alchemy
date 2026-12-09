@@ -44,6 +44,7 @@ s32 SceneManager_Run(s32 entrance) {
   s32 mode;
   s32 result = 0;
   s32 code;
+  unsigned localDarkness = 0;
 #if ASHFALL_DAY_NIGHT
   unsigned lastTownLevel = AshfallLighting_Level();
 #endif
@@ -489,16 +490,19 @@ s32 SceneManager_Run(s32 entrance) {
       do {
         WaitFrames(1);
         actor = work->actors[gSaveBlock.leaderActorId];
-#if ASHFALL_DAY_NIGHT
-        /* Only the player-control loop advances the clock. Requests, dialogue,
-         * battles and scripted scenes leave this loop; never fight a fade. */
+        /* Local darkness is story geography, independent of global clock.
+         * Never fight a fade or a menu/script-owned blend. */
         if (actor && Field_CountRequests() == 0 && !work->busy &&
             !work->revealActive && !GameFlag_GetFar(FLAG_MENU_OPEN) &&
             !gScreenFadeFrames && !gScreenFadeTargetLevel) {
+#if ASHFALL_DAY_NIGHT
           AshfallLighting_Tick(work->mode == ACTOR_SYSTEM_WORLD_MAP,
                                &lastTownLevel);
-        }
 #endif
+          if (work->mode == ACTOR_SYSTEM_WORLD_MAP)
+            localDarkness = AshfallMoonlight_Update(actor->x.fixed >> 16,
+                                 actor->z.fixed >> 16, localDarkness);
+        }
         if (gDebugMode == 0 || GameFlag_GetFar(FLAG_DEBUG_STEPS_OFF) == 0)
           Field_UpdateWalking(actor->layer, actor->x.fixed, actor->y.fixed,
                               actor->z.fixed);

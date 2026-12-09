@@ -27,6 +27,7 @@ class DayNight(unittest.TestCase):
           'unsigned phase(unsigned a){return AshfallClock_Phase(a);}\n'
           'unsigned advance(unsigned a){return AshfallClock_Advance(a);}\n'
           'unsigned darkness(unsigned a){return AshfallClock_Darkness(a);}\n'
+          'unsigned moonlight(int x,int z){return AshfallMoonlight_Darkness(x,z);}\n'
           'unsigned color(unsigned a,unsigned b,unsigned n){return AshfallClock_PaletteColor(a,b,n);}\n'
           'unsigned sunset(unsigned a,unsigned b,unsigned c,unsigned n){return AshfallClock_SunsetColor(a,b,c,n);}\n'
           'unsigned grade(unsigned a){return AshfallBattle_Grade(a);}\n'
@@ -42,6 +43,15 @@ class DayNight(unittest.TestCase):
             self.assertEqual(self.lib.phase(x),10800)
             self.assertEqual(self.lib.darkness(x),0)
             self.assertEqual(self.lib.advance(x),TAG|10801)
+    def test_moonlit_valley_bounded_darkness(self):
+        f=self.lib.moonlight; f.argtypes=[ctypes.c_int,ctypes.c_int]; f.restype=ctypes.c_uint
+        self.assertEqual(f(6208,1392),9)
+        self.assertEqual(f(6192,1432),9)
+        for dx,dz in ((1,0),(-1,0),(0,1),(0,-1),(1,1)):
+            vals=[f(6208+dx*n,1392+dz*n) for n in range(300)]
+            self.assertEqual(vals,sorted(vals,reverse=True))
+            self.assertEqual(vals[-1],0)
+            self.assertLessEqual(max(abs(a-b) for a,b in zip(vals,vals[1:])),1)
     def test_complete_cycle(self):
         x=TAG
         for i in range(108000):
@@ -147,7 +157,13 @@ class DayNight(unittest.TestCase):
                 self.assertNotEqual(night.getpalette(),im.getpalette())
     def test_experimental_guard_and_pause_scope(self):
         self.assertIn('#define ASHFALL_DAY_NIGHT 0',HEADER.read_text())
-        s=FIELD.read_text();i=s.index('AshfallLighting_Tick(');block=s[s.rfind('#if ASHFALL_DAY_NIGHT',0,i):s.index('#endif',i)]
+        s=FIELD.read_text();i=s.index('AshfallLighting_Tick(')
+        # Shared field guard now surrounds both the optional clock and the
+        # always-on local valley update. Clock itself must remain opt-in.
+        guard=s.rfind('if (actor && Field_CountRequests()',0,i)
+        self.assertGreaterEqual(guard,0)
+        self.assertIn('#if ASHFALL_DAY_NIGHT',s[guard:i])
+        block=s[guard:s.index('#endif',i)]
         for term in ('Field_CountRequests() == 0','!work->busy','!work->revealActive','FLAG_MENU_OPEN','!gScreenFadeFrames','!gScreenFadeTargetLevel','ACTOR_SYSTEM_WORLD_MAP'):
             self.assertIn(term,block)
         tick=LIGHTING.read_text().split('void AshfallLighting_Tick(')[1].split('/* World-map')[0]

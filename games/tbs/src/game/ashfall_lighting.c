@@ -1,13 +1,29 @@
 /* Experimental lighting lives in a separate ROM object: shared by field
  * and battle, avoiding pressure on their fixed far-call banks. */
 #include "ashfall_day_night.h"
-#if ASHFALL_DAY_NIGHT
 #include "types.h"
 #include "save_block.h"
+#include "io_reg.h"
+
+/* Permanent story-local darkness, even in the default clock-disabled ROM. */
+unsigned AshfallMoonlight_Update(int x, int z, unsigned previous) {
+  unsigned level = AshfallMoonlight_Darkness(x,z);
+#if ASHFALL_DAY_NIGHT
+  (void)previous;
+  if (level > AshfallClock_Darkness(gSaveBlock.ashfallDayClock)) REG_BLDY = level;
+#else
+  if (level || previous) {
+    REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 |
+                 BLDCNT_EFFECT_DARKEN | BLDCNT_TGT2_ALL;
+    REG_BLDY = level;
+  }
+#endif
+  return level;
+}
+#if ASHFALL_DAY_NIGHT
 #include "scene_ids.h"
 #include "resource_ids.h"
 #include "speaker.h"
-#include "io_reg.h"
 #include "battle_work.h"
 #include "battle_display.h"
 #include "farcall/runtime.h"

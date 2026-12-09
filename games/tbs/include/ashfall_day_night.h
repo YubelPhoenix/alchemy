@@ -115,6 +115,21 @@ static __inline__ unsigned AshfallClock_Darkness(unsigned clock) {
   return ASHFALL_NIGHT_LEVEL;
 }
 
+/* Local Eclipse precursor: a bounded valley, independent of global clock.
+ * Distances are live world-map pixels, never local map/save entrance positions.
+ * Candidate zone: 64px core, 128px transition, narrow enough to avoid nearby
+ * established routes. Hardware brightness is limited to 16 discrete levels. */
+static __inline__ unsigned AshfallMoonlight_Darkness(int x, int z) {
+  unsigned dx = x > 6208 ? x - 6208 : 6208 - x;
+  unsigned dz = z > 1392 ? z - 1392 : 1392 - z;
+  unsigned d = dx > dz ? dx + dz/2u : dz + dx/2u;
+  if (d <= 64u) return 9u;
+  if (d >= 192u) return 0u;
+  return ((192u-d)*9u + 64u)/128u;
+}
+
+unsigned AshfallMoonlight_Update(int x, int z, unsigned previous);
+
 /* Interpolate two authored RGB555 palettes without crossing channel bits. */
 static __inline__ unsigned AshfallClock_PaletteColor(unsigned day,
                                                       unsigned night,
