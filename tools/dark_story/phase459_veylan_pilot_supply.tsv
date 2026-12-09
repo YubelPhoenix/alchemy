@@ -1,7 +1,7 @@
 # Harbor pilot emergency stores; one claim or reserve decision
 13039	MsgVeylanPilotSupplyOffer	The families have heard.\nYou did what I could not.\nI have a spare Smoke Bomb.{end_wait}
 13040	MsgVeylanPilotSupplyChoice	Take the Smoke Bomb?\nChoose No to leave it\nfor another crew.{end_now}
-13041	MsgVeylanPilotSupplyReserved	It will stay here until\na crew needs it.\nI will see to that.{end_wait}
+13041	MsgVeylanPilotSupplyReserved	Good. The next crew\nthat comes in battered\ncan have it.{end_wait}
 13042	MsgVeylanPilotSupplyAfter	Keep it within reach.\nIf you need to flee,\ndo not wait too long.{end_wait}
 13043	MsgVeylanPilotSupplyFull	Your pack is full.\nI will keep it here\nfor your return.{end_wait}
-13044	MsgVeylanPilotSupplyThought	I keep the spare gear\nwhere any deckhand\ncan find it.{end_wait}
+13044	MsgVeylanPilotSupplyThought	A squall can come up\nin the time it takes\nto tie a knot.{end_wait}

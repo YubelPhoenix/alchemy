@@ -1,0 +1,104 @@
+{
+  "name": "Round40 earned Goma cave interior entry",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCaveEntrance",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveEntrance",
+        "flags": {
+          "0x866": 1,
+          "0x865": 1,
+          "0x860": 1,
+          "0x862": 1,
+          "0x863": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 3
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "flags": {
+          "0x866": 1,
+          "0x865": 1,
+          "0x860": 1,
+          "0x862": 1,
+          "0x863": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x866",
+          "0x865",
+          "0x860",
+          "0x862",
+          "0x863"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "flags": {
+          "0x866": 1,
+          "0x865": 1,
+          "0x860": 1,
+          "0x862": 1,
+          "0x863": 1
+        }
+      }
+    },
+    {
+      "shot": "interior-continue"
+    }
+  ]
+}

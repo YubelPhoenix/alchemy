@@ -1,0 +1,170 @@
+{
+  "round": 40,
+  "base": "751c2fcbb9",
+  "reports": {
+    "interior-current": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "84317dbd32937f59f666e389c8acab77b946015bc2e33ae5e0795d31978eb88c",
+      "source_save_sha256": "5de5079c24db51599c571889311c93fe55dbf5660db5ab222363922a3f2f1be6",
+      "archive_path": "interior-current/report.json"
+    },
+    "ivy": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "2fa2d883a3c5bca2d652e12380f574feb3cb5b9d3cc4ef06a39cb128781902e5",
+      "elf_sha256": "1aea4c2fc89079a8457958a26c3768b06bff5ba8e5983eebd8573a39238965ac",
+      "report_sha256": "e7be08803b1264963721fca3f9ebf9a6a30f254be6410cf9ec3fcee0b5314903",
+      "source_save_sha256": "2d1ea99d1b0275776674a254432c46e42ab66e8b18cbf39f8c6079d7c6acab5e",
+      "archive_path": "ivy/report.json"
+    },
+    "ivy-clear": {
+      "status": "failed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "2fa2d883a3c5bca2d652e12380f574feb3cb5b9d3cc4ef06a39cb128781902e5",
+      "elf_sha256": "1aea4c2fc89079a8457958a26c3768b06bff5ba8e5983eebd8573a39238965ac",
+      "report_sha256": "b18c82d8934e63d6c98fb9a0c5cc097be5abdcf4cea49c8f3826daa6a3e58f34",
+      "source_save_sha256": "2d1ea99d1b0275776674a254432c46e42ab66e8b18cbf39f8c6079d7c6acab5e",
+      "archive_path": "ivy-clear/report.json"
+    },
+    "ivy-settled": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "2fa2d883a3c5bca2d652e12380f574feb3cb5b9d3cc4ef06a39cb128781902e5",
+      "elf_sha256": "1aea4c2fc89079a8457958a26c3768b06bff5ba8e5983eebd8573a39238965ac",
+      "report_sha256": "ec64a51ec0ec24b0c5d44ecb0aa3d61bf64b8da2e292bc74c181b2dafa6eadf5",
+      "source_save_sha256": "2d1ea99d1b0275776674a254432c46e42ab66e8b18cbf39f8c6079d7c6acab5e",
+      "archive_path": "ivy-settled/report.json"
+    },
+    "ivy2": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "2fa2d883a3c5bca2d652e12380f574feb3cb5b9d3cc4ef06a39cb128781902e5",
+      "elf_sha256": "1aea4c2fc89079a8457958a26c3768b06bff5ba8e5983eebd8573a39238965ac",
+      "report_sha256": "905e8d8d2821efb6bd82e387abf5bbd64ae79e2643d6dc8352b57756fa39d299",
+      "source_save_sha256": "2d1ea99d1b0275776674a254432c46e42ab66e8b18cbf39f8c6079d7c6acab5e",
+      "archive_path": "ivy2/report.json"
+    },
+    "mournhollow-family": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "d5e53a654ae4595febe29223fe11793111b925e16ea4a0e97a028310ce6158c2",
+      "source_save_sha256": null,
+      "archive_path": "mournhollow-family/report.json"
+    },
+    "second-move": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "2fa2d883a3c5bca2d652e12380f574feb3cb5b9d3cc4ef06a39cb128781902e5",
+      "elf_sha256": "1aea4c2fc89079a8457958a26c3768b06bff5ba8e5983eebd8573a39238965ac",
+      "report_sha256": "1aaf3f011e5c8d780f7f8d5607a5769447453776c53d4dea76bcd5a754857ab3",
+      "source_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+      "archive_path": "second-move/report.json"
+    },
+    "stream": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "2fa2d883a3c5bca2d652e12380f574feb3cb5b9d3cc4ef06a39cb128781902e5",
+      "elf_sha256": "1aea4c2fc89079a8457958a26c3768b06bff5ba8e5983eebd8573a39238965ac",
+      "report_sha256": "847dfdb8a88f9c05ee8ece4bc61b440a49ca8cc6533c438bf0d7b03d4d1c131b",
+      "source_save_sha256": "a1b3e83fe07ba33a2563828d1963b7eb3466631a050db94be9cd012430ad0d76",
+      "archive_path": "stream/report.json"
+    },
+    "veylan-reserve": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "1c5bbfe0c82ba84f3db30cc73123d7dd6a8de15b5fc4c9ef7d8d11b227107ac7",
+      "source_save_sha256": null,
+      "archive_path": "veylan-reserve/report.json"
+    }
+  },
+  "saves": {
+    "goma-ivy-cleared.sav": "a1b3e83fe07ba33a2563828d1963b7eb3466631a050db94be9cd012430ad0d76",
+    "goma-cave-entrance-east-pillar-approach.sav": "3930680b14f11cf5afc18e8e24d2703b725cf3c43c04b8e03850f52094eb2464",
+    "goma-ivan-rejoined.sav": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+    "goma-stream-entry.sav": "5de5079c24db51599c571889311c93fe55dbf5660db5ab222363922a3f2f1be6",
+    "goma-stump-cleared.sav": "2d1ea99d1b0275776674a254432c46e42ab66e8b18cbf39f8c6079d7c6acab5e"
+  },
+  "dialogue_revisions": [
+    {
+      "id": "10646",
+      "context": "MsgBilibinLooksLikeEggSoupSoftEggs",
+      "previous": "Egg soup. Soft eggs give it\\nflavor, and a little broth\\nmakes a small meal last.{end_wait}",
+      "revised": "Egg soup. It smells good\\nenough to make Isaac\\nforget the long walk.{end_wait}",
+      "registration": [
+        "phase457_mournhollow_joint_review.tsv"
+      ]
+    },
+    {
+      "id": "10647",
+      "context": "MsgBilibinFreshOmelettesBilibinoOmelettesUseWild",
+      "previous": "Fresh omelettes.{page_break}The cooks here gather\\nwild mushrooms to make\\nthe eggs go further.{end_wait}",
+      "revised": "Fresh omelettes with\\nwild mushrooms.\\nThey smell wonderful.{end_wait}",
+      "registration": [
+        "phase457_mournhollow_joint_review.tsv"
+      ]
+    },
+    {
+      "id": "12764",
+      "context": "MsgWeyardMournhollowJointFamily",
+      "previous": "The clerk told me what\\nthe records cannot prove.{page_break}At least I can keep\\nlooking without someone\\ndeclaring them dead.{end_wait}",
+      "revised": "I thought the clerk would\\ntell me to stop looking.{page_break}I can go on searching.\\nThat is something, at\\nleast.{end_wait}",
+      "registration": [
+        "phase457_mournhollow_joint_review.tsv"
+      ]
+    },
+    {
+      "id": "12765",
+      "context": "MsgWeyardMournhollowJointFamilyMind",
+      "previous": "I wanted a name so\\nbadly. But a false name\\nwould end the search.{end_wait}",
+      "revised": "Sometimes I wake when\\nthe wind rattles the door.\\nI think they are home.{end_wait}",
+      "registration": [
+        "phase457_mournhollow_joint_review.tsv"
+      ]
+    },
+    {
+      "id": "12766",
+      "context": "MsgWeyardMournhollowJointRewardOffer",
+      "previous": "You kept those accounts\\nhonest. Take a Hard Nut\\nfrom my travel stores.{page_break}You'll need your strength.{end_wait}",
+      "revised": "You look worn out. Take\\na Hard Nut from my bag.\\nI still have one left.{end_wait}",
+      "registration": [
+        "phase457_mournhollow_joint_review.tsv"
+      ]
+    },
+    {
+      "id": "13041",
+      "context": "MsgVeylanPilotSupplyReserved",
+      "previous": "It will stay here until\\na crew needs it.\\nI will see to that.{end_wait}",
+      "revised": "Good. The next crew\\nthat comes in battered\\ncan have it.{end_wait}",
+      "registration": [
+        "phase459_veylan_pilot_supply.tsv"
+      ]
+    },
+    {
+      "id": "13044",
+      "context": "MsgVeylanPilotSupplyThought",
+      "previous": "I keep the spare gear\\nwhere any deckhand\\ncan find it.{end_wait}",
+      "revised": "A squall can come up\\nin the time it takes\\nto tie a knot.{end_wait}",
+      "registration": [
+        "phase459_veylan_pilot_supply.tsv"
+      ]
+    }
+  ],
+  "checks": {
+    "catalogue": 6848,
+    "layout_violations": 0,
+    "story_contracts": 8368,
+    "protected_messages": 280,
+    "protected_violations": 0,
+    "english_build": "passed"
+  },
+  "accepted_assignments": 2,
+  "open_agreed_items": 70,
+  "note": "No new complete checklist item; linked Goma save progression, not full natural campaign acceptance. All prior failure evidence retained. Current-build Goma entry readback, Veylan reserve and Mournhollow family diagnostics passed."
+}

@@ -59746,11 +59746,11 @@ msgstr ""
 
 msgctxt "MsgBilibinLooksLikeEggSoupSoftEggs"
 msgid "10646"
-msgstr "Egg soup. Soft eggs give it\nflavor, and a little broth\nmakes a small meal last.{end_wait}"
+msgstr "Egg soup. It smells good\nenough to make Isaac\nforget the long walk.{end_wait}"
 
 msgctxt "MsgBilibinFreshOmelettesBilibinoOmelettesUseWild"
 msgid "10647"
-msgstr "Fresh omelettes.{page_break}The cooks here gather\nwild mushrooms to make\nthe eggs go further.{end_wait}"
+msgstr "Fresh omelettes with\nwild mushrooms.\nThey smell wonderful.{end_wait}"
 
 msgctxt "MsgBilibinTheresABookEntitledAllAbout"
 msgid "10648"
@@ -69524,15 +69524,15 @@ msgstr "Both accounts are safe.{page_break}I have left the missing\nnames blank.
 
 msgctxt "MsgWeyardMournhollowJointFamily"
 msgid "12764"
-msgstr "The clerk told me what\nthe records cannot prove.{page_break}At least I can keep\nlooking without someone\ndeclaring them dead.{end_wait}"
+msgstr "I thought the clerk would\ntell me to stop looking.{page_break}I can go on searching.\nThat is something, at\nleast.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowJointFamilyMind"
 msgid "12765"
-msgstr "I wanted a name so\nbadly. But a false name\nwould end the search.{end_wait}"
+msgstr "Sometimes I wake when\nthe wind rattles the door.\nI think they are home.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowJointRewardOffer"
 msgid "12766"
-msgstr "You kept those accounts\nhonest. Take a Hard Nut\nfrom my travel stores.{page_break}You'll need your strength.{end_wait}"
+msgstr "You look worn out. Take\na Hard Nut from my bag.\nI still have one left.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowJointRewardFull"
 msgid "12767"
@@ -70633,7 +70633,7 @@ msgstr "Take the Smoke Bomb?\nChoose No to leave it\nfor another crew.{end_now}"
 
 msgctxt "MsgVeylanPilotSupplyReserved"
 msgid "13041"
-msgstr "It will stay here until\na crew needs it.\nI will see to that.{end_wait}"
+msgstr "Good. The next crew\nthat comes in battered\ncan have it.{end_wait}"
 
 msgctxt "MsgVeylanPilotSupplyAfter"
 msgid "13042"
@@ -70645,7 +70645,7 @@ msgstr "Your pack is full.\nI will keep it here\nfor your return.{end_wait}"
 
 msgctxt "MsgVeylanPilotSupplyThought"
 msgid "13044"
-msgstr "I keep the spare gear\nwhere any deckhand\ncan find it.{end_wait}"
+msgstr "A squall can come up\nin the time it takes\nto tie a knot.{end_wait}"
 
 msgctxt "MsgHollowRootsEntry"
 msgid "13045"
