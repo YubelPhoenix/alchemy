@@ -1081,6 +1081,24 @@ static void Kalay_MiaReputationFollowup(void) {
   }
 }
 
+/* Only witnessed impersonation can justify this voluntary warning. The
+ * actual caravan contact sets delivery; no route or private names are shared. */
+static void Kalay_KegareRouteWarning(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_WON) ||
+      GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED)) return;
+  Event_SetMessageId(MsgWeyardKegareRouteOffer);
+  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_SetMessageId(MsgWeyardKegareRouteChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    GameFlag_Set(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED);
+    Event_SetMessageId(MsgWeyardKegareRouteAccept);
+  } else Event_SetMessageId(MsgWeyardKegareRouteDecline);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+}
+
 static void Kalay_RepeatMiaDouble(void) {
   Event_Start();
   Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_KEGARE_KALAY_CORRECTED) ?
@@ -1088,6 +1106,7 @@ static void Kalay_RepeatMiaDouble(void) {
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
   Kalay_MiaReputationFollowup();
   Kalay_KegareWitnessCorrection();
+  Kalay_KegareRouteWarning();
   Event_End();
 }
 
@@ -1121,6 +1140,7 @@ static void Kalay_WitnessMiaDouble(void) {
   Kalay_MiaReputationFollowup();
   GameFlag_Set(FLAG_WEYARD_MIA_DOUBLE_WITNESSED);
   Kalay_KegareWitnessCorrection();
+  Kalay_KegareRouteWarning();
   Event_End();
 }
 
@@ -1162,6 +1182,32 @@ static void Kalay_ReceiveAjaLetterWarning(void) {
 
 // The returned signed account changes how caravan families view the records.
 // Keep the separate warning from the watch if it was actually delivered.
+static void Kalay_DeliverKegareRouteWarning(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED) ||
+      !GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) return;
+  if (!GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardKegareRouteRelay);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardKegareRouteReply);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    GameFlag_Set(FLAG_WEYARD_KEGARE_WARNING_DELIVERED);
+  } else {
+    Event_SetMessageId(MsgWeyardKegareRouteRepeat);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+}
+static void Kalay_CaravanWarningOnly(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalayHammetOnJourney);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardAjaLetterCaravan);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+  Kalay_DeliverKegareRouteWarning();
+  Event_End();
+}
+
 static void Kalay_CaravanAccountAftermath(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
@@ -1184,6 +1230,7 @@ static void Kalay_CaravanAccountAftermath(void) {
     Event_SetMessageId(MsgWeyardAjaCargoCaravanAfter);
     Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
   }
+  Kalay_DeliverKegareRouteWarning();
   Event_End();
 }
 
@@ -3882,6 +3929,7 @@ struct Trigger gKalay_TownTriggers[] = {
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED), EVENT(Kalay_CaravanAccountAftermath) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_SUHALLA_RELAY), EVENT(Kalay_CaravanAccountAftermath) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), EVENT(Kalay_CaravanAccountAftermath) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED), EVENT(Kalay_CaravanWarningOnly) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravan) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetOnJourney) },
     { TRIGGER_TALK, ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalayNorthernBridgeRebuilt) },
@@ -3907,6 +3955,7 @@ struct Trigger gKalay_TownTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrolMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalayGuardsJudgeVisitors) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetPeaceAndLiberty) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_KEGARE_WARNING_DELIVERED), MSGNO(MsgWeyardKegareRouteThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED), MSGNO(MsgWeyardAjaCargoCaravanMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), MSGNO(MsgWeyardAjaCaravanAccountMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravanMind) },

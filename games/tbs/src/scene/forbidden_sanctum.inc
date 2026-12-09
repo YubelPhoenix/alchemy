@@ -7,6 +7,19 @@ static void ForbiddenSanctum_ApplySeal(void) {
   else
     MapGrid_CopyMetatileCellsRect(20, 12, 2, 1, 23, 12);
 }
+/* Restore all four visual states from the same saved bits as the seal.
+ * State strips are outside the three visible layer windows. */
+static void ForbiddenSanctum_ApplyCircles(void) {
+  static const s16 cells[4][3] = {
+    {9, 27, FLAG_FORBIDDEN_FROST}, {37, 27, FLAG_FORBIDDEN_GROWTH},
+    {9, 16, FLAG_FORBIDDEN_MOVE}, {37, 16, FLAG_FORBIDDEN_OPEN}
+  };
+  s32 i;
+  for (i = 0; i < 4; i++) {
+    s32 lit = GameFlag_Get(FLAG_FORBIDDEN_OPEN) || GameFlag_Get(cells[i][2]);
+    MapGrid_CopyMetatileCellsRect(96 + i * 6 + lit * 3, 100, 3, 3, cells[i][0], cells[i][1]);
+  }
+}
 static s32 ForbiddenSanctum_Cast(s32 circle) {
   s32 stage;
   if (GameFlag_Get(FLAG_FORBIDDEN_OPEN)) return 0;
@@ -17,6 +30,7 @@ static s32 ForbiddenSanctum_Cast(s32 circle) {
     GameFlag_Clear(FLAG_FORBIDDEN_FROST);
     GameFlag_Clear(FLAG_FORBIDDEN_GROWTH);
     GameFlag_Clear(FLAG_FORBIDDEN_MOVE);
+    ForbiddenSanctum_ApplyCircles();
     return -1;
   }
   if (circle == 0) GameFlag_Set(FLAG_FORBIDDEN_FROST);
@@ -26,6 +40,7 @@ static s32 ForbiddenSanctum_Cast(s32 circle) {
     GameFlag_Set(FLAG_FORBIDDEN_OPEN);
     ForbiddenSanctum_ApplySeal();
   }
+  ForbiddenSanctum_ApplyCircles();
   return 1;
 }
 static void ForbiddenSanctum_Respond(s32 circle) {
@@ -52,6 +67,7 @@ static void ForbiddenSanctum_Initialize(void) {
   GameFlag_Set(FLAG_RETREAT_BLOCKED);
   Sound_PlaySong(MUS_UMBRAL_RIFT);
   ForbiddenSanctum_ApplySeal();
+  ForbiddenSanctum_ApplyCircles();
   if (GameFlag_Get(FLAG_FORBIDDEN_PENDING) &&
       GameFlag_Get(FLAG_FORBIDDEN_OPEN) &&
       !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&

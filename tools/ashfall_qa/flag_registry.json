@@ -1484,6 +1484,16 @@
    "name": "FLAG_OBSERVATORY_REWARD",
    "owner": "GPT Observatory",
    "state": "registered"
+  },
+  "0xcec": {
+   "name": "FLAG_WEYARD_KEGARE_WARNING_ACCEPTED",
+   "owner": "GPT Kalay",
+   "state": "registered"
+  },
+  "0xced": {
+   "name": "FLAG_WEYARD_KEGARE_WARNING_DELIVERED",
+   "owner": "GPT Kalay",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

@@ -3423,3 +3423,7 @@
 #define FLAG_OBSERVATORY_REVEAL 0xce9
 #define FLAG_OBSERVATORY_ALIGNED 0xcea
 #define FLAG_OBSERVATORY_REWARD 0xceb
+
+/* GPT Pass459: consent-based Kalay route warning and physical relay. */
+#define FLAG_WEYARD_KEGARE_WARNING_ACCEPTED 0xcec
+#define FLAG_WEYARD_KEGARE_WARNING_DELIVERED 0xced

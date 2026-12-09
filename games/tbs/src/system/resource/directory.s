@@ -608,6 +608,11 @@ Resource_DirectoryTable:
 	resource Field_FabObservatoryDesertSummit_TilesB, Field_FabObservatoryDesertSummit_TilesB
 	resource Field_FabObservatoryDesertSummit_TilesC, Field_FabObservatoryDesertSummit_TilesC
 	resource Field_FabObservatoryDesertSummit_TilesD, Field_FabObservatoryDesertSummit_TilesD
+	resource Field_FabForbiddenSanctum_Palette, Field_FabForbiddenSanctum_Palette
+	resource Field_FabForbiddenSanctum_TilesA, Field_FabForbiddenSanctum_TilesA
+	resource Field_FabForbiddenSanctum_TilesB, Field_FabForbiddenSanctum_TilesB
+	resource Field_FabForbiddenSanctum_TilesC, Field_FabForbiddenSanctum_TilesC
+	resource Field_FabForbiddenSanctum_TilesD, Field_FabForbiddenSanctum_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

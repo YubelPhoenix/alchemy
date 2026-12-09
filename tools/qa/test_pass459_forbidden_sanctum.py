@@ -12,13 +12,15 @@ def test_rite_order_and_reload():
     body=SCENE[SCENE.index('static void ForbiddenSanctum_ApplySeal'):SCENE.index('static void ForbiddenSanctum_Respond')]
     run_c('''#include <assert.h>
 #include <string.h>
-typedef int s32;
+typedef int s32;typedef short s16;
 enum{FLAG_FORBIDDEN_FROST,FLAG_FORBIDDEN_GROWTH,FLAG_FORBIDDEN_MOVE,FLAG_FORBIDDEN_OPEN};
-static int f[4],copied;
+static int f[4],copied,visual[4];
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;}
 static void GameFlag_Clear(int x){f[x]=0;}
-static void MapGrid_CopyMetatileCellsRect(int x,int y,int w,int h,int dx,int dy){assert(w==2&&h==1&&dx==23&&dy==12);assert(x==(f[3]?23:20)&&y==(f[3]?19:12));copied++;}
+static void MapGrid_CopyMetatileCellsRect(int x,int y,int w,int h,int dx,int dy){
+if(w==2){assert(h==1&&dx==23&&dy==12);assert(x==(f[3]?23:20)&&y==(f[3]?19:12));copied++;}
+else{int i=(x-96)/6;assert(w==3&&h==3&&y==100&&i>=0&&i<4);assert(dx==(i%2?37:9)&&dy==(i<2?27:16));visual[i]=((x-96)%6)==3;assert(visual[i]==(f[3]||f[i]));}}
 '''+body+'''
 int main(void){for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int c=0;c<4;c++)for(int d=0;d<4;d++){
 memset(f,0,sizeof(f));copied=0;ForbiddenSanctum_ApplySeal();assert(copied==1);ForbiddenSanctum_Cast(a);ForbiddenSanctum_Cast(b);ForbiddenSanctum_Cast(c);ForbiddenSanctum_Cast(d);
@@ -43,7 +45,7 @@ static int f[8],full,granted,depth,requested,choice,accept;
 static struct{int entrance,sequenceResult,special,battleMusic;}gSaveBlock;
 static struct{int encounter,mode;}work,*gFieldWork=&work;
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}static void GameFlag_Clear(int x){f[x]=0;}
-static void ForbiddenSanctum_ApplySeal(void){}static void Sound_PlaySong(int x){(void)x;}
+static void ForbiddenSanctum_ApplySeal(void){}static void ForbiddenSanctum_ApplyCircles(void){}static void Sound_PlaySong(int x){(void)x;}
 static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(depth--==1);}
 static void FieldMessage_Show(int m,int w){(void)m;assert(w==1);}static void Event_SetMessageId(int m){(void)m;}static void Event_OpenMessage(int a,int b){(void)a;(void)b;}
 static int PartyInventory_Add(int item){assert(item==ITEM_PSY_CRYSTAL);if(full)return -1;granted++;return 0;}
@@ -90,3 +92,18 @@ def test_message_and_flag_reservations():
         text=m[2];assert all(len(line)<=27 for page in re.split(r'\{page_break\}',text) for line in re.sub(r'\{[^}]+\}','',page).split('\\n'))
     flags=(ROOT/'games/tbs/include/flags.h').read_text();values=[int(n,16) for n in re.findall(r'#define\s+FLAG_\w+\s+0x([0-9a-fA-F]+)',flags)]
     assert all(values.count(n)==1 for n in range(0xce0,0xce7))
+
+
+def test_native_rite_art_strips_preserve_collision_and_examine():
+    s=mapfab.Source.get('fab_forbidden_sanctum'); cells=s.d['cells']
+    for i,(cx,cy) in enumerate(((10,28),(38,28),(10,17),(38,17))):
+        different=0
+        for y in range(3):
+            for x in range(3):
+                off=cells[(100+y)*128+96+i*6+x]; on=cells[(100+y)*128+99+i*6+x]
+                live=s.cell(0,cx+x-1,cy+y-1)
+                assert off==live and off[1:]==on[1:]
+                different+=off[0]!=on[0]
+        assert different>=5
+    assert s.cell(0,38,17)[1]==52
+    assert s.labels[1]=='Field_FabForbiddenSanctum_Palette'

@@ -1718,6 +1718,12 @@ static void Lalivero_TalkToKegare(void) {
       Event_SetMessageId(MsgWeyardKegareLaliveroRecall);
       Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
     }
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)) {
+      Event_SetMessageId(MsgWeyardKegareRouteMia);
+      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+      Event_SetMessageId(MsgWeyardKegareRouteAnswer);
+      Event_ShowMessageThenWait(actor, 0, 20);
+    }
     if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)) {
       Event_SetMessageId(MsgWeyardKegareAltinMia);
       Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);

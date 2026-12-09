@@ -2301,6 +2301,13 @@
       "original": "No one can cross\\nLamakan now. I worry\\nwho is still out there.{end_wait}",
       "revised": "The road is closed.\\nEvery missing traveler\\nleaves a family waiting.{end_wait}",
       "reason": "Xian witness grounds the real human cost of the Lamakan closure without implying knowledge of Ash Jenna."
+    },
+    {
+      "id": "06772",
+      "context": "MsgKalayHammetOnJourney",
+      "original": "Hammet should have\\nbeen home by now.{page_break}No one at the palace will\\ntell us what's happened.{end_wait}",
+      "revised": "Hammet is overdue.{page_break}The palace says nothing.\nWe wait for a caravan\nthat may never come.{end_wait}",
+      "reason": "Retain Hammet overdue and palace silence; convey caravan families’ uncertainty."
     }
   ],
   "additions": [

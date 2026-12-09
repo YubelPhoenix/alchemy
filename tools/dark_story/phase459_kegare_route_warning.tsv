@@ -1,0 +1,11 @@
+# Kalay caravan dialogue and voluntary warning relay
+13024	MsgWeyardKegareRouteOffer	She asked about routes.\nWe can warn the traders\nwithout naming anyone.{end_wait}
+13025	MsgWeyardKegareRouteChoice	Warn the caravan families\nabout false requests?{end_now}
+13026	MsgWeyardKegareRouteAccept	Find the woman who waits\nfor Hammet. Tell her not\nto trust a face alone.{end_wait}
+13027	MsgWeyardKegareRouteDecline	I understand.\nI will not speak for you.{end_wait}
+13028	MsgWeyardKegareRouteRelay	Check with your own people\nbefore giving a stranger\nyour caravan route.{end_wait}
+13029	MsgWeyardKegareRouteReply	We will keep the routes\nwithin our own families.\nThank you for the warning.{end_wait}
+13030	MsgWeyardKegareRouteRepeat	We check each request now.\nNo route leaves this place\nwithout a second voice.{end_wait}
+13031	MsgWeyardKegareRouteThought	I thought a familiar face\nmeant safety. I must\nremember this warning.{end_wait}
+13032	MsgWeyardKegareRouteMia	We warned the traders\nin Kalay. My face is not\na reason to trust you.{end_wait}
+13033	MsgWeyardKegareRouteAnswer	You think a warning\ncan teach them trust?\nHow little you know.{end_wait}

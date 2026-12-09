@@ -1,0 +1,77 @@
+{
+  "scope": "Eight native diagnostic reports; earlier history immutable. No naturally earned chain or release approval.",
+  "reports": [
+    {
+      "directory": "kegare-warning-accept",
+      "report_sha256": "b28d74f8dbbace71bc81e7463c5092d40d2ffc09ecf604d59a055d0599fa9676",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "d9950b047728a300eb1178573a1944ee016a552231f4b57690e5b813f0c819ce",
+      "elf_sha256": "8aae9d8237a8a53b5e8b038af11577b6204eebf8c20179212ab26b2e6c15deaa",
+      "scenario_sha256": "050cb52c3767686604d951a3159c89dc2f67bf1dadf4bf25bfa44afe10ae38c1"
+    },
+    {
+      "directory": "kegare-warning-decline",
+      "report_sha256": "827fe2f566f899105898eff6ea13a6c2a5f49785cd71c603bb6b820e5ac29cd6",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "d9950b047728a300eb1178573a1944ee016a552231f4b57690e5b813f0c819ce",
+      "elf_sha256": "8aae9d8237a8a53b5e8b038af11577b6204eebf8c20179212ab26b2e6c15deaa",
+      "scenario_sha256": "043c57cd331a1bd005f0ff23d10db6c1d503a22fe32a8cbf6a4cf66c396be548"
+    },
+    {
+      "directory": "kegare-warning-relay",
+      "report_sha256": "a45c7223fdef897536b7ccff05e1ace77b3f27da4ebe7b35092d99d731aec95a",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "d9950b047728a300eb1178573a1944ee016a552231f4b57690e5b813f0c819ce",
+      "elf_sha256": "8aae9d8237a8a53b5e8b038af11577b6204eebf8c20179212ab26b2e6c15deaa",
+      "scenario_sha256": "064d1e0df1d51b0e32fe3efb4ad77b3a36bbdd3b2e97ed5202fcb43e3a75b893"
+    },
+    {
+      "directory": "sanctum-gate-closed",
+      "report_sha256": "bcab45d59c4b265ecf4baf4b2ef5b19cff073612f3109e8bf23ef508de3aa844",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "d9950b047728a300eb1178573a1944ee016a552231f4b57690e5b813f0c819ce",
+      "elf_sha256": "8aae9d8237a8a53b5e8b038af11577b6204eebf8c20179212ab26b2e6c15deaa",
+      "scenario_sha256": "81f534fc38c82d3fca44faef9de28260e26e4ecbbba47ba71d9269e8ff146f34"
+    },
+    {
+      "directory": "sanctum-gate-open",
+      "report_sha256": "990bda19474cebd21dd410e59952ccdc2e319423addad7ed2bcf6ea753d7f452",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "d9950b047728a300eb1178573a1944ee016a552231f4b57690e5b813f0c819ce",
+      "elf_sha256": "8aae9d8237a8a53b5e8b038af11577b6204eebf8c20179212ab26b2e6c15deaa",
+      "scenario_sha256": "f153f5bbbf3bae3784f5e2569f3db24cdcb450ae0f8b60b82cf40b1e28cd124c"
+    },
+    {
+      "directory": "sanctum-guardian-entry",
+      "report_sha256": "c1e102d18ead130155f3d1fc035493fe7a71e44e6a81cb8ccb17691682975f10",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "d9950b047728a300eb1178573a1944ee016a552231f4b57690e5b813f0c819ce",
+      "elf_sha256": "8aae9d8237a8a53b5e8b038af11577b6204eebf8c20179212ab26b2e6c15deaa",
+      "scenario_sha256": "bf0ecb009edc31c5e3d73f46c711ba5ec4d64275834c9962c218b31753bea87e"
+    },
+    {
+      "directory": "sanctum-reveal-complete",
+      "report_sha256": "85b2dd830daa97f1ad43ff4811f9fa6541fe3c2eb01c17ea1d03b0f0aa70a1a0",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "d9950b047728a300eb1178573a1944ee016a552231f4b57690e5b813f0c819ce",
+      "elf_sha256": "8aae9d8237a8a53b5e8b038af11577b6204eebf8c20179212ab26b2e6c15deaa",
+      "scenario_sha256": "2159107f611bddc9f68c0aa8236876f2b4c9a400dde25cb99aab0f528986283d"
+    },
+    {
+      "directory": "sanctum-reveal-reset",
+      "report_sha256": "b7d09e48eb346730eb1abb7cfd2caf29a85a86f18c9df4751235e219ccf07c6b",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "d9950b047728a300eb1178573a1944ee016a552231f4b57690e5b813f0c819ce",
+      "elf_sha256": "8aae9d8237a8a53b5e8b038af11577b6204eebf8c20179212ab26b2e6c15deaa",
+      "scenario_sha256": "0c4a742d3e1bf8e794505e9e42aa7d23bccf6598e9e33cc0610007a05c28dbd6"
+    }
+  ]
+}

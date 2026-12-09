@@ -35354,7 +35354,7 @@ msgstr "Hammet made a fortune\ntrading. He could\nhave kept it all.{page_break}H
 
 msgctxt "MsgKalayHammetOnJourney"
 msgid "06772"
-msgstr "Hammet should have\nbeen home by now.{page_break}No one at the palace will\ntell us what's happened.{end_wait}"
+msgstr "Hammet is overdue.{page_break}The palace says nothing.\nWe wait for a caravan\nthat may never come.{end_wait}"
 
 msgctxt "MsgKalayNorthernBridgeRebuilt"
 msgid "06773"
@@ -70553,3 +70553,43 @@ msgstr "All three lenses align.\nThe northern stair\nis now open.{end_wait}"
 msgctxt "MsgObservatoryRecord"
 msgid "13023"
 msgstr "The record describes\nseveral instruments.\nThe Apollo Lens is one.{page_break}They watched the light\nof the distant towers.\nThe last mark is fresh.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteOffer"
+msgid "13024"
+msgstr "She asked about routes.\nWe can warn the traders\nwithout naming anyone.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteChoice"
+msgid "13025"
+msgstr "Warn the caravan families\nabout false requests?{end_now}"
+
+msgctxt "MsgWeyardKegareRouteAccept"
+msgid "13026"
+msgstr "Find the woman who waits\nfor Hammet. Tell her not\nto trust a face alone.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteDecline"
+msgid "13027"
+msgstr "I understand.\nI will not speak for you.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteRelay"
+msgid "13028"
+msgstr "Check with your own people\nbefore giving a stranger\nyour caravan route.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteReply"
+msgid "13029"
+msgstr "We will keep the routes\nwithin our own families.\nThank you for the warning.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteRepeat"
+msgid "13030"
+msgstr "We check each request now.\nNo route leaves this place\nwithout a second voice.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteThought"
+msgid "13031"
+msgstr "I thought a familiar face\nmeant safety. I must\nremember this warning.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteMia"
+msgid "13032"
+msgstr "We warned the traders\nin Kalay. My face is not\na reason to trust you.{end_wait}"
+
+msgctxt "MsgWeyardKegareRouteAnswer"
+msgid "13033"
+msgstr "You think a warning\ncan teach them trust?\nHow little you know.{end_wait}"
