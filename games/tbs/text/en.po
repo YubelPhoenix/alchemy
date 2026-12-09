@@ -63898,11 +63898,11 @@ msgstr "Nine years at the same\ndesk, and I let him go\nwithout saying a word.{e
 
 msgctxt "MsgWeyardAjaTolbiMerchant01"
 msgid "11372"
-msgstr "But that is all the\ngrain I have left.\nI have people to pay.{end_wait}"
+msgstr "Leave me a few sacks.\nMy men are waiting\nfor their pay.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiAja01"
 msgid "11373"
-msgstr "You signed the deed.\nThe storehouse and\nits contents are mine.{end_wait}"
+msgstr "The storehouse is mine.\nYou signed it over.\nThe grain goes with it.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiIsaacKnown"
 msgid "11374"
@@ -63914,15 +63914,15 @@ msgstr "What have you done\nto this man?{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiAja02"
 msgid "11376"
-msgstr "The records from Kalay\nled me to his creditors.\nI bought their claims.{page_break}They would have taken\nhis home as well.\nHe chose the storehouse.{end_wait}"
+msgstr "His creditors wanted\nhis home too. I bought\ntheir claims in Kalay.{page_break}He chose to keep\nhis home.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiMerchant02"
 msgid "11377"
-msgstr "I thought you'd let\nme keep enough to\npay the workers.{end_wait}"
+msgstr "My men cannot feed\ntheir children with\na promise.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiAja03"
 msgid "11378"
-msgstr "The deed says nothing\nabout wages. That is\nyour responsibility.{page_break}I have grain to move.\nMen who need work can\ncome to me instead.{end_wait}"
+msgstr "Then send them to me.\nI need hands to move\nmy grain.{page_break}I will pay them myself.\nWhat you owe them\nis still your debt.{end_wait}"
 
 msgctxt "MsgWeyardAjaTolbiMerchantTalk"
 msgid "11379"
@@ -65150,7 +65150,7 @@ msgstr "If I'd spoken sooner,\nperhaps none of this\nwould have happened.{end_wa
 
 msgctxt "MsgWeyardAjaDockFinalOrder"
 msgid "11685"
-msgstr "Have the grain ready\nfor my men. No one\nis to sell a single sack.{end_wait}"
+msgstr "Have the grain ready\nfor my men. Not one sack\nleaves without my word.{end_wait}"
 
 msgctxt "MsgWeyardAjaDockRepeat"
 msgid "11686"
@@ -70181,7 +70181,7 @@ msgstr "I saw her take a man's\ngrain at the docks.\nHe still owed his men pay.{
 
 msgctxt "MsgWeyardOssuaryVigilRing"
 msgid "12926"
-msgstr "The keeper's register\nmarks a small recess.\nA ring lies inside.{page_break}Received the Vigil Ring.{end_wait}"
+msgstr "A small ring glints\ninside the stone recess.{page_break}{actor_name:1} received\nthe Vigil Ring!{end_wait}"
 
 msgctxt "MsgWeyardOssuaryVigilFull"
 msgid "12927"
@@ -70481,7 +70481,7 @@ msgstr "Disturb the seal\nprotecting the record?{end_now}"
 
 msgctxt "MsgWeyardSanctumReward"
 msgid "13001"
-msgstr "Isaac received a\nPsy Crystal!{end_wait}"
+msgstr "{actor_name:1} received\na Psy Crystal!{end_wait}"
 
 msgctxt "MsgWeyardSanctumFull"
 msgid "13002"

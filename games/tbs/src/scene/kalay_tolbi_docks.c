@@ -1187,6 +1187,8 @@ static void KalayTolbiDocks_TalkToAja(void) {
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
   Event_SetMessageId(MsgWeyardAjaDockFinalOrder);
   Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Actor_SetAnimationAndWait(ACTOR_DOCKS_MERCHANT, ANIM_SHAKE_HEAD);
+  Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_DOCKS_MERCHANT, ANIM_NOD);
   GameFlag_Set(FLAG_WEYARD_AJA_DOCKS_WITNESSED);
   KalayTolbiDocks_OfferWageStatement(ACTOR_DOCKS_MERCHANT);

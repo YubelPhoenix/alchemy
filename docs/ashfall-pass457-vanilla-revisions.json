@@ -3488,7 +3488,7 @@
     {
       "id": "12926",
       "context": "MsgWeyardOssuaryVigilRing",
-      "text": "The keeper's register\nmarks a small recess.\nA ring lies inside.{page_break}Received the Vigil Ring.{end_wait}",
+      "text": "A small ring glints\ninside the stone recess.{page_break}{actor_name:1} received\nthe Vigil Ring!{end_wait}",
       "reason": "Optional combined investigation and guardian victory reward, distinct from Spirit Armlet."
     },
     {
@@ -3866,7 +3866,7 @@
     {
       "id": "13001",
       "context": "MsgWeyardSanctumReward",
-      "text": "Isaac received a\nPsy Crystal!{end_wait}",
+      "text": "{actor_name:1} received\na Psy Crystal!{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
@@ -4304,14 +4304,14 @@
       "id": "11376",
       "context": "MsgWeyardAjaTolbiAja02",
       "original": "The records from\\nKalay led me to the\\nmen he owes money to.{page_break}His storehouse, or\\na visit from all his\\ncreditors at once.{end_wait}",
-      "revised": "The records from Kalay\nled me to his creditors.\nI bought their claims.{page_break}They would have taken\nhis home as well.\nHe chose the storehouse.{end_wait}",
+      "revised": "His creditors wanted\nhis home too. I bought\ntheir claims in Kalay.{page_break}He chose to keep\nhis home.{end_wait}",
       "reason": "Aja describes the coercive financial mechanism behind the existing signed deed; no assertion linking her to Altin."
     },
     {
       "id": "11378",
       "context": "MsgWeyardAjaTolbiAja03",
       "original": "That was never part\\nof our agreement.\\nYou should have read it.{end_wait}",
-      "revised": "The deed says nothing\nabout wages. That is\nyour responsibility.{page_break}I have grain to move.\nMen who need work can\ncome to me instead.{end_wait}",
+      "revised": "Then send them to me.\nI need hands to move\nmy grain.{page_break}I will pay them myself.\nWhat you owe them\nis still your debt.{end_wait}",
       "reason": "Aja turns the existing seizure into recruitment leverage rather than a generic threat."
     },
     {
@@ -4418,6 +4418,34 @@
       "original": "It's a long way out.\\nWe'll stay together.\\nLet's go.{end_wait}",
       "revised": "We still owe Babi\nour word. We must\nlook for Lemuria too.{end_wait}",
       "reason": "Ivan preserves the Lemuria obligation alongside the search."
+    },
+    {
+      "id": "11372",
+      "context": "MsgWeyardAjaTolbiMerchant01",
+      "original": "But that is all the\\ngrain I have left.\\nI have people to pay.{end_wait}",
+      "revised": "Leave me a few sacks.\nMy men are waiting\nfor their pay.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11373",
+      "context": "MsgWeyardAjaTolbiAja01",
+      "original": "You signed the deed.\\nThe storehouse and\\nits contents are mine.{end_wait}",
+      "revised": "The storehouse is mine.\nYou signed it over.\nThe grain goes with it.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11377",
+      "context": "MsgWeyardAjaTolbiMerchant02",
+      "original": "I thought you'd let\\nme keep enough to\\npay the workers.{end_wait}",
+      "revised": "My men cannot feed\ntheir children with\na promise.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11685",
+      "context": "MsgWeyardAjaDockFinalOrder",
+      "original": "Have the grain ready\\nfor my men. No one\\nis to sell a single sack.{end_wait}",
+      "revised": "Have the grain ready\nfor my men. Not one sack\nleaves without my word.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
     }
   ],
   "restored_vanilla": [
@@ -4515,6 +4543,62 @@
       "previous": "The record describes\\nseveral instruments.\\nThe Apollo Lens is one.{page_break}They watched the light\\nof the distant towers.\\nThe last mark is fresh.{end_wait}",
       "revised": "The record describes\\nseveral instruments.\\nOne was a great lens.{page_break}They watched the light\\nof the distant towers.\\nThe last mark is fresh.{end_wait}",
       "reason": "Claude narrative scan findings; Observatory wording provisional pending author review"
+    },
+    {
+      "id": "11372",
+      "context": "MsgWeyardAjaTolbiMerchant01",
+      "previous": "But that is all the\\ngrain I have left.\\nI have people to pay.{end_wait}",
+      "revised": "Leave me a few sacks.\\nMy men are waiting\\nfor their pay.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11373",
+      "context": "MsgWeyardAjaTolbiAja01",
+      "previous": "You signed the deed.\\nThe storehouse and\\nits contents are mine.{end_wait}",
+      "revised": "The storehouse is mine.\\nYou signed it over.\\nThe grain goes with it.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11376",
+      "context": "MsgWeyardAjaTolbiAja02",
+      "previous": "The records from Kalay\\nled me to his creditors.\\nI bought their claims.{page_break}They would have taken\\nhis home as well.\\nHe chose the storehouse.{end_wait}",
+      "revised": "His creditors wanted\\nhis home too. I bought\\ntheir claims in Kalay.{page_break}He chose to keep\\nhis home.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11377",
+      "context": "MsgWeyardAjaTolbiMerchant02",
+      "previous": "I thought you'd let\\nme keep enough to\\npay the workers.{end_wait}",
+      "revised": "My men cannot feed\\ntheir children with\\na promise.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11378",
+      "context": "MsgWeyardAjaTolbiAja03",
+      "previous": "The deed says nothing\\nabout wages. That is\\nyour responsibility.{page_break}I have grain to move.\\nMen who need work can\\ncome to me instead.{end_wait}",
+      "revised": "Then send them to me.\\nI need hands to move\\nmy grain.{page_break}I will pay them myself.\\nWhat you owe them\\nis still your debt.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11685",
+      "context": "MsgWeyardAjaDockFinalOrder",
+      "previous": "Have the grain ready\\nfor my men. No one\\nis to sell a single sack.{end_wait}",
+      "revised": "Have the grain ready\\nfor my men. Not one sack\\nleaves without my word.{end_wait}",
+      "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "12926",
+      "context": "MsgWeyardOssuaryVigilRing",
+      "previous": "The keeper's register\\nmarks a small recess.\\nA ring lies inside.{page_break}Received the Vigil Ring.{end_wait}",
+      "revised": "A small ring glints\\ninside the stone recess.{page_break}{actor_name:1} received\\nthe Vigil Ring!{end_wait}",
+      "reason": "Separate discovery from reward receipt; use native party leader name and avoid unnecessary record reference."
+    },
+    {
+      "id": "13001",
+      "context": "MsgWeyardSanctumReward",
+      "previous": "Isaac received a\\nPsy Crystal!{end_wait}",
+      "revised": "{actor_name:1} received\\na Psy Crystal!{end_wait}",
+      "reason": "Separate discovery from reward receipt; use native party leader name and avoid unnecessary record reference."
     }
   ]
 }

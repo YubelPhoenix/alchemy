@@ -36,3 +36,14 @@ def test_distinct_voices_without_gate_changes():
     assert 'Oh, Mia.' in now['13033'][1]
     assert all('face is not proof' not in now[i][1].lower() and 'face proves nothing' not in now[i][1].lower() for i in ('12976','11601','13031','13032'))
     for i in ('12916','13031','13032','13033','12976','11601'):validate(i,now[i][1],now[i][1])
+
+def test_tolbi_coercion_and_reward_voice():
+    now=entries((ROOT/'games/tbs/text/en.po').read_text())
+    for i in ('11372','11373','11376','11377','11378','11685','12926','13001'):
+        validate(i,now[i][1],now[i][1])
+    assert 'claims in Kalay' in now['11376'][1] and 'He chose to keep' in now['11376'][1]
+    assert 'their children' in now['11377'][1] and 'still your debt' in now['11378'][1]
+    assert '{page_break}{actor_name:1} received' in now['12926'][1]
+    assert now['13001'][1].startswith('{actor_name:1} received')
+    scene=(ROOT/'games/tbs/src/scene/kalay_tolbi_docks.c').read_text().split('static void KalayTolbiDocks_TalkToAja(void) {')[1].split('/// The rooms at the docks')[0]
+    assert scene.index('ANIM_SHAKE_HEAD') < scene.index('ANIM_NOD') < scene.index('GameFlag_Set(FLAG_WEYARD_AJA_DOCKS_WITNESSED)')

@@ -1,0 +1,131 @@
+{
+  "id": "moonlightmeeting",
+  "label": "MoonlightMeeting",
+  "library": "rift_archive",
+  "composite": true,
+  "size": [
+    20,
+    18
+  ],
+  "seed": 459,
+  "sections": [
+    {
+      "name": "meeting_house",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              3,
+              3,
+              14,
+              11
+            ],
+            [
+              8,
+              14,
+              5,
+              4
+            ]
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_reading_table",
+          "at": [
+            5,
+            8
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            85,
+            78,
+            95
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_reading_table",
+          "at": [
+            12,
+            10
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            85,
+            78,
+            95
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_cupboard",
+          "at": [
+            5,
+            5
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            85,
+            78,
+            95
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            12,
+            5
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            9,
+            17,
+            3,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 10,
+      "y": 15
+    }
+  ],
+  "targets": [
+    {
+      "x": 10,
+      "y": 8
+    },
+    {
+      "x": 9,
+      "y": 10
+    },
+    {
+      "x": 11,
+      "y": 12
+    }
+  ]
+}
