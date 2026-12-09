@@ -1509,6 +1509,16 @@
    "name": "FLAG_OBSERVATORY_GUARD_WON",
    "owner": "GPT Observatory",
    "state": "registered"
+  },
+  "0xcf1": {
+   "name": "FLAG_VEYLAN_PILOT_SUPPLY_CLAIMED",
+   "owner": "GPT Port Veylan",
+   "state": "registered"
+  },
+  "0xcf2": {
+   "name": "FLAG_VEYLAN_PILOT_SUPPLY_RESERVED",
+   "owner": "GPT Port Veylan",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

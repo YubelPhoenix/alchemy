@@ -93,6 +93,32 @@ static void Northroad_TalkVeylanQuayHome(void) {
     }
     Event_End();
 }
+/* Only after the missing-crew notice reaches a household. The pilot offers
+ * a real emergency supply; it never grants ownership or changes the berth. */
+static void Northroad_TalkVeylanPilot(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED) ||
+        !GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED) ||
+        !GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanResidentialPilotHomeTalk);
+    } else if (GameFlag_Get(FLAG_VEYLAN_PILOT_SUPPLY_RESERVED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyReserved);
+    } else if (GameFlag_Get(FLAG_VEYLAN_PILOT_SUPPLY_CLAIMED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyAfter);
+    } else {
+        QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyOffer);
+        if (!QuestVeylanRegister_Ask(8, MsgVeylanPilotSupplyChoice)) {
+            GameFlag_Set(FLAG_VEYLAN_PILOT_SUPPLY_RESERVED);
+            QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyReserved);
+        } else if (PartyInventory_GiveItem(ITEM_SMOKE_BOMB, 0) != -1) {
+            GameFlag_Set(FLAG_VEYLAN_PILOT_SUPPLY_CLAIMED);
+            QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyAfter);
+        } else {
+            QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyFull);
+        }
+    }
+    Event_End();
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"

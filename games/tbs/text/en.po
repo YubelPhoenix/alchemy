@@ -35382,7 +35382,7 @@ msgstr "A mountain in the\nnorth erupted. Mt.{page_break}Aleph, they called it. 
 
 msgctxt "MsgKalayHammetBusinessSkill"
 msgid "06779"
-msgstr "Hammet turned a\ncrossroads into a home.{page_break}Now everyone worries\nwhether he'll return.{end_wait}"
+msgstr "Hammet built this town\non trade, not fear.{page_break}Now a name on a ledger\ncan decide who eats.{end_wait}"
 
 msgctxt "MsgKalayCameKalayBecauseDidntLike"
 msgid "06780"
@@ -70605,3 +70605,27 @@ msgstr "Sheba may yet be alive.\nThe lamps are all we\ncan offer her now.{end_wa
 msgctxt "MsgObservatoryGuardianChoice"
 msgid "13038"
 msgstr "The chest seal awakens.\nChallenge its guardian?{end_now}"
+
+msgctxt "MsgVeylanPilotSupplyOffer"
+msgid "13039"
+msgstr "The families have heard.\nYou did what I could not.\nI have a spare Smoke Bomb.{end_wait}"
+
+msgctxt "MsgVeylanPilotSupplyChoice"
+msgid "13040"
+msgstr "Take it? Or leave it\nfor a crew in need?{end_now}"
+
+msgctxt "MsgVeylanPilotSupplyReserved"
+msgid "13041"
+msgstr "It will stay here until\na crew needs it.\nI will see to that.{end_wait}"
+
+msgctxt "MsgVeylanPilotSupplyAfter"
+msgid "13042"
+msgstr "Use it to escape danger.\nNo voyage is worth\nanother empty home.{end_wait}"
+
+msgctxt "MsgVeylanPilotSupplyFull"
+msgid "13043"
+msgstr "Your pack is full.\nI will keep it here\nfor your return.{end_wait}"
+
+msgctxt "MsgVeylanPilotSupplyThought"
+msgid "13044"
+msgstr "Someone left supplies\nfor strangers. I must\nnot waste their trust.{end_wait}"

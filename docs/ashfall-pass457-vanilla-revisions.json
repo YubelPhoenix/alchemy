@@ -2315,6 +2315,13 @@
       "original": "I can't believe you\\nescaped Venus Lighthouse.{page_break}What? The tunnel under\\nthe lighthouse is not\\nflooded? So that's how{page_break}you came back, huh?{end_wait}",
       "revised": "You escaped Venus?\nThe tunnel beneath it\nbrought you back alive.{page_break}Not everyone has made\nit home. We still wait\nfor those lost at sea.{end_wait}",
       "reason": "Preserve escape via tunnel; retain uncertainty about those missing at sea, and make the post-Venus shore watch meaningful."
+    },
+    {
+      "id": "06779",
+      "context": "MsgKalayHammetBusinessSkill",
+      "original": "Lord Hammet's knack for\\nbusiness is the reason\\nKalay has flourished.{end_wait}",
+      "revised": "Hammet built this town\\non trade, not fear.{page_break}Now a name on a ledger\\ncan decide who eats.{end_wait}",
+      "reason": "Kalay merchant identifies pressure on access to food without naming an unverified perpetrator; compatible with both Hammet states."
     }
   ],
   "additions": [
@@ -4072,6 +4079,42 @@
       "context": "MsgWeyardAjaReserveFundPaid",
       "text": "These funds will stay\\nout of her accounts.\\nTake this separate order.{end_wait}",
       "reason": "New optional player-funded independent reserve route in mandatory audience."
+    },
+    {
+      "id": "13039",
+      "context": "MsgVeylanPilotSupplyOffer",
+      "text": "The families have heard.\\nYou did what I could not.\\nI have a spare Smoke Bomb.{end_wait}",
+      "reason": "Port Veylan pilot offers or reserves one emergency item after earned notice delivery."
+    },
+    {
+      "id": "13040",
+      "context": "MsgVeylanPilotSupplyChoice",
+      "text": "Take it? Or leave it\\nfor a crew in need?{end_now}",
+      "reason": "Port Veylan pilot offers or reserves one emergency item after earned notice delivery."
+    },
+    {
+      "id": "13041",
+      "context": "MsgVeylanPilotSupplyReserved",
+      "text": "It will stay here until\\na crew needs it.\\nI will see to that.{end_wait}",
+      "reason": "Port Veylan pilot offers or reserves one emergency item after earned notice delivery."
+    },
+    {
+      "id": "13042",
+      "context": "MsgVeylanPilotSupplyAfter",
+      "text": "Use it to escape danger.\\nNo voyage is worth\\nanother empty home.{end_wait}",
+      "reason": "Port Veylan pilot offers or reserves one emergency item after earned notice delivery."
+    },
+    {
+      "id": "13043",
+      "context": "MsgVeylanPilotSupplyFull",
+      "text": "Your pack is full.\\nI will keep it here\\nfor your return.{end_wait}",
+      "reason": "Port Veylan pilot offers or reserves one emergency item after earned notice delivery."
+    },
+    {
+      "id": "13044",
+      "context": "MsgVeylanPilotSupplyThought",
+      "text": "Someone left supplies\\nfor strangers. I must\\nnot waste their trust.{end_wait}",
+      "reason": "Port Veylan pilot offers or reserves one emergency item after earned notice delivery."
     }
   ],
   "item_slot_allocations": [

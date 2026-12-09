@@ -37,9 +37,9 @@ class DayNight(unittest.TestCase):
     def tearDownClass(cls): cls.tmp.cleanup()
     def test_legacy_and_invalid_save_words(self):
         for x in [0,0xffffffff,0xdeadbeef,TAG|108000,TAG|131071]:
-            self.assertEqual(self.lib.phase(x),9000)
+            self.assertEqual(self.lib.phase(x),10800)
             self.assertEqual(self.lib.darkness(x),0)
-            self.assertEqual(self.lib.advance(x),TAG|9001)
+            self.assertEqual(self.lib.advance(x),TAG|10801)
     def test_complete_cycle(self):
         x=TAG
         for i in range(108000):
@@ -47,11 +47,11 @@ class DayNight(unittest.TestCase):
             x=self.lib.advance(x)
         self.assertEqual(x,TAG)
     def test_day_night_boundaries(self):
-        for p,d in [(0,6),(8999,1),(9000,0),(53999,0),(54000,0),(55500,1),(62999,5),(63000,6),(107999,6)]:
+        for p,d in [(0,6),(10799,1),(10800,0),(64799,0),(64800,0),(66600,1),(75599,5),(75600,6),(107999,6)]:
             self.assertEqual(self.lib.darkness(TAG|p),d)
     def test_gradual_fades(self):
-        dusk=[self.lib.darkness(TAG|p) for p in range(54000,63001)]
-        dawn=[self.lib.darkness(TAG|p) for p in range(9001)]
+        dusk=[self.lib.darkness(TAG|p) for p in range(64800,75601)]
+        dawn=[self.lib.darkness(TAG|p) for p in range(10801)]
         self.assertEqual(sorted(set(dusk)),list(range(7)))
         self.assertEqual(dusk,sorted(dusk)); self.assertEqual(dawn,sorted(dawn,reverse=True))
         self.assertLessEqual(max(abs(a-b) for a,b in zip(dusk,dusk[1:])),1)
@@ -122,11 +122,11 @@ class DayNight(unittest.TestCase):
         subprocess.run(['cc','-shared','-fPIC','-O2','-Wno-pointer-to-int-cast','-I',str(HEADER.parent),'-I',str(BATTLE.parent),str(p/'selector.c'),'-o',str(p/'selector.so')],check=True)
         lib=ctypes.CDLL(str(p/'selector.so'));lib.apply.argtypes=[ctypes.c_int]*3+[ctypes.c_uint,ctypes.POINTER(ctypes.c_ushort)]
         for i in range(len(names)):
-            for world,kind,phase in [(1,0,63000),(1,0,9000),(0,0,63000),(1,3,63000),(2,0,63000),(2,0,9000),(2,3,63000),(1,0,58500),(2,0,58500),(0,0,58500),(2,3,58500),(2,2,63000),(2,4,63000),(2,5,63000)]:
+            for world,kind,phase in [(1,0,75600),(1,0,10800),(0,0,75600),(1,3,75600),(2,0,75600),(2,0,10800),(2,3,75600),(1,0,70200),(2,0,70200),(0,0,70200),(2,3,70200),(2,2,75600),(2,4,75600),(2,5,75600)]:
                 values=[0x7fff]*128;arr=(ctypes.c_ushort*128)(*values)
                 lib.apply(i,world,kind,TAG|phase,arr)
-                want=art.palette_for(table_names[i]) if i<len(table_names) and world and kind in (0,2,3) and phase==63000 else values
-                if i<len(table_names) and world and kind in (0,2,3) and phase==58500: want=art.sunset_palette_for(table_names[i])
+                want=art.palette_for(table_names[i]) if i<len(table_names) and world and kind in (0,2,3) and phase==75600 else values
+                if i<len(table_names) and world and kind in (0,2,3) and phase==70200: want=art.sunset_palette_for(table_names[i])
                 self.assertEqual(list(arr),want,(i,world,kind,phase))
     def test_all_backgrounds_accounted_for(self):
         self.assertEqual(set(art.BIOMES)|set(art.PROTECTED),{p.stem for p in art.ART.glob("*.png")})

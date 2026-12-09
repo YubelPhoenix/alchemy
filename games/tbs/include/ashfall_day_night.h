@@ -82,11 +82,12 @@
 
 /* 30 minutes at the engine's nominal 60 ticks/second. No wall clock. The
  * original unused save word at 0x08 holds a tagged counter, not a new field.
+ * Dawn 3m, daylight 15m, sunset 3m, night 9m. Start at dawn end.
  * Unknown/old saves start in daylight rather than interpreting garbage. */
 #define ASHFALL_DAY_CYCLE 108000u
-#define ASHFALL_DAWN_END 9000u
-#define ASHFALL_DUSK_START 54000u
-#define ASHFALL_NIGHT_START 63000u
+#define ASHFALL_DAWN_END 10800u
+#define ASHFALL_DUSK_START 64800u
+#define ASHFALL_NIGHT_START 75600u
 #define ASHFALL_NIGHT_LEVEL 6u
 #define ASHFALL_CLOCK_TAG 0xad4c0000u
 #define ASHFALL_CLOCK_MASK 0x1ffffu
@@ -127,7 +128,7 @@ static __inline__ unsigned AshfallClock_PaletteColor(unsigned day,
   return r | (g << 5) | (b << 10);
 }
 /* A real sunset is a third endpoint, not half of the blue night grade.
- * The midpoint is reached halfway through the existing 150-second dusk.
+ * The midpoint is reached halfway through the existing 180-second dusk.
  * The dawn transition uses the same endpoints in reverse until a distinct
  * sunrise palette is authored. No change to the save or clock ABI. */
 #define ASHFALL_SUNSET_LEVEL (ASHFALL_NIGHT_LEVEL / 2u)

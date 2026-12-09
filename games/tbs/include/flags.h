@@ -3434,3 +3434,7 @@
 /* GPT: Observatory guardian request and earned victory. */
 #define FLAG_OBSERVATORY_GUARD_PENDING 0xcef
 #define FLAG_OBSERVATORY_GUARD_WON 0xcf0
+
+/* Port Veylan pilot stores: one disposition, kept or reserved for crew. */
+#define FLAG_VEYLAN_PILOT_SUPPLY_CLAIMED 0xcf1
+#define FLAG_VEYLAN_PILOT_SUPPLY_RESERVED 0xcf2

@@ -137,10 +137,10 @@ class TownLighting(unittest.TestCase):
         self.assertGreater(dusk&31,(dusk>>5)&31)
         self.assertGreater((dusk>>5)&31,(dusk>>10)&31)
         for scene in range(len(TOWNS)+len(OUTDOORS)):
-            self.assertEqual(self.lib.refresh(scene,0,0,0,58500),1)
-            self.assertEqual(self.lib.refresh(scene,0,0,3,63000),1)
-            self.assertEqual(self.lib.refresh(scene,0,0,6,4500),1)
-            self.assertEqual(self.lib.refresh(scene,0,0,3,9000),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,0,70200),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,3,75600),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,6,5400),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,3,10800),1)
         for c in range(32768):
             self.assertEqual(self.lib.outdoor(c,3),self.lib.color(c,3,0))
             self.assertLess(self.lib.outdoor(c,3),32768)
@@ -154,20 +154,20 @@ class TownLighting(unittest.TestCase):
         self.assertEqual(self.lib.color(c,0,1),c)
     def test_refresh_and_protected_targets(self):
         for scene in range(len(TOWNS)+len(OUTDOORS)):
-            self.assertEqual(self.lib.refresh(scene,0,0,0,63000),1)
-            self.assertEqual(self.lib.refresh(scene,1,0,0,63000),0)
+            self.assertEqual(self.lib.refresh(scene,0,0,0,75600),1)
+            self.assertEqual(self.lib.refresh(scene,1,0,0,75600),0)
             self.assertEqual(self.lib.target(3),0x2222)
-            self.assertEqual(self.lib.refresh(scene,0,1,0,63000),0)
+            self.assertEqual(self.lib.refresh(scene,0,1,0,75600),0)
         for scene in range(len(TOWNS)+len(OUTDOORS),len(SCENES)+1):
-            self.assertEqual(self.lib.refresh(scene,0,0,0,63000),0)
+            self.assertEqual(self.lib.refresh(scene,0,0,0,75600),0)
     def test_palette_preserves_original_and_obj_half(self):
-        self.assertEqual(self.lib.refresh(0,0,0,0,63000),1)
+        self.assertEqual(self.lib.refresh(0,0,0,0,75600),1)
         for i in range(448):self.assertEqual(self.lib.original(i),(i*73+123)&32767)
         for i in range(672,1344):self.assertEqual(self.lib.target(i),0x1234)
         c=self.lib.color(self.lib.original(95),6,1)
         self.assertEqual([self.lib.target(285+j) for j in range(3)],[c&0x7c00,(c&0x3e0)<<5,(c&31)<<10])
     def test_restoration(self):
-        self.assertEqual(self.lib.refresh(0,0,0,6,9000),1)
+        self.assertEqual(self.lib.refresh(0,0,0,6,10800),1)
         for i in range(224):
             c=self.lib.original(i)
             self.assertEqual([self.lib.target(3*i+j) for j in range(3)],[c&0x7c00,(c&0x3e0)<<5,(c&31)<<10])

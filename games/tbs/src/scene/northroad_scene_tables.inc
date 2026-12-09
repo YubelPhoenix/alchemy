@@ -260,7 +260,8 @@ static struct ActorTemplate sNorthroadVeylanPilotHomeActors[] = {
 };
 static struct Trigger sNorthroadVeylanPilotHomeTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanResidentialPilotHomeTalk) },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanPilot) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, IF_FLAG_SET(FLAG_VEYLAN_PILOT_SUPPLY_RESERVED), MSGNO(MsgVeylanPilotSupplyThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgVeylanResidentialPilotHomeThought) },
     { TRIGGERS_END },
 };
