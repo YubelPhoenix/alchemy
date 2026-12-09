@@ -1,0 +1,101 @@
+{
+  "name": "vault-crate-ladder-earned",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "walk_to": [
+        692,
+        434
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        648,
+        434
+      ],
+      "tol": 5,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 3.2,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x855": 1,
+          "0x859": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "vault-return"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x855": 1
+        }
+      }
+    }
+  ]
+}
