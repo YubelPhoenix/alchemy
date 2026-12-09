@@ -1,0 +1,222 @@
+{
+  "name": "Vale return to survivor after both earned monsters",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeKradensCottage",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0x82f": 1,
+          "0x87d": 1,
+          "0x87e": 1,
+          "0xb10": 0,
+          "0x839": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        392,
+        520
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        280,
+        520
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        280,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        136,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        136,
+        488
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        120,
+        488
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        120,
+        472
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        72,
+        472
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        72,
+        456
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        88,
+        456
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        88,
+        392
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        94,
+        344
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "shot": "return-approach"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 0.8
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb10": 1,
+          "0x839": 1
+        }
+      },
+      "max": 120,
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7,
+      "shots": true
+    },
+    {
+      "wait": 4
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 0,
+          "0x839": 1,
+          "0x87d": 1,
+          "0x87e": 1
+        }
+      }
+    },
+    {
+      "shot": "survivor-rescued"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb10",
+          "0xb11",
+          "0x839",
+          "0x87d",
+          "0x87e",
+          "0x82f"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 0,
+          "0x839": 1,
+          "0x87d": 1,
+          "0x87e": 1
+        }
+      }
+    }
+  ],
+  "note": "From byte-exact earned second-monster save in Felix chain 006. Return to previously abandoned survivor; no state writes."
+}

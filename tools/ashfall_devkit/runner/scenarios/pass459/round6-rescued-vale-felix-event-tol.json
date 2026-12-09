@@ -1,0 +1,169 @@
+{
+  "name": "Rescued branch: vale-felix-rescue-event-tolerance",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x87c": 1,
+          "0x87d": 1,
+          "0x87e": 1,
+          "0x83a": 0,
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        56,
+        1000
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        88,
+        1000
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        88,
+        1048
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        40,
+        1048
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        40,
+        1064
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        136,
+        1064
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        136,
+        1080
+      ],
+      "tol": 8,
+      "budget": 35
+    },
+    {
+      "shot": "felix-trigger-approach"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x83a": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 100
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 40
+    },
+    {
+      "shot": "felix-attempt"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x837",
+          "0x838",
+          "0x83a",
+          "0xb10",
+          "0xb11"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x83a": 1
+        }
+      }
+    },
+    {
+      "shot": "felix-after-continue"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    }
+  ],
+  "note": "From the actual boulder save; follows modeled rock detours with no collision edits; native trial."
+}

@@ -79,6 +79,14 @@ CASES = {
         entry=[('UP', 0.7, 0.6), ('A', 0.25, 1.4)],
         strategy='fight', expect=dict(sequence_result=3, scene='SceneId_KolimaForestTree', entrance=3,
                                       flags={0xabc: 0, 0xabf: 0, 0xabd: 1, 0xabe: 1, 0x845: 0})),
+    # Keep the original attack-only failure as a historical regression, not a balance change.
+    # The same control party can use the native area-effect Psynergy on the central Gnome.
+    'tret-control-tactical-victory': dict(
+        fixture='tret-root-defense-control.sav', scene='SceneId_KolimaForestTree',
+        entry=[('UP', 0.7, 0.6), ('A', 0.25, 1.4)],
+        strategy='plan', plan=['psy:1', 'psy:1', 'psy:0'],  # Earthquake, Flare Wall, Ray
+        expect=dict(sequence_result=3, scene='SceneId_KolimaForestTree', entrance=3,
+                    flags={0xabc: 0, 0xabf: 0, 0xabd: 1, 0xabe: 1, 0x845: 0})),
     'fuchin-ape-victory': dict(
         fixture='fuchin-ape.sav', scene='SceneId_FuchinTempleGrounds',
         entry=[('UP', 0.55, 0.6), ('A', 0.25, 1.4)],
@@ -222,7 +230,13 @@ def run(case, a):
                 elif at_fight_menu:
                     s.press('A', 1.0); at_fight_menu = False; member = 0   # Fight
                 elif spec['strategy'] == 'plan':
-                    plan = spec['plan']; chosen.append(choose(s, plan[member % len(plan)])); member += 1
+                    plan = spec['plan']; command_index = len(chosen)
+                    before = reader.snapshot(); s.frame(out / f'command-{command_index:02}-before.png')
+                    requested = plan[member % len(plan)]; actual = choose(s, requested); chosen.append(actual)
+                    s.frame(out / f'command-{command_index:02}-after.png')
+                    rep.setdefault('command_trace', []).append(dict(requested=requested, actual=actual,
+                        before=before, after=reader.snapshot(), game_seconds=round(game_clock(s) - t0, 3)))
+                    member += 1
                 else:
                     s.press('A', 0.45)
             else:
@@ -231,7 +245,7 @@ def run(case, a):
         else:
             rep['error'] = 'battle did not end'; s.frame(out / 'stuck.png'); return rep
         rep['flee_attempts'] = fled_tries if spec['strategy'] == 'flee' else None
-        if spec['strategy'] == 'plan': rep['commands_chosen'] = chosen
+        if spec['strategy'] == 'plan': rep['commands_chosen'] = chosen; rep['plan'] = spec['plan']
         # Back on the field: let return events run with no input, then read.
         game_wait(s, 6); s.frame(out / 'after.png')
         g.halt()

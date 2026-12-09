@@ -1,0 +1,82 @@
+{
+  "name": "vale-dialogue-07186-front",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CottageRoomsA",
+    "entrance": 4,
+    "xz": [
+      72,
+      448
+    ],
+    "flags": [
+      "0x87a",
+      "0x901",
+      "0x20",
+      "0x81d"
+    ],
+    "clear": [
+      "0x834",
+      "0x81b"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "requires_symbols": [
+    "MsgValeWhatHappenedToJennaHaventYou"
+  ],
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsA",
+        "flags": {
+          "0x87a": 1,
+          "0x81b": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_near": {
+          "20": [
+            72,
+            424,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "shot": "merchant-aligned"
+    },
+    {
+      "press": "L",
+      "hold": 0.25,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "merchant-thought"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}
