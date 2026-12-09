@@ -1,0 +1,57 @@
+{
+  "name": "vale-inn-south",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CottageRoomsB",
+    "entrance": 4,
+    "xz": [
+      159,
+      472
+    ],
+    "flags": [
+      "0x815",
+      "0x842",
+      "0x20"
+    ],
+    "clear": [
+      "0x834",
+      "0x87a"
+    ]
+  },
+  "requires_symbols": [
+    "MsgValeTheMaskedManWasFelix"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CottageRoomsB",
+        "flags": {
+          "0x815": 1,
+          "0x87a": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.2
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 14
+      }
+    },
+    {
+      "shot": "masked-question"
+    }
+  ]
+}

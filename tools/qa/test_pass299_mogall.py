@@ -29,6 +29,26 @@ flags[2]=0;flags[3]=1;MogallForest_ReadTrailRecord();assert(flags[2]==1&&!flags[
   t=(SC/'mogall_forest.c').read_text().split('struct Trigger gMogallForestKillerApe_Triggers[] = {')[1]
   self.assertLess(t.index('TRIGGER_STEP, 13, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING)'),t.index('TRIGGER_EXIT, 13, CONDITION_ALWAYS'))
   self.assertIn('EXAMINE_TRIGGER(EXAMINE_SILENT), 55, IF_FLAG_SET(FLAG_WEYARD_MOGALL_RECORD_PENDING)',t)
-  follow=section('tolbi.c','    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {','    GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);')
-  self.assertIn('MsgWeyardMogallRecordSarahIsaac',follow)
-  self.assertIn('MsgWeyardMogallRecordSarahReply',follow)
+  follow=section('tolbi.c','static void Tolbi_SarahMogallReports(void) {','static void Tolbi_TalkToSarah(void) {')
+  talk=section('tolbi.c','static void Tolbi_TalkToSarah(void) {','// Optional direct manipulation of a civilian;')
+  self.assertIn('Tolbi_SarahMogallReports();',talk)
+  run_c('''#include <assert.h>
+enum {FLAG_WEYARD_MOGALL_RECORD_READ,FLAG_WEYARD_SARAH_MOGALL_SHARED,FLAG_WEYARD_MOGALL_RESCUE_DONE,FLAG_WEYARD_SARAH_RESCUE_SHARED};
+enum {MsgWeyardMogallRecordSarahIsaac,MsgWeyardMogallRecordSarahReply,MsgWeyardMogallRescueSarahIsaac,MsgWeyardMogallRescueSarahReply,ACTOR_TOLBI_SARAH};
+static int f[4],count,logbuf[4];
+static int GameFlag_Get(int x){return f[x];}
+static void GameFlag_Set(int x){f[x]=1;}
+#define SARAH_ISAAC_SAYS(m) (logbuf[count++]=(m))
+#define SARAH_SAYS(a,m) (logbuf[count++]=(m))
+'''+follow+'''
+int main(void){
+for(int bits=0;bits<16;bits++){
+ for(int i=0;i<4;i++)f[i]=!!(bits&(1<<i));
+ int record=f[0]&&!f[1],rescue=f[0]&&f[2]&&!f[3],old1=f[1],old3=f[3];count=0;
+ Tolbi_SarahMogallReports();assert(count==2*(record+rescue));
+ assert(f[1]==(old1||record)&&f[3]==(old3||rescue));
+ if(record){assert(logbuf[0]==MsgWeyardMogallRecordSarahIsaac&&logbuf[1]==MsgWeyardMogallRecordSarahReply);}
+ if(rescue){assert(logbuf[2*record]==MsgWeyardMogallRescueSarahIsaac&&logbuf[2*record+1]==MsgWeyardMogallRescueSarahReply);}
+ Tolbi_SarahMogallReports();assert(count==2*(record+rescue));
+}return 0;}
+''')

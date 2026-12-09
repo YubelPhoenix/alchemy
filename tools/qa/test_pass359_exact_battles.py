@@ -26,13 +26,14 @@ assert(!!BattleAI_RequiresAllDefeated(f)==(mode==3&&((f>=397&&f<=403)||f==405||(
  def test_ape_and_tret_rows(self):
   s=(ROOT/'games/tbs/src/battle/formations.c').read_text().split('gFormations[] = {')[1].split('};')[0]
   rows=re.findall(r'\{(?:[^{}]|\{[^{}]*\})*\}',s)
-  self.assertEqual(len(rows),406)
-  for i,count in {138:1,397:2,398:2,399:2,400:3,401:3,402:3,403:2,405:3}.items():
+  self.assertEqual(len(rows),412)
+  for i,count in {138:1,397:2,398:2,399:2,400:3,401:3,402:3,403:2,405:3,406:3,407:3,408:1,409:1,410:1,411:3}.items():
    for field in ('minimumCounts','maximumCounts'):
     values=re.search(r'\.'+field+r' = \{([^}]+)\}',rows[i]).group(1)
     self.assertEqual(sum(map(int,values.split(','))),count,(i,field))
   self.assertIn('.memberIds = {69}',rows[138]);self.assertIn('.minimumCounts = {1}',rows[138]);self.assertIn('.maximumCounts = {1}',rows[138])
   self.assertIn('.memberIds = {45, 51}',rows[402]);self.assertIn('.minimumCounts = {2, 1}',rows[402]);self.assertIn('.maximumCounts = {2, 1}',rows[402])
+  self.assertIn('.memberIds = {ENEMY_ROW_ALTIN_HIRED_THIEF, ENEMY_ROW_ALTIN_THIEF_CHIEF}',rows[411]);self.assertIn('.minimumCounts = {2, 1}',rows[411]);self.assertIn('.maximumCounts = {2, 1}',rows[411])
   src=(ROOT/'games/tbs/src/scene/fuchin_temple.c').read_text().split('static void FuchinTemple_ApeAftermath(void) {')[1].split('Event_Start();')[0]
   self.assertIn('gSaveBlock.sequenceResult == 1',src)
 if __name__=='__main__':unittest.main()

@@ -35,7 +35,7 @@ flags[0]=cured;flags[1]=witnessed;count=0;bridge();assert(count==cured*(2+witnes
 return 0;}
 ''')
     def test_wraith_victory_and_request(self):
-        victory=section('umbral_rift.c','static s32 UmbralRift_KarisVictoryReturn','s32 UmbralRift_Initialize')
+        victory=section('umbral_rift.c','static s32 UmbralRift_KarisVictoryReturn','// Fractured worlds:')
         scene=section('umbral_rift.c','static void UmbralRift_SeeRitual(void) {','/// After the fight the Wraith')
         msgs=sorted(set(re.findall(r'MsgDarkRiftKaris\d+',scene)))
         run_c('''#include <assert.h>

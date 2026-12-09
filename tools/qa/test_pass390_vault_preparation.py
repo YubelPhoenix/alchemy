@@ -80,7 +80,8 @@ int main(void){for(int id=0;id<311;id++){for(int f=0;f<256;f++){
             members=re.search(r'\.memberIds = \{([\d, ]+)\}',row)
             if members and set(map(int,members[1].split(','))) & {21,22}:
                 matches.append(i)
-        self.assertEqual(matches,[29]);self.assertIn('.memberIds = {21, 22, 22}',rows[29]);self.assertIn('.minimumCounts = {1, 1, 1}',rows[29]);self.assertIn('.maximumCounts = {1, 1, 1}',rows[29])
+        self.assertEqual(matches,[29,400]);self.assertIn('.memberIds = {21, 22, 22}',rows[29]);self.assertIn('.minimumCounts = {1, 1, 1}',rows[29]);self.assertIn('.maximumCounts = {1, 1, 1}',rows[29])
+        self.assertIn('.memberIds = {22, 110, 112}',rows[400]);self.assertIn('.minimumCounts = {1, 1, 1}',rows[400]);self.assertIn('.maximumCounts = {1, 1, 1}',rows[400])
         self.assertEqual(s.count('.memberIds = {21, 22, 22}'),1)
 
 if __name__=='__main__':unittest.main()
