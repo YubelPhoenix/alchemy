@@ -49,11 +49,12 @@ unsigned refresh(int scene,int override,int busy,unsigned old,unsigned phase){
 }
 unsigned target(unsigned i){return work.target[i];}
 unsigned original(unsigned i){return work.palette[i];}
+unsigned live(unsigned c,unsigned grade,unsigned policy,unsigned index){work.palette[index]=c;return AshfallTown_PaletteEntry(&work,index,grade,policy);}
 '''
     (p/'test.c').write_text(code)
     subprocess.run(['cc','-shared','-fPIC','-O2','-Wall','-Werror','-Wno-pointer-to-int-cast','-I',str(HEADER),str(p/'test.c'),'-o',str(p/'test.so')],check=True)
     lib=ctypes.CDLL(str(p/'test.so'))
-    for name,n in [('color',3),('outdoor',2),('policy',1),('refresh',5),('target',1),('original',1)]:
+    for name,n in [('color',3),('outdoor',2),('policy',1),('refresh',5),('target',1),('original',1),('live',4)]:
         f=getattr(lib,name);f.argtypes=[ctypes.c_uint]*n;f.restype=ctypes.c_uint
     return lib
 
@@ -138,12 +139,21 @@ class TownLighting(unittest.TestCase):
         self.assertGreater((dusk>>5)&31,(dusk>>10)&31)
         for scene in range(len(TOWNS)+len(OUTDOORS)):
             self.assertEqual(self.lib.refresh(scene,0,0,0,70200),1)
-            self.assertEqual(self.lib.refresh(scene,0,0,3,75600),1)
-            self.assertEqual(self.lib.refresh(scene,0,0,6,5400),1)
-            self.assertEqual(self.lib.refresh(scene,0,0,3,10800),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,128,75600),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,256,5400),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,128,10800),1)
         for c in range(32768):
             self.assertEqual(self.lib.outdoor(c,3),self.lib.color(c,3,0))
             self.assertLess(self.lib.outdoor(c,3),32768)
+    def test_live_field_grades(self):
+        for policy in (1,2,3):
+            for i in (0,95):
+                for c in (0,0x7fff,0x1234,0x3e0,0x1f,0x7c00,0x339d):
+                    endpoint=lambda n: self.lib.outdoor(c,n) if policy==3 else self.lib.color(c,n,int(policy==2 and i==95))
+                    vals=[self.lib.live(c,g,policy,i) for g in range(257)]
+                    self.assertEqual([vals[g] for g in (0,128,256)],[endpoint(n) for n in (0,3,6)])
+                    for a,b in zip(vals,vals[1:]):
+                        self.assertLessEqual(max(abs(((a>>k)&31)-((b>>k)&31)) for k in (0,5,10)),1)
     def test_tint_monotone_channels(self):
         for c in range(32768):
             v=self.lib.color(c,6,0)
@@ -167,7 +177,7 @@ class TownLighting(unittest.TestCase):
         c=self.lib.color(self.lib.original(95),6,1)
         self.assertEqual([self.lib.target(285+j) for j in range(3)],[c&0x7c00,(c&0x3e0)<<5,(c&31)<<10])
     def test_restoration(self):
-        self.assertEqual(self.lib.refresh(0,0,0,6,10800),1)
+        self.assertEqual(self.lib.refresh(0,0,0,256,10800),1)
         for i in range(224):
             c=self.lib.original(i)
             self.assertEqual([self.lib.target(3*i+j) for j in range(3)],[c&0x7c00,(c&0x3e0)<<5,(c&31)<<10])

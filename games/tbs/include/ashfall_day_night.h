@@ -184,7 +184,7 @@ static __inline__ unsigned AshfallOutdoor_Color(unsigned day, unsigned amount) {
                                  nr | (ng << 5) | (nb << 10), amount);
 }
 
-/* Finer battle-only grade: 128 steps per authored segment. The field clock
+/* Finer field and battle grade: 128 steps per authored segment. The field clock
  * duration and persistent save representation remain unchanged. */
 #define ASHFALL_BATTLE_GRADE_MAX 256u
 static __inline__ unsigned AshfallBattle_Grade(unsigned clock) {

@@ -30,8 +30,14 @@ static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
                                          unsigned policy) {
   /* Blackmere's slot 95 is the seven existing lamp cores, confirmed
    * by a visible-pixel audit. No other map gets this slot by default. */
-  if (policy == 3) return AshfallOutdoor_Color(work->palette[i], level);
-  return AshfallTown_Color(work->palette[i], level, policy == 2 && i == 95);
+  unsigned day = work->palette[i], sunset, night;
+  unsigned emissive = policy == 2 && i == 95;
+  if (!level) return day;
+  sunset = policy == 3 ? AshfallOutdoor_Color(day, 3) : AshfallTown_Color(day, 3, emissive);
+  if (level <= 128u)
+    return AshfallBattle_Mix(day, sunset, AshfallBattle_Ease(level));
+  night = policy == 3 ? AshfallOutdoor_Color(day, 6) : AshfallTown_Color(day, 6, emissive);
+  return AshfallBattle_Mix(sunset, night, AshfallBattle_Ease(level-128u));
 }
 
 static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
@@ -53,7 +59,7 @@ static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
 static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
   struct PaletteFade *work = gPaletteFadeWork;
   unsigned policy = AshfallTown_Policy();
-  unsigned level = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+  unsigned level = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
   unsigned i, c;
   if (!policy || !work || *lastLevel == level || work->duration) return;
   for (i = 1; i < COLOR_HALF; ++i) {
@@ -71,12 +77,12 @@ static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
 }
 
 void AshfallTown_ApplyAmbient(struct PaletteFade *work, u16 *dst) {
-  AshfallTown_BuildAmbient(work, dst, AshfallClock_Darkness(gSaveBlock.ashfallDayClock),
+  AshfallTown_BuildAmbient(work, dst, AshfallBattle_Grade(gSaveBlock.ashfallDayClock),
                            AshfallTown_Policy());
 }
 
 unsigned AshfallLighting_Level(void) {
-  return AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+  return AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
 }
 
 void AshfallLighting_Tick(int world, unsigned *lastLevel) {
@@ -86,21 +92,20 @@ void AshfallLighting_Tick(int world, unsigned *lastLevel) {
      * world-map pilot remains brightness-only, unlike outdoor maps. */
     REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 |
                  BLDCNT_EFFECT_DARKEN | BLDCNT_TGT2_ALL;
-    REG_BLDY = AshfallLighting_Level();
+    REG_BLDY = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
   } else {
     AshfallTown_RefreshPalette(lastLevel);
   }
 }
 
-/* World-map and exposed-dungeon environmental encounters, including scripted duels. Keep the daytime bitmap and select a
- * separately authored sunset and night palettes by environment. No summon backgrounds,
- * scripted boss arenas, indoor maps or link/debug battles are changed. */
+/* Only ordinary random environmental encounters inherit ambient lighting.
+ * Scripted and no-escape battles keep their authored palette and clock frozen:
+ * this protects every superboss and both Venus Lighthouse finale battles,
+ * even if their backdrop is also used by ordinary outdoor encounters. */
 void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
   const u16 *night = NULL, *sunset = NULL;
   unsigned amount, i;
-  if ((gSaveBlock.battleType != BATTLE_TYPE_NORMAL &&
-       gSaveBlock.battleType != BATTLE_TYPE_SCRIPTED &&
-       gSaveBlock.battleType != BATTLE_TYPE_NO_ESCAPE) ||
+  if (gSaveBlock.battleType != BATTLE_TYPE_NORMAL ||
       (gSaveBlock.returnScene != (s16)(s32)&SceneId_WorldMap &&
        !ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.returnScene) &&
        !ASHFALL_OUTDOOR_TOWN(gSaveBlock.returnScene))) return;
@@ -199,8 +204,12 @@ void AshfallBattle_LoadAmbient(s32 resourceId, const u16 *day, u16 *palette,
 void AshfallBattle_StepAmbient(struct BattleWork *battle, struct BattleBackgroundWork *view,
                                volatile u16 *hardware) {
   unsigned target, next;
-  if (!AshfallBattle_GrasslandEligible(battle->background)) return;
+  /* The clock is independent of the backdrop. Even an ordinary indoor
+   * encounter consumes time; only its visuals are exempt. Scripted battles
+   * pause the clock and keep authored lighting. */
+  if (gSaveBlock.battleType != BATTLE_TYPE_NORMAL) return;
   gSaveBlock.ashfallDayClock = AshfallClock_Advance(gSaveBlock.ashfallDayClock);
+  if (!AshfallBattle_GrasslandEligible(battle->background)) return;
   if (!view->ambientResource || view->busy || battle->brightness != (1 << 16)) return;
   target = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
   if (target == (unsigned)view->ambientGrade || (gSaveBlock.ashfallDayClock & 7u)) return;

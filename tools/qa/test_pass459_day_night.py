@@ -75,6 +75,10 @@ class DayNight(unittest.TestCase):
         self.assertEqual(dusk,sorted(dusk))
         self.assertEqual(self.lib.grade(TAG|70200),128)
         self.assertEqual(self.lib.grade(TAG|75600),256)
+        dawn=[self.lib.grade(TAG|p) for p in range(10801)]
+        self.assertEqual(dawn,sorted(dawn,reverse=True))
+        self.assertEqual((self.lib.grade(TAG|107999),dawn[0],dawn[5400],dawn[-1]),(256,256,128,0))
+        self.assertLessEqual(max(abs(a-b) for a,b in zip(dawn,dawn[1:])),1)
         for p in range(0x8000):
             self.assertEqual(self.lib.mix(p,0,0),p)
             self.assertEqual(self.lib.mix(0,p,256),p)
@@ -151,6 +155,10 @@ class DayNight(unittest.TestCase):
             self.assertIn(term,tick)
         self.assertNotIn('BLDCNT_TGT1_OBJ',tick);self.assertNotIn('BLDCNT_TGT1_BG0',tick)
         self.assertEqual(LIGHTING.read_text().count('AshfallClock_Advance('),2)
+    def test_clock_not_limited_to_live_grassland_art(self):
+        tick=LIGHTING.read_text().split("void AshfallBattle_StepAmbient(")[1]
+        self.assertLess(tick.index("gSaveBlock.battleType != BATTLE_TYPE_NORMAL"),tick.index("AshfallClock_Advance("))
+        self.assertLess(tick.index("AshfallClock_Advance("),tick.index("!AshfallBattle_GrasslandEligible("))
     def test_battle_allowlist(self):
         s=LIGHTING.read_text();block=s[s.index('void AshfallBattle_ApplyNightPalette'):s.rindex('#endif')]
         self.assertIn('SceneId_WorldMap',block);self.assertIn('BATTLE_TYPE_NORMAL',block)
@@ -179,8 +187,8 @@ class DayNight(unittest.TestCase):
             for world,kind,phase in [(1,0,75600),(1,0,10800),(0,0,75600),(1,3,75600),(2,0,75600),(2,0,10800),(2,3,75600),(1,0,70200),(2,0,70200),(0,0,70200),(2,3,70200),(2,2,75600),(2,4,75600),(2,5,75600)]:
                 values=[0x7fff]*128;arr=(ctypes.c_ushort*128)(*values)
                 lib.apply(i,world,kind,TAG|phase,arr)
-                want=art.palette_for(table_names[i]) if i<len(table_names) and world and kind in (0,2,3) and phase==75600 else values
-                if i<len(table_names) and world and kind in (0,2,3) and phase==70200: want=art.sunset_palette_for(table_names[i])
+                want=art.palette_for(table_names[i]) if i<len(table_names) and world and kind==0 and phase==75600 else values
+                if i<len(table_names) and world and kind==0 and phase==70200: want=art.sunset_palette_for(table_names[i])
                 self.assertEqual(list(arr),want,(i,world,kind,phase))
     def test_all_backgrounds_accounted_for(self):
         self.assertEqual(set(art.BIOMES)|set(art.PROTECTED),{p.stem for p in art.ART.glob("*.png")})
