@@ -592,6 +592,10 @@ Resource_DirectoryTable:
 	resource Field_FabRiftArchive_TilesC, Field_FabRiftArchive_TilesC
 	resource Field_FabRiftArchive_TilesD, Field_FabRiftArchive_TilesD
 	resource Field_FabForbiddenSanctum, Field_FabForbiddenSanctum
+	resource TlaTreantSprites, Monster_TlaTreantSprites
+	resource TlaManEaterSprites, Monster_TlaManEaterSprites
+	resource TlaMummySprites, Monster_TlaMummySprites
+	resource TlaSkullMageSprites, Monster_TlaSkullMageSprites
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

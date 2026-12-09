@@ -203,9 +203,11 @@ def check_flags_and_quest_order() -> None:
     require("Actor_SetPosition(ACTOR_ALEX" not in stars and
             "SolSanctumElementalStarRoom_FelixTakesStars();" in stars,
             "Felix's Star handover or early Alex retirement regressed")
-    require("SPRITE_GAROH_HOODED_FIGURE" in
-            (scene_dir / "vale_stormy_night.c").read_text(encoding="utf-8"),
-            "Distinct storm-night figure was accidentally retired")
+    storm = (scene_dir / "vale_stormy_night.c").read_text(encoding="utf-8")
+    require("SPRITE_GAROH_HOODED_FIGURE" not in storm and
+            "ACTOR_HOODED_FIGURE" not in storm and
+            "SPRITE_TLA_GAROH_VILLAGER" not in storm,
+            "Author-retired storm-night figure returned")
     require("Actor_SetPosition(ACTOR_ALEX, PIXELS(7644), PIXELS(3460));" in
             (scene_dir / "world_map.c").read_text(encoding="utf-8"),
             "Existing later Alex appearance was accidentally removed")

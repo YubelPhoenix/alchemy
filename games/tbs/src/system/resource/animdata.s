@@ -70,4 +70,8 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_AjaHdSprites1, 495
 	.2byte ResourceId_AjaHdSprites2, 496
 	.2byte ResourceId_AjaHdSprites3, 497
+	.2byte ResourceId_TlaTreantSprites, 505
+	.2byte ResourceId_TlaManEaterSprites, 506
+	.2byte ResourceId_TlaMummySprites, 507
+	.2byte ResourceId_TlaSkullMageSprites, 508
 	.2byte 0, 0

@@ -1058,17 +1058,16 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackAnim = 4,
         .palette = 1,
     },
-    // Enemy id 183: Rot Creeper, provisional native donor row 107.
+    // Enemy id 183: Rot Creeper, TLA Man Eater artwork (native test pending).
     {
-        .animation = 475,
-        .palette = 1,
+        .animation = 506,
+        .attackAnim = 2,
     },
-    // Enemy id 184: Root Warden, provisional native donor row 52.
+    // Enemy id 184: Root Warden, TLA Treant artwork (native test pending).
     {
-        .animation = 450,
+        .animation = 505,
         .attackAnim = 2,
         .attackHop = 5,
-        .palette = 1,
         .defeatSound = 1,
     },
     // Enemy id 185: Lens Sentinel, provisional native donor row 95.

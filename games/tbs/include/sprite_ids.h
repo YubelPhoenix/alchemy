@@ -306,9 +306,7 @@ enum SpriteId {
   /// ★ Named from what the player sees: a young man with brown hair in a
   /// green cloak (spr_035.png)
   SPRITE_FELIX = 0x23,
-   /// A hooded villager from Garoh in The Lost Age, used for the silent figure
-   /// in Vale's storm-night prologue (spr_407.png).
-   SPRITE_GAROH_HOODED_FIGURE = 0x197,
+   // Retired gray prologue sprite slot 0x197 remains reserved.
   /// ★ Named from what the player sees: a small boy with spiky orange hair in
   /// a green shirt and shorts (spr_037.png)
   SPRITE_BOY_WITH_ORANGE_HAIR = 0x25,
@@ -757,7 +755,9 @@ enum SpriteId {
   /// "???" filling the sky in Judgment's place when she casts P-Storm: three
   /// 128x128 frames, Judgment's layout (spr_509.png): crouched in her cloak
   /// as she rises, arms thrown open, then the cloak spread at the climax.
-  SPRITE_MYSTERY_JUDGMENT = 0x1fd
+  SPRITE_MYSTERY_JUDGMENT = 0x1fd,
+  /// Animated Garoh villager, not used in Vale or the retired watcher storyline.
+  SPRITE_TLA_GAROH_VILLAGER = 0x1f2
 };
 
 /// SPRITE_STUMP's animations beyond its standing frame (spr_212.tsv).
