@@ -1,0 +1,88 @@
+{
+  "name": "Pass459 Ash Jenna first walking introduction town via world exit and reentry (stop at earned flag)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Bilibin",
+    "entrance": 1,
+    "xz": [
+      240,
+      472
+    ],
+    "clear": [
+      "0xa20",
+      "0x881",
+      "0x109"
+    ]
+  },
+  "steps": [
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.4
+    },
+    {
+      "shot": "world-exit"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.0
+    },
+    {
+      "shot": "reentry"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Bilibin"
+      }
+    },
+    {
+      "wait": 2.8
+    },
+    {
+      "shot": "arrival"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Bilibin",
+        "flags": {
+          "0xa20": 0
+        },
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_Bilibin",
+        "flags": {
+          "0xa20": 1
+        }
+      },
+      "press": "A",
+      "wait": 2.0,
+      "max": 20,
+      "shots": true
+    },
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Bilibin",
+        "flags": {
+          "0xa20": 1,
+          "0x106": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "departure-complete"
+    }
+  ]
+}

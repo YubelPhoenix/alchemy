@@ -227,11 +227,15 @@ static s32 BilibinCave_ShouldMeetAshJenna(void) {
 static void BilibinCave_MeetAshJenna(void) {
   if (!BilibinCave_ShouldMeetAshJenna()) return;
   Event_Start();
+  Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(264), PIXELS(424));
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_CAVE, 0);
   Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
   Event_WaitFrames(12);
+  Actor_WalkToAndWait(ACTOR_WEYARD_ASH_CAVE, 104, 424);
+  Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_CAVE, 0);
   Event_SetMessageId(MsgWeyardEarlyAsh1);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyAshIsaac);
@@ -242,7 +246,7 @@ static void BilibinCave_MeetAshJenna(void) {
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyAsh3);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_CAVE, 0, 20);
-  AshWarp_Out(ACTOR_WEYARD_ASH_CAVE);
+  Actor_WalkToAndWait(ACTOR_WEYARD_ASH_CAVE, 264, 424);
   Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(-64), PIXELS(-64));
   GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
   Event_End();

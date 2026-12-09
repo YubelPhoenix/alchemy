@@ -15,7 +15,9 @@ spr_042.tsv, so the animation scripts match.
   assets/ash_jenna/overworld_3.png  back
   assets/ash_jenna/overworld_4.png  facing right
 
-Her walk (steps 15 to 30) bobs her one row on alternate frames.
+Her walk uses six distinct poses with alternating planted and lifted boots,
+following the native Jenna walk cadence (spr_005 animation 2). The approved
+head, hair, outfit and palette remain the source of every frame.
 """
 from pathlib import Path
 import shutil
@@ -31,7 +33,12 @@ SHARED_PALETTE = ROOT / "games/tbs/src/system/memory/basic.png"
 FRAME = 32
 STEPS = 11
 FOOT_ROW = 31  # the last row her feet may touch, as in SPR_042
-WALK_BOB = {15: 1, 18: 0, 21: 1, 24: 0, 27: 1, 30: 0}
+# Native six-step order: contact, passing, swing, opposite contact,
+# opposite passing, opposite swing. Each tuple is (left dx, lift, right dx, lift).
+WALK = {30: (-1, 0, 1, 1), 15: (0, 0, 0, 2), 18: (0, 1, 0, 0),
+        21: (1, 1, -1, 0), 24: (0, 2, 0, 0), 27: (0, 0, 0, 1)}
+SIDE_WALK = {30: (-2, 0, 2, 1), 15: (-1, 0, 1, 2), 18: (1, 1, -1, 0),
+             21: (2, 1, -2, 0), 24: (1, 2, -1, 0), 27: (-1, 1, 1, 0)}
 
 palette = Image.open(SHARED_PALETTE).getpalette()[:224 * 3]
 colors = np.array(palette, dtype=np.float64).reshape(-1, 3)
@@ -67,12 +74,45 @@ def place(src, rise):
     return frame
 
 
+def walk_pose(src, direction, base):
+    """Animate boots independently; the stationary torso retains its art."""
+    if base not in WALK:
+        return place(src, 0)
+    pose = place(src, 0)
+    x = (FRAME - src.width) // 2
+    y = FOOT_ROW + 1 - src.height
+    if direction == 1:
+        # Profile art has overlapping boots. Split them in depth, shade the
+        # far boot, and alternate which foot leads without moving the head.
+        cut = y + 23
+        boot = pose.crop((x + 8, cut, x + 15, FRAME))
+        pose.paste((0, 0, 0, 0), (0, cut, FRAME, FRAME))
+        dx1, up1, dx2, up2 = SIDE_WALK[base]
+        far = boot.copy()
+        far_data = np.array(far)
+        far_data[..., :3] = (far_data[..., :3].astype(float) * .78).astype(np.uint8)
+        far = Image.fromarray(far_data, "RGBA")
+        pose.alpha_composite(far, (x + 8 + dx1, cut - up1))
+        pose.alpha_composite(boot, (x + 8 + dx2, cut - up2))
+    else:
+        # The front/back originals already have separate left and right
+        # boot art. Keep the hem fixed; shorten one leg while the other plants.
+        cut = y + (24 if direction == 0 else 23)
+        mid = FRAME // 2
+        left = pose.crop((x + 6, cut, mid, FRAME))
+        right = pose.crop((mid, cut, x + 14, FRAME))
+        pose.paste((0, 0, 0, 0), (0, cut, FRAME, FRAME))
+        dx1, up1, dx2, up2 = WALK[base]
+        pose.alpha_composite(left, (x + 6 + dx1, cut - up1))
+        pose.alpha_composite(right, (mid + dx2, cut - up2))
+    return pose
+
+
 sheet = Image.new("RGBA", (FRAME, FRAME * STEPS * 3), (0, 0, 0, 0))
 for step in range(STEPS):
     base = step * 3
-    rise = WALK_BOB.get(base, 0)
     for offset, src in enumerate((FRONT, SIDE, BACK)):
-        sheet.alpha_composite(place(src, rise), (0, (base + offset) * FRAME))
+        sheet.alpha_composite(walk_pose(src, offset, base), (0, (base + offset) * FRAME))
 
 data = np.asarray(sheet)
 visible = data[..., 3] >= 128

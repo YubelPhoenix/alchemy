@@ -315,11 +315,13 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY) || GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) return;
   Event_Start();
   if (arriving) {
-    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(224), PIXELS(448));
+    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(224), PIXELS(344));
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_EARLY, 0);
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
     Event_WaitFrames(12);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 448);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_EARLY, 0);
   }
   Actor_FaceActor(ACTOR_WEYARD_ASH_EARLY, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardEarlyAsh1);
@@ -332,7 +334,15 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyAsh3);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
-  AshWarp_Out(ACTOR_WEYARD_ASH_EARLY);
+  if (arriving) {
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 344);
+  } else {
+    /* The alternate talk route starts in the village square. */
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 280, 344);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 344);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 448);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 240, 488);
+  }
   Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(-64), PIXELS(-64));
   GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
   Event_End();
