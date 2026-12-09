@@ -6,6 +6,30 @@
 #define ASHFALL_DAY_NIGHT 0
 #endif
 
+/* Exposed dungeon pilot, shared by field and normal battle lighting.
+ * SceneId_* are linker symbols; expand only after their declarations.
+ * Enclosed caves, lighthouse story arenas and the Observatory hall are excluded.
+ * Weather/Reveal/scripted palette targets retain ownership in the field. */
+#define ASHFALL_OUTDOOR_DUNGEON(scene) (\
+    (scene) == (s16)(s32)&SceneId_KolimaForestEntrance || \
+    (scene) == (s16)(s32)&SceneId_KolimaForestGlade || \
+    (scene) == (s16)(s32)&SceneId_KolimaForestCliff || \
+    (scene) == (s16)(s32)&SceneId_KolimaForestFloodgate || \
+    (scene) == (s16)(s32)&SceneId_KolimaForestTree || \
+    (scene) == (s16)(s32)&SceneId_MogallForestSign || \
+    (scene) == (s16)(s32)&SceneId_MogallForestQuartz || \
+    (scene) == (s16)(s32)&SceneId_MogallForestKillerApe || \
+    (scene) == (s16)(s32)&SceneId_MogallForestSidePaths || \
+    (scene) == (s16)(s32)&SceneId_LamakanDesertEast || \
+    (scene) == (s16)(s32)&SceneId_LamakanDesertSmog || \
+    (scene) == (s16)(s32)&SceneId_LamakanDesertManticore || \
+    (scene) == (s16)(s32)&SceneId_SuhallaDesertNorth || \
+    (scene) == (s16)(s32)&SceneId_SuhallaDesertSouth || \
+    (scene) == (s16)(s32)&SceneId_SuhallaGateCheckpoint || \
+    (scene) == (s16)(s32)&SceneId_SuhallaGateDew || \
+    (scene) == (s16)(s32)&SceneId_AlpineCrossing || \
+    (scene) == (s16)(s32)&SceneId_ObservatorySummit)
+
 /* 30 minutes at the engine's nominal 60 ticks/second. No wall clock. The
  * original unused save word at 0x08 holds a tagged counter, not a new field.
  * Unknown/old saves start in daylight rather than interpreting garbage. */
@@ -69,4 +93,16 @@ static __inline__ unsigned AshfallTown_Color(unsigned day, unsigned amount,
   }
   return AshfallClock_PaletteColor(day, night, amount);
 }
+/* Moonlit outdoor ruins and terrain: desaturate the daylight hue instead of
+ * simply reducing its brightness. Luminance contributes a blue component
+ * even to sand and yellow rock. Keep the brightest paths readable. */
+static __inline__ unsigned AshfallOutdoor_Color(unsigned day, unsigned amount) {
+  unsigned r = day & 31, g = (day >> 5) & 31, b = (day >> 10) & 31;
+  unsigned lum = (2*r + 4*g + b + 3) / 7;
+  unsigned nr = (3*r + 3*lum + 8) >> 4;
+  unsigned ng = (4*g + 4*lum + 8) >> 4;
+  unsigned nb = (6*b + 8*lum + 8) >> 4;
+  return AshfallClock_PaletteColor(day, nr | (ng << 5) | (nb << 10), amount);
+}
+
 #endif

@@ -53,3 +53,6 @@ lifecycle still require implementation and native mGBA testing. More visual refi
 boundary, repeated trees and uniform monochrome appearance are not release
 quality. A future pass should break the cliff into irregular elevations and
 add a natural waterfall/stream approach while preserving its collision.
+
+## Waterfall revision (Pass459)
+Fuchin Temple's TBS `map_060` is the new native waterfall donor. The crop crosses the terrace and feeds the moonlit pond through a revised north lip. Repacked native animation script and sheet D keep the water frames separate from BG2, which remains dedicated to the original moon reflection. The donor uses an eight-shade blue ramp to fit graphics without lossy palette merges. All provisional doors, stairs, actors and four viewpoints retain source collision reachability (399 cells). The map remains a permanently dark, unregistered candidate. The water source and rock seams need further polish; no village entrance, quest, native animation playback or new music is claimed.

@@ -395,15 +395,16 @@ void PaletteFade_Release(void) {
 }
 
 #if ASHFALL_DAY_NIGHT
-/* Initial pilot: only reviewed, registered exterior maps with static
- * palette and blend scripts. Interiors, dungeons and vanilla set pieces
- * deliberately fall through. The moonlit village is not registered yet. */
+/* Experimental exterior policy: four towns and exposed dungeon maps.
+ * Enclosed chambers and protected story arenas retain their own lighting.
+ * The permanently dark moonlit village is not registered yet. */
 static unsigned AshfallTown_Policy(void) {
   /* SceneId symbols are linker absolute values, not C case constants. */
   if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Blackmere) return 2;
   if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Mournhollow ||
       (s16)gSaveBlock.sceneId == (s32)&SceneId_Veilrest ||
       (s16)gSaveBlock.sceneId == (s32)&SceneId_ForsakenParish) return 1;
+  if (ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.sceneId)) return 3;
   return 0;
 }
 
@@ -412,6 +413,7 @@ static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
                                          unsigned policy) {
   /* Blackmere's slot 95 is the seven existing lamp cores, confirmed
    * by a visible-pixel audit. No other map gets this slot by default. */
+  if (policy == 3) return AshfallOutdoor_Color(work->palette[i], level);
   return AshfallTown_Color(work->palette[i], level, policy == 2 && i == 95);
 }
 

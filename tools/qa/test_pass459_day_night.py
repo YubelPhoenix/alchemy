@@ -92,15 +92,16 @@ class DayNight(unittest.TestCase):
               '#define NULL ((void*)0)', '#define BATTLE_TYPE_NORMAL 0',
               '#include "ashfall_day_night.h"', '#include "night_backdrop_palettes.inc"',
               'static char SceneId_WorldMap; static char otherScene;',
+              *['static char SceneId_'+n+';' for n in re.findall(r'&SceneId_(\w+)',HEADER.read_text())],
               'static struct {s16 returnScene; unsigned battleType,ashfallDayClock;} gSaveBlock;']
         code+=['static char ResourceId_'+name+';' for name in names]
         code+=[fn,'static char *resources[] = {'+', '.join('&ResourceId_'+name for name in names)+'};',
-               'void apply(int id,int world,int type,unsigned clock,u16 *p) {gSaveBlock.returnScene=(s16)(s32)(world?&SceneId_WorldMap:&otherScene); gSaveBlock.battleType=type;gSaveBlock.ashfallDayClock=clock;AshfallBattle_ApplyNightPalette((s32)resources[id],p);}']
+               'void apply(int id,int world,int type,unsigned clock,u16 *p) {gSaveBlock.returnScene=(s16)(s32)(world==1?&SceneId_WorldMap:world==2?&SceneId_ObservatorySummit:&otherScene); gSaveBlock.battleType=type;gSaveBlock.ashfallDayClock=clock;AshfallBattle_ApplyNightPalette((s32)resources[id],p);}']
         (p/'selector.c').write_text('\n'.join(code))
         subprocess.run(['cc','-shared','-fPIC','-O2','-Wno-pointer-to-int-cast','-I',str(HEADER.parent),'-I',str(BATTLE.parent),str(p/'selector.c'),'-o',str(p/'selector.so')],check=True)
         lib=ctypes.CDLL(str(p/'selector.so'));lib.apply.argtypes=[ctypes.c_int]*3+[ctypes.c_uint,ctypes.POINTER(ctypes.c_ushort)]
         for i in range(len(names)):
-            for world,kind,phase in [(1,0,63000),(1,0,9000),(0,0,63000),(1,3,63000)]:
+            for world,kind,phase in [(1,0,63000),(1,0,9000),(0,0,63000),(1,3,63000),(2,0,63000),(2,0,9000),(2,3,63000)]:
                 values=[0x7fff]*128;arr=(ctypes.c_ushort*128)(*values)
                 lib.apply(i,world,kind,TAG|phase,arr)
                 want=art.palette_for(table_names[i]) if i<5 and world and not kind and phase==63000 else values

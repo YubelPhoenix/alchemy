@@ -278,14 +278,15 @@ void BattleBackground_Free(void) {
 #include "scene_ids.h"
 #include "night_backdrop_palettes.inc"
 
-/* World-map random encounters only. Keep the daytime bitmap and select a
+/* World-map and exposed-dungeon normal encounters. Keep the daytime bitmap and select a
  * separately authored night palette by environment. No summon backgrounds,
  * scripted boss arenas, indoor maps or link/debug battles are changed. */
 static void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
   const u16 *night = NULL;
   unsigned amount, i;
-  if (gSaveBlock.returnScene != (s16)(s32)&SceneId_WorldMap ||
-      gSaveBlock.battleType != BATTLE_TYPE_NORMAL) return;
+  if (gSaveBlock.battleType != BATTLE_TYPE_NORMAL ||
+      (gSaveBlock.returnScene != (s16)(s32)&SceneId_WorldMap &&
+       !ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.returnScene))) return;
   amount = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
   if (!amount) return;
   if ((u16)resourceId == (u16)(s32)&ResourceId_GrasslandBackdrop)

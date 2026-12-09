@@ -23,6 +23,14 @@ class Village(unittest.TestCase):
             for x,words in enumerate(row):
                 if not(px<=x<px+pw and py<=y<py+ph):self.assertFalse(any(words))
         self.assertTrue(any(any(w) for row in self.d['metatile_words'][1] for w in row))
+    def test_waterfall_import_and_collision(self):
+        self.assertIn('tbs/map_060',self.d['source_maps'])
+        self.assertEqual(self.d['waterfall'],list(v.WATERFALL))
+        self.assertGreater(self.d['report']['animation_frames_in_sheet_d'],111)
+        blocked=set(map(tuple,self.d['blocked']))
+        self.assertTrue({(x,y) for x in range(15,20) for y in range(15,20)} <= blocked)
+        self.assertFalse(blocked & v.VIEWPOINTS)
+        self.assertTrue((self.out/'tileset_anims.tsv').read_text().count('frame')>0)
     def test_native_movement(self):
         # Use the actual encoded-source grid, not the design BFS.
         _,cells,_=viewer.grid((self.out/'map.txt').read_text())

@@ -22,7 +22,12 @@ DOORS={'keeper_home':(6,13),'inn':(27,12),'western_home':(6,26),'eastern_home':(
 POND=(15,20,5,5)
 NPCS=[(10,12),(23,11),(13,19),(21,25),(17,13),(7,28),(27,19),(22,28)]
 ENTRY=(18,31)
-VIEWPOINTS={(17,25),(14,22),(20,22),(17,19)}
+VIEWPOINTS={(17,25),(14,22),(20,22),(14,19)}
+# Source Fuchin waterfall (map_060), four central water columns plus banks.
+# The cascade descends from the terrace to the northern lip of the pond.
+WATERFALL=(6,2,6,7,14,13)
+# Fit the source lip, falling water, spray and outflow to the original height.
+WATERFALL_ROWS=(13,14,15,17,6,7,8)
 
 def ground_y(y):
     return y+HEIGHT//2 if y<EDGE-HEIGHT//2+1 else y
@@ -115,6 +120,39 @@ def build(out):
             for k in range(3):
                 y=EDGE-2+k
                 blocked.discard((x,y));shapes[x,y]=(2,HEIGHT-2*k,HEIGHT-2*(k+1),0)
+    # Fuchin's actual animated waterfall: import its cliff and water crop
+    # into the village's static ground/foreground, not the reflection plane.
+    # The donor's darker RGB555 palette is local; Garoh's moon is untouched.
+    falls=mapfab.Source.get('map_060'); fpal=[]
+    for r,g,b in falls.d['palette']:
+        lum=(2*(r//8)+4*(g//8)+b//8)//7
+        # One authored 8-shade waterfall ramp, before palette packing.
+        shade=(lum*7+15)//31
+        fpal.append((shade*8,shade*16,shade*24))
+    fs=SimpleNamespace(ref='moonlight_waterfall',dir='tbs/map_060',d=dict(falls.d,palette=fpal))
+    sx,sy,fw,fh,dx,dy=WATERFALL
+    waterfall_cells={(dx+xx,dy+yy) for yy in range(fh) for xx in range(fw)}
+    for yy in range(fh):
+        for xx in range(fw):
+            x,y=dx+xx,dy+yy
+            source_y=WATERFALL_ROWS[yy]
+            source_x=sx+xx+(1 if yy<4 else 0)
+            ground=tuple(comp.translate(fs,0,tuple(falls.d['mt'][falls.cell(0,source_x,source_y)[0]&4095])))
+            upper=blank
+            for li in (2,1):
+                row=tuple(comp.translate(fs,li,tuple(falls.d['mt'][falls.cell(li,source_x,source_y)[0]&4095])))
+                upper=tuple(a or b for a,b in zip(row,upper))
+            cells[0][y][x]=ground;cells[2][y][x]=upper
+    # Open a narrow channel in the northern rock lip of the Garoh pond.
+    # The reflected moon remains on its independent BG2 layer, untouched.
+    for x in range(16,19):
+        source_x=x-8
+        for li in (0,2):
+            donor_li=0 if li==0 else 1
+            row=tuple(comp.translate(fs,donor_li,tuple(falls.d['mt'][falls.cell(donor_li,source_x,8)[0]&4095])))
+            cells[li][20][x]=row
+    # All cascade art is off-limits; the western bank still permits viewing.
+    blocked.update((x,y) for x in range(15,20) for y in range(15,20))
     # Reserve the complete physical ground below the face. The two stairs
     # are the only crossings, and the side walls remain solid.
     # Whole boulder crops instead of disconnected donor cliff fragments.
@@ -151,7 +189,7 @@ def build(out):
                     combined=tuple(a or b for a,b in zip(translated,combined))
                 if any(combined):grouped[(dx+xx,dy+yy)]=combined
         # Trees may not cover the retaining face or stairs, even visually.
-        if any(EDGE-HEIGHT//2+1<=y<=EDGE for x,y in grouped):continue
+        if any(EDGE-HEIGHT//2+1<=y<=EDGE for x,y in grouped) or set(grouped)&waterfall_cells:continue
         footprint={(x,ground_y(y)) for x,y in grouped}
         if not grouped or footprint&targets or any((x,y) in blocked and 0<x<W-1 and HEIGHT//2<=y<H-1 for x,y in footprint):continue
         for (x,y),row in grouped.items():cells[2][y][x]=row;blocked.add((x,ground_y(y)))
@@ -164,7 +202,7 @@ def build(out):
         sx,sy,w,h=rocks[i%len(rocks)]
         if dx+w>W or dy+h>H:continue
         footprint={(dx+xx,ground_y(dy+yy)) for yy in range(h) for xx in range(w)}
-        if footprint & (targets|blocked) or any((dx+xx,dy+yy) in path_cells or EDGE-HEIGHT//2+1<=dy+yy<=EDGE for yy in range(h) for xx in range(w)):continue
+        if footprint & (targets|blocked) or any((dx+xx,dy+yy) in waterfall_cells or (dx+xx,dy+yy) in path_cells or EDGE-HEIGHT//2+1<=dy+yy<=EDGE for yy in range(h) for xx in range(w)):continue
         for yy in range(h):
             for xx in range(w):
                 # The rock prefab uses the donor's full ground picture.
@@ -188,7 +226,7 @@ def build(out):
     assert set(DOORS.values())|VIEWPOINTS <= seen
     assert all(any((x+dx,y+dy) in seen for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))) for x,y in NPCS)
     comp.finalize(); out.mkdir(parents=True,exist_ok=True);comp.write(out)
-    data=dict(size=[W,H],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093'],layers=['BG3','BG2','BG1'],priority=[2,3,1],
+    data=dict(size=[W,H],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_060'],waterfall=list(WATERFALL),layers=['BG3','BG2','BG1'],priority=[2,3,1],
         metatile_words=[[[[comp.final_word(e) for e in cell] for cell in row] for row in layer] for layer in cells],
         blocked=sorted(blocked),height=HEIGHT,terrace_edge=EDGE,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=False)
     write_native_tables(data,out)
