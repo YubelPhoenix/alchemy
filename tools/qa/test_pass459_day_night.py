@@ -13,6 +13,7 @@ sys.path.insert(0,str(FORGE))
 import night_backdrops as art
 HEADER=ROOT/'games/tbs/include/ashfall_day_night.h'
 BATTLE=ROOT/'games/tbs/src/battle/battle/background.c'
+LIGHTING=ROOT/'games/tbs/src/game/ashfall_lighting.c'
 FIELD=ROOT/'games/tbs/src/overworld/overworld/scene_manager.c'
 TAG=0xad4c0000
 
@@ -26,10 +27,11 @@ class DayNight(unittest.TestCase):
           'unsigned phase(unsigned a){return AshfallClock_Phase(a);}\n'
           'unsigned advance(unsigned a){return AshfallClock_Advance(a);}\n'
           'unsigned darkness(unsigned a){return AshfallClock_Darkness(a);}\n'
-          'unsigned color(unsigned a,unsigned b,unsigned n){return AshfallClock_PaletteColor(a,b,n);}\n')
+          'unsigned color(unsigned a,unsigned b,unsigned n){return AshfallClock_PaletteColor(a,b,n);}\n'
+          'unsigned sunset(unsigned a,unsigned b,unsigned c,unsigned n){return AshfallClock_SunsetColor(a,b,c,n);}\n')
         subprocess.run(['cc','-std=c89','-Wall','-Werror','-shared','-fPIC','-O2','-I',str(HEADER.parent),str(p/'check.c'),'-o',str(p/'check.so')],check=True)
         cls.lib=ctypes.CDLL(str(p/'check.so'))
-        for name,n in [('phase',1),('advance',1),('darkness',1),('color',3)]:
+        for name,n in [('phase',1),('advance',1),('darkness',1),('color',3),('sunset',4)]:
             f=getattr(cls.lib,name); f.argtypes=[ctypes.c_uint]*n; f.restype=ctypes.c_uint
     @classmethod
     def tearDownClass(cls): cls.tmp.cleanup()
@@ -59,6 +61,22 @@ class DayNight(unittest.TestCase):
         for c in range(0x8000):
             self.assertEqual(self.lib.color(c,0,0),c)
             self.assertEqual(self.lib.color(0,c,6),c)
+    def test_sunset_path_exact_endpoints(self):
+        day,sunset,night=0x7fff,0x293f,0x4408
+        for i in range(7):
+            expected=self.lib.color(day,sunset,i*2) if i<=3 else self.lib.color(sunset,night,(i-3)*2)
+            self.assertEqual(self.lib.sunset(day,sunset,night,i),expected)
+        self.assertEqual(self.lib.sunset(day,sunset,night,3),sunset)
+    def test_sunset_art_palette_and_geometry(self):
+        for name in art.BIOMES:
+            with Image.open(art.ART/(name+'.png')) as im:
+                dusk=art.sunset_image(name)
+                self.assertEqual(dusk.tobytes(),im.tobytes())
+                self.assertEqual(dusk.size,im.size)
+                p=art.sunset_palette_for(name)
+                self.assertEqual(len(p),128)
+                self.assertTrue(all(0<=c<32768 for c in p))
+                self.assertNotEqual(p,art.palette_for(name))
     def test_generated_palettes_reproducible(self):
         self.assertEqual(art.TABLE.read_text(),art.table_text())
     def test_native_dimensions_palette_indices_and_geometry(self):
@@ -71,25 +89,28 @@ class DayNight(unittest.TestCase):
                 self.assertNotEqual(night.getpalette(),im.getpalette())
     def test_experimental_guard_and_pause_scope(self):
         self.assertIn('#define ASHFALL_DAY_NIGHT 0',HEADER.read_text())
-        s=FIELD.read_text();i=s.index('gSaveBlock.ashfallDayClock =');block=s[s.rfind('#if ASHFALL_DAY_NIGHT',0,i):s.index('#endif',i)]
-        for term in ('Field_CountRequests() == 0','!work->busy','!work->revealActive','FLAG_MENU_OPEN','!gScreenFadeFrames','!gScreenFadeTargetLevel','ACTOR_SYSTEM_WORLD_MAP','BLDCNT_TGT1_BG1','BLDCNT_TGT1_BG2','BLDCNT_TGT1_BG3'):
+        s=FIELD.read_text();i=s.index('AshfallLighting_Tick(');block=s[s.rfind('#if ASHFALL_DAY_NIGHT',0,i):s.index('#endif',i)]
+        for term in ('Field_CountRequests() == 0','!work->busy','!work->revealActive','FLAG_MENU_OPEN','!gScreenFadeFrames','!gScreenFadeTargetLevel','ACTOR_SYSTEM_WORLD_MAP'):
             self.assertIn(term,block)
-        self.assertNotIn('BLDCNT_TGT1_OBJ',block);self.assertNotIn('BLDCNT_TGT1_BG0',block)
-        self.assertEqual(s.count('AshfallClock_Advance('),1)
+        tick=LIGHTING.read_text().split('void AshfallLighting_Tick(')[1].split('/* World-map')[0]
+        for term in ('BLDCNT_TGT1_BG1','BLDCNT_TGT1_BG2','BLDCNT_TGT1_BG3'):
+            self.assertIn(term,tick)
+        self.assertNotIn('BLDCNT_TGT1_OBJ',tick);self.assertNotIn('BLDCNT_TGT1_BG0',tick)
+        self.assertEqual(LIGHTING.read_text().count('AshfallClock_Advance('),1)
     def test_battle_allowlist(self):
-        s=BATTLE.read_text();block=s[s.index('static void AshfallBattle_ApplyNightPalette'):s.index('/// The bit decoder')]
+        s=LIGHTING.read_text();block=s[s.index('void AshfallBattle_ApplyNightPalette'):s.rindex('#endif')]
         self.assertIn('SceneId_WorldMap',block);self.assertIn('BATTLE_TYPE_NORMAL',block)
-        self.assertEqual(set(re.findall(r'&ResourceId_(\w+Backdrop)',block)),{'GrasslandBackdrop','ForestBackdrop','DesertBackdrop','BeachBackdrop','SnowfieldBackdrop'})
+        self.assertEqual(set(re.findall(r'&ResourceId_(\w+Backdrop)',block)),{''.join(v.capitalize() for v in n.split('_'))+'Backdrop' for n in art.BIOMES})
         self.assertIn('if (!amount) return;',block)
         self.assertIn('if (!night) return;',block)
     def test_compiled_battle_selector(self):
         p=Path(self.tmp.name)
-        names=['GrasslandBackdrop','ForestBackdrop','DesertBackdrop','BeachBackdrop','SnowfieldBackdrop','HeartBackdrop','VioletSkyBackdrop']
-        table_names=['grassland','forest','desert','beach','snowfield']
-        src=BATTLE.read_text()
-        fn=src[src.index('static void AshfallBattle_ApplyNightPalette'):src.index('\n#endif\n\n/// The bit decoder')]
+        table_names=list(art.BIOMES)
+        names=[''.join(v.capitalize() for v in n.split('_'))+'Backdrop' for n in table_names]+['HeartBackdrop','MysteryBackdrop','AjaBackdrop','ValeStormBackdrop','VioletSkyBackdrop']
+        src=LIGHTING.read_text()
+        fn=src[src.index('void AshfallBattle_ApplyNightPalette'):src.rindex('#endif')]
         code=['typedef unsigned short u16; typedef short s16; typedef int s32;',
-              '#define NULL ((void*)0)', '#define BATTLE_TYPE_NORMAL 0',
+              '#define NULL ((void*)0)', '#define BATTLE_TYPE_NORMAL 0', '#define BATTLE_TYPE_SCRIPTED 3', '#define BATTLE_TYPE_NO_ESCAPE 2',
               '#include "ashfall_day_night.h"', '#include "night_backdrop_palettes.inc"',
               'static char SceneId_WorldMap; static char otherScene;',
               *['static char SceneId_'+n+';' for n in re.findall(r'&SceneId_(\w+)',HEADER.read_text())],
@@ -101,11 +122,15 @@ class DayNight(unittest.TestCase):
         subprocess.run(['cc','-shared','-fPIC','-O2','-Wno-pointer-to-int-cast','-I',str(HEADER.parent),'-I',str(BATTLE.parent),str(p/'selector.c'),'-o',str(p/'selector.so')],check=True)
         lib=ctypes.CDLL(str(p/'selector.so'));lib.apply.argtypes=[ctypes.c_int]*3+[ctypes.c_uint,ctypes.POINTER(ctypes.c_ushort)]
         for i in range(len(names)):
-            for world,kind,phase in [(1,0,63000),(1,0,9000),(0,0,63000),(1,3,63000),(2,0,63000),(2,0,9000),(2,3,63000)]:
+            for world,kind,phase in [(1,0,63000),(1,0,9000),(0,0,63000),(1,3,63000),(2,0,63000),(2,0,9000),(2,3,63000),(1,0,58500),(2,0,58500),(0,0,58500),(2,3,58500),(2,2,63000),(2,4,63000),(2,5,63000)]:
                 values=[0x7fff]*128;arr=(ctypes.c_ushort*128)(*values)
                 lib.apply(i,world,kind,TAG|phase,arr)
-                want=art.palette_for(table_names[i]) if i<5 and world and not kind and phase==63000 else values
+                want=art.palette_for(table_names[i]) if i<len(table_names) and world and kind in (0,2,3) and phase==63000 else values
+                if i<len(table_names) and world and kind in (0,2,3) and phase==58500: want=art.sunset_palette_for(table_names[i])
                 self.assertEqual(list(arr),want,(i,world,kind,phase))
+    def test_all_backgrounds_accounted_for(self):
+        self.assertEqual(set(art.BIOMES)|set(art.PROTECTED),{p.stem for p in art.ART.glob("*.png")})
+        self.assertFalse(set(art.BIOMES)&set(art.PROTECTED))
     def test_save_abi(self):
         s=(HEADER.parent/'save_block.h').read_text()
         self.assertIn('offsetof(struct SaveBlock, ashfallDayClock) == 8',s)

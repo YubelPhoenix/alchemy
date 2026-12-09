@@ -3430,3 +3430,7 @@
 
 /* GPT: thanks from the Lalivero shore-watch families. */
 #define FLAG_WEYARD_SARAH_SHORE_REWARD 0xcee
+
+/* GPT: Observatory guardian request and earned victory. */
+#define FLAG_OBSERVATORY_GUARD_PENDING 0xcef
+#define FLAG_OBSERVATORY_GUARD_WON 0xcf0

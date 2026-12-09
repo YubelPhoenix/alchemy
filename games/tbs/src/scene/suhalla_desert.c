@@ -1080,6 +1080,7 @@ s32 Scene_Initialize(void) {
 
   if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall ||
       gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) {
+    Observatory_Initialize();
     Sound_PlaySong(MUS_DUNGEON);
     return 0;
   }

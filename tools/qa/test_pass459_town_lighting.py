@@ -9,16 +9,18 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/map_factory'))
 import mapfab
-COLOR=ROOT/'games/tbs/src/overworld/overworld/color.c'
+COLOR=ROOT/'games/tbs/src/game/ashfall_lighting.c'
 HEADER=ROOT/'games/tbs/include'
-TOWNS=('Blackmere','Mournhollow','Veilrest','ForsakenParish')
-OUTDOORS=tuple(re.findall(r'&SceneId_(\w+)',(HEADER/'ashfall_day_night.h').read_text()))
+PREVIEW_TOWNS=('Blackmere','Mournhollow','Veilrest','ForsakenParish')
+POLICY=(HEADER/'ashfall_day_night.h').read_text()
+TOWNS=('Blackmere',)+tuple(n for n in re.findall(r'&SceneId_(\w+)',POLICY.split('#define ASHFALL_OUTDOOR_TOWN')[1]) if n!='Blackmere')
+OUTDOORS=tuple(re.findall(r'&SceneId_(\w+)',POLICY.split('#define ASHFALL_OUTDOOR_TOWN')[0]))
 PROTECTED=('ObservatoryHall','LamakanDesertCave','SuhallaDesertCaves','MercuryLighthouseAerie','VenusLighthouseAerie')
 SCENES=TOWNS+OUTDOORS+PROTECTED
 MAPS=('map_editor_blackmere','map_editor_mournhollow','map_editor_veilrestexterior','map_editor_parishexterior')
 
 def compile_policy(path):
-    p=Path(path); source=COLOR.read_text(); start=source.index('static unsigned AshfallTown_Policy'); end=source.index('\n#endif',start)
+    p=Path(path); source=COLOR.read_text(); start=source.index('static unsigned AshfallTown_Policy'); end=source.index('\nvoid AshfallTown_ApplyAmbient',start)
     code='''#include "ashfall_day_night.h"
 typedef unsigned short u16; typedef short s16; typedef int s32;
 #define COLOR_HALF 224
@@ -58,7 +60,7 @@ unsigned original(unsigned i){return work.palette[i];}
 def preview(lib,path):
     from PIL import Image,ImageDraw,ImageFont
     rows=[]
-    for name,folder in zip(TOWNS,MAPS):
+    for name,folder in zip(PREVIEW_TOWNS,MAPS):
         s=mapfab.Source.get(folder);imgs=[]
         for level in (0,3,6):
             d=dict(s.d); pal=[]
@@ -72,7 +74,7 @@ def preview(lib,path):
     width=max(i.width for _,ims in rows for i in ims);height=sum(ims[0].height+36 for _,ims in rows)+44
     canvas=Image.new('RGB',(3*width+32,height),(23,27,34));draw=ImageDraw.Draw(canvas)
     font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',18)
-    for i,label in enumerate(('DAY','TWILIGHT','NIGHT')): draw.text((8+i*(width+8),12),label,font=font,fill='white')
+    for i,label in enumerate(('DAY','SUNSET','NIGHT')): draw.text((8+i*(width+8),12),label,font=font,fill='white')
     y=44
     for name,ims in rows:
         draw.text((8,y),name,font=font,fill='white');y+=27
@@ -102,7 +104,7 @@ def preview_outdoors(lib,path):
     out=Image.new('RGB',(3*w+32,height),(24,27,34)); draw=ImageDraw.Draw(out)
     font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',20)
     small=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',16)
-    for i,label in enumerate(('DAY','TWILIGHT','NIGHT')): draw.text((10+i*(w+8),12),label,font=font,fill='white')
+    for i,label in enumerate(('DAY','SUNSET','NIGHT')): draw.text((10+i*(w+8),12),label,font=font,fill='white')
     y=50
     for name,ims in rows:
         draw.text((10,y),name,font=small,fill='white'); y+=27
@@ -117,7 +119,7 @@ class TownLighting(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
     def test_exact_scene_allowlist(self):
-        self.assertEqual([self.lib.policy(i) for i in range(len(SCENES)+1)],[2,1,1,1]+[3]*len(OUTDOORS)+[0]*(len(PROTECTED)+1))
+        self.assertEqual([self.lib.policy(i) for i in range(len(SCENES)+1)],[2]+[1]*(len(TOWNS)-1)+[3]*len(OUTDOORS)+[0]*(len(PROTECTED)+1))
     def test_all_day_colors_unchanged(self):
         for c in range(32768):self.assertEqual(self.lib.color(c,0,0),c);self.assertEqual(self.lib.color(c,0,1),c)
     def test_outdoor_palette_blue_readable_and_day_exact(self):
@@ -129,6 +131,19 @@ class TownLighting(unittest.TestCase):
         self.assertGreater((night>>10)&31, night&31)
         self.assertGreater((night>>5)&31,4)
         self.assertEqual(self.lib.outdoor(0,6),0)
+    def test_sunset_amber_midpoint_and_refresh(self):
+        sand=29|(25<<5)|(12<<10)
+        dusk=self.lib.outdoor(sand,3)
+        self.assertGreater(dusk&31,(dusk>>5)&31)
+        self.assertGreater((dusk>>5)&31,(dusk>>10)&31)
+        for scene in range(len(TOWNS)+len(OUTDOORS)):
+            self.assertEqual(self.lib.refresh(scene,0,0,0,58500),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,3,63000),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,6,4500),1)
+            self.assertEqual(self.lib.refresh(scene,0,0,3,9000),1)
+        for c in range(32768):
+            self.assertEqual(self.lib.outdoor(c,3),self.lib.color(c,3,0))
+            self.assertLess(self.lib.outdoor(c,3),32768)
     def test_tint_monotone_channels(self):
         for c in range(32768):
             v=self.lib.color(c,6,0)

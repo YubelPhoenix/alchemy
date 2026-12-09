@@ -28,7 +28,57 @@
     (scene) == (s16)(s32)&SceneId_SuhallaGateCheckpoint || \
     (scene) == (s16)(s32)&SceneId_SuhallaGateDew || \
     (scene) == (s16)(s32)&SceneId_AlpineCrossing || \
-    (scene) == (s16)(s32)&SceneId_ObservatorySummit)
+    (scene) == (s16)(s32)&SceneId_ObservatorySummit || \
+    (scene) == (s16)(s32)&SceneId_GomaCaveBridge || \
+    (scene) == (s16)(s32)&SceneId_BilibinBarricade || \
+    (scene) == (s16)(s32)&SceneId_KolimaBridge || \
+    (scene) == (s16)(s32)&SceneId_TretTreeBranch || \
+    (scene) == (s16)(s32)&SceneId_MercuryLighthouseExterior || \
+    (scene) == (s16)(s32)&SceneId_FuchinTempleGrounds || \
+    (scene) == (s16)(s32)&SceneId_ValeCaveMouth || \
+    (scene) == (s16)(s32)&SceneId_TolbiShipDeck || \
+    (scene) == (s16)(s32)&SceneId_TolbiShipMast || \
+    (scene) == (s16)(s32)&SceneId_CrossboneIsle || \
+    (scene) == (s16)(s32)&SceneId_CrossboneIslePier || \
+    (scene) == (s16)(s32)&SceneId_PirateShip || \
+    (scene) == (s16)(s32)&SceneId_LunpaFortressGates || \
+    (scene) == (s16)(s32)&SceneId_RoadToBabiLighthouse || \
+    (scene) == (s16)(s32)&SceneId_VenusLighthouseEntry || \
+    (scene) == (s16)(s32)&SceneId_ColosseumAzartMatch || \
+    (scene) == (s16)(s32)&SceneId_ColosseumSatrageMatch || \
+    (scene) == (s16)(s32)&SceneId_ColosseumNavampaMatch)
+
+#define ASHFALL_OUTDOOR_TOWN(scene) (\
+    (scene) == (s16)(s32)&SceneId_Vale || \
+    (scene) == (s16)(s32)&SceneId_ValePlaza || \
+    (scene) == (s16)(s32)&SceneId_ValeKradensCottage || \
+    (scene) == (s16)(s32)&SceneId_Vault || \
+    (scene) == (s16)(s32)&SceneId_VaultRevisit || \
+    (scene) == (s16)(s32)&SceneId_Bilibin || \
+    (scene) == (s16)(s32)&SceneId_McCoyPalaceGrounds || \
+    (scene) == (s16)(s32)&SceneId_Kolima || \
+    (scene) == (s16)(s32)&SceneId_Imil || \
+    (scene) == (s16)(s32)&SceneId_Xian || \
+    (scene) == (s16)(s32)&SceneId_Altin || \
+    (scene) == (s16)(s32)&SceneId_LamaTemple || \
+    (scene) == (s16)(s32)&SceneId_Kalay || \
+    (scene) == (s16)(s32)&SceneId_HammetPalaceGrounds || \
+    (scene) == (s16)(s32)&SceneId_Lunpa || \
+    (scene) == (s16)(s32)&SceneId_KalayDocks || \
+    (scene) == (s16)(s32)&SceneId_TolbiDocks || \
+    (scene) == (s16)(s32)&SceneId_Tolbi || \
+    (scene) == (s16)(s32)&SceneId_BabiPalaceEntrance || \
+    (scene) == (s16)(s32)&SceneId_Suhalla || \
+    (scene) == (s16)(s32)&SceneId_Lalivero || \
+    (scene) == (s16)(s32)&SceneId_TolbiSpring || \
+    (scene) == (s16)(s32)&SceneId_Alderwatch || \
+    (scene) == (s16)(s32)&SceneId_NorthroadWaystation || \
+    (scene) == (s16)(s32)&SceneId_NorthroadPortVeylan || \
+    (scene) == (s16)(s32)&SceneId_Mournhollow || \
+    (scene) == (s16)(s32)&SceneId_Veilrest || \
+    (scene) == (s16)(s32)&SceneId_ForsakenParish || \
+    (scene) == (s16)(s32)&SceneId_Blackmere)
+
 
 /* 30 minutes at the engine's nominal 60 ticks/second. No wall clock. The
  * original unused save word at 0x08 holds a tagged counter, not a new field.
@@ -76,6 +126,32 @@ static __inline__ unsigned AshfallClock_PaletteColor(unsigned day,
   b = (((day >> 10)&31)*d + ((night >> 10)&31)*amount + 3) / ASHFALL_NIGHT_LEVEL;
   return r | (g << 5) | (b << 10);
 }
+/* A real sunset is a third endpoint, not half of the blue night grade.
+ * The midpoint is reached halfway through the existing 150-second dusk.
+ * The dawn transition uses the same endpoints in reverse until a distinct
+ * sunrise palette is authored. No change to the save or clock ABI. */
+#define ASHFALL_SUNSET_LEVEL (ASHFALL_NIGHT_LEVEL / 2u)
+static __inline__ unsigned AshfallClock_SunsetColor(unsigned day,
+                                                     unsigned sunset,
+                                                     unsigned night,
+                                                     unsigned amount) {
+  if (amount <= ASHFALL_SUNSET_LEVEL)
+    return AshfallClock_PaletteColor(day, sunset, amount * 2u);
+  return AshfallClock_PaletteColor(sunset, night,
+                                 (amount - ASHFALL_SUNSET_LEVEL) * 2u);
+}
+
+/* Warm residual sunlight on land, with dark shadows remaining dark. */
+static __inline__ unsigned AshfallSunset_Terrain(unsigned day) {
+  unsigned r = day & 31, g = (day >> 5) & 31, b = (day >> 10) & 31;
+  unsigned lum = (2*r + 4*g + b + 3) / 7;
+  unsigned sr = (13*r + 4*lum + 8) >> 4;
+  unsigned sg = (11*g + lum + 8) >> 4;
+  unsigned sb = (9*b + 2*lum + 8) >> 4;
+  if (sr > 31) sr = 31;
+  return sr | (sg << 5) | (sb << 10);
+}
+
 /* Garoh-inspired local lighting: cool authored RGB555 endpoint, with
  * emissive slots opted in by the map author (never guessed from brightness).
  * Unlike the world-map BLDY this leaves local layer blending available. */
@@ -91,7 +167,8 @@ static __inline__ unsigned AshfallTown_Color(unsigned day, unsigned amount,
     b = (b * 12 + 8) >> 4;
     night = r | (g << 5) | (b << 10);
   }
-  return AshfallClock_PaletteColor(day, night, amount);
+  return AshfallClock_SunsetColor(day, emissive ? (30u | (21u << 5) | (9u << 10)) :
+                                 AshfallSunset_Terrain(day), night, amount);
 }
 /* Moonlit outdoor ruins and terrain: desaturate the daylight hue instead of
  * simply reducing its brightness. Luminance contributes a blue component
@@ -102,7 +179,16 @@ static __inline__ unsigned AshfallOutdoor_Color(unsigned day, unsigned amount) {
   unsigned nr = (3*r + 3*lum + 8) >> 4;
   unsigned ng = (4*g + 4*lum + 8) >> 4;
   unsigned nb = (6*b + 8*lum + 8) >> 4;
-  return AshfallClock_PaletteColor(day, nr | (ng << 5) | (nb << 10), amount);
+  return AshfallClock_SunsetColor(day, AshfallSunset_Terrain(day),
+                                 nr | (ng << 5) | (nb << 10), amount);
 }
+
+#if ASHFALL_DAY_NIGHT
+struct PaletteFade;
+unsigned AshfallLighting_Level(void);
+void AshfallLighting_Tick(int world, unsigned *lastLevel);
+void AshfallTown_ApplyAmbient(struct PaletteFade *work, unsigned short *dst);
+void AshfallBattle_ApplyNightPalette(int resourceId, unsigned short *palette);
+#endif
 
 #endif

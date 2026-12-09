@@ -1499,6 +1499,16 @@
    "name": "FLAG_WEYARD_SARAH_SHORE_REWARD",
    "owner": "GPT Lalivero",
    "state": "registered"
+  },
+  "0xcef": {
+   "name": "FLAG_OBSERVATORY_GUARD_PENDING",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xcf0": {
+   "name": "FLAG_OBSERVATORY_GUARD_WON",
+   "owner": "GPT Observatory",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

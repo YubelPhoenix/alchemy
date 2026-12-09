@@ -90,6 +90,7 @@ main	rom_main_03	games/tbs/src/game/summons
 main	rom_main_03	games/tbs/src/game/classes
 main	rom_main_03	games/tbs/src/game/element_table
 main	rom_main_03	games/tbs/src/game/djinn_table
+main	rom_main_03	games/tbs/src/game/ashfall_lighting
 main	rom_main_04	games/tbs/src/system/far_call/OVERWORLD
 main	rom_main_04	games/tbs/src/overworld/overworld
 main	rom_main_04	games/tbs/src/overworld/event_commands

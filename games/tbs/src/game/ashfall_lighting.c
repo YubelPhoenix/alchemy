@@ -1,0 +1,140 @@
+/* Experimental lighting lives in a separate ROM object: shared by field
+ * and battle, avoiding pressure on their fixed far-call banks. */
+#include "ashfall_day_night.h"
+#if ASHFALL_DAY_NIGHT
+#include "types.h"
+#include "save_block.h"
+#include "scene_ids.h"
+#include "resource_ids.h"
+#include "speaker.h"
+#include "io_reg.h"
+#include "../battle/battle/night_backdrop_palettes.inc"
+
+#define COLOR_HALF 224
+/* Experimental exterior policy: settlement exteriors and exposed dungeon maps.
+ * Enclosed chambers and protected story arenas retain their own lighting.
+ * The permanently dark moonlit village is not registered yet. */
+static unsigned AshfallTown_Policy(void) {
+  /* SceneId symbols are linker absolute values, not C case constants. */
+  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Blackmere) return 2;
+  if (ASHFALL_OUTDOOR_TOWN(gSaveBlock.sceneId)) return 1;
+  if (ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.sceneId)) return 3;
+  return 0;
+}
+
+static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
+                                         unsigned i, unsigned level,
+                                         unsigned policy) {
+  /* Blackmere's slot 95 is the seven existing lamp cores, confirmed
+   * by a visible-pixel audit. No other map gets this slot by default. */
+  if (policy == 3) return AshfallOutdoor_Color(work->palette[i], level);
+  return AshfallTown_Color(work->palette[i], level, policy == 2 && i == 95);
+}
+
+static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
+                                     unsigned level, unsigned policy) {
+  unsigned i, c;
+  if (!policy) return;
+  for (i = 0; i < COLOR_HALF; ++i) {
+    c = AshfallTown_PaletteEntry(work, i, level, policy);
+    dst[3*i] = c & 0x7c00;
+    dst[3*i+1] = (c & 0x3e0) << 5;
+    dst[3*i+2] = (c & 31) << 10;
+  }
+}
+
+/* A clock change may replace only a settled, previously ambient target.
+ * Explicit script tints keep ownership until the engine requests NONE again.
+ * Source palette, OBJ targets, hardware blend and animation scripts are
+ * untouched. The usual palette task queues the updated palette at VBlank. */
+static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
+  struct PaletteFade *work = gPaletteFadeWork;
+  unsigned policy = AshfallTown_Policy();
+  unsigned level = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+  unsigned i, c;
+  if (!policy || !work || *lastLevel == level || work->duration) return;
+  for (i = 1; i < COLOR_HALF; ++i) {
+    c = AshfallTown_PaletteEntry(work, i, *lastLevel, policy);
+    if (work->target[3*i] != (c & 0x7c00) ||
+        work->target[3*i+1] != ((c & 0x3e0) << 5) ||
+        work->target[3*i+2] != ((c & 31) << 10)) {
+      *lastLevel = level;
+      return;
+    }
+  }
+  AshfallTown_BuildAmbient(work, work->target, level, policy);
+  PaletteFade_StartInterpolation(16);
+  *lastLevel = level;
+}
+
+void AshfallTown_ApplyAmbient(struct PaletteFade *work, u16 *dst) {
+  AshfallTown_BuildAmbient(work, dst, AshfallClock_Darkness(gSaveBlock.ashfallDayClock),
+                           AshfallTown_Policy());
+}
+
+unsigned AshfallLighting_Level(void) {
+  return AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+}
+
+void AshfallLighting_Tick(int world, unsigned *lastLevel) {
+  gSaveBlock.ashfallDayClock = AshfallClock_Advance(gSaveBlock.ashfallDayClock);
+  if (world) {
+    /* TLA Kibombo: BG1-3 only; neither sprites nor UI. The hardware
+     * world-map pilot remains brightness-only, unlike outdoor maps. */
+    REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 |
+                 BLDCNT_EFFECT_DARKEN | BLDCNT_TGT2_ALL;
+    REG_BLDY = AshfallLighting_Level();
+  } else {
+    AshfallTown_RefreshPalette(lastLevel);
+  }
+}
+
+/* World-map and exposed-dungeon environmental encounters, including scripted duels. Keep the daytime bitmap and select a
+ * separately authored sunset and night palettes by environment. No summon backgrounds,
+ * scripted boss arenas, indoor maps or link/debug battles are changed. */
+void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
+  const u16 *night = NULL, *sunset = NULL;
+  unsigned amount, i;
+  if ((gSaveBlock.battleType != BATTLE_TYPE_NORMAL &&
+       gSaveBlock.battleType != BATTLE_TYPE_SCRIPTED &&
+       gSaveBlock.battleType != BATTLE_TYPE_NO_ESCAPE) ||
+      (gSaveBlock.returnScene != (s16)(s32)&SceneId_WorldMap &&
+       !ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.returnScene) &&
+       !ASHFALL_OUTDOOR_TOWN(gSaveBlock.returnScene))) return;
+  amount = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+  if (!amount) return;
+  if ((u16)resourceId == (u16)(s32)&ResourceId_GrasslandBackdrop)
+    { night = NightPalette_grassland; sunset = SunsetPalette_grassland; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_ForestBackdrop)
+    { night = NightPalette_forest; sunset = SunsetPalette_forest; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_DesertBackdrop)
+    { night = NightPalette_desert; sunset = SunsetPalette_desert; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_BeachBackdrop)
+    { night = NightPalette_beach; sunset = SunsetPalette_beach; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_SnowfieldBackdrop)
+    { night = NightPalette_snowfield; sunset = SunsetPalette_snowfield; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_KolimaForestBackdrop)
+    { night = NightPalette_kolima_forest; sunset = SunsetPalette_kolima_forest; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_MogallForestBackdrop)
+    { night = NightPalette_mogall_forest; sunset = SunsetPalette_mogall_forest; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_LamakanDesertBackdrop)
+    { night = NightPalette_lamakan_desert; sunset = SunsetPalette_lamakan_desert; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_SuhallaDesertBackdrop)
+    { night = NightPalette_suhalla_desert; sunset = SunsetPalette_suhalla_desert; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_SuhallaGateBackdrop)
+    { night = NightPalette_suhalla_gate; sunset = SunsetPalette_suhalla_gate; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_TretTreeBranchBackdrop)
+    { night = NightPalette_tret_tree_branch; sunset = SunsetPalette_tret_tree_branch; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_PirateShipBackdrop)
+    { night = NightPalette_pirate_ship; sunset = SunsetPalette_pirate_ship; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_ColossoBackdrop)
+    { night = NightPalette_colosso; sunset = SunsetPalette_colosso; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_BabiLighthouseBackdrop)
+    { night = NightPalette_babi_lighthouse; sunset = SunsetPalette_babi_lighthouse; }
+  else if ((u16)resourceId == (u16)(s32)&ResourceId_TolbiShipDeckBackdrop)
+    { night = NightPalette_tolbi_ship_deck; sunset = SunsetPalette_tolbi_ship_deck; }
+  if (!night) return;
+  for (i = 0; i < 128; i++)
+    palette[i] = AshfallClock_SunsetColor(palette[i], sunset[i], night[i], amount);
+}
+#endif

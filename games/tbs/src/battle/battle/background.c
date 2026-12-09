@@ -274,36 +274,7 @@ void BattleBackground_Free(void) {
 }
 
 #include "ashfall_day_night.h"
-#if ASHFALL_DAY_NIGHT
-#include "scene_ids.h"
-#include "night_backdrop_palettes.inc"
 
-/* World-map and exposed-dungeon normal encounters. Keep the daytime bitmap and select a
- * separately authored night palette by environment. No summon backgrounds,
- * scripted boss arenas, indoor maps or link/debug battles are changed. */
-static void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
-  const u16 *night = NULL;
-  unsigned amount, i;
-  if (gSaveBlock.battleType != BATTLE_TYPE_NORMAL ||
-      (gSaveBlock.returnScene != (s16)(s32)&SceneId_WorldMap &&
-       !ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.returnScene))) return;
-  amount = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
-  if (!amount) return;
-  if ((u16)resourceId == (u16)(s32)&ResourceId_GrasslandBackdrop)
-    night = NightPalette_grassland;
-  else if ((u16)resourceId == (u16)(s32)&ResourceId_ForestBackdrop)
-    night = NightPalette_forest;
-  else if ((u16)resourceId == (u16)(s32)&ResourceId_DesertBackdrop)
-    night = NightPalette_desert;
-  else if ((u16)resourceId == (u16)(s32)&ResourceId_BeachBackdrop)
-    night = NightPalette_beach;
-  else if ((u16)resourceId == (u16)(s32)&ResourceId_SnowfieldBackdrop)
-    night = NightPalette_snowfield;
-  if (!night) return;
-  for (i = 0; i < 128; i++)
-    palette[i] = AshfallClock_PaletteColor(palette[i], night[i], amount);
-}
-#endif
 
 /// The bit decoder BattleBackground_Load copies to RAM and runs.
 typedef void (*BitDecoder)(const u8 *source, void *destination);

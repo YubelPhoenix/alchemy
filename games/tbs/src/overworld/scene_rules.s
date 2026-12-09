@@ -424,7 +424,7 @@ gScene_BattleBackgroundRules:
 	backdrop ColossoBackdrop, ColosseumAzartMatch, ColosseumSatrageMatch, ColosseumNavampaMatch, BattleArena
 	backdrop AltmillerCaveBackdrop, AltmillerCaveEntrance, AltmillerCaveBabi, AltmillerCaveVialChest, AltmillerCaveSquall, AltmillerCaveCookieChest, AltmillerCaveDraught
 	backdrop AltmillerCaveBackdrop, LunpaFortressGroundFloor, LunpaFortressUpperFloor, LunpaFortressCave, LunpaFortressToadonpa
-	backdrop SuhallaDesertBackdrop, SuhallaDesertNorth, SuhallaDesertSouth
+	backdrop SuhallaDesertBackdrop, SuhallaDesertNorth, SuhallaDesertSouth, ObservatorySummit
 	backdrop CrossboneIsleCaveBackdrop, CrossboneIsleFirstFloor, CrossboneIsleSecondFloor, CrossboneIsleThirdFloor, CrossboneIsleFourthFloor, CrossboneIsleFifthFloor, CrossboneIsleSixthFloor, CrossboneIsleSeventhFloor, CrossboneIsleEighthFloor, CrossboneIsleNinthFloor
 	backdrop PirateShipBackdrop, PirateShip
 	backdrop SuhallaGateBackdrop, SuhallaGateCheckpoint, SuhallaGateDew
