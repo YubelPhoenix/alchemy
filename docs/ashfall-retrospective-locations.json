@@ -545,6 +545,30 @@
       ],
       "owner": "rift",
       "status": "review_required"
+    },
+    {
+      "row": 254,
+      "scenes": [
+        "ForbiddenSanctum"
+      ],
+      "owner": "forbidden-sanctum",
+      "status": "review_required"
+    },
+    {
+      "row": 255,
+      "scenes": [
+        "ObservatoryHall"
+      ],
+      "owner": "observatory",
+      "status": "review_required"
+    },
+    {
+      "row": 256,
+      "scenes": [
+        "ObservatorySummit"
+      ],
+      "owner": "observatory",
+      "status": "review_required"
     }
   ],
   "additional_scope": [

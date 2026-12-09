@@ -63,6 +63,15 @@ int main(void){
  valid=1;LamakanDesert_ExamineUpperTrace();assert(request==2&&dest==1&&defeat==1&&type==1&&f[FLAG_LAMAKAN_SENTINEL_PENDING]&&start==end);
  for(int p=0;p<2;p++)for(int s=0;s<2;s++)for(int keep=0;keep<2;keep++)for(int e=0;e<2;e++)for(int r=-1;r<3;r++){
  f[FLAG_LAMAKAN_SENTINEL_PENDING]=1;f[FLAG_LAMAKAN_SENTINEL_CLEARED]=0;f[FLAG_LAMAKAN_SENTINEL_PREVIEW]=p;f[FLAG_LAMAKAN_SURVEY_PREVIEW]=s;f[FLAG_KEEP_PARTY_POSITION]=keep;gSaveBlock.entrance=e?97:1;gSaveBlock.sequenceResult=r;battle_return();assert(!f[FLAG_LAMAKAN_SENTINEL_PENDING]);assert(f[FLAG_LAMAKAN_SENTINEL_CLEARED]==(p&&s&&!keep&&e&&r==1));}
- f[FLAG_LAMAKAN_SENTINEL_PREVIEW]=1;f[FLAG_LAMAKAN_SENTINEL_CLEARED]=1;LamakanDesert_ExamineUpperTrace();assert(recorded==2);return 0;}
+ f[FLAG_LAMAKAN_SENTINEL_PREVIEW]=1;f[FLAG_LAMAKAN_SENTINEL_CLEARED]=1;LamakanDesert_ExamineUpperTrace();assert(recorded==2);
+ memset(f,0,sizeof(f)); fw.encounter=0; choice=1;
+ f[FLAG_WEYARD_ASH_CAVE_DETOUR]=f[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]=f[FLAG_LAMAKAN_UPPER_TRACE_FOUND]=1;
+ LamakanDesert_ExamineUpperTrace();assert(recorded==3&&request==2&&start==end&&!f[FLAG_LAMAKAN_SENTINEL_CLEARED]);
+ choice=0;gSaveBlock.sequenceResult=99;LamakanDesert_ExamineUpperTrace();assert(request==3&&gSaveBlock.sequenceResult==0&&f[FLAG_LAMAKAN_SENTINEL_PENDING]);
+ for(int bits=0;bits<128;bits++){
+ memset(f,0,sizeof(f)); int chosen=bits&1, survey=(bits>>1)&1, found=(bits>>2)&1, keep=(bits>>3)&1, entry=(bits>>4)&1, won=(bits>>5)&1;pending=(bits>>6)&1;
+ f[FLAG_WEYARD_ASH_CAVE_DETOUR]=chosen;f[FLAG_WEYARD_LAMAKAN_SURVEY_PENDING]=survey;f[FLAG_LAMAKAN_UPPER_TRACE_FOUND]=found;f[FLAG_KEEP_PARTY_POSITION]=keep;f[FLAG_LAMAKAN_SENTINEL_PENDING]=1;
+ gSaveBlock.entrance=entry?97:1;gSaveBlock.sequenceResult=won?1:-1;battle_return();assert(!f[FLAG_LAMAKAN_SENTINEL_PENDING]);assert(f[FLAG_LAMAKAN_SENTINEL_CLEARED]==(chosen&&survey&&found&&!keep&&entry&&won&&pending));}
+ return 0;}
 ''')
 if __name__=='__main__':unittest.main()

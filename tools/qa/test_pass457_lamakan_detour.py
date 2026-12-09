@@ -44,7 +44,7 @@ for(int bits=0;bits<128;bits++){
 ''')
 
 def test_disproof_and_registration():
-    body=section('lamakan_desert.c','static void LamakanDesert_RecordUpperTrace(void) {','/* A revealed floor clue')
+    body=section('lamakan_desert.c','static void LamakanDesert_RecordUpperTrace(void) {','/* Both the approach')
     assert body.index('GameFlag_Set(FLAG_LAMAKAN_UPPER_TRACE_RECORDED)')<body.index('MsgWeyardAshCaveDisproof')
     assert 'if (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR))' in body
     f=(ROOT/'games/tbs/include/flags.h').read_text();assert len(re.findall(r'^#define FLAG_\w+ 0xb80\b',f,re.M))==1

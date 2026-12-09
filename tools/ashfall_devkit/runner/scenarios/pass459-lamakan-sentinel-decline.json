@@ -1,0 +1,81 @@
+{
+  "name": "Lamakan optional Dune Sentinel \u2014 decline",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LamakanDesertCave",
+    "entrance": 4,
+    "xz": [
+      136,
+      232
+    ],
+    "flags": [
+      "0xa07",
+      "0x90a",
+      "0xa04",
+      "0xa98",
+      "0xa99",
+      "0xa9a",
+      "0xb80",
+      "0xacb",
+      "0x950",
+      "0x962",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xacc",
+      "0xaca",
+      "0xacd",
+      "0xace",
+      "0xacf",
+      "0xaa7",
+      "0xaa8"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xacb": 1,
+          "0xacc": 0,
+          "0xacf": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 1.2
+    },
+    {
+      "shot": "sentinel-offer"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 35,
+      "wait": 0.8,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LamakanDesertCave",
+        "flags": {
+          "0xacc": 1,
+          "0xace": 0,
+          "0xacf": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "trace-without-battle"
+    }
+  ]
+}

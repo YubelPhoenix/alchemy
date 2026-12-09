@@ -2294,6 +2294,13 @@
       "original": "Babi's soldiers are\\nwatching Colosso now.\\nThey are fighters too.{page_break}They cheer with the rest,\\nbut their eyes keep\\nturning toward the exits.{end_wait}",
       "revised": "Babi's soldiers watch\\nColosso like everyone else.{page_break}But they are counting\\nprovisions for the march\\neven as the crowd cheers.{end_wait}",
       "reason": "Preserve soldiers watching Colosso while grounding their later provisioning crisis."
+    },
+    {
+      "id": "06717",
+      "context": "MsgXianInteriorsNoneCanPassThroughLamakanThis",
+      "original": "No one can cross\\nLamakan now. I worry\\nwho is still out there.{end_wait}",
+      "revised": "The road is closed.\\nEvery missing traveler\\nleaves a family waiting.{end_wait}",
+      "reason": "Xian witness grounds the real human cost of the Lamakan closure without implying knowledge of Ash Jenna."
     }
   ],
   "additions": [

@@ -12,7 +12,7 @@ class UpperTrace(unittest.TestCase):
 typedef intptr_t s32;
 #define PIXELS(x) ((x)*65536)
 static char SceneId_LamakanDesertCave;
-enum{ACTOR_PARTY_LEADER,MsgWeyardLamakanUpperTraceRead,MsgWeyardLamakanUpperTraceInspect,MsgWeyardLamakanUpperTraceHint};
+enum{ACTOR_PARTY_LEADER,MsgWeyardLamakanUpperTraceRead,MsgWeyardLamakanUpperTraceInspect,MsgWeyardLamakanUpperTraceHint,MsgWeyardAshCaveDisproof};
 '''+ 'enum{'+','.join(fs)+',FLAG_COUNT};\n'+'''
 static int f[FLAG_COUNT],s,e,updates,walk,exitreq,msg,exists;
 static struct{ s32 sceneId;}gSaveBlock;
@@ -23,6 +23,9 @@ static void GameFlag_Set(int a){f[a]=1;}
 static void Event_Start(void){s++;}
 static void Event_End(void){e++;}
 static void FieldMessage_Show(int m,int a){assert(a==1);msg=m;}
+static void Event_SetMessageId(int m){msg=m;}
+static void Event_ShowMessageAndWait(int a,int b){assert(!a&&!b);}
+static void LamakanDesert_ExamineUpperTrace(void){}
 static void LamakanDesert_UpdateSurveyMarker(void){updates++;}
 static void Actor_SetSpeed(int a,int b,int c){assert(!a&&b==PIXELS(1)&&c==PIXELS(1)/2);}
 static void Actor_WalkToAndWait(int a,int x,int z){assert(!a&&x==136&&z==296);walk++;}

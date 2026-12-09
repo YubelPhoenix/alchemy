@@ -35091,7 +35091,7 @@ msgstr "The desert is safe?\nThat is one less\nworry for our traders.{end_wait}"
 
 msgctxt "MsgXianInteriorsNoneCanPassThroughLamakanThis"
 msgid "06717"
-msgstr "No one can cross\nLamakan now. I worry\nwho is still out there.{end_wait}"
+msgstr "The road is closed.\nEvery missing traveler\nleaves a family waiting.{end_wait}"
 
 msgctxt "MsgXianInteriorsFeizhiSaidTheDesertBecameEvil"
 msgid "06718"
