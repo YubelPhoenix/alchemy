@@ -1,0 +1,7 @@
+# Pass 459 Round 15 — earned Vault arrival
+
+Sol Sanctum remains author-approved (1/62). First ten checklist remains 18/41 green: 14 technical items and 9 author approvals outstanding. No new complete checklist item: vault-03 now has its natural arrival component verified, but Ivan's search, loft entry, thieves victory and aftermath still need the earned sequence. vault-01 native dialogue readbacks and Vale return dialogue remain open.
+
+Seven byte-exact linked native segments from Round 13's post-Sol world checkpoint: road approach → Flint tutorial (0x30 set, 0x16e clear on Continue) → south road → intermediate waypoints → bridge crossing based on native ExtendedTerrain collision → entrance approach → Hammet caravan and Vault arrival. Final save reloads scene 20 entrance 1; Ivan encounter and thieves jailed flags clear. 59 segments in this branch's lineage. New library checkpoint `vault-entry-unrescued`.
+
+15 new reports (8 passed, 7 failed retained, including two real travel defeats; successful bridge route supersedes unsuccessful cross-country routes). Total ledger 1473. No game source, combat stats, dialogue, maps, scope or main changes. 19 tracker tests pass. No full CI. Next: use the earned Vault save to recruit Ivan and complete the thieves sequence, batch remaining revised dialogue readbacks. Reference vanilla walkthrough https://goldensunwiki.net/wiki/Golden_Sun/Quick_walkthrough and actual Ashfall event source; no new tool.

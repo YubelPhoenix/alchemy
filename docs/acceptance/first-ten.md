@@ -46,7 +46,7 @@ Previously evidenced:
 Remaining checklist (including newly resolved items):
 - [ ] `vault-01` [D] Native readback of remaining registered revised Vault lines. — open; evidence: pending
 - [x] `vault-02` [D] Resolve Smoke Bomb retry: full-bag refusal, discard and retry, exactly one bomb, persisted. — passed; evidence: 1337, 1339
-- [ ] `vault-03` [N] Natural arrival and thieves sequence in campaign order. — open; evidence: pending
+- [ ] `vault-03` [N] Natural arrival and thieves sequence in campaign order. — open; evidence: 1473, 1464, 1471, 1472, 1459, 1462, 1460
 - [ ] `vault-04` [R] Approve Vault and fight. — awaiting_author; evidence: pending
 
 ## tret
@@ -127,3 +127,4 @@ Remaining checklist (including newly resolved items):
 - [ ] `gondowan-05` [R] Approve Gondowan campaign. — awaiting_author; evidence: pending
 
 Author sign-off: Sol Sanctum approved Dec 8, 2026. 1/62 accepted; 61 open. No scope or main changes.
+Round15: vault-03 natural arrival done, thieves sequence still open; begin at vault-entry-unrescued.sav.

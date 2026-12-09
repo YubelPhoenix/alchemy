@@ -174,7 +174,15 @@
           "kind": "N",
           "requirement": "Natural arrival and thieves sequence in campaign order.",
           "status": "open",
-          "evidence": []
+          "evidence": [
+            1473,
+            1464,
+            1471,
+            1472,
+            1459,
+            1462,
+            1460
+          ]
         },
         {
           "id": "vault-04",

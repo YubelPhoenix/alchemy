@@ -2200,6 +2200,606 @@
           "mode": "existing-save"
         }
       ]
+    },
+    {
+      "id": "vault-entry-unrescued",
+      "file": "library/vault-entry-unrescued.sav",
+      "sha256": "b9101781262549e8c6b7df5e47c05ac9996771cd7c249242758d3334ae1672dd",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "survivor_rescued": false,
+      "segments": [
+        {
+          "evidence": 1225,
+          "scenario": "natural-storm-menu-save",
+          "report": "recovery/closure-round2/felix-chain/000/report.json",
+          "report_sha256": "2b8a76d0129eda5c9c04752c8e3802f898ef407915deecd4a17121fe8e978c6d",
+          "save": "recovery/closure-round2/felix-chain/000/native-save-13.sav",
+          "save_sha256": "30f7c7dba91b60d66e691a70b69325ead921ae5939dcc444ffb41488fad79fdb",
+          "source_save_sha256": null,
+          "mode": "natural"
+        },
+        {
+          "evidence": 1226,
+          "scenario": "natural-storm-house-to-east-path",
+          "report": "recovery/closure-round2/felix-chain/001/report.json",
+          "report_sha256": "05d77d957c5f7e4829fccad68778cd3032070fb4e38230c136d705275ae3d53d",
+          "save": "recovery/closure-round2/felix-chain/001/native-save-6.sav",
+          "save_sha256": "d4a34dcb1a40a55678952ecdbca7444c58fbcc00079d4f3f621c089cb767c337",
+          "source_save_sha256": "30f7c7dba91b60d66e691a70b69325ead921ae5939dcc444ffb41488fad79fdb",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1227,
+          "scenario": "natural-storm-garet-join-handoff",
+          "report": "recovery/closure-round2/felix-chain/002/report.json",
+          "report_sha256": "32ccaf0234274b8b00458357e2af8bad9875a4ce1591984f700bdae7be8e4256",
+          "save": "recovery/closure-round2/felix-chain/002/native-save-31.sav",
+          "save_sha256": "222eb1178921b15a4f7ede6e97912c0c3c9792a6f31651a9837147cf26724d30",
+          "source_save_sha256": "d4a34dcb1a40a55678952ecdbca7444c58fbcc00079d4f3f621c089cb767c337",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1228,
+          "scenario": "natural-storm-boulder-handoff",
+          "report": "recovery/closure-round2/felix-chain/003/report.json",
+          "report_sha256": "465e482dc31a81dbf43531c92d0bd57c150a3b0efe5767f29439dcef42fef0b5",
+          "save": "recovery/closure-round2/felix-chain/003/native-save-12.sav",
+          "save_sha256": "e8250b60da1e062d9042653cf42106927e2af63ce464e3d5edd99c02f4c6653b",
+          "source_save_sha256": "222eb1178921b15a4f7ede6e97912c0c3c9792a6f31651a9837147cf26724d30",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1229,
+          "scenario": "vale-cottage-survivor-outcome",
+          "report": "recovery/closure-round2/felix-chain/004/report.json",
+          "report_sha256": "01ccc5f2bc25f3f5e8e620ccdd731ee7e12054dec195946405d3ffe7fc27d785",
+          "save": "recovery/closure-round2/felix-chain/004/native-save-22.sav",
+          "save_sha256": "f8844568128a9d9726326b73e069cbdd7fab9c039e19b740149e0c68ddf4e7f5",
+          "source_save_sha256": "e8250b60da1e062d9042653cf42106927e2af63ce464e3d5edd99c02f4c6653b",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1230,
+          "scenario": "vale-cottage-first-monster",
+          "report": "recovery/closure-round2/felix-chain/005/report.json",
+          "report_sha256": "81d431158da2d928bcd9e3e353016123b65ba8b68dbfb3327e7cc7fe51858822",
+          "save": "recovery/closure-round2/felix-chain/005/native-save-18.sav",
+          "save_sha256": "4df4dab2fef28c16dcbcb61d598a7a987020bd444edc01a956beeb596d666acd",
+          "source_save_sha256": "f8844568128a9d9726326b73e069cbdd7fab9c039e19b740149e0c68ddf4e7f5",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1231,
+          "scenario": "Vale cottage second consecutive victory (headless regression)",
+          "report": "recovery/closure-round2/felix-chain/006/report.json",
+          "report_sha256": "43c7abdb73594c3c403ebc8778239a73f980e18fdb46c8cfea814ee87b3f79a8",
+          "save": "recovery/closure-round2/felix-chain/006/native-save-12.sav",
+          "save_sha256": "b0b484658919244dea68b30b468a8ccc6f017e8731e82be3887d35b61bade2ec",
+          "source_save_sha256": "4df4dab2fef28c16dcbcb61d598a7a987020bd444edc01a956beeb596d666acd",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1232,
+          "scenario": "vale-cottage-south-exit",
+          "report": "recovery/closure-round2/felix-chain/007/report.json",
+          "report_sha256": "0eeba8ecd0824424698bb459f8230e36866b0dc9e4bd810bc3b58654a13d2802",
+          "save": "recovery/closure-round2/felix-chain/007/native-save-6.sav",
+          "save_sha256": "41998fe1d5b6aa366b13c2fd821558e1774853d43b04507abd59c55d056bd945",
+          "source_save_sha256": "b0b484658919244dea68b30b468a8ccc6f017e8731e82be3887d35b61bade2ec",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1233,
+          "scenario": "vale-south-stairs-felix",
+          "report": "recovery/closure-round2/felix-chain/008/report.json",
+          "report_sha256": "13126a1e787b2f8f465f8d73dc6bed2c5d7a5c17c559eb79a03da126ff4c0196",
+          "save": "recovery/closure-round2/felix-chain/008/native-save-8.sav",
+          "save_sha256": "d10dbd373832f44fbed46a1d1f450202d31f2c5243483d8c52209f3d34a5bc32",
+          "source_save_sha256": "41998fe1d5b6aa366b13c2fd821558e1774853d43b04507abd59c55d056bd945",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1234,
+          "scenario": "vale-felix-rescue-event-tolerance",
+          "report": "recovery/closure-round2/felix-chain/009/report.json",
+          "report_sha256": "75458de572400d2bf172ad3a20390ce4376b59fc5822247418aff83a7ca5f736",
+          "save": "recovery/closure-round2/felix-chain/009/native-save-12.sav",
+          "save_sha256": "89a45e0c5c381525dd22590e5175ff0e3a310d4585247d0268957cd0a407ca6b",
+          "source_save_sha256": "d10dbd373832f44fbed46a1d1f450202d31f2c5243483d8c52209f3d34a5bc32",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1256,
+          "scenario": "Vale earned Felix rescue through riverbank bridge, fourth monster and plaza arrival",
+          "report": "pass459-round4/vale-felix-to-plaza/report.json",
+          "report_sha256": "a296f083ab25d1d404209736617587ad003d64c4af3815bcc1a6ca75d0f8a090",
+          "save": "pass459-round4/vale-felix-to-plaza/native-save-27.sav",
+          "save_sha256": "a81c4a7ad361b34b8c2e3fcf36ddd4ab37289356816d9e8bbe29f526e37ee755",
+          "source_save_sha256": "89a45e0c5c381525dd22590e5175ff0e3a310d4585247d0268957cd0a407ca6b",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1260,
+          "scenario": "Vale earned plaza stair route avoiding NPCs",
+          "report": "pass459-round5/vale-plaza-stairs-avoid/report.json",
+          "report_sha256": "dbcf28f8b35cbd4cc7d0bb7cf2bf598f918165b91c013619af97aaa8526e8087",
+          "save": "pass459-round5/vale-plaza-stairs-avoid/native-save-9.sav",
+          "save_sha256": "a178d977cfba146974ccb75bd2d8e27da3e3663a3cd6014b8b147a6bdb9a4723",
+          "source_save_sha256": "a81c4a7ad361b34b8c2e3fcf36ddd4ab37289356816d9e8bbe29f526e37ee755",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1261,
+          "scenario": "Vale earned mayor to river return",
+          "report": "pass459-round5/vale-mayor-to-river/report.json",
+          "report_sha256": "6e550d23147929264a4549a96d11b599fc2e5a68eb8c28d47ff1f737308fa6f8",
+          "save": "pass459-round5/vale-mayor-to-river/native-save-5.sav",
+          "save_sha256": "ff0fb935347b8567f47feb8a1b16f902eee4126bf7447c399c15aefe58c85d32",
+          "source_save_sha256": "a178d977cfba146974ccb75bd2d8e27da3e3663a3cd6014b8b147a6bdb9a4723",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1264,
+          "scenario": "Vale earned river return on layer-1 impact trigger",
+          "report": "pass459-round5/vale-river-impact-trigger/report.json",
+          "report_sha256": "aca8f372381f5d1837712b55df84465f186162fd226d2489df7d340762d3e014",
+          "save": "pass459-round5/vale-river-impact-trigger/native-save-10.sav",
+          "save_sha256": "766fe64d1021ede630b18b011014d806870effa380dbb24cdb6a07d55f6029b0",
+          "source_save_sha256": "ff0fb935347b8567f47feb8a1b16f902eee4126bf7447c399c15aefe58c85d32",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1270,
+          "scenario": "Vale earned adult opening extended control-return check",
+          "report": "pass459-round5/vale-adult-control/report.json",
+          "report_sha256": "b8ca19c688d8b69657903fd63191274a557cb97c5beb5e50fd1ef7f571e7f95a",
+          "save": "pass459-round5/vale-adult-control/native-save-23.sav",
+          "save_sha256": "d55e58156900933591c5a5a20994dbc4e006e94308d3a295ad59e9b9b904adfa",
+          "source_save_sha256": "766fe64d1021ede630b18b011014d806870effa380dbb24cdb6a07d55f6029b0",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1273,
+          "scenario": "adult-unrescued-cottage",
+          "report": "pass459-round6/adult-unrescued-cottage/report.json",
+          "report_sha256": "8b55a8c7bea72ec6c8180afb37bb48a72098e8877c6cf99b8b542d4bb64b69ac",
+          "save": "pass459-round6/adult-unrescued-cottage/native-save-5.sav",
+          "save_sha256": "b0c02aa762032386126c76873027e10e18963164dcefccd2d3bcb0f9286e3669",
+          "source_save_sha256": "d55e58156900933591c5a5a20994dbc4e006e94308d3a295ad59e9b9b904adfa",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1274,
+          "scenario": "adult-unrescued-reward",
+          "report": "pass459-round6/adult-unrescued-reward/report.json",
+          "report_sha256": "05b7f596a0a9d2a7bb0a1e0bb50b9181c46870200aeef6a1af4c7234a7386649",
+          "save": "pass459-round6/adult-unrescued-reward/native-save-13.sav",
+          "save_sha256": "1f31d5fc70136644f047cd034f391a392b8447261d03bf82173cf048aa7bb397",
+          "source_save_sha256": "b0c02aa762032386126c76873027e10e18963164dcefccd2d3bcb0f9286e3669",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1299,
+          "scenario": "kraden-earned-trigger-unrescued",
+          "report": "pass459-round7/kraden-earned-trigger-unrescued/report.json",
+          "report_sha256": "3675577dedbec2db306b9a519b4bff31413f3d1ace29cafab332f8a8252c242a",
+          "save": "pass459-round7/kraden-earned-trigger-unrescued/native-save-14.sav",
+          "save_sha256": "617c9755503301a1c625654d868b2ea1c52a79d746017698f96f8ebf581b85ae",
+          "source_save_sha256": "1f31d5fc70136644f047cd034f391a392b8447261d03bf82173cf048aa7bb397",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1326,
+          "scenario": "sol-guard-west",
+          "report": "pass459-round8/sol-guard-west/report.json",
+          "report_sha256": "28929fc069bc99ce469a46a84b325ebbc2a072db9354e1e49b65c85129fb9d68",
+          "save": "pass459-round8/sol-guard-west/native-save-19.sav",
+          "save_sha256": "2ae8431ab329c94823c43f8b964aa06209fd97f55a12ce358efbbc3479647061",
+          "source_save_sha256": "617c9755503301a1c625654d868b2ea1c52a79d746017698f96f8ebf581b85ae",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1329,
+          "scenario": "sol-patrol-wait-0.25",
+          "report": "pass459-round8/sol-patrol-wait-0.25/report.json",
+          "report_sha256": "21e4c38f984a380ac01132d7bb87a47adaa4355514a5dbaeba5a987f89dc8a85",
+          "save": "pass459-round8/sol-patrol-wait-0.25/native-save-11.sav",
+          "save_sha256": "a3dc65d7154ec49bd22ea8294118a9138409ca5b6b1a87e9808ecb2dc18f865a",
+          "source_save_sha256": "2ae8431ab329c94823c43f8b964aa06209fd97f55a12ce358efbbc3479647061",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1322,
+          "scenario": "sol-entry-west-stair",
+          "report": "pass459-round8/sol-entry-west-stair/report.json",
+          "report_sha256": "cb30258f20dc754e1bc16ce2e3c1ba7796495d18b0425df0b01d5afc11da99e9",
+          "save": "pass459-round8/sol-entry-west-stair/native-save-14.sav",
+          "save_sha256": "e701ccdf9d817c8237ba763bdfed3ed780ae36e44b2065eac643120f5fa78896",
+          "source_save_sha256": "a3dc65d7154ec49bd22ea8294118a9138409ca5b6b1a87e9808ecb2dc18f865a",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1369,
+          "scenario": "sol-reliefs-entrance-to-stepping-retry",
+          "report": "pass459-round11/sol-reliefs-entrance-to-stepping-retry/report.json",
+          "report_sha256": "2a6ff83861f6a06905f7952a232496d73bd6c8af88786889b391779860f12f28",
+          "save": "pass459-round11/sol-reliefs-entrance-to-stepping-retry/native-save-5.sav",
+          "save_sha256": "2e8386d83d1f3bbb4a0dd9f6da324021e0d8ef190a85e33bad8db86760646e6d",
+          "source_save_sha256": "e701ccdf9d817c8237ba763bdfed3ed780ae36e44b2065eac643120f5fa78896",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1367,
+          "scenario": "sol-first-stepping-stones",
+          "report": "pass459-round11/sol-first-stepping-stones/report.json",
+          "report_sha256": "3207154e88d60e92f009a20cf4e24fe37b784e4c1d83cf304bfe09206c497262",
+          "save": "pass459-round11/sol-first-stepping-stones/native-save-26.sav",
+          "save_sha256": "f26e3ba409b489a3b616f19cd3b8db656f654c539ab003cc9531f42972a86303",
+          "source_save_sha256": "2e8386d83d1f3bbb4a0dd9f6da324021e0d8ef190a85e33bad8db86760646e6d",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1364,
+          "scenario": "sol-first-corridor-with-encounters",
+          "report": "pass459-round11/sol-first-corridor-with-encounters/report.json",
+          "report_sha256": "51b9b9939b1b03fc96506582843fdc8c09f8cff854fed0292b54add2c7d0ed49",
+          "save": "pass459-round11/sol-first-corridor-with-encounters/native-save-5.sav",
+          "save_sha256": "b6359f9e4ec65f4b67c40f7258e20767fbc8d07c6b853bc3f17b7aa39cece869",
+          "source_save_sha256": "f26e3ba409b489a3b616f19cd3b8db656f654c539ab003cc9531f42972a86303",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1366,
+          "scenario": "sol-first-jewel-aligned",
+          "report": "pass459-round11/sol-first-jewel-aligned/report.json",
+          "report_sha256": "360f5b286b2bde7e51dfd4890f0f2e753debd64d8b3bc57842fe33141dadee01",
+          "save": "pass459-round11/sol-first-jewel-aligned/native-save-17.sav",
+          "save_sha256": "6fe2e1046b2dc9d8d39b5c3040817faad203139b8a0d260dcbdcab0d0c4c0814",
+          "source_save_sha256": "b6359f9e4ec65f4b67c40f7258e20767fbc8d07c6b853bc3f17b7aa39cece869",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1372,
+          "scenario": "sol-first-jewel-set",
+          "report": "pass459-round12/sol-first-jewel-set/report.json",
+          "report_sha256": "eb94f2b185799ba32fd8481ccf7a3aa1aa89c57ffe618f0f6709b36b57ec0055",
+          "save": "pass459-round12/sol-first-jewel-set/native-save-33.sav",
+          "save_sha256": "9b399f42dc8b3e1a2604d2577bcd713e6010982af3d48ce5635ebd185c3752af",
+          "source_save_sha256": "6fe2e1046b2dc9d8d39b5c3040817faad203139b8a0d260dcbdcab0d0c4c0814",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1379,
+          "scenario": "sol-first-seal-passage",
+          "report": "pass459-round12/sol-first-seal-passage/report.json",
+          "report_sha256": "afc78481756ee3e71b43239d2d45799b8c592679ddaea9b346ad230a7e67982e",
+          "save": "pass459-round12/sol-first-seal-passage/native-save-30.sav",
+          "save_sha256": "9aa9678499451d7f5ea52784643ae4efa6fb6cad6e140ab3132329d7e6965b1d",
+          "source_save_sha256": "9b399f42dc8b3e1a2604d2577bcd713e6010982af3d48ce5635ebd185c3752af",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1371,
+          "scenario": "sol-east-statue-to-maze",
+          "report": "pass459-round12/sol-east-statue-to-maze/report.json",
+          "report_sha256": "a4d3f6255d63fed9d647b571cca986f3e2a5964569e727974787363d1919d38f",
+          "save": "pass459-round12/sol-east-statue-to-maze/native-save-15.sav",
+          "save_sha256": "82e2cc9c877288b8c82e536373244c9084001890d87198fd47cadb3117ffca09",
+          "source_save_sha256": "9aa9678499451d7f5ea52784643ae4efa6fb6cad6e140ab3132329d7e6965b1d",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1394,
+          "scenario": "sol-second-jewel-maze",
+          "report": "pass459-round12/sol-second-jewel-maze/report.json",
+          "report_sha256": "c9b3bf321e7c7612ea7a8db859e509aaf7e66758f3310056ed5d8ad48a504bae",
+          "save": "pass459-round12/sol-second-jewel-maze/native-save-6.sav",
+          "save_sha256": "e6189176ed7df9e156609a81dc7aa87992aff73b93db2353bb73c81eafdd62f1",
+          "source_save_sha256": "82e2cc9c877288b8c82e536373244c9084001890d87198fd47cadb3117ffca09",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1397,
+          "scenario": "sol-second-relief-arrival-corrected",
+          "report": "pass459-round12/sol-second-relief-arrival-corrected/report.json",
+          "report_sha256": "021ff00e9ea7694da7dd13705374a1cd3b6af0f17e8e62b14d50a23a9cdb010b",
+          "save": "pass459-round12/sol-second-relief-arrival-corrected/native-save-5.sav",
+          "save_sha256": "5af70231cf8d6e53d22bb74c5c2ee008567570ebd4fef3ff1f826fdc39526c44",
+          "source_save_sha256": "e6189176ed7df9e156609a81dc7aa87992aff73b93db2353bb73c81eafdd62f1",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1395,
+          "scenario": "sol-second-jewel-set",
+          "report": "pass459-round12/sol-second-jewel-set/report.json",
+          "report_sha256": "697fb1d1274cbb4dad8bdd3564bc39e0956f029032d705d93b1dd0db1ca2f993",
+          "save": "pass459-round12/sol-second-jewel-set/native-save-36.sav",
+          "save_sha256": "be8a374267b20a68955e297328e27c405ae23d19d17c5d922d405fc9a8ac7580",
+          "source_save_sha256": "5af70231cf8d6e53d22bb74c5c2ee008567570ebd4fef3ff1f826fdc39526c44",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1398,
+          "scenario": "sol-second-seal-passage",
+          "report": "pass459-round12/sol-second-seal-passage/report.json",
+          "report_sha256": "8c8e9fa2876298f3d76c7fa8941247919eff218b1228addf02ab5cd7934b8b50",
+          "save": "pass459-round12/sol-second-seal-passage/native-save-20.sav",
+          "save_sha256": "0eacf3b9f3777362ed10072d79062da26895eb9ff425b1014b127fff429ecf68",
+          "source_save_sha256": "be8a374267b20a68955e297328e27c405ae23d19d17c5d922d405fc9a8ac7580",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1380,
+          "scenario": "sol-heart-of-sanctum",
+          "report": "pass459-round12/sol-heart-of-sanctum/report.json",
+          "report_sha256": "b821f334b97acfa42a208389b43122711f7295e141925feb3edeb822c51982b2",
+          "save": "pass459-round12/sol-heart-of-sanctum/native-save-8.sav",
+          "save_sha256": "37177fef7160f587279a63ecc2231c6ab90bed64b5d9341138a2dc89086ef3ba",
+          "source_save_sha256": "0eacf3b9f3777362ed10072d79062da26895eb9ff425b1014b127fff429ecf68",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1403,
+          "scenario": "sol-statue-hall-arrival-dialogue",
+          "report": "pass459-round12/sol-statue-hall-arrival-dialogue/report.json",
+          "report_sha256": "d300bea775bd9f1ee70fffa98ab11c4a114925a7bde7b618b137550170e06ee7",
+          "save": "pass459-round12/sol-statue-hall-arrival-dialogue/native-save-10.sav",
+          "save_sha256": "aec4fa0ea3b7983ab83141140939d99954191a7c592b7d25576cfeefe0632511",
+          "source_save_sha256": "37177fef7160f587279a63ecc2231c6ab90bed64b5d9341138a2dc89086ef3ba",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1382,
+          "scenario": "sol-left-beam-corrected",
+          "report": "pass459-round12/sol-left-beam-corrected/report.json",
+          "report_sha256": "b8cfaa6887544ab34254ecfc0a251e1c8b8813f30c306b81b2a1dadd86d842b1",
+          "save": "pass459-round12/sol-left-beam-corrected/native-save-16.sav",
+          "save_sha256": "81dfc8d9669d2ff07fd0446a91ced131b49e321a2b8a91a73cc8b28ea167d274",
+          "source_save_sha256": "aec4fa0ea3b7983ab83141140939d99954191a7c592b7d25576cfeefe0632511",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1393,
+          "scenario": "sol-right-beam-corrected",
+          "report": "pass459-round12/sol-right-beam-corrected/report.json",
+          "report_sha256": "3a096d1dd39b2cdf8e45aa580118b680cbae73b95fa53bb7c0ded3b645270a64",
+          "save": "pass459-round12/sol-right-beam-corrected/native-save-15.sav",
+          "save_sha256": "3d44cd411b78de979d7db534499406857af1dfcb84a5dcdffeb77c8201f5426d",
+          "source_save_sha256": "81dfc8d9669d2ff07fd0446a91ced131b49e321a2b8a91a73cc8b28ea167d274",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1370,
+          "scenario": "sol-center-statue",
+          "report": "pass459-round12/sol-center-statue/report.json",
+          "report_sha256": "25a2d218e92b5018b61f6861204975107dcca8d2eaa85bb35edfca06471061f7",
+          "save": "pass459-round12/sol-center-statue/native-save-20.sav",
+          "save_sha256": "7a28fb5c293159ddee4691b00a9603f9133ddbb207463bbbca75a861591ba17d",
+          "source_save_sha256": "3d44cd411b78de979d7db534499406857af1dfcb84a5dcdffeb77c8201f5426d",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1401,
+          "scenario": "sol-southwest-seal",
+          "report": "pass459-round12/sol-southwest-seal/report.json",
+          "report_sha256": "08642292619417aeb7870b0cc77c7ec22cd9007b7387b15abc76afbb5b002257",
+          "save": "pass459-round12/sol-southwest-seal/native-save-9.sav",
+          "save_sha256": "f57b452fe08768837adf33589dfedd928ec1b5f8a32b4aa63625be1adf29541d",
+          "source_save_sha256": "7a28fb5c293159ddee4691b00a9603f9133ddbb207463bbbca75a861591ba17d",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1389,
+          "scenario": "sol-northeast-seal",
+          "report": "pass459-round12/sol-northeast-seal/report.json",
+          "report_sha256": "a023073b4b6dd58c42c8a14c8d92dc609f3b6f4ef5dbc34341fb5f4a223a7513",
+          "save": "pass459-round12/sol-northeast-seal/native-save-6.sav",
+          "save_sha256": "38531b5061f13bfc09511582a82389328737fde57ba8a757f3e73f3499231547",
+          "source_save_sha256": "f57b452fe08768837adf33589dfedd928ec1b5f8a32b4aa63625be1adf29541d",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1391,
+          "scenario": "sol-northwest-third-seal",
+          "report": "pass459-round12/sol-northwest-third-seal/report.json",
+          "report_sha256": "7ca33b757eead17841759b7280ed608375a833796e090a59d1ac61a1cb1d59c4",
+          "save": "pass459-round12/sol-northwest-third-seal/native-save-7.sav",
+          "save_sha256": "f76709355c08be34fad7240f6bf1ad4e63216fcabe7c718d7435836e578509a1",
+          "source_save_sha256": "38531b5061f13bfc09511582a82389328737fde57ba8a757f3e73f3499231547",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1400,
+          "scenario": "sol-southeast-final-seal",
+          "report": "pass459-round12/sol-southeast-final-seal/report.json",
+          "report_sha256": "5f3e9ebf5f3a9c2c9ae33aa443042efcf75178cbd211fca5e5cc7ab4e4d5da23",
+          "save": "pass459-round12/sol-southeast-final-seal/native-save-11.sav",
+          "save_sha256": "8fa91dbfcd6693e5ad24be389d5260a18b1aea36b522015f37eb434605ead96d",
+          "source_save_sha256": "f76709355c08be34fad7240f6bf1ad4e63216fcabe7c718d7435836e578509a1",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1437,
+          "scenario": "sol-seals-return-four-flags",
+          "report": "pass459-round13/sol-seals-return-four-flags/report.json",
+          "report_sha256": "737d63d196db02af7391a03ea35c91b75ae2c4e87a1f58a982ea6f12befc34e2",
+          "save": "pass459-round13/sol-seals-return-four-flags/native-save-9.sav",
+          "save_sha256": "de8b996c251d0004e35c3cf9acd14e0a833f7d9ae6d5b9d54b6876a0ae228a31",
+          "source_save_sha256": "8fa91dbfcd6693e5ad24be389d5260a18b1aea36b522015f37eb434605ead96d",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1447,
+          "scenario": "sol-symbol-luna",
+          "report": "pass459-round13/sol-symbol-luna/report.json",
+          "report_sha256": "a19dfae35970063d4efec8cb1c12921c3a7d7b0be2fdfded6fc44852ea14bdd7",
+          "save": "pass459-round13/sol-symbol-luna/native-save-6.sav",
+          "save_sha256": "d1a9e5be705e764f7ee0d905c25db0f09e64b797fa95e5ad126cb9f68cdfc522",
+          "source_save_sha256": "de8b996c251d0004e35c3cf9acd14e0a833f7d9ae6d5b9d54b6876a0ae228a31",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1446,
+          "scenario": "sol-symbol-floor-trigger",
+          "report": "pass459-round13/sol-symbol-floor-trigger/report.json",
+          "report_sha256": "3ba2cf1aa760dacd41f9d4505ab16f514a7a09e77bda0a38c3d688e3a1101a62",
+          "save": "pass459-round13/sol-symbol-floor-trigger/native-save-6.sav",
+          "save_sha256": "b300aac071272d35d9178ed4dde9c32fd03d3d5aaadacd739c08826f4606c567",
+          "source_save_sha256": "d1a9e5be705e764f7ee0d905c25db0f09e64b797fa95e5ad126cb9f68cdfc522",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1429,
+          "scenario": "sol-menardi-earned",
+          "report": "pass459-round13/sol-menardi-earned/report.json",
+          "report_sha256": "30fbb57a52ec570ad06846897634bb40d4c02ed0de02cdd372dc85463c96e5fd",
+          "save": "pass459-round13/sol-menardi-earned/native-save-11.sav",
+          "save_sha256": "b8391a61911f113187af86e50c7a10260405086130e904b40e377353dee0817a",
+          "source_save_sha256": "b300aac071272d35d9178ed4dde9c32fd03d3d5aaadacd739c08826f4606c567",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1439,
+          "scenario": "sol-star-room-explained",
+          "report": "pass459-round13/sol-star-room-explained/report.json",
+          "report_sha256": "149c3761f29d0163610fd794921d03c073f15539494ef16a2ea8b35e46a84ba0",
+          "save": "pass459-round13/sol-star-room-explained/native-save-7.sav",
+          "save_sha256": "5bcb69745e2772bb812a6a1a6e836ca54000f6ccc777d1c03641b2ba494c4bfe",
+          "source_save_sha256": "b8391a61911f113187af86e50c7a10260405086130e904b40e377353dee0817a",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1452,
+          "scenario": "sol-venus-star-earned",
+          "report": "pass459-round13/sol-venus-star-earned/report.json",
+          "report_sha256": "84533ea133994575c9feb24ca21ae20592ddcb30e9f01934ddb5ec9bcea82e84",
+          "save": "pass459-round13/sol-venus-star-earned/native-save-33.sav",
+          "save_sha256": "8d1e707c5e58e4e446fc75d45055e1d7350e394754a1778f6873d7808e6bfed7",
+          "source_save_sha256": "5bcb69745e2772bb812a6a1a6e836ca54000f6ccc777d1c03641b2ba494c4bfe",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1434,
+          "scenario": "sol-mercury-star-earned",
+          "report": "pass459-round13/sol-mercury-star-earned/report.json",
+          "report_sha256": "19b6116fe37e8fd5b1c58174fa426c49e2fa521bc5cf2548aca14c9b2761d3a5",
+          "save": "pass459-round13/sol-mercury-star-earned/native-save-32.sav",
+          "save_sha256": "1a0213adb1a2cf3289c8846eb1424ca6de7ae75d49936254f2a77adfb833bff7",
+          "source_save_sha256": "8d1e707c5e58e4e446fc75d45055e1d7350e394754a1778f6873d7808e6bfed7",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1420,
+          "scenario": "sol-jupiter-star-earned",
+          "report": "pass459-round13/sol-jupiter-star-earned/report.json",
+          "report_sha256": "448d0b3125cb740c22b0be4d65868678e032d3f05dbed18488724b24c859a992",
+          "save": "pass459-round13/sol-jupiter-star-earned/native-save-37.sav",
+          "save_sha256": "33fd4c6e650d94110cd643825413d48557d1e53fe5a6cb0552a2d58d58b9d6ea",
+          "source_save_sha256": "1a0213adb1a2cf3289c8846eb1424ca6de7ae75d49936254f2a77adfb833bff7",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1428,
+          "scenario": "sol-mars-star-earned-corrected",
+          "report": "pass459-round13/sol-mars-star-earned-corrected/report.json",
+          "report_sha256": "043661d5d1a2fde53c3be355a4d616f2bac310fd7c01a434d83b03a11dc977a8",
+          "save": "pass459-round13/sol-mars-star-earned-corrected/native-save-60.sav",
+          "save_sha256": "705003ee2c13064b26534acadbf1cb03369845250a74ed0ad5b82466461c8f8e",
+          "source_save_sha256": "33fd4c6e650d94110cd643825413d48557d1e53fe5a6cb0552a2d58d58b9d6ea",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1408,
+          "scenario": "sol-escape-retreat-corrected",
+          "report": "pass459-round13/sol-escape-retreat-corrected/report.json",
+          "report_sha256": "2afef4902e1911a4f5b6ed9f976f8e7168e016bb18d9d3b8ad97e7a2211d26a8",
+          "save": "pass459-round13/sol-escape-retreat-corrected/native-save-8.sav",
+          "save_sha256": "1ee3a9ec0f3d66755a1d0df1fd0b6a5b1f948c3edabe34eb1765f09f62ed2bfd",
+          "source_save_sha256": "705003ee2c13064b26534acadbf1cb03369845250a74ed0ad5b82466461c8f8e",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1411,
+          "scenario": "sol-escape-world-earned",
+          "report": "pass459-round13/sol-escape-world-earned/report.json",
+          "report_sha256": "11a2b47d2b530a25ab1407e7e656c8d176ef271f6b68cd7242eebbe9228858e1",
+          "save": "pass459-round13/sol-escape-world-earned/native-save-13.sav",
+          "save_sha256": "ed241b1e69eb7f9a8d40c8c285781be5274983d1459ab512f92e30b68ad2d0b7",
+          "source_save_sha256": "1ee3a9ec0f3d66755a1d0df1fd0b6a5b1f948c3edabe34eb1765f09f62ed2bfd",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1473,
+          "scenario": "vault-world-approach",
+          "report": "pass459-round15/vault-world-approach/report.json",
+          "report_sha256": "a6db92045ede2b507769d6e3d09ad6366f34947774dddff4b17595e5777eceb5",
+          "save": "pass459-round15/vault-world-approach/native-save-3.sav",
+          "save_sha256": "fa7daaec722421ad9c1192a6742df620354c74e2676d1d73d97c434a6d31c83c",
+          "source_save_sha256": "ed241b1e69eb7f9a8d40c8c285781be5274983d1459ab512f92e30b68ad2d0b7",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1464,
+          "scenario": "vault-flint-earned",
+          "report": "pass459-round15/vault-flint-earned/report.json",
+          "report_sha256": "23cee1f8a7dec70fd790ccdf661ae4a7e7a6d1fdbc886d44a432c0bc87b64a92",
+          "save": "pass459-round15/vault-flint-earned/native-save-7.sav",
+          "save_sha256": "cf27b726350c1e601794eac10ae9aef9949fe284845efa901ff8559123c5c333",
+          "source_save_sha256": "fa7daaec722421ad9c1192a6742df620354c74e2676d1d73d97c434a6d31c83c",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1471,
+          "scenario": "vault-road-south",
+          "report": "pass459-round15/vault-road-south/report.json",
+          "report_sha256": "52c37b3bd98442755a5d702f04bdbad3150b8d48b74cda4877ab0356b30fcbe6",
+          "save": "pass459-round15/vault-road-south/native-save-2.sav",
+          "save_sha256": "fe78cb57e1020b39452113372f604fb0895bfae56e2ab825aaf3fd0b9f2f74d7",
+          "source_save_sha256": "cf27b726350c1e601794eac10ae9aef9949fe284845efa901ff8559123c5c333",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1472,
+          "scenario": "vault-road-waypoints",
+          "report": "pass459-round15/vault-road-waypoints/report.json",
+          "report_sha256": "703f02b052e4172380c3f7450a706dfb167943df56cc30b7aa16fd3445a1667b",
+          "save": "pass459-round15/vault-road-waypoints/native-save-3.sav",
+          "save_sha256": "bc53d90846b7b8580cfd611d9e562e9fe86c551c6f6cd2ff373aa228d17d9153",
+          "source_save_sha256": "fe78cb57e1020b39452113372f604fb0895bfae56e2ab825aaf3fd0b9f2f74d7",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1459,
+          "scenario": "vault-bridge-route",
+          "report": "pass459-round15/vault-bridge-route/report.json",
+          "report_sha256": "38061a0a42d95b2a0b8f0d5445734c2a9a9c237540eef749c8c29a76357e3d99",
+          "save": "pass459-round15/vault-bridge-route/native-save-4.sav",
+          "save_sha256": "d305d535ddab2a9d75770206349156422365b7c6fde57efea2b18cceb4436b3f",
+          "source_save_sha256": "bc53d90846b7b8580cfd611d9e562e9fe86c551c6f6cd2ff373aa228d17d9153",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1462,
+          "scenario": "vault-entrance-approach",
+          "report": "pass459-round15/vault-entrance-approach/report.json",
+          "report_sha256": "da59f9948da70767c592dae6be831371e0e10ec4521d5bec2b6fadb5a89944f3",
+          "save": "pass459-round15/vault-entrance-approach/native-save-2.sav",
+          "save_sha256": "2bf5ea30fc2d0bc0a12a3028659a288c347353e66fceb32d545f8b5cff98377f",
+          "source_save_sha256": "d305d535ddab2a9d75770206349156422365b7c6fde57efea2b18cceb4436b3f",
+          "mode": "existing-save"
+        },
+        {
+          "evidence": 1460,
+          "scenario": "vault-caravan-aligned",
+          "report": "pass459-round15/vault-caravan-aligned/report.json",
+          "report_sha256": "e22b76b781d1c0220d616545552b80fa5c5e37177adf33cc06a4c417cbf741b8",
+          "save": "pass459-round15/vault-caravan-aligned/native-save-7.sav",
+          "save_sha256": "b9101781262549e8c6b7df5e47c05ac9996771cd7c249242758d3334ae1672dd",
+          "source_save_sha256": "2bf5ea30fc2d0bc0a12a3028659a288c347353e66fceb32d545f8b5cff98377f",
+          "mode": "existing-save"
+        }
+      ]
     }
   ]
 }
