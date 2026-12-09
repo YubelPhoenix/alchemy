@@ -84,8 +84,9 @@ def test_veilrest_patient_reachable_and_existing_caregiver_preserved():
 
 def test_message_and_flag_reservations():
     po=(ROOT/'games/tbs/text/en.po').read_text();ids=re.findall(r'^msgid "(\d+)"$',po,re.M)
-    assert all(ids.count(str(n))==1 for n in range(13100,13114))
-    for m in re.finditer(r'msgctxt "MsgWeyard(?:Sanctum|VeilrestPatient)\w*"\nmsgid "(131\d+)"\nmsgstr "(.*?)"',po):
+    reserved = [12987, 12988, 12989, 12990, 12998, 12999, 13000, 13001, 13002, 13003, 13004, 13005, 13006, 13007]
+    assert all(ids.count(str(n))==1 for n in reserved)
+    for m in re.finditer(r'msgctxt "MsgWeyard(?:Sanctum|VeilrestPatient)\w*"\nmsgid "(\d+)"\nmsgstr "(.*?)"',po):
         text=m[2];assert all(len(line)<=27 for page in re.split(r'\{page_break\}',text) for line in re.sub(r'\{[^}]+\}','',page).split('\\n'))
     flags=(ROOT/'games/tbs/include/flags.h').read_text();values=[int(n,16) for n in re.findall(r'#define\s+FLAG_\w+\s+0x([0-9a-fA-F]+)',flags)]
     assert all(values.count(n)==1 for n in range(0xce0,0xce7))

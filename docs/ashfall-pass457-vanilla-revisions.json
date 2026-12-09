@@ -3842,85 +3842,85 @@
       "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
     },
     {
-      "id": "13100",
+      "id": "12987",
       "context": "MsgWeyardSanctumInscription",
       "text": "Still the water first.\nRaise the seed second.\nShift the stone third.{page_break}Then let sight reach\nbeyond the fourth circle.{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13101",
+      "id": "12988",
       "context": "MsgWeyardSanctumReset",
       "text": "The sequence collapses.\nThe circles grow cold.{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13102",
+      "id": "12989",
       "context": "MsgWeyardSanctumOrder",
       "text": "The circle responds.\nThe next awaits.{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13103",
+      "id": "12990",
       "context": "MsgWeyardSanctumOpen",
       "text": "The four circles answer.\nThe northern seal opens.{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13104",
+      "id": "12998",
       "context": "MsgWeyardSanctumRevealHint",
       "text": "The fourth circle bears\na mark unseen by ordinary\neyes.{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13105",
+      "id": "12999",
       "context": "MsgWeyardSanctumRecord",
       "text": "We opened a passage.\nThe voices that answered\nwere not our own.{page_break}We sealed the chamber.\nNo rite was worth\nwhat followed.{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13106",
+      "id": "13000",
       "context": "MsgWeyardSanctumGuardianChoice",
       "text": "Disturb the seal\nprotecting the record?{end_now}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13107",
+      "id": "13001",
       "context": "MsgWeyardSanctumReward",
       "text": "Isaac received a\nPsy Crystal!{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13108",
+      "id": "13002",
       "context": "MsgWeyardSanctumFull",
       "text": "There is no room for\nthe crystal. It remains.{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13109",
+      "id": "13003",
       "context": "MsgWeyardSanctumEmpty",
       "text": "Only the sealed record\nremains.{end_wait}",
       "reason": "Forbidden Sanctum ordered ritual, archive and guardian reward."
     },
     {
-      "id": "13110",
+      "id": "13004",
       "context": "MsgWeyardVeilrestPatient",
       "text": "I used to sleep dressed.\nWe never knew when\nwe would have to leave.{end_wait}",
       "reason": "Veilrest resident responds to existing aid flags."
     },
     {
-      "id": "13111",
+      "id": "13005",
       "context": "MsgWeyardVeilrestPatientMind",
       "text": "I keep listening for\nboots on the road.\nThere are none here.{end_wait}",
       "reason": "Veilrest resident responds to existing aid flags."
     },
     {
-      "id": "13112",
+      "id": "13006",
       "context": "MsgWeyardVeilrestPatientAfter",
       "text": "The fever has eased.\nI may sleep tonight\nwithout my shoes on.{end_wait}",
       "reason": "Veilrest resident responds to existing aid flags."
     },
     {
-      "id": "13113",
+      "id": "13007",
       "context": "MsgWeyardVeilrestPatientAfterMind",
       "text": "They brought us water.\nPerhaps we can stay\na while.{end_wait}",
       "reason": "Veilrest resident responds to existing aid flags."
@@ -3938,13 +3938,13 @@
       "text": "You will leave him alive.\nI have use for his power.{end_wait}"
     },
     {
-      "id": "13114",
+      "id": "13008",
       "context": "MsgWeyardMournhollowCopyDesk",
       "text": "Loose pages lie here.\nThe names are repeated\nin a second hand.{end_wait}",
       "reason": "Optional reading desk reflects the reconstructed Mournhollow history; no new clue flag or destination claim."
     },
     {
-      "id": "13115",
+      "id": "13009",
       "context": "MsgWeyardMournhollowCopyDeskAfter",
       "text": "The duplicate list ends\non the same date.\nNo later entry remains.{end_wait}",
       "reason": "Optional reading desk reflects the reconstructed Mournhollow history; no new clue flag or destination claim."

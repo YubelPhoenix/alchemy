@@ -70764,59 +70764,59 @@ msgid "12984"
 msgstr "I used to leave fruit\nwhere no one could see.\nNow I can fill the hall.{end_wait}"
 
 msgctxt "MsgWeyardSanctumInscription"
-msgid "13100"
+msgid "12987"
 msgstr "Still the water first.\nRaise the seed second.\nShift the stone third.{page_break}Then let sight reach\nbeyond the fourth circle.{end_wait}"
 
 msgctxt "MsgWeyardSanctumReset"
-msgid "13101"
+msgid "12988"
 msgstr "The sequence collapses.\nThe circles grow cold.{end_wait}"
 
 msgctxt "MsgWeyardSanctumOrder"
-msgid "13102"
+msgid "12989"
 msgstr "The circle responds.\nThe next awaits.{end_wait}"
 
 msgctxt "MsgWeyardSanctumOpen"
-msgid "13103"
+msgid "12990"
 msgstr "The four circles answer.\nThe northern seal opens.{end_wait}"
 
 msgctxt "MsgWeyardSanctumRevealHint"
-msgid "13104"
+msgid "12998"
 msgstr "The fourth circle bears\na mark unseen by ordinary\neyes.{end_wait}"
 
 msgctxt "MsgWeyardSanctumRecord"
-msgid "13105"
+msgid "12999"
 msgstr "We opened a passage.\nThe voices that answered\nwere not our own.{page_break}We sealed the chamber.\nNo rite was worth\nwhat followed.{end_wait}"
 
 msgctxt "MsgWeyardSanctumGuardianChoice"
-msgid "13106"
+msgid "13000"
 msgstr "Disturb the seal\nprotecting the record?{end_now}"
 
 msgctxt "MsgWeyardSanctumReward"
-msgid "13107"
+msgid "13001"
 msgstr "Isaac received a\nPsy Crystal!{end_wait}"
 
 msgctxt "MsgWeyardSanctumFull"
-msgid "13108"
+msgid "13002"
 msgstr "There is no room for\nthe crystal. It remains.{end_wait}"
 
 msgctxt "MsgWeyardSanctumEmpty"
-msgid "13109"
+msgid "13003"
 msgstr "Only the sealed record\nremains.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestPatient"
-msgid "13110"
+msgid "13004"
 msgstr "I used to sleep dressed.\nWe never knew when\nwe would have to leave.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestPatientMind"
-msgid "13111"
+msgid "13005"
 msgstr "I keep listening for\nboots on the road.\nThere are none here.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestPatientAfter"
-msgid "13112"
+msgid "13006"
 msgstr "The fever has eased.\nI may sleep tonight\nwithout my shoes on.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestPatientAfterMind"
-msgid "13113"
+msgid "13007"
 msgstr "They brought us water.\nPerhaps we can stay\na while.{end_wait}"
 
 msgctxt "MsgWeyardRiftHeartDebt"
@@ -70828,11 +70828,11 @@ msgid "12986"
 msgstr "You will leave him alive.\nI have use for his power.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowCopyDesk"
-msgid "13114"
+msgid "13008"
 msgstr "Loose pages lie here.\nThe names are repeated\nin a second hand.{end_wait}"
 
 msgctxt "MsgWeyardMournhollowCopyDeskAfter"
-msgid "13115"
+msgid "13009"
 msgstr "The duplicate list ends\non the same date.\nNo later entry remains.{end_wait}"
 
 msgctxt "MsgEnemyGraveKeeper"
