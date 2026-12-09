@@ -232,11 +232,13 @@
           "id": "vault-04",
           "kind": "R",
           "requirement": "Approve Vault and fight.",
-          "status": "awaiting_author",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            "docs/acceptance/vault-author-approval.md"
+          ]
         }
       ],
-      "author_signoff": null
+      "author_signoff": "Author approval, Dec 8 2026: I approve Vault for assignment closure. Mark it complete and continue."
     },
     "tret": {
       "baseline_evidenced": [
