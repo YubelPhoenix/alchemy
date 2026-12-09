@@ -19,6 +19,7 @@ BUILDINGS=[('keeper_home',(12,18,5,5),(4,5)),('inn',(19,20,7,5),(25,4)),
            ('western_home',(8,19,5,5),(4,21)),('eastern_home',(7,7,5,5),(27,21)),
            ('meeting_house',(11,10,8,6),(14,2))]
 DOORS={'keeper_home':(6,13),'inn':(27,12),'western_home':(6,26),'eastern_home':(28,26),'meeting_house':(17,11)}
+DOOR_IDS={name: i for i,name in enumerate(('keeper_home','inn','western_home','eastern_home','meeting_house'),2)}
 POND=(15,20,5,5)
 NPCS=[(10,12),(23,11),(13,19),(21,25),(17,13),(7,28),(27,19),(22,28)]
 ENTRY=(18,31)
@@ -228,7 +229,7 @@ def build(out):
     comp.finalize(); out.mkdir(parents=True,exist_ok=True);comp.write(out)
     data=dict(size=[W,H],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_060'],waterfall=list(WATERFALL),layers=['BG3','BG2','BG1'],priority=[2,3,1],
         metatile_words=[[[[comp.final_word(e) for e in cell] for cell in row] for row in layer] for layer in cells],
-        blocked=sorted(blocked),height=HEIGHT,terrace_edge=EDGE,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=False)
+        blocked=sorted(blocked),height=HEIGHT,terrace_edge=EDGE,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=True)
     write_native_tables(data,out)
     (out/'village.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
     pal=[c for row in comp._filled() for c in row]; im=Image.new('RGBA',(W*16,H*16),(0,0,0,255))
@@ -253,8 +254,7 @@ def build(out):
     return data
 
 def write_native_tables(data,out):
-    # Height and slope shapes are written at ground z. Native door numbers remain
-    # unallocated until the owning scene is registered. Reserve all approaches.
+    # Height and slope shapes are written at ground z. Native door numbers are allocated only to the local scene group.
     blocked=set(map(tuple,data['blocked']))
     table=[(0,0,0,0)]; lookup={table[0]:0}; layers=[]
     shape_table=[(0,0,0,0)]; shape_lookup={shape_table[0]:0}
@@ -268,7 +268,7 @@ def write_native_tables(data,out):
                 # the field collision uses behavior 0xff for impassable cells.
                 sh=tuple(data['ground_shapes'][y][x]) if li==0 else (0,0,0,0)
                 if sh not in shape_lookup:shape_lookup[sh]=len(shape_table);shape_table.append(sh)
-                layer.append((lookup[k] | (0x8000 if li==0 else 0), 255 if li==0 and (x,y) in blocked else 0,shape_lookup[sh]))
+                layer.append((lookup[k] | (0x8000 if li==0 else 0), (255 if (x,y) in blocked else next((DOOR_IDS[n] for n,cell in DOORS.items() if cell==(x,y)),0)) if li==0 else 0,shape_lookup[sh]))
         layers.append(layer)
     model=SimpleNamespace(W=W,H=H,layers=layers)
     (out/'map.txt').write_text(mapfab.grid_text(model,(0,255,0)))

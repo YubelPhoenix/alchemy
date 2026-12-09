@@ -26,6 +26,12 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
     if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) return sNorthroadVeylanNetmakerEntrances;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) return sNorthroadVeylanQuayHomeEntrances;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) return sNorthroadVeylanPilotHomeEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) return sNorthroadMoonlightVillageEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) return sNorthroadMoonlightKeeperHomeEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) return sNorthroadMoonlightInnEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseEntrances;
     return sNorthroadFallbackEntrance;
 }
 const u32 *Scene_GetExits(void) {
@@ -39,6 +45,12 @@ const u32 *Scene_GetExits(void) {
     if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) return sNorthroadVeylanNetmakerExits;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) return sNorthroadVeylanQuayHomeExits;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) return sNorthroadVeylanPilotHomeExits;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) return sNorthroadMoonlightVillageExits;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) return sNorthroadMoonlightKeeperHomeExits;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) return sNorthroadMoonlightInnExits;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeExits;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeExits;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseExits;
     return sNorthroadFallbackExits;
 }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
@@ -52,6 +64,12 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
     if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) return sNorthroadVeylanNetmakerActors;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) return sNorthroadVeylanQuayHomeActors;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) return sNorthroadVeylanPilotHomeActors;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) return sNorthroadMoonlightVillageActors;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) return sNorthroadMoonlightKeeperHomeActors;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) return sNorthroadMoonlightInnActors;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeActors;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeActors;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseActors;
     return sNorthroadNoActors;
 }
 const struct Trigger *Scene_GetTriggers(void) {
@@ -65,6 +83,12 @@ const struct Trigger *Scene_GetTriggers(void) {
     if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) return sNorthroadVeylanNetmakerTriggers;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) return sNorthroadVeylanQuayHomeTriggers;
     if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) return sNorthroadVeylanPilotHomeTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) return sNorthroadMoonlightVillageTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) return sNorthroadMoonlightKeeperHomeTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) return sNorthroadMoonlightInnTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseTriggers;
     return sNorthroadNoTriggers;
 }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

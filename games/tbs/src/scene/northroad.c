@@ -17,6 +17,14 @@
 #include "text/msg_ids.h"
 #include "quest_veylan_register.inc"
 #include "unit/shop/shop.h"
+/* Local inn uses the normal rest flow; no change to the permanent night. */
+static void Northroad_TalkMoonlightInn(void) {
+    Event_Start();
+    Event_SetMessageId(MsgMoonlightLocalInside3);
+    Event_ShowMessageAndWait(ACTOR_FIRST_PLACED, 0);
+    Inn_CheckIn(INN_MOONLIGHT_VILLAGE, ACTOR_FIRST_PLACED);
+    Event_End();
+}
 static void Northroad_TalkVeylanLodging(void) {
     Event_Start();
     Event_SetMessageId(MsgVeylanLodgingKeeper);
@@ -153,5 +161,11 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     return 0;
 }

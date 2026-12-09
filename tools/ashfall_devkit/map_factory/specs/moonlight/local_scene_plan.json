@@ -1,0 +1,293 @@
+{
+  "id": "moonlight_local",
+  "family": {
+    "prefix": "Northroad",
+    "scene_file": "games/tbs/src/scene/northroad.c",
+    "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+    "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+  },
+  "messages": {
+    "outside_0": "The stairs take you to the houses above the falls.",
+    "outside_0_mind": "I should mend the rail on the eastern steps.",
+    "outside_1": "We keep our voices low here. The sound carries across the pond.",
+    "outside_1_mind": "I have not heard her footsteps in days.",
+    "outside_2": "The moon never seems to leave that water.",
+    "outside_2_mind": "Sometimes the reflection seems to move before the water does.",
+    "outside_3": "Careful near the bank. The stones are slick.",
+    "outside_3_mind": "My brother slipped there as a child.",
+    "outside_4": "The meeting house is open. Visitors may listen.",
+    "outside_4_mind": "I hope someone remembers the words tonight.",
+    "outside_5": "I used to be afraid of the night. Now it feels like home.",
+    "outside_5_mind": "I wonder what morning looks like elsewhere.",
+    "outside_6": "The water is colder than the air.",
+    "outside_6_mind": "No fish came up today.",
+    "outside_7": "There is always a place by the hearth.",
+    "outside_7_mind": "Perhaps the strangers bring news from beyond the hills.",
+    "inside_2": "The lantern in my window is for my daughter. She used to be afraid of the dark.",
+    "inside_2_mind": "She would laugh at me for still lighting it.",
+    "inside_3": "The hearth is warm. Come in and sit a while.",
+    "inside_3_mind": "They look weary. I hope the road has been kind to them.",
+    "inside_4": "My sister taught me to listen to the water. It sounds different here.",
+    "inside_4_mind": "I heard a voice in the falling water last night.",
+    "inside_5": "I tend the garden before the lamps are lit. Even here, things can grow.",
+    "inside_5_mind": "The seedlings turned toward the pond again. There is no sun there.",
+    "inside_6": "We sing for those who have not returned. You need not know the words to join us.",
+    "inside_6_mind": "Tonight I cannot remember the last verse."
+  },
+  "scenes": [
+    {
+      "name": "NorthroadMoonlightVillage",
+      "map_index": 265,
+      "entrances": [
+        {
+          "id": 1,
+          "x": 296,
+          "z": 488,
+          "facing": "NORTH"
+        },
+        {
+          "id": 2,
+          "x": 104,
+          "z": 232,
+          "facing": "SOUTH"
+        },
+        {
+          "id": 3,
+          "x": 440,
+          "z": 216,
+          "facing": "SOUTH"
+        },
+        {
+          "id": 4,
+          "x": 104,
+          "z": 440,
+          "facing": "SOUTH"
+        },
+        {
+          "id": 5,
+          "x": 456,
+          "z": 440,
+          "facing": "SOUTH"
+        },
+        {
+          "id": 6,
+          "x": 280,
+          "z": 200,
+          "facing": "SOUTH"
+        }
+      ],
+      "exits": [
+        {
+          "id": 2,
+          "to": "NorthroadMoonlightKeeperHome",
+          "entrance": 1
+        },
+        {
+          "id": 3,
+          "to": "NorthroadMoonlightInn",
+          "entrance": 1
+        },
+        {
+          "id": 4,
+          "to": "NorthroadMoonlightWesternHome",
+          "entrance": 1
+        },
+        {
+          "id": 5,
+          "to": "NorthroadMoonlightEasternHome",
+          "entrance": 1
+        },
+        {
+          "id": 6,
+          "to": "NorthroadMoonlightMeetingHouse",
+          "entrance": 1
+        }
+      ],
+      "actors": [
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 168,
+          "z": 200,
+          "say": "outside_0"
+        },
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 376,
+          "z": 184,
+          "say": "outside_1"
+        },
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 216,
+          "z": 312,
+          "say": "outside_2"
+        },
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 344,
+          "z": 408,
+          "say": "outside_3"
+        },
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 280,
+          "z": 216,
+          "say": "outside_4"
+        },
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 120,
+          "z": 456,
+          "say": "outside_5"
+        },
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 440,
+          "z": 312,
+          "say": "outside_6"
+        },
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 360,
+          "z": 456,
+          "say": "outside_7"
+        }
+      ]
+    },
+    {
+      "name": "NorthroadMoonlightKeeperHome",
+      "map_index": 260,
+      "entrances": [
+        {
+          "id": 1,
+          "x": 152,
+          "z": 168,
+          "facing": "NORTH"
+        }
+      ],
+      "exits": [
+        {
+          "id": 1,
+          "to": "NorthroadMoonlightVillage",
+          "entrance": 2
+        }
+      ],
+      "actors": [
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 120,
+          "z": 88,
+          "say": "inside_2"
+        }
+      ]
+    },
+    {
+      "name": "NorthroadMoonlightInn",
+      "map_index": 261,
+      "entrances": [
+        {
+          "id": 1,
+          "x": 120,
+          "z": 168,
+          "facing": "NORTH"
+        }
+      ],
+      "exits": [
+        {
+          "id": 1,
+          "to": "NorthroadMoonlightVillage",
+          "entrance": 3
+        }
+      ],
+      "actors": [
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 152,
+          "z": 120,
+          "say": "inside_3"
+        }
+      ]
+    },
+    {
+      "name": "NorthroadMoonlightWesternHome",
+      "map_index": 262,
+      "entrances": [
+        {
+          "id": 1,
+          "x": 136,
+          "z": 152,
+          "facing": "NORTH"
+        }
+      ],
+      "exits": [
+        {
+          "id": 1,
+          "to": "NorthroadMoonlightVillage",
+          "entrance": 4
+        }
+      ],
+      "actors": [
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 88,
+          "z": 88,
+          "say": "inside_4"
+        }
+      ]
+    },
+    {
+      "name": "NorthroadMoonlightEasternHome",
+      "map_index": 263,
+      "entrances": [
+        {
+          "id": 1,
+          "x": 136,
+          "z": 168,
+          "facing": "NORTH"
+        }
+      ],
+      "exits": [
+        {
+          "id": 1,
+          "to": "NorthroadMoonlightVillage",
+          "entrance": 5
+        }
+      ],
+      "actors": [
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 120,
+          "z": 88,
+          "say": "inside_5"
+        }
+      ]
+    },
+    {
+      "name": "NorthroadMoonlightMeetingHouse",
+      "map_index": 264,
+      "entrances": [
+        {
+          "id": 1,
+          "x": 168,
+          "z": 248,
+          "facing": "NORTH"
+        }
+      ],
+      "exits": [
+        {
+          "id": 1,
+          "to": "NorthroadMoonlightVillage",
+          "entrance": 6
+        }
+      ],
+      "actors": [
+        {
+          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "x": 168,
+          "z": 136,
+          "say": "inside_6"
+        }
+      ]
+    }
+  ]
+}

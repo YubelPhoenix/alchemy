@@ -24493,7 +24493,7 @@ msgstr ""
 
 msgctxt "MsgBilibinLordMccoyHasBeenQuiteFrightened"
 msgid "05046"
-msgstr "Lord McCoy hasn't been\nout in days.{page_break}We keep asking when\nthe road will reopen.\nNo one tells us anything.{end_wait}"
+msgstr "Lord McCoy hasn't been\nout in days.{page_break}I set two places at supper.\nMy husband went to Kolima.\nI keep his bowl warm.{end_wait}"
 
 msgctxt "MsgBilibinHaveTriedHeadingSoutheastFrom"
 msgid "05047"
@@ -70710,3 +70710,107 @@ msgstr "Then I hope you find\nwhoever you seek.\nSafe travels.{end_wait}"
 msgctxt "MsgSarahVaultSparOffer"
 msgid "13060"
 msgstr "I have a long road ahead.\nIf you have a moment,\nwill you spar with me?{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside0"
+msgid "13061"
+msgstr "The stairs take you to the\nhouses above the falls.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside0Mind"
+msgid "13062"
+msgstr "I should mend the rail\non the eastern steps.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside1"
+msgid "13063"
+msgstr "We keep our voices\nlow here. The sound\ncarries across the pond.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside1Mind"
+msgid "13064"
+msgstr "I have not heard her\nfootsteps in days.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside2"
+msgid "13065"
+msgstr "The moon never seems\nto leave that water.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside2Mind"
+msgid "13066"
+msgstr "Sometimes the reflection\nseems to move before\nthe water does.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside3"
+msgid "13067"
+msgstr "Careful near the bank.\nThe stones are slick.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside3Mind"
+msgid "13068"
+msgstr "My brother slipped\nthere as a child.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside4"
+msgid "13069"
+msgstr "The meeting house is\nopen. Visitors may listen.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside4Mind"
+msgid "13070"
+msgstr "I hope someone remembers\nthe words tonight.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside5"
+msgid "13071"
+msgstr "I used to be afraid\nof the night. Now\nit feels like home.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside5Mind"
+msgid "13072"
+msgstr "I wonder what morning\nlooks like elsewhere.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside6"
+msgid "13073"
+msgstr "The water is colder\nthan the air.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside6Mind"
+msgid "13074"
+msgstr "No fish came up today.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside7"
+msgid "13075"
+msgstr "There is always a\nplace by the hearth.{end_wait}"
+
+msgctxt "MsgMoonlightLocalOutside7Mind"
+msgid "13076"
+msgstr "Perhaps the strangers bring\nnews from beyond the hills.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside2"
+msgid "13077"
+msgstr "The lantern in my window is\nfor my daughter. She used\nto be afraid of the dark.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside2Mind"
+msgid "13078"
+msgstr "She would laugh at me\nfor still lighting it.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside3"
+msgid "13079"
+msgstr "The hearth is warm.\nCome in and sit a while.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside3Mind"
+msgid "13080"
+msgstr "They look weary. I hope the\nroad has been kind to them.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside4"
+msgid "13081"
+msgstr "My sister taught me to\nlisten to the water. It\nsounds different here.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside4Mind"
+msgid "13082"
+msgstr "I heard a voice in the\nfalling water last night.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside5"
+msgid "13083"
+msgstr "I tend the garden before\nthe lamps are lit. Even\nhere, things can grow.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside5Mind"
+msgid "13084"
+msgstr "The seedlings turned\ntoward the pond again.\nThere is no sun there.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside6"
+msgid "13085"
+msgstr "We sing for those who have\nnot returned. You need not\nknow the words to join us.{end_wait}"
+
+msgctxt "MsgMoonlightLocalInside6Mind"
+msgid "13086"
+msgstr "Tonight I cannot\nremember the last verse.{end_wait}"

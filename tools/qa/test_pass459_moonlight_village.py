@@ -1,4 +1,4 @@
-"""Static source acceptance for the unregistered moonlight village prototype."""
+"""Static source acceptance for the local-only moonlight village."""
 import sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -50,8 +50,34 @@ class Village(unittest.TestCase):
         self.assertTrue(set(v.DOORS.values())<seen)
         px,py,pw,ph=v.POND;self.assertFalse(seen&{(x,y) for y in range(py,py+ph) for x in range(px,px+pw)})
         for x,y in v.NPCS:self.assertTrue(any((x+dx,y+dy) in seen for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]))
-    def test_no_registration(self):
-        self.assertFalse(self.d['registered'])
-        self.assertNotIn('Field_FabMoonlightVillage',(ROOT/'games/tbs/src/field/maps.c').read_text())
+    def test_local_registration(self):
+        self.assertTrue(self.d['registered'])
+        directory=(ROOT/'games/tbs/src/system/resource/directory.s').read_text()
+        self.assertIn('resource Field_FabMoonlightVillage, Field_FabMoonlightVillage',directory)
+        registered=ROOT/'games/tbs/src/map/fab_moonlightvillage/map.txt'
+        self.assertEqual(registered.read_text(),(self.out/'map.txt').read_text())
+        _,cells,_=viewer.grid(registered.read_text())
+        for name,(x,y) in v.DOORS.items():
+            self.assertEqual(cells[y*128+x][1],v.DOOR_IDS[name])
+        tables=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
+        for name in ('KeeperHome','Inn','WesternHome','EasternHome','MeetingHouse'):
+            self.assertIn('NorthroadMoonlight'+name+'Exits',tables)
+        # Do not silently publish an overworld coordinate or enable a second tint.
+        self.assertNotIn('SceneId_NorthroadMoonlightVillage',(ROOT/'games/tbs/include/ashfall_day_night.h').read_text())
+
+    def test_terrace_actors_ground_relative_and_inn_service(self):
+        tables=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
+        actors=tables.split('sNorthroadMoonlightVillageActors[] = {',1)[1].split('};',1)[0]
+        # Spawn adds terrain height; nonzero template height would float.
+        self.assertNotIn('PIXELS(48)',actors)
+        self.assertEqual(actors.count('PIXELS(0)'),8)
+        inn=tables.split('sNorthroadMoonlightInnActors[] = {',1)[1].split('};',1)[0]
+        self.assertIn('PIXELS(152), PIXELS(0), PIXELS(120)',inn)
+        self.assertIn('EVENT(Northroad_TalkMoonlightInn)',tables)
+        service=(ROOT/'games/tbs/src/scene/northroad.c').read_text()
+        self.assertIn('Inn_CheckIn(INN_MOONLIGHT_VILLAGE, ACTOR_FIRST_PLACED)',service)
+        price=(ROOT/'games/tbs/src/shop/shop/inn.c').read_text()
+        self.assertIn('if (innId == INN_MOONLIGHT_VILLAGE)\n    return 10;',price)
+
 
 if __name__=='__main__':unittest.main()

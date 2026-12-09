@@ -631,6 +631,22 @@ Resource_DirectoryTable:
 	resource Field_FabHollowRootsF3_TilesB, Field_FabHollowRootsF3_TilesB
 	resource Field_FabHollowRootsF3_TilesC, Field_FabHollowRootsF3_TilesC
 	resource Field_FabHollowRootsF3_TilesD, Field_FabHollowRootsF3_TilesD
+	resource Field_FabMoonlightKeeperHome, Field_FabMoonlightKeeperHome
+	resource Field_FabMoonlightInn, Field_FabMoonlightInn
+	resource Field_FabMoonlightWestHome, Field_FabMoonlightWestHome
+	resource Field_FabMoonlightEastHome, Field_FabMoonlightEastHome
+	resource Field_FabMoonlightMeeting, Field_FabMoonlightMeeting
+	resource Field_FabMoonlightMeeting_Palette, Field_FabMoonlightMeeting_Palette
+	resource Field_FabMoonlightMeeting_TilesA, Field_FabMoonlightMeeting_TilesA
+	resource Field_FabMoonlightMeeting_TilesB, Field_FabMoonlightMeeting_TilesB
+	resource Field_FabMoonlightMeeting_TilesC, Field_FabMoonlightMeeting_TilesC
+	resource Field_FabMoonlightMeeting_TilesD, Field_FabMoonlightMeeting_TilesD
+	resource Field_FabMoonlightVillage, Field_FabMoonlightVillage
+	resource Field_FabMoonlightVillage_Palette, Field_FabMoonlightVillage_Palette
+	resource Field_FabMoonlightVillage_TilesA, Field_FabMoonlightVillage_TilesA
+	resource Field_FabMoonlightVillage_TilesB, Field_FabMoonlightVillage_TilesB
+	resource Field_FabMoonlightVillage_TilesC, Field_FabMoonlightVillage_TilesC
+	resource Field_FabMoonlightVillage_TilesD, Field_FabMoonlightVillage_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

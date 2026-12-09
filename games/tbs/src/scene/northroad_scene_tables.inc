@@ -265,3 +265,164 @@ static struct Trigger sNorthroadVeylanPilotHomeTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgVeylanResidentialPilotHomeThought) },
     { TRIGGERS_END },
 };
+
+/* NorthroadMoonlightVillage (scene_gen moonlight_local: Map Factory map row 265) */
+static struct SceneEntrance sNorthroadMoonlightVillageEntrances[] = {
+{ 1, CONDITION_ALWAYS, 296, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 104, 48, 232, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 3, CONDITION_ALWAYS, 440, 48, 216, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 4, CONDITION_ALWAYS, 104, 0, 440, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 5, CONDITION_ALWAYS, 456, 0, 440, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 6, CONDITION_ALWAYS, 280, 48, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadMoonlightVillageExits[] = {
+SCENE_EXITS(NorthroadMoonlightVillage),
+SCENE_EXIT(2, NorthroadMoonlightKeeperHome, 1),
+SCENE_EXIT(3, NorthroadMoonlightInn, 1),
+SCENE_EXIT(4, NorthroadMoonlightWesternHome, 1),
+SCENE_EXIT(5, NorthroadMoonlightEasternHome, 1),
+SCENE_EXIT(6, NorthroadMoonlightMeetingHouse, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadMoonlightVillageActors[] = {
+    /* Template height is relative to terrain, not absolute elevation. */
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), PIXELS(0), PIXELS(200), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(376), PIXELS(0), PIXELS(184), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(216), PIXELS(0), PIXELS(312), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(344), PIXELS(0), PIXELS(408), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(280), PIXELS(0), PIXELS(216), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(456), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(440), PIXELS(0), PIXELS(312), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(360), PIXELS(0), PIXELS(456), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadMoonlightVillageTriggers[] = {
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3 },
+    { TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4 },
+    { TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5 },
+    { TRIGGER_EXIT, 6, CONDITION_ALWAYS, 6 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside0) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside0Mind) },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside1) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside1Mind) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside2) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 10, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside2Mind) },
+    { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside3) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 11, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside3Mind) },
+    { TRIGGER_TALK, 12, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside4) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 12, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside4Mind) },
+    { TRIGGER_TALK, 13, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside5) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 13, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside5Mind) },
+    { TRIGGER_TALK, 14, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside6) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 14, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside6Mind) },
+    { TRIGGER_TALK, 15, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside7) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 15, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside7Mind) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadMoonlightKeeperHome (scene_gen moonlight_local: Map Factory map row 260) */
+static struct SceneEntrance sNorthroadMoonlightKeeperHomeEntrances[] = {
+{ 1, CONDITION_ALWAYS, 152, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadMoonlightKeeperHomeExits[] = {
+SCENE_EXITS(NorthroadMoonlightKeeperHome),
+SCENE_EXIT(1, NorthroadMoonlightVillage, 2),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadMoonlightKeeperHomeActors[] = {
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadMoonlightKeeperHomeTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside2) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside2Mind) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadMoonlightInn (scene_gen moonlight_local: Map Factory map row 261) */
+static struct SceneEntrance sNorthroadMoonlightInnEntrances[] = {
+{ 1, CONDITION_ALWAYS, 120, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadMoonlightInnExits[] = {
+SCENE_EXITS(NorthroadMoonlightInn),
+SCENE_EXIT(1, NorthroadMoonlightVillage, 3),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadMoonlightInnActors[] = {
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(152), PIXELS(0), PIXELS(120), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadMoonlightInnTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkMoonlightInn) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside3Mind) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadMoonlightWesternHome (scene_gen moonlight_local: Map Factory map row 262) */
+static struct SceneEntrance sNorthroadMoonlightWesternHomeEntrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 152, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadMoonlightWesternHomeExits[] = {
+SCENE_EXITS(NorthroadMoonlightWesternHome),
+SCENE_EXIT(1, NorthroadMoonlightVillage, 4),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadMoonlightWesternHomeActors[] = {
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(88), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadMoonlightWesternHomeTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside4) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside4Mind) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadMoonlightEasternHome (scene_gen moonlight_local: Map Factory map row 263) */
+static struct SceneEntrance sNorthroadMoonlightEasternHomeEntrances[] = {
+{ 1, CONDITION_ALWAYS, 136, 0, 168, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadMoonlightEasternHomeExits[] = {
+SCENE_EXITS(NorthroadMoonlightEasternHome),
+SCENE_EXIT(1, NorthroadMoonlightVillage, 5),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadMoonlightEasternHomeActors[] = {
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(120), PIXELS(0), PIXELS(88), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadMoonlightEasternHomeTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside5) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside5Mind) },
+    { TRIGGERS_END },
+};
+
+/* NorthroadMoonlightMeetingHouse (scene_gen moonlight_local: Map Factory map row 264) */
+static struct SceneEntrance sNorthroadMoonlightMeetingHouseEntrances[] = {
+{ 1, CONDITION_ALWAYS, 168, 0, 248, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadMoonlightMeetingHouseExits[] = {
+SCENE_EXITS(NorthroadMoonlightMeetingHouse),
+SCENE_EXIT(1, NorthroadMoonlightVillage, 6),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadMoonlightMeetingHouseActors[] = {
+    { SPRITE_TLA_GAROH_VILLAGER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(168), PIXELS(0), PIXELS(136), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadMoonlightMeetingHouseTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6Mind) },
+    { TRIGGERS_END },
+};
