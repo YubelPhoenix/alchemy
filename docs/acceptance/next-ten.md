@@ -17,24 +17,24 @@ checkpoints. That one chain closes every ⬜ [N] item below, instead of ten sepa
 
 | # | Assignment | Owner (proposed) | Open items |
 |---|---|---|---|
-| 11 | goma | GPT | 4 |
+| 11 | goma | GPT | 3 |
 | 12 | bilibin | GPT | 5 |
 | 13 | mogall | GPT | 4 |
 | 14 | mercury | GPT | 3 |
-| 15 | fuchin | GPT | 4 |
+| 15 | fuchin | GPT | 3 |
 | 16 | lamakan | GPT (Raven approval first) | 4 |
 | 17 | kalay | GPT | 5 |
 | 18 | tolbi | GPT (Raven approval first) | 5 |
 | 19 | altmiller | GPT, collision check by Claude | 4 |
 | 20 | lalivero | GPT | 5 |
 
-43 open items: 18 D, 10 N, 10 R, 5 S-or-readback. The 10 N are one Campaignforge chain.
+41 open items: 16 D, 10 N, 10 R, 5 S-or-readback (Round 39: two D items passed). The 10 N are one Campaignforge chain.
 
 ---
 
 ### 11. goma (Goma Cave)
 - ✅ [D] Bridge battle with formation 400: retreat No, reapproach Yes, exactly three enemies, entrance 97, flags and coins (Pass 457).
-- ⬜ [D] Move on the Goma crate displaces it and records the cargo evidence. **Fails twice; root cause open.** Fix it, or Raven removes the crate from scope.
+- ✅ [D] Move on the Goma crate displaces it and records the cargo evidence. Round 39 final native diagnostic: settled east facing and complete Move input; flags 0xab5=0, 0xada=1. Earlier failures retained.
 - ⬜ [D] The full-bag reward is withheld, then granted on return.
 - ⬜ [N] Natural arrival through the bridge battle, then exit toward Bilibin, with Save/Continue.
 - ⬜ [R] Raven approves.
@@ -64,7 +64,7 @@ checkpoints. That one chain closes every ⬜ [N] item below, instead of ten sepa
 
 ### 15. fuchin (Fuchin Temple)
 - ✅ [D] Ape decline and victory, formation 138 (Pass 456). Monk branches No/No and No/Yes (Pass 457).
-- ⬜ [D] Nyunpa acceptance reaches the trial flag. **Failed in Pass 456 and retained.** Fix it, or triage it as a harness fault with a passing rerun.
+- ✅ [D] Nyunpa acceptance reaches the trial flag. Original scenario passed on Round 39 final ROM: 0x891=1, dialogue closed. Pass 456 failure retained as history; exact cause not proven.
 - ⬜ [D] The whole encounter (Ape → Nyunpa → Heart presentation) in one run on the current ROM.
 - ⬜ [N] Natural arrival and exit.
 - ⬜ [R] Raven approves, including Heart's portrait timing.
@@ -113,8 +113,8 @@ checkpoints. That one chain closes every ⬜ [N] item below, instead of ten sepa
 ---
 
 ## What this means for Ayre
-- **18 [D] items** are mostly "run what was tested in pieces as one continuous run on the current ROM". Each is a single Campaignforge scenario.
+- **16 remaining [D] items** are mostly "run what was tested in pieces as one continuous run on the current ROM". Each is a single Campaignforge scenario.
 - **10 [N] items** are one recorded natural chain. Do it once, after the [D] items for those locations are green, so it doesn't need re-recording.
 - **5 readback items** batch into about five native runs of screenshots.
 - **10 [R] items** wait on Raven. Two gates (Lamakan, Tolbi) also wait on the Ash Jenna approval.
-- **Three hard defects:** the Goma crate Move, Nyunpa acceptance and the Altmiller walk-in collision. These are the only items that need real debugging.
+- **Remaining known defect in the original three:** Altmiller walk-in collision. Goma crate and Nyunpa diagnostics passed in Round 39; Goma natural exit and Fuchin continuous encounter remain open.

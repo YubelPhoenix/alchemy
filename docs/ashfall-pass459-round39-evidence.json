@@ -1,0 +1,41 @@
+{
+  "round": 39,
+  "base": "f203aebb71",
+  "rom_sha256": "2fa2d883a3c5bca2d652e12380f574feb3cb5b9d3cc4ef06a39cb128781902e5",
+  "elf_sha256": "1aea4c2fc89079a8457958a26c3768b06bff5ba8e5983eebd8573a39238965ac",
+  "reports": {
+    "crate-final": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "report_sha256": "d7bee55b8f9bceae25993e24f93efd9ba63e542ea089bb71f2ea10e091d2b287",
+      "archive_path": "crate-final/report.json"
+    },
+    "nyunpa-final": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "report_sha256": "bafbd466e3bdfe1da1192303d463984f9696f506c154fba565f197e0310bce44",
+      "archive_path": "nyunpa-final/report.json"
+    },
+    "earned-goma-reunion-persist": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "report_sha256": "738e649049eef56c15bfe07a54bd8382bfb1afed953387d878270f5f9ddcc8b6",
+      "archive_path": "earned-goma-reunion-persist/report.json"
+    }
+  },
+  "earned_source_sha256": "283d4ea6ab6f24aceb041ddb56721536e7a8f52a5e9d9e4108a3235980cca5e8",
+  "earned_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
+  "earned_save": "docs/acceptance/library/goma-ivan-rejoined.sav",
+  "passed_checklist_items": [
+    "goma: Move cargo obstruction",
+    "fuchin: Nyunpa acceptance"
+  ],
+  "outstanding": [
+    "Goma second Move and onward bridge route, full-bag reward retry",
+    "Fuchin continuous encounter",
+    "All author approvals unchanged",
+    "GitHub sync and generator import",
+    "Other five workstreams not advanced in this round"
+  ],
+  "historical_failures_retained": true
+}
