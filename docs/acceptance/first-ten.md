@@ -32,7 +32,7 @@ Previously evidenced:
 - Pass393–394 diagnostic Menardi duel pattern/victory/return/Star Room; guarded Kraden responsibility and restricted-access text.
 
 Remaining checklist (including newly resolved items):
-- [ ] `sol-01` [N] Solve seal puzzle from earned Sol checkpoint. — open; evidence: pending
+- [ ] `sol-01` [N] Solve seal puzzle from earned Sol checkpoint. — open; evidence: 1369, 1367, 1364, 1366
 - [ ] `sol-02` [N] Win Menardi duel with earned party. — open; evidence: pending
 - [ ] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — open; evidence: pending
 - [ ] `sol-04` [N] Leave Sol to adult Vale and keep native checkpoint. — open; evidence: pending
@@ -121,7 +121,7 @@ Previously evidenced:
 
 Remaining checklist (including newly resolved items):
 - [ ] `gondowan-01` [D] Suhalla battle victory and defeat outcome. — open; evidence: 1348, 1349
-- [ ] `gondowan-02` [D] Read back 09781 and 09784–09786. — open; evidence: pending
+- [x] `gondowan-02` [D] Read back 09781 and 09784–09786. — passed; evidence: 1361, 1362
 - [x] `gondowan-03` [D] Heart gate watch acknowledgement with and without warning. — passed; evidence: 1350, 1351, 1352
 - [ ] `gondowan-04` [N] Natural testimony into battle. — open; evidence: pending
 - [ ] `gondowan-05` [R] Approve Gondowan campaign. — awaiting_author; evidence: pending

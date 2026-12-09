@@ -255,6 +255,7 @@ class CoherentFlags(unittest.TestCase):
 class StrictWalk(unittest.TestCase):
     def fixture(self, end):
         r = object.__new__(Run); r.rep={'steps':[]}; r.start_scene=8; r.trace=[]
+        r.snap=lambda: {'scene':8,'x':0,'z':0}
         r.walk=lambda *a, **k: end; r.shot=lambda n: n+'.png'
         return r
     def test_stalled_walk_is_not_passed(self):
@@ -318,3 +319,30 @@ class ActorStageCondition(unittest.TestCase):
         self.assertTrue(r.check({'actor_present': {'3':False}}, {}))
         with self.assertRaises(Fail): r.check({'actor_near': {'3':[280,428,17]}}, {})
         with self.assertRaises(Fail): r.check({'actor_present': {'3':1}}, {})
+
+class MapRouteSceneBoundary(unittest.TestCase):
+    def test_map_route_stops_at_unexpected_scene_instead_of_walking_in_battle(self):
+        from unittest.mock import patch
+        r = object.__new__(Run); r.rep = {'steps': []}
+        r.snap = lambda: {'scene': 15, 'x': 10, 'z': 20}
+        calls = []
+        def walk(x, z, **kw):
+            calls.append((x,z)); r.trace = [(15,10,20)]
+            return {'scene': 510, 'x': 0, 'z': 0}
+        r.walk = walk; r.shot = lambda n: n+'.png'
+        with patch('pathing.route', return_value=([(10,30),(40,30),(40,50)], 10)):
+            with self.assertRaisesRegex(Fail, 'scene 510, wanted 15'):
+                r.step(0, {'walk_to':[40,50], 'map':'fixture'})
+        self.assertEqual(calls, [(10,30)])
+        self.assertEqual(r.rep['steps'][0]['end']['scene'],510)
+
+    def test_map_route_accepts_explicit_expected_scene_transition(self):
+        from unittest.mock import patch
+        r = object.__new__(Run); r.rep = {'steps': []}
+        r.snap = lambda: {'scene': 15, 'x': 10, 'z': 20}
+        def walk(x, z, **kw):
+            r.trace = [(15,10,20)]; return {'scene': 16, 'x': 100, 'z': 200}
+        r.walk = walk
+        with patch('pathing.route', return_value=([(10,30),(40,50)], 10)):
+            r.step(0, {'walk_to':[40,50], 'map':'fixture', 'expect_scene':16})
+        self.assertTrue(r.rep['steps'][0]['ok'])

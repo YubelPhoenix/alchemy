@@ -1,0 +1,93 @@
+{
+  "name": "sol-first-corridor-with-encounters",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumCorridor",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumCorridor",
+        "entrance": 1
+      }
+    },
+    {
+      "walk_to": [
+        56,
+        616
+      ],
+      "map": "Field_Map013",
+      "avoid_behaviors": [
+        1,
+        2
+      ],
+      "tol": 5,
+      "budget": 150,
+      "max_random_battles": 5
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "entrance": 1
+      }
+    },
+    {
+      "shot": "first-relief-room"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb10",
+          "0xb11",
+          "0x81a"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "entrance": 1
+      }
+    }
+  ]
+}

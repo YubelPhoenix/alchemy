@@ -76,7 +76,12 @@
           "kind": "N",
           "requirement": "Solve seal puzzle from earned Sol checkpoint.",
           "status": "open",
-          "evidence": []
+          "evidence": [
+            1369,
+            1367,
+            1364,
+            1366
+          ]
         },
         {
           "id": "sol-02",
@@ -413,8 +418,11 @@
           "id": "gondowan-02",
           "kind": "D",
           "requirement": "Read back 09781 and 09784–09786.",
-          "status": "open",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            1361,
+            1362
+          ]
         },
         {
           "id": "gondowan-03",

@@ -379,28 +379,59 @@ class Run:
                 s.rep['steps'].append(rec); raise Fail('battle checkpoint outside initialized battle')
         elif kind == 'note': pass
         elif kind == 'walk_to':
-            if st.get('map'):   # collision-aware: route over the map's cells, then walk corner to corner
+            here = s.snap(); origin = here['scene']; trace = []; battles = []
+            # Optional, bounded ordinary-input battle handling for earned routes.
+            # Only resume after a victory returning to the ORIGINAL field scene.
+            max_battles = st.get('max_random_battles', 0)
+            if not isinstance(max_battles, int) or not 0 <= max_battles <= 20:
+                raise Fail('max_random_battles must be an integer from 0 to 20')
+            target_scene = s.scene_id(st['expect_scene']) if 'expect_scene' in st else origin
+            pts = [tuple(st['walk_to'])]
+            if st.get('map'):
                 import pathing
-                here = s.snap(); trace = []
                 try: pts, n = pathing.route(st['map'], (here['x'], here['z']), st['walk_to'], st.get('layer', 0), st.get('avoid', ()), st.get('avoid_behaviors', ()))
                 except ValueError as e: rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail(f'walk_to: {e}')
                 rec['route'] = dict(cells=n, waypoints=[list(p) for p in pts])
-                for wx, wz in pts[:-1]:
-                    s.walk(wx, wz, tol=6, budget=st.get('budget', 60)); trace += s.trace
-                r = s.walk(*st['walk_to'], tol=st.get('tol', 10), budget=st.get('budget', 60)); s.trace = trace + s.trace
-            else:
-                r = s.walk(*st['walk_to'], tol=st.get('tol', 10), budget=st.get('budget', 60))
-            rec['end'] = r; rec['trace'] = s.trace[::max(1, len(s.trace) // 40)]
-            target_scene = s.scene_id(st['expect_scene']) if 'expect_scene' in st else s.start_scene
-            target_x, target_z = st['walk_to']; tol = st.get('tol', 10)
+            r = here
             problem = None
-            if r['scene'] != target_scene:
+            for j, (wx, wz) in enumerate(pts):
+                tol = st.get('tol', 10) if j == len(pts)-1 else 6
+                while True:
+                    r = s.walk(wx, wz, tol=tol, budget=st.get('budget', 60)); trace += s.trace
+                    if r['scene'] != 510 or target_scene == 510 or len(battles) >= max_battles:
+                        break
+                    from battle_controller import BattleReader, fight as fight_battle
+                    reader = BattleReader(s.g, s.sym)
+                    for _ in range(24):
+                        if reader.snapshot().get('active'): break
+                        s.sleep(0.5)
+                    else:
+                        problem = 'walk_to: encounter never initialized'; break
+                    folder = s.out / f'walk-{i}-battle-{len(battles)+1}'; folder.mkdir(exist_ok=True)
+                    initial = reader.snapshot()
+                    result = fight_battle(s.s, reader, folder, max_seconds=st.get('battle_max_seconds', 240), log=lambda *a: None)
+                    s.sleep(2)
+                    r = s.snap()
+                    battle = {k: result.get(k) for k in ('ending', 'sequence_result', 'formation', 'seconds', 'game_seconds', 'return_scene')}
+                    battle.update(initial=initial, final_field=r, screenshot_dir=folder.name)
+                    battles.append(battle); rec['encounters'] = battles
+                    # Preserve results even if a later waypoint fails.
+                    (folder / 'battle.json').write_text(json.dumps(result, indent=2, default=str))
+                    if result.get('ending') != 'victory' or r['scene'] != origin:
+                        problem = f'walk_to: encounter ended {result.get("ending")} in scene {r["scene"]}, wanted victory in {origin}'; break
+                if problem or r['scene'] != origin:
+                    break  # never feed remaining map waypoints into another scene
+                if abs(r['x'] - wx) > tol or abs(r['z'] - wz) > tol:
+                    problem = f'walk_to did not reach ({wx},{wz}) within {tol}: ({r["x"]:.1f},{r["z"]:.1f})'; break
+            s.trace = trace; rec['end'] = r; rec['trace'] = trace[::max(1, len(trace) // 40)]
+            target_x, target_z = st['walk_to']; tol = st.get('tol', 10)
+            if not problem and r['scene'] != target_scene:
                 problem = f'walk_to ended in scene {r["scene"]}, wanted {target_scene}'
-            elif target_scene == s.start_scene and (abs(r['x'] - target_x) > tol or abs(r['z'] - target_z) > tol):
+            elif not problem and target_scene == origin and (abs(r['x'] - target_x) > tol or abs(r['z'] - target_z) > tol):
                 problem = f'walk_to did not reach ({target_x},{target_z}) within {tol}: ({r["x"]:.1f},{r["z"]:.1f})'
             if problem:
                 rec['file'] = s.shot(f'FAIL-{i}'); rec['ok'] = False
-                s.rep['steps'].append(rec); s.rep['trace'] = s.trace
+                s.rep['steps'].append(rec); s.rep['trace'] = trace
                 raise Fail(problem)
             rec['ok'] = True
         elif kind == 'until':
