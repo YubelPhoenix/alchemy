@@ -12,10 +12,11 @@ TARGET=ROOT/'games/tbs/src/graphics/battle_bg/grassland.png'
 # Slot -> original underlying sky colour, endpoint at sunset and night.
 # Identical daytime colour hides celestial geometry until the sky darkens.
 # Slot 92 is reserved for an optional cloud-edge star; unused in this layout.
-CELESTIAL={60:(96,(16,9,21),(24,26,27)),127:(96,(16,9,21),(15,19,23)),99:(95,(20,12,23),(9,14,20)),126:(96,(16,9,21),(11,16,24)),91:(97,(18,10,22),(10,15,22)),92:(94,(22,14,23),(12,17,24))}
-# Hand-selected sky & distant cloud colours. Lower, warmer haze at sunset;
-# at night the bright daytime cloud banks become thin cool horizon clouds.
-SKY_SUN={93:(26,17,19),94:(22,14,23),95:(20,12,23),96:(16,9,21),97:(18,10,22),1:(30,19,13),2:(29,18,14),3:(28,17,15),4:(27,16,16),5:(25,15,17),6:(23,14,18),7:(24,14,18)}
+# Restrained rose-gold sunset: consecutive cloud ramps change gradually in
+# luminance and hue. Keep the sky/cloud boundary soft rather than making
+# bright orange ribbons with purple outlines. Celestial slots match sky.
+CELESTIAL={60:(96,(16,13,20),(24,26,27)),127:(96,(16,13,20),(15,19,23)),99:(95,(20,16,22),(9,14,20)),126:(96,(16,13,20),(11,16,24)),91:(97,(18,15,21),(10,15,22)),92:(94,(22,18,23),(12,17,24))}
+SKY_SUN={93:(24,20,24),94:(22,18,23),95:(20,16,22),96:(16,13,20),97:(18,15,21),1:(30,26,23),2:(29,25,23),3:(28,24,23),4:(27,23,23),5:(26,22,23),6:(25,21,24),7:(25,21,23)}
 SKY_NIGHT={93:(4,6,12),94:(3,5,11),95:(2,4,10),96:(1,3,8),97:(2,3,9),1:(7,9,15),2:(6,8,14),3:(5,8,14),4:(5,7,13),5:(4,7,13),6:(4,6,12),7:(4,6,12)}
 def pack(c):return c[0]|c[1]<<5|c[2]<<10
 
