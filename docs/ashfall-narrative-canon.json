@@ -251,6 +251,9 @@
  ],
  "story_implies": {
   "about": "Mandatory progression implications the code cannot derive (later story flag implies earlier). Add as verified. The engine already derives implications from where flags are set (cflow.SceneModel.implications).",
-  "FLAG_COLOSSO_OVER": []
+  "FLAG_COLOSSO_OVER": [],
+  "FLAG_DARK_ASH_JENNA_TOLBI": ["FLAG_COLOSSO_OVER", "FLAG_DARK_FINALE_DONE"],
+  "FLAG_DARK_ASH_JENNA_LALIVERO": ["FLAG_DARK_ASH_JENNA_TOLBI"],
+  "ash_jenna_note": "Verified 2026-12-09 at 1414ebb111: ACTOR_TOLBI_ASH_JENNA is parked off-map (tolbi.c:1147) and placed only under COLOSSO_OVER && DARK_FINALE_DONE (tolbi.c:519); its talk event is the only setter of DARK_ASH_JENNA_TOLBI (tolbi.c:799). ACTOR_LALIVERO_ASH_JENNA is parked (lalivero.c:2177) and placed only under DARK_ASH_JENNA_TOLBI (lalivero.c:1929); its talk event is the only setter of DARK_ASH_JENNA_LALIVERO (lalivero.c:495). The engine does not yet read setup-time actor placement."
  }
 }
