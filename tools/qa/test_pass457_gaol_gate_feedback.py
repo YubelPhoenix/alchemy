@@ -36,6 +36,8 @@ def test_ward_footprints_and_routes():
     old=subprocess.check_output(['git','show','faab942324:'+rel],cwd=ROOT,text=True).splitlines()
     now=(ROOT/rel).read_text().splitlines(); a=[r.split() for r in old[1:]];b=[r.split() for r in now[1:]]
     assert old[0]==now[0]
+    # Approved Pass459 masonry changes only the ordinary floor picture.
+    b=[[('65:'+c.split(':',1)[1]) if int(c.split(':')[0],16) in range(434,439) else c for c in r] for r in b]
     assert {(x,y) for y,(r,t) in enumerate(zip(a,b)) for x,(c,d) in enumerate(zip(r,t)) if c!=d}=={(4,15),(5,15),(4,39),(5,39)}
     s=mapfab.Source.get('map_editor_gaolward')
     for x in (4,5):

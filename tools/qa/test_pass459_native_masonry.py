@@ -1,0 +1,36 @@
+"""Approved native TLA masonry is a visual-only change, including state donors."""
+from pathlib import Path
+import hashlib,sys
+import pytest
+ROOT=Path(__file__).resolve().parents[2]
+sys.path[:0]=[str(ROOT/'tools/ashfall_devkit/map_factory'),str(ROOT/'tools/qa/map_graphics')]
+import mapfab
+
+ROOMS={
+ 'gaolintake':('563fd2f285f3efde7bec436592ac77388a4d3955ce87a70a69f95fd25c06a788',200),
+ 'gaolward':('fcdafcc5b81fe64bf5003e142fc3b8be6d46a2d27140896795003630830dd151',239),
+ 'gaolarchive':('7cec4ca75ebc09b523b947858aa556bd2e5d41bbbbbd020d50ce05edf2b8fd86',243),
+ 'blackmere':('de62e8fad4c66d93f55c2c68c60f9d7274e2775701fdde574c25303f3854ecaf',103),
+}
+@pytest.mark.parametrize('room',ROOMS)
+def test_only_approved_art_variants(room):
+    p=ROOT/'games/tbs/src/map'/('map_editor_'+room);a=(p/'map.txt').read_text().splitlines();g=[r.split() for r in a[1:]];n=0
+    start,base=(907,906) if room=='blackmere' else (434,101)
+    for r in g:
+        for i,c in enumerate(r):
+            v,b,s=c.split(':');m=int(v,16)
+            if start<=m&4095<start+5:
+                assert int(b,16)==0
+                r[i]=f'{(m&0xf000)|base:x}:{b}:{s}';n+=1
+    assert n==ROOMS[room][1]
+    actual=hashlib.sha256((a[0]+'\n'+'\n'.join(' '.join(r) for r in g)+'\n').encode()).hexdigest()
+    assert actual==ROOMS[room][0]  # includes the prior cell release and all offscreen donors
+    src=mapfab.Source.get('map_editor_'+room)
+    assert not mapfab.project().render(src.row)[1]
+    assert len(src.d['mt'])==(912 if room=='blackmere' else 439)
+    assert len(src.d['palette'])==224
+
+def test_shared_archive_masonry():
+    a=mapfab.Source.get('map_editor_gaolarchive');w=mapfab.Source.get('map_editor_gaolward')
+    assert a.labels[1:6]==w.labels[1:6]
+    for i in [101,416,417,418,426,*range(434,439)]:assert a.d['mt'][i]==w.d['mt'][i]
