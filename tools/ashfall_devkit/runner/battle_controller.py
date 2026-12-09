@@ -56,6 +56,11 @@ class BattleReader:
     def sequence_result(self):
         return struct.unpack('<h', self.g.read(self.sym['gSaveBlock'] + SEQUENCE_RESULT, 2))[0]
 
+    def scene(self):
+        self.g.halt()
+        try: return struct.unpack('<H', self.g.read(self.sym['gSaveBlock'] + 448, 2))[0]
+        finally: self.g.resume()
+
     def snapshot(self):
         self.g.halt()
         try:
@@ -81,54 +86,64 @@ def menu_up(session):
     return px[0] < 60 and px[1] > 80 and px[2] > 120
 
 
+def game_clock(session):
+    """Use emulated seconds for headless budgets, wall time for Qt."""
+    return session.frames / 60 if hasattr(session, 'frames') else time.monotonic()
+
+
+def game_wait(session, seconds):
+    if hasattr(session, 'advance'): session.advance(seconds)
+    else: time.sleep(seconds)
+
+
 def fight(session, reader, out, strategy='attack', max_seconds=240, log=print):
-    """Drive one battle to its end. Returns the report dict."""
+    """Drive one battle to its end. Never wait for a result *value change*:
+    Scene_ReturnFromSequence writes the result before changing sceneId, and
+    two consecutive victories can produce the same count. Use scene exit as
+    the field-battle completion boundary, not a stale value or HP alone.
+    """
     report = dict(evidence='diagnostic native gameplay', strategy=strategy, rounds=[], snapshots=[])
-    start = time.time(); first = None; last_menu = 0; shots = 0
-    while time.time() - start < max_seconds:
+    wall_start = time.monotonic(); start = game_clock(session)
+    first = None; last_menu = start - 1; shots = 0; next_shot = start
+    field_battle = False; observed_outcome = None
+    while game_clock(session) - start < max_seconds:
+        scene = reader.scene()
+        if first is not None and field_battle and scene != 0x1fe:
+            report['return_scene'] = scene
+            report['sequence_result'] = reader.sequence_result()
+            r = report['sequence_result']
+            ending = 'defeat' if r == -1 else 'fled' if r == 999 else 'victory' if 0 < r <= 6 else 'unknown'
+            report['ending'] = ending if observed_outcome is None or observed_outcome == ending else 'inconsistent_result'
+            break
         snap = reader.snapshot()
-        if first is not None and not snap.get('active'):
-            report['ending'] = 'closed'; break  # the battle ended between reads
+        if first is not None and not field_battle and not snap.get('active'):
+            # Debug battle: no field return / sequence result guaranteed.
+            report['sequence_result'] = reader.sequence_result()
+            report['ending'] = observed_outcome or 'closed'
+            break
         if snap.get('active'):
             report['last'] = snap
             if first is None:
                 first = snap; report['formation'] = snap['formation']
                 report['initial'] = snap; report['result_before'] = snap['sequence_result']
-            enemies_down = all(e['hp'] <= 0 for e in snap['enemies'])
-            party_down = all(p['hp'] <= 0 for p in snap['party'])
+                field_battle = scene == 0x1fe
+            enemies_down = bool(snap['enemies']) and all(e['hp'] <= 0 for e in snap['enemies'])
+            party_down = bool(snap['party']) and all(p['hp'] <= 0 for p in snap['party'])
             if enemies_down or party_down:
-                report['ending'] = 'victory' if enemies_down else 'defeat'; report['final'] = snap
-                break
-        if menu_up(session):
-            # A command box: Fight, then each member's Attack and target.
-            if time.time() - last_menu > 0.3 and snap.get('active'):
-                report['snapshots'].append(dict(t=round(time.time() - start, 1), **{k: snap[k] for k in ('party', 'enemies')}))
-            session.press('A', 0.45); last_menu = time.time()
+                observed_outcome = 'victory' if enemies_down else 'defeat'; report['final'] = snap
+        if observed_outcome is None and menu_up(session):
+            if game_clock(session) - last_menu > 0.3 and snap.get('active'):
+                report['snapshots'].append(dict(t=round(game_clock(session) - start, 1), **{k: snap[k] for k in ('party', 'enemies')}))
+            session.press('A', 0.45); last_menu = game_clock(session)
         else:
-            session.press('A', 0.9)  # advance a battle message
-        if shots < 40 and int(time.time() - start) % 6 == 0:
-            session.frame(out / f'b{shots:02d}.png'); shots += 1
+            session.press('A', 0.9)
+        if shots < 40 and game_clock(session) >= next_shot:
+            session.frame(out / f'b{shots:02d}.png'); shots += 1; next_shot += 6
     else:
-        report['ending'] = 'timeout'
-    # Clear the victory messages; the result is written as the battle closes.
-    t0 = time.time()
-    while time.time() - t0 < 60:
-        session.press('A', 0.8)
-        r = reader.sequence_result()
-        if report.get('ending') in ('victory', 'defeat', 'closed') and r != report.get('result_before'):
-            report['sequence_result'] = r; break
-    else:
-        report['sequence_result'] = reader.sequence_result()
-    if report.get('ending') == 'closed':  # classify from the engine's own result
-        r = report['sequence_result']
-        last = report.get('last', {})
-        alive = any(p['hp'] > 0 for p in last.get('party', []))
-        report['ending'] = ('defeat' if r == -1 else 'fled' if r == 999 else 'victory' if r > 0
-                            # Debug battles leave the result unwritten: the party was standing at
-                            # the last read and the battle closed, so its enemies were defeated.
-                            else 'victory' if alive else 'defeat')
+        report['ending'] = 'timeout'; report['sequence_result'] = reader.sequence_result()
     session.frame(out / 'end.png')
-    report['seconds'] = round(time.time() - start, 1)
+    report['seconds'] = round(time.monotonic() - wall_start, 3)
+    report['game_seconds'] = round(game_clock(session) - start, 3)
     return report
 
 

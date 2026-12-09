@@ -16,12 +16,12 @@ for diagnostic starts. Battle memory is read only after the battle has closed
 and the field is back, so a stale sequenceResult cannot pass. Evidence class:
 DIAGNOSTIC NATIVE GAMEPLAY (diagnostic start, ordinary key inputs).
 """
-import argparse, json, struct, sys, time
+import argparse, hashlib, json, struct, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import save_patch as sp  # noqa: E402
 from qt_driver import Session  # noqa: E402
-from battle_controller import BattleReader, symbols, menu_up, choose, SEQUENCE_RESULT  # noqa: E402
+from battle_controller import BattleReader, symbols, menu_up, choose, SEQUENCE_RESULT, game_clock, game_wait  # noqa: E402
 
 BATTLE_SCENE = 0x1fe
 BOOT = ['START', 'START'] + ['A'] * 32
@@ -92,6 +92,12 @@ CASES = {
         entry=[('FACE', 'UP', 0xc000), ('A', 0.25, 1.4)],
         strategy='fight', expect=dict(sequence_result=2, scene='SceneId_LamakanDesertCave', entrance=97,
                                       flags={0xaa7: 0, 0xaa8: 0, 0xa9a: 0})),
+    # Pass458's real direct approach starts BEFORE Reveal, unlike the legacy fixture.
+    'lamakan-reveal-guard-victory': dict(
+        fixture='lamakan-pre-reveal.sav', scene='SceneId_LamakanDesertCave',
+        entry=[('L', 0.35, 3.0), ('UP', 0.35, 1.0)],
+        strategy='fight', expect=dict(sequence_result=2, scene='SceneId_LamakanDesertCave', entrance=97,
+                                      flags={0xaa7: 0, 0xaa8: 0, 0xa98: 1, 0xa99: 1, 0xa9a: 0})),
     'survey-alcove-victory': dict(
         fixture='survey-alcove.sav', scene='SceneId_SurveyCavernAncient',
         entry=[('LEFT', 0.45, 0.6), ('A', 0.25, 1.4)],
@@ -144,13 +150,22 @@ def run(case, a):
                fixture=spec['fixture'], strategy=spec['strategy'], expect=spec['expect'])
     save = out / 'diagnostic.sav'
     rep['stamp'] = restamped_copy(Path(a.fixture_dir) / spec['fixture'], rom, sym, save)
-    s = Session(Path(a.appdir), rom, out / 'session', gdb=True, isolate=False, gdb_port=2345, save=save).start()
+    backend = getattr(a, 'backend', 'qt')
+    rep.update(backend=backend, rom_sha256=hashlib.sha256(rom.read_bytes()).hexdigest(),
+               elf_sha256=hashlib.sha256(Path(a.elf).read_bytes()).hexdigest(),
+               fixture_sha256=hashlib.sha256((Path(a.fixture_dir) / spec['fixture']).read_bytes()).hexdigest())
+    if backend == 'headless':
+        from headless.headless_driver import HeadlessSession
+        s = HeadlessSession(rom, out / 'session', save=save).start()
+    else:
+        s = Session(Path(a.appdir), rom, out / 'session', gdb=True, isolate=False, gdb_port=2345, save=save).start()
+    wall_start = time.monotonic(); game_start = game_clock(s)
     try:
         # With its GDB stub on, mGBA waits for a debugger before running:
         # attach and resume first, then boot.
-        time.sleep(3)
+        game_wait(s, 3)
         g = s.gdb(); g.resume(); f = Field(g, sym); reader = BattleReader(g, sym)
-        time.sleep(2)
+        game_wait(s, 2)
         want_scene = sym[spec['scene']]
         # Press through the title and file screen only until the save's scene
         # is running; a stray A in the field would talk, examine or open the
@@ -159,9 +174,9 @@ def run(case, a):
             g.halt(); sc = f.scene(); g.resume()
             if sc == want_scene: break
             s.press(k, 0.4, 0.18)
-        time.sleep(3)
+        game_wait(s, 3)
         for _ in range(4): s.press('B', 0.5, 0.12)
-        time.sleep(1)
+        game_wait(s, 1)
         g.halt(); rep['field_start'] = dict(scene=f.scene(), entrance=f.entrance(), stale_result=f.sequence_result()); g.resume()
         s.frame(out / 'field-start.png')
         if rep['field_start']['scene'] != want_scene:
@@ -182,19 +197,19 @@ def run(case, a):
             g.halt(); sc = f.scene(); g.resume()
             if sc == BATTLE_SCENE: break
         g.halt(); rep['after_entry_leader'] = f.leader() if f.scene() != BATTLE_SCENE else 'battle'; g.resume()
-        t0 = time.time()
-        while time.time() - t0 < 20:
+        t0 = game_clock(s)
+        while game_clock(s) - t0 < 20:
             g.halt(); sc = f.scene(); g.resume()
             if sc == BATTLE_SCENE: break
             s.press('A', 1.0)
         else:
             rep['error'] = f"battle did not start (leader at start {rep['field_start'].get('leader')}, after entry {rep.get('after_entry_leader')}, facing taps {[r and r['facing'] for r in rep.get('face', {}).get('readings', [])]})"; s.frame(out / 'no-battle.png'); return rep
-        time.sleep(3); first = reader.snapshot(); s.frame(out / 'battle.png')
+        game_wait(s, 3); first = reader.snapshot(); s.frame(out / 'battle.png')
         rep['battle'] = dict(formation=first.get('formation'), enemies=[e['hp'] for e in first.get('enemies', [])],
                              party=[p['hp'] for p in first.get('party', [])])
         # Fight or flee until the scene is no longer the battle.
-        t0 = time.time(); fled_tries = 0; at_fight_menu = True; member = 0; chosen = []
-        while time.time() - t0 < a.max_seconds:
+        t0 = game_clock(s); fled_tries = 0; at_fight_menu = True; member = 0; chosen = []
+        while game_clock(s) - t0 < a.max_seconds:
             g.halt(); sc = f.scene(); g.resume()
             if sc != BATTLE_SCENE: break
             if menu_up(s):
@@ -217,7 +232,7 @@ def run(case, a):
         rep['flee_attempts'] = fled_tries if spec['strategy'] == 'flee' else None
         if spec['strategy'] == 'plan': rep['commands_chosen'] = chosen
         # Back on the field: let return events run with no input, then read.
-        time.sleep(6); s.frame(out / 'after.png')
+        game_wait(s, 6); s.frame(out / 'after.png')
         g.halt()
         try:
             rep['after'] = dict(scene=f.scene(), entrance=f.entrance(), sequence_result=f.sequence_result(),
@@ -225,6 +240,8 @@ def run(case, a):
         finally:
             g.resume()
     finally:
+        rep['wall_seconds'] = round(time.monotonic() - wall_start, 3)
+        rep['game_seconds'] = round(game_clock(s) - game_start, 3)
         s.stop()
     e, aft = spec['expect'], rep['after']
     checks = dict(sequence_result=aft['sequence_result'] == e['sequence_result'],
@@ -239,10 +256,11 @@ def run(case, a):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('case', choices=sorted(CASES)); ap.add_argument('--rom', required=True)
-    ap.add_argument('--elf', required=True); ap.add_argument('--appdir', required=True)
+    ap.add_argument('--elf', required=True); ap.add_argument('--appdir'); ap.add_argument('--backend', choices=('qt', 'headless'), default='qt')
     ap.add_argument('--fixture-dir', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--max-seconds', type=int, default=300)
     a = ap.parse_args()
+    if a.backend == 'qt' and not a.appdir: ap.error('--appdir required for Qt')
     rep = run(a.case, a)
     rep.setdefault('passed', False)
     (Path(a.out) / 'report.json').write_text(json.dumps(rep, indent=1))

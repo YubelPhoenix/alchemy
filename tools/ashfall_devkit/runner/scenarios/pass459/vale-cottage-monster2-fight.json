@@ -1,0 +1,138 @@
+{
+  "name": "Vale cottage second consecutive victory (headless regression)",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeKradensCottage",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0x82f": 1,
+          "0x87d": 1,
+          "0x87e": 0
+        },
+        "sequence_result": 1
+      }
+    },
+    {
+      "walk_to": [
+        280,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        280,
+        520
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        392,
+        520
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        392,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 0.6
+    },
+    {
+      "fight": {
+        "start_seconds": 15,
+        "max_seconds": 120,
+        "settle": 6
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0x87d": 1,
+          "0x87e": 1
+        },
+        "sequence_result": 1
+      }
+    },
+    {
+      "wait": 6
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x87e": 1
+        }
+      }
+    },
+    {
+      "shot": "second-monster-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x87d",
+          "0x87e",
+          "0x82f",
+          "0x838"
+        ]
+      }
+    }
+  ],
+  "note": "Use genuine native save from first cottage monster; identical consecutive result counts must not stall battle controller."
+}

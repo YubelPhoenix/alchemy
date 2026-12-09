@@ -837,7 +837,8 @@
           "Pass457: Vigil Ring (former unused item 0x0e; +3 HP regeneration/+10 Venus resistance in definition), optional one-time reward from comparison and exact guardian clear, full bag retains eligibility. Native seeded earned/legacy/unearned/full controls and eligible Save/Continue passed; four initial facing failures preserved. Equipped stat/actual regeneration, free-slot retry and natural route pending.",
           "Pass458: Ossuary vault 24x20 to 34x20; retains 183 prior reachable floor cells, adds 107, preserves special cells and existing guardian/register/reward logic. Nameless crypt examination behavior 55, no new flag or reward. Native diagnostic failure 1110 (dialogue still open after max presses) retained; corrected interaction, traversal and Save/Continue 1111 and connected Gallery-to-Vault register investigation 1112 passed on identical ROM/ELF. 37 focused host tests; 8300 static contracts. No fresh guardian victory, natural access or visual acceptance.",
           "Pass459 implementation/evidence date reconciled; five diagnostic crypt reports already retained.",
-          "Pass459 evidence 1176–1177: 63-step ordinary-input Gallery-to-register route from diagnostic entrance, earned both inscriptions and comparison, native save; byte-exact Continue from that save, 49 steps to actual guardian victory, +1 Spirit Armlet, +1 Vigil Ring at the eastern crypt, duplicate prevention and native Save/Continue. No intervening state patch. Natural world access, representative combat, actual freed-slot retry, equipment and visual/music acceptance remain open."
+          "Pass459 evidence 1176–1177: 63-step ordinary-input Gallery-to-register route from diagnostic entrance, earned both inscriptions and comparison, native save; byte-exact Continue from that save, 49 steps to actual guardian victory, +1 Spirit Armlet, +1 Vigil Ring at the eastern crypt, duplicate prevention and native Save/Continue. No intervening state patch. Natural world access, representative combat, actual freed-slot retry, equipment and visual/music acceptance remain open.",
+          "Pass459 local headless earned-register continuation passed guardian and both rewards on exact prior Pass459 ROM. Claude older fixture on a different CI ROM failed entry; comparison deferred to Claude; no assignment closure."
         ],
         "open_native_failures": [
           {
@@ -1561,7 +1562,8 @@
           "Clarified Vale optional superboss visibility comment; no behavior change.",
           "Two genuine baseline Vale dialogue replacements 07186 and 07219; updated existing Kraden 04112/04114 and Tret hint 12271; one new conditional Laurel thought 12741. Claude pagination used. 137 targeted vanilla replacements, 60 additions. 280 protected messages zero violations; 1471 named layout messages, 1789 pages, max 27 chars. Kraden now explicitly accepts responsibility for the Sol Sanctum seal puzzle; native readback pending.",
           "Pass457 exact aba496348e ROM: independent blank-cartridge three-segment Garet regression (842–844) and new four-segment chain through boulder event (845–848) pass with two/three native byte-exact cartridge handoffs respectively, final in-game Save/Continue. No patch, restamp or savestate. Full Felix rescue/prologue and natural campaign remain open; standalone narrative check timed out, no integration CI approval.",
-          "Pass459: ten linked native controller segments from blank cartridge through Garet, boulder, injured villager (gave-up branch), three earned monster battles and first Felix rescue cutscene; nine byte-exact native save handoffs verified, final 0x83a survives Continue. No game-source change. Full prologue, survivor return, plaza, impact, defeat and adult continuation remain open."
+          "Pass459: ten linked native controller segments from blank cartridge through Garet, boulder, injured villager (gave-up branch), three earned monster battles and first Felix rescue cutscene; nine byte-exact native save handoffs verified, final 0x83a survives Continue. No game-source change. Full prologue, survivor return, plaza, impact, defeat and adult continuation remain open.",
+          "Pass459 local headless runner: blank-cartridge Garet chain repeated twice with two verified native cartridge handoffs each; two consecutive cottage victories confirmed with unchanged result value 1, using existing-save fixtures. No new full-prologue acceptance."
         ],
         "open_native_failures": [
           {
@@ -2111,7 +2113,8 @@
           "Pass457 relief consequences: Native choice-specific dialogue 853/854 pass. Existing survey conditions unchanged; natural battle-to-search-to-docks remains open.",
           "Pass457: earned detour disproof has an actionable downstream choice at Tolbi, without changing cave, battle or exit. Native tests use seeded clues, not natural acquisition.",
           "Pass457: completed false-lead detour now carries a practical optional downstream worker-protection consequence. Lamakan source and cave traversal unchanged; natural connected route remains open.",
-          "Pass459 native 1166 on exact QoL candidate: guard battle victory, both survey clues, save/reload and exit pass. Not proof of simultaneous encounter and step conflict."
+          "Pass459 native 1166 on exact QoL candidate: guard battle victory, both survey clues, save/reload and exit pass. Not proof of simultaneous encounter and step conflict.",
+          "Pass459 local headless direct Reveal approach passes two-enemy victory and clues/save; legacy fixture failed entry; corrected pre-Reveal diagnostic fixture passed. No natural campaign acceptance."
         ],
         "open_native_failures": [
           {
@@ -3096,7 +3099,8 @@
           "Pass457 exact ROM 1a22b38e2700 diagnostic report 1010 passed: withdraw, save/reload, reapproach, victory, save/reload and exit. 1010 indexed evidence references retained. 24 focused tests passed. 43 baseline failures last known, no full rerun.",
           "Pass459 six character diagnostic scenarios passed; six failed harness starts retained separately (obsolete ELF and missing default fixture).",
           "Pass459 reports 1161–1169: eight exact-build passes, one initial audience input-limit failure retained; actual wage save relocated to Iodem with wage flags unseeded; five merchant states, Lamakan and Aja regressions. Natural journey and simultaneous encounter/step native proof pending.",
-          "Pass459 evidence 1170–1174: four exact-build native passes and one retained fixture inventory assertion failure. Broad host run interrupted; no full suite pass."
+          "Pass459 evidence 1170–1174: four exact-build native passes and one retained fixture inventory assertion failure. Broad host run interrupted; no full suite pass.",
+          "Pass459 local headless libmgba 0.10.5 regression on ROM identical to 313992c8cc: 45 focused host and 7 headless tests pass; equal sequence results no longer time out on successive victories; 2 Garet chains, Vale monster pairs, Lamakan guard and Ossuary reward tests retained. Claude 64536d7f3e 8/10 CI fixtures pass; Tret and Ossuary older fixture remain unresolved and assigned to Claude for investigation. Qt parity pending; no milestone branch merge."
         ],
         "open_native_failures": [
           {

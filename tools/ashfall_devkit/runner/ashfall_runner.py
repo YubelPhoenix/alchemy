@@ -458,7 +458,7 @@ class Run:
             else:
                 rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail('fight: no battle started')
             r = fight_battle(s.s, reader, s.out, max_seconds=f.get('max_seconds', 300), log=lambda *a: None)
-            rec['battle'] = {k: r.get(k) for k in ('ending', 'sequence_result', 'formation', 'seconds')}
+            rec['battle'] = {k: r.get(k) for k in ('ending', 'sequence_result', 'formation', 'seconds', 'game_seconds', 'result_before', 'return_scene')}
             s.sleep(f.get('settle', 6))
             if r.get('ending') != f.get('ending', 'victory'):
                 rec['file'] = s.shot(f'FAIL-{i}'); s.rep['steps'].append(rec); raise Fail(f'fight ended {r.get("ending")}, wanted {f.get("ending", "victory")}')
