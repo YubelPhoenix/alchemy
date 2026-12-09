@@ -236,6 +236,12 @@ gArea_NameRules:
 	scene_name NorthroadRefuge, -1, 9879
 	scene_name NorthroadStorehouse, -1, 9879
 	scene_name NorthroadHome, -1, 9879
+	scene_name NorthroadMoonlightVillage, -1, 10632
+	scene_name NorthroadMoonlightKeeperHome, -1, 10632
+	scene_name NorthroadMoonlightInn, -1, 10632
+	scene_name NorthroadMoonlightWesternHome, -1, 10632
+	scene_name NorthroadMoonlightEasternHome, -1, 10632
+	scene_name NorthroadMoonlightMeetingHouse, -1, 10632
 	.endif
 	area_name 0, -1, 0
 	area_name 1, -1, 1

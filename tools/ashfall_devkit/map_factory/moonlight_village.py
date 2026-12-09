@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original village exterior prefab built from selected Garoh art. Not registered."""
+"""Registered original village exterior built from selected Garoh art."""
 import argparse,json,random
 from pathlib import Path
 from types import SimpleNamespace
@@ -247,7 +247,7 @@ def build(out):
         im.alpha_composite(overlay)
     # Preview the actual imported cloak, not a drawn stand-in. These are
     # planned actor positions; no scene registration or NPC events yet.
-    sprite=Image.open(mapfab.ROOT/'games/tbs/src/graphics/sprite/spr_498.png').crop((0,0,32,32))
+    sprite=Image.open(mapfab.ROOT/'games/tbs/src/graphics/sprite/spr_449.png').crop((0,0,32,32))
     rgb=sprite.convert('RGBA'); rgb.putalpha(Image.frombytes('L',sprite.size,bytes(255 if i else 0 for i in sprite.getdata())))
     for x,y in NPCS: im.alpha_composite(rgb,(x*16-8,(y-(HEIGHT//2 if y<=EDGE else 0))*16-16))
     im.convert('RGB').resize((W*32,H*32),Image.Resampling.NEAREST).save(out/'village-preview.png')
@@ -268,7 +268,7 @@ def write_native_tables(data,out):
                 # the field collision uses behavior 0xff for impassable cells.
                 sh=tuple(data['ground_shapes'][y][x]) if li==0 else (0,0,0,0)
                 if sh not in shape_lookup:shape_lookup[sh]=len(shape_table);shape_table.append(sh)
-                layer.append((lookup[k] | (0x8000 if li==0 else 0), (255 if (x,y) in blocked else next((DOOR_IDS[n] for n,cell in DOORS.items() if cell==(x,y)),0)) if li==0 else 0,shape_lookup[sh]))
+                layer.append((lookup[k] | (0x8000 if li==0 else 0), (255 if (x,y) in blocked else (1 if (x,y)==ENTRY else next((DOOR_IDS[n] for n,cell in DOORS.items() if cell==(x,y)),0))) if li==0 else 0,shape_lookup[sh]))
         layers.append(layer)
     model=SimpleNamespace(W=W,H=H,layers=layers)
     (out/'map.txt').write_text(mapfab.grid_text(model,(0,255,0)))

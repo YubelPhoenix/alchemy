@@ -296,6 +296,7 @@ enum WorldMapActorId {
   ACTOR_TO_MOGALL_FOREST_SIGN,
   /// ★ Named from its area name: Kalay Tunnel Entrance
   ACTOR_TO_KALAY_TUNNEL_ENTRANCE,
+  ACTOR_TO_MOONLIGHT_VILLAGE = ACTOR_TO_KALAY_TUNNEL_ENTRANCE + 2,
   /// After three signposts (SPRITE_SIGNPOST). Unused: they stand at
   /// the map's origin, out of the player's reach, and no code moves them.
   /// ★ Named from its area name: Kolima Bridge
@@ -333,6 +334,7 @@ enum WorldMapActorId {
 };
 /* Never expand the fixed actor-ID table for maritime scenery. */
 STATIC_ASSERT(ACTOR_TO_AQUEDUCT < 66);
+STATIC_ASSERT(ACTOR_TO_MOONLIGHT_VILLAGE < 66);
 #if ASHFALL_NAVAL_EASTERN
 STATIC_ASSERT(ACTOR_TO_PORT_VEYLAN < 66);
 #endif
@@ -1009,6 +1011,19 @@ static void WorldMap_EnterPortVeylan(void) {
   Import_EventSetExitRequest(WORLD_MAP_TO_PORT_VEYLAN);
 }
 #endif
+
+/* Provisional sheltered valley, accessed from the Goma-side trails. */
+#define MOONLIGHT_ICON_X 6208
+#define MOONLIGHT_ICON_Z 1392
+static void WorldMap_EnterMoonlightVillage(void) {
+  struct Actor *icon;
+  if (!GameFlag_Get(FLAG_WORLD_MAP_ORDINARY_ACTORS)) return;
+  icon = Actor_Lookup(ACTOR_TO_MOONLIGHT_VILLAGE);
+  if (icon == NULL || icon->x.fixed != PIXELS(MOONLIGHT_ICON_X) ||
+      icon->z.fixed != PIXELS(MOONLIGHT_ICON_Z)) return;
+  Sound_PlaySong(SE_MAP_EXIT);
+  Import_EventSetExitRequest(WORLD_MAP_TO_MOONLIGHT_VILLAGE);
+}
 
 static void WorldMap_EnterVault(void) {
   if (GameFlag_Get(FLAG_LUNPA_GUARDS_SUSPECT_KALAY) == 0) {
@@ -3837,6 +3852,7 @@ struct SceneEntrance gWorldSceneEntrances[] = {
     {WORLD_MAP_FROM_FORSAKEN_PARISH, CONDITION_ALWAYS, 7530, 0, 1146, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_VEILREST, CONDITION_ALWAYS, 7478, 0, 1798, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {WORLD_MAP_FROM_AQUEDUCT, CONDITION_ALWAYS, 6944, 0, 1732, FACING_WEST, 0, -1, -1, -1, -1, 0},
+    {WORLD_MAP_FROM_MOONLIGHT_VILLAGE, CONDITION_ALWAYS, 6192, 0, 1432, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
 #if ASHFALL_NAVAL_EASTERN
     {WORLD_MAP_FROM_PORT_VEYLAN, CONDITION_ALWAYS, 7912, 0, 3928, FACING_WEST, 0, -1, -1, -1, -1, 0},
 #endif
@@ -3985,6 +4001,7 @@ u32 gWorldMapExits[] = {
     SCENE_EXIT(WORLD_MAP_TO_FORSAKEN_PARISH, ForsakenParish, 1),
     SCENE_EXIT(WORLD_MAP_TO_VEILREST, Veilrest, 1),
     SCENE_EXIT(WORLD_MAP_TO_AQUEDUCT, AqueductGallery, 1),
+    SCENE_EXIT(WORLD_MAP_TO_MOONLIGHT_VILLAGE, NorthroadMoonlightVillage, 1),
 #if ASHFALL_NAVAL_EASTERN
     SCENE_EXIT(WORLD_MAP_TO_PORT_VEYLAN, NorthroadPortVeylan, 1),
 #endif
@@ -4094,8 +4111,8 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(5480), 0, PIXELS(2088), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_SIGNPOST, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
-    { SPRITE_SIGNPOST, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
-        0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+    { SPRITE_WORLD_MAP_BLUE_ROOFED_TOWN, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
+        PIXELS(MOONLIGHT_ICON_X), 0, PIXELS(MOONLIGHT_ICON_Z), FACING_SOUTH, TALK_FACING_KEEP, 0 },
 #if ASHFALL_NAVAL_CAMPAIGN_DRAFT
     /* Third origin signpost was unused by all stock events. Reuse its slot
        for a non-interactive pier, gated by coastal relief authorization. */
@@ -4103,7 +4120,7 @@ struct ActorTemplate gWorldMapActorTemplates[] = {
         PIXELS(NAVAL_MAIN_PIER_X), 0, PIXELS(NAVAL_MAIN_PIER_Z), FACING_WEST, TALK_FACING_KEEP, 0 },
 #else
     { SPRITE_SIGNPOST, CONDITION_ALWAYS, (s32)gWorldMapAlignToMapScript,
-        0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, ACTOR_TEMPLATE_SHARE_PREVIOUS_SPRITE },
+        0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
 #endif
     { SPRITE_WORLD_MAP_BRIDGE, CONDITION_ALWAYS, (s32)gWorldMapKolimaBridgeScript,
         PIXELS(7568), 0, PIXELS(1384), FACING_SOUTH, TALK_FACING_KEEP, 0 },
@@ -4346,6 +4363,7 @@ struct Trigger gWorldTriggers[] = {
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_FORSAKEN_PARISH), CONDITION_ALWAYS, EVENT(WorldMap_EnterForsakenParish) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_VEILREST), CONDITION_ALWAYS, EVENT(WorldMap_EnterVeilrest) },
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_AQUEDUCT), CONDITION_ALWAYS, EVENT(WorldMap_EnterAqueduct) },
+    { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_MOONLIGHT_VILLAGE), CONDITION_ALWAYS, EVENT(WorldMap_EnterMoonlightVillage) },
 #if ASHFALL_NAVAL_EASTERN
     { TRIGGER_STEP, STEP_TRIGGER_AREA(ACTOR_TO_PORT_VEYLAN), CONDITION_ALWAYS, EVENT(WorldMap_EnterPortVeylan) },
 #endif

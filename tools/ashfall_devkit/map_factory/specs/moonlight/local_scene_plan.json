@@ -9,26 +9,26 @@
   "messages": {
     "outside_0": "The stairs take you to the houses above the falls.",
     "outside_0_mind": "I should mend the rail on the eastern steps.",
-    "outside_1": "We keep our voices low here. The sound carries across the pond.",
+    "outside_1": "Lower your voice, please. The water carries more than sound.",
     "outside_1_mind": "I have not heard her footsteps in days.",
-    "outside_2": "The moon never seems to leave that water.",
+    "outside_2": "Look at the moon below. When the water moves, its reflection does not.",
     "outside_2_mind": "Sometimes the reflection seems to move before the water does.",
     "outside_3": "Careful near the bank. The stones are slick.",
-    "outside_3_mind": "My brother slipped there as a child.",
+    "outside_3_mind": "The stones remember more than we do.",
     "outside_4": "The meeting house is open. Visitors may listen.",
     "outside_4_mind": "I hope someone remembers the words tonight.",
     "outside_5": "I used to be afraid of the night. Now it feels like home.",
     "outside_5_mind": "I wonder what morning looks like elsewhere.",
     "outside_6": "The water is colder than the air.",
-    "outside_6_mind": "No fish came up today.",
+    "outside_6_mind": "Something beneath the falls shone for a moment. It was not a stone.",
     "outside_7": "There is always a place by the hearth.",
     "outside_7_mind": "Perhaps the strangers bring news from beyond the hills.",
-    "inside_2": "The lantern in my window is for my daughter. She used to be afraid of the dark.",
-    "inside_2_mind": "She would laugh at me for still lighting it.",
+    "inside_2": "I keep a lantern lit. Someone may find her way home.",
+    "inside_2_mind": "I cannot bring myself to put it out.",
     "inside_3": "The hearth is warm. Come in and sit a while.",
     "inside_3_mind": "They look weary. I hope the road has been kind to them.",
-    "inside_4": "My sister taught me to listen to the water. It sounds different here.",
-    "inside_4_mind": "I heard a voice in the falling water last night.",
+    "inside_4": "There is a sound behind the falls. Listen closely. It repeats, like a pulse.",
+    "inside_4_mind": "It has grown louder since the light vanished from the eastern ridge.",
     "inside_5": "I tend the garden before the lamps are lit. Even here, things can grow.",
     "inside_5_mind": "The seedlings turned toward the pond again. There is no sun there.",
     "inside_6": "We sing for those who have not returned. You need not know the words to join us.",
@@ -105,49 +105,49 @@
       ],
       "actors": [
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 168,
           "z": 200,
           "say": "outside_0"
         },
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 376,
           "z": 184,
           "say": "outside_1"
         },
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 216,
           "z": 312,
           "say": "outside_2"
         },
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 344,
           "z": 408,
           "say": "outside_3"
         },
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 280,
           "z": 216,
           "say": "outside_4"
         },
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 120,
           "z": 456,
           "say": "outside_5"
         },
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 440,
           "z": 312,
           "say": "outside_6"
         },
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 360,
           "z": 456,
           "say": "outside_7"
@@ -174,7 +174,7 @@
       ],
       "actors": [
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 120,
           "z": 88,
           "say": "inside_2"
@@ -201,7 +201,7 @@
       ],
       "actors": [
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 152,
           "z": 120,
           "say": "inside_3"
@@ -228,7 +228,7 @@
       ],
       "actors": [
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 88,
           "z": 88,
           "say": "inside_4"
@@ -255,7 +255,7 @@
       ],
       "actors": [
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 120,
           "z": 88,
           "say": "inside_5"
@@ -282,7 +282,7 @@
       ],
       "actors": [
         {
-          "sprite": "SPRITE_TLA_GAROH_VILLAGER",
+          "sprite": "SPRITE_MOONLIGHT_VILLAGER",
           "x": 168,
           "z": 136,
           "say": "inside_6"

@@ -1554,6 +1554,11 @@
    "name": "FLAG_WEYARD_SARAH_VAULT_MET",
    "owner": "GPT Sarah introduction",
    "state": "registered"
+  },
+  "0xcfa": {
+   "name": "FLAG_MOONLIGHT_ATTACK_SEEN",
+   "owner": "GPT Moonlit village introduction",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

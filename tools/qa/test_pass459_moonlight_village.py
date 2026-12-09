@@ -1,4 +1,4 @@
-"""Static source acceptance for the local-only moonlight village."""
+"""Static source acceptance for the linked moonlight village."""
 import sys,tempfile,unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -62,7 +62,9 @@ class Village(unittest.TestCase):
         tables=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
         for name in ('KeeperHome','Inn','WesternHome','EasternHome','MeetingHouse'):
             self.assertIn('NorthroadMoonlight'+name+'Exits',tables)
-        # Do not silently publish an overworld coordinate or enable a second tint.
+        self.assertEqual(cells[v.ENTRY[1]*128+v.ENTRY[0]][1],1)
+        self.assertIn("SCENE_EXIT(1, WorldMap, WORLD_MAP_FROM_MOONLIGHT_VILLAGE)",tables)
+        # Baked Garoh art must not receive a second global tint.
         self.assertNotIn('SceneId_NorthroadMoonlightVillage',(ROOT/'games/tbs/include/ashfall_day_night.h').read_text())
 
     def test_terrace_actors_ground_relative_and_inn_service(self):
@@ -70,7 +72,7 @@ class Village(unittest.TestCase):
         actors=tables.split('sNorthroadMoonlightVillageActors[] = {',1)[1].split('};',1)[0]
         # Spawn adds terrain height; nonzero template height would float.
         self.assertNotIn('PIXELS(48)',actors)
-        self.assertEqual(actors.count('PIXELS(0)'),8)
+        self.assertEqual(actors.count('PIXELS(0)'),9)
         inn=tables.split('sNorthroadMoonlightInnActors[] = {',1)[1].split('};',1)[0]
         self.assertIn('PIXELS(152), PIXELS(0), PIXELS(120)',inn)
         self.assertIn('EVENT(Northroad_TalkMoonlightInn)',tables)
@@ -79,5 +81,20 @@ class Village(unittest.TestCase):
         price=(ROOT/'games/tbs/src/shop/shop/inn.c').read_text()
         self.assertIn('if (innId == INN_MOONLIGHT_VILLAGE)\n    return 10;',price)
 
+
+    def test_first_arrival_dialogue_and_dry_retreat(self):
+        c=(ROOT/'games/tbs/src/scene/northroad.c').read_text()
+        intro=c.split('static void Northroad_MoonlightFirstArrival(void) {',1)[1].split('s32 Northroad_Initialize',1)[0]
+        for name in ('Apology','Isaac','Fascination','Aftermath'):
+            self.assertIn('MsgMoonlightFirstAttack'+name,intro)
+        self.assertEqual(intro.count('Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2)'),2)
+        self.assertIn('Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY)',intro)
+        path={(18,y) for y in range(26,30)} | {(x,26) for x in range(14,19)} | {(14,y) for y in range(19,27)}
+        self.assertFalse(path & (set(map(tuple,self.d['blocked'])) | set(v.NPCS)))
+        self.assertIn('tla/map_054',self.d['source_maps'])
+        self.assertIn('tla/map_055',self.d['source_maps'])
+        rules=(ROOT/'games/tbs/src/overworld/scene_rules.s').read_text()
+        for room in ('Village','KeeperHome','Inn','WesternHome','EasternHome','MeetingHouse'):
+            self.assertIn('scene_name NorthroadMoonlight'+room+', -1, 10632',rules)
 
 if __name__=='__main__':unittest.main()

@@ -17,6 +17,7 @@
 #include "text/msg_ids.h"
 #include "quest_veylan_register.inc"
 #include "unit/shop/shop.h"
+#include "songs.h"
 /* Local inn uses the normal rest flow; no change to the permanent night. */
 static void Northroad_TalkMoonlightInn(void) {
     Event_Start();
@@ -148,6 +149,49 @@ const struct Trigger *Scene_GetTriggers(void) {
     return Northroad_GetGeneratedTriggers();
 }
 
+/* First visit: an unnamed resident attacks, recovers and flees. Her identity,
+ * nature and reason for attacking remain deliberately undisclosed. */
+#define ACTOR_MOONLIGHT_BURGUNDY (ACTOR_FIRST_PLACED + 8)
+static void Northroad_MoonlightFirstArrival(void) {
+    if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
+        GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.entrance != 1)
+        return;
+    Event_Start();
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 456);
+    Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
+    Event_WaitFrames(12);
+    Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 478);
+    Event_PlaySong(SE_IMPACT);
+    Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_LEADER_LEAN_BACK);
+    Event_WaitFrames(12);
+    Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_STAND);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 464);
+    Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
+    Actor_SetAnimationAndWait(ACTOR_MOONLIGHT_BURGUNDY, ANIM_SHAKE_HEAD);
+    Event_SetMessageId(MsgMoonlightFirstAttackApology);
+    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY, 0, 15);
+    Event_SetMessageId(MsgMoonlightFirstAttackIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgMoonlightFirstAttackFascination);
+    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY, 0, 15);
+    Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
+    /* Follow the dry southern bank, then the western path out of view. */
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 424);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 424);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 312);
+    /* Release sprite, shadow and collision together after the visible retreat. */
+    Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY);
+    Event_SetMessageId(MsgMoonlightFirstAttackAftermath);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    /* The completion flag suppresses her template on subsequent visits. */
+    GameFlag_Set(FLAG_MOONLIGHT_ATTACK_SEEN);
+    Event_End();
+}
+
 s32 Northroad_Initialize(void) {
     /* Per-scene setup only; area music is chosen by Scene_ChooseMusic before entry. Scene flags such as
      * FLAG_NO_ENCOUNTERS_IN_AREA are cleared on every ordinary entry, so set them here, never by state alone. */
@@ -161,7 +205,10 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
-    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) {
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        Northroad_MoonlightFirstArrival();
+    }
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }

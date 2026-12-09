@@ -3449,3 +3449,6 @@
 
 /* Sarah’s Vault introduction: independent of the optional duel. */
 #define FLAG_WEYARD_SARAH_VAULT_MET 0xcf9
+
+/* Moonlit village: first encounter, independent of the ruins quest. */
+#define FLAG_MOONLIGHT_ATTACK_SEEN 0xcfa
