@@ -44,7 +44,7 @@ Previously evidenced:
 - Pass457 diagnostic Move, prepared/unprepared thieves victory, jail/110 coins; mayor wife/festival Mind Read; registered dialogue guards.
 
 Remaining checklist (including newly resolved items):
-- [ ] `vault-01` [D] Native readback of remaining registered revised Vault lines. — open; evidence: pending
+- [x] `vault-01` [D] Native readback of remaining registered revised Vault lines. — passed; evidence: 1506, 1507, 1508, 1510, 1511, 1512, 1513, 1514, 1515, 1516, 1517, 1518, 1519, 1520, 1521, 1522, 1523, 1524, 1525, 1526, 1527, 1528, 1531, 1534, 1535, 1536, 1537, 1539, 1540, 1541, 1542, 1543, docs/acceptance/vault-dialogue-readbacks.json
 - [x] `vault-02` [D] Resolve Smoke Bomb retry: full-bag refusal, discard and retry, exactly one bomb, persisted. — passed; evidence: 1337, 1339
 - [x] `vault-03` [N] Natural arrival and thieves sequence in campaign order. — passed; evidence: 1473, 1464, 1471, 1472, 1459, 1462, 1460, 1491, 1490, 1486, 1489, 1477, 1487, 1492, 1481, 1484, 1502
 - [ ] `vault-04` [R] Approve Vault and fight. — awaiting_author; evidence: pending
@@ -127,4 +127,4 @@ Remaining checklist (including newly resolved items):
 - [ ] `gondowan-05` [R] Approve Gondowan campaign. — awaiting_author; evidence: pending
 
 Author sign-off: Sol Sanctum approved Dec 8, 2026. 1/62 accepted; 61 open. No scope or main changes.
-Round16: vault-03 passed; vault-01 readback outstanding. Resume at vault-thieves-complete-unrescued.sav.
+Round17: vault-01 passed; Vault awaiting author review only. Resume at vault-thieves-complete-unrescued.sav for onward campaign.

@@ -346,3 +346,15 @@ class MapRouteSceneBoundary(unittest.TestCase):
         with patch('pathing.route', return_value=([(10,30),(40,50)], 10)):
             r.step(0, {'walk_to':[40,50], 'map':'fixture', 'expect_scene':16})
         self.assertTrue(r.rep['steps'][0]['ok'])
+
+
+def test_free_readback_captures_and_targets_one_choice():
+    from types import SimpleNamespace
+    r = object.__new__(Run); r.rep = {'steps': []}; inputs = []; shots = []
+    r.dialogue_open = lambda: sum(k == 'A' for k in inputs) < 3
+    r.s = SimpleNamespace(press=lambda key, wait, hold: inputs.append(key))
+    r.shot = lambda name: shots.append(name) or name + '.png'
+    r.step(7, {'free': True, 'max': 3, 'shots': True, 'pre': 'RIGHT', 'pre_at': [1]})
+    assert inputs == ['A', 'RIGHT', 'A', 'A']
+    assert shots == ['free-7-000', 'free-7-001', 'free-7-002']
+    assert r.rep['steps'][0]['presses'] == 3

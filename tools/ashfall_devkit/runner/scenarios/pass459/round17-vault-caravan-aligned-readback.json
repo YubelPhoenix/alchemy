@@ -1,0 +1,105 @@
+{
+  "name": "vault-caravan-aligned-readback",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_WorldMap",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        5838,
+        1561
+      ],
+      "tol": 4,
+      "budget": 80,
+      "max_random_battles": 8
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 12
+    },
+    {
+      "shot": "caravan-trigger"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_Vault"
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 3,
+      "max": 100,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 2,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "shot": "vault-arrival"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x30",
+          "0x850",
+          "0x855"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Vault",
+        "flags": {
+          "0x30": 1,
+          "0x850": 0,
+          "0x855": 0
+        }
+      }
+    }
+  ]
+}

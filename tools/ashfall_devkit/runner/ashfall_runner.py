@@ -470,8 +470,9 @@ class Run:
                     s.rep['steps'].append(rec)
                     raise Fail('field menu opened instead of expected dialogue')
                 if not s.dialogue_open(): break
+                if st.get('shots'): s.shot(f'free-{i}-{n:03}')
                 # "pre": a key pressed first each time (RIGHT moves a Yes/No cursor to No and does nothing to plain text).
-                if st.get('pre'): s.s.press(st['pre'], 0.25, hold=0.08)
+                if st.get('pre') and ('pre_at' not in st or n in st['pre_at']): s.s.press(st['pre'], 0.25, hold=0.08)
                 s.s.press('A', st.get('wait', 0.7), hold=st.get('hold', 0.12)); rec['presses'] = n + 1
             else:
                 # The last allowed input may have closed the window.
