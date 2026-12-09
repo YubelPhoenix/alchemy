@@ -1,0 +1,182 @@
+{
+  "name": "sol-venus-upper-crossing",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumElementalStarRoom",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        552,
+        296
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          552,
+          264,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        568,
+        264
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          600,
+          264,
+          8
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          600,
+          232,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        616,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          648,
+          232,
+          8
+        ]
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          680,
+          232,
+          8
+        ]
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          712,
+          232,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        728,
+        248
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "shot": "venus-upper-crossing"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83b"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumElementalStarRoom",
+        "flags": {
+          "0x83b": 1
+        }
+      }
+    }
+  ]
+}

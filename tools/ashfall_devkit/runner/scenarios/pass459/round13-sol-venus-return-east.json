@@ -1,0 +1,278 @@
+{
+  "name": "sol-venus-return-east",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumElementalStarRoom",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        728,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        728,
+        456
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          760,
+          456,
+          8
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          760,
+          424,
+          8
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          760,
+          392,
+          8
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          760,
+          360,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        776,
+        360
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        776,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        792,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          824,
+          344,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        824,
+        328
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          824,
+          296,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        808,
+        296
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          808,
+          264,
+          8
+        ]
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          776,
+          264,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        776,
+        248
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          744,
+          248,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        728,
+        248
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        728,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "shot": "venus-return-upper"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83c"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumElementalStarRoom",
+        "flags": {
+          "0x83c": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "name": "sol-venus-lower-crossing",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumElementalStarRoom",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        744,
+        248
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          776,
+          248,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        776,
+        264
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          808,
+          264,
+          8
+        ]
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          808,
+          296,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        824,
+        296
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          824,
+          328,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        824,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          792,
+          344,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        776,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        776,
+        360
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        760,
+        360
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          760,
+          392,
+          8
+        ]
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          760,
+          424,
+          8
+        ]
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          760,
+          456,
+          8
+        ]
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.45,
+      "wait": 1.3
+    },
+    {
+      "expect": {
+        "near": [
+          728,
+          456,
+          8
+        ]
+      }
+    },
+    {
+      "walk_to": [
+        728,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        712,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "until": {
+        "flags": {
+          "0x83c": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2,
+      "max": 100,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "venus-star-bagged"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83b",
+          "0x83c"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumElementalStarRoom",
+        "flags": {
+          "0x83c": 1
+        }
+      }
+    }
+  ]
+}

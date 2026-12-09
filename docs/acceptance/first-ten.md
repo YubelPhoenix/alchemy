@@ -33,9 +33,9 @@ Previously evidenced:
 
 Remaining checklist (including newly resolved items):
 - [x] `sol-01` [N] Solve seal puzzle from earned Sol checkpoint. — passed; evidence: 1369, 1367, 1364, 1366, 1372, 1379, 1371, 1394, 1397, 1395, 1398, 1380, 1403, 1382, 1393, 1370, 1401, 1389, 1391, 1400
-- [ ] `sol-02` [N] Win Menardi duel with earned party. — open; evidence: pending
+- [x] `sol-02` [N] Win Menardi duel with earned party. — passed; evidence: 1429
 - [ ] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — open; evidence: pending
-- [ ] `sol-04` [N] Leave Sol to adult Vale and keep native checkpoint. — open; evidence: pending
+- [x] `sol-04` [N] Leave Sol to adult Vale and keep native checkpoint. — passed; evidence: 1439, 1452, 1434, 1420, 1428, 1408, 1411, 1448
 - [ ] `sol-05` [R] Approve Sol Sanctum presentation and gameplay. — awaiting_author; evidence: pending
 
 ## vault

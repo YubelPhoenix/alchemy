@@ -1,0 +1,137 @@
+{
+  "name": "sol-seals-return-four-flags",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumStatue",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        680,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        568,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        568,
+        248
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        568,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        648,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x80b": 1,
+          "0x80c": 1,
+          "0x80d": 1,
+          "0x80e": 1
+        }
+      }
+    },
+    {
+      "shot": "seals-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x80b",
+          "0x80c",
+          "0x80d",
+          "0x80e",
+          "0x811",
+          "0x80f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x80b": 1,
+          "0x80c": 1,
+          "0x80d": 1,
+          "0x80e": 1
+        }
+      }
+    }
+  ]
+}

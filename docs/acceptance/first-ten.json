@@ -103,8 +103,10 @@
           "id": "sol-02",
           "kind": "N",
           "requirement": "Win Menardi duel with earned party.",
-          "status": "open",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            1429
+          ]
         },
         {
           "id": "sol-03",
@@ -117,8 +119,17 @@
           "id": "sol-04",
           "kind": "N",
           "requirement": "Leave Sol to adult Vale and keep native checkpoint.",
-          "status": "open",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            1439,
+            1452,
+            1434,
+            1420,
+            1428,
+            1408,
+            1411,
+            1448
+          ]
         },
         {
           "id": "sol-05",
