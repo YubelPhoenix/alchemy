@@ -1103,9 +1103,9 @@
       "group": "Dungeons",
       "name": "Hollow Roots",
       "last_known_pass": 459,
-      "evidence_level": "source",
-      "known": "Previously established assignment; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.; Pass459: Claude floor 2 dry bypass closed with rock shoulder, floor 3 redrawn with a continuous arena and three routes. Static required path uses two knots, Frost and guardian. Map specs only, no scene registration or native gameplay.",
-      "next": "Integrate approved three-floor design, actual water/knots/Frost/Reveal/Growth, guardian, rewards, Kolima entrance and native tests.",
+      "evidence_level": "diagnostic",
+      "known": "Previously established assignment; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.; Pass459: Claude floor 2 dry bypass closed with rock shoulder, floor 3 redrawn with a continuous arena and three routes. Static required path uses two knots, Frost and guardian. Map specs only, no scene registration or native gameplay.; Pass459: three existing floors registered; Kolima Forest stump entry after curse, reciprocal stairs, two Move weights, gated Frost crossing, Root Warden victory and one-time Fur Boots reward. Ten final-ROM diagnostic runs pass; earlier attempts retained. Natural uninterrupted route, art polish, Growth/Reveal expansion, full-bag native retry and representative balance remain open.; After restoring Kolima lumberjack greeting 05773 and removing the redundant post-clear callback, the corrected build relinked and all ten native cases passed again. 34 total recorded reports (29 passing, 5 failed earlier attempts); not natural campaign acceptance.",
+      "next": "Complete natural entry-to-reward-to-return run, representative party balance, full inventory retry, approved Growth/Reveal and architectural polish; preserve indoor lighting.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -1134,7 +1134,7 @@
         "classification": "partial",
         "last_implementation_pass": 459,
         "last_evidence_pass": 459,
-        "last_text_pass": null,
+        "last_text_pass": 459,
         "date_finding": "As observatory.",
         "blocked_by": [],
         "findings": [
@@ -1144,10 +1144,12 @@
           "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md.",
           "Author approved the design proposal (docs/ashfall-historical-dungeon-proposals.md) on 2026-12-06. Open choices within it are being settled with the author before the manifest is written.",
           "Floor plan approved at Claude's discretion by the author (2026-12-06): docs/ashfall-hollow-roots-plan.md. Three floors; drain puzzle persists across floors 1-2; Growth, Frost, Move, Reveal; guardian from GPT.",
-          "Pass459: Claude floor 2 dry bypass closed with rock shoulder, floor 3 redrawn with a continuous arena and three routes. Static required path uses two knots, Frost and guardian. Map specs only, no scene registration or native gameplay."
+          "Pass459: Claude floor 2 dry bypass closed with rock shoulder, floor 3 redrawn with a continuous arena and three routes. Static required path uses two knots, Frost and guardian. Map specs only, no scene registration or native gameplay.",
+          "Pass459: three existing floors registered; Kolima Forest stump entry after curse, reciprocal stairs, two Move weights, gated Frost crossing, Root Warden victory and one-time Fur Boots reward. Ten final-ROM diagnostic runs pass; earlier attempts retained. Natural uninterrupted route, art polish, Growth/Reveal expansion, full-bag native retry and representative balance remain open.",
+          "After restoring Kolima lumberjack greeting 05773 and removing the redundant post-clear callback, the corrected build relinked and all ten native cases passed again. 34 total recorded reports (29 passing, 5 failed earlier attempts); not natural campaign acceptance."
         ],
         "open_native_failures": [],
-        "next_step": "Integrate approved three-floor design, actual water/knots/Frost/Reveal/Growth, guardian, rewards, Kolima entrance and native tests.",
+        "next_step": "Complete natural entry-to-reward-to-return run, representative party balance, full inventory retry, approved Growth/Reveal and architectural polish; preserve indoor lighting.",
         "preliminary_concept": {
           "text": "an underground woodland dungeon beneath Kolima Forest, plant-based puzzles and an original guardian",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"

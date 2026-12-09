@@ -295,6 +295,9 @@ gScenes:
 	scene ForbiddenSanctum, 0x3d5, 0x47, 1, 0xfe
 	scene ObservatoryHall, 0x3c0, 0x32, 1, 0xff
 	scene ObservatorySummit, 0x3c0, 0x32, 1, 0x100
+	scene HollowRootsF1, 0x392, 0x0d, 1, 0x101
+	scene HollowRootsF2, 0x392, 0x0d, 1, 0x102
+	scene HollowRootsF3, 0x392, 0x0d, 1, 0x103
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

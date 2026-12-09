@@ -1,0 +1,84 @@
+{
+  "name": "hollow-roots-reward",
+  "note": "Diagnostic seeded setup, native inputs; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HollowRootsF3",
+    "entrance": 1,
+    "xz": [
+      392,
+      536
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xcf3",
+      "0xcf4",
+      "0xcf5",
+      "0xcf7"
+    ],
+    "clear": [
+      "0xcf6",
+      "0xcf8"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_HollowRootsF3"
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "shot": "reward-before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "shot": "reward-message"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcf8": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcf7",
+          "0xcf8"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_HollowRootsF3",
+        "flags": {
+          "0xcf7": 1,
+          "0xcf8": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-reload"
+    }
+  ]
+}

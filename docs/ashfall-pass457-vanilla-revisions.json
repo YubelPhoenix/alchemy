@@ -4115,6 +4115,66 @@
       "context": "MsgVeylanPilotSupplyThought",
       "text": "Someone left supplies\\nfor strangers. I must\\nnot waste their trust.{end_wait}",
       "reason": "Port Veylan pilot offers or reserves one emergency item after earned notice delivery."
+    },
+    {
+      "id": "13045",
+      "context": "MsgHollowRootsEntry",
+      "text": "The roots are exposed.\nDescend into the hollow?{end_now}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13046",
+      "context": "MsgHollowRootsWest",
+      "text": "The western weight shifts.\nWater falls in the roots.{end_wait}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13047",
+      "context": "MsgHollowRootsEast",
+      "text": "The eastern weight shifts.\nThe channel is draining.{end_wait}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13048",
+      "context": "MsgHollowRootsFrostWait",
+      "text": "The current is too strong.\nBoth weights must move.{end_wait}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13049",
+      "context": "MsgHollowRootsCross",
+      "text": "The outlet freezes.\nA stone path is exposed.{end_wait}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13050",
+      "context": "MsgHollowRootsGuardian",
+      "text": "The roots writhe.\nChallenge the blight?{end_now}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13051",
+      "context": "MsgHollowRootsReward",
+      "text": "The blight has lifted.\nReceived Fur Boots.{end_wait}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13052",
+      "context": "MsgHollowRootsFull",
+      "text": "The boots remain here.\nMake room in your pack.{end_wait}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13053",
+      "context": "MsgHollowRootsDone",
+      "text": "Clear water runs here.\nThe roots can heal now.{end_wait}",
+      "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13054",
+      "context": "MsgHollowRootsHint",
+      "text": "Two stone weights control\nthe water. Freeze the\noutlet once both move.{end_wait}",
+      "reason": "Hollow Roots playable progression"
     }
   ],
   "item_slot_allocations": [

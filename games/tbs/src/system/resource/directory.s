@@ -613,6 +613,24 @@ Resource_DirectoryTable:
 	resource Field_FabForbiddenSanctum_TilesB, Field_FabForbiddenSanctum_TilesB
 	resource Field_FabForbiddenSanctum_TilesC, Field_FabForbiddenSanctum_TilesC
 	resource Field_FabForbiddenSanctum_TilesD, Field_FabForbiddenSanctum_TilesD
+	resource Field_FabHollowRootsF1, Field_FabHollowRootsF1
+	resource Field_FabHollowRootsF1_Palette, Field_FabHollowRootsF1_Palette
+	resource Field_FabHollowRootsF1_TilesA, Field_FabHollowRootsF1_TilesA
+	resource Field_FabHollowRootsF1_TilesB, Field_FabHollowRootsF1_TilesB
+	resource Field_FabHollowRootsF1_TilesC, Field_FabHollowRootsF1_TilesC
+	resource Field_FabHollowRootsF1_TilesD, Field_FabHollowRootsF1_TilesD
+	resource Field_FabHollowRootsF2, Field_FabHollowRootsF2
+	resource Field_FabHollowRootsF2_Palette, Field_FabHollowRootsF2_Palette
+	resource Field_FabHollowRootsF2_TilesA, Field_FabHollowRootsF2_TilesA
+	resource Field_FabHollowRootsF2_TilesB, Field_FabHollowRootsF2_TilesB
+	resource Field_FabHollowRootsF2_TilesC, Field_FabHollowRootsF2_TilesC
+	resource Field_FabHollowRootsF2_TilesD, Field_FabHollowRootsF2_TilesD
+	resource Field_FabHollowRootsF3, Field_FabHollowRootsF3
+	resource Field_FabHollowRootsF3_Palette, Field_FabHollowRootsF3_Palette
+	resource Field_FabHollowRootsF3_TilesA, Field_FabHollowRootsF3_TilesA
+	resource Field_FabHollowRootsF3_TilesB, Field_FabHollowRootsF3_TilesB
+	resource Field_FabHollowRootsF3_TilesC, Field_FabHollowRootsF3_TilesC
+	resource Field_FabHollowRootsF3_TilesD, Field_FabHollowRootsF3_TilesD
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

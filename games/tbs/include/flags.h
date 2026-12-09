@@ -3438,3 +3438,11 @@
 /* Port Veylan pilot stores: one disposition, kept or reserved for crew. */
 #define FLAG_VEYLAN_PILOT_SUPPLY_CLAIMED 0xcf1
 #define FLAG_VEYLAN_PILOT_SUPPLY_RESERVED 0xcf2
+
+/* Hollow Roots: sluice weights, frozen outlet, guardian and reward. */
+#define FLAG_HOLLOW_ROOTS_WEST 0xcf3
+#define FLAG_HOLLOW_ROOTS_EAST 0xcf4
+#define FLAG_HOLLOW_ROOTS_CROSSING 0xcf5
+#define FLAG_HOLLOW_ROOTS_PENDING 0xcf6
+#define FLAG_HOLLOW_ROOTS_WON 0xcf7
+#define FLAG_HOLLOW_ROOTS_REWARD 0xcf8

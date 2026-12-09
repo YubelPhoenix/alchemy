@@ -1519,6 +1519,36 @@
    "name": "FLAG_VEYLAN_PILOT_SUPPLY_RESERVED",
    "owner": "GPT Port Veylan",
    "state": "registered"
+  },
+  "0xcf3": {
+   "name": "FLAG_HOLLOW_ROOTS_WEST",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf4": {
+   "name": "FLAG_HOLLOW_ROOTS_EAST",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf5": {
+   "name": "FLAG_HOLLOW_ROOTS_CROSSING",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf6": {
+   "name": "FLAG_HOLLOW_ROOTS_PENDING",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf7": {
+   "name": "FLAG_HOLLOW_ROOTS_WON",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf8": {
+   "name": "FLAG_HOLLOW_ROOTS_REWARD",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
