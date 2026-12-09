@@ -3,10 +3,10 @@
 12835	MsgWeyardBlackmereFamilyBrotherMercy	Auntie says we can\nget something to eat.\nIs that really true?{end_wait}
 12836	MsgWeyardBlackmereFamilyBrotherAudit	I ate today! Auntie\nsays there is more\nfor tomorrow.{end_wait}
 12837	MsgWeyardBlackmereFamilySisterHungry	My tummy hurts.\nI tried to sleep, but\nI could not.{end_wait}
-12838	MsgWeyardBlackmereFamilySisterMercy	Auntie says we can\nshare what we have.\nI hope it is enough.{end_wait}
-12839	MsgWeyardBlackmereFamilySisterAudit	We have food again.\nI want to take some\nto the other houses.{end_wait}
+12838	MsgWeyardBlackmereFamilySisterMercy	Can I have some too?\nI don't need a big piece.{end_wait}
+12839	MsgWeyardBlackmereFamilySisterAudit	There's bread again!\nCan I give some\nto the girl next door?{end_wait}
 12840	MsgWeyardBlackmereFamilyBrotherMind	I wish I could help\nAuntie. She looks so\ntired.{end_wait}
 12841	MsgWeyardBlackmereFamilyBrotherMindAudit	Now Auntie can eat\nwith us instead of\nsaying she is full.{end_wait}
-12842	MsgWeyardBlackmereFamilySisterMind	I wish my brother\nwould stay here. I\nworry when he leaves.{end_wait}
+12842	MsgWeyardBlackmereFamilySisterMind	Where's my brother?\nI wish he'd stay here\nwith me.{end_wait}
 12843	MsgWeyardBlackmereFamilySisterMindAudit	Maybe we can all\nsleep tonight.{end_wait}
 12844	MsgWeyardBlackmereFamilySlipHint	The ration slip fell\nbeside the table.\nYou can look at it.{end_wait}

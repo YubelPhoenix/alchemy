@@ -9,19 +9,19 @@
 12807	MsgWeyardBlackmereTheftSlip	A discarded ration slip.\nThree mouths. No issue.\nThe date is yesterday.{end_wait}
 12808	MsgWeyardBlackmereTheftSlipAfter	An old ration slip.\nThree mouths. No issue.\nDated before the audit.{end_wait}
 12809	MsgWeyardBlackmereTheftAuntEvidence	My sister's boy is still\na child himself. He\nworries about the others.{page_break}They have gone hungry.\nHe won't tell me\nwhere he went today.{end_wait}
-12810	MsgWeyardBlackmereTheftMind	They cried all night.\nI just wanted to help.\nI should give it back.{page_break}Auntie will be upset.\nI shouldn't have\ntaken it.{end_wait}
+12810	MsgWeyardBlackmereTheftMind	They wouldn't stop crying.\nI couldn't find any bread.\nMaybe I should put it back.{page_break}What if Auntie finds out?\nShe's going to be so mad.{end_wait}
 12811	MsgWeyardBlackmereTheftDeny	Please don't tell Auntie.\nWe haven't got anything\nelse.{end_wait}
-12812	MsgWeyardBlackmereTheftConfess	I did it. My brother\nand sister were hungry\nlast night.{page_break}Auntie had no bread.\nI thought I could\nbuy some for them.{end_wait}
-12813	MsgWeyardBlackmereTheftPurse	I have not spent it.\nHere. It is all here.{end_wait}
-12814	MsgWeyardBlackmereTheftNoPurse	Your purse was empty.\nI had no right to try.{end_wait}
+12812	MsgWeyardBlackmereTheftConfess	I took it. My brother\nand sister were crying\nlast night.{page_break}Auntie said we had no\nbread. I thought I could\nbuy them some.{end_wait}
+12813	MsgWeyardBlackmereTheftPurse	Look, I still have it!\nI didn't spend any.{end_wait}
+12814	MsgWeyardBlackmereTheftNoPurse	There wasn't anything\nin your purse.\nI'm sorry I tried.{end_wait}
 12815	MsgWeyardBlackmereTheftChoice	Do you want your\ncoins back?{end_now}
 12816	MsgWeyardBlackmereTheftZeroChoice	Do you want me to\ntell Auntie what I did?{end_now}
-12817	MsgWeyardBlackmereTheftCap	Your purse is too full.\nI will hold it here\nuntil you can take it.{end_wait}
+12817	MsgWeyardBlackmereTheftCap	It won't fit? Okay.\nI'll keep it here\ntill you come back.{end_wait}
 12818	MsgWeyardBlackmereTheftReclaim	Here. I'll tell Auntie.\nMaybe she can ask\nthe yard for help.{end_wait}
 12819	MsgWeyardBlackmereTheftZeroReclaim	I'll tell Auntie.\nShe'll know what to do.{end_wait}
 12820	MsgWeyardBlackmereTheftMercy	Really? We can have\nbread tonight?\nThank you!{end_wait}
-12821	MsgWeyardBlackmereTheftZeroMercy	Thank you. I will ask\nfor help instead of\nstealing again.{end_wait}
-12822	MsgWeyardBlackmereTheftReclaimRepeat	Auntie asked for help.\nWe're still waiting\nfor our share of food.{end_wait}
+12821	MsgWeyardBlackmereTheftZeroMercy	Next time I'll ask Auntie.\nI don't want to be\nin trouble again.{end_wait}
+12822	MsgWeyardBlackmereTheftReclaimRepeat	Auntie went to ask.\nShe came back with\nno food yet.{end_wait}
 12823	MsgWeyardBlackmereTheftReclaimAfter	We got our food today!\nAuntie says I don't\nhave to worry anymore.{end_wait}
 12824	MsgWeyardBlackmereTheftMercyRepeat	We bought some bread.\nAuntie says it won't\nlast very long.{end_wait}
 12825	MsgWeyardBlackmereTheftMercyAfter	We have food now!\nI help Auntie share\nbread with the others.{end_wait}
@@ -31,8 +31,8 @@
 12829	MsgWeyardBlackmereTheftAuntMercy	He put it toward food.\nHe told me what he\ndid. We owe you much.{end_wait}
 12830	MsgWeyardBlackmereTheftAuntMercyAfter	Your coins helped us\nuntil the tally was\nput right. Thank you.{end_wait}
 12831	MsgWeyardBlackmereTheftAuntZero	He told me what he\ntried to do. I am glad\nhe came back to us.{end_wait}
-12832	MsgWeyardBlackmereTheftMindReclaim	I'll ask Auntie next\ntime. I don't want\nto hurt anyone.{end_wait}
-12833	MsgWeyardBlackmereTheftMindMercy	They were kind to us.\nI won't take things\nthat aren't mine.{end_wait}
+12832	MsgWeyardBlackmereTheftMindReclaim	I hope Auntie isn't mad.\nNext time I'll tell her\nwhen we're hungry.{end_wait}
+12833	MsgWeyardBlackmereTheftMindMercy	They let us keep it!\nI won't do that again.\nIt was scary.{end_wait}
 08997	message	I escaped in a Lemurian\nship. Now I need you\nto sail it.{end_wait}
 08998	message	Why send us into this?\nYou have soldiers\nof your own.{end_wait}
 08999	message	My soldiers cannot use\nPsynergy.{end_wait}

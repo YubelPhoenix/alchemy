@@ -603,6 +603,14 @@ void Actor_Restore(void) {
   actorIndex = *indices++;
   while (actorIndex != ACTOR_SNAPSHOT_EMPTY) {
     object = Actor_Lookup(actorIndex);
+    // Goma's fixed stump/ivy actors can have dead (null-script) records in
+    // older cartridge snapshots. Keep the newly spawned, flag-conditioned
+    // scene templates rather than replacing them with inactive origin actors.
+    // The party, moved pillars and valid live snapshots are untouched.
+    if ((s16)gSaveBlock.sceneId == (s32)&SceneId_GomaCaveEntrance &&
+        !snapshot->script &&
+        (actorIndex == 8 || actorIndex == 11 || actorIndex == 15 || actorIndex == 16))
+      object = NULL;
     if (object != NULL) {
       // The copy also brings back the sprite pointer saved with the
       // actor. The animation and sprite flags below are set through that

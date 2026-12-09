@@ -16,8 +16,8 @@ W,H=36,32
 HEIGHT=6
 EDGE=16
 STAIRS=(8,24)  # Kalay 4x3 prefab; the inner two columns are walkable.
-BUILDINGS=[('keeper_home',(12,18,5,5),(11,2)),('inn',(19,20,7,5),(25,4)),
-           ('western_home',(8,19,5,5),(4,21)),('eastern_home',(7,7,5,5),(27,21)),
+BUILDINGS=[('keeper_home',(12,18,5,6),(11,1)),('inn',(19,19,7,6),(25,3)),
+           ('western_home',(7,19,6,6),(3,20)),('eastern_home',(7,7,5,6),(27,20)),
            ('meeting_house',(11,10,8,6),(2,1))]
 DOORS={'keeper_home':(13,10),'inn':(27,12),'western_home':(6,26),'eastern_home':(28,26),'meeting_house':(5,10)}
 DOOR_IDS={name: i for i,name in enumerate(('keeper_home','inn','western_home','eastern_home','meeting_house'),2)}
@@ -93,6 +93,11 @@ def build(out):
         elif tuple(rgb) in earth_rgb:
             r,g,b=rgb; lum=(2*(r//8)+4*(g//8)+b//8)*1024//96
             vpal[i]=tuple(min(31,lum*t//1024)*8 for t in (6,6,9))
+    # Preserve the distinction between thatch, timber and stone at night.
+    # The donor's two house banks share the same seven roof/wall shades.
+    for bank in (2,9):
+        for k,rgb in enumerate(((112,104,104),(96,88,96),(80,72,88),(72,56,72),(56,48,64),(48,40,56),(32,32,48)),1):
+            vpal[bank*16+k]=rgb
     # Override only the village's lit-window color as the original scene does.
     vpal[30]=(216,200,160)
     # No moon accent colors on the village donor: use the same night formula.
@@ -163,10 +168,27 @@ def build(out):
         for yy in range(h):
             for xx in range(w):
                 x,y=dx+xx,dy+yy
+                # The inn's top-left donor row belongs to the neighboring well,
+                # not the roof. Do not copy isolated foreign objects.
+                if name=='inn' and ((yy==0 and xx<3) or (yy==1 and xx<2)):continue
                 old=cells[0][y][x]
                 stamp(v,sx+xx,sy+yy,x,y)
                 if name!='meeting_house' and not any(cells[2][y][x]): cells[0][y][x]=old
                 blocked.add((x,ground_y(y)))
+    # The meeting house is cut into a massif, not a freestanding rock arch.
+    # Connect its original Garoh wall to the map's north and western edges.
+    # The face is a two-dimensional rock mass with a sloping eastern end;
+    # all of it is solid ground collision, not an unexplained walkable roof.
+    massif_rows=(range(0,11),range(0,11),range(0,5),range(0,4),range(0,3),range(0,2),range(0,1))
+    massif=set()
+    for y,span in enumerate(massif_rows):
+        for x in span:
+            # Native Garoh interior wall and corner cells; no doorway copied.
+            sx=13+(x+y)%4; sy=11+(y%2)
+            if x==max(span):
+                sx,sy=(18,11) if y==0 else (18,12)
+            stamp(v,sx,sy,x,y)
+            massif.add((x,y));blocked.add((x,ground_y(y)))
     px,py,pw,ph=POND
     for yy in range(ph):
         for xx in range(pw):stamp(p,9+xx,7+yy,px+xx,py+yy,True);blocked.add((px+xx,py+yy))
@@ -354,7 +376,7 @@ def build(out):
     assert set(DOORS.values())|VIEWPOINTS <= seen
     assert all(any((x+dx,y+dy) in seen for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))) for x,y in NPCS)
     comp.finalize(); out.mkdir(parents=True,exist_ok=True);comp.write(out)
-    data=dict(size=[W,H],buildings={name:[*dest,src[2],src[3]] for name,src,dest in BUILDINGS},spring_ridge=[14,7,8,3],spring_mouth=[[ux+2,uy-1],[ux+3,uy-1]],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020'],waterfall=list(WATERFALL),spring=list(SPRING),layers=['BG3','BG2','BG1'],priority=[2,3,1],
+    data=dict(size=[W,H],buildings={name:[*dest,src[2],src[3]] for name,src,dest in BUILDINGS},meeting_massif=sorted(massif),spring_ridge=[14,7,8,3],spring_mouth=[[ux+2,uy-1],[ux+3,uy-1]],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020'],waterfall=list(WATERFALL),spring=list(SPRING),layers=['BG3','BG2','BG1'],priority=[2,3,1],
         metatile_words=[[[[comp.final_word(e) for e in cell] for cell in row] for row in layer] for layer in cells],
         blocked=sorted(blocked),height=HEIGHT,terrace_edge=EDGE,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=True)
     write_native_tables(data,out)

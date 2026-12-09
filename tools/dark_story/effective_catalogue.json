@@ -198,7 +198,7 @@
     "06777": {
       "context": "MsgKalayChildWantsFestival",
       "tsv": "I want to see Colosso one\\nday. Mother says I should\\nlearn to sit still first.{end_wait}",
-      "effective": "I wanted to see Colosso.\\nMother says we need\\nthe money for food.{end_wait}"
+      "effective": "I wanted to see Colosso!\\nBut Mum says we need\\nthat money for dinner.{end_wait}"
     },
     "09100": {
       "context": "MsgTolbiInteriorsEvenWithoutTheShipsICould",

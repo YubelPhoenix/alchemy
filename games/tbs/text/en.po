@@ -35093,7 +35093,7 @@ msgstr "The desert is safe?\nThat is one less\nworry for our traders.{end_wait}"
 
 msgctxt "MsgXianInteriorsNoneCanPassThroughLamakanThis"
 msgid "06717"
-msgstr "The road is closed.\nEvery missing traveler\nleaves a family waiting.{end_wait}"
+msgstr "The road is closed.\nThe heat in Lamakan\nis worse than ever.{end_wait}"
 
 msgctxt "MsgXianInteriorsFeizhiSaidTheDesertBecameEvil"
 msgid "06718"
@@ -35376,7 +35376,7 @@ msgstr "The inn is full of\nColosso tourists.{page_break}Good for business. I\nw
 
 msgctxt "MsgKalayChildWantsFestival"
 msgid "06777"
-msgstr "I wanted to see Colosso.\nMother says we need\nthe money for food.{end_wait}"
+msgstr "I wanted to see Colosso!\nBut Mum says we need\nthat money for dinner.{end_wait}"
 
 msgctxt "MsgKalayTraderTownNews"
 msgid "06778"
@@ -69360,7 +69360,7 @@ msgstr "Are you ready to face me?{end_now}"
 
 msgctxt "MsgWeyardKegareChallengeDefer"
 msgid "12723"
-msgstr "Then let her hide behind\nyou a little longer.{end_wait}"
+msgstr "Go on, Mia. Let him\nanswer for you again.{end_wait}"
 
 msgctxt "MsgWeyardGaolWardBothOpen"
 msgid "12724"
@@ -69412,7 +69412,7 @@ msgstr "An empty flour sack.\nThe provisioner may\nhave kept a record.{end_wait}
 
 msgctxt "MsgWeyardKegareChallengeReturn"
 msgid "12736"
-msgstr "You still stand\nbetween me and Mia.{end_wait}"
+msgstr "Still speaking for her?\nI'd rather hear Mia.{end_wait}"
 
 msgctxt "MsgWeyardSarahKalayReturn"
 msgid "12737"
@@ -69652,11 +69652,11 @@ msgstr "I can mend a broken cart.\nI wish I could help find\nthe missing familie
 
 msgctxt "MsgWeyardAshCrewRoadThought"
 msgid "12796"
-msgstr "Why force the work to\nmove so quickly?{page_break}Perhaps Babi wants more\nthan a beacon. Perhaps\nhe seeks power at sea.{page_break}Those two stay together.\nPerhaps we should all\ndo the same.{end_wait}"
+msgstr "My hands are shaking.\nWe have been hauling\nstone since dawn.{page_break}Why does Babi need\nthe beacon so soon?{end_wait}"
 
 msgctxt "MsgWeyardAshCrewStoneThought"
 msgid "12797"
-msgstr "Now that I remember,\nthere was a strange cave\nin the quarry.{page_break}One man cannot watch\nthe road and carry stone\nat the same time.{end_wait}"
+msgstr "There was a cave in\nthe quarry. I remember\na cold draft inside.{page_break}We should take turns\nwatching the road.{end_wait}"
 
 msgctxt "MsgWeyardAshCrewRoadTalk"
 msgid "12798"
@@ -69708,7 +69708,7 @@ msgstr "My sister's boy is still\na child himself. He\nworries about the others.
 
 msgctxt "MsgWeyardBlackmereTheftMind"
 msgid "12810"
-msgstr "They cried all night.\nI just wanted to help.\nI should give it back.{page_break}Auntie will be upset.\nI shouldn't have\ntaken it.{end_wait}"
+msgstr "They wouldn't stop crying.\nI couldn't find any bread.\nMaybe I should put it back.{page_break}What if Auntie finds out?\nShe's going to be so mad.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftDeny"
 msgid "12811"
@@ -69716,15 +69716,15 @@ msgstr "Please don't tell Auntie.\nWe haven't got anything\nelse.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftConfess"
 msgid "12812"
-msgstr "I did it. My brother\nand sister were hungry\nlast night.{page_break}Auntie had no bread.\nI thought I could\nbuy some for them.{end_wait}"
+msgstr "I took it. My brother\nand sister were crying\nlast night.{page_break}Auntie said we had no\nbread. I thought I could\nbuy them some.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftPurse"
 msgid "12813"
-msgstr "I have not spent it.\nHere. It is all here.{end_wait}"
+msgstr "Look, I still have it!\nI didn't spend any.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftNoPurse"
 msgid "12814"
-msgstr "Your purse was empty.\nI had no right to try.{end_wait}"
+msgstr "There wasn't anything\nin your purse.\nI'm sorry I tried.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftChoice"
 msgid "12815"
@@ -69736,7 +69736,7 @@ msgstr "Do you want me to\ntell Auntie what I did?{end_now}"
 
 msgctxt "MsgWeyardBlackmereTheftCap"
 msgid "12817"
-msgstr "Your purse is too full.\nI will hold it here\nuntil you can take it.{end_wait}"
+msgstr "It won't fit? Okay.\nI'll keep it here\ntill you come back.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftReclaim"
 msgid "12818"
@@ -69752,11 +69752,11 @@ msgstr "Really? We can have\nbread tonight?\nThank you!{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftZeroMercy"
 msgid "12821"
-msgstr "Thank you. I will ask\nfor help instead of\nstealing again.{end_wait}"
+msgstr "Next time I'll ask Auntie.\nI don't want to be\nin trouble again.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftReclaimRepeat"
 msgid "12822"
-msgstr "Auntie asked for help.\nWe're still waiting\nfor our share of food.{end_wait}"
+msgstr "Auntie went to ask.\nShe came back with\nno food yet.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftReclaimAfter"
 msgid "12823"
@@ -69796,11 +69796,11 @@ msgstr "He told me what he\ntried to do. I am glad\nhe came back to us.{end_wait
 
 msgctxt "MsgWeyardBlackmereTheftMindReclaim"
 msgid "12832"
-msgstr "I'll ask Auntie next\ntime. I don't want\nto hurt anyone.{end_wait}"
+msgstr "I hope Auntie isn't mad.\nNext time I'll tell her\nwhen we're hungry.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftMindMercy"
 msgid "12833"
-msgstr "They were kind to us.\nI won't take things\nthat aren't mine.{end_wait}"
+msgstr "They let us keep it!\nI won't do that again.\nIt was scary.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereFamilyBrotherHungry"
 msgid "12834"
@@ -69820,11 +69820,11 @@ msgstr "My tummy hurts.\nI tried to sleep, but\nI could not.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereFamilySisterMercy"
 msgid "12838"
-msgstr "Auntie says we can\nshare what we have.\nI hope it is enough.{end_wait}"
+msgstr "Can I have some too?\nI don't need a big piece.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereFamilySisterAudit"
 msgid "12839"
-msgstr "We have food again.\nI want to take some\nto the other houses.{end_wait}"
+msgstr "There's bread again!\nCan I give some\nto the girl next door?{end_wait}"
 
 msgctxt "MsgWeyardBlackmereFamilyBrotherMind"
 msgid "12840"
@@ -69836,7 +69836,7 @@ msgstr "Now Auntie can eat\nwith us instead of\nsaying she is full.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereFamilySisterMind"
 msgid "12842"
-msgstr "I wish my brother\nwould stay here. I\nworry when he leaves.{end_wait}"
+msgstr "Where's my brother?\nI wish he'd stay here\nwith me.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereFamilySisterMindAudit"
 msgid "12843"
@@ -70629,7 +70629,7 @@ msgstr "The families have heard.\nYou did what I could not.\nI have a spare Smok
 
 msgctxt "MsgVeylanPilotSupplyChoice"
 msgid "13040"
-msgstr "Take it? Or leave it\nfor a crew in need?{end_now}"
+msgstr "Take the Smoke Bomb?\nChoose No to leave it\nfor another crew.{end_now}"
 
 msgctxt "MsgVeylanPilotSupplyReserved"
 msgid "13041"
@@ -70637,7 +70637,7 @@ msgstr "It will stay here until\na crew needs it.\nI will see to that.{end_wait}
 
 msgctxt "MsgVeylanPilotSupplyAfter"
 msgid "13042"
-msgstr "Use it to escape danger.\nNo voyage is worth\nanother empty home.{end_wait}"
+msgstr "Keep it within reach.\nIf you need to flee,\ndo not wait too long.{end_wait}"
 
 msgctxt "MsgVeylanPilotSupplyFull"
 msgid "13043"
@@ -70645,7 +70645,7 @@ msgstr "Your pack is full.\nI will keep it here\nfor your return.{end_wait}"
 
 msgctxt "MsgVeylanPilotSupplyThought"
 msgid "13044"
-msgstr "Someone left supplies\nfor strangers. I must\nnot waste their trust.{end_wait}"
+msgstr "I keep the spare gear\nwhere any deckhand\ncan find it.{end_wait}"
 
 msgctxt "MsgHollowRootsEntry"
 msgid "13045"
@@ -70721,7 +70721,7 @@ msgstr "Their eyes need time to\nget used to the dark.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside1"
 msgid "13063"
-msgstr "Lower your voice, please.\nThe water carries more\nthan sound.{end_wait}"
+msgstr "Quiet, please.\nI am trying to hear\nthe water beneath us.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside1Mind"
 msgid "13064"
@@ -70741,15 +70741,15 @@ msgstr "Careful near the bank.\nThe stones are slick.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside3Mind"
 msgid "13068"
-msgstr "The stones remember\nmore than we do.{end_wait}"
+msgstr "The stones tremble\nwhen the water stops.\nIt did not used to.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside4"
 msgid "13069"
-msgstr "The meeting house is\nopen. Visitors may listen.{end_wait}"
+msgstr "The meeting house is open.\nDo not disturb the women\nwho are waiting inside.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside4Mind"
 msgid "13070"
-msgstr "I hope someone remembers\nthe words tonight.{end_wait}"
+msgstr "I have forgotten her voice.\nI fear the others have too.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside5"
 msgid "13071"
@@ -70769,11 +70769,11 @@ msgstr "The light moved in a\nstraight line. Nothing\nin the water swims so.{end
 
 msgctxt "MsgMoonlightLocalOutside7"
 msgid "13075"
-msgstr "There is always a\nplace by the hearth.{end_wait}"
+msgstr "Do not touch the flowers.\nThey wither in warm hands.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside7Mind"
 msgid "13076"
-msgstr "Perhaps the strangers bring\nnews from beyond the hills.{end_wait}"
+msgstr "She planted those flowers.\nI cannot bear to move them.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside2"
 msgid "13077"
@@ -70785,11 +70785,11 @@ msgstr "I cannot bring myself\nto put it out.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside3"
 msgid "13079"
-msgstr "Come in. I made the beds\nmyself. You can rest\nwithout fear here.{end_wait}"
+msgstr "Ten coins for a bed.\nKeep the shutters closed\nuntil you leave.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside3Mind"
 msgid "13080"
-msgstr "They look weary. I hope the\nroad has been kind to them.{end_wait}"
+msgstr "Their breathing is loud.\nI will not sleep tonight.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside4"
 msgid "13081"
@@ -70797,11 +70797,11 @@ msgstr "There is a sound behind\nthe falls. Listen closely.\nIt repeats, like a 
 
 msgctxt "MsgMoonlightLocalInside4Mind"
 msgid "13082"
-msgstr "It has grown louder\nsince the light vanished\nfrom the eastern ridge.{end_wait}"
+msgstr "The pulse comes sooner\nnow. There used to be\na silence between them.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside5"
 msgid "13083"
-msgstr "I tend the garden before\nthe lamps are lit. Even\nhere, things can grow.{end_wait}"
+msgstr "The flowers open at night.\nSome never open at all.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside5Mind"
 msgid "13084"
@@ -70809,7 +70809,7 @@ msgstr "The seedlings turned\ntoward the pond again.\nThere is no sun there.{end
 
 msgctxt "MsgMoonlightLocalInside6"
 msgid "13085"
-msgstr "We sing for those who have\nnot returned. You need not\nknow the words to join us.{end_wait}"
+msgstr "We sing for the missing.\nStand still if you listen.\nDo not join in.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside6Mind"
 msgid "13086"

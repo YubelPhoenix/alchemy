@@ -1,0 +1,88 @@
+{
+  "base": "83b9df09cb plus Round34 uncommitted candidate",
+  "vanilla_revisions": 1,
+  "original_revisions": 9,
+  "new_ids": 0,
+  "replacements": [
+    {
+      "id": "06717",
+      "context": "MsgXianInteriorsNoneCanPassThroughLamakanThis",
+      "previous": "The road is closed.\\nEvery missing traveler\\nleaves a family waiting.{end_wait}",
+      "revised": "The road is closed.\\nThe heat in Lamakan\\nis worse than ever.{end_wait}",
+      "reason": "Restore the sentinel\u2019s local travel hazard rather than another general lament.",
+      "registration": "phase459_lamakan_sentinel.tsv"
+    },
+    {
+      "id": "12796",
+      "context": "MsgWeyardAshCrewRoadThought",
+      "previous": "Why force the work to\\nmove so quickly?{page_break}Perhaps Babi wants more\\nthan a beacon. Perhaps\\nhe seeks power at sea.{page_break}Those two stay together.\\nPerhaps we should all\\ndo the same.{end_wait}",
+      "revised": "My hands are shaking.\\nWe have been hauling\\nstone since dawn.{page_break}Why does Babi need\\nthe beacon so soon?{end_wait}",
+      "reason": "Give the laborer a physical voice and retain suspicion as a question.",
+      "registration": "phase457_ash_crew.tsv"
+    },
+    {
+      "id": "12797",
+      "context": "MsgWeyardAshCrewStoneThought",
+      "previous": "Now that I remember,\\nthere was a strange cave\\nin the quarry.{page_break}One man cannot watch\\nthe road and carry stone\\nat the same time.{end_wait}",
+      "revised": "There was a cave in\\nthe quarry. I remember\\na cold draft inside.{page_break}We should take turns\\nwatching the road.{end_wait}",
+      "reason": "Retain the cave clue and practical paired watch.",
+      "registration": "phase457_ash_crew.tsv"
+    },
+    {
+      "id": "13040",
+      "context": "MsgVeylanPilotSupplyChoice",
+      "previous": "Take it? Or leave it\\nfor a crew in need?{end_now}",
+      "revised": "Take the Smoke Bomb?\\nChoose No to leave it\\nfor another crew.{end_now}",
+      "reason": "Make Yes/No action explicit without changing choice semantics.",
+      "registration": "phase459_veylan_pilot_supply.tsv"
+    },
+    {
+      "id": "13042",
+      "context": "MsgVeylanPilotSupplyAfter",
+      "previous": "Use it to escape danger.\\nNo voyage is worth\\nanother empty home.{end_wait}",
+      "revised": "Keep it within reach.\\nIf you need to flee,\\ndo not wait too long.{end_wait}",
+      "reason": "Distinct practical voice rather than repeated maxim.",
+      "registration": "phase459_veylan_pilot_supply.tsv"
+    },
+    {
+      "id": "13044",
+      "context": "MsgVeylanPilotSupplyThought",
+      "previous": "Someone left supplies\\nfor strangers. I must\\nnot waste their trust.{end_wait}",
+      "revised": "I keep the spare gear\\nwhere any deckhand\\ncan find it.{end_wait}",
+      "reason": "Concrete harbor character, applicable to either branch.",
+      "registration": "phase459_veylan_pilot_supply.tsv"
+    },
+    {
+      "id": "13063",
+      "context": "MsgMoonlightLocalOutside1",
+      "previous": "Lower your voice, please.\\nThe water carries more\\nthan sound.{end_wait}",
+      "revised": "Quiet, please.\\nI am trying to hear\\nthe water beneath us.{end_wait}",
+      "reason": "Differentiate the listener from the keeper; audible clue.",
+      "registration": "original append-only catalogue entry"
+    },
+    {
+      "id": "13068",
+      "context": "MsgMoonlightLocalOutside3Mind",
+      "previous": "The stones remember\\nmore than we do.{end_wait}",
+      "revised": "The stones tremble\\nwhen the water stops.\\nIt did not used to.{end_wait}",
+      "reason": "Replace abstraction with a physical symptom; future dungeon cue.",
+      "registration": "original append-only catalogue entry"
+    },
+    {
+      "id": "13076",
+      "context": "MsgMoonlightLocalOutside7Mind",
+      "previous": "Perhaps the strangers bring\\nnews from beyond the hills.{end_wait}",
+      "revised": "I hope they brought\\nseeds. The white flowers\\nhave crowded out mine.{end_wait}",
+      "reason": "Ordinary local concern and tonal contrast.",
+      "registration": "original append-only catalogue entry"
+    },
+    {
+      "id": "13082",
+      "context": "MsgMoonlightLocalInside4Mind",
+      "previous": "It has grown louder\\nsince the light vanished\\nfrom the eastern ridge.{end_wait}",
+      "revised": "The pulse comes sooner\\nnow. There used to be\\na silence between them.{end_wait}",
+      "reason": "Make the change observable without claiming the cause.",
+      "registration": "original append-only catalogue entry"
+    }
+  ]
+}
