@@ -32,7 +32,7 @@ Previously evidenced:
 - Pass393–394 diagnostic Menardi duel pattern/victory/return/Star Room; guarded Kraden responsibility and restricted-access text.
 
 Remaining checklist (including newly resolved items):
-- [ ] `sol-01` [N] Solve seal puzzle from earned Sol checkpoint. — open; evidence: 1369, 1367, 1364, 1366
+- [x] `sol-01` [N] Solve seal puzzle from earned Sol checkpoint. — passed; evidence: 1369, 1367, 1364, 1366, 1372, 1379, 1371, 1394, 1397, 1395, 1398, 1380, 1403, 1382, 1393, 1370, 1401, 1389, 1391, 1400
 - [ ] `sol-02` [N] Win Menardi duel with earned party. — open; evidence: pending
 - [ ] `sol-03` [D] Read back 04112/04114 and two Pass443 lines. — open; evidence: pending
 - [ ] `sol-04` [N] Leave Sol to adult Vale and keep native checkpoint. — open; evidence: pending

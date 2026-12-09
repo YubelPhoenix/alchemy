@@ -1,0 +1,172 @@
+{
+  "name": "sol-statue-hall-arrival-dialogue",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumLunaSolRooms",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        488,
+        184
+      ],
+      "map": "Field_Map009",
+      "avoid_behaviors": [
+        1,
+        2
+      ],
+      "avoid": [
+        [
+          360,
+          152
+        ],
+        [
+          360,
+          200
+        ],
+        [
+          216,
+          200
+        ],
+        [
+          216,
+          152
+        ],
+        [
+          648,
+          152
+        ],
+        [
+          648,
+          200
+        ],
+        [
+          504,
+          200
+        ],
+        [
+          504,
+          152
+        ]
+      ],
+      "tol": 12,
+      "budget": 150,
+      "max_random_battles": 5
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "walk_to": [
+        584,
+        184
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        584,
+        344
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        648,
+        344
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        648,
+        328
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumStatue"
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "statue-hall-entry"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x809",
+          "0x818",
+          "0x80f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x809": 1,
+          "0x818": 0,
+          "0x80f": 0
+        }
+      }
+    }
+  ]
+}

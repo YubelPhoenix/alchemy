@@ -1,0 +1,110 @@
+{
+  "name": "sol-second-jewel-maze",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumMaze",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        248,
+        184
+      ],
+      "map": "Field_Map012",
+      "avoid_behaviors": [
+        1,
+        2
+      ],
+      "tol": 5,
+      "budget": 150,
+      "max_random_battles": 8
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumMaze",
+        "flags": {
+          "0xf02": 1,
+          "0x821": 0
+        },
+        "item_count": {
+          "0xe1": 1
+        }
+      }
+    },
+    {
+      "shot": "second-jewel-earned"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x81a",
+          "0xf02",
+          "0x821"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumMaze",
+        "flags": {
+          "0xf02": 1,
+          "0x821": 0
+        },
+        "item_count": {
+          "0xe1": 1
+        }
+      }
+    }
+  ]
+}

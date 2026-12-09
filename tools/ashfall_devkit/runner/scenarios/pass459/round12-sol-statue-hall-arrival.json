@@ -1,0 +1,130 @@
+{
+  "name": "sol-statue-hall-arrival",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumLunaSolRooms",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        648,
+        328
+      ],
+      "map": "Field_Map009",
+      "avoid_behaviors": [
+        1,
+        2
+      ],
+      "avoid": [
+        [
+          360,
+          152
+        ],
+        [
+          360,
+          200
+        ],
+        [
+          216,
+          200
+        ],
+        [
+          216,
+          152
+        ],
+        [
+          648,
+          152
+        ],
+        [
+          648,
+          200
+        ],
+        [
+          504,
+          200
+        ],
+        [
+          504,
+          152
+        ]
+      ],
+      "tol": 5,
+      "budget": 150,
+      "max_random_battles": 5
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumStatue"
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "statue-hall-entry"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x809",
+          "0x818",
+          "0x80f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x809": 1,
+          "0x818": 0,
+          "0x80f": 0
+        }
+      }
+    }
+  ]
+}

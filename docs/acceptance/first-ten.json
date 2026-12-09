@@ -75,12 +75,28 @@
           "id": "sol-01",
           "kind": "N",
           "requirement": "Solve seal puzzle from earned Sol checkpoint.",
-          "status": "open",
+          "status": "passed",
           "evidence": [
             1369,
             1367,
             1364,
-            1366
+            1366,
+            1372,
+            1379,
+            1371,
+            1394,
+            1397,
+            1395,
+            1398,
+            1380,
+            1403,
+            1382,
+            1393,
+            1370,
+            1401,
+            1389,
+            1391,
+            1400
           ]
         },
         {

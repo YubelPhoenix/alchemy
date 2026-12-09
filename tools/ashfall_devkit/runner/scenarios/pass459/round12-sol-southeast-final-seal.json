@@ -1,0 +1,152 @@
+{
+  "name": "sol-southeast-final-seal",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumStatue",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        488,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        576,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 1.5
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 1.5
+    },
+    {
+      "walk_to": [
+        576,
+        232
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        680,
+        232
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        680,
+        200
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.4,
+      "wait": 6
+    },
+    {
+      "until": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x80b": 1,
+          "0x80c": 1,
+          "0x80d": 1,
+          "0x80e": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "all-four-seals-lit"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x80b",
+          "0x80c",
+          "0x80d",
+          "0x80e",
+          "0x818"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x80b": 1,
+          "0x80c": 1,
+          "0x80d": 1,
+          "0x80e": 1,
+          "0x818": 1
+        }
+      }
+    }
+  ]
+}
