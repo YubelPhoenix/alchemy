@@ -1,0 +1,104 @@
+{
+  "name": "Sarah shore watch reward",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 0,
+    "xz": [
+      395,
+      186
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x9a7",
+      "0x9ba",
+      "0xa2a",
+      "0xb83",
+      "0xb89",
+      "0xb8a"
+    ],
+    "clear": [
+      "0xcee"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xcee": 0,
+          "0xb8a": 1
+        },
+        "item_count": {
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.14,
+      "wait": 0.12
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.65,
+      "shots": true,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcee": 1
+        },
+        "item_count": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "shore-reward-claimed"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcee",
+          "0xb8a"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xcee": 1,
+          "0xb8a": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0xbd": 1
+        }
+      }
+    },
+    {
+      "shot": "shore-reward-persisted"
+    }
+  ]
+}

@@ -2308,6 +2308,13 @@
       "original": "Hammet should have\\nbeen home by now.{page_break}No one at the palace will\\ntell us what's happened.{end_wait}",
       "revised": "Hammet is overdue.{page_break}The palace says nothing.\nWe wait for a caravan\nthat may never come.{end_wait}",
       "reason": "Retain Hammet overdue and palace silence; convey caravan families’ uncertainty."
+    },
+    {
+      "id": "10436",
+      "context": "MsgLaliveroICantBelieveYouEscapedVenus",
+      "original": "I can't believe you\\nescaped Venus Lighthouse.{page_break}What? The tunnel under\\nthe lighthouse is not\\nflooded? So that's how{page_break}you came back, huh?{end_wait}",
+      "revised": "You escaped Venus?\nThe tunnel beneath it\nbrought you back alive.{page_break}Not everyone has made\nit home. We still wait\nfor those lost at sea.{end_wait}",
+      "reason": "Preserve escape via tunnel; retain uncertainty about those missing at sea, and make the post-Venus shore watch meaningful."
     }
   ],
   "additions": [

@@ -3427,3 +3427,6 @@
 /* GPT Pass459: consent-based Kalay route warning and physical relay. */
 #define FLAG_WEYARD_KEGARE_WARNING_ACCEPTED 0xcec
 #define FLAG_WEYARD_KEGARE_WARNING_DELIVERED 0xced
+
+/* GPT: thanks from the Lalivero shore-watch families. */
+#define FLAG_WEYARD_SARAH_SHORE_REWARD 0xcee

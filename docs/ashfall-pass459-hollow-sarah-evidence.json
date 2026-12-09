@@ -1,0 +1,32 @@
+{
+  "scope": "Native diagnostic only; first failed approach and coordinate probe retained, corrected approach passed.",
+  "reports": [
+    {
+      "directory": "sarah-native",
+      "report_sha256": "9f5d0ed1936fd7b9a8c3bbb78107c36348c8b88a131223d7ed205816967cc7c6",
+      "status": "failed",
+      "error": "expect: talk actor None != 15",
+      "rom_sha256": "42c9f088175be64b6c981d37535dcc97825daa5ce9db56bd07d40d24603bc799",
+      "elf_sha256": "bfa2e1fc351b255fa93c7f920c56fc1e2531c0c1e0433381a0206c935f6c8cd3",
+      "scenario_sha256": "ecb7cd34a7f202015d9a284124a4a5a8049356116a6daf4483cd19ae81c072d1"
+    },
+    {
+      "directory": "sarah-probe",
+      "report_sha256": "368b2af9adc3edd37591b1bd9b5f50a4d785d0184a8d7a272fcc2cfd963bb294",
+      "status": "failed",
+      "error": "expect: actor 15 position [394.9705352783203, 172.6087188720703] != [408, 168]",
+      "rom_sha256": "42c9f088175be64b6c981d37535dcc97825daa5ce9db56bd07d40d24603bc799",
+      "elf_sha256": "bfa2e1fc351b255fa93c7f920c56fc1e2531c0c1e0433381a0206c935f6c8cd3",
+      "scenario_sha256": "a46eaeb89031aeabd330afe2c0a0cb61b80aed32e98873a31c0df8ebd68551f1"
+    },
+    {
+      "directory": "sarah-native-retry",
+      "report_sha256": "015649ca9b417298ffffc09d4e4f73483a130f293312332ba4c4ec7d648688c4",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "42c9f088175be64b6c981d37535dcc97825daa5ce9db56bd07d40d24603bc799",
+      "elf_sha256": "bfa2e1fc351b255fa93c7f920c56fc1e2531c0c1e0433381a0206c935f6c8cd3",
+      "scenario_sha256": "fb0bb1eb11f41e12279abd55ef836521fd11e4fa3895cc2f938d690acbb14d44"
+    }
+  ]
+}

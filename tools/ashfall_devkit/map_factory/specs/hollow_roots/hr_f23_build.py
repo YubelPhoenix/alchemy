@@ -49,7 +49,11 @@ blob(f, 12, 19, 6, 4, 2)                 # 2A the root sluices: two Move knots o
 lane(f, [(18, 20), (25, 21)])
 blob(f, 31, 17, 6, 5, 3)                 # 2B the crossing: the channel cuts it in two (Frost pillars cross it)
 lane(f, [(34, 12), (40, 9)])
-rk |= {(x, y) for x in (22, 23, 38, 39) for y in range(15, 20)}   # the channel runs into rock at both ends
+# Close the dry eastern bypass with a natural rock shoulder; the donor's
+# continuous water row now reaches the cave wall.
+rk |= {(x, y) for x in (22, 23) for y in range(15, 20)}
+rk |= {(x, y) for x in range(33, 40) for y in range(15, 18)}
+rk |= {(x, y) for x in (38, 39) for y in range(18, 20)}
 blob(f, 42, 6, 5, 3, 4)                  # the stairs room: doorway down to floor 3
 lane(f, [(30, 21), (30, 25)])
 blob(f, 29, 28, 5, 2.5, 5)               # south hall, the hidden chamber in its west wall
@@ -63,24 +67,26 @@ F2 = spec('hr_f2', 'HollowRootsF2',
                         {'from': 'map_021', 'rect': [14, 9, 14, 4], 'at': [24, 15], 'only': 'water'}],
           [{'kind': 'hidden', 'name': 'rot_chamber', 'at': [25, 28], 'dir': 'west', 'keep_at': [3, 30]},
            {'kind': 'treasure', 'name': 'sluice_chest', 'at': [12, 23], 'dir': 'south'}],
-          3, 22, rocks=[('rocks', 14, 17), ('pebble', 33, 19), ('pebble', 29, 28)], rock=rk)
+          8, 22, rocks=[('rocks', 14, 17), ('pebble', 33, 19), ('pebble', 29, 28)], rock=rk)
 
 # ---------------- floor 3: the heart
 W, H = 52, 36; f = set(); fx = set()
 blob(f, 9, 8, 5, 3, 11)                  # arrival from floor 2 (doorway up)
-lane(f, [(12, 10), (20, 16)], 0)
-lane(f, [(30, 16), (38, 10)], 0)
+# Use two separate bent corridors into a deeper, larger guardian chamber.
+lane(f, [(10, 10), (10, 16), (15, 19), (19, 20)], 1)
+blob(f, 25, 20, 7, 5, 12)
+lane(f, [(31, 20), (37, 17), (41, 12)], 1)
 blob(f, 42, 8, 5, 3, 13)                 # shortcut room: doorway back to floor 1
-lane(f, [(25, 23), (25, 27)], 0)
-blob(f, 25, 30, 6, 3, 14)                # 3B the heart of the roots (reward)
+lane(f, [(25, 24), (25, 27), (24, 29)], 1)
+blob(f, 24, 31, 5, 2.5, 14)                # 3B the heart of the roots (reward)
 for c in [(9, 6), (9, 7), (42, 6), (42, 7)]:
     fx.add(c); f.add(c)
 F3 = spec('hr_f3', 'HollowRootsF3',
           'Hollow Roots floor 3 (the heart), cavern brush: arrival (exit 1 up to floor 2), 3A the guardian\'s arena, '
           '3B the heart of the roots (reward), the shortcut room (exit 2 up to floor 1\'s entry shelf).',
           W, H, f, fx, [DOOR_UP([9, 3], 1), DOOR_UP([42, 3], 2)],
-          [{'kind': 'arena', 'name': 'guardian', 'at': [25, 18], 'r': 5},
-           {'kind': 'treasure', 'name': 'heart_chest', 'at': [25, 33], 'dir': 'south'}],
-          3, 33, rocks=[('rocks', 20, 29), ('pebble', 29, 31), ('pebble', 8, 10)])
+          [{'kind': 'arena', 'name': 'guardian', 'at': [25, 20], 'r': 5},
+           {'kind': 'treasure', 'name': 'heart_chest', 'at': [24, 33], 'dir': 'south'}],
+          9, 33, rocks=[('rocks', 21, 20), ('rocks', 29, 21), ('pebble', 28, 31), ('pebble', 8, 10), ('pebble', 40, 10)])
 out = sys.argv[1]
 json.dump(F2, open(out + '/hr_f2.json', 'w'), indent=1); json.dump(F3, open(out + '/hr_f3.json', 'w'), indent=1)

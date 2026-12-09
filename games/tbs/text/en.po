@@ -58333,12 +58333,7 @@ msgstr "The peninsula is gone.\nThe sea has swallowed\nthe road beyond Venus.{pa
 
 msgctxt "MsgLaliveroICantBelieveYouEscapedVenus"
 msgid "10436"
-msgstr ""
-"You escaped Venus\n"
-"Lighthouse? I can hardly\n"
-"believe it.{page_break}The tunnel beneath it\n"
-"must have brought you\n"
-"back safely.{end_wait}"
+msgstr "You escaped Venus?\nThe tunnel beneath it\nbrought you back alive.{page_break}Not everyone has made\nit home. We still wait\nfor those lost at sea.{end_wait}"
 
 msgctxt "MsgLaliveroIfYouDefeatedThatEvilBunch"
 msgid "10437"
@@ -70593,3 +70588,19 @@ msgstr "We warned the traders\nin Kalay. My face is not\na reason to trust you.{
 msgctxt "MsgWeyardKegareRouteAnswer"
 msgid "13033"
 msgstr "You think a warning\ncan teach them trust?\nHow little you know.{end_wait}"
+
+msgctxt "MsgSarahShoreRewardGiven"
+msgid "13034"
+msgstr "The watch has oil again.\nTake this Water of Life.\nMay you return safely.{end_wait}"
+
+msgctxt "MsgSarahShoreRewardFull"
+msgid "13035"
+msgstr "I have a Water of Life\nfor you. Come back when\nyou have room for it.{end_wait}"
+
+msgctxt "MsgSarahShoreRewardRepeat"
+msgid "13036"
+msgstr "We keep the lamps lit.\nWe will not give up\non those still missing.{end_wait}"
+
+msgctxt "MsgSarahShoreRewardThought"
+msgid "13037"
+msgstr "Sheba may yet be alive.\nThe lamps are all we\ncan offer her now.{end_wait}"

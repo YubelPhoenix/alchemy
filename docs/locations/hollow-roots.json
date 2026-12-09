@@ -36,6 +36,11 @@
    "finding": "No matching native map registration located by name in current source; recover actual historical design before expanding.",
    "status": "open",
    "evidence": "Pass378 map registry inventory; absence of name is not proof no assets exist elsewhere."
+  },
+  {
+   "finding": "Pass459 generated source candidates: f2 closed dry bypass, f3 arena paths redesigned; static solver requires two knots, Frost and guardian. Geometry remains flat and bare; no runtime puzzles or entrance registered.",
+   "status": "open",
+   "evidence": "tools/ashfall_devkit/map_factory/specs/hollow_roots/hr_solve.json"
   }
  ],
  "map_inventory": [],

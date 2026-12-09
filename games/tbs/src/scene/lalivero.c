@@ -1227,6 +1227,29 @@ static void Lalivero_SarahOilReceipt(void) {
   Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
 }
 
+/* A separate resident's thanks for the completed shore-watch delivery.
+ * Do not consume the reward flag if the inventory is full. */
+static void Lalivero_SarahShoreReward(void) {
+  Event_Start();
+  Event_SetMessageId(MsgLaliveroICantBelieveYouEscapedVenus);
+  Event_ShowMessageAndWait(ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_OIL_DELIVERED) &&
+      GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) &&
+      GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED) &&
+      GameFlag_Get(FLAG_WEYARD_SARAH_OIL_CARRIED)) {
+    if (GameFlag_Get(FLAG_WEYARD_SARAH_SHORE_REWARD)) {
+      Event_SetMessageId(MsgSarahShoreRewardRepeat);
+    } else if (PartyInventory_GiveItem(ITEM_WATER_OF_LIFE, 0) != -1) {
+      GameFlag_Set(FLAG_WEYARD_SARAH_SHORE_REWARD);
+      Event_SetMessageId(MsgSarahShoreRewardGiven);
+    } else {
+      Event_SetMessageId(MsgSarahShoreRewardFull);
+    }
+    Event_ShowMessageAndWait(ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, 0);
+  }
+  Event_End();
+}
+
 static void Lalivero_SarahReliefHandover(void) {
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
       !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
@@ -2268,7 +2291,7 @@ struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, EVENT(Lalivero_ResidentAfterVenus) },
     { TRIGGER_TALK, ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, EVENT(Lalivero_WomanAfterVenus) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, EVENT(Lalivero_OldManAfterVenus) },
-    { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroICantBelieveYouEscapedVenus) },
+    { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, EVENT(Lalivero_SarahShoreReward) },
     { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfYouDefeatedThatEvilBunch) },
     { TRIGGER_TALK, ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroActorJumpedIntoTheOceanFrom) },
     { TRIGGER_TALK, ACTOR_NORTH_EXIT_SIGN, CONDITION_ALWAYS, MSGNO(MsgLaliveroNoTrespassingDangerBeyondThisPoint) },
@@ -2285,6 +2308,7 @@ struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN_RUMBLING_WARNING, IF_FLAG_SET(FLAG_WEYARD_KEGARE_NAME_SHARED), MSGNO(MsgWeyardKegareNameThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN_RUMBLING_WARNING, IF_FLAG_SET(FLAG_WEYARD_KEGARE_LALIVERO_TRUST), MSGNO(MsgWeyardKegareTrustThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheOceanIsSoRoughSince) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, IF_FLAG_SET(FLAG_WEYARD_SARAH_SHORE_REWARD), MSGNO(MsgSarahShoreRewardThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroVenusLighthouseIsStillStandingStrong) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroYouMustBeGreatWarriorsTo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroActorWouldBeFineEvenAfter) },

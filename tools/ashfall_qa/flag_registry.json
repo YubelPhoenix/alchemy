@@ -1494,6 +1494,11 @@
    "name": "FLAG_WEYARD_KEGARE_WARNING_DELIVERED",
    "owner": "GPT Kalay",
    "state": "registered"
+  },
+  "0xcee": {
+   "name": "FLAG_WEYARD_SARAH_SHORE_REWARD",
+   "owner": "GPT Lalivero",
+   "state": "registered"
   }
  },
  "existing_unnamed": {
