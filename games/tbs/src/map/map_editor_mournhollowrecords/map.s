@@ -3,9 +3,9 @@
 	.balign 4
 	.global Field_EditorMournhollowRecords
 Field_EditorMournhollowRecords:
-	map_header 0, 0, 36, 28, 3, 1, 2, 0, 2, 2, 0, 0
+	map_header 0, 0, 48, 28, 3, 1, 2, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 36, 0, 16, 16, 0, 0, 255, 255
+	map_layer 48, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 28, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorMournhollowRecords, .LField_EditorMournhollowRecords_METATILES
 	map_offset Field_EditorMournhollowRecords, .LField_EditorMournhollowRecords_SHAPES

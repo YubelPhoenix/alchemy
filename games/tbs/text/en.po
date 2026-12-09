@@ -29231,9 +29231,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "05813"
-msgstr ""
-"I agree. Something did\n"
-"change when the gems fell.{end_wait}"
+msgstr "I agree. Something changed\nwhen the gems fell.\nI wish I knew what.{end_wait}"
 
 msgctxt "MsgKolimaIfTheHolyTreeAloneCaused"
 msgid "05814"
@@ -70836,3 +70834,11 @@ msgstr "Let me settle my debt\nfrom Suhalla first.{end_wait}"
 msgctxt "MsgWeyardRiftHeartOrder"
 msgid "12986"
 msgstr "You will leave him alive.\nI have use for his power.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowCopyDesk"
+msgid "13114"
+msgstr "Loose pages lie here.\nThe names are repeated\nin a second hand.{end_wait}"
+
+msgctxt "MsgWeyardMournhollowCopyDeskAfter"
+msgid "13115"
+msgstr "The duplicate list ends\non the same date.\nNo later entry remains.{end_wait}"

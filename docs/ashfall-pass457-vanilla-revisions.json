@@ -2266,6 +2266,13 @@
       "original": "Martial artists can't use\\nheavy armor. If they do,\\nthey can't move quickly.{page_break}...But not warriors.\\nUsing much armor is good\\nfor them.{end_wait}",
       "revised": "Heavy armor slows\na martial artist down.{page_break}Try our gauntlets.\nYou can guard your hands\nwithout a heavy shield.{end_wait}",
       "reason": "Xian armor merchant retains the heavy-armor distinction and points to newly stocked ordinary gauntlets, a defensive option for all party members."
+    },
+    {
+      "id": "05813",
+      "context": "message",
+      "original": "I agree. Something did\\nchange when the gems fell.{end_wait}",
+      "revised": "I agree. Something changed\nwhen the gems fell.\nI wish I knew what.{end_wait}",
+      "reason": "Keep the alternate response to the holy-tree question grounded in observed changes, not certainty about their cause."
     }
   ],
   "additions": [
@@ -3915,6 +3922,18 @@
       "context": "MsgWeyardRiftHeartOrder",
       "reason": "??? orders Heart to leave Isaac alive after observing his Psynergy; no change to identity, motive or protected dialogue.",
       "text": "You will leave him alive.\nI have use for his power.{end_wait}"
+    },
+    {
+      "id": "13114",
+      "context": "MsgWeyardMournhollowCopyDesk",
+      "text": "Loose pages lie here.\nThe names are repeated\nin a second hand.{end_wait}",
+      "reason": "Optional reading desk reflects the reconstructed Mournhollow history; no new clue flag or destination claim."
+    },
+    {
+      "id": "13115",
+      "context": "MsgWeyardMournhollowCopyDeskAfter",
+      "text": "The duplicate list ends\non the same date.\nNo later entry remains.{end_wait}",
+      "reason": "Optional reading desk reflects the reconstructed Mournhollow history; no new clue flag or destination claim."
     }
   ],
   "item_slot_allocations": [

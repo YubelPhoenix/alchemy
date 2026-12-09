@@ -846,7 +846,14 @@ static void MournhollowMemorial(void) {
 static void ReadMournhollowRecords(void) { Read(FLAG_MOURNHOLLOW_RECORDS_READ,MsgWeyardMournhollowRecords); }
 static const struct SceneEntrance MournhollowRecordsEntrances[]={{1,CONDITION_ALWAYS,88,0,184,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowRecordsExits[]={SCENE_EXITS(MournhollowRecords),SCENE_EXIT(1,Mournhollow,2),SCENE_EXITS_END};
-static const struct Trigger MournhollowRecordsTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowRecords)},{TRIGGERS_END}};
+/* An independent inspection; never counts as a required reconstruction clue. */
+static void MournhollowCopyDesk(void) {
+ Event_Start();
+ FieldMessage_Show(GameFlag_Get(FLAG_MOURNHOLLOW_RECONSTRUCTED) ?
+   MsgWeyardMournhollowCopyDeskAfter : MsgWeyardMournhollowCopyDesk, 1);
+ Event_End();
+}
+static const struct Trigger MournhollowRecordsTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowRecords)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowCopyDesk)},{TRIGGERS_END}};
 static void ReadMournhollowCottage(void) { Read(FLAG_MOURNHOLLOW_COTTAGE_READ,MsgWeyardMournhollowCottage); }
 static const struct SceneEntrance MournhollowCottageEntrances[]={{1,CONDITION_ALWAYS,104,0,200,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowCottageExits[]={SCENE_EXITS(MournhollowCottage),SCENE_EXIT(1,Mournhollow,3),SCENE_EXITS_END};
