@@ -68772,7 +68772,7 @@ msgstr "Three nights ago. I wish\nI had more to tell you.{end_wait}"
 
 msgctxt "MsgVeylanRegisterReward"
 msgid "12578"
-msgstr "Three nights.{page_break}I will tell their families\nwhat we know. Please\ntake this for your help.{end_wait}"
+msgstr "Three nights.{page_break}I'd better go and see\ntheir families. Here,\nplease take this.{end_wait}"
 
 msgctxt "MsgVeylanRegisterAfter"
 msgid "12579"
@@ -68832,7 +68832,7 @@ msgstr "The miner told me what\nhappened. I was wrong\nabout you, Mia.{page_brea
 
 msgctxt "MsgWeyardAltinWitnessCorrectionThought"
 msgid "12593"
-msgstr "He saw both women.\nA face is not enough\nto judge someone.{end_wait}"
+msgstr "He saw the other woman.\nPoor Mia. No wonder\nshe was so upset.{end_wait}"
 
 msgctxt "MsgWeyardSuhallaHerbWitness"
 msgid "12594"
@@ -69172,11 +69172,11 @@ msgstr "Three nights...{page_break}At least we know when\nthey left. I'll tell\n
 
 msgctxt "MsgVeylanFamilyNoticeRepeat"
 msgid "12678"
-msgstr "Word has reached us.\nKnowing the date is\nbetter than rumors.{end_wait}"
+msgstr "We heard the news.\nI still walk down to\nthe pier at dusk.{end_wait}"
 
 msgctxt "MsgVeylanFamilyNoticeThanks"
 msgid "12679"
-msgstr "Thank you for sharing\nwhat we know,\nnot what we hope.{end_wait}"
+msgstr "I haven't slept much.\nI should go home.\nThank you for coming.{end_wait}"
 
 msgctxt "MsgVeylanFamilyNoticeThought"
 msgid "12680"
@@ -70572,7 +70572,7 @@ msgstr "Warn the caravan families\nabout false requests?{end_now}"
 
 msgctxt "MsgWeyardKegareRouteAccept"
 msgid "13026"
-msgstr "Find the woman who waits\nfor Hammet. Tell her not\nto trust a face alone.{end_wait}"
+msgstr "Find the woman who waits\nfor Hammet. Tell her\nwhat happened here.{end_wait}"
 
 msgctxt "MsgWeyardKegareRouteDecline"
 msgid "13027"
