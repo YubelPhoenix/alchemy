@@ -2616,7 +2616,8 @@
           "Pass457 Survey warning gives defense-down tactical advice matching the existing Golem weakness table. No boss or balance change; actual combat/reward testing remains open.",
           "Pass457 Lalivero Kegare campaign follow-up now responds to Defend; choose most injured proportionally among reachable living unguarded alternatives when sealed Mia guards; otherwise retain Mia. Reports 921–923 confirm actual ordered Bind/Attack and committed player commands; superboss unchanged. Full victory and representative party balance remain open.",
           "Pass457 formation 411 dedicated row 179 target chooser only. Host checks guard, injury ratio, defense debuff, chief absent/dead/asleep/stunned, invalid/other target scope. Native exact linked ROM two control attacks target exposed injured Isaac/Mia (959–960); full balance not accepted. No table/stat/loot changes.",
-          "Round3 isolated bank candidate 91d75346f06797707d8200ae51918c70c87acb12: successful relink; rom_main_07 free 304 -> 16792 bytes. Goma, Ossuary and Tret strong diagnostic victory; Tret control defeat remains; no balance changes. Need remaining field cases, level-matched formation, debug presets and animation regression."
+          "Round3 isolated bank candidate 91d75346f06797707d8200ae51918c70c87acb12: successful relink; rom_main_07 free 304 -> 16792 bytes. Goma, Ossuary and Tret strong diagnostic victory; Tret control defeat remains; no balance changes. Need remaining field cases, level-matched formation, debug presets and animation regression.",
+          "Round3 additional six field regressions pass (1243–1248): Altin flood victory and intended defeat, Altin remnants, Fuchin Ape, Lamakan guard, Survey alcove. Overall 9/10, Tret control remains defeated. No balance or gameplay changes; isolated candidate not accepted."
         ],
         "open_native_failures": [
           {
@@ -3138,7 +3139,8 @@
           "Pass459 evidence 1170–1174: four exact-build native passes and one retained fixture inventory assertion failure. Broad host run interrupted; no full suite pass.",
           "Pass459 local headless libmgba 0.10.5 regression on ROM identical to 313992c8cc: 45 focused host and 7 headless tests pass; equal sequence results no longer time out on successive victories; 2 Garet chains, Vale monster pairs, Lamakan guard and Ossuary reward tests retained. Claude 64536d7f3e 8/10 CI fixtures pass; Tret and Ossuary older fixture remain unresolved and assigned to Claude for investigation. Qt parity pending; no milestone branch merge.",
           "Pass459 headless: entire previously assembled ten-segment Vale route now executable as one plan; 35.543 s wall time, nine native handoffs. 53 naval host tests also passed. No source or dialogue change.",
-          "Round3 old earned Felix save byte-exact Continue, resave and reload passed 1237; earlier save-menu error 1236 retained. No broad compatibility approval."
+          "Round3 old earned Felix save byte-exact Continue, resave and reload passed 1237; earlier save-menu error 1236 retained. No broad compatibility approval.",
+          "Round3 field-battle suite rerun in parallel on isolated bank: 9/10 pass, 1 retained control defeat. Remaining level-match, debug preset, Aja/other Ashfall animation, broad old-save and CI checks open."
         ],
         "open_native_failures": [
           {
