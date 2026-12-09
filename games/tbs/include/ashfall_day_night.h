@@ -184,9 +184,9 @@ static __inline__ unsigned AshfallOutdoor_Color(unsigned day, unsigned amount) {
                                  nr | (ng << 5) | (nb << 10), amount);
 }
 
-/* Finer battle-only grade: 32 steps per authored segment. The field clock
+/* Finer battle-only grade: 128 steps per authored segment. The field clock
  * duration and persistent save representation remain unchanged. */
-#define ASHFALL_BATTLE_GRADE_MAX 64u
+#define ASHFALL_BATTLE_GRADE_MAX 256u
 static __inline__ unsigned AshfallBattle_Grade(unsigned clock) {
   unsigned p = AshfallClock_Phase(clock);
   if (p < ASHFALL_DAWN_END)
@@ -197,11 +197,30 @@ static __inline__ unsigned AshfallBattle_Grade(unsigned clock) {
          (ASHFALL_NIGHT_START - ASHFALL_DUSK_START);
 }
 static __inline__ unsigned AshfallBattle_Mix(unsigned a, unsigned b, unsigned n) {
-  unsigned d = 32u - n;
-  unsigned r = ((a & 31u)*d + (b & 31u)*n + 16u) >> 5;
-  unsigned g = (((a >> 5)&31u)*d + ((b >> 5)&31u)*n + 16u) >> 5;
-  unsigned bl = (((a >> 10)&31u)*d + ((b >> 10)&31u)*n + 16u) >> 5;
+  unsigned d = 256u - n;
+  unsigned r = ((a & 31u)*d + (b & 31u)*n + 128u) >> 8;
+  unsigned g = (((a >> 5)&31u)*d + ((b >> 5)&31u)*n + 128u) >> 8;
+  unsigned bl = (((a >> 10)&31u)*d + ((b >> 10)&31u)*n + 128u) >> 8;
   return r | (g << 5) | (bl << 10);
+}
+/* Smoothstep in fixed point: 0..128 phase -> 0..256 weight.
+ * Separate delayed celestial contrast allows the sky to darken first. */
+static __inline__ unsigned AshfallBattle_Ease(unsigned n) {
+  return (n*n*(384u-2u*n)+4096u) >> 13;
+}
+static __inline__ unsigned AshfallBattle_StarEase(unsigned n) {
+  if (n <= 32u) return 0;
+  return AshfallBattle_Ease(((n-32u)*4u+1u)/3u);
+}
+/* Three-way mixture with positive weights. Celestial slots blend from
+ * the underlying sky first, then acquire their own night contrast. */
+static __inline__ unsigned AshfallBattle_SkyMix(unsigned a, unsigned b,
+    unsigned c, unsigned w, unsigned v) {
+  unsigned d = 256u-w, e = w-v;
+  unsigned r = ((a&31u)*d+(b&31u)*e+(c&31u)*v+128u)>>8;
+  unsigned g = (((a>>5)&31u)*d+((b>>5)&31u)*e+((c>>5)&31u)*v+128u)>>8;
+  unsigned bl = (((a>>10)&31u)*d+((b>>10)&31u)*e+((c>>10)&31u)*v+128u)>>8;
+  return r|(g<<5)|(bl<<10);
 }
 #if ASHFALL_DAY_NIGHT
 struct PaletteFade;

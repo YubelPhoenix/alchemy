@@ -146,23 +146,38 @@ int AshfallBattle_GrasslandEligible(s32 resourceId) {
     gSaveBlock.battleType == BATTLE_TYPE_NORMAL &&
     gSaveBlock.returnScene == (s16)(s32)&SceneId_WorldMap;
 }
-static unsigned AshfallBattle_GrasslandColor(unsigned day, unsigned i, unsigned grade) {
-  if (grade <= 32u) return AshfallBattle_Mix(day, SunsetPalette_grassland[i], grade);
-  return AshfallBattle_Mix(SunsetPalette_grassland[i], NightPalette_grassland[i], grade - 32u);
+static unsigned AshfallBattle_GrasslandColor(unsigned day, unsigned i,
+    unsigned grade, unsigned weight, unsigned stars) {
+  unsigned base;
+  if (grade <= 128u) return AshfallBattle_Mix(day, SunsetPalette_grassland[i], weight);
+  /* Native indexed sky: keep the moon/stars at sky luminance until dusk. */
+  switch (i) {
+    case 60: case 127: case 126: base = 96; break;
+    case 99: base = 95; break;
+    case 91: base = 97; break;
+    case 92: base = 94; break;
+    default: return AshfallBattle_Mix(SunsetPalette_grassland[i], NightPalette_grassland[i], weight);
+  }
+  return AshfallBattle_SkyMix(SunsetPalette_grassland[i], NightPalette_grassland[base],
+      NightPalette_grassland[i], weight, stars);
 }
 void AshfallBattle_GrasslandPalette(const u16 *day, u16 *dest, unsigned grade) {
-  unsigned i;
+  unsigned i, phase = grade > 128u ? grade-128u : grade;
+  unsigned weight = AshfallBattle_Ease(phase);
+  unsigned stars = grade > 128u ? AshfallBattle_StarEase(phase) : 0;
   for (i = 0; i < 128; ++i)
-    dest[i] = AshfallBattle_GrasslandColor(day[i], i, grade);
+    dest[i] = AshfallBattle_GrasslandColor(day[i], i, grade, weight, stars);
 }
 /* Never seize palette ownership from an animation. Both the engine's source
  * palette and visible palette must still match our last ambient grade. */
 int AshfallBattle_GrasslandRefresh(const u16 *day, u16 *palette,
                                   volatile u16 *hardware, unsigned before, unsigned after) {
-  unsigned i;
+  unsigned i, phase = before > 128u ? before-128u : before;
+  unsigned weight = AshfallBattle_Ease(phase);
+  unsigned stars = before > 128u ? AshfallBattle_StarEase(phase) : 0;
   for (i = 0; i < 128; ++i) {
     if (hardware[i] != palette[i] ||
-        palette[i] != AshfallBattle_GrasslandColor(day[i], i, before)) return 0;
+        palette[i] != AshfallBattle_GrasslandColor(day[i], i, before, weight, stars)) return 0;
   }
   AshfallBattle_GrasslandPalette(day, palette, after);
   for (i = 0; i < 128; ++i) hardware[i] = palette[i];

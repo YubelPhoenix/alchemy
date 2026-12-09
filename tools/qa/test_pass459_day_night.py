@@ -71,13 +71,13 @@ class DayNight(unittest.TestCase):
         self.assertEqual(self.lib.sunset(day,sunset,night,3),sunset)
     def test_live_grade_clock_and_rgb555(self):
         dusk=[self.lib.grade(TAG|p) for p in range(64800,75601)]
-        self.assertEqual(sorted(set(dusk)),list(range(65)))
+        self.assertEqual(sorted(set(dusk)),list(range(257)))
         self.assertEqual(dusk,sorted(dusk))
-        self.assertEqual(self.lib.grade(TAG|70200),32)
-        self.assertEqual(self.lib.grade(TAG|75600),64)
+        self.assertEqual(self.lib.grade(TAG|70200),128)
+        self.assertEqual(self.lib.grade(TAG|75600),256)
         for p in range(0x8000):
             self.assertEqual(self.lib.mix(p,0,0),p)
-            self.assertEqual(self.lib.mix(0,p,32),p)
+            self.assertEqual(self.lib.mix(0,p,256),p)
     def test_live_palette_ownership(self):
         p=Path(self.tmp.name)
         src=LIGHTING.read_text()
@@ -89,19 +89,37 @@ class DayNight(unittest.TestCase):
         lib.AshfallBattle_GrasslandPalette.argtypes=[ptr,ptr,ctypes.c_uint]
         lib.AshfallBattle_GrasslandRefresh.argtypes=[ptr,ptr,ptr,ctypes.c_uint,ctypes.c_uint]
         day=arr(*([0x7fff]*128)); source=arr(); visible=arr()
-        lib.AshfallBattle_GrasslandPalette(day,source,32)
+        lib.AshfallBattle_GrasslandPalette(day,source,128)
         self.assertEqual(list(source),art.sunset_palette_for('grassland'))
         visible[:]=source[:]
-        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,32,33),1)
+        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,128,129),1)
         self.assertEqual(list(source),list(visible))
+        # Check the compiled mixer across every grade and actual source art.
+        im=Image.open(art.ART/'grassland.png'); rgb=im.getpalette()
+        original=arr(*[sum((rgb[3*j+k]//8)<<(5*k) for k in range(3)) for j in range(128)])
+        samples=[]
+        for grade in range(257):
+            lib.AshfallBattle_GrasslandPalette(original,source,grade)
+            samples.append(list(source))
+        self.assertEqual(samples[0],list(original))
+        self.assertEqual(samples[128],art.sunset_palette_for('grassland'))
+        self.assertEqual(samples[256],art.palette_for('grassland'))
+        for a,b in zip(samples,samples[1:]):
+            self.assertLessEqual(max(abs(((x>>k)&31)-((y>>k)&31))
+                for x,y in zip(a,b) for k in (0,5,10)),1)
+        for grade in range(161):
+            for i,base in [(60,96),(127,96),(126,96),(99,95),(91,97),(92,94)]:
+                self.assertEqual(samples[grade][i],samples[grade][base])
+        lib.AshfallBattle_GrasslandPalette(day,source,129)
+        visible[:]=source[:]
         # A spell may edit hardware or both source and hardware. Neither is ours.
         visible[5]^=1;old=list(source);old_visible=list(visible)
-        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,33,34),0)
+        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,129,130),0)
         self.assertEqual(list(source),old);self.assertEqual(list(visible),old_visible)
         source[5]=visible[5];old=list(source)
-        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,33,34),0)
+        self.assertEqual(lib.AshfallBattle_GrasslandRefresh(day,source,visible,129,130),0)
         self.assertEqual(list(source),old)
-        lib.AshfallBattle_GrasslandPalette(day,source,64)
+        lib.AshfallBattle_GrasslandPalette(day,source,256)
         self.assertEqual(list(source),art.palette_for('grassland'))
     def test_sunset_art_palette_and_geometry(self):
         for name in art.BIOMES:
