@@ -1,0 +1,82 @@
+{
+  "name": "Headless natural storm chain through Felix rescue and Continue",
+  "segments": [
+    {
+      "scenario": "../scenarios/pass457/natural-storm-menu-save.json",
+      "handoff_flags": {
+        "0x21": 1,
+        "0x834": 1,
+        "0x87b": 1
+      }
+    },
+    {
+      "scenario": "../scenarios/pass457/natural-storm-house-to-east-path.json",
+      "handoff_flags": {
+        "0x834": 1,
+        "0x87b": 1
+      }
+    },
+    {
+      "scenario": "../scenarios/pass457/natural-storm-garet-join-handoff.json",
+      "handoff_flags": {
+        "0x836": 1,
+        "0x837": 1
+      }
+    },
+    {
+      "scenario": "../scenarios/pass457/natural-storm-boulder-handoff.json",
+      "handoff_flags": {
+        "0x837": 1,
+        "0x838": 1,
+        "0x83a": 0
+      }
+    },
+    {
+      "scenario": "../scenarios/pass459/vale-cottage-survivor3.json",
+      "handoff_flags": {
+        "0x839": 0,
+        "0x82f": 1,
+        "0x838": 1,
+        "0x837": 1
+      }
+    },
+    {
+      "scenario": "../scenarios/pass459/vale-cottage-monster.json",
+      "handoff_flags": {
+        "0x87d": 1,
+        "0x82f": 1,
+        "0x838": 1
+      }
+    },
+    {
+      "scenario": "../scenarios/pass459/vale-cottage-monster2-fight.json",
+      "handoff_flags": {
+        "0x87d": 1,
+        "0x87e": 1,
+        "0x82f": 1,
+        "0x838": 1
+      }
+    },
+    {
+      "scenario": "../scenarios/pass459/vale-cottage-exit.json",
+      "handoff_flags": {
+        "0x87d": 1,
+        "0x87e": 1,
+        "0x838": 1,
+        "0x83a": 0
+      }
+    },
+    {
+      "scenario": "../scenarios/pass459/vale-south-monster.json",
+      "handoff_flags": {
+        "0x87c": 1,
+        "0x87d": 1,
+        "0x87e": 1,
+        "0x83a": 0
+      }
+    },
+    {
+      "scenario": "../scenarios/pass459/vale-felix-event-tol.json"
+    }
+  ]
+}
