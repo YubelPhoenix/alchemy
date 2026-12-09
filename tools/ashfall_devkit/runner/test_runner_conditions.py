@@ -252,6 +252,41 @@ class CoherentFlags(unittest.TestCase):
         self.assertEqual(r.check({'flags':{'0x021':1}}, {'flags':{'0x21':1}}), [])
         self.assertTrue(r.check({'flags':{'0x21':0}}, {'flags':{'0x21':1}}))
 
+class DiagonalWalk(unittest.TestCase):
+    def test_opt_in_diagonal_uses_simultaneous_controller_input(self):
+        from types import SimpleNamespace
+        r = object.__new__(Run)
+        state = {'scene': 2, 'x': 0.0, 'z': 0.0}
+        inputs = []
+        def combo(keys, wait, hold):
+            inputs.append((keys, wait, hold))
+            if 'RIGHT' in keys: state['x'] += 10
+            if 'LEFT' in keys: state['x'] -= 10
+            if 'DOWN' in keys: state['z'] += 10
+            if 'UP' in keys: state['z'] -= 10
+        r.snap = lambda: dict(state)
+        r.s = SimpleNamespace(press_combo=combo, press=lambda *a, **k: self.fail('axis-only input used'))
+        end = r.walk(20, -20, tol=4, budget=8, diagonal=True)
+        self.assertEqual((end['x'], end['z']), (20, -20))
+        self.assertEqual([v[0] for v in inputs], [['RIGHT', 'UP'], ['RIGHT', 'UP']])
+        self.assertTrue(all(v[2] > 0 for v in inputs))
+
+    def test_axis_first_remains_default(self):
+        from types import SimpleNamespace
+        r = object.__new__(Run)
+        state = {'scene': 2, 'x': 0.0, 'z': 0.0}
+        inputs = []
+        def press(key, wait, hold):
+            inputs.append(key)
+            if key == 'RIGHT': state['x'] = 10
+            if key == 'UP': state['z'] = -10
+        r.snap = lambda: dict(state)
+        r.s = SimpleNamespace(press=press, press_combo=lambda *a, **k: self.fail('diagonal input not opted in'))
+        end = r.walk(10, -10, tol=4, budget=8)
+        self.assertEqual((end['x'], end['z']), (10, -10))
+        self.assertEqual(inputs, ['UP', 'RIGHT'])
+
+
 class StrictWalk(unittest.TestCase):
     def fixture(self, end):
         r = object.__new__(Run); r.rep={'steps':[]}; r.start_scene=8; r.trace=[]

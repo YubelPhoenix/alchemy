@@ -330,7 +330,7 @@ class Run:
         return bad
     # ---- steps -------------------------------------------------------------------------------------------------
     def shot(s, name): p = s.out / f'{name}.png'; s.s.frame(str(p)); return p.name
-    def walk(s, tx, tz, tol=10, budget=60, deadline=None):
+    def walk(s, tx, tz, tol=10, budget=60, deadline=None, diagonal=False):
         stuck = 0; prev = None; s.trace = []; s.start_scene = s.snap()['scene']
         for _ in range(budget):
             if deadline is not None and time.monotonic() >= deadline: break
@@ -338,6 +338,15 @@ class Run:
             if st['scene'] != s.start_scene: return st            # a scene change (door/exit) ends the walk
             if abs(dx) <= tol and abs(dz) <= tol: return st
             stuck = stuck + 1 if prev == (x, z) else 0; prev = (x, z)
+            # On the world map, narrow valley and bridge approaches sometimes
+            # require following a diagonal corridor. Keep the legacy
+            # axis-first walker as the default; opt in per route waypoint.
+            if diagonal and abs(dx) > tol and abs(dz) > tol:
+                horizontal = 'LEFT' if dx < 0 else 'RIGHT'
+                vertical = 'UP' if dz < 0 else 'DOWN'
+                hold = min(0.6, min(abs(dx), abs(dz)) / 80)
+                s.s.press_combo([horizontal, vertical], 0.2, hold=hold)
+                continue
             order = ['dz', 'dx'] if abs(dz) >= abs(dx) else ['dx', 'dz']
             if stuck >= 2: order = order[::-1]
             if stuck >= 3:                      # wedged on a corner: sidestep on the other axis, then retry
@@ -397,7 +406,7 @@ class Run:
             for j, (wx, wz) in enumerate(pts):
                 tol = st.get('tol', 10) if j == len(pts)-1 else 6
                 while True:
-                    r = s.walk(wx, wz, tol=tol, budget=st.get('budget', 60)); trace += s.trace
+                    r = s.walk(wx, wz, tol=tol, budget=st.get('budget', 60), diagonal=st.get('diagonal', False)); trace += s.trace
                     if r['scene'] != 510 or target_scene == 510 or len(battles) >= max_battles:
                         break
                     from battle_controller import BattleReader, fight as fight_battle
