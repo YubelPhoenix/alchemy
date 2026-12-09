@@ -647,6 +647,7 @@ Resource_DirectoryTable:
 	resource Field_FabMoonlightVillage_TilesB, Field_FabMoonlightVillage_TilesB
 	resource Field_FabMoonlightVillage_TilesC, Field_FabMoonlightVillage_TilesC
 	resource Field_FabMoonlightVillage_TilesD, Field_FabMoonlightVillage_TilesD
+	resource Field_NytheraInterior_Palette, Field_NytheraInterior_Palette
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

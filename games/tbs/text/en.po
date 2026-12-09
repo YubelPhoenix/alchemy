@@ -70713,11 +70713,11 @@ msgstr "I have a long road ahead.\nIf you have a moment,\nwill you spar with me?
 
 msgctxt "MsgMoonlightLocalOutside0"
 msgid "13061"
-msgstr "The stairs take you to the\nhouses above the falls.{end_wait}"
+msgstr "Mind the steps, traveler.\nWe see well in the dark.\nYou may not.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside0Mind"
 msgid "13062"
-msgstr "I should mend the rail\non the eastern steps.{end_wait}"
+msgstr "Their eyes need time to\nget used to the dark.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside1"
 msgid "13063"
@@ -70753,11 +70753,11 @@ msgstr "I hope someone remembers\nthe words tonight.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside5"
 msgid "13071"
-msgstr "I used to be afraid\nof the night. Now\nit feels like home.{end_wait}"
+msgstr "You brought the daylight\nwith you. I can smell it.\nHow peculiar.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside5Mind"
 msgid "13072"
-msgstr "I wonder what morning\nlooks like elsewhere.{end_wait}"
+msgstr "So warm, even without\nthe sun above him.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside6"
 msgid "13073"
@@ -70765,7 +70765,7 @@ msgstr "The water is colder\nthan the air.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside6Mind"
 msgid "13074"
-msgstr "Something beneath the falls\nshone for a moment.\nIt was not a stone.{end_wait}"
+msgstr "The light moved in a\nstraight line. Nothing\nin the water swims so.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside7"
 msgid "13075"
@@ -70785,7 +70785,7 @@ msgstr "I cannot bring myself\nto put it out.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside3"
 msgid "13079"
-msgstr "The hearth is warm.\nCome in and sit a while.{end_wait}"
+msgstr "Come in. I made the beds\nmyself. You can rest\nwithout fear here.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside3Mind"
 msgid "13080"
@@ -70835,4 +70835,4 @@ msgstr "She stopped herself.\nWhat came over her?{end_wait}"
 
 msgctxt "MsgMoonlightAreaLabel"
 msgid "13091"
-msgstr "Moonlit Village"
+msgstr "Nythera"

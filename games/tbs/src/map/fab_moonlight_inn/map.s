@@ -32,3 +32,8 @@ Field_FabMoonlightInn:
 .LField_FabMoonlightInn_MARKERS:
 	treasure_spots_end
 	.balign 4, 0
+
+	.global Field_NytheraInterior_Palette
+Field_NytheraInterior_Palette:
+	.incbin "games/tbs/src/map/fab_moonlight_inn/palette.gbapal.lz"
+	.balign 4, 0

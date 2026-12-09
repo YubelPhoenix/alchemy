@@ -269,11 +269,11 @@ static struct Trigger sNorthroadVeylanPilotHomeTriggers[] = {
 /* NorthroadMoonlightVillage (scene_gen moonlight_local: Map Factory map row 265) */
 static struct SceneEntrance sNorthroadMoonlightVillageEntrances[] = {
 { 1, CONDITION_ALWAYS, 296, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
-{ 2, CONDITION_ALWAYS, 104, 48, 232, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 216, 48, 184, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 3, CONDITION_ALWAYS, 440, 48, 216, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 4, CONDITION_ALWAYS, 104, 0, 440, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 5, CONDITION_ALWAYS, 456, 0, 440, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
-{ 6, CONDITION_ALWAYS, 280, 48, 200, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 6, CONDITION_ALWAYS, 88, 48, 184, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadMoonlightVillageExits[] = {

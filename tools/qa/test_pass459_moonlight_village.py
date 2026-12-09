@@ -20,6 +20,42 @@ class Village(unittest.TestCase):
         self.assertEqual(r['colour_merge_steps'],0)
         with Image.open(self.out/'palette.png') as im:
             self.assertTrue(all(c%8==0 for c in im.getpalette()))
+    def test_headwater_has_separate_architecture_and_reachable_doors(self):
+        def rect(r):
+            x,y,w,h=r
+            return {(i,j) for i in range(x,x+w) for j in range(y,y+h)}
+        water=rect(self.d['spring'])|rect(self.d['spring_ridge'])
+        self.assertTrue(set(map(tuple,self.d['spring_mouth'])) <= water)
+        buildings=self.d['buildings']; placed=set()
+        for name,box in buildings.items():
+            area=rect(box)
+            self.assertFalse(area & water,name)
+            self.assertFalse(area & placed,name)
+            placed |= area
+        self.assertEqual(len(buildings),5)
+        # Preserve every building ID and its reciprocal return coordinate.
+        tables=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
+        exterior=tables.split('sNorthroadMoonlightVillageEntrances[] = {',1)[1].split('};',1)[0]
+        for name,(x,y) in v.DOORS.items():
+            self.assertIn(f'{{ {v.DOOR_IDS[name]}, CONDITION_ALWAYS, {16*x+8}, {48 if y<=v.EDGE else 0}, {16*(y+1)+8},',exterior)
+
+    def test_nythera_local_palette_and_concealed_name(self):
+        path=self.out/'indoor.png'; v.interior_palette(path)
+        stock=ROOT/'games/tbs/src/graphics/tileset/set_52/palette.png'
+        registered=ROOT/'games/tbs/src/map/fab_moonlight_inn/palette.png'
+        with Image.open(stock) as a, Image.open(registered) as b, Image.open(path) as c:
+            self.assertEqual(b.getpalette(),c.getpalette())
+            self.assertNotEqual(a.getpalette(),b.getpalette())
+            self.assertEqual(list(a.getdata()),list(b.getdata()))
+            for i in range(0,224,16):self.assertEqual(a.getpalette()[3*i:3*i+3],b.getpalette()[3*i:3*i+3])
+            self.assertTrue(all(x%8==0 for x in b.getpalette()))
+        maps=(ROOT/'games/tbs/src/field/maps.c').read_text()
+        for i in range(978,982):self.assertIn(f'{{{{{i}, 994, 340, 341, 342, 343}}}}',maps)
+        self.assertEqual(maps.count(', 994,'),4)
+        text=(ROOT/'games/tbs/text/en.po').read_text()
+        self.assertIn('msgctxt "MsgMoonlightAreaLabel"\nmsgid "13091"\nmsgstr "Nythera"',text)
+        self.assertNotIn('Jezera',text)
+
     def test_bg2_exclusivity(self):
         px,py,pw,ph=v.POND
         for y,row in enumerate(self.d['metatile_words'][1]):

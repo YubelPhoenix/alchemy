@@ -16,10 +16,10 @@ W,H=36,32
 HEIGHT=6
 EDGE=16
 STAIRS=(8,24)  # Kalay 4x3 prefab; the inner two columns are walkable.
-BUILDINGS=[('keeper_home',(12,18,5,5),(4,5)),('inn',(19,20,7,5),(25,4)),
+BUILDINGS=[('keeper_home',(12,18,5,5),(11,2)),('inn',(19,20,7,5),(25,4)),
            ('western_home',(8,19,5,5),(4,21)),('eastern_home',(7,7,5,5),(27,21)),
-           ('meeting_house',(11,10,8,6),(14,2))]
-DOORS={'keeper_home':(6,13),'inn':(27,12),'western_home':(6,26),'eastern_home':(28,26),'meeting_house':(17,11)}
+           ('meeting_house',(11,10,8,6),(2,1))]
+DOORS={'keeper_home':(13,10),'inn':(27,12),'western_home':(6,26),'eastern_home':(28,26),'meeting_house':(5,10)}
 DOOR_IDS={name: i for i,name in enumerate(('keeper_home','inn','western_home','eastern_home','meeting_house'),2)}
 POND=(15,20,5,5)
 NPCS=[(10,12),(23,11),(13,19),(21,25),(22,13),(7,28),(27,19),(22,28)]
@@ -47,6 +47,34 @@ def nocturnal_terrain(palette):
         scales=(5,7,9) if g>r and g>b+40 else (5,6,12)
         result.append(tuple(min(31,lum*t//1024)*8 for t in scales))
     return result
+
+
+def interior_palette(out):
+    """Nythera's fixed indoor palette; keep stock Set52 pixels and indices.
+
+    Stone is cool, timber warm and textiles subdued. Candle cores retain
+    contrast; neither other Set52 maps nor the sprite/UI palettes change.
+    """
+    im = Image.open(mapfab.ROOT/'games/tbs/src/graphics/tileset/set_52/palette.png')
+    base = im.getpalette(); result = base[:]
+    def q(v): return max(0,min(248,int(round(v/8))*8))
+    for i in range(224):
+        r,g,b = base[3*i:3*i+3]; bank,index = divmod(i,16)
+        if index == 0 or not (r or g or b): continue
+        lum = .25*r+.55*g+.20*b
+        if bank in (1,8,11) and b>=r and b>=g-16:
+            rgb = (.63*r+8,.68*g+8,.76*b+12)
+        elif bank in (5,9,10):
+            rgb = (.67*r+.11*lum,.58*g+.13*lum,.67*b+.15*lum)
+        elif r>g+12 and g>b+8:
+            rgb = (.79*r,.72*g,.66*b+12)
+        else:
+            rgb = (.73*r+.05*lum,.69*g+.04*lum,.75*b+.08*lum)
+        if r>=232 and g>=216 and (r>=b or g>=b) and bank not in (5,9,10):
+            rgb = (r*.95,g*.87,max(b*.75,104))
+        result[3*i:3*i+3] = [q(v) for v in rgb]
+    im.putpalette(result)
+    im.save(out)
 
 
 def build(out):
@@ -98,8 +126,8 @@ def build(out):
                 for dy in range(w if y0==y1 else 1):
                     for dx in range(w if x0==x1 else 1):path_cells.add((x+dx,y+dy))
     for seg in [(18,27,18,31),(6,26,28,26),(12,18,12,26),(23,17,23,26),
-                (9,17,12,17),(23,17,25,17),(6,10,28,10),(9,10,9,13),(25,9,25,13),
-                (12,8,23,8),(12,8,12,10),(22,8,22,10),(17,8,17,9),(27,9,27,10),(12,19,23,19),(14,25,20,25)]:lane(*seg)
+                (9,17,12,17),(23,17,25,17),(5,7,5,10),(5,10,14,10),(9,10,9,13),(13,7,13,10),(21,10,28,10),(25,9,25,13),
+                (13,7,14,7),(22,8,25,8),(22,8,22,10),(27,9,27,10),(12,19,23,19),(14,25,20,25)]:lane(*seg)
     # Map Factory composite: harvest complete Garoh ground metatiles whose
     # pixels are only the native grass/path colors. Match their quadrant
     # coverage to the local path mask, so paths use native irregular edges
@@ -214,12 +242,22 @@ def build(out):
             donor_y=11
             ground=fall_row(donor_x,donor_y,0)
             upper=tuple(a or b for a,b in zip(fall_row(donor_x,donor_y,1),fall_row(donor_x,donor_y,2)))
-            if yy==0:
+            if yy==0 and xx not in (2,3):
                 # The north bank is a complete horizontal half-metatile
                 # of the waterfall's own rock texture, feeding the spring.
                 rock=fall_row(5 if xx<3 else 10,3,0)
                 ground=rock[:2]+ground[2:]; upper=(0,0)+upper[2:]
             cells[0][y][x]=ground;cells[2][y][x]=upper
+    # Complete Garoh ridge isolates the headwater from the homes.
+    for yy in range(3):
+        for xx in range(8):
+            stamp(v,18+xx,4+yy,14+xx,7+yy);blocked.add((14+xx,ground_y(7+yy)))
+    # Water emerges from the rock face through a two-cell spring mouth.
+    for x in (ux+2,ux+3):
+        y=uy-1
+        cells[0][y][x]=fall_row(5+x-ux,11,0)
+        cells[2][y][x]=tuple(a or b for a,b in zip(fall_row(5+x-ux,11,1),fall_row(5+x-ux,11,2)))
+        waterfall_cells.add((x,y));blocked.add((x,ground_y(y)))
     # Open a narrow channel in the northern rock lip of the Garoh pond.
     # The reflected moon remains on its independent BG2 layer, untouched.
     for x in range(15,19):
@@ -233,7 +271,7 @@ def build(out):
     # Reserve the complete physical ground below the face. The two stairs
     # are the only crossings, and the side walls remain solid.
     # Whole boulder crops instead of disconnected donor cliff fragments.
-    for sx,sy,w,h,dx,dy in [(20,7,5,4,1,0),(20,7,5,4,30,17)]:
+    for sx,sy,w,h,dx,dy in [(20,7,5,4,30,17)]:
         for yy in range(h):
             for xx in range(w):stamp(v,sx+xx,sy+yy,dx+xx,dy+yy);blocked.add((dx+xx,ground_y(dy+yy)))
     # Harvest complete trees using the existing Map Factory library. Use a
@@ -251,7 +289,7 @@ def build(out):
                 (1,20),(31,21),(11,21),(21,21),(0,28),(33,12),(31,13),
                 (2,11),(12,0),(24,0),(29,0),(32,4),(1,29),(25,28),
                 (0,17),(3,17),(0,21),(32,24),(12,9),(20,9),(29,10),(0,1),
-                (8,28),(24,27),(3,29),(31,29),(11,5),(21,3),(30,2)]
+                (8,28),(24,27),(3,29),(31,29),(11,5),(21,3),(30,2),(16,0),(18,2),(21,0),(25,1),(0,0),(0,13),(31,16)]
     targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS|{ENTRY}|{(x,y) for sx in STAIRS for x in (sx+1,sx+2) for y in range(13,19)}
     for n,(dx,dy) in enumerate(tree_sites):
         sx,sy,bank=tree_variants[n%len(tree_variants)]
@@ -293,7 +331,7 @@ def build(out):
         blocked.update(footprint)
     # Bilibin's harvested flower-meadow texture, used as garden beds near
     # the houses and along the square. No donor triggers or collision imported.
-    garden_sites=[(2,7),(27,1),(24,15),(2,23),(24,28),(8,29),(30,24),(12,4)]
+    garden_sites=[(2,8),(27,1),(24,15),(2,23),(24,28),(8,29),(30,24),(16,2),(4,11),(20,21),(11,27),(25,18),(7,18),(22,7)]
     for dx,dy in garden_sites:
         for yy in range(2):
             for xx in range(4):
@@ -316,7 +354,7 @@ def build(out):
     assert set(DOORS.values())|VIEWPOINTS <= seen
     assert all(any((x+dx,y+dy) in seen for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))) for x,y in NPCS)
     comp.finalize(); out.mkdir(parents=True,exist_ok=True);comp.write(out)
-    data=dict(size=[W,H],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020'],waterfall=list(WATERFALL),spring=list(SPRING),layers=['BG3','BG2','BG1'],priority=[2,3,1],
+    data=dict(size=[W,H],buildings={name:[*dest,src[2],src[3]] for name,src,dest in BUILDINGS},spring_ridge=[14,7,8,3],spring_mouth=[[ux+2,uy-1],[ux+3,uy-1]],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020'],waterfall=list(WATERFALL),spring=list(SPRING),layers=['BG3','BG2','BG1'],priority=[2,3,1],
         metatile_words=[[[[comp.final_word(e) for e in cell] for cell in row] for row in layer] for layer in cells],
         blocked=sorted(blocked),height=HEIGHT,terrace_edge=EDGE,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=True)
     write_native_tables(data,out)
