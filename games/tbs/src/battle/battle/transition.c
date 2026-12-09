@@ -130,9 +130,13 @@ void BattleTransition_BuildTilemap(void *tilemap) {
 /// priority (TASK_PASS_VBLANK + 127), added by BattleBackground_Load and
 /// BattleBackground_SetMode; BattleCamera_SetRange builds the
 /// pages.
+#include "ashfall_day_night.h"
 void BattleBackground_ShowZoomedPage(void) {
   struct BattleAffineHdma *scanlines;
   u16 *line;
+#if ASHFALL_DAY_NIGHT
+  AshfallBattle_StepAmbient(gBattleWork, gBattleBackgroundWork, BATTLE_BG_PALETTE);
+#endif
 
   if (((struct BattleBackgroundWork *)HEAP_SLOT_BLOCK(
            HEAP_SLOT_BATTLE_BACKGROUND))

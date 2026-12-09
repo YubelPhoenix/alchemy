@@ -184,12 +184,41 @@ static __inline__ unsigned AshfallOutdoor_Color(unsigned day, unsigned amount) {
                                  nr | (ng << 5) | (nb << 10), amount);
 }
 
+/* Finer battle-only grade: 32 steps per authored segment. The field clock
+ * duration and persistent save representation remain unchanged. */
+#define ASHFALL_BATTLE_GRADE_MAX 64u
+static __inline__ unsigned AshfallBattle_Grade(unsigned clock) {
+  unsigned p = AshfallClock_Phase(clock);
+  if (p < ASHFALL_DAWN_END)
+    return ASHFALL_BATTLE_GRADE_MAX - p * ASHFALL_BATTLE_GRADE_MAX / ASHFALL_DAWN_END;
+  if (p < ASHFALL_DUSK_START) return 0;
+  if (p >= ASHFALL_NIGHT_START) return ASHFALL_BATTLE_GRADE_MAX;
+  return (p - ASHFALL_DUSK_START) * ASHFALL_BATTLE_GRADE_MAX /
+         (ASHFALL_NIGHT_START - ASHFALL_DUSK_START);
+}
+static __inline__ unsigned AshfallBattle_Mix(unsigned a, unsigned b, unsigned n) {
+  unsigned d = 32u - n;
+  unsigned r = ((a & 31u)*d + (b & 31u)*n + 16u) >> 5;
+  unsigned g = (((a >> 5)&31u)*d + ((b >> 5)&31u)*n + 16u) >> 5;
+  unsigned bl = (((a >> 10)&31u)*d + ((b >> 10)&31u)*n + 16u) >> 5;
+  return r | (g << 5) | (bl << 10);
+}
 #if ASHFALL_DAY_NIGHT
 struct PaletteFade;
 unsigned AshfallLighting_Level(void);
 void AshfallLighting_Tick(int world, unsigned *lastLevel);
 void AshfallTown_ApplyAmbient(struct PaletteFade *work, unsigned short *dst);
 void AshfallBattle_ApplyNightPalette(int resourceId, unsigned short *palette);
+struct BattleWork;
+struct BattleBackgroundWork;
+void AshfallBattle_LoadAmbient(int resourceId, const unsigned short *day,
+                               unsigned short *palette, struct BattleBackgroundWork *view);
+void AshfallBattle_StepAmbient(struct BattleWork *battle, struct BattleBackgroundWork *view,
+                               volatile unsigned short *hardware);
+int AshfallBattle_GrasslandEligible(int resourceId);
+void AshfallBattle_GrasslandPalette(const unsigned short *day, unsigned short *dest, unsigned grade);
+int AshfallBattle_GrasslandRefresh(const unsigned short *day, unsigned short *palette,
+                                 volatile unsigned short *hardware, unsigned before, unsigned after);
 #endif
 
 #endif

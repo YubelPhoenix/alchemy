@@ -94,8 +94,8 @@ s32 Battle_Run(s32 enemyGroup) {
   view->frames = 0;
   view->targetYaw = YAW_PARTY_TURN;
   view->flag = 1;
-  view->unusedAfterFlag[0] = 0;
-  view->unusedAfterFlag[1] = 0;
+  view->ambientResource = 0;
+  view->ambientGrade = 0;
   REG_DISPCNT = DISPCNT_MODE_1;
   GameFlag_SetFar(FLAG_IN_BATTLE);
   // Flag 0x169 is set as every battle starts and never cleared; no code,

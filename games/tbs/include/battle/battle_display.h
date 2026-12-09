@@ -60,7 +60,8 @@ struct BattleBackgroundWork {
   /// 0 lets the camera update set the background's range each frame; 1 for
   /// a critical hit's zoom and once a round's view is set.
   s32 flag;
-  s32 unusedAfterFlag[2]; ///< cleared when a battle starts; nothing reads them
+  s32 ambientResource; ///< current pilot backdrop resource, or 0
+  s32 ambientGrade; ///< last applied ambient palette grade
 };
 
 /// A presentation step's stack work: the animation command it builds and runs,

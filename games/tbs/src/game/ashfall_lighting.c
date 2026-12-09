@@ -8,6 +8,9 @@
 #include "resource_ids.h"
 #include "speaker.h"
 #include "io_reg.h"
+#include "battle_work.h"
+#include "battle_display.h"
+#include "farcall/runtime.h"
 #include "../battle/battle/night_backdrop_palettes.inc"
 
 #define COLOR_HALF 224
@@ -136,5 +139,58 @@ void AshfallBattle_ApplyNightPalette(s32 resourceId, u16 *palette) {
   if (!night) return;
   for (i = 0; i < 128; i++)
     palette[i] = AshfallClock_SunsetColor(palette[i], sunset[i], night[i], amount);
+}
+/* One environment only until live spell and performance controls pass. */
+int AshfallBattle_GrasslandEligible(s32 resourceId) {
+  return (u16)resourceId == (u16)(s32)&ResourceId_GrasslandBackdrop &&
+    gSaveBlock.battleType == BATTLE_TYPE_NORMAL &&
+    gSaveBlock.returnScene == (s16)(s32)&SceneId_WorldMap;
+}
+static unsigned AshfallBattle_GrasslandColor(unsigned day, unsigned i, unsigned grade) {
+  if (grade <= 32u) return AshfallBattle_Mix(day, SunsetPalette_grassland[i], grade);
+  return AshfallBattle_Mix(SunsetPalette_grassland[i], NightPalette_grassland[i], grade - 32u);
+}
+void AshfallBattle_GrasslandPalette(const u16 *day, u16 *dest, unsigned grade) {
+  unsigned i;
+  for (i = 0; i < 128; ++i)
+    dest[i] = AshfallBattle_GrasslandColor(day[i], i, grade);
+}
+/* Never seize palette ownership from an animation. Both the engine's source
+ * palette and visible palette must still match our last ambient grade. */
+int AshfallBattle_GrasslandRefresh(const u16 *day, u16 *palette,
+                                  volatile u16 *hardware, unsigned before, unsigned after) {
+  unsigned i;
+  for (i = 0; i < 128; ++i) {
+    if (hardware[i] != palette[i] ||
+        palette[i] != AshfallBattle_GrasslandColor(day[i], i, before)) return 0;
+  }
+  AshfallBattle_GrasslandPalette(day, palette, after);
+  for (i = 0; i < 128; ++i) hardware[i] = palette[i];
+  return 1;
+}
+void AshfallBattle_LoadAmbient(s32 resourceId, const u16 *day, u16 *palette,
+                               struct BattleBackgroundWork *view) {
+  view->ambientResource = 0;
+  if (AshfallBattle_GrasslandEligible(resourceId)) {
+    view->ambientResource = resourceId;
+    view->ambientGrade = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
+    AshfallBattle_GrasslandPalette(day, palette, view->ambientGrade);
+  } else {
+    AshfallBattle_ApplyNightPalette(resourceId, palette);
+  }
+}
+/* Reuse the existing VBlank task; advance the saved clock even while an
+ * alternate summon background owns the palette. Resume gradually. */
+void AshfallBattle_StepAmbient(struct BattleWork *battle, struct BattleBackgroundWork *view,
+                               volatile u16 *hardware) {
+  unsigned target, next;
+  if (!AshfallBattle_GrasslandEligible(battle->background)) return;
+  gSaveBlock.ashfallDayClock = AshfallClock_Advance(gSaveBlock.ashfallDayClock);
+  if (!view->ambientResource || view->busy || battle->brightness != (1 << 16)) return;
+  target = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
+  if (target == (unsigned)view->ambientGrade || (gSaveBlock.ashfallDayClock & 7u)) return;
+  next = target > (unsigned)view->ambientGrade ? view->ambientGrade + 1 : view->ambientGrade - 1;
+  if (AshfallBattle_GrasslandRefresh(Resource_GetTableEntryFar(view->ambientResource),
+      battle->palette, hardware, view->ambientGrade, next)) view->ambientGrade = next;
 }
 #endif

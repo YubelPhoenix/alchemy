@@ -317,7 +317,7 @@ void BattleBackground_Load(s32 mode, s32 resourceId, s32 level) {
   palette = battle->palette;
   Dma_Set(backgroundData, palette, DMA_COPY_WORDS(64), REG_DMA3);
 #if ASHFALL_DAY_NIGHT
-  AshfallBattle_ApplyNightPalette(resourceId, palette);
+  AshfallBattle_LoadAmbient(resourceId, (const u16 *)backgroundData, palette, view);
 #endif
   if (level >= 0)
     Graphics_ScaleRgb555Clamped(

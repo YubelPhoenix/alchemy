@@ -55,9 +55,12 @@ SECTIONS
                      DEFINED(TBS_EDITION_EN)                            ? 0x08077700 :
                                                                           0x08077000);
         INCLUDE "rom_main_03.ld"
+        /* Pass 459 live battle lighting pilot: reserve 0x20 more for
+           the shared lighting code; the opt-in link has 0x18 free here. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08081000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x0808d600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x0808f000 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x0808a020 :
                                                                           0x0808a000);
         INCLUDE "rom_main_04.ld"
         /* Experimental EN maritime chart: borrow 0x600 from the following
