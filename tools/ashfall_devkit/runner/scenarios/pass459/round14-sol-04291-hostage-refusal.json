@@ -1,0 +1,431 @@
+{
+  "name": "sol-04291-hostage-refusal",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumElementalStarRoom",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        712,
+        168
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        696,
+        168
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        664,
+        168
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        632,
+        168
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        616,
+        168
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        616,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        616,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        600,
+        232
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        600,
+        264
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        568,
+        264
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        552,
+        264
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        552,
+        296
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        536,
+        296
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        520,
+        312
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        488,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        472,
+        344
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        472,
+        360
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        472,
+        392
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        472,
+        408
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        440,
+        408
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        440,
+        424
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        408,
+        424
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        408,
+        456
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        392,
+        456
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        392,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        376,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        344,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        312,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        280,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        264,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        248,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        232,
+        472
+      ],
+      "tol": 5,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2,
+      "times": 123
+    },
+    {
+      "shot": "mars-choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.25
+    },
+    {
+      "shot": "refusal-choice"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "shot": "hostage-reply-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "hostage-reply-0"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "hostage-reply-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "hostage-reply-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "hostage-reply-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "hostage-reply-4"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "hostage-reply-5"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "hostage-reply-6"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4
+    },
+    {
+      "shot": "hostage-reply-7"
+    }
+  ]
+}

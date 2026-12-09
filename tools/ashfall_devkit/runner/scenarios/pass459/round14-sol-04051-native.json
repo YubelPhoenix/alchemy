@@ -1,0 +1,141 @@
+{
+  "name": "sol-04051-native",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolEntrance",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SolEntrance",
+        "flags": {
+          "0xb10": 0,
+          "0xb11": 0,
+          "0x801": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        80,
+        272
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        120,
+        264
+      ],
+      "tol": 12,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 8,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        144
+      ],
+      "tol": 8,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        56,
+        120
+      ],
+      "tol": 8,
+      "budget": 25
+    },
+    {
+      "shot": "west-stair"
+    },
+    {
+      "walk_to": [
+        120,
+        120
+      ],
+      "tol": 8,
+      "budget": 25
+    },
+    {
+      "shot": "terrace"
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0x802": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9,
+      "max": 100,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "flags": {
+          "0xb10": 0,
+          "0xb11": 0,
+          "0x801": 1
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

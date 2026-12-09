@@ -112,8 +112,12 @@
           "id": "sol-03",
           "kind": "D",
           "requirement": "Read back 04112/04114 and two Pass443 lines.",
-          "status": "open",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            1454,
+            1456,
+            1457
+          ]
         },
         {
           "id": "sol-04",
