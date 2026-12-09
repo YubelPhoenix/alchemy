@@ -1,0 +1,136 @@
+{
+  "id": "nythera_facility",
+  "owner": "gpt",
+  "note": "Diagnostic-only construction shell. No town entrance, puzzles or rewards exposed until completed. South exit returns to existing village entry.",
+  "maps": [
+    "access.json",
+    "reflection.json",
+    "spillway.json",
+    "receiver.json"
+  ],
+  "scenes": {
+    "id": "nythera_facility",
+    "family": {
+      "prefix": "Northroad",
+      "scene_file": "games/tbs/src/scene/northroad.c",
+      "tables": "games/tbs/src/scene/northroad_scene_tables.inc",
+      "dispatch": "games/tbs/src/scene/northroad_dispatch.inc"
+    },
+    "messages": {},
+    "scenes": [
+      {
+        "name": "NorthroadNytheraAccess",
+        "map": "nythera_access",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 232,
+            "z": 424,
+            "facing": "NORTH"
+          },
+          {
+            "id": 2,
+            "x": 232,
+            "z": 24,
+            "facing": "SOUTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadMoonlightVillage",
+            "entrance": 1
+          },
+          {
+            "id": 2,
+            "to": "NorthroadNytheraReflection",
+            "entrance": 1
+          }
+        ],
+        "actors": []
+      },
+      {
+        "name": "NorthroadNytheraReflection",
+        "map": "nythera_reflection",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 264,
+            "z": 488,
+            "facing": "NORTH"
+          },
+          {
+            "id": 2,
+            "x": 264,
+            "z": 24,
+            "facing": "SOUTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadNytheraAccess",
+            "entrance": 2
+          },
+          {
+            "id": 2,
+            "to": "NorthroadNytheraSpillway",
+            "entrance": 1
+          }
+        ],
+        "actors": []
+      },
+      {
+        "name": "NorthroadNytheraSpillway",
+        "map": "nythera_spillway",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 264,
+            "z": 488,
+            "facing": "NORTH"
+          },
+          {
+            "id": 2,
+            "x": 264,
+            "z": 24,
+            "facing": "SOUTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadNytheraReflection",
+            "entrance": 2
+          },
+          {
+            "id": 2,
+            "to": "NorthroadNytheraReceiver",
+            "entrance": 1
+          }
+        ],
+        "actors": []
+      },
+      {
+        "name": "NorthroadNytheraReceiver",
+        "map": "nythera_receiver",
+        "entrances": [
+          {
+            "id": 1,
+            "x": 264,
+            "z": 456,
+            "facing": "NORTH"
+          }
+        ],
+        "exits": [
+          {
+            "id": 1,
+            "to": "NorthroadNytheraSpillway",
+            "entrance": 2
+          }
+        ],
+        "actors": []
+      }
+    ]
+  }
+}

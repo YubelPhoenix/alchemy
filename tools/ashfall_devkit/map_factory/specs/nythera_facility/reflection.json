@@ -1,0 +1,151 @@
+{
+  "id": "nythera_reflection",
+  "label": "NytheraReflection",
+  "library": "rift_archive",
+  "tileset": "map_191",
+  "size": [
+    36,
+    32
+  ],
+  "seed": 45943,
+  "note": "Nythera Jenei facility architecture. Diagnostic-only until mechanisms and return access are complete. Native TBS hall donor; TLA trim and light state art pending.",
+  "sections": [
+    {
+      "name": "reflection",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              15,
+              0,
+              6,
+              6
+            ],
+            [
+              9,
+              6,
+              18,
+              6
+            ],
+            [
+              16,
+              12,
+              4,
+              6
+            ],
+            [
+              4,
+              13,
+              9,
+              5
+            ],
+            [
+              23,
+              13,
+              9,
+              5
+            ],
+            [
+              4,
+              18,
+              28,
+              6
+            ],
+            [
+              15,
+              24,
+              6,
+              8
+            ]
+          ],
+          "strict_wall": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            8,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            27,
+            19
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            10,
+            7
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            25,
+            7
+          ],
+          "replace_upper": true
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            15,
+            31,
+            4,
+            1
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 2,
+          "rect": [
+            15,
+            0,
+            4,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 16,
+      "y": 30
+    },
+    {
+      "id": 2,
+      "x": 16,
+      "y": 1
+    }
+  ],
+  "targets": [
+    {
+      "x": 18,
+      "y": 8
+    },
+    {
+      "x": 18,
+      "y": 21
+    }
+  ],
+  "composite": true
+}

@@ -404,7 +404,7 @@ def resolve_fill(primary):
 
 class Builder:
     OPS = ('fill', 'place', 'tile', 'frame', 'path', 'scatter', 'clear', 'exit', 'event', 'patch', 'slice', 'terrace',
-           'waterfall', 'stash', 'cavern', 'overlay', 'bridge', 'hall')
+           'waterfall', 'stash', 'cavern', 'overlay', 'bridge', 'hall', 'tla_stamp')
 
     def __init__(self, spec, existing_tables=None, existing_dir=None):
         self.spec = spec; validate(spec)
@@ -922,6 +922,48 @@ class Builder:
             for x in range(x0, x0 + w):
                 if self.clip(rect, x, y) and self.m.inside(x, y):
                     self.m.reserved[y * self.m.W + x] = True
+
+    def op_tla_stamp(self, sec, rect, i, op, rng):
+        """Import a curated TLA art rectangle into a composite. Collision is
+        explicitly authored locally; no TLA triggers, shape IDs or exits cross
+        engines. Use only native flat, non-drifting layers and closed crops."""
+        from types import SimpleNamespace
+        from tla_moonlight import load, first_frames
+        need(self.comp is not None and not self.elev, 'tla_stamp needs a flat composite map')
+        need(type(op.get('map')) is int and op.get('collision') in ('wall', 'floor'),
+             'tla_stamp needs a donor map number and explicit wall/floor collision')
+        sx, sy, w, h = op['rect']; dx, dy = op['at']
+        source = getattr(self, '_tla_sources', {})
+        self._tla_sources = source
+        n = op['map']
+        if n not in source:
+            d = load(n)
+            need(d['header'][:2] == [0, 0] and all(l[0] % 2 == 0 and l[1] % 2 == 0 and
+                 l[2:6] == [16, 16, 0, 0] for l in d['layers']), 'tla_stamp: donor layers must be flat and aligned')
+            tag = f'tla_map_{n:03d}'
+            source[n] = SimpleNamespace(ref=tag, dir='tla/map_'+f'{n:03d}', d=d)
+            if not hasattr(self.comp, '_frames'): self.comp._frames = {}
+            self.comp._frames[tag] = first_frames(d)
+        src = source[n]; d = src.d
+        need(w > 0 and h > 0 and sx >= 0 and sy >= 0 and sx+w <= d['header'][2]//2 and
+             sy+h <= d['header'][3]//2, 'tla_stamp: source rect out of bounds')
+        need(all(self.m.inside(x,y) and self.clip(rect,x,y) for y in range(dy,dy+h)
+                 for x in range(dx,dx+w)), 'tla_stamp: destination out of bounds')
+        scale = op.get('palette_scale')
+        if scale is not None:
+            need(len(scale)==3 and all(type(v) is int and 1<=v<=100 for v in scale), 'tla_stamp: invalid palette_scale')
+            scale=tuple(scale)
+        for yy in range(h):
+            for xx in range(w):
+                x,y=dx+xx,dy+yy; k=y*self.m.W+x
+                need(not self.m.reserved[k], 'tla_stamp: cannot overwrite exit or reserved cell')
+                for li in range(3):
+                    ox,oy=d['layers'][li][:2]
+                    ix=d['cells'][((oy//2+sy+yy)%128)*128+(ox//2+sx+xx)%128]&4095
+                    # The target has its own wall/floor attributes, never donor data.
+                    c=self.tables.adopt(src,(ix, MB_WALL if li==0 and op['collision']=='wall' else 0,(0,0,0,0)),li,scale)
+                    self.put(li,x,y,c,(sec['name'],i,src.dir) if li==0 else None)
+                self.m.solid[k]=op['collision']=='wall'
 
     def op_exit(self, sec, rect, i, op, rng):
         need(1 <= op['id'] <= 239, 'exit id must be 1..239 (a scene trigger id)')
