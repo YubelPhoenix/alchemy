@@ -17,13 +17,14 @@ def test_filing_without_optional_or_legacy_testimony():
 enum {FLAG_WEYARD_ALTIN_SUPPLY_CLEARED,FLAG_WEYARD_ALTIN_SUPPLY_FILED,FLAG_WEYARD_MOGALL_FREIGHT_HEARD};
 enum {MsgWeyardAltinSupplyKalay,MsgWeyardAltinFreightFiling,MsgWeyardAltinSupplyKalayReply};
 enum {ACTOR_PARTY_LEADER,ACTOR_STRONGMAN_ON_HAMMETS_KNACK};
-static int f[3], msg, seen[3], n;
+static int f[3], msg, seen[3], n, allowance_calls;
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){assert(x==FLAG_WEYARD_ALTIN_SUPPLY_FILED);f[x]=1;}
+static void Kalay_OfferReliefTravelAllowance(void){allowance_calls++;GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);}
 static void Event_SetMessageId(int m){msg=m;}
 static void Event_ShowMessageAndWait(int a,int v){assert(!v);assert(a==(msg==MsgWeyardAltinSupplyKalayReply?ACTOR_STRONGMAN_ON_HAMMETS_KNACK:ACTOR_PARTY_LEADER));seen[msg]++;n++;}
 static void file(void){'''+filing+'''}
-int main(void){for(int mask=0;mask<8;mask++){for(int i=0;i<3;i++){f[i]=(mask>>i)&1;seen[i]=0;}n=0;file();int active=(mask&1)&&!(mask&2);int heard=!!(mask&4);assert(seen[0]==active&&seen[2]==active&&seen[1]==(active&&heard));assert(f[1]==(!!(mask&2)||active));int before=n;file();assert(n==before);}return 0;}
+int main(void){for(int mask=0;mask<8;mask++){for(int i=0;i<3;i++){f[i]=(mask>>i)&1;seen[i]=0;}n=0;allowance_calls=0;file();int active=(mask&1)&&!(mask&2);int heard=!!(mask&4);assert(seen[0]==active&&seen[2]==active&&seen[1]==(active&&heard));assert(f[1]==(!!(mask&2)||active));assert(allowance_calls==active);int before=n;file();assert(n==before&&allowance_calls==active);}return 0;}
 ''')
 
 
