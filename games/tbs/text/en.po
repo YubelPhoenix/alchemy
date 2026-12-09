@@ -47581,12 +47581,7 @@ msgstr ""
 
 msgctxt "MsgBabiPalaceBabiIsADeliberateManHe"
 msgid "08764"
-msgstr ""
-"Babi is a careful man{em_dash}\n"
-"he does not choose\n"
-"favorites lightly.{page_break}What does he see in\n"
-"those warriors? What\n"
-"does he want from them?{end_wait}"
+msgstr "Babi is a careful man{em_dash}\nhe owes these warriors\nhis life.{page_break}But he never gives a gift\nwithout expecting\nsomething in return.{end_wait}"
 
 msgctxt "MsgBabiPalaceBabisSoldiersHaveGoneToSee"
 msgid "08765"
@@ -70842,3 +70837,19 @@ msgstr "Loose pages lie here.\nThe names are repeated\nin a second hand.{end_wai
 msgctxt "MsgWeyardMournhollowCopyDeskAfter"
 msgid "13115"
 msgstr "The duplicate list ends\non the same date.\nNo later entry remains.{end_wait}"
+
+msgctxt "MsgEnemyGraveKeeper"
+msgid "12991"
+msgstr "Grave Keeper"
+
+msgctxt "MsgEnemyBoneScribe"
+msgid "12992"
+msgstr "Bone Scribe"
+
+msgctxt "MsgWeyardAltinReserveAudience"
+msgid "12993"
+msgstr "We filed the Altin docket.\nThieves knew the route.\nKeep relief orders apart.{end_wait}"
+
+msgctxt "MsgWeyardOssuarySealedGrave"
+msgid "12994"
+msgstr "The lid has been sealed.\nNo name is carved here.\nOnly a date remains.{end_wait}"

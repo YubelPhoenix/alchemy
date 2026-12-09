@@ -609,12 +609,18 @@ static void OssuaryNamelessCrypt(void) {
  else FieldMessage_Show(MsgWeyardOssuaryNamelessCrypt,1);
  Event_End();
 }
+static void OssuarySealedGrave(void) {
+ Event_Start();
+ FieldMessage_Show(MsgWeyardOssuarySealedGrave,1);
+ Event_End();
+}
 static const struct Trigger ossuaryVaultTriggers[]={
  {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(OssuaryMemorial)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),53,CONDITION_ALWAYS,EVENT(OssuaryGuardian)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),54,CONDITION_ALWAYS,EVENT(OssuaryRegisterWithImpressions)},
  {EXAMINE_TRIGGER(EXAMINE_SILENT),55,CONDITION_ALWAYS,EVENT(OssuaryNamelessCrypt)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),57,CONDITION_ALWAYS,EVENT(OssuarySealedGrave)},
  {TRIGGERS_END}};
 static const struct ActorTemplate noActors[]={{SCENE_TABLE_END}};
 

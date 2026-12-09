@@ -1095,16 +1095,15 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .attackHop = 4,
         .defeatSound = 1,
     },
-    // Enemy id 189: Ossuary Ghost, reuse native Ghost art.
+    // Enemy id 189: Grave Keeper, TLA Mummy artwork.
     {
-        .animation = 404,
-        .attackHop = 4,
+        .animation = 507,
+        .attackAnim = 2,
     },
-    // Enemy id 190: Ossuary Ghost Mage, native Ghost Mage palette.
+    // Enemy id 190: Bone Scribe, TLA Skull Mage artwork.
     {
-        .animation = 404,
-        .attackHop = 4,
-        .palette = 3,
+        .animation = 508,
+        .attackAnim = 2,
     },
 };
 // clang-format on

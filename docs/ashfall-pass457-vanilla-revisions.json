@@ -2273,6 +2273,13 @@
       "original": "I agree. Something did\\nchange when the gems fell.{end_wait}",
       "revised": "I agree. Something changed\nwhen the gems fell.\nI wish I knew what.{end_wait}",
       "reason": "Keep the alternate response to the holy-tree question grounded in observed changes, not certainty about their cause."
+    },
+    {
+      "id": "08764",
+      "context": "MsgBabiPalaceBabiIsADeliberateManHe",
+      "original": "Babi is a deliberate\\nman{em_dash}he wouldn't play\\nfavorites like that!{page_break}What could these\\nwarriors possibly have\\nthat Babi wants?{end_wait}",
+      "revised": "Babi is a careful man{em_dash}\nhe owes these warriors\nhis life.{page_break}But he never gives a gift\nwithout expecting\nsomething in return.{end_wait}",
+      "reason": "Palace guard private thought reinforces Babi’s instrumental use of the party without revealing any secret or changing the sequence."
     }
   ],
   "additions": [
@@ -3934,6 +3941,30 @@
       "context": "MsgWeyardMournhollowCopyDeskAfter",
       "text": "The duplicate list ends\non the same date.\nNo later entry remains.{end_wait}",
       "reason": "Optional reading desk reflects the reconstructed Mournhollow history; no new clue flag or destination claim."
+    },
+    {
+      "id": "12991",
+      "context": "MsgEnemyGraveKeeper",
+      "text": "Grave Keeper",
+      "reason": "Distinct name for existing Ossuary defensive escort with TLA mummy art."
+    },
+    {
+      "id": "12992",
+      "context": "MsgEnemyBoneScribe",
+      "text": "Bone Scribe",
+      "reason": "Distinct name for existing Ossuary caster escort with TLA skull mage art."
+    },
+    {
+      "id": "12993",
+      "context": "MsgWeyardAltinReserveAudience",
+      "text": "We filed the Altin docket.\nThieves knew the route.\nKeep relief orders apart.{end_wait}",
+      "reason": "Earned Altin battle and filed evidence independently unlock the existing reserve-order decision; no accusation without evidence."
+    },
+    {
+      "id": "12994",
+      "context": "MsgWeyardOssuarySealedGrave",
+      "text": "The lid has been sealed.\nNo name is carved here.\nOnly a date remains.{end_wait}",
+      "reason": "New eastern vault burial niche; does not identify any body or alter earned rewards."
     }
   ],
   "item_slot_allocations": [
