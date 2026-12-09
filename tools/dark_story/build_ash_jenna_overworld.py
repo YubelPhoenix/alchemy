@@ -3,12 +3,12 @@
 
 She takes over SPR_094 (sprite id 0x5e, SPRITE_ASH_JENNA), one of the sprite table's
 empty rows, so no other actor shares it. (SPR_090 to SPR_093 are the four
-elements' Djinn; never reuse those.)  An overworld sprite of draw kind 3 is a stack of 32x32
+elements' Djinn; never reuse those.)  An overworld sprite of draw kind 8 is a stack of 32x32
 frames at 8 bits per pixel (raw indices into the shared 224-colour palette,
-index 0 transparent); each animation step is three frames: front, side
-(facing right; the engine mirrors it for left) and back.  Her sheet follows
-SPR_042's layout: eleven steps, 33 frames.  spr_094.tsv is a copy of
-spr_042.tsv, so the animation scripts match.
+index 0 transparent); each animation step contains four distinct frames: front, right, back, left.
+Use draw kind 8 with an explicit facing table (as in Aja SPR_072), rather than
+mirroring the right eye into the left profile. Preserve all eleven native
+animation steps and remap their logical frame references.
 
   assets/ash_jenna/overworld_1.png  facing left   (mirrored for the side frame)
   assets/ash_jenna/overworld_2.png  front
@@ -20,7 +20,7 @@ following the native Jenna walk cadence (spr_005 animation 2). The approved
 head, hair, outfit and palette remain the source of every frame.
 """
 from pathlib import Path
-import shutil
+import re
 
 import numpy as np
 from PIL import Image
@@ -108,11 +108,15 @@ def walk_pose(src, direction, base):
     return pose
 
 
-sheet = Image.new("RGBA", (FRAME, FRAME * STEPS * 3), (0, 0, 0, 0))
+sheet = Image.new("RGBA", (FRAME, FRAME * STEPS * 4), (0, 0, 0, 0))
 for step in range(STEPS):
     base = step * 3
     for offset, src in enumerate((FRONT, SIDE, BACK)):
-        sheet.alpha_composite(walk_pose(src, offset, base), (0, (base + offset) * FRAME))
+        frame = walk_pose(src, offset, base)
+        sheet.alpha_composite(frame, (0, (step * 4 + offset) * FRAME))
+        if offset == 1:
+            sheet.alpha_composite(frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT),
+                                  (0, (step * 4 + 3) * FRAME))
 
 data = np.asarray(sheet)
 visible = data[..., 3] >= 128
@@ -120,15 +124,28 @@ lab = to_lab(data[..., :3][visible])
 distance = ((lab[:, None, :] - palette_lab[None, 1:, :]) ** 2).sum(axis=2)
 indices = np.zeros(visible.shape, dtype=np.uint8)
 indices[visible] = distance.argmin(axis=1).astype(np.uint8) + 1
+# Her anatomical left eye is on the viewer's right in the front view.
+# Native shared palette: bright red 2 (248,0,0), shaded red 48 (248,56,56).
+# The left profile exposes the same eye beneath the hair; right stays intact.
+for step in range(STEPS):
+    for direction, x, y in ((0, 17, 13), (3, 10, 13)):
+        row = (step * 4 + direction) * FRAME + y
+        assert visible[row:row+2, x].all(), (step, direction)
+        indices[row:row+2, x] = (2, 48)
 indexed = Image.fromarray(indices, "P")
 indexed.putpalette(palette)
 
-assert indexed.size == (FRAME, FRAME * 33), indexed.size
+assert indexed.size == (FRAME, FRAME * 44), indexed.size
 assert indices.max() <= 223 and indices.max() > 15
 assert (indices[~visible] == 0).all() and (indices[visible] != 0).all()
-for n in range(33):
+for n in range(44):
     assert indices[n * FRAME:(n + 1) * FRAME].any(), f"frame {n} is empty"
 indexed.save(SPRITES / "spr_094.png", optimize=False)
-shutil.copyfile(SPRITES / "spr_042.tsv", SPRITES / "spr_094.tsv")
-print(f"Rebuilt spr_094.png: 33 frames, "
+template = (SPRITES / "spr_042.tsv").read_text().rstrip()
+assert all(int(n) % 3 == 0 for n in re.findall(r"frame (\d+)", template))
+script = re.sub(r"frame (\d+)", lambda m: f"frame {int(m[1]) // 3 * 8}", template)
+facing = [step * 4 + direction for step in range(STEPS)
+          for direction in (0, 1, 1, 1, 2, 3, 3, 3)]
+(SPRITES / "spr_094.tsv").write_text(script + "\nlist\t" + " ".join(map(str, facing)) + "\n")
+print(f"Rebuilt spr_094.png: 44 frames, "
       f"{len(set(indices[visible].tolist()))} colours from the shared palette")
