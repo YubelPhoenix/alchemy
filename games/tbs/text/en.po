@@ -22024,7 +22024,7 @@ msgstr ""
 
 msgctxt "MsgVaultWelcomeToVaultTheTownAt"
 msgid "04642"
-msgstr "Welcome to Vault, in\nthe heart of Angara.\nKeep your belongings close.{end_wait}"
+msgstr "Welcome to Vault!\nEvery road in Angara\nseems to meet here.{end_wait}"
 
 msgctxt "MsgVaultWasntEruptionMtAlephIncredible"
 msgid "04643"

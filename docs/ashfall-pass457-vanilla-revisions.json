@@ -2266,6 +2266,13 @@
       "original": "Lord Hammet's knack for\\nbusiness is the reason\\nKalay has flourished.{end_wait}",
       "revised": "Hammet built this town\\non trade, not fear.{page_break}Now a name on a ledger\\ncan decide who eats.{end_wait}",
       "reason": "Kalay merchant identifies pressure on access to food without naming an unverified perpetrator; compatible with both Hammet states."
+    },
+    {
+      "id": "04642",
+      "context": "MsgVaultWelcomeToVaultTheTownAt",
+      "original": "Welcome to Vault,\\nthe town at the\\nheart of Angara.{end_wait}",
+      "revised": "Welcome to Vault!\nEvery road in Angara\nseems to meet here.{end_wait}",
+      "reason": "Restore ordinary warmth and the crossroads identity; not every citizen is a warning."
     }
   ],
   "additions": [

@@ -1,0 +1,8 @@
+# Pass 459 — Round 23
+
+Base d8022f6d1d; gpt/pass459-reconciled. No merge or push.
+- Sarah in Vault walks toward the nearby witness and back before the existing introduction; original battle remains optional. Correct actor 25 readback, both positions within 1 pixel, met flag set, decline choice and dialogue closed with fought flag clear. Host exact-source test passed; native seeded test passed on final ROM.
+- Kegare walks from eastern trees as a silhouette, assumes Mia's likeness, copies her gesture, walks back and changes to silhouette before cleanup. Native seeded world exit/reentry, displayed disguise and completed encounter flag, dialogue closed. Prior exact-coordinate and menu-overrun failures retained. No actual natural campaign route acceptance.
+- Four moonlit village furnished interior candidates generated and checked using native donors: inn and three homes. Collision/encoding pass, no registration, native linkage or lighting acceptance; layouts remain candidates, require native scenes and individual set dressing. Meeting-house retained separately; village name and world site remain unassigned.
+- One registered vanilla dialogue revision (04642), ordinary friendly Vault welcome; no added message IDs. Effective catalogue: 6844 TSV rows, 13061 total messages; 1732 messages/2114 pages layout clean. ROM SHA256 90191dd8a972fb3c54a919ea10d2de256a8b8b1c570571a812f9d16b5e60313c.
+- 62 assignments preserved. Goma earned checkpoint untouched. No new combat, maritime or lighting implementation in this round; allocation is incomplete. Native diagnostic acceptance does not certify natural progression. Round22 maritime/combat evidence retained.

@@ -1026,6 +1026,8 @@ static void Vault_TalkToSarah(void) {
   Event_Start();
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_VAULT_MET)) {
     if (Actor_GetById(ACTOR_WELCOMING_YOUNG_MAN)) {
+      /* She approaches the witness before addressing Isaac. */
+      Actor_WalkToAndWait(ACTOR_VAULT_SARAH, 392, 360);
       Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_WELCOMING_YOUNG_MAN, 0);
       Actor_FaceActor(ACTOR_WELCOMING_YOUNG_MAN, ACTOR_VAULT_SARAH, 0);
       SARAH_SAYS(ACTOR_VAULT_SARAH, MsgSarahVaultInquiry);
@@ -1033,6 +1035,7 @@ static void Vault_TalkToSarah(void) {
       Event_ShowMessageThenWait(ACTOR_WELCOMING_YOUNG_MAN, 0, 20);
       SARAH_SAYS(ACTOR_VAULT_SARAH, MsgSarahVaultWitnessThanks);
       Actor_FaceDirection(ACTOR_WELCOMING_YOUNG_MAN, FACING_SOUTHEAST, 0);
+      Actor_WalkToAndWait(ACTOR_VAULT_SARAH, 392, 376);
     }
     Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_PARTY_LEADER, 0);
     SARAH_SAYS(ACTOR_VAULT_SARAH, MsgDarkSarahVaultGreet);

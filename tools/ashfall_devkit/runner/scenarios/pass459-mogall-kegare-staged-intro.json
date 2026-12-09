@@ -1,0 +1,119 @@
+{
+  "name": "mogall-kegare-first-approach",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MogallForestSign",
+    "entrance": 0,
+    "xz": [
+      136,
+      24
+    ],
+    "flags": [
+      "0xa05",
+      "0x3",
+      "0x89c"
+    ],
+    "clear": [
+      "0xa21",
+      "0x109"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_MogallForestSign",
+    "MsgWeyardEarlyKegare1"
+  ],
+  "steps": [
+    {
+      "shot": "start-position"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 1.0
+    },
+    {
+      "shot": "forest-arrival"
+    },
+    {
+      "wait": 3.0
+    },
+    {
+      "shot": "arrival-dialogue"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MogallForestSign",
+        "dialogue": "open",
+        "flags": {
+          "0xa21": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0,
+      "shot": "page-0"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0,
+      "shot": "page-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0,
+      "shot": "page-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0,
+      "shot": "page-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0,
+      "shot": "page-4"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0,
+      "shot": "page-5"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.0,
+      "shot": "page-6"
+    },
+    {
+      "wait": 3.0
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa21": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "departed"
+    }
+  ]
+}

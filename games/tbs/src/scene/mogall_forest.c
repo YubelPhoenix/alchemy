@@ -472,7 +472,7 @@ static s32 MogallForest_ShouldMeetKegare(void) {
 static void MogallForest_MeetKegare(void) {
   if (!MogallForest_ShouldMeetKegare()) return;
   Event_Start();
-  Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(160), PIXELS(72));
+  Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(216), PIXELS(72));
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
   Actor_SetPosition(ACTOR_MIA, PIXELS(136), PIXELS(80));
   Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_NORMAL);
@@ -481,6 +481,8 @@ static void MogallForest_MeetKegare(void) {
   Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_MIA, 0);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
+  Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_FOREST, 160, 72);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_MIA, 0);
   /* Conceal her true form. The player sees her assume Mia's appearance
    * before the first spoken line; the voice and gesture are copied next. */
   Event_WaitFrames(45);
@@ -502,6 +504,10 @@ static void MogallForest_MeetKegare(void) {
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyKegare3);
   Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
+  /* Retreat into the eastern tree line and shed the visible likeness. */
+  Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_FOREST, 216, 72);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
+  Event_WaitFrames(12);
   GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY);
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(-64), PIXELS(-64));

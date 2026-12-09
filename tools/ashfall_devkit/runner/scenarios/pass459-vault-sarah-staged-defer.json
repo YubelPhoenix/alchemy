@@ -1,0 +1,130 @@
+{
+  "name": "vault-sarah-first-inquiry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Vault",
+    "entrance": 1,
+    "xz": [
+      392,
+      396
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8ec",
+      "0xcf9"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_Vault",
+    "MsgSarahVaultInquiry"
+  ],
+  "steps": [
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "talk_actor": 25,
+        "dialogue": "open",
+        "actor_near": {
+          "25": [
+            392,
+            360,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shot": "inquiry"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xcf9": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.1,
+      "wait": 0.85,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "shot": "met"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcf9": 1
+        },
+        "actor_near": {
+          "25": [
+            392,
+            376,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "wait": 2.0
+    },
+    {
+      "press": "A",
+      "hold": 0.1,
+      "wait": 2.0
+    },
+    {
+      "shot": "choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "shot": "no-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.1,
+      "wait": 1.5
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vault",
+        "dialogue": "closed",
+        "flags": {
+          "0xcf9": 1,
+          "0x8ec": 0
+        }
+      }
+    },
+    {
+      "shot": "deferred"
+    }
+  ]
+}
