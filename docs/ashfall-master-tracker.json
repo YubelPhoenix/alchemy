@@ -838,7 +838,8 @@
           "Pass458: Ossuary vault 24x20 to 34x20; retains 183 prior reachable floor cells, adds 107, preserves special cells and existing guardian/register/reward logic. Nameless crypt examination behavior 55, no new flag or reward. Native diagnostic failure 1110 (dialogue still open after max presses) retained; corrected interaction, traversal and Save/Continue 1111 and connected Gallery-to-Vault register investigation 1112 passed on identical ROM/ELF. 37 focused host tests; 8300 static contracts. No fresh guardian victory, natural access or visual acceptance.",
           "Pass459 implementation/evidence date reconciled; five diagnostic crypt reports already retained.",
           "Pass459 evidence 1176–1177: 63-step ordinary-input Gallery-to-register route from diagnostic entrance, earned both inscriptions and comparison, native save; byte-exact Continue from that save, 49 steps to actual guardian victory, +1 Spirit Armlet, +1 Vigil Ring at the eastern crypt, duplicate prevention and native Save/Continue. No intervening state patch. Natural world access, representative combat, actual freed-slot retry, equipment and visual/music acceptance remain open.",
-          "Pass459 local headless earned-register continuation passed guardian and both rewards on exact prior Pass459 ROM. Claude older fixture on a different CI ROM failed entry; comparison deferred to Claude; no assignment closure."
+          "Pass459 local headless earned-register continuation passed guardian and both rewards on exact prior Pass459 ROM. Claude older fixture on a different CI ROM failed entry; comparison deferred to Claude; no assignment closure.",
+          "Round3 corrected FACE entry from Claude 704c7ac6f4, diagnostic candidate guardian report 1238: formation 405, 3 defeated, all flags/scene/entrance pass. Natural arrival remains open."
         ],
         "open_native_failures": [
           {
@@ -1564,7 +1565,8 @@
           "Pass457 exact aba496348e ROM: independent blank-cartridge three-segment Garet regression (842–844) and new four-segment chain through boulder event (845–848) pass with two/three native byte-exact cartridge handoffs respectively, final in-game Save/Continue. No patch, restamp or savestate. Full Felix rescue/prologue and natural campaign remain open; standalone narrative check timed out, no integration CI approval.",
           "Pass459: ten linked native controller segments from blank cartridge through Garet, boulder, injured villager (gave-up branch), three earned monster battles and first Felix rescue cutscene; nine byte-exact native save handoffs verified, final 0x83a survives Continue. No game-source change. Full prologue, survivor return, plaza, impact, defeat and adult continuation remain open.",
           "Pass459 local headless runner: blank-cartridge Garet chain repeated twice with two verified native cartridge handoffs each; two consecutive cottage victories confirmed with unchanged result value 1, using existing-save fixtures. No new full-prologue acceptance.",
-          "Pass459 headless: reusable ten-segment natural chain from blank cartridge through first Felix rescue and native Continue, nine byte-exact handoffs, all passed in 35.543 s. Two further bridge approach probes failed movement assertions; no terrain changes or proven gameplay defect. Final prologue remains open."
+          "Pass459 headless: reusable ten-segment natural chain from blank cartridge through first Felix rescue and native Continue, nine byte-exact handoffs, all passed in 35.543 s. Two further bridge approach probes failed movement assertions; no terrain changes or proven gameplay defect. Final prologue remains open.",
+          "Round3: recovered exact baseline and resumed from earned Felix save. Southern route reached ladder; movement assertions 1241, 1242 failed; no collision modification or game defect proven."
         ],
         "open_native_failures": [
           {
@@ -1638,6 +1640,18 @@
             "error": "walk_to did not reach (200,1120) within 7: (184.9,1111.0)",
             "pass": 459,
             "triage": "movement assertion failure at southern bridge approach, not established game defect; raw report retained"
+          },
+          {
+            "run": "vale-south-bank",
+            "error": "walk_to did not reach (104,1416) within 6: (117.8,1429.8)",
+            "pass": 459,
+            "triage": "Report 1241; retained; no acceptance."
+          },
+          {
+            "run": "vale-south-ladder",
+            "error": "walk_to did not reach (120,1400) within 6: (124.8,1429.8)",
+            "pass": 459,
+            "triage": "Report 1242; retained; no acceptance."
           }
         ],
         "next_step": "Continue from earned Felix rescue save through plaza help, boulder impact, scripted defeat, adult Vale; verify survivor return and revised dialogue."
@@ -1905,7 +1919,7 @@
         "audited_pass": 456,
         "classification": "partial",
         "last_implementation_pass": 457,
-        "last_evidence_pass": 457,
+        "last_evidence_pass": 459,
         "last_text_pass": 457,
         "date_finding": "No implementation since Pass 359 (before the pass log began); Pass 399 and 456 are diagnostic only, Pass 456 revised one line.",
         "blocked_by": [],
@@ -1913,9 +1927,17 @@
           "97 passes without implementation; normal-level balance unresolved.",
           "Tret root clue now independent of Laurel clue order; both remain mandatory for defense. Laurel has conditional response to prior Tret clue. With both clues, use of Hermes Water on Tret offers existing root defense, preserving water until recovery after victory. Three exact-build native Mind Read/order and persistence reports pass; direct water entry host tested only; actual battle victory and natural opening chain unverified.",
           "Tret native direct item route: real formation 402 victory, exact sequence result 3, entrance 3; pending cleared without premature cure; second use restores forest, consumes Hermes Water and returns one Empty Bottle; native Save/Continue retains cure and inventory. Actual refusal and missing-clue branches preserve water and pending state. Diagnostic starting fixture only, not natural campaign progression. 5 valid exact-build reports, 1 partial raw pass, 2 rejected raw passes, 3 failed/incomplete raw reports. All 11 reports retained. No source gameplay or dialogue changes in this completion-verification round.",
-          "Pass457 Tret/Aja: Post-root victory requires a second Laurel Mind Read (0xb75), legacy completed saves not gated. Actual native diagnostic 713 verifies confirmation clear; exact C tests verify exact battle result, water gate and legacy branch."
+          "Pass457 Tret/Aja: Post-root victory requires a second Laurel Mind Read (0xb75), legacy completed saves not gated. Actual native diagnostic 713 verifies confirmation clear; exact C tests verify exact battle result, water gate and legacy branch.",
+          "Round3 control report 1239: formation 402, enemy HP 109/85/85, party HP 117/100/48; defeat -1 on relocated candidate; strong report 1240 passes. No difficulty approval."
         ],
-        "open_native_failures": [],
+        "open_native_failures": [
+          {
+            "run": "bank-tret-control-victory",
+            "error": "control defeat, sequence_result -1",
+            "pass": 459,
+            "triage": "Report 1239; retained; no acceptance."
+          }
+        ],
         "next_step": "Run connected natural campaign from Vale to Tret and difficulty-appropriate party; verify defeat/retry and no duplicate cure.",
         "tool_findings": [
           "CAMPAIGN-VANILLA-tret"
@@ -2567,7 +2589,7 @@
         "audited_pass": 456,
         "classification": "partial",
         "last_implementation_pass": 457,
-        "last_evidence_pass": 457,
+        "last_evidence_pass": 459,
         "last_text_pass": 457,
         "blocked_by": [],
         "findings": [
@@ -2593,7 +2615,8 @@
           "Pass457 relief consequences: Native four-member relief ambush victory, Continue and world-map exit 858 pass; no stats/AI changes or balance approval.",
           "Pass457 Survey warning gives defense-down tactical advice matching the existing Golem weakness table. No boss or balance change; actual combat/reward testing remains open.",
           "Pass457 Lalivero Kegare campaign follow-up now responds to Defend; choose most injured proportionally among reachable living unguarded alternatives when sealed Mia guards; otherwise retain Mia. Reports 921–923 confirm actual ordered Bind/Attack and committed player commands; superboss unchanged. Full victory and representative party balance remain open.",
-          "Pass457 formation 411 dedicated row 179 target chooser only. Host checks guard, injury ratio, defense debuff, chief absent/dead/asleep/stunned, invalid/other target scope. Native exact linked ROM two control attacks target exposed injured Isaac/Mia (959–960); full balance not accepted. No table/stat/loot changes."
+          "Pass457 formation 411 dedicated row 179 target chooser only. Host checks guard, injury ratio, defense debuff, chief absent/dead/asleep/stunned, invalid/other target scope. Native exact linked ROM two control attacks target exposed injured Isaac/Mia (959–960); full balance not accepted. No table/stat/loot changes.",
+          "Round3 isolated bank candidate 91d75346f06797707d8200ae51918c70c87acb12: successful relink; rom_main_07 free 304 -> 16792 bytes. Goma, Ossuary and Tret strong diagnostic victory; Tret control defeat remains; no balance changes. Need remaining field cases, level-matched formation, debug presets and animation regression."
         ],
         "open_native_failures": [
           {
@@ -3114,7 +3137,8 @@
           "Pass459 reports 1161–1169: eight exact-build passes, one initial audience input-limit failure retained; actual wage save relocated to Iodem with wage flags unseeded; five merchant states, Lamakan and Aja regressions. Natural journey and simultaneous encounter/step native proof pending.",
           "Pass459 evidence 1170–1174: four exact-build native passes and one retained fixture inventory assertion failure. Broad host run interrupted; no full suite pass.",
           "Pass459 local headless libmgba 0.10.5 regression on ROM identical to 313992c8cc: 45 focused host and 7 headless tests pass; equal sequence results no longer time out on successive victories; 2 Garet chains, Vale monster pairs, Lamakan guard and Ossuary reward tests retained. Claude 64536d7f3e 8/10 CI fixtures pass; Tret and Ossuary older fixture remain unresolved and assigned to Claude for investigation. Qt parity pending; no milestone branch merge.",
-          "Pass459 headless: entire previously assembled ten-segment Vale route now executable as one plan; 35.543 s wall time, nine native handoffs. 53 naval host tests also passed. No source or dialogue change."
+          "Pass459 headless: entire previously assembled ten-segment Vale route now executable as one plan; 35.543 s wall time, nine native handoffs. 53 naval host tests also passed. No source or dialogue change.",
+          "Round3 old earned Felix save byte-exact Continue, resave and reload passed 1237; earlier save-menu error 1236 retained. No broad compatibility approval."
         ],
         "open_native_failures": [
           {
@@ -3467,6 +3491,12 @@
             "evidence_index": 962,
             "error": "Choice cursor advanced to 11645; driver incorrectly expected 11644. Both defaulted to Yes.",
             "triage": "Retained failed driver result; corrected native 965–966 pass. No proven gameplay defect."
+          },
+          {
+            "run": "bank-old-save",
+            "error": "save message still open",
+            "pass": 459,
+            "triage": "Report 1236; retained; no acceptance."
           }
         ],
         "next_step": "Natural routes and representative combat remain open; preserve all prior evidence.; Continue natural route and representative tactical fixture work.; Use pinned diagnostic fixture for deliberate healing, defensive Psynergy, Djinn and summon tactics; verify actual victory/rewards/persistence and natural endgame party acquisition separately.; Extend the verified natural boulder chain through Felix rescue and disaster.; Restore exact host linker/binutils and libutf8proc development/runtime packages, then reproduce native build and test candidate.; Maintain diagnostic vs natural distinction, native full campaign and other open failures.",
@@ -3521,7 +3551,8 @@
           "Pass457: original 98 baseline cases retained, one earlier failing Ash Jenna gate test now passes targeted retest with actual testimony and survey branches. Latest-known 52 pass/46 fail, no complete rerun or remote CI.",
           "Pass457 historical Sarah harness test_pass350_continuity::test_sarah_evidence_orders repaired message symbol extraction and flag array bounds. Latest known 55/98 pass and 43 fail; targeted rerun only, no waiver or remote CI.",
           "Pass459 isolated cherry-pick 4e8e549b62 of Claude TLA-inspired encounter priority fix, ordinary steps/pushes before pending encounter. Extracted source conflict matrix passes; native Lamakan and Aja regressions pass. True simultaneous native trigger pending. Battle bank 304 B; no main merge/push.",
-          "Pass459 local naval regression: 53/53 test_naval*.py tests passed using the existing checksum-pinned historical prototype fixture and live extended-map tests; this does not establish remote CI parity or native ship acceptance."
+          "Pass459 local naval regression: 53/53 test_naval*.py tests passed using the existing checksum-pinned historical prototype fixture and live extended-map tests; this does not establish remote CI parity or native ship acceptance.",
+          "Round3 exact 16 archive SHA verification; Claude Ossuary patch reconciled locally, exact 7-commit Campaignforge branch not merged; bank candidate isolated; stale linker prerequisites corrected. No main merge or full CI run."
         ],
         "open_native_failures": [],
         "next_step": "Remote CI, production configuration, old saves and ending verification; no merge yet.; Full baseline rerun on reconciled branch, remaining 46 last-known failures, no main merge.",
