@@ -591,6 +591,7 @@ Resource_DirectoryTable:
 	resource Field_FabRiftArchive_TilesB, Field_FabRiftArchive_TilesB
 	resource Field_FabRiftArchive_TilesC, Field_FabRiftArchive_TilesC
 	resource Field_FabRiftArchive_TilesD, Field_FabRiftArchive_TilesD
+	resource Field_FabForbiddenSanctum, Field_FabForbiddenSanctum
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

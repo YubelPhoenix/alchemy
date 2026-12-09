@@ -70776,3 +70776,59 @@ msgstr "The children have a place\nto sleep in the hall.\nI should have spoken u
 msgctxt "MsgWeyardParishOrchardAfter"
 msgid "12984"
 msgstr "I used to leave fruit\nwhere no one could see.\nNow I can fill the hall.{end_wait}"
+
+msgctxt "MsgWeyardSanctumInscription"
+msgid "13100"
+msgstr "Still the water first.\nRaise the seed second.\nShift the stone third.{page_break}Then let sight reach\nbeyond the fourth circle.{end_wait}"
+
+msgctxt "MsgWeyardSanctumReset"
+msgid "13101"
+msgstr "The sequence collapses.\nThe circles grow cold.{end_wait}"
+
+msgctxt "MsgWeyardSanctumOrder"
+msgid "13102"
+msgstr "The circle responds.\nThe next awaits.{end_wait}"
+
+msgctxt "MsgWeyardSanctumOpen"
+msgid "13103"
+msgstr "The four circles answer.\nThe northern seal opens.{end_wait}"
+
+msgctxt "MsgWeyardSanctumRevealHint"
+msgid "13104"
+msgstr "The fourth circle bears\na mark unseen by ordinary\neyes.{end_wait}"
+
+msgctxt "MsgWeyardSanctumRecord"
+msgid "13105"
+msgstr "We opened a passage.\nThe voices that answered\nwere not our own.{page_break}We sealed the chamber.\nNo rite was worth\nwhat followed.{end_wait}"
+
+msgctxt "MsgWeyardSanctumGuardianChoice"
+msgid "13106"
+msgstr "Disturb the seal\nprotecting the record?{end_now}"
+
+msgctxt "MsgWeyardSanctumReward"
+msgid "13107"
+msgstr "Isaac received a\nPsy Crystal!{end_wait}"
+
+msgctxt "MsgWeyardSanctumFull"
+msgid "13108"
+msgstr "There is no room for\nthe crystal. It remains.{end_wait}"
+
+msgctxt "MsgWeyardSanctumEmpty"
+msgid "13109"
+msgstr "Only the sealed record\nremains.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestPatient"
+msgid "13110"
+msgstr "I used to sleep dressed.\nWe never knew when\nwe would have to leave.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestPatientMind"
+msgid "13111"
+msgstr "I keep listening for\nboots on the road.\nThere are none here.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestPatientAfter"
+msgid "13112"
+msgstr "The fever has eased.\nI may sleep tonight\nwithout my shoes on.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestPatientAfterMind"
+msgid "13113"
+msgstr "They brought us water.\nPerhaps we can stay\na while.{end_wait}"

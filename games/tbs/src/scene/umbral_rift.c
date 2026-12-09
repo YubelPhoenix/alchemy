@@ -44,6 +44,9 @@
 #include "item_ids.h"
 #include "common/actor_facing.h"
 #include "editor_exporttrial_tables.h"
+#include "heart_campaign.h"
+#include "sprite_ids.h"
+#include "forbidden_sanctum.inc"
 
 
 enum {
@@ -462,6 +465,7 @@ static void UmbralRift_ApplyFracturedBridge(const struct RiftStrip *s) {
 }
 
 s32 UmbralRift_Initialize(void) {
+  if (UMBRAL_SCENE_IS(ForbiddenSanctum)) { ForbiddenSanctum_Initialize(); return 0; }
   if (UMBRAL_SCENE_IS(EditorExportTrial) || UMBRAL_SCENE_IS(HarmelChapel)) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     GameFlag_Set(FLAG_RETREAT_BLOCKED);
@@ -887,6 +891,9 @@ static u32 sUmbralThroneExits[] = {
     SCENE_EXIT(UMBRAL_NEXUS_TO_BEACON, UmbralBeacon, ENTRANCE_DEFAULT),
     SCENE_EXITS(UmbralRitual),
     SCENE_EXIT(UMBRAL_RITUAL_TO_MAZE, UmbralMaze, UMBRAL_MAZE_FROM_RITUAL),
+    SCENE_EXIT(2, ForbiddenSanctum, ENTRANCE_DEFAULT),
+    SCENE_EXITS(ForbiddenSanctum),
+    SCENE_EXIT(1, UmbralRitual, 2),
     SCENE_EXITS(UmbralCrossbone),
     SCENE_EXIT(UMBRAL_CROSSBONE_TO_FOUNTAIN, UmbralFountain, UMBRAL_FOUNTAIN_FROM_LEFT_ARCH),
     SCENE_EXIT(UMBRAL_CROSSBONE_TO_MAZE, UmbralFractured, ENTRANCE_DEFAULT),
@@ -1244,6 +1251,7 @@ static struct SceneEntrance sUmbralRitualEntrances[] = {
      -1, -1, 0},
     {UMBRAL_RITUAL_FROM_KARIS_BATTLE, CONDITION_ALWAYS, 136, 0, 72,
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {2, CONDITION_ALWAYS, 216, 0, 152, FACING_WEST, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1268,6 +1276,7 @@ static struct Trigger sUmbralRitualTriggers[] = {
 };
 
 static struct Trigger sUmbralRitualRewardTriggers[] = {
+    {TRIGGER_EXIT, 2, IF_FLAG_SET(FLAG_DARK_RIFT_KARIS_BEATEN), 2},
     {TRIGGER_EXIT, UMBRAL_RITUAL_TO_MAZE, CONDITION_ALWAYS,
      UMBRAL_RITUAL_TO_MAZE},
     {EXAMINE_TRIGGER(EXAMINE_CHEST), UMBRAL_RITUAL_CHEST, FLAG_CHEST_UMBRAL_RITUAL,
@@ -1595,6 +1604,7 @@ static struct Trigger sUmbralArchiveTriggers[] = {
   ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralFountain)
 
 const struct SceneEntrance *Scene_GetEntrances(void) {
+  if (UMBRAL_SCENE_IS(ForbiddenSanctum)) return sForbiddenSanctumEntrances;
   if (UMBRAL_SCENE_IS(HarmelChapel)) return sHarmelChapelEntrances;
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialEntrances;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualEntrances
@@ -1614,6 +1624,7 @@ const struct SceneExitRegion *Scene_GetExitRegions(void) {
 }
 const u32 *Scene_GetExits(void) { return sUmbralThroneExits; }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
+  if (UMBRAL_SCENE_IS(ForbiddenSanctum)) return sForbiddenSanctumActors;
   if (UMBRAL_SCENE_IS(HarmelChapel)) return sHarmelChapelActors;
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialActors;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualActorTemplates
@@ -1629,6 +1640,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
                                 : sUmbralThroneActorTemplates;
 }
 const struct Trigger *Scene_GetTriggers(void) {
+  if (UMBRAL_SCENE_IS(ForbiddenSanctum)) return sForbiddenSanctumTriggers;
   if (UMBRAL_SCENE_IS(HarmelChapel)) return sHarmelChapelTriggers;
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialTriggers;
   return UMBRAL_IN_RITUAL()      ? (UmbralRift_KarisRewardAvailable() ?

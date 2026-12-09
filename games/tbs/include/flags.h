@@ -3407,3 +3407,12 @@
 #define FLAG_WEYARD_KEGARE_KALAY_CORRECTED 0xb88
 #define FLAG_WEYARD_SARAH_OIL_CARRIED 0xb89
 #define FLAG_WEYARD_SARAH_OIL_DELIVERED 0xb8a
+
+/* Forbidden Sanctum, GPT development allocation. Verify on integration. */
+#define FLAG_FORBIDDEN_FROST 0xce0
+#define FLAG_FORBIDDEN_GROWTH 0xce1
+#define FLAG_FORBIDDEN_MOVE 0xce2
+#define FLAG_FORBIDDEN_OPEN 0xce3
+#define FLAG_FORBIDDEN_PENDING 0xce4
+#define FLAG_FORBIDDEN_WON 0xce5
+#define FLAG_FORBIDDEN_REWARD 0xce6
