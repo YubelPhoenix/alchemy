@@ -11,6 +11,11 @@
 #include "scene_exits.h"
 #endif
 
+#if ASHFALL_DAY_NIGHT
+/* Defined in color.c, in the same overworld translation unit. */
+static void AshfallTown_RefreshPalette(unsigned *lastLevel);
+#endif
+
 /// The actor system's work (struct ActorSystemWork, gActorSystemWork in
 /// HEAP_SLOT_ACTOR_SYSTEM), seen as the flag that suspends sprite projection
 /// while the menu opens.
@@ -43,6 +48,9 @@ s32 SceneManager_Run(s32 entrance) {
   s32 mode;
   s32 result = 0;
   s32 code;
+#if ASHFALL_DAY_NIGHT
+  unsigned lastTownLevel = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+#endif
 #if ASHFALL_EXTENDED_WORLD
   s32 skipWorldSnapshot = 0;
   s32 i;
@@ -499,6 +507,8 @@ s32 SceneManager_Run(s32 entrance) {
                          BLDCNT_TGT1_BG3 | BLDCNT_EFFECT_DARKEN |
                          BLDCNT_TGT2_ALL;
             REG_BLDY = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+          } else {
+            AshfallTown_RefreshPalette(&lastTownLevel);
           }
         }
 #endif

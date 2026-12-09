@@ -52,4 +52,21 @@ static __inline__ unsigned AshfallClock_PaletteColor(unsigned day,
   b = (((day >> 10)&31)*d + ((night >> 10)&31)*amount + 3) / ASHFALL_NIGHT_LEVEL;
   return r | (g << 5) | (b << 10);
 }
+/* Garoh-inspired local lighting: cool authored RGB555 endpoint, with
+ * emissive slots opted in by the map author (never guessed from brightness).
+ * Unlike the world-map BLDY this leaves local layer blending available. */
+static __inline__ unsigned AshfallTown_Color(unsigned day, unsigned amount,
+                                              unsigned emissive) {
+  unsigned r = day & 31, g = (day >> 5) & 31, b = (day >> 10) & 31;
+  unsigned night;
+  if (emissive)
+    night = 31u | (25u << 5) | (11u << 10);
+  else {
+    r = (r * 9 + 8) >> 4;
+    g = (g * 11 + 8) >> 4;
+    b = (b * 12 + 8) >> 4;
+    night = r | (g << 5) | (b << 10);
+  }
+  return AshfallClock_PaletteColor(day, night, amount);
+}
 #endif

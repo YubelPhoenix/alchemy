@@ -4,6 +4,7 @@
 
 #include "../overworld_internal.h"
 #include "world_state.h"
+#include "ashfall_day_night.h"
 
 // Palette work stores 224 BG colours and 224 OBJ colours, each as B, G, R.
 #define COLOR_MAX 448
@@ -393,6 +394,64 @@ void PaletteFade_Release(void) {
   FreeHeapSlot(HEAP_SLOT_PALETTE_FADE);
 }
 
+#if ASHFALL_DAY_NIGHT
+/* Initial pilot: only reviewed, registered exterior maps with static
+ * palette and blend scripts. Interiors, dungeons and vanilla set pieces
+ * deliberately fall through. The moonlit village is not registered yet. */
+static unsigned AshfallTown_Policy(void) {
+  /* SceneId symbols are linker absolute values, not C case constants. */
+  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Blackmere) return 2;
+  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_Mournhollow ||
+      (s16)gSaveBlock.sceneId == (s32)&SceneId_Veilrest ||
+      (s16)gSaveBlock.sceneId == (s32)&SceneId_ForsakenParish) return 1;
+  return 0;
+}
+
+static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
+                                         unsigned i, unsigned level,
+                                         unsigned policy) {
+  /* Blackmere's slot 95 is the seven existing lamp cores, confirmed
+   * by a visible-pixel audit. No other map gets this slot by default. */
+  return AshfallTown_Color(work->palette[i], level, policy == 2 && i == 95);
+}
+
+static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
+                                     unsigned level, unsigned policy) {
+  unsigned i, c;
+  if (!policy) return;
+  for (i = 0; i < COLOR_HALF; ++i) {
+    c = AshfallTown_PaletteEntry(work, i, level, policy);
+    dst[3*i] = c & 0x7c00;
+    dst[3*i+1] = (c & 0x3e0) << 5;
+    dst[3*i+2] = (c & 31) << 10;
+  }
+}
+
+/* A clock change may replace only a settled, previously ambient target.
+ * Explicit script tints keep ownership until the engine requests NONE again.
+ * Source palette, OBJ targets, hardware blend and animation scripts are
+ * untouched. The usual palette task queues the updated palette at VBlank. */
+static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
+  struct PaletteFade *work = gPaletteFadeWork;
+  unsigned policy = AshfallTown_Policy();
+  unsigned level = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+  unsigned i, c;
+  if (!policy || !work || *lastLevel == level || work->duration) return;
+  for (i = 1; i < COLOR_HALF; ++i) {
+    c = AshfallTown_PaletteEntry(work, i, *lastLevel, policy);
+    if (work->target[3*i] != (c & 0x7c00) ||
+        work->target[3*i+1] != ((c & 0x3e0) << 5) ||
+        work->target[3*i+2] != ((c & 31) << 10)) {
+      *lastLevel = level;
+      return;
+    }
+  }
+  AshfallTown_BuildAmbient(work, work->target, level, policy);
+  PaletteFade_StartInterpolation(16);
+  *lastLevel = level;
+}
+#endif
+
 /// Sets the colours the buffer moves toward (see PaletteFade_Build); does
 /// nothing without a palette fade. Called by field Psynergy,
 /// the scene transitions, the shop cursor, and scene overlays.
@@ -401,6 +460,11 @@ void PaletteFade_SetTarget(s32 mode, s32 half) {
 
   if (work != NULL) {
     PaletteFade_Build(mode, work->palette, work->target, half);
+#if ASHFALL_DAY_NIGHT
+    if (mode == PALETTE_TINT_NONE && half != PALETTES_OBJECTS)
+      AshfallTown_BuildAmbient(work, work->target,
+          AshfallClock_Darkness(gSaveBlock.ashfallDayClock), AshfallTown_Policy());
+#endif
   }
 }
 
@@ -412,6 +476,11 @@ void PaletteFade_SetSource(s32 mode, s32 half) {
 
   if (work != NULL) {
     PaletteFade_Build(mode, work->palette, work->current, half);
+#if ASHFALL_DAY_NIGHT
+    if (mode == PALETTE_TINT_NONE && half != PALETTES_OBJECTS)
+      AshfallTown_BuildAmbient(work, work->current,
+          AshfallClock_Darkness(gSaveBlock.ashfallDayClock), AshfallTown_Policy());
+#endif
   }
 }
 
