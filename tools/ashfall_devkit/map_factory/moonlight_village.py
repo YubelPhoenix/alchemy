@@ -171,6 +171,11 @@ def build(out):
                 # The inn's top-left donor row belongs to the neighboring well,
                 # not the roof. Do not copy isolated foreign objects.
                 if name=='inn' and ((yy==0 and xx<3) or (yy==1 and xx<2)):continue
+                # The shared Garoh yard at donor x=12 contains two standalone
+                # timber props. Neither belongs to the circular house shell.
+                # Preserve the destination terrain instead of duplicating them
+                # as disembodied doors beside both homes.
+                if name in ('keeper_home','western_home') and sx+xx==12 and sy+yy in (21,22):continue
                 old=cells[0][y][x]
                 stamp(v,sx+xx,sy+yy,x,y)
                 if name!='meeting_house' and not any(cells[2][y][x]): cells[0][y][x]=old

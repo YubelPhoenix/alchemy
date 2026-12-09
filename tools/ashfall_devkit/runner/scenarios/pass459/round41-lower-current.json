@@ -1,0 +1,63 @@
+{
+  "name": "Round41 earned lower passage on new map build",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCavePillar",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCavePillar",
+        "near": [
+          88,
+          184,
+          8
+        ],
+        "flags": {
+          "0x865": 1,
+          "0x866": 1,
+          "0x862": 1,
+          "0x863": 1
+        },
+        "coins": 1033
+      }
+    },
+    {
+      "shot": "lower-current"
+    }
+  ]
+}

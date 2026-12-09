@@ -1,0 +1,284 @@
+{
+  "round": 41,
+  "base": "d2d5974dc8",
+  "reports": {
+    "cross": {
+      "status": "failed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "160c40c742abfc4e29d2a42011c2981838abd8d339e3147404c95533a73d2434",
+      "source_save_sha256": "2f29134b4fa277d7f6af4e19904cb5b585759cbff120d91599a3db5cf6f90266",
+      "archive_path": "cross/report.json",
+      "error": "expect: scene 510 != SceneId_GomaCaveStream(28)"
+    },
+    "first-arrival": {
+      "status": "failed",
+      "classification": "",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "076e560f6d1aa6a6b14db4eacdb8fb711c2299e7d272086db83e7e7469be7a87",
+      "source_save_sha256": null,
+      "archive_path": "first-arrival/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall/tools/ashfall_devkit/runner/original.sav'"
+    },
+    "first-arrival-final": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "ac318b92db21067f4c223d6b0e939bfff903cd4c03f1e6bd2abd36682df76fe5",
+      "source_save_sha256": null,
+      "archive_path": "first-arrival-final/report.json",
+      "error": null
+    },
+    "jump": {
+      "status": "failed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "b8b7d8bbd8ef62d19eb315dab29716d3abc5a2846babf17c706f2571ccc3eba5",
+      "source_save_sha256": "469c6317e20a583eb9a3824eb1600c42bbc9bf276979da4f97241534bb2a7d69",
+      "archive_path": "jump/report.json",
+      "error": "unknown condition xz"
+    },
+    "jump-settled": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "8d5c795734e35e3932a832079dbae3382ec838e76d363c03515bcf2fe92b04b6",
+      "source_save_sha256": "469c6317e20a583eb9a3824eb1600c42bbc9bf276979da4f97241534bb2a7d69",
+      "archive_path": "jump-settled/report.json",
+      "error": null
+    },
+    "keeper": {
+      "status": "failed",
+      "classification": "",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "d3896df3bbf917d233c8acee9aee6f61eb7707befcf2b8b34c263de0d2c672ca",
+      "source_save_sha256": null,
+      "archive_path": "keeper/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall/tools/ashfall_devkit/runner/original.sav'"
+    },
+    "keeper-final": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "e095825c910271edeb681d8f117b957cc6cd12abda382f1a195dee91713f2fe9",
+      "source_save_sha256": null,
+      "archive_path": "keeper-final/report.json",
+      "error": null
+    },
+    "lower": {
+      "status": "failed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "5dc18ea40115fc0eb1a818572145d7795d64b7aa491bd52f2de59fa57be82743",
+      "source_save_sha256": "d646e12ee45e0d9410c82675ab56c1df8390bfb49e4cf96e3a76b13ffa37f025",
+      "archive_path": "lower/report.json",
+      "error": "expect: scene 28 != SceneId_GomaCavePillar(27)"
+    },
+    "lower-current": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "17be7e485cc99c919c49b32f63a0da5a92dc8fe1e231d33faf17973e8b2be897",
+      "source_save_sha256": "ca887043f6227e83c47d5bdd44dd0ceadd07e57426aa318a65509c80be90ecad",
+      "archive_path": "lower-current/report.json",
+      "error": null
+    },
+    "lower-settled": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "bd0d4592a33726e85afc57ddac22f44d48ecd2d8115031e9a05780c47d9bfb87",
+      "source_save_sha256": "d646e12ee45e0d9410c82675ab56c1df8390bfb49e4cf96e3a76b13ffa37f025",
+      "archive_path": "lower-settled/report.json",
+      "error": null
+    },
+    "meeting": {
+      "status": "failed",
+      "classification": "",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "0e1cccc74084054678166c94d2f6107e5ed8181ed65017d4c9d974a19ee278ca",
+      "source_save_sha256": null,
+      "archive_path": "meeting/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall/tools/ashfall_devkit/runner/original.sav'"
+    },
+    "meeting-final": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "5a603a4b18bf2b77db79eb1576bdc36d91a1dcc85319fd7701905ad32dd0c281",
+      "source_save_sha256": null,
+      "archive_path": "meeting-final/report.json",
+      "error": null
+    },
+    "tactical": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "cc48d8b70cfd52643d4ba6da350a9aab5675bbc37a5e76b66092591eb94f2191",
+      "source_save_sha256": "2f29134b4fa277d7f6af4e19904cb5b585759cbff120d91599a3db5cf6f90266",
+      "archive_path": "tactical/report.json",
+      "error": null
+    },
+    "trail": {
+      "status": "passed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "5b4a2f38e5e0316fb0d54621f4b5b4712a10232ad946afdb3632ba598a9ffe96",
+      "elf_sha256": "57d7ae41437edb50916fdc7cb950a28dad3f75b54090da047a2093a3e2bb7f29",
+      "report_sha256": "397c1fe275b9fea22d9fe5a4529f77a59506b424e5b0ee753c2af1d952c44cd7",
+      "source_save_sha256": "5de5079c24db51599c571889311c93fe55dbf5660db5ab222363922a3f2f1be6",
+      "archive_path": "trail/report.json",
+      "error": null
+    },
+    "water": {
+      "status": "failed",
+      "classification": "",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "60be2fd599bc9923ecdc2755141a52a60491f809c391d2c63cf3dab1a07ba3bb",
+      "source_save_sha256": null,
+      "archive_path": "water/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall/tools/ashfall_devkit/runner/original.sav'"
+    },
+    "water-final": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "c0eabf149a2eed7c8452ac90a11ac667f442c0669eb04bdf8bb2aca5a8d25a6d",
+      "source_save_sha256": null,
+      "archive_path": "water-final/report.json",
+      "error": null
+    },
+    "west": {
+      "status": "failed",
+      "classification": "",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "1ac7d0b720ce52d585eac0c766d4b4bc78609ed191bb751358b7ae510fb07d59",
+      "source_save_sha256": null,
+      "archive_path": "west/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall/tools/ashfall_devkit/runner/original.sav'"
+    },
+    "west-final": {
+      "status": "passed",
+      "classification": "DIAGNOSTIC patched save (scene/position/flags/coins/injury/shortcut) - NOT natural progression",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "c20fb67f85b8e54f71cf5591ac2d8ffc17c6e3f10a537576c70825b6d46e6f07",
+      "source_save_sha256": null,
+      "archive_path": "west-final/report.json",
+      "error": null
+    },
+    "goma-attack-defeat": {
+      "status": "failed",
+      "classification": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural",
+      "rom_sha256": "63f6876b802c4a412e8d0513f7c69df9c2b9cebdb1a8cb453dcce5c49544a873",
+      "elf_sha256": "96d72b2934a76fc00218fdb06b9f43b5edf1cf51f9b91b6bc1b2eb9d4d5e5943",
+      "report_sha256": "5737ba5ea1b86c3ca20a624ca99fdf3e59c915b2f7b57a672eeef77a874de640",
+      "source_save_sha256": "2f29134b4fa277d7f6af4e19904cb5b585759cbff120d91599a3db5cf6f90266",
+      "archive_path": "goma-attack-defeat/report.json",
+      "error": "walk_to: encounter ended defeat in scene 9, wanted victory in 28"
+    }
+  },
+  "earned_saves": {
+    "goma-stream-south-trail.sav": {
+      "sha256": "2f29134b4fa277d7f6af4e19904cb5b585759cbff120d91599a3db5cf6f90266",
+      "archive_path": "trail/native-save-4.sav"
+    },
+    "goma-stream-post-battle.sav": {
+      "sha256": "469c6317e20a583eb9a3824eb1600c42bbc9bf276979da4f97241534bb2a7d69",
+      "archive_path": "tactical/native-save-5.sav"
+    },
+    "goma-stream-west-bank.sav": {
+      "sha256": "d646e12ee45e0d9410c82675ab56c1df8390bfb49e4cf96e3a76b13ffa37f025",
+      "archive_path": "jump-settled/native-save-5.sav"
+    },
+    "goma-lower-passage.sav": {
+      "sha256": "ca887043f6227e83c47d5bdd44dd0ceadd07e57426aa318a65509c80be90ecad",
+      "archive_path": "lower-settled/native-save-6.sav"
+    }
+  },
+  "water_motion": {
+    "crop": [
+      130,
+      8,
+      190,
+      118
+    ],
+    "frames": 10,
+    "changed_pixels": [
+      775,
+      934,
+      865,
+      1407,
+      680,
+      962,
+      809,
+      1358,
+      775
+    ]
+  },
+  "map": {
+    "reachable_before": 377,
+    "reachable_after": 381,
+    "freed_cells": [
+      [
+        11,
+        7
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        8,
+        22
+      ],
+      [
+        8,
+        23
+      ]
+    ],
+    "all_doors_and_resident_positions_unchanged": true,
+    "visual_approval": false,
+    "budget": {
+      "tiles": 724,
+      "tile_limit": 1024,
+      "palette_rows": 14,
+      "palette_limit": 14,
+      "source_rows": 26,
+      "colour_merge_steps": 0,
+      "sources": [
+        "tbs/map_020",
+        "tbs/map_031",
+        "tbs/map_093",
+        "tla/map_054",
+        "tla/map_055"
+      ],
+      "animated_tiles": 74,
+      "animation_frames_in_sheet_d": 240,
+      "unresolved_tile_words": 0,
+      "rows_beyond_map_palette": 0
+    }
+  },
+  "accepted_assignments": 2,
+  "open_agreed_items": 70,
+  "note": "Goma earned route progressed to lower passage; normal attack defeat retained; same-save Psynergy victory, further random victory, total 130 coins earned. First lower entry save attempted during transition and failed; settled replay native Continue passed. No new complete checklist item. Nythera native diagnostics are seeded. Initial Nythera diagnostic attempts lacked base save, retest used prior diagnostic cartridge. No change to combat data or story. No main merge. The initial Goma attack-only report path collided with the western-home diagnostic; its battle.json and screenshots survived, and the failure was reproduced under a distinct path on the final ROM.",
+  "initial_goma_attack_only_battle": {
+    "path": "west/walk-1-battle-1/battle.json",
+    "sha256": "46610b7b0c11444910291c33493e9061bfd0d6525aae69f3fefd83d96c84c4a9"
+  }
+}

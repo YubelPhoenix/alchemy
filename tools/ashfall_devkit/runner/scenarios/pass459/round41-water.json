@@ -1,0 +1,91 @@
+{
+  "name": "Round41 Nythera water",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 2,
+    "xz": [
+      232,
+      312
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "actor_present": {
+          "16": false
+        }
+      }
+    },
+    {
+      "shot": "water-00"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-01"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-02"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-03"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-04"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-05"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-06"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-07"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-08"
+    },
+    {
+      "wait": 0.12
+    },
+    {
+      "shot": "water-09"
+    },
+    {
+      "wait": 0.12
+    }
+  ]
+}
