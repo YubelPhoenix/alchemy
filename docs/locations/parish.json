@@ -102,6 +102,12 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "Reports 1158–1160 exact ROM."
+    },
+    {
+      "test": "Pass459 Round4 92-step full-party bag, actual hearing, discard one Herb in item menu, one Vial on retry, no duplicate, native Save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Evidence 1253; exact baseline ROM 739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f; no patched state after startup. Natural arrival remains open."
     }
   ],
   "visual_findings": [

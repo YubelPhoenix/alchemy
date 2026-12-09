@@ -1,0 +1,224 @@
+{
+  "name": "Vale earned Felix rescue to rope bridge via reverse native riverbank actor route",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        1128
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        1128
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        1208
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        120,
+        1208
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        120,
+        1224
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        168,
+        1224
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        179,
+        1361
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        179,
+        1398
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        154,
+        1430
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        83,
+        1427
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        95,
+        1416
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        114,
+        1416
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        137,
+        1379
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        152,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        296,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        312,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        448,
+        1393
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "shot": "plaza-approach"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83a",
+          "0x840"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 0
+        }
+      }
+    }
+  ],
+  "note": "From exact earned Felix save. Reverse gValeStormyNight_ToRiverbankPath for ladder, then bridge. Actual controller input only; no collision or flag edits."
+}

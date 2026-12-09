@@ -132,6 +132,12 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "1176–1177"
+    },
+    {
+      "test": "Pass459 Round4 56-step post-guardian full-party bag, repeat refusal, actual menu discard one Herb, one Vigil Ring on retry, no duplicate, native Save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Evidence 1254; exact baseline ROM 739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f; no patched state after startup. Natural arrival remains open."
     }
   ],
   "visual_findings": [
