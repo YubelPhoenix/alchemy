@@ -384,7 +384,8 @@ static void KolimaForestTree_ReadTretThoughts(void) {
   if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0) {
     Event_SetMessageId(MsgKolimaKnowCannotStopButPlease);
   } else if (KolimaForestTree_RootsPending()) {
-    Event_SetMessageId(MsgWeyardTretRootsThought);
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD) ?
+        MsgWeyardTretRootsTactics : MsgWeyardTretRootsThought);
     GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_HEARD);
   } else {
     Event_SetMessageId(MsgKolimaPeopleKolimaForgiveMe);

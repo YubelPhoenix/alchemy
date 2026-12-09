@@ -2280,6 +2280,13 @@
       "original": "Babi is a deliberate\\nman{em_dash}he wouldn't play\\nfavorites like that!{page_break}What could these\\nwarriors possibly have\\nthat Babi wants?{end_wait}",
       "revised": "Babi is a careful man{em_dash}\nhe owes these warriors\nhis life.{page_break}But he never gives a gift\nwithout expecting\nsomething in return.{end_wait}",
       "reason": "Palace guard private thought reinforces Babi’s instrumental use of the party without revealing any secret or changing the sequence."
+    },
+    {
+      "id": "05887",
+      "context": "MsgBilibinTwoSpecialsOneDinnerOne",
+      "original": "Two specials! One dinner!\\nOne sandwich! One\\ndessert! Hurry up!{end_wait}",
+      "revised": "Two specials! One dinner!\nA sandwich and dessert!\nDon't waste a scrap!{end_wait}",
+      "reason": "Keep the working kitchen orders and add a small grounded concern about wasting food. No invented cause or new plot."
     }
   ],
   "additions": [
@@ -3965,6 +3972,24 @@
       "context": "MsgWeyardOssuarySealedGrave",
       "text": "The lid has been sealed.\nNo name is carved here.\nOnly a date remains.{end_wait}",
       "reason": "New eastern vault burial niche; does not identify any body or alter earned rewards."
+    },
+    {
+      "id": "12995",
+      "context": "MsgWeyardGaolWardFreed",
+      "text": "The bars are open...\nI can leave when I am\nready. Thank you.{end_wait}",
+      "reason": "The existing ward release now physically opens her cell. She chooses when to leave; do not claim escape or a missing relative."
+    },
+    {
+      "id": "12996",
+      "context": "MsgWeyardGaolWardFreedMind",
+      "text": "I can hear footsteps.\nEven with the gate open,\nI keep waiting for them.{end_wait}",
+      "reason": "Private post-release response, not fresh testimony or a claimed rescue."
+    },
+    {
+      "id": "12997",
+      "context": "MsgWeyardTretRootsTactics",
+      "text": "Seal the little ones\nto curb their Psynergy.{page_break}The larger one is weak\nto Sleep. Keep your\nwounds tended.{end_wait}",
+      "reason": "Optional repeated Mind Read: Gnome rows are Seal-weak; Mauler is Sleep-weak. Does not grant abilities or alter enemy stats."
     }
   ],
   "item_slot_allocations": [

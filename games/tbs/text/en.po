@@ -29678,10 +29678,7 @@ msgstr ""
 
 msgctxt "MsgBilibinTwoSpecialsOneDinnerOne"
 msgid "05887"
-msgstr ""
-"Two specials! One dinner!\n"
-"One sandwich! One\n"
-"dessert! Hurry up!{end_wait}"
+msgstr "Two specials! One dinner!\nA sandwich and dessert!\nDon't waste a scrap!{end_wait}"
 
 msgctxt "message"
 msgid "05888"
@@ -70853,3 +70850,15 @@ msgstr "We filed the Altin docket.\nThieves knew the route.\nKeep relief orders 
 msgctxt "MsgWeyardOssuarySealedGrave"
 msgid "12994"
 msgstr "The lid has been sealed.\nNo name is carved here.\nOnly a date remains.{end_wait}"
+
+msgctxt "MsgWeyardGaolWardFreed"
+msgid "12995"
+msgstr "The bars are open...\nI can leave when I am\nready. Thank you.{end_wait}"
+
+msgctxt "MsgWeyardGaolWardFreedMind"
+msgid "12996"
+msgstr "I can hear footsteps.\nEven with the gate open,\nI keep waiting for them.{end_wait}"
+
+msgctxt "MsgWeyardTretRootsTactics"
+msgid "12997"
+msgstr "Seal the little ones\nto curb their Psynergy.{page_break}The larger one is weak\nto Sleep. Keep your\nwounds tended.{end_wait}"

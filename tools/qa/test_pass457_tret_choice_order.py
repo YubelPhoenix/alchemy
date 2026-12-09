@@ -34,6 +34,7 @@ for(int order=0;order<2;order++){
  if(order){KolimaForestTree_ReadTretThoughts();assert(f[FLAG_WEYARD_TRET_ROOTS_HEARD]&&!f[FLAG_WEYARD_TRET_LAUREL_HEARD]);assert(msg==MsgWeyardTretRootsThought);KolimaForestTree_ReadLaurelThoughts();assert(msg==MsgWeyardTretLaurelAfterRoots);}
  else {KolimaForestTree_ReadLaurelThoughts();assert(f[FLAG_WEYARD_TRET_LAUREL_HEARD]&&!f[FLAG_WEYARD_TRET_ROOTS_HEARD]);assert(msg==MsgWeyardTretLaurelThought);KolimaForestTree_ReadTretThoughts();assert(msg==MsgWeyardTretRootsThought);}
  assert(f[FLAG_WEYARD_TRET_LAUREL_HEARD]&&f[FLAG_WEYARD_TRET_ROOTS_HEARD]);
+ KolimaForestTree_ReadTretThoughts();assert(msg==MsgWeyardTretRootsTactics&&f[FLAG_WEYARD_TRET_ROOTS_HEARD]);
 }
 for(int defeated=0;defeated<2;defeated++)for(int pending=0;pending<2;pending++)for(int cured=0;cured<2;cured++)for(int l=0;l<2;l++)for(int r=0;r<2;r++){
  memset(f,0,sizeof(f));restores=rejects=battles=0;
