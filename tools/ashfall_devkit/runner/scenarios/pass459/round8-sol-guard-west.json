@@ -1,0 +1,210 @@
+{
+  "name": "sol-guard-west",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeKradensCottage",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0xb10": 0,
+          "0xb11": 0,
+          "0x801": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        456,
+        296
+      ],
+      "map": "Field_Map004",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vale",
+        "flags": {
+          "0x801": 1
+        }
+      }
+    },
+    {
+      "shot": "vale-return"
+    },
+    {
+      "walk_to": [
+        256,
+        488
+      ],
+      "map": "Field_Map000",
+      "avoid_behaviors": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        20,
+        21
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "shot": "stairs-base"
+    },
+    {
+      "walk_to": [
+        256,
+        458
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "shot": "stairs-top"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.75,
+      "wait": 0.5
+    },
+    {
+      "shot": "left-of-healer"
+    },
+    {
+      "press": "UP",
+      "hold": 1.2,
+      "wait": 1.0
+    },
+    {
+      "shot": "guard-approach"
+    },
+    {
+      "walk_to": [
+        184,
+        376
+      ],
+      "map": "Field_Map000",
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        15,
+        20,
+        21,
+        50
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.35,
+      "wait": 1.3
+    },
+    {
+      "shot": "first-warning"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 80,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Vale",
+        "flags": {
+          "0x823": 1
+        }
+      }
+    },
+    {
+      "shot": "guard-warning-cleared"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x823",
+          "0x801",
+          "0xb10",
+          "0xb11"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Vale",
+        "flags": {
+          "0x823": 1,
+          "0x801": 1
+        }
+      }
+    }
+  ]
+}

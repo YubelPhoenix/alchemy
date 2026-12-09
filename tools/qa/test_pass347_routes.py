@@ -17,7 +17,7 @@ int main(void){for(int mercury=0;mercury<2;mercury++)for(int kolima=0;kolima<2;k
   s=section('world_map.c','const struct ActorTemplate *WorldMap_GetActorTemplates(void) {','/// Chooses a passage exit')
   self.assertGreater(s.index('GameFlag_Set(FLAG_BLACKMERE_PREVIEW)'),s.index('return gWorldMapActorTemplatesMiaMenardi;'))
  def test_gaol_escort(self):
-  code=section('gaol.c','static void DepotGaolEscort(void) {','static const struct Trigger depotTriggers[]')
+  code=section('gaol.c','static void DepotGaolEscort(void) {','/* No one is promised a restored name')
   run_c('''#include <assert.h>
 enum{FLAG_BLACKMERE_DEPOT_COMPARED,MsgWeyardBlackmereGaolChoice,ACTOR_FIRST_PLACED,ACTOR_PARTY_LEADER,SE_MAP_EXIT};
 static int flag,choice,start,end,asked,exits,songs;

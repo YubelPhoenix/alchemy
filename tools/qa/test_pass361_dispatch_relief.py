@@ -4,7 +4,7 @@ from test_pass295_continuity import section, run_c, SC
 
 class DispatchRelief(unittest.TestCase):
  def test_relief_and_handover(self):
-  code=section('suhalla_gate.c','static void SuhallaGate_DispatchRelief(void) {','static void SuhallaGate_RequestDressings(void) {')+section('suhalla_gate.c','static void SuhallaGate_DeliverDressings(void) {','static void SuhallaGate_TalkToWestGuardAfterAttack(void) {')
+  code=section('suhalla_gate.c','static void SuhallaGate_DispatchRelief(void) {','static void SuhallaGate_RequestDressings(void) {')+section('suhalla_gate.c','static void SuhallaGate_DeliverDressings(void) {','// The independent reserve is not the supplies')
   ids=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+)',code)))
   run_c('''#include <assert.h>
 #include <string.h>

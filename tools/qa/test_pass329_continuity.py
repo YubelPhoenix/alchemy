@@ -31,7 +31,7 @@ int main(void){for(int t=0;t<2;t++)for(int c=0;c<2;c++)for(int r=0;r<2;r++){
         self.assertIn('PIXELS(312), 0, PIXELS(440)',source)
         self.assertIn('PSYNERGY_ON_ACTOR(ABILITY_WHIRLWIND), ACTOR_SWITCH_ROOTS',source)
     def test_repeat_warning(self):
-        s=section('survey_cavern.c','static void SurveyAncient_ReadWarning(void) {','static const struct ActorTemplate sSurveyAncientActors')
+        s=section('survey_cavern.c','static void SurveyAncient_ReadWarning(void) {','/* Optional east alcove:')
         run_c('''#include <assert.h>
 enum{FLAG_SURVEY_ANCIENT_WARNING_READ,FLAG_SURVEY_GOLEM_BEATEN,FLAG_SURVEY_GOLEM_CHEST,FLAG_SURVEY_GUARDIAN_REFLECTION_SEEN,MsgSurveyAncientWarning,MsgWeyardSurveyAfterReward,MsgWeyardSurveyAfterVictory,ACTOR_PARTY_LEADER};
 static int flags[4],starts,ends,warning,reflection,alcove,msg;
