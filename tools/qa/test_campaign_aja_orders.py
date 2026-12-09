@@ -19,6 +19,8 @@ class AjaOrders(unittest.TestCase):
 typedef int s32;
 enum{ACTOR_IODEM,ACTOR_BABI,ACTOR_PARTY_LEADER,ACTOR_IVAN,ACTOR_WEST_GUARD,FACING_EAST};
 static int flags[4096], count, logbuf[16], speakers[16], answer, prompts;
+static struct { int coins; } gSaveBlock;
+static int Party_AdjustCoins(int delta){return gSaveBlock.coins+=delta;}
 static struct { int message; } field, *gFieldWork=&field;
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){flags[f]=1;}
@@ -32,8 +34,8 @@ static void Actor_FaceDirection(int a,int b,int w){(void)a;(void)b;(void)w;}
         tests='''int main(void){
 for(int witness=0;witness<2;witness++)for(int dock=0;dock<2;dock++)
 for(int cargo=0;cargo<2;cargo++)for(int wage=0;wage<2;wage++)
-for(int cleared=0;cleared<2;cleared++)for(int filed=0;filed<2;filed++)for(answer=0;answer<2;answer++){
- memset(flags,0,sizeof(flags));count=prompts=0;field.message=42;
+for(int cleared=0;cleared<2;cleared++)for(int filed=0;filed<2;filed++)for(answer=0;answer<2;answer++)for(int funds=0;funds<3;funds++){
+ memset(flags,0,sizeof(flags));count=prompts=0;field.message=42;gSaveBlock.coins=funds==0?99:funds==1?100:241;int initial=gSaveBlock.coins;
  gate();assert(!count&&field.message==42);
  flags[FLAG_WEYARD_AJA_SUPPLY_WITNESSED]=witness;
  flags[FLAG_WEYARD_AJA_DOCKS_WITNESSED]=dock;
@@ -43,7 +45,7 @@ for(int cleared=0;cleared<2;cleared++)for(int filed=0;filed<2;filed++)for(answer
  flags[FLAG_WEYARD_ALTIN_SUPPLY_FILED]=filed;
  int eligible=cargo||(dock&&wage)||(cleared&&filed);
  audience();assert(flags[FLAG_WEYARD_CAMPAIGN_AJA_ORDERS]);
- assert(field.message==42&&prompts==eligible);
+ assert(field.message==42&&prompts==1);
  int n=0;
  assert(logbuf[n]==MsgWeyardCampaignAjaIodem&&speakers[n++]==ACTOR_IODEM);
  if(witness)assert(logbuf[n]==MsgWeyardCampaignAjaWitness&&speakers[n++]==ACTOR_PARTY_LEADER);
@@ -56,17 +58,23 @@ for(int cleared=0;cleared<2;cleared++)for(int filed=0;filed<2;filed++)for(answer
   assert(logbuf[n]==MsgWeyardAjaReserveProposal&&speakers[n++]==ACTOR_IODEM);
   assert(logbuf[n]==MsgWeyardAjaReserveChoice&&speakers[n++]==ACTOR_IODEM);
   assert(logbuf[n]==(answer?MsgWeyardAjaReserveDeclined:MsgWeyardAjaReserveAccepted)&&speakers[n++]==ACTOR_IODEM);
+ }else{
+  assert(logbuf[n]==MsgWeyardAjaReserveFundProposal&&speakers[n++]==ACTOR_IODEM);
+  assert(logbuf[n]==MsgWeyardAjaReserveFundChoice&&speakers[n++]==ACTOR_IODEM);
+  assert(logbuf[n]==(answer?MsgWeyardAjaReserveFundDeclined:initial<100?MsgWeyardAjaReserveFundShort:MsgWeyardAjaReserveFundPaid)&&speakers[n++]==ACTOR_IODEM);
  }
- assert(count==n&&flags[FLAG_WEYARD_AJA_INDEPENDENT_ORDERS]==(eligible&&!answer));
+ int granted=!answer&&(eligible||initial>=100);
+ assert(gSaveBlock.coins==initial-(!eligible&&granted?100:0));
+ assert(count==n&&flags[FLAG_WEYARD_AJA_INDEPENDENT_ORDERS]==granted);
  assert(flags[FLAG_WEYARD_AJA_SUPPLY_WITNESSED]==witness);
  assert(flags[FLAG_WEYARD_AJA_DOCKS_WITNESSED]==dock);
  assert(flags[FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED]==cargo);
  assert(flags[FLAG_WEYARD_ALTIN_SUPPLY_CLEARED]==cleared&&flags[FLAG_WEYARD_ALTIN_SUPPLY_FILED]==filed);
- count=0;gate();assert(count==3+(eligible&&!answer));
+ count=0;gate();assert(count==3+granted);
  assert(logbuf[0]==MsgWeyardCampaignAjaGateAsk&&speakers[0]==ACTOR_IODEM);
  assert(logbuf[1]==MsgWeyardCampaignAjaGateReply&&speakers[1]==ACTOR_WEST_GUARD);
  assert(logbuf[2]==MsgWeyardCampaignAjaGateResolve&&speakers[2]==ACTOR_IODEM);
- if(eligible&&!answer)assert(logbuf[3]==MsgWeyardAjaGateReserveConfirmed&&speakers[3]==ACTOR_WEST_GUARD);
+ if(granted)assert(logbuf[3]==MsgWeyardAjaGateReserveConfirmed&&speakers[3]==ACTOR_WEST_GUARD);
 }return 0;}
 '''
         with tempfile.TemporaryDirectory() as td:

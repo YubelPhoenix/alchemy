@@ -2287,6 +2287,13 @@
       "original": "Two specials! One dinner!\\nOne sandwich! One\\ndessert! Hurry up!{end_wait}",
       "revised": "Two specials! One dinner!\nA sandwich and dessert!\nDon't waste a scrap!{end_wait}",
       "reason": "Keep the working kitchen orders and add a small grounded concern about wasting food. No invented cause or new plot."
+    },
+    {
+      "id": "08765",
+      "context": "MsgBabiPalaceBabisSoldiersHaveGoneToSee",
+      "original": "Babi's soldiers are\\nwatching Colosso now.\\nThey are fighters too.{page_break}They cheer with the rest,\\nbut their eyes keep\\nturning toward the exits.{end_wait}",
+      "revised": "Babi's soldiers watch\\nColosso like everyone else.{page_break}But they are counting\\nprovisions for the march\\neven as the crowd cheers.{end_wait}",
+      "reason": "Preserve soldiers watching Colosso while grounding their later provisioning crisis."
     }
   ],
   "additions": [
@@ -4014,6 +4021,36 @@
       "context": "MsgWeyardFarewellGaretPromise",
       "text": "Count on it.\nYou'd do the same\nfor me.{end_wait}",
       "reason": "Conditional post-Venus farewell after completed Lalivero Ash Jenna encounter; no changes to the original ship or Black Orb."
+    },
+    {
+      "id": "13014",
+      "context": "MsgWeyardAjaReserveFundProposal",
+      "text": "We have no other records\\nto justify a reserve.\\nThe treasury will object.{page_break}But we can buy grain\\noutside her contract.\\nIt would cost 100 coins.{end_wait}",
+      "reason": "New optional player-funded independent reserve route in mandatory audience."
+    },
+    {
+      "id": "13015",
+      "context": "MsgWeyardAjaReserveFundChoice",
+      "text": "Put 100 coins toward\\na separate reserve\\nat Suhalla?{end_now}",
+      "reason": "New optional player-funded independent reserve route in mandatory audience."
+    },
+    {
+      "id": "13016",
+      "context": "MsgWeyardAjaReserveFundDeclined",
+      "text": "Understood. We will\\nproceed with the order\\nalready in place.{end_wait}",
+      "reason": "New optional player-funded independent reserve route in mandatory audience."
+    },
+    {
+      "id": "13017",
+      "context": "MsgWeyardAjaReserveFundShort",
+      "text": "You have too little.\\nKeep what you have.\\nThe route is still open.{end_wait}",
+      "reason": "New optional player-funded independent reserve route in mandatory audience."
+    },
+    {
+      "id": "13018",
+      "context": "MsgWeyardAjaReserveFundPaid",
+      "text": "These funds will stay\\nout of her accounts.\\nTake this separate order.{end_wait}",
+      "reason": "New optional player-funded independent reserve route in mandatory audience."
     }
   ],
   "item_slot_allocations": [

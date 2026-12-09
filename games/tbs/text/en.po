@@ -47582,12 +47582,7 @@ msgstr "Babi is a careful man{em_dash}\nhe owes these warriors\nhis life.{page_b
 
 msgctxt "MsgBabiPalaceBabisSoldiersHaveGoneToSee"
 msgid "08765"
-msgstr ""
-"Babi's soldiers are\n"
-"watching Colosso now.\n"
-"They are fighters too.{page_break}They cheer with the rest,\n"
-"but their eyes keep\n"
-"turning toward the exits.{end_wait}"
+msgstr "Babi's soldiers watch\nColosso like everyone else.{page_break}But they are counting\nprovisions for the march\neven as the crowd cheers.{end_wait}"
 
 msgctxt "MsgBabiPalaceWhatAreYouDoingHurryOver"
 msgid "08766"
@@ -70518,3 +70513,23 @@ msgstr "Then if I'm wrong,\nsay so. Don't let me\nlead you blindly.{end_wait}"
 msgctxt "MsgWeyardFarewellGaretPromise"
 msgid "13013"
 msgstr "Count on it.\nYou'd do the same\nfor me.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveFundProposal"
+msgid "13014"
+msgstr "We have no other records\nto justify a reserve.\nThe treasury will object.{page_break}But we can buy grain\noutside her contract.\nIt would cost 100 coins.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveFundChoice"
+msgid "13015"
+msgstr "Put 100 coins toward\na separate reserve\nat Suhalla?{end_now}"
+
+msgctxt "MsgWeyardAjaReserveFundDeclined"
+msgid "13016"
+msgstr "Understood. We will\nproceed with the order\nalready in place.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveFundShort"
+msgid "13017"
+msgstr "You have too little.\nKeep what you have.\nThe route is still open.{end_wait}"
+
+msgctxt "MsgWeyardAjaReserveFundPaid"
+msgid "13018"
+msgstr "These funds will stay\nout of her accounts.\nTake this separate order.{end_wait}"
