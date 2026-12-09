@@ -54504,11 +54504,7 @@ msgstr ""
 
 msgctxt "MsgVenusLighthouseUhnnnIfOnlyICouldMove"
 msgid "09845"
-msgstr ""
-"Uhnnn... If only I could\n"
-"stand again...{page_break}The lighthouse is open\n"
-"at last, but{pause_20_skippable}{pause_20_skippable} at what\n"
-"cost?{end_wait}"
+msgstr "I can't even stand.\nWe spent years trying\nto open that door.{page_break}Now it's open.\nHow many of us will\nlive to study it?{end_wait}"
 
 msgctxt "MsgVenusLighthouseTheirPowersWereSoStrangeWho"
 msgid "09846"
@@ -70832,3 +70828,11 @@ msgstr "The fever has eased.\nI may sleep tonight\nwithout my shoes on.{end_wait
 msgctxt "MsgWeyardVeilrestPatientAfterMind"
 msgid "13113"
 msgstr "They brought us water.\nPerhaps we can stay\na while.{end_wait}"
+
+msgctxt "MsgWeyardRiftHeartDebt"
+msgid "12985"
+msgstr "Let me settle my debt\nfrom Suhalla first.{end_wait}"
+
+msgctxt "MsgWeyardRiftHeartOrder"
+msgid "12986"
+msgstr "You will leave him alive.\nI have use for his power.{end_wait}"

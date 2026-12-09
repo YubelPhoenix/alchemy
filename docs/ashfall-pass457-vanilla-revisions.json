@@ -2252,6 +2252,13 @@
       "original": "Whoa! Getting triple\\ndigits is real tough!{end_wait}",
       "revised": "Three matching digits?\nI have spent my wages\ntrying to see that.{end_wait}",
       "reason": "Preserve the triple-digit reaction and show the cost of Tolbi gambling."
+    },
+    {
+      "id": "09845",
+      "context": "MsgVenusLighthouseUhnnnIfOnlyICouldMove",
+      "original": "Uhnnn... If only I could\\nstand again...{page_break}The lighthouse is open\\nat last, but{pause_20_skippable}{pause_20_skippable} at what\\ncost?{end_wait}",
+      "revised": "I can't even stand.\nWe spent years trying\nto open that door.{page_break}Now it's open.\nHow many of us will\nlive to study it?{end_wait}",
+      "reason": "Wounded Venus scholar preserves the opened entrance and consequences of the attack without claiming an unobserved death."
     }
   ],
   "additions": [
@@ -3889,6 +3896,18 @@
       "context": "MsgWeyardVeilrestPatientAfterMind",
       "text": "They brought us water.\nPerhaps we can stay\na while.{end_wait}",
       "reason": "Veilrest resident responds to existing aid flags."
+    },
+  {
+      "id": "12985",
+      "context": "MsgWeyardRiftHeartDebt",
+      "reason": "Heart refers to her earlier defeat only when its aftermath flag was earned.",
+      "text": "Let me settle my debt\nfrom Suhalla first.{end_wait}"
+    },
+    {
+      "id": "12986",
+      "context": "MsgWeyardRiftHeartOrder",
+      "reason": "??? orders Heart to leave Isaac alive after observing his Psynergy; no change to identity, motive or protected dialogue.",
+      "text": "You will leave him alive.\nI have use for his power.{end_wait}"
     }
   ],
   "item_slot_allocations": [

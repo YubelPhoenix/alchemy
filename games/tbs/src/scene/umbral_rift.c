@@ -659,6 +659,10 @@ static void UmbralRift_Aftermath(void) {
   UmbralRift_Say(MsgDarkRiftPost016, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftPost017, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPost020, ACTOR_RIFT_HEART);
+  // Heart can invoke Suhalla only after the actual duel was won.
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+    UmbralRift_Say(MsgWeyardRiftHeartDebt, ACTOR_RIFT_HEART);
+  UmbralRift_Say(MsgWeyardRiftHeartOrder, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPost021, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPost022, ACTOR_RIFT_HEART);
   Event_WaitFrames(20);
