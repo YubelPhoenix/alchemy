@@ -4,6 +4,8 @@ No bitmap or resource IDs are duplicated. The preview is source art, not mGBA.
 """
 from pathlib import Path
 import argparse
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[3]
 ART = ROOT / 'games/tbs/src/graphics/battle_bg'
@@ -31,6 +33,9 @@ BIOMES = {
 PROTECTED = {'aerial_view': 'summon', 'aja_backdrop': 'character arena', 'altin_peak': 'enclosed mine', 'altmiller_cave': 'enclosed cave', 'crossbone_isle_cave': 'enclosed cave', 'dusk_clouds': 'summon', 'goma_cave': 'enclosed cave', 'heart_floor': 'character arena', 'imil_fuchin_falls': 'cave backdrop', 'interior': 'enclosed room', 'mercury_lighthouse': 'enclosed lighthouse', 'mercury_lighthouse_aerie': 'scripted lighthouse arena', 'mystery_citadel': 'character arena', 'sol_sanctum': 'enclosed sanctum', 'tolbi_ship_interiors': 'enclosed ship', 'tret_tree_interiors': 'enclosed tree', 'tunnel_ruins': 'enclosed ruins', 'umbral_rift': 'fixed otherworld', 'umbral_throne': 'fixed otherworld', 'vale_storm': 'scripted storm', 'venus_lighthouse': 'enclosed lighthouse', 'venus_lighthouse_aerie': 'scripted lighthouse arena', 'venus_lighthouse_aerie_storm': 'scripted storm', 'violet_sky': 'summon'}
 
 def palette_for(name):
+    if name == "grassland":
+        from grassland_sky import endpoints
+        return endpoints()[1]
     factors, lift, _ = BIOMES[name]
     with Image.open(ART / (name+'.png')) as im:
         assert im.mode == 'P' and im.size == (256,120)
@@ -52,6 +57,9 @@ def palette_for(name):
 SKY_BANDS = {'grassland': 32, 'desert': 43, 'beach': 45, 'snowfield': 33, 'lamakan_desert': 43, 'suhalla_desert': 43, 'suhalla_gate': 32, 'tolbi_ship_deck': 36, 'pirate_ship': 36, 'colosso': 32, 'babi_lighthouse': 32}
 
 def sunset_palette_for(name):
+    if name == "grassland":
+        from grassland_sky import endpoints
+        return endpoints()[0]
     with Image.open(ART / (name+'.png')) as im:
         pixels=list(im.getdata()); p=im.getpalette()
     sky_height=SKY_BANDS.get(name,0)
