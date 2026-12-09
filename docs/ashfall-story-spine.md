@@ -29,3 +29,14 @@ Optional Rift: preserve Menardi Atropos at Harmel Chapel and Wraith's final "Dad
 - Keep one memorable scene per antagonist as the primary writing focus; other appearances support it. Avoid repeated statements of the theme and document-only errands. No new virtue-check choices merely to pad scope.
 - Verify speaker, earned knowledge, flags, chronology, protected dialogue, layout, and narrative ledger. Use an actual earned playthrough for pacing and acceptance. Static checks and seeded diagnostics are useful, but not a substitute.
 - Maintain all six development streams. Do not declare a location complete without its actual gameplay, visuals, persistence and natural progression. No main merge without separate authorization.
+
+## First encounter standard (author observation, Dec 9)
+
+Aja's repaired entrance is the benchmark. The first meeting with each original character must be a staged event in which the player witnesses a concrete action, understands why the character is there and sees a believable party response and departure. No random battle as introduction. Preserve mystery rather than replacing it with exposition.
+
+- Sarah (Vault): witness her asking about the girl before any sparring; let the player refuse or return. Preserve the later four-location search and her independent decisions.
+- Ash Jenna (Bilibin / cave fallback): stage a convincing attempt to lure Isaac away; establish her as a false Jenna through behavior before escalating cruelty. Keep both paths mutually exclusive and the real Jenna absent.
+- Kegare (Mogall): show her actually acquiring Mia’s likeness while the party watches (obscured silhouette, visible face reveal, gesture and voice imitation). Kegare has studied Mia; do not establish an unapproved ritual, true form, or origin of her power. The party must recognize that the face is borrowed, not just encounter two Mias.
+- ??? Heart and ??? (Fuchin / Altin fallback): show Heart's reaction to Isaac's resemblance to Matthew and ??? restraining her, with a specific immediate reason for the encounter and distinct exits; no premature identity reveal or invented past.
+
+Track each first encounter separately, test both alternate routes where relevant, and require native evidence before accepting the staging.

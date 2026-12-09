@@ -331,12 +331,16 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) || GameFlag_Get(FLAG_COLOSSO_OVER)) return;
   Event_Start();
   if (arriving) {
-    Actor_SetPosition(ACTOR_WEYARD_HEART_EARLY, PIXELS(312), PIXELS(472));
-    Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(328), PIXELS(472));
+    Actor_SetPosition(ACTOR_WEYARD_HEART_EARLY, PIXELS(312), PIXELS(408));
+    Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(328), PIXELS(424));
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_EARLY, 0);
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
     Event_WaitFrames(12);
+    // Heart moves ahead of her companion on recognizing Isaac.
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 312, 472);
+    Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 328, 456);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_EARLY, 0);
   }
   Actor_FaceActor(ACTOR_WEYARD_HEART_EARLY, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_EARLY, ACTOR_PARTY_LEADER, 0);
@@ -364,7 +368,12 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
-  // Preserve the original encounter and extend the commander's inquiry.
+  // Heart breaks ranks; the commander closes the distance to stop her.
+  if (arriving) {
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 312, 488);
+    Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 328, 472);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_EARLY, 0);
+  }
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_SetMessageId(MsgWeyardCampaignHeartThreat);
   Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_EARLY, 0, 20);
@@ -392,11 +401,20 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
+  // Leave via the northern footpath; only park actors after they leave view.
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 328, 424);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 312, 424);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 312, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 264, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 264, 392);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_EARLY, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(-64), PIXELS(-64));
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 312, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 264, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 264, 392);
   GameFlag_Set(FLAG_WEYARD_PAIR_EARLY);
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_EARLY, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_WEYARD_HEART_EARLY, PIXELS(-64), PIXELS(-64));
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_EARLY, SPRITE_COLOR_HIDDEN);
-  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(-64), PIXELS(-64));
   // The shared pair flag can also be set at Altin. Do not infer this event
   // from that flag; set it only after the actual Fuchin encounter.
   if (!GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED)) {

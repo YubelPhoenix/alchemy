@@ -473,19 +473,29 @@ static void MogallForest_MeetKegare(void) {
   if (!MogallForest_ShouldMeetKegare()) return;
   Event_Start();
   Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(160), PIXELS(72));
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_NORMAL);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
   Actor_SetPosition(ACTOR_MIA, PIXELS(136), PIXELS(80));
   Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_NORMAL);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_KEGARE_FOREST, 0);
   Actor_FaceActor(ACTOR_MIA, ACTOR_WEYARD_KEGARE_FOREST, 0);
-  Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_MIA, 0);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  Event_WaitFrames(12);
+  /* Conceal her true form. The player sees her assume Mia's appearance
+   * before the first spoken line; the voice and gesture are copied next. */
+  Event_WaitFrames(45);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_WHITE);
+  Event_WaitFrames(8);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_NORMAL);
+  Event_WaitFrames(30);
   Event_SetMessageId(MsgWeyardEarlyKegare1);
   Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyKegareMia);
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  /* Mia recoils; the double copies even her refusal. */
+  Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
+  Actor_SetAnimationAndWait(ACTOR_WEYARD_KEGARE_FOREST, ANIM_SHAKE_HEAD);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardEarlyKegare2);
   Event_ShowMessageThenWait(ACTOR_WEYARD_KEGARE_FOREST, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyKegareIsaac);

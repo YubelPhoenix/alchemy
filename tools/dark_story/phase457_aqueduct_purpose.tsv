@@ -5,5 +5,5 @@
 00399	message	{article_class:2}Regulator Ring
 12744	MsgWeyardAqueductMaintenanceRecord	The last keeper wrote: We\nsealed the lower channels\nto save our reservoir.{page_break}Those below must\nfend for themselves.{end_wait}
 12745	MsgWeyardAqueductRingFull	A ring lies in the\nhousing. There is\nno room in our bags.{end_wait}
-12746	MsgWeyardAqueductRingClaimed	Recovered the Regulator\nRing. The keeper\nleft it behind.{end_wait}
+12746	MsgWeyardAqueductRingClaimed	The ring comes free.\nRecovered the Regulator\nRing!{end_wait}
 12747	MsgWeyardAltinAqueductRestored	The old channel\nis flowing again.{page_break}We can clear the silt\nfrom the irrigation ditch.{end_wait}

@@ -46,9 +46,9 @@
           ],
           "solid_base": true,
           "palette_scale": [
-            85,
-            78,
-            95
+            58,
+            62,
+            78
           ]
         },
         {
@@ -56,16 +56,16 @@
           "prefab": "palace_reading_table",
           "at": [
             12,
-            10
+            8
           ],
           "layers": [
             2
           ],
           "solid_base": true,
           "palette_scale": [
-            85,
-            78,
-            95
+            58,
+            62,
+            78
           ]
         },
         {
@@ -80,19 +80,70 @@
           ],
           "solid_base": true,
           "palette_scale": [
-            85,
-            78,
-            95
+            58,
+            62,
+            78
           ]
         },
         {
           "op": "place",
           "prefab": "statue",
           "at": [
-            12,
+            10,
             5
           ],
           "replace_upper": true
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_reading_table",
+          "at": [
+            5,
+            11
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            58,
+            62,
+            78
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_reading_table",
+          "at": [
+            12,
+            11
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            58,
+            62,
+            78
+          ]
+        },
+        {
+          "op": "overlay",
+          "prefab": "palace_cupboard",
+          "at": [
+            13,
+            5
+          ],
+          "layers": [
+            2
+          ],
+          "solid_base": true,
+          "palette_scale": [
+            58,
+            62,
+            78
+          ]
         },
         {
           "op": "exit",

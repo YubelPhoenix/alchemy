@@ -1,0 +1,7 @@
+# Sarah’s staged Vault introduction and independent optional spar
+13055	MsgSarahVaultInquiry	Have you seen a girl?\nShort golden hair,\ngreen eyes.{end_wait}
+13056	MsgSarahVaultWitnessReply	Sorry, miss. Travelers\ncome and go every day.\nI don't know that girl.{end_wait}
+13057	MsgSarahVaultWitnessThanks	I see. Thank you anyway.{end_wait}
+13058	MsgSarahVaultIsaac	We're looking for\nsomeone, too.{end_wait}
+13059	MsgSarahVaultParting	Then I hope you find\nwhoever you seek.\nSafe travels.{end_wait}
+13060	MsgSarahVaultSparOffer	I have a long road ahead.\nIf you have a moment,\nwill you spar with me?{end_wait}

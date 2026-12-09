@@ -3446,3 +3446,6 @@
 #define FLAG_HOLLOW_ROOTS_PENDING 0xcf6
 #define FLAG_HOLLOW_ROOTS_WON 0xcf7
 #define FLAG_HOLLOW_ROOTS_REWARD 0xcf8
+
+/* Sarah’s Vault introduction: independent of the optional duel. */
+#define FLAG_WEYARD_SARAH_VAULT_MET 0xcf9

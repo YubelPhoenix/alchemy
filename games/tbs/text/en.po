@@ -61424,16 +61424,7 @@ msgstr ""
 
 msgctxt "MsgDarkSarahVaultGreet"
 msgid "10922"
-msgstr ""
-"My name is Sarah.\n"
-"I'm a knight from the\n"
-"Western Continent.{page_break}I'm looking for a girl.\n"
-"Short golden hair.\n"
-"Green eyes.{page_break}She's family. I'd rather\n"
-"not give her name\n"
-"to strangers.{page_break}I have a long road ahead.\n"
-"I need to stay sharp.{page_break}You carry a sword.\n"
-"Show me your guard.{end_wait}"
+msgstr "Forgive me. My name is\nSarah, a knight from the\nWestern Continent.{page_break}I seek a girl.\nShort golden hair,\ngreen eyes.{page_break}She is family. I'd rather\nnot give her name\nto strangers.{end_wait}"
 
 msgctxt "MsgDarkSarahVaultBeaten"
 msgid "10923"
@@ -63858,7 +63849,7 @@ msgstr "What are you doing\nhere?{end_wait}"
 
 msgctxt "MsgWeyardAjaBilibinAja01"
 msgid "11362"
-msgstr "The woman who lives\nhere is quite eager\nto finish her palace.{page_break}I offered to find her\nanother source of\ntimber.{end_wait}"
+msgstr "Milady wanted timber.\nI offered her a source\nbeyond the barricade.{end_wait}"
 
 msgctxt "MsgWeyardAjaBilibinIsaac02"
 msgid "11363"
@@ -63866,7 +63857,7 @@ msgstr "What did she give\nyou in return?{end_wait}"
 
 msgctxt "MsgWeyardAjaBilibinAja02"
 msgid "11364"
-msgstr "A letter to the\nmerchants who supply\nthis town.{page_break}Her name will open\ndoors mine cannot.{end_wait}"
+msgstr "A letter bearing her seal.\nThe timber merchants\nwill receive me now.{end_wait}"
 
 msgctxt "MsgWeyardAjaBilibinIsaac03"
 msgid "11365"
@@ -63874,7 +63865,7 @@ msgstr "You have no intention\nof helping her, do\nyou?{end_wait}"
 
 msgctxt "MsgWeyardAjaBilibinAja03"
 msgid "11366"
-msgstr "By the time she asks\nabout the timber, I\nwill be far from here.{page_break}She did not even ask\nwhere the wood would\ncome from.{end_wait}"
+msgstr "She asked how soon\nthe wood would arrive.\nNever where it came from.{page_break}By the time she asks\nagain, I will be gone.{end_wait}"
 
 msgctxt "MsgWeyardAjaBilibinThought"
 msgid "11367"
@@ -64226,7 +64217,7 @@ msgstr "Jenna...? What happened\nto your clothes?{end_wait}"
 
 msgctxt "MsgWeyardEarlyAsh2"
 msgid "11454"
-msgstr "Come with me. Just you.\nLeave Garet here.{end_wait}"
+msgstr "Come on, Isaac.\nJust you and me.\nGaret can wait.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshRefusal"
 msgid "11455"
@@ -64234,7 +64225,7 @@ msgstr "Why would you ask me\nto leave him behind?\nYou're not Jenna.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAsh3"
 msgid "11456"
-msgstr "Good. You still know\nthe difference.\nFor now.{end_wait}"
+msgstr "Oh, you noticed.\nNext time, I wonder how\nlong it will take you.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshMind"
 msgid "11457"
@@ -64242,15 +64233,15 @@ msgstr "Will he follow me if\nI call him by name?{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegare1"
 msgid "11458"
-msgstr "Mia. They waited for\nyou, didn't they?{end_wait}"
+msgstr "Your face was easy, Mia.\nYour voice took longer.{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegareMia"
 msgid "11459"
-msgstr "How do you know my name?\nWhy do you look like me?{end_wait}"
+msgstr "That face...\nWhat did you just do?{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegare2"
 msgid "11460"
-msgstr "I wondered what it\nwould be like to have\nsomeone wait for me.{end_wait}"
+msgstr "I could stand beside him.\nWould they notice?{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegareIsaac"
 msgid "11461"
@@ -64258,7 +64249,7 @@ msgstr "Mia, stay with us.{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegare3"
 msgid "11462"
-msgstr "Of course. I wouldn't\nwant to keep them waiting.{end_wait}"
+msgstr "Of course.\nRight here.{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegareMind"
 msgid "11463"
@@ -69461,7 +69452,7 @@ msgstr "A ring lies in the\nhousing. There is\nno room in our bags.{end_wait}"
 
 msgctxt "MsgWeyardAqueductRingClaimed"
 msgid "12746"
-msgstr "Recovered the Regulator\nRing. The keeper\nleft it behind.{end_wait}"
+msgstr "The ring comes free.\nRecovered the Regulator\nRing!{end_wait}"
 
 msgctxt "MsgWeyardAltinAqueductRestored"
 msgid "12747"
@@ -70695,3 +70686,27 @@ msgstr "Clear water runs here.\nThe roots can heal now.{end_wait}"
 msgctxt "MsgHollowRootsHint"
 msgid "13054"
 msgstr "Two stone weights control\nthe water. Freeze the\noutlet once both move.{end_wait}"
+
+msgctxt "MsgSarahVaultInquiry"
+msgid "13055"
+msgstr "Have you seen a girl?\nShort golden hair,\ngreen eyes.{end_wait}"
+
+msgctxt "MsgSarahVaultWitnessReply"
+msgid "13056"
+msgstr "Sorry, miss. Travelers\ncome and go every day.\nI don't know that girl.{end_wait}"
+
+msgctxt "MsgSarahVaultWitnessThanks"
+msgid "13057"
+msgstr "I see. Thank you anyway.{end_wait}"
+
+msgctxt "MsgSarahVaultIsaac"
+msgid "13058"
+msgstr "We're looking for\nsomeone, too.{end_wait}"
+
+msgctxt "MsgSarahVaultParting"
+msgid "13059"
+msgstr "Then I hope you find\nwhoever you seek.\nSafe travels.{end_wait}"
+
+msgctxt "MsgSarahVaultSparOffer"
+msgid "13060"
+msgstr "I have a long road ahead.\nIf you have a moment,\nwill you spar with me?{end_wait}"

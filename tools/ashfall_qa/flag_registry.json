@@ -1549,6 +1549,11 @@
    "name": "FLAG_HOLLOW_ROOTS_REWARD",
    "owner": "GPT Hollow Roots",
    "state": "registered"
+  },
+  "0xcf9": {
+   "name": "FLAG_WEYARD_SARAH_VAULT_MET",
+   "owner": "GPT Sarah introduction",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

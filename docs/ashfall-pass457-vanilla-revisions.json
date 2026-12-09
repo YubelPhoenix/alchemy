@@ -2586,7 +2586,7 @@
     {
       "id": "12746",
       "context": "MsgWeyardAqueductRingClaimed",
-      "revised": "Recovered the Regulator\nRing. The keeper\nleft it behind.{end_wait}",
+      "revised": "The ring comes free.\nRecovered the Regulator\nRing!{end_wait}",
       "reason": "Aqueduct purpose and practical completion reward; downstream callback gated by drainage."
     },
     {
@@ -4120,6 +4120,42 @@
       "context": "MsgHollowRootsHint",
       "text": "Two stone weights control\nthe water. Freeze the\noutlet once both move.{end_wait}",
       "reason": "Hollow Roots playable progression"
+    },
+    {
+      "id": "13055",
+      "context": "MsgSarahVaultInquiry",
+      "text": "Have you seen a girl?\nShort golden hair,\ngreen eyes.{end_wait}",
+      "reason": "Sarah’s first introduction; independent inquiry and optional spar."
+    },
+    {
+      "id": "13056",
+      "context": "MsgSarahVaultWitnessReply",
+      "text": "Sorry, miss. Travelers\ncome and go every day.\nI don't know that girl.{end_wait}",
+      "reason": "Sarah’s first introduction; independent inquiry and optional spar."
+    },
+    {
+      "id": "13057",
+      "context": "MsgSarahVaultWitnessThanks",
+      "text": "I see. Thank you anyway.{end_wait}",
+      "reason": "Sarah’s first introduction; independent inquiry and optional spar."
+    },
+    {
+      "id": "13058",
+      "context": "MsgSarahVaultIsaac",
+      "text": "We're looking for\nsomeone, too.{end_wait}",
+      "reason": "Sarah’s first introduction; independent inquiry and optional spar."
+    },
+    {
+      "id": "13059",
+      "context": "MsgSarahVaultParting",
+      "text": "Then I hope you find\nwhoever you seek.\nSafe travels.{end_wait}",
+      "reason": "Sarah’s first introduction; independent inquiry and optional spar."
+    },
+    {
+      "id": "13060",
+      "context": "MsgSarahVaultSparOffer",
+      "text": "I have a long road ahead.\nIf you have a moment,\nwill you spar with me?{end_wait}",
+      "reason": "Sarah’s first introduction; independent inquiry and optional spar."
     }
   ],
   "item_slot_allocations": [
@@ -4446,6 +4482,76 @@
       "original": "Have the grain ready\\nfor my men. No one\\nis to sell a single sack.{end_wait}",
       "revised": "Have the grain ready\nfor my men. Not one sack\nleaves without my word.{end_wait}",
       "reason": "Tolbi coercion shown through workers and their families; preserve ownership, Kalay creditors, choice and recruitment."
+    },
+    {
+      "id": "11460",
+      "context": "MsgWeyardEarlyKegare2",
+      "original": "I wondered what it\\nwould be like to have\\nsomeone wait for me.{end_wait}",
+      "revised": "I could stand beside him.\nWould they notice?{end_wait}",
+      "reason": "Kegare tests Mia’s place in the party through imitation rather than explaining her loneliness in her first scene."
+    },
+    {
+      "id": "11462",
+      "context": "MsgWeyardEarlyKegare3",
+      "original": "Of course. I wouldn't\\nwant to keep them waiting.{end_wait}",
+      "revised": "Of course.\nRight here.{end_wait}",
+      "reason": "Kegare answers Isaac as if he addressed her; he has just spoken to Mia."
+    },
+    {
+      "id": "11454",
+      "context": "MsgWeyardEarlyAsh2",
+      "original": "Come with me. Just you.\\nLeave Garet here.{end_wait}",
+      "revised": "Come on, Isaac.\nJust you and me.\nGaret can wait.{end_wait}",
+      "reason": "Ash Jenna feigns familiar intimacy to isolate Isaac, without implying knowledge of the real Jenna’s location."
+    },
+    {
+      "id": "11456",
+      "context": "MsgWeyardEarlyAsh3",
+      "original": "Good. You still know\\nthe difference.\\nFor now.{end_wait}",
+      "revised": "Oh, you noticed.\nNext time, I wonder how\nlong it will take you.{end_wait}",
+      "reason": "Ash Jenna treats his recognition as a game; keep existing refusal and exit."
+    },
+    {
+      "id": "11362",
+      "context": "MsgWeyardAjaBilibinAja01",
+      "original": "The woman who lives\\nhere is quite eager\\nto finish her palace.{page_break}I offered to find her\\nanother source of\\ntimber.{end_wait}",
+      "revised": "Milady wanted timber.\nI offered her a source\nbeyond the barricade.{end_wait}",
+      "reason": "Aja uses the palace’s timber demand to gain commercial access; do not imply she has supplied timber."
+    },
+    {
+      "id": "11364",
+      "context": "MsgWeyardAjaBilibinAja02",
+      "original": "A letter to the\\nmerchants who supply\\nthis town.{page_break}Her name will open\\ndoors mine cannot.{end_wait}",
+      "revised": "A letter bearing her seal.\nThe timber merchants\nwill receive me now.{end_wait}",
+      "reason": "Aja values concrete authority and access, not an abstract moral."
+    },
+    {
+      "id": "11366",
+      "context": "MsgWeyardAjaBilibinAja03",
+      "original": "By the time she asks\\nabout the timber, I\\nwill be far from here.{page_break}She did not even ask\\nwhere the wood would\\ncome from.{end_wait}",
+      "revised": "She asked how soon\nthe wood would arrive.\nNever where it came from.{page_break}By the time she asks\nagain, I will be gone.{end_wait}",
+      "reason": "Aja coldly exposes the lady’s priorities; retain letter and no completed delivery."
+    },
+    {
+      "id": "10922",
+      "context": "MsgDarkSarahVaultGreet",
+      "original": "My name is Sarah.\\nI'm a knight from the\\nWestern Continent.{page_break}I'm looking for a girl.\\nShort golden hair.\\nGreen eyes.{page_break}She's family. I'd rather\\nnot give her name\\nto strangers.{page_break}I have a long road ahead.\\nI need to stay sharp.{page_break}You carry a sword.\\nShow me your guard.{end_wait}",
+      "revised": "Forgive me. My name is\nSarah, a knight from the\nWestern Continent.{page_break}I seek a girl.\nShort golden hair,\ngreen eyes.{page_break}She is family. I'd rather\nnot give her name\nto strangers.{end_wait}",
+      "reason": "First encounter staging and separation of the optional duel."
+    },
+    {
+      "id": "11458",
+      "context": "MsgWeyardEarlyKegare1",
+      "original": "Mia. They waited for\\nyou, didn't they?{end_wait}",
+      "revised": "Your face was easy, Mia.\nYour voice took longer.{end_wait}",
+      "reason": "Stage acquisition of Mia’s likeness on screen while concealing Kegare’s true form."
+    },
+    {
+      "id": "11459",
+      "context": "MsgWeyardEarlyKegareMia",
+      "original": "How do you know my name?\\nWhy do you look like me?{end_wait}",
+      "revised": "That face...\nWhat did you just do?{end_wait}",
+      "reason": "Stage acquisition of Mia’s likeness on screen while concealing Kegare’s true form."
     }
   ],
   "restored_vanilla": [
@@ -4599,6 +4705,83 @@
       "previous": "Isaac received a\\nPsy Crystal!{end_wait}",
       "revised": "{actor_name:1} received\\na Psy Crystal!{end_wait}",
       "reason": "Separate discovery from reward receipt; use native party leader name and avoid unnecessary record reference."
+    },
+    {
+      "id": "11460",
+      "context": "MsgWeyardEarlyKegare2",
+      "previous": "I wondered what it\\nwould be like to have\\nsomeone wait for me.{end_wait}",
+      "revised": "I could stand beside him.\\nWould they notice?{end_wait}",
+      "reason": "Kegare tests Mia’s place in the party through imitation rather than explaining her loneliness in her first scene."
+    },
+    {
+      "id": "11462",
+      "context": "MsgWeyardEarlyKegare3",
+      "previous": "Of course. I wouldn't\\nwant to keep them waiting.{end_wait}",
+      "revised": "Of course.\\nRight here.{end_wait}",
+      "reason": "Kegare answers Isaac as if he addressed her; he has just spoken to Mia."
+    },
+    {
+      "id": "11454",
+      "context": "MsgWeyardEarlyAsh2",
+      "previous": "Come with me. Just you.\\nLeave Garet here.{end_wait}",
+      "revised": "Come on, Isaac.\\nJust you and me.\\nGaret can wait.{end_wait}",
+      "reason": "Ash Jenna feigns familiar intimacy to isolate Isaac, without implying knowledge of the real Jenna’s location."
+    },
+    {
+      "id": "11456",
+      "context": "MsgWeyardEarlyAsh3",
+      "previous": "Good. You still know\\nthe difference.\\nFor now.{end_wait}",
+      "revised": "Oh, you noticed.\\nNext time, I wonder how\\nlong it will take you.{end_wait}",
+      "reason": "Ash Jenna treats his recognition as a game; keep existing refusal and exit."
+    },
+    {
+      "id": "11362",
+      "context": "MsgWeyardAjaBilibinAja01",
+      "previous": "The woman who lives\\nhere is quite eager\\nto finish her palace.{page_break}I offered to find her\\nanother source of\\ntimber.{end_wait}",
+      "revised": "Milady wanted timber.\\nI offered her a source\\nbeyond the barricade.{end_wait}",
+      "reason": "Aja uses the palace’s timber demand to gain commercial access; do not imply she has supplied timber."
+    },
+    {
+      "id": "11364",
+      "context": "MsgWeyardAjaBilibinAja02",
+      "previous": "A letter to the\\nmerchants who supply\\nthis town.{page_break}Her name will open\\ndoors mine cannot.{end_wait}",
+      "revised": "A letter bearing her seal.\\nThe timber merchants\\nwill receive me now.{end_wait}",
+      "reason": "Aja values concrete authority and access, not an abstract moral."
+    },
+    {
+      "id": "11366",
+      "context": "MsgWeyardAjaBilibinAja03",
+      "previous": "By the time she asks\\nabout the timber, I\\nwill be far from here.{page_break}She did not even ask\\nwhere the wood would\\ncome from.{end_wait}",
+      "revised": "She asked how soon\\nthe wood would arrive.\\nNever where it came from.{page_break}By the time she asks\\nagain, I will be gone.{end_wait}",
+      "reason": "Aja coldly exposes the lady’s priorities; retain letter and no completed delivery."
+    },
+    {
+      "id": "12746",
+      "context": "MsgWeyardAqueductRingClaimed",
+      "previous": "Recovered the Regulator\\nRing. The keeper\\nleft it behind.{end_wait}",
+      "revised": "The ring comes free.\\nRecovered the Regulator\\nRing!{end_wait}",
+      "reason": "Distinguish mechanical reward from historical record; preserve runtime tokens."
+    },
+    {
+      "id": "10922",
+      "context": "MsgDarkSarahVaultGreet",
+      "previous": "My name is Sarah.\\nI'm a knight from the\\nWestern Continent.{page_break}I'm looking for a girl.\\nShort golden hair.\\nGreen eyes.{page_break}She's family. I'd rather\\nnot give her name\\nto strangers.{page_break}I have a long road ahead.\\nI need to stay sharp.{page_break}You carry a sword.\\nShow me your guard.{end_wait}",
+      "revised": "Forgive me. My name is\\nSarah, a knight from the\\nWestern Continent.{page_break}I seek a girl.\\nShort golden hair,\\ngreen eyes.{page_break}She is family. I'd rather\\nnot give her name\\nto strangers.{end_wait}",
+      "reason": "Sarah introduces herself after the player witnesses an actual inquiry; the spar is a separate choice."
+    },
+    {
+      "id": "11458",
+      "context": "MsgWeyardEarlyKegare1",
+      "previous": "Mia. They waited for\\nyou, didn't they?{end_wait}",
+      "revised": "Your face was easy, Mia.\\nYour voice took longer.{end_wait}",
+      "reason": "Stage acquisition of Mia’s likeness on screen while concealing Kegare’s true form."
+    },
+    {
+      "id": "11459",
+      "context": "MsgWeyardEarlyKegareMia",
+      "previous": "How do you know my name?\\nWhy do you look like me?{end_wait}",
+      "revised": "That face...\\nWhat did you just do?{end_wait}",
+      "reason": "Stage acquisition of Mia’s likeness on screen while concealing Kegare’s true form."
     }
   ]
 }

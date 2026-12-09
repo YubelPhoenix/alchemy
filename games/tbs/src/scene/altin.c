@@ -322,12 +322,17 @@ static s32 Altin_ShouldMeetEarlyPair(void) {
 static void Altin_MeetEarlyPair(void) {
   if (!Altin_ShouldMeetEarlyPair()) return;
   Event_Start();
+  Actor_SetPosition(ACTOR_WEYARD_HEART_ALTIN, PIXELS(376), PIXELS(184));
+  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_ALTIN, PIXELS(360), PIXELS(184));
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ALTIN, SPRITE_COLOR_BLACK);
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_ALTIN, SPRITE_COLOR_BLACK);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_ALTIN, 0);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
   Event_WaitFrames(12);
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ALTIN, 456, 184);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_ALTIN, 440, 184);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_ALTIN, 0);
   Actor_FaceActor(ACTOR_WEYARD_HEART_ALTIN, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_ALTIN, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardEarlyHeart1);
@@ -354,7 +359,9 @@ static void Altin_MeetEarlyPair(void) {
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
-  // Preserve the original encounter and extend the commander's inquiry.
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ALTIN, 472, 184);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_ALTIN, 456, 184);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_ALTIN, 0);
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_SetMessageId(MsgWeyardCampaignHeartThreat);
   Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_ALTIN, 0, 20);
@@ -382,11 +389,14 @@ static void Altin_MeetEarlyPair(void) {
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_ALTIN, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
+  // The commander leads the retreat into town; Heart reluctantly follows.
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_ALTIN, 360, 184);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_ALTIN, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_ALTIN, PIXELS(-64), PIXELS(-64));
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ALTIN, 360, 184);
   GameFlag_Set(FLAG_WEYARD_PAIR_EARLY);
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_ALTIN, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_WEYARD_HEART_ALTIN, PIXELS(-64), PIXELS(-64));
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_ALTIN, SPRITE_COLOR_HIDDEN);
-  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_ALTIN, PIXELS(-64), PIXELS(-64));
   Event_End();
 }
 
