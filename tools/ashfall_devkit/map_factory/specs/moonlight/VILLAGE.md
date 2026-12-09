@@ -8,22 +8,34 @@ not an approved coordinate. This is not a copy of Garoh's map or storyline.
 
 ## Source implementation
 `moonlight_village.py --out games/tbs/src/map/fab_moonlightvillage` generates
-native map tables and map-local art (TLA maps 054/055, TBS map 031). The new
+native map tables and map-local art (TLA maps 054/055, TBS maps 031/093). The new
 native folder is intentionally absent from the resource directory, gMaps,
 scene tables and objects list. Candidate palette is already dark. BG2 holds
 only the pond reflection. Full image and trunk/canopy colors of selected trees
-are drawn from existing native resources; the six cloaked sprites in the
+are drawn from existing native resources; the eight cloaked sprites in the
 preview are the imported sprite 498 placed at planned local cells, not actors
 running in an emulator. `village.json` records reserved local approaches and
 actor positions; they are not yet cue/exit IDs.
 
+## Terraced exterior revision
+36 x 32 metatiles, five buildings (including a rock-cut meeting house), eight
+provisional actors. The upper residential and meeting district is 48 pixels
+higher than the pond basin. Kalay cliff and stairs art is sourced from the
+Map Factory harbor library; ground coordinates and visual offsets use the
+same 8-pixel height units and slope-Y shape convention as Townforge.
+Two independent stairways connect the levels. Each tread has a sequence of
+6-to-4, 4-to-2 and 2-to-0 height slopes. Cliff edges are impassable elsewhere.
+The approach paths, tree groups and full native boulders are repositioned.
+The reflection remains the only content on BG2.
+
 ## Checks
-- 32 x 28 metatiles; five building approaches, six villager positions.
-- 487 tiles / 1024, 9 palette rows / 14, 111 animation-frame tiles / 512.
-- All native map tables and four graphics sheets encode: 15,877 bytes total.
-- Native terrain movement model agrees with the 482 reachable cells in the
-  design BFS when the six actor stands are occupied. Pond is impassable.
-- Seven prior pond tests and four village tests pass. No linked ROM evidence.
+- 612 tiles / 1024, 10 palette rows / 14, 111 animation-frame tiles / 512.
+- 421 reachable cells with all eight provisional NPC stands occupied.
+- Native terrain model checks each stair tread in both directions, all five
+  building approaches, four pond viewpoints, all actor approaches, and the
+  absence of crossing anywhere on the retaining edge outside the treads.
+- 11 targeted tests passed (pond and village). All native map tables and four
+  graphics sheets encode with ags-graphics. No linked ROM evidence.
 
 ## Design direction (not implemented dialogue)
 An isolated community whose inhabitants maintain a vigil by the pond. Their
@@ -37,6 +49,7 @@ inn and three homes need individual furnished interiors and reciprocal entrances
 Do not set a reward, quest flags, new scene ID or place the settlement on the
 world map until its world and narrative brief is approved. Dedicated native
 music, dusk approach, lighting accents, dynamic NPC routes and the DMA task
-lifecycle still require implementation and native mGBA testing. More visual
-refinement is required: paths, natural boundary, non-repeating architecture and
-remaining donor cliff fragments around the houses are not release quality.
+lifecycle still require implementation and native mGBA testing. More visual refinement is required: the long straight retaining wall, outer
+boundary, repeated trees and uniform monochrome appearance are not release
+quality. A future pass should break the cliff into irregular elevations and
+add a natural waterfall/stream approach while preserving its collision.

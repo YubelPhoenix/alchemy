@@ -26,11 +26,19 @@ class Village(unittest.TestCase):
     def test_native_movement(self):
         # Use the actual encoded-source grid, not the design BFS.
         _,cells,_=viewer.grid((self.out/'map.txt').read_text())
-        m=core.Map.__new__(core.Map);m.cells=cells;m.d=dict(cells=cells,shapes=[(0,0,0,0)],
+        m=core.Map.__new__(core.Map);m.cells=cells;m.d=dict(cells=cells,shapes=viewer.table((self.out/'shapes.tsv').read_text(),['u8']*4),
             header=[0,0,2*v.W,2*v.H,2,3,1,1,1,1,0,0],layers=[[0,0,16,16,0,0,255,255],[2*v.W,0,16,16,0,0,255,255],[0,2*v.H,16,16,0,0,255,255]])
         m.terrain=terrain;m.lookup=mapfab.project().terrain_tables();m.gx0=m.gz0=0;m.gx1=v.W;m.gz1=v.H
         seen,_=sim.reach(m,[v.ENTRY],dynamic_blocked=v.NPCS)
+        self.assertTrue(v.VIEWPOINTS <= seen)
+        self.assertTrue(all((x,v.EDGE-3) in seen and (x,v.EDGE+1) in seen for sx in v.STAIRS for x in (sx+1,sx+2)))
+        self.assertTrue(all(not sim.edge(m,x,v.EDGE+1,'N') for x in range(1,v.W-1) if x not in {x for sx in v.STAIRS for x in (sx+1,sx+2)}))
         self.assertEqual(len(seen),self.d['reachable_cells'])
+        for sx in v.STAIRS:
+            for x in (sx+1,sx+2):
+                for y in range(v.EDGE-3,v.EDGE+1):
+                    self.assertTrue(sim.edge(m,x,y,'S'),(x,y,'S'))
+                    self.assertTrue(sim.edge(m,x,y+1,'N'),(x,y+1,'N'))
         self.assertTrue(set(v.DOORS.values())<seen)
         px,py,pw,ph=v.POND;self.assertFalse(seen&{(x,y) for y in range(py,py+ph) for x in range(px,px+pw)})
         for x,y in v.NPCS:self.assertTrue(any((x+dx,y+dy) in seen for dx,dy in [(1,0),(-1,0),(0,1),(0,-1)]))
