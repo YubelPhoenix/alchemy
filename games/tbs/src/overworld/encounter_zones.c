@@ -221,28 +221,28 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 40,
         .level = 9,
-        .enemies = {56, 142, 104, 163, 75, 72, 53, 141},
+        .enemies = {412, 142, 104, 163, 75, 72, 53, 141},
         .weights = {6, 4, 2, 1, 4, 4, 2, 6},
     },
     // MercuryLighthouseLower and MercuryLighthouseMiddle
     {
         .rate = 40,
         .level = 9,
-        .enemies = {124, 180, 129, 50, 65, 135, 78, 134},
+        .enemies = {124, 180, 129, 50, 412, 135, 78, 134},
         .weights = {2, 1, 2, 2, 4, 4, 6, 8},
     },
     // MercuryLighthouseMiddle and MercuryLighthouseUpper
     {
         .rate = 40,
         .level = 10,
-        .enemies = {72, 185, 75, 104, 88, 123, 142, 122},
+        .enemies = {72, 185, 75, 413, 88, 123, 142, 122},
         .weights = {1, 1, 2, 2, 3, 4, 8, 8},
     },
     // MercuryLighthouseUpper and MercuryLighthouseExterior
     {
         .rate = 40,
         .level = 11,
-        .enemies = {135, 124, 94, 222, 93, 104, 150, 154},
+        .enemies = {135, 124, 94, 222, 93, 413, 150, 154},
         .weights = {1, 2, 2, 1, 2, 4, 8, 8},
     },
     // MercuryLighthouseExterior (entrances 3, 4)
@@ -626,7 +626,7 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 40,
         .level = 25,
-        .enemies = {340, 277, 329, 259, 270},
+        .enemies = {340, 277, 414, 259, 270},
         .weights = {4, 4, 4, 4, 4},
     },
     // BabiLighthouseEntry, BabiLighthouseLuff, BabiLighthouseStoneDoor, TunnelRuinsLadyStatues (entrances 1 to 3)
@@ -654,28 +654,28 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 34,
         .level = 27,
-        .enemies = {339, 331, 317, 330, 337, 340, 321, 338},
+        .enemies = {339, 331, 317, 330, 337, 340, 414, 338},
         .weights = {4, 4, 3, 3, 3, 3, 2, 2},
     },
     // VenusLighthouseFirstFloor (entrances 19, 20), VenusLighthouseSecondFloor
     {
         .rate = 32,
         .level = 28,
-        .enemies = {334, 333, 339, 331, 342, 343, 337, 323},
+        .enemies = {334, 333, 339, 331, 342, 343, 337, 414},
         .weights = {3, 3, 4, 4, 3, 3, 2, 2},
     },
     // VenusLighthouseThirdFloor
     {
         .rate = 30,
         .level = 29,
-        .enemies = {320, 339, 323, 319, 343, 334, 342, 337},
+        .enemies = {320, 339, 323, 319, 343, 334, 415, 337},
         .weights = {2, 2, 3, 3, 4, 4, 3, 3},
     },
     // VenusLighthouseFourthFloor
     {
         .rate = 30,
         .level = 30,
-        .enemies = {344, 338, 339, 342, 340, 343, 337, 341},
+        .enemies = {344, 338, 339, 342, 415, 343, 337, 341},
         .weights = {2, 2, 2, 3, 3, 3, 4, 4},
     },
     // Event battles: Suhalla Desert, Venus Lighthouse Aerie, World Map

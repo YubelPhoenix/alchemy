@@ -1725,6 +1725,30 @@ const struct Formation gFormations[] = {
         .minimumCounts = {2, 1},
         .maximumCounts = {2, 1},
     },
+    // 412: Mercury: Cuttle and two Oozes; fixed low-floor group
+    {
+        .memberIds = {54, 12},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
+    // 413: Mercury: Siren, Spirit, Lizard Man; mixed upper-floor group
+    {
+        .memberIds = {60, 108, 119},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
+    },
+    // 414: Venus: Skull Warrior, Ice Gargoyle, Willowisp; mixed ward group
+    {
+        .memberIds = {26, 89, 29},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
+    },
+    // 415: Venus: Grand Golem, Recluse, Boulder Beast; upper-floor group
+    {
+        .memberIds = {95, 44, 100},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
+    },
 };
 
 /// The 20 enemies whose defeated flags a monster battle clears before it

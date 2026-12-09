@@ -31437,7 +31437,7 @@ msgstr "Some call a weapon\na coward's choice.{page_break}I disagree. A fighter\
 
 msgctxt "MsgXianMartialArtistsCantUseHeavy"
 msgid "06169"
-msgstr "Heavy armor slows\na martial artist down.{page_break}A warrior may need it\nto survive a blow that\nI would have to dodge.{end_wait}"
+msgstr "Heavy armor slows\na martial artist down.{page_break}Try our gauntlets.\nYou can guard your hands\nwithout a heavy shield.{end_wait}"
 
 msgctxt "MsgXianInteriorsInWarriorBattlesYouFightWith"
 msgid "06170"

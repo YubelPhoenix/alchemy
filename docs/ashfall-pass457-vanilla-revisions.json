@@ -2259,6 +2259,13 @@
       "original": "Uhnnn... If only I could\\nstand again...{page_break}The lighthouse is open\\nat last, but{pause_20_skippable}{pause_20_skippable} at what\\ncost?{end_wait}",
       "revised": "I can't even stand.\nWe spent years trying\nto open that door.{page_break}Now it's open.\nHow many of us will\nlive to study it?{end_wait}",
       "reason": "Wounded Venus scholar preserves the opened entrance and consequences of the attack without claiming an unobserved death."
+    },
+    {
+      "id": "06169",
+      "context": "MsgXianMartialArtistsCantUseHeavy",
+      "original": "Martial artists can't use\\nheavy armor. If they do,\\nthey can't move quickly.{page_break}...But not warriors.\\nUsing much armor is good\\nfor them.{end_wait}",
+      "revised": "Heavy armor slows\na martial artist down.{page_break}Try our gauntlets.\nYou can guard your hands\nwithout a heavy shield.{end_wait}",
+      "reason": "Xian armor merchant retains the heavy-armor distinction and points to newly stocked ordinary gauntlets, a defensive option for all party members."
     }
   ],
   "additions": [
@@ -3813,7 +3820,7 @@
       "text": "The oil is with the\nboatmen now. They'll\nkeep watch after dark.{end_wait}",
       "reason": "Kegare witnessed correction after confirmed victory; Sarah private relief return cargo, independent of spar outcomes."
     },
-  {
+    {
       "id": "13100",
       "context": "MsgWeyardSanctumInscription",
       "text": "Still the water first.\nRaise the seed second.\nShift the stone third.{page_break}Then let sight reach\nbeyond the fourth circle.{end_wait}",
@@ -3897,7 +3904,7 @@
       "text": "They brought us water.\nPerhaps we can stay\na while.{end_wait}",
       "reason": "Veilrest resident responds to existing aid flags."
     },
-  {
+    {
       "id": "12985",
       "context": "MsgWeyardRiftHeartDebt",
       "reason": "Heart refers to her earlier defeat only when its aftermath flag was earned.",
