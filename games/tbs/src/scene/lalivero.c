@@ -1096,6 +1096,17 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(30);
   Event_ShowMessage(ACTOR_IVAN, 0);
   Event_WaitFrames(10);
+  // Only Isaac knows the exact words from the optional Ash Jenna encounter.
+  if (GameFlag_Get(FLAG_DARK_ASH_JENNA_LALIVERO)) {
+    Event_SetMessageId(MsgWeyardFarewellAshQuestion);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardFarewellGaretAnswer);
+    Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+    Event_SetMessageId(MsgWeyardFarewellIsaacTrust);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardFarewellGaretPromise);
+    Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  }
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Event_WaitFrames(40);
   Import_ActorSetAnimation(ACTOR_GARET, ANIM_NOD);

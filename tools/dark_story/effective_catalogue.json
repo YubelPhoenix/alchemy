@@ -224,6 +224,16 @@
       "context": "message",
       "tsv": "We must look a\\nlot like a coastal\\ntown, huh?{end_now}",
       "effective": "We used to have streets.\\nNow we look like a coastal\\ntown, don't we?{end_now}"
+    },
+    "05813": {
+      "context": "message",
+      "tsv": "I agree. Something did\\nchange when the gems fell.{end_wait}",
+      "effective": "I agree. Something changed\\nwhen the gems fell.\\nI wish I knew what.{end_wait}"
+    },
+    "09845": {
+      "context": "MsgVenusLighthouseUhnnnIfOnlyICouldMove",
+      "tsv": "Uhnnn... If only I could\\nstand again...{page_break}The lighthouse is open\\nat last, but{pause_20_skippable}{pause_20_skippable} at what\\ncost?{end_wait}",
+      "effective": "I can't even stand.\\nWe spent years trying\\nto open that door.{page_break}Now it's open.\\nHow many of us will\\nlive to study it?{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

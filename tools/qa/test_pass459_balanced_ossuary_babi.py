@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'tools/ashfall_devkit/map_factory'),str(ROOT/'tools/qa/collision'),str(ROOT/'tools')]
 import mapfab,core,sim
 from dark_story_rewrite import validate,decode_msgstr
-BASE='30e2254ddc'
+BASE='9f6df2fd44'  # reconstructed pre-Ossuary tree; map blob matches 59d98bb2d4
 def old(p):return subprocess.check_output(['git','show',BASE+':'+p],cwd=ROOT,text=True)
 def read(p):return (ROOT/p).read_text()
 def test_ossuary_encounter_preserves_gameplay_and_new_art_is_reserved():

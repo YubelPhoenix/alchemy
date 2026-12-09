@@ -58196,24 +58196,15 @@ msgstr ""
 
 msgctxt "message"
 msgid "10413"
-msgstr ""
-"{actor_name:1}, we're really\n"
-"going to sea. I never\n"
-"thought we'd get here.{end_wait}"
+msgstr "All that way, {actor_name:1}.\nWe still haven't found\nJenna or Kraden.{end_wait}"
 
 msgctxt "message"
 msgid "10414"
-msgstr ""
-"The ship's ready.\n"
-"We should leave\n"
-"while we can.{end_wait}"
+msgstr "We have a ship now.\nWe can look beyond\nthis shore.{end_wait}"
 
 msgctxt "message"
 msgid "10415"
-msgstr ""
-"It's a long way out.\n"
-"We'll stay together.\n"
-"Let's go.{end_wait}"
+msgstr "We still owe Babi\nour word. We must\nlook for Lemuria too.{end_wait}"
 
 msgctxt "MsgLaliveroThoughtShipWeSawAt"
 msgid "10416"
@@ -64329,7 +64320,6 @@ msgctxt "MsgWeyardKalayWitnessPromise"
 msgid "11480"
 msgstr "I will keep that to\nmyself. The others should\nknow about her, too.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahTolbiApology"
 msgid "11481"
 msgstr "I frightened the girl.\nI went back to apologize\nto her and her mother.{page_break}I had no right to ask\nher to answer for what\nI've lost.{end_wait}"
@@ -64345,7 +64335,6 @@ msgstr "Then even if I find\na face I know, I'll\nhave to be certain.{page_break
 msgctxt "MsgWeyardKalayWitnessAfterThought"
 msgid "11484"
 msgstr "I'll warn the others.\nShe knew their names.\nHow could I have known?{end_wait}"
-
 
 msgctxt "MsgWeyardPairKalayHeart"
 msgid "11485"
@@ -64399,46 +64388,37 @@ msgctxt "MsgWeyardAshGateDelay"
 msgid "11497"
 msgstr "I don't need to win,\nIsaac. I only need\nyou to be too late.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinKegareSupplies"
 msgid "11498"
 msgstr "My friends are hurt.\nDo you have medicine\nleft from the flood?{end_wait}"
-
 
 msgctxt "MsgWeyardAltinMinerGives"
 msgid "11499"
 msgstr "Take it, miss. It is\nall I have to spare.\nI owe you my life.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinMiaStop"
 msgid "11500"
 msgstr "Wait! I'm right here.\nWe don't need it.\nPlease, keep it.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinKegareLeave"
 msgid "11501"
 msgstr "How kind of you.\nI'll remember that.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinMinerLoss"
 msgid "11502"
 msgstr "She took the last of\nour spare medicine.{page_break}I thought I was\nhelping you. How am I\nto trust anyone now?{end_wait}"
-
 
 msgctxt "MsgWeyardAltinMinerRepeat"
 msgid "11503"
 msgstr "I'm sorry. I can't\nspare anything else.\nNot after what happened.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinMinerThought"
 msgid "11504"
 msgstr "What if someone really\nneeds help next time?\nHow will I know?{end_wait}"
 
-
 msgctxt "MsgWeyardKalayMiaMedicine"
 msgid "11505"
 msgstr "In Altin, someone lost\nmedicine because he\nthought she was me.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahKalayNotice"
 msgid "11506"
@@ -64456,341 +64436,273 @@ msgctxt "MsgWeyardKalayMerchantNoticeRepeat"
 msgid "11509"
 msgstr "That knight asked me\nto keep a list of\nmissing travelers.{page_break}If anyone comes\nlooking for them,\nI'll have a name.{end_wait}"
 
-
 msgctxt "MsgWeyardKalayMerchantNoticeThought"
 msgid "11510"
 msgstr "The palace aqueduct\nbrings us water.{page_break}Without it, this\nplace would be a\ndusty crossroads.{page_break}I wonder how many of\nthose travelers have\nlost their homes.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahTolbiNotice"
 msgid "11511"
 msgstr "I left word in Kalay.\nFamilies can leave names\nat the item shop.{page_break}I hope it helps them,\neven if I never find\nwho I'm looking for.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyAsk"
 msgid "11512"
 msgstr "Excuse me. Where does\nthe town's water\ncome from?{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyGuard"
 msgid "11513"
 msgstr "The palace aqueduct.\nIt has supplied Kalay\nfor years.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyOrder"
 msgid "11514"
 msgstr "Heart, have him mark\nits course on the map.\nThen follow it.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyHeart"
 msgid "11515"
 msgstr "Isaac. Where are you\ngoing after this?{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyIsaac"
 msgid "11516"
 msgstr "Why do you need\nto know that?{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyTake"
 msgid "11517"
 msgstr "Never mind her. Here.\nShow me the part of\nthe aqueduct you know.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyMark"
 msgid "11518"
 msgstr "This line here. That's\nas far as I can help\nyou, I'm afraid.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyReprimand"
 msgid "11519"
 msgstr "I gave you an order,\nHeart. Leave the boy\nalone.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyGuardAfter"
 msgid "11520"
 msgstr "That woman wanted a\nmap of our aqueduct.\nStrange thing to ask.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyGuardMind"
 msgid "11521"
 msgstr "We have enough to worry\nabout with Hammet gone.{page_break}Why did that girl care\nso much about the boy?{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyDesertHeart"
 msgid "11522"
 msgstr "She told me to follow\na line on a map.\nI must not fail again.{end_wait}"
-
 
 msgctxt "MsgWeyardRiftHeartEarly"
 msgid "11523"
 msgstr "I've seen her before.\nWhy is she here?{end_wait}"
 
-
 msgctxt "MsgWeyardRiftHeartEarlyIsaac"
 msgid "11524"
 msgstr "I told you my name\nwhen we met. I'm Isaac.\nNot Matthew.{end_wait}"
-
 
 msgctxt "MsgWeyardTunnelRequest"
 msgid "11525"
 msgstr "Does the water run\nbeneath this hill?\nMay we see the tunnel?{end_wait}"
 
-
 msgctxt "MsgWeyardTunnelRefusal"
 msgid "11526"
 msgstr "No. Lady Layana has\nordered me to keep\nit closed.{end_wait}"
-
 
 msgctxt "MsgWeyardTunnelTest"
 msgid "11527"
 msgstr "Heart. Is it still\nthere? The place you\nsensed on the road.{end_wait}"
 
-
 msgctxt "MsgWeyardTunnelResult"
 msgid "11528"
 msgstr "Faintly. It was much\nstronger a moment ago.{end_wait}"
-
 
 msgctxt "MsgWeyardTunnelHeartChoice"
 msgid "11529"
 msgstr "...Isaac.\nI have something to\nsettle with you.{end_wait}"
 
-
 msgctxt "MsgWeyardTunnelOrder"
 msgid "11530"
 msgstr "Not now. Stay here.\nI need you to tell me\nwhere it moves.{end_wait}"
-
 
 msgctxt "MsgWeyardTunnelGuardAlarm"
 msgid "11531"
 msgstr "What happened to her?!{end_wait}"
 
-
 msgctxt "MsgWeyardTunnelAlternative"
 msgid "11532"
 msgstr "Never mind. Can you\nshow me where the\nwater enters the hill?{end_wait}"
-
 
 msgctxt "MsgWeyardTunnelGuardMark"
 msgid "11533"
 msgstr "On your map? Here.\nBut neither of you\nis going inside.{end_wait}"
 
-
 msgctxt "MsgWeyardTunnelDeparture"
 msgid "11534"
 msgstr "She knows better than\nto leave me waiting.\nExcuse me, Isaac.{end_wait}"
-
 
 msgctxt "MsgWeyardTunnelGuardThought"
 msgid "11535"
 msgstr "Lady Layana trusts me\nto guard this passage.{page_break}That woman vanished.\nWhat if she comes back\nwhen I am alone?{end_wait}"
 
-
 msgctxt "MsgWeyardTunnelGuardAfter"
 msgid "11536"
 msgstr "I haven't seen those\ntwo again. I hope\nit stays that way.{end_wait}"
-
 
 msgctxt "MsgWeyardTunnelDesertHeart"
 msgid "11537"
 msgstr "She ordered me to stay.\nBut I came to kill you.\nShe must not find out.{end_wait}"
 
-
 msgctxt "MsgWeyardGateHerbAsk"
 msgid "11538"
 msgstr "Could you spare one\nHerb? We need medicine\nuntil help arrives.{end_now}"
-
 
 msgctxt "MsgWeyardGateHerbThanks"
 msgid "11539"
 msgstr "Thank you. I will\nsave it for the man\nwho needs it most.{end_wait}"
 
-
 msgctxt "MsgWeyardGateHerbDecline"
 msgid "11540"
 msgstr "I understand. The road\nahead is dangerous.\nKeep it for yourselves.{end_wait}"
-
 
 msgctxt "MsgWeyardGateHerbAbsent"
 msgid "11541"
 msgstr "If you find any Herbs,\nwe could use one here.{end_wait}"
 
-
 msgctxt "MsgWeyardGateHerbRepeat"
 msgid "11542"
 msgstr "We have the Herb you\nleft us. It will help\nuntil relief arrives.{end_wait}"
-
 
 msgctxt "MsgWeyardGateHerbThought"
 msgid "11543"
 msgstr "They could have kept\nit for the road.\nThey chose to help us.{end_wait}"
 
-
 msgctxt "MsgWeyardAshReliefIsaac"
 msgid "11544"
 msgstr "I left an Herb with\nthe wounded guards.\nThey needed help.{end_wait}"
-
 
 msgctxt "MsgWeyardAshReliefJenna"
 msgid "11545"
 msgstr "One Herb. Is that\nsupposed to make all\nof this right?{end_wait}"
 
-
 msgctxt "MsgWeyardAshReliefAnswer"
 msgid "11546"
 msgstr "No. But it was\nsomething I could\ndo for them.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareMedicineMia"
 msgid "11547"
 msgstr "That man in Altin\ntrusted me. You took\nwhat little he had.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareMedicineAnswer"
 msgid "11548"
 msgstr "He never even asked\nwho was hurt. He would\nhave given you anything.{end_wait}"
-
 
 msgctxt "MsgWeyardMysteryHeartEarly"
 msgid "11549"
 msgstr "Heart saw someone else\nwhen we met. You saw\nhow she looked at you.{end_wait}"
 
-
 msgctxt "MsgWeyardMysteryIsaacEarly"
 msgid "11550"
 msgstr "Then who did she\nthink I was?{end_wait}"
-
 
 msgctxt "MsgWeyardMysteryHeartExplain"
 msgid "11551"
 msgstr "Matthew. He will be\na nuisance to my\ncommanders.{page_break}Heart cared about her\nbeauty more than anything\nelse.{page_break}Matthew ruined her face.\nShe can't bear to look\nat her own reflection.{page_break}She saw him in you.\nI knew she would.{end_wait}"
 
-
 msgctxt "MsgWeyardMysterySurveyIsaac"
 msgid "11552"
 msgstr "What were you looking\nfor near Kalay?{end_wait}"
-
 
 msgctxt "MsgWeyardMysterySurveyAnswer"
 msgid "11553"
 msgstr "The weakness she sensed.\nIt was fading when\nwe arrived.{page_break}I need something more\nreliable. Perhaps you\ncan help me find it.{end_wait}"
 
-
 msgctxt "MsgWeyardDisturbanceGuard"
 msgid "11554"
 msgstr "The ground!\nWhat have you done?{end_wait}"
-
 
 msgctxt "MsgWeyardDisturbanceHeart"
 msgid "11555"
 msgstr "...It disappeared.\nI can't feel it now.{end_wait}"
 
-
 msgctxt "MsgWeyardDisturbanceMystery"
 msgid "11556"
 msgstr "You forced the trace.\nNow we cannot follow it.\nDo not act without orders.{end_wait}"
-
 
 msgctxt "MsgWeyardDisturbanceGuardAfter"
 msgid "11557"
 msgstr "I thought the hill\nwas coming down.{page_break}Now every little sound\nmakes me look up.{end_wait}"
 
-
 msgctxt "MsgWeyardDisturbanceGuardMind"
 msgid "11558"
 msgstr "I keep listening for\nthat sound. What if\nit happens again?{end_wait}"
-
 
 msgctxt "MsgWeyardDisturbanceIsaac"
 msgid "11559"
 msgstr "That guard in Kalay\ncould have been hurt.{end_wait}"
 
-
 msgctxt "MsgWeyardDisturbanceHeartAnswer"
 msgid "11560"
 msgstr "I lost the trail.\nShe warned me not to\nfail her again.{page_break}And for what?\nYou walked away.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahLaliveroAsk"
 msgid "11561"
 msgstr "Sarah! When the boats\nstop searching, what\nshould we do with the oil?{end_wait}"
 
-
 msgctxt "MsgWeyardSarahLaliveroGive"
 msgid "11562"
 msgstr "Keep it. If someone\nelse is missing, don't\nwait for me to ask.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahLaliveroAccept"
 msgid "11563"
 msgstr "Then I'll tell the men\nto keep a few lanterns\nready every night.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahLaliveroRepeat"
 msgid "11564"
 msgstr "We're keeping a few\nlanterns ready.\nJust in case.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahLaliveroThought"
 msgid "11565"
 msgstr "She came looking for\none girl. Why is she\nhelping all of us?{end_wait}"
 
-
 msgctxt "MsgWeyardKegareTrustMan"
 msgid "11566"
 msgstr "There you are, miss.\nThank you for staying\nwhen the ground shook.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareTrustClaim"
 msgid "11567"
 msgstr "It was nothing. You\ncan call me Mia.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareTrustMia"
 msgid "11568"
 msgstr "I didn't stay with you.\nShe did.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareTrustDoubt"
 msgid "11569"
 msgstr "But... which of you\nwas it? I was so sure.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareTrustAnswer"
 msgid "11570"
 msgstr "Does it matter? I did\nwhat she would have done.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareTrustIvan"
 msgid "11571"
 msgstr "You helped him.\nHe can thank you\nwithout calling you Mia.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareTrustRefusal"
 msgid "11572"
 msgstr "Then why does it feel\nso different when he\nlooks at her?{end_wait}"
-
 
 msgctxt "MsgWeyardKegareTrustRepeat"
 msgid "11573"
 msgstr "She stayed until I\nstopped shaking.\nI wish I knew her name.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareTrustAfterWin"
 msgid "11574"
 msgstr "I wish I could thank\nher by her own name.\nI never asked.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareTrustThought"
 msgid "11575"
 msgstr "I was so afraid then.\nWhoever she was, she\ndidn't have to stay.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareTrustBattle"
 msgid "11576"
 msgstr "You heard him thank me.\nNow he looks at you,\nand not at me.{end_wait}"
-
 
 msgctxt "MsgWeyardAshLeadMan"
 msgid "11577"
@@ -64832,236 +64744,189 @@ msgctxt "MsgWeyardFragmentGuard"
 msgid "11586"
 msgstr "Wait. I found this\nin the channel.\nHave you seen its like?{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentRequest"
 msgid "11587"
 msgstr "That mark... May I\nkeep this fragment?{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentConsent"
 msgid "11588"
 msgstr "Take it. I thought it\nwas broken pottery.{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentDecision"
 msgid "11589"
 msgstr "I know where to begin\nlooking now. Thank you.{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentRecall"
 msgid "11590"
 msgstr "What about the piece\nyou took from the guard?{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentResult"
 msgid "11591"
 msgstr "I know the mark, but\nI've found no trace of\nits maker here.{page_break}At least I have something\nI can examine.{end_wait}"
-
 
 msgctxt "MsgWeyardHeartReturnAsk"
 msgid "11592"
 msgstr "You showed her where\nthe water enters the hill.\nShow me the other end.{end_wait}"
 
-
 msgctxt "MsgWeyardHeartReturnGuard"
 msgid "11593"
 msgstr "I showed her where\nit enters the hill.\nThat is all I know.{end_wait}"
-
 
 msgctxt "MsgWeyardHeartReturnSecret"
 msgid "11594"
 msgstr "Please. If she asks,\ndo not tell her I\ncame back here.{end_wait}"
 
-
 msgctxt "MsgWeyardHeartReturnRefusal"
 msgid "11595"
 msgstr "I will not lie for you.{end_wait}"
-
 
 msgctxt "MsgWeyardHeartReturnChoice"
 msgid "11596"
 msgstr "Then I must find it\nbefore she returns.{end_wait}"
 
-
 msgctxt "MsgWeyardHeartReturnAfter"
 msgid "11597"
 msgstr "She came back alone.\nI told her I would\nnot lie for her.{end_wait}"
-
 
 msgctxt "MsgWeyardHeartReturnMind"
 msgid "11598"
 msgstr "Why hide it from\nher own companion?\nWhat are they after?{end_wait}"
 
-
 msgctxt "MsgWeyardHeartReturnRecall"
 msgid "11599"
 msgstr "You went back to Kalay\nwithout her. Did you\nfind what you wanted?{end_wait}"
-
 
 msgctxt "MsgWeyardHeartReturnAnswer"
 msgid "11600"
 msgstr "Nothing I could use.\nPlease, Isaac. Do not\ntell her I went back.{end_wait}"
 
-
 msgctxt "MsgWeyardKalayListMiaWarning"
 msgid "11601"
 msgstr "A woman here mistook\nsomeone else for me.\nA face proves nothing.{page_break}Keep the travelers'\nroutes to yourself,\neven if I ask again.{end_wait}"
-
 
 msgctxt "MsgWeyardKalayListMerchant"
 msgid "11602"
 msgstr "I'll keep their names,\nbut I'll leave the roads\nthey took off the list.{end_wait}"
 
-
 msgctxt "MsgWeyardKalayListRepeat"
 msgid "11603"
 msgstr "I still take names.\nI don't write down\nwhere they were headed.{end_wait}"
-
 
 msgctxt "MsgWeyardKalayListThought"
 msgid "11604"
 msgstr "Someone could use this\nlist to find people who\ndon't want to be found.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinMedicineNeed"
 msgid "11605"
 msgstr "If you come across a\nVial, we could use one.\nFor the next accident.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinMedicineAsk"
 msgid "11606"
 msgstr "Would you spare a Vial\nfor our medicine chest?{end_now}"
 
-
 msgctxt "MsgWeyardAltinMedicineThanks"
 msgid "11607"
 msgstr "Thank you. I was ready\nto stop helping people.\nMaybe I was wrong.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinMedicineDecline"
 msgid "11608"
 msgstr "Keep it if you need it.\nWe'll get by.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinMedicineRepeat"
 msgid "11609"
 msgstr "We have medicine again.\nI will keep it here\nfor anyone who needs it.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinMedicineThought"
 msgid "11610"
 msgstr "I still remember her.\nBut I remember who\ncame back to help, too.{end_wait}"
 
-
 msgctxt "MsgSurveyRiftGolem"
 msgid "11611"
 msgstr "Rift Golem"
-
 
 msgctxt "MsgWeyardHeartIndependenceQuestion"
 msgid "11612"
 msgstr "Why did you need to\nkeep it from her?{end_wait}"
 
-
 msgctxt "MsgWeyardHeartIndependenceAnswer"
 msgid "11613"
 msgstr "She has spared me once.\nI cannot go back to her\nempty-handed again.{page_break}I needed something\nworth bringing her.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahTolbiFoundTraveler"
 msgid "11614"
 msgstr "I found one of the\nmissing men here. He\nworks on a ship.{page_break}I sent word to his\nfamily in Kalay. At\nleast they know now.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahIsaacProtectRoutes"
 msgid "11615"
 msgstr "The merchant agreed\nnot to record which\nroads people took.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahProtectRoutes"
 msgid "11616"
 msgstr "Good. A family needs\nto know who is safe,\nnot where to find them.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahLaliveroSendNames"
 msgid "11617"
 msgstr "The merchant in Kalay\nkeeps a private list\nfor missing travelers.{page_break}Your list could help\nfamilies looking there.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahLaliveroNamesAccept"
 msgid "11618"
 msgstr "Please give this to\nthe item merchant.\nNo names in the street.{end_wait}"
 
-
 msgctxt "MsgWeyardAshLeadConsequenceIsaac"
 msgid "11619"
 msgstr "That man in Tolbi said\nhe was sorry for trying\nto help us.{page_break}You made him doubt\nhimself.{end_wait}"
-
 
 msgctxt "MsgWeyardAshLeadConsequenceJenna"
 msgid "11620"
 msgstr "Good. Next time you\nneed help finding her,\nremember his face.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareRestitutionMia"
 msgid "11621"
 msgstr "We went back and gave\nhim medicine. He did\nnot turn us away.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareRestitutionAnswer"
 msgid "11622"
 msgstr "Of course he didn't.\nYou can make a mistake\nand still be Mia.{page_break}What would I be\nwithout your face?{end_wait}"
 
-
 msgctxt "MsgWeyardSarahReliefIsaac"
 msgid "11623"
 msgstr "You could leave now.\nWhy are you still\nhelping them?{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReliefAnswer"
 msgid "11624"
 msgstr "I know what it is to\nwait for someone who\nmay never return.{page_break}I will not ask these\npeople to do it alone.{end_wait}"
 
-
 msgctxt "MsgWeyardHeartAfterDefeatChoice"
 msgid "11625"
 msgstr "She will ask what\nhappened here.{page_break}What am I going to\ntell her now?{end_wait}"
-
 
 msgctxt "MsgWeyardMysteryHeartReturnIsaac"
 msgid "11626"
 msgstr "Heart went back to\nKalay without you.{end_wait}"
 
-
 msgctxt "MsgWeyardMysteryHeartReturnAnswer"
 msgid "11627"
 msgstr "Without my leave?{page_break}She should remember\nwhy she is still alive.{end_wait}"
-
 
 msgctxt "MsgWeyardKalayLaliveroReport"
 msgid "11628"
 msgstr "You brought the list\nfrom Lalivero. Thank you.{page_break}I will keep it here.\nFamilies can ask me\nin private.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinMedicineUsed"
 msgid "11629"
 msgstr "A miner was hurt last\nweek. We had medicine\nready for him this time.{page_break}That Vial you gave us\nwas put to good use.\nThank you again.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareFarewellMia"
 msgid "11630"
 msgstr "That man was afraid.\nYou could have left him,\nbut you stayed.{page_break}I wasn't the one who\ndid that. You were.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareFarewellAnswer"
 msgid "11631"
 msgstr "He asked me not to go.\nFor a moment, I forgot\nwhy I was there.{page_break}I wish he'd asked me\nmy name instead.{end_wait}"
 
-
 msgctxt "MsgWeyardAshLeadWarning"
 msgid "11632"
 msgstr "I told the traders what\nhappened.{page_break}If she tries that again,\nthey will know to ask\nquestions.{page_break}I hope she hasn't found\nsomeone else to fool.{end_wait}"
-
 
 msgctxt "MsgWeyardMysteryHeartRefusalIsaac"
 msgid "11633"
@@ -65079,176 +64944,141 @@ msgctxt "MsgWeyardHeartRoadRecallAnswer"
 msgid "11636"
 msgstr "She told you that?\nWhat else did she say?{page_break}I am not here for\nyour pity, Isaac.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahSparChoice"
 msgid "11637"
 msgstr "Spar with Sarah now?{end_now}"
-
 
 msgctxt "MsgWeyardSarahKalayDefer"
 msgid "11638"
 msgstr "Another time, then.\nI have more people\nto speak with.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahLaliveroDefer"
 msgid "11639"
 msgstr "Of course.\nThere are families here\nwaiting for news.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReliefAfterDeparture"
 msgid "11640"
 msgstr "Sarah left the oil with\nus. She asked us to keep\nlanterns ready at night.{page_break}Even after she leaves,\nwe can help the next\nfamily that comes here.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahReliefNamesAfterDeparture"
 msgid "11641"
 msgstr "We have a list of those\nstill missing here.\nPlease take it to Kalay.{end_wait}"
-
 
 msgctxt "MsgWeyardAshWarningIsaac"
 msgid "11642"
 msgstr "In Tolbi, a girl used\na stranger to lure us\naway from town.{end_wait}"
 
-
 msgctxt "MsgWeyardAshWarningRequest"
 msgid "11643"
 msgstr "Then warn the workers\nby the lighthouse.\nThey could be next.{end_wait}"
-
 
 msgctxt "MsgWeyardAshWarningChoice"
 msgid "11644"
 msgstr "Carry the warning?{end_now}"
 
-
 msgctxt "MsgWeyardAshWarningAccepted"
 msgid "11645"
 msgstr "Find the men on the\nroad. Tell them not to\nfollow strangers alone.{end_wait}"
-
 
 msgctxt "MsgWeyardAshWarningDeclined"
 msgid "11646"
 msgstr "I understand.\nYou have your own\npeople to find.{end_wait}"
 
-
 msgctxt "MsgWeyardAshWarningReminder"
 msgid "11647"
 msgstr "The workers on the\nroad to the lighthouse.\nPlease warn them.{end_wait}"
-
 
 msgctxt "MsgWeyardAshWarningReturned"
 msgid "11648"
 msgstr "You've warned them?\nGood. I wish I'd been\nable to do it myself.{end_wait}"
 
-
 msgctxt "MsgWeyardAshWarningRelay"
 msgid "11649"
 msgstr "A guard at the gate asked\nus to warn you. Someone has\nbeen using false messages.{end_wait}"
-
 
 msgctxt "MsgWeyardAshWarningWorker"
 msgid "11650"
 msgstr "I'll tell the others.\nIf a man goes missing,\nwe'll look together.{page_break}No one goes alone.{end_wait}"
 
-
 msgctxt "MsgWeyardAshWarningWorkerRepeat"
 msgid "11651"
 msgstr "We agreed to stay in\npairs until the road\nis safe again.{end_wait}"
-
 
 msgctxt "MsgWeyardAshWarningWorkerThought"
 msgid "11652"
 msgstr "I used to trust anyone\nwho spoke our names.\nI can't afford to now.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareNameRequest"
 msgid "11653"
 msgstr "If you see him again,\ntell him my name.\nJust this once.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareNameMia"
 msgid "11654"
 msgstr "Her name was Kegare.\nShe wanted you to know.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareNameMan"
 msgid "11655"
 msgstr "Kegare... I see.\nI owe her my thanks.\nI hope she knew that.{end_wait}"
-
 
 msgctxt "MsgWeyardKegareNameRemembered"
 msgid "11656"
 msgstr "Kegare. I won't forget\nwhat she did for me.{end_wait}"
 
-
 msgctxt "MsgWeyardKegareNameThought"
 msgid "11657"
 msgstr "I was calling her by\nsomeone else's name.\nPoor girl.{end_wait}"
-
 
 msgctxt "MsgWeyardPairBreakDemand"
 msgid "11658"
 msgstr "Send someone through\nthe tunnel. I need to\nknow where it leads.{end_wait}"
 
-
 msgctxt "MsgWeyardPairBreakGuard"
 msgid "11659"
 msgstr "I answer to Lady Layana.\nYou have no authority\nover my men.{end_wait}"
-
 
 msgctxt "MsgWeyardPairBreakHeart"
 msgid "11660"
 msgstr "My lady, please.\nHe knows no more than\nhe has already told us.{end_wait}"
 
-
 msgctxt "MsgWeyardPairBreakOrder"
 msgid "11661"
 msgstr "You went back without\nmy permission.{page_break}Have you forgotten what\nhappened the last time\nyou disobeyed me?{end_wait}"
-
 
 msgctxt "MsgWeyardPairBreakRefusal"
 msgid "11662"
 msgstr "N-no, my lady.\nI only meant to spare\nyou another delay.{end_wait}"
 
-
 msgctxt "MsgWeyardPairBreakIsaac"
 msgid "11663"
 msgstr "He has done nothing\nwrong. Let him be.{end_wait}"
-
 
 msgctxt "MsgWeyardPairBreakDismissal"
 msgid "11664"
 msgstr "You are still of use.\nFind another way in.\nDo not fail me again.{end_wait}"
 
-
 msgctxt "MsgWeyardPairBreakLast"
 msgid "11665"
 msgstr "I should have killed her.\nHer power is still of use.{end_wait}"
-
 
 msgctxt "MsgWeyardPairBreakGuardAfter"
 msgid "11666"
 msgstr "I have never seen\nanything like that.\nThank you, Isaac.{end_wait}"
 
-
 msgctxt "MsgWeyardPairBreakGuardRepeat"
 msgid "11667"
 msgstr "Those two have gone.\nI hope they leave our\nmen out of their quarrel.{end_wait}"
-
 
 msgctxt "MsgWeyardPairBreakGuardMind"
 msgid "11668"
 msgstr "She spoke as though\nmy men were hers\nto command.{end_wait}"
 
-
 msgctxt "MsgWeyardPairBreakDesert"
 msgid "11669"
 msgstr "You heard her in Kalay.\nI cannot afford to\nfail her again.{end_wait}"
 
-
 msgctxt "MsgWeyardPairBreakRoadIsaac"
 msgid "11670"
 msgstr "You sent Heart away\nin Kalay. Has she\nreturned to you?{end_wait}"
-
 
 msgctxt "MsgWeyardPairBreakRoadAnswer"
 msgid "11671"
@@ -65542,7 +65372,6 @@ msgctxt "MsgWeyardAshAmbushJennaLost"
 msgid "11743"
 msgstr "You chose them again.\nLet's see if you still\ncan when it costs you.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinFoodRequest"
 msgid "11744"
 msgstr "There is still food left.\nCould you take some to\nthose who need it?{end_wait}"
@@ -65575,781 +65404,625 @@ msgctxt "MsgWeyardAltinFoodFinished"
 msgid "11751"
 msgstr "Both parcels made it.\nTell Mia that her work\nwas not in vain.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahTravelerRequest"
 msgid "11752"
 msgstr "I'm well enough to leave.\nMy brother went to Kalay.\nI lost him on the road.{page_break}If you're going there,\nask at the item shop.\nI'll make my way south.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahTravelerChoice"
 msgid "11753"
 msgstr "Ask after his brother?{end_now}"
 
-
 msgctxt "MsgWeyardSarahTravelerAccept"
 msgid "11754"
 msgstr "Thank you. His name is\nElias. I can travel now.\nI owe that knight my life.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahTravelerDecline"
 msgid "11755"
 msgstr "That's all right.\nI can wait a little longer.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahTravelerLeaving"
 msgid "11756"
 msgstr "I'll set out for Kalay\nwhen I have my things.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahTravelerThought"
 msgid "11757"
 msgstr "I need to find Elias.\nHe must think I died.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahTravelerRegistry"
 msgid "11758"
 msgstr "Elias? He left his name\non the list that knight\nasked me to keep.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahTravelerMerchant"
 msgid "11759"
 msgstr "Elias? Yes, he came here\nlooking for his brother.\nHe spoke to me yesterday.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahTravelerInn"
 msgid "11760"
 msgstr "Both men have rooms\nat the inn now.\nGo and see them.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReunionBrother"
 msgid "11761"
 msgstr "You said you were sick.\nI thought I'd lost you.\nI waited for weeks.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahReunionTraveler"
 msgid "11762"
 msgstr "A knight paid for my room.\nShe was searching for\nher own family, too.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReunionThanks"
 msgid "11763"
 msgstr "I hope she finds them.\nPlease thank her for me\nif you see her again.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahReunionRepeat"
 msgid "11764"
 msgstr "We can travel together\nfrom now on.\nThank you for asking.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReunionBrotherRepeat"
 msgid "11765"
 msgstr "I won't leave him behind\nagain. Not after this.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahReunionThought"
 msgid "11766"
 msgstr "I wish I knew where\nto find that knight.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReunionBrotherThought"
 msgid "11767"
 msgstr "I had almost stopped\nlooking for him.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahReunionWaiting"
 msgid "11768"
 msgstr "I know that voice.\nCould it really be him?{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReunionWaitingBrother"
 msgid "11769"
 msgstr "Is that my brother?\nI scarcely dare hope.{end_wait}"
 
-
 msgctxt "MsgSurveyWinchInstructions"
 msgid "11770"
 msgstr "A note among the tools:\nRelease the safety catch\nbefore turning the winch.{end_wait}"
-
 
 msgctxt "MsgSurveyWinchRelease"
 msgid "11771"
 msgstr "The safety catch clicks\nfree.{end_wait}"
 
-
 msgctxt "MsgSurveyWinchReleased"
 msgid "11772"
 msgstr "The catch is already\nreleased.{end_wait}"
-
 
 msgctxt "MsgSurveyWinchBlocked"
 msgid "11773"
 msgstr "The winch will not turn.\nA safety catch holds it\nin place.{end_wait}"
 
-
 msgctxt "MsgSurveyWinchOpened"
 msgid "11774"
 msgstr "The barrier is open.{end_wait}"
-
 
 msgctxt "MsgSurveyWinchAlreadyOpen"
 msgid "11775"
 msgstr "The barrier is already\nopen.{end_wait}"
 
-
 msgctxt "MsgSurveyDownstreamRecord"
 msgid "11776"
 msgstr "Survey record:\nThe lower channel caved\nin after the flooding.{page_break}No passage remains\nthrough the old drain.{end_wait}"
-
 
 msgctxt "MsgSurveyDownstreamInference"
 msgid "11777"
 msgstr "Isaac: The other end of\nthe waterway... Could this\nbe what Heart sought?{end_wait}"
 
-
 msgctxt "MsgWeyardSarahReunionReportIsaac"
 msgid "11778"
 msgstr "The man you helped in Imil\nasked me to thank you.\nI saw him in Kalay.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReunionReportQuestion"
 msgid "11779"
 msgstr "Did he find his brother?{end_wait}"
 
-
 msgctxt "MsgWeyardSarahReunionReportAnswer"
 msgid "11780"
 msgstr "They were together\nwhen we left the inn.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahReunionReportSarah"
 msgid "11781"
 msgstr "Both of them made it?\nGood...{page_break}I wish every name on my\nlist ended like this.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinFoodVialGiven"
 msgid "11782"
 msgstr "The workers left a spare\nVial with me. Take it.{page_break}I heard a miner lost\nhis medicine. Perhaps\nyou can help him.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinFoodVialFull"
 msgid "11783"
 msgstr "I have a spare Vial\nfor the miner, but you\nhave no room for it.{page_break}Come back when you can\ncarry it.{end_wait}"
 
-
 msgctxt "MsgWeyardAshTestimonyChief"
 msgid "11784"
 msgstr "You again. I came back\nfor my things.{page_break}That girl paid us to\nkeep you on the road.\nShe wanted you alone.{end_wait}"
-
 
 msgctxt "MsgWeyardAshTestimonyChoice"
 msgid "11785"
 msgstr "Ask him to tell the\npalace guards?{end_now}"
 
-
 msgctxt "MsgWeyardAshTestimonyDecline"
 msgid "11786"
 msgstr "I understand. You have\nno reason to trust me.{end_wait}"
-
 
 msgctxt "MsgWeyardAshTestimonyIsaac"
 msgid "11787"
 msgstr "Tell the guards what\nshe asked you to do.\nBefore she hires others.{end_wait}"
 
-
 msgctxt "MsgWeyardAshTestimonyAgree"
 msgid "11788"
 msgstr "Very well. I will go\nto the palace grounds.\nMeet me there.{end_wait}"
-
 
 msgctxt "MsgWeyardAshTestimonyWaiting"
 msgid "11789"
 msgstr "I will meet you outside\nthe palace.{end_wait}"
 
-
 msgctxt "MsgWeyardAshTestimonyThought"
 msgid "11790"
 msgstr "She never told us why\nhe had to be alone.{end_wait}"
-
 
 msgctxt "MsgWeyardAshTestimonyReport"
 msgid "11791"
 msgstr "We took money from a\ngirl to seize this boy.\nOn the Kolima road.{end_wait}"
 
-
 msgctxt "MsgWeyardAshTestimonyGuard"
 msgid "11792"
 msgstr "You will stay here and\ngive us your account.{page_break}We will warn the men\nwatching the road.{end_wait}"
-
 
 msgctxt "MsgWeyardAshTestimonyFinish"
 msgid "11793"
 msgstr "I will answer for it.\nI cannot undo what\nwe tried to do.{end_wait}"
 
-
 msgctxt "MsgWeyardAshTestimonyRepeat"
 msgid "11794"
 msgstr "I gave them my account.\nThey asked me to stay.{end_wait}"
-
 
 msgctxt "MsgWeyardAshTestimonyPalaceThought"
 msgid "11795"
 msgstr "I should have refused\nher money.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyReportIsaac"
 msgid "11796"
 msgstr "I found a survey record\nbehind the old barrier.\nThe lower drain collapsed.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyReportGuard"
 msgid "11797"
 msgstr "So there is no way out\nthrough that channel.\nThat settles one question.{page_break}I should send word to\nthe palace. Can you\ncarry my report?{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyReportChoice"
 msgid "11798"
 msgstr "Carry the guard's report?{end_now}"
-
 
 msgctxt "MsgWeyardSurveyReportAccepted"
 msgid "11799"
 msgstr "Take this to the second\nguard at the palace.{page_break}There is no need to name\nthe women. The record\nis all he needs.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyReportDeclined"
 msgid "11800"
 msgstr "Very well. I will keep\nit here until you return.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyReportReminder"
 msgid "11801"
 msgstr "My report is for the\nsecond palace guard.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyReportClosed"
 msgid "11802"
 msgstr "Thank you for taking\nmy report to the palace.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyReportDelivery"
 msgid "11803"
 msgstr "The tunnel guard sent\nthis report. The old\ndrain has collapsed.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyReportPalace"
 msgid "11804"
 msgstr "I will add this to the\nsurvey notes. We have\nbeen searching that hill.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyReportDecision"
 msgid "11805"
 msgstr "We need not send men\ndown a dead end.{page_break}I will keep the report\nwith the other records.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyReportPalaceRepeat"
 msgid "11806"
 msgstr "The report is filed\nwith the survey notes.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyReportPalaceMind"
 msgid "11807"
 msgstr "A little evidence can\nsave a man a long walk.\nOr save his life.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListOffer"
 msgid "11808"
 msgstr "Someone offered to sell\nme a passenger list.{page_break}He said my sketch matched\na girl aboard a ship.{page_break}I nearly paid him.\nBut I would be\nchasing another face.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahListAsk"
 msgid "11809"
 msgstr "The man in the green\nbandana at the docks\nworks around the ships.{page_break}Would you ask him if\nsuch a list exists?{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListChoice"
 msgid "11810"
 msgstr "Check the passenger list?{end_now}"
-
 
 msgctxt "MsgWeyardSarahListAccepted"
 msgid "11811"
 msgstr "Thank you. I will wait\nhere. Do not pay anyone on\nmy behalf.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListDeclined"
 msgid "11812"
 msgstr "Then I will not follow that\nlead until I know more.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahListPending"
 msgid "11813"
 msgstr "The man with the green\nbandana is at the docks.{page_break}Have you changed your\nmind about helping?{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListWithdrawChoice"
 msgid "11814"
 msgstr "Set the search aside?{end_now}"
-
 
 msgctxt "MsgWeyardSarahListWithdraw"
 msgid "11815"
 msgstr "I understand. I will leave\nthe matter alone for now.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListWait"
 msgid "11816"
 msgstr "I can wait a little longer.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahListReport"
 msgid "11817"
 msgstr "There is no such list.{page_break}The man at the docks\nwas offered one too. It\nwas just a blank sheet.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListReaction"
 msgid "11818"
 msgstr "I wanted so badly to\nbelieve him.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahListDecision"
 msgid "11819"
 msgstr "I will not buy another\nname. If I find her, I want\nto hear the truth from her.{page_break}Not from a stranger who\nwants my money.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListDocksIsaac"
 msgid "11820"
 msgstr "Sarah was offered a\npassenger list. Do you know\nanything about it?{end_wait}"
-
 
 msgctxt "MsgWeyardSarahListDocksAnswer"
 msgid "11821"
 msgstr "A man tried to sell me\none, too. I made him show\nme. It was a blank sheet.{page_break}No ship or date. He left\nwhen I asked for his name.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListDocksPromise"
 msgid "11822"
 msgstr "If he comes back, I will\nwarn the others here. No\none should pay for that.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahListDocksRepeat"
 msgid "11823"
 msgstr "There was no list. I told\nthe other men to be careful\nif he returns.{end_wait}"
 
-
 msgctxt "MsgWeyardSarahListDocksThought"
 msgid "11824"
 msgstr "Someone waiting for family\nwould pay almost anything.{page_break}What a rotten way\nto make a living.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahListSparChoice"
 msgid "11825"
 msgstr "Spar with Sarah now?{end_now}"
 
-
 msgctxt "MsgWeyardSarahListSparDefer"
 msgid "11826"
 msgstr "Another time, then.{end_wait}"
-
 
 msgctxt "MsgNorthroadCaretakerTalk"
 msgid "11827"
 msgstr "Come inside. The road\nwill still be there\nin the morning.{end_wait}"
 
-
 msgctxt "MsgNorthroadCaretakerMind"
 msgid "11828"
 msgstr "I count the beds before\nI count the coins.{end_wait}"
-
 
 msgctxt "MsgNorthroadSupplyKeeperTalk"
 msgid "11829"
 msgstr "We keep a little aside\nfor anyone who arrives\nwith empty hands.{end_wait}"
 
-
 msgctxt "MsgNorthroadSupplyKeeperMind"
 msgid "11830"
 msgstr "The next storm may last\nlonger than the last.{end_wait}"
-
 
 msgctxt "MsgNorthroadTravelerTalk"
 msgid "11831"
 msgstr "I thought I'd have to\nsleep out in the snow.\nThey made room for me.{end_wait}"
 
-
 msgctxt "MsgNorthroadTravelerMind"
 msgid "11832"
 msgstr "I can feel my hands\nagain.{end_wait}"
-
 
 msgctxt "MsgNorthroadWatcherTalk"
 msgid "11833"
 msgstr "If you see a traveler\nstruggling in the snow,\nshow them the way here.{end_wait}"
 
-
 msgctxt "MsgNorthroadWatcherMind"
 msgid "11834"
 msgstr "I will watch the road\nuntil the light fails.{end_wait}"
-
 
 msgctxt "MsgNorthroadHearthKeeperTalk"
 msgid "11835"
 msgstr "There is room by the fire.\nLeave your wet boots\nnear the door.{end_wait}"
 
-
 msgctxt "MsgNorthroadHearthKeeperMind"
 msgid "11836"
 msgstr "I wish every road had\na place like this.{end_wait}"
-
 
 msgctxt "MsgNorthroadQuartermasterTalk"
 msgid "11837"
 msgstr "We dry the wood here\nand count the rations.\nNothing goes to waste.{end_wait}"
 
-
 msgctxt "MsgNorthroadQuartermasterMind"
 msgid "11838"
 msgstr "One more sack of grain\nwould see us through.{end_wait}"
-
 
 msgctxt "MsgNorthroadResidentTalk"
 msgid "11839"
 msgstr "The wood is for anyone\nwho needs it. Please\nleave some for tomorrow.{end_wait}"
 
-
 msgctxt "MsgNorthroadResidentMind"
 msgid "11840"
 msgstr "I hope the next traveler\nsees our lights.{end_wait}"
-
 
 msgctxt "MsgNorthroadWoodkeeperTalk"
 msgid "11841"
 msgstr "We take turns keeping\nthe fire alive. No one\nsleeps out in the cold.{end_wait}"
 
-
 msgctxt "MsgNorthroadWoodkeeperMind"
 msgid "11842"
 msgstr "There is always room\nfor one more chair.{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentInquiryGuard"
 msgid "11843"
 msgstr "I marked the place on this\nsketch, just as you asked.{page_break}The water carries all\nsorts of things down here.{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentInquiryQuestion"
 msgid "11844"
 msgstr "Did anyone move the\nfragment before you found\nit?{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentInquiryReply"
 msgid "11845"
 msgstr "Not that I know of. I\ncannot tell you where it\ncame from.{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentInquiryOrder"
 msgid "11846"
 msgstr "Keep the original account.{page_break}I need facts, not another\nguess. Do not let anyone\nalter these records.{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentInquiryConcern"
 msgid "11847"
 msgstr "What should I tell the\npalace if they ask about\nit?{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentInquiryAnswer"
 msgid "11848"
 msgstr "Tell them what you saw.\nNothing more. I will make\nmy own inquiries.{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentInquiryChoice"
 msgid "11849"
 msgstr "Ask for a palace copy?{end_now}"
 
-
 msgctxt "MsgWeyardFragmentInquiryCopy"
 msgid "11850"
 msgstr "I will send a copy to the\npalace. They can keep it\nwith the old surveys.{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentInquiryWarning"
 msgid "11851"
 msgstr "Do not mistake a mark on a\npage for an answer.{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentInquiryPrivate"
 msgid "11852"
 msgstr "Then I will keep the sketch\nhere with the other\nrecords.{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentInquiryExit"
 msgid "11853"
 msgstr "The fragment stays with me.\nI have other places to\nsearch.{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentInquiryAfterCopy"
 msgid "11854"
 msgstr "I have set aside a copy for\nthe palace. The original\nwill stay here.{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentInquiryAfterPrivate"
 msgid "11855"
 msgstr "I have filed the sketch\nwith the other reports.{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentInquiryMindCopy"
 msgid "11856"
 msgstr "With two copies, at least\nthe story cannot change\nwhen I leave my post.{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentInquiryMindPrivate"
 msgid "11857"
 msgstr "What could be so important\nabout a scrap from the\nwater?{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentInquiryPalace"
 msgid "11858"
 msgstr "The tunnel guard sent us a\nsketch of a mark. We have\nfiled it with the surveys.{page_break}There is nothing like it in\nour records.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinHoldRefusal"
 msgid "11859"
 msgstr "I cannot sell to you, miss.\nWord has spread about the\nmedicine you took.{page_break}People here have lost\nenough already.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinHoldMia"
 msgid "11860"
 msgstr "I did not take it.\nThere was another woman.\nShe looked just like me.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinHoldWitness"
 msgid "11861"
 msgstr "The miner was there.\nIf he can vouch for you,\nI will open my shop to you.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinHoldRepeat"
 msgid "11862"
 msgstr "Speak to the miner outside.\nI need to hear his account.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinHoldAskMiner"
 msgid "11863"
 msgstr "The shopkeeper believes\nMia took your medicine.\nCould you speak for her?{end_wait}"
 
-
 msgctxt "MsgWeyardAltinHoldMiner"
 msgid "11864"
 msgstr "I saw you both that day.\nOne asked me for medicine.\nThe other tried to stop me.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinHoldMiaAnswer"
 msgid "11865"
 msgstr "I understand why you doubt\nme. But I cannot answer\nfor what she has done.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinHoldMinerPromise"
 msgid "11866"
 msgstr "Tell the shopkeeper I said\nyou are welcome here.\nI will speak to her, too.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinHoldApology"
 msgid "11867"
 msgstr "The miner vouches for you.\nI am sorry I turned you\naway. What do you need?{end_wait}"
 
-
 msgctxt "MsgWeyardAltinHoldThought"
 msgid "11868"
 msgstr "After the flood, I cannot\nrisk losing any more.\nBut what if she is right?{end_wait}"
-
 
 msgctxt "MsgWeyardAltinHoldClearedThought"
 msgid "11869"
 msgstr "Two women with one face.\nI should have listened\nbefore I judged her.{end_wait}"
 
-
 msgctxt "MsgWeyardGateDressingsRequest"
 msgid "11870"
 msgstr "A woman in Suhalla helped\nwith the wounded there.\nShe may have spare cloth.{page_break}Someone burned our stores.\nWe cannot leave the men.{end_wait}"
-
 
 msgctxt "MsgWeyardGateDressingsChoice"
 msgid "11871"
 msgstr "Go back for dressings?{end_now}"
 
-
 msgctxt "MsgWeyardGateDressingsAccepted"
 msgid "11872"
 msgstr "Find the woman in green.\nTell her the men at the\ngate need clean cloth.{end_wait}"
-
 
 msgctxt "MsgWeyardGateDressingsDeclined"
 msgid "11873"
 msgstr "Then I will make do.\nIf you change your mind,\nyou know where to find me.{end_wait}"
 
-
 msgctxt "MsgWeyardGateDressingsWestReminder"
 msgid "11874"
 msgstr "The woman in green,\nin Suhalla. Please ask\nher for clean dressings.{end_wait}"
-
 
 msgctxt "MsgWeyardGateDressingsWestReturn"
 msgid "11875"
 msgstr "You have the dressings?\nTake them to the soldier\nbeside me.{end_wait}"
 
-
 msgctxt "MsgWeyardGateDressingsWestThanks"
 msgid "11876"
 msgstr "She helped us again.\nI must remember to thank\nher when we can travel.{end_wait}"
-
 
 msgctxt "MsgWeyardGateDressingsVillageAsk"
 msgid "11877"
 msgstr "The men at the gate\nlost their medicine.\nDo you have any dressings?{end_wait}"
 
-
 msgctxt "MsgWeyardGateDressingsVillageAnswer"
 msgid "11878"
 msgstr "My neighbors still resent\nwhat Tolbi did to Sheba.\nI cannot blame them.{page_break}But a wounded man is\nstill a wounded man.{end_wait}"
-
 
 msgctxt "MsgWeyardGateDressingsVillageBundle"
 msgid "11879"
 msgstr "Take this bundle.\nIt is clean cloth, not\nmedicine. Keep it dry.{end_wait}"
 
-
 msgctxt "MsgWeyardGateDressingsVillageReminder"
 msgid "11880"
 msgstr "The cloth is for the\nmen at the gate.\nKeep it out of the sand.{end_wait}"
-
 
 msgctxt "MsgWeyardGateDressingsVillageAfter"
 msgid "11881"
 msgstr "They received it?\nGood. We can disagree\nand still help each other.{end_wait}"
 
-
 msgctxt "MsgWeyardGateDressingsHandOver"
 msgid "11882"
 msgstr "Here. A woman in Suhalla\nmade these dressings\nfor you.{end_wait}"
-
 
 msgctxt "MsgWeyardGateDressingsEastThanks"
 msgid "11883"
 msgstr "Clean cloth! Now we can\nchange his bandages.\nTell her we are grateful.{end_wait}"
 
-
 msgctxt "MsgWeyardGateDressingsStillNeedHerbs"
 msgid "11884"
 msgstr "We have clean dressings\nnow. We could still use\nsome medicine.{end_wait}"
-
 
 msgctxt "MsgWeyardGateDressingsEastThought"
 msgid "11885"
 msgstr "She burned our stores.\nYet people we hardly know\nare helping us again.{end_wait}"
 
-
 msgctxt "MsgWeyardGateDressingsVillageThought"
 msgid "11886"
 msgstr "I wonder whether those\nsoldiers ever thought\nwe would help them.{end_wait}"
-
 
 msgctxt "MsgWeyardFuchinApeWitness"
 msgid "11887"
 msgstr "An ape chased a woman\nwith purple hair. She\nstruck it near the trees.{end_wait}"
 
-
 msgctxt "MsgWeyardFuchinApeOrder"
 msgid "11888"
 msgstr "Her companion called her.\nShe left the beast here.\nIt will not let us near.{end_wait}"
-
 
 msgctxt "MsgWeyardFuchinApeIsaac"
 msgid "11889"
 msgstr "Stay away from it.\nWe can deal with this.{end_wait}"
 
-
 msgctxt "MsgWeyardFuchinApeThanks"
 msgid "11890"
 msgstr "The ape is gone!\nI can return to my studies\nwithout looking behind me.{end_wait}"
-
 
 msgctxt "MsgWeyardFuchinApeChallenge"
 msgid "11891"
 msgstr "Drive the beast away?{end_now}"
 
-
 msgctxt "MsgWeyardFuchinApeDecline"
 msgid "11892"
 msgstr "We can come back later.{end_wait}"
-
 
 msgctxt "MsgWeyardFuchinApeVictory"
 msgid "11893"
 msgstr "It is over.\nThe monks are safe now.{end_wait}"
 
-
 msgctxt "MsgWeyardFuchinApeThought"
 msgid "11894"
 msgstr "They did not have to\nhelp us. I am glad\nthey stopped here.{end_wait}"
-
 
 msgctxt "MsgPartyJoinMysteryProphecyMiaContinuation"
 msgid "11895"
 msgstr "???: Others take your\nplace."
 
-
 msgctxt "MsgPartyJoinMysteryProphecyGaretContinuation"
 msgid "11896"
 msgstr "???: watching others go on."
-
 
 msgctxt "MsgPartyJoinMysteryProphecyIvanContinuation"
 msgid "11897"
 msgstr "???: Can't you foresee it?"
 
-
 msgctxt "MsgMysteryEnragedContinuation"
 msgid "11898"
 msgstr "???: of the Empyror's\nlight."
-
 
 msgctxt "MsgWeyardVaultSarahWitness"
 msgid "11899"
 msgstr "The knight who fought you\nasked about a missing\ngirl.{page_break}We were so busy guarding\nour own doors. I wonder\nwho we failed to notice.{end_wait}"
 
-
 msgctxt "MsgWeyardVaultSarahRevisit"
 msgid "11900"
 msgstr "I still think about that\nknight who was looking\nfor a girl.{page_break}We count everything that\ngoes missing here. Except\nthe people passing through.{end_wait}"
-
 
 msgctxt "MsgWeyardXianReliefSilkWorker"
 msgid "11901"
 msgstr "The orchard has food\nready for Altin now.{page_break}We can spare some cloth\nto wrap the baskets.\nSilk can wait.{end_wait}"
 
-
 msgctxt "MsgWeyardXianReliefOrchardThought"
 msgid "11902"
 msgstr "Mia was the name she\ngave me.{page_break}I hope she knows what\nthose supplies will mean\nto the families in Altin.{end_wait}"
-
 
 msgctxt "MsgWeyardBilibinTestimonyReaction"
 msgid "11903"
 msgstr "The guards warned us\nabout men taking money\nto attack travelers.{page_break}My brother hauls wood.\nI'll ask him to travel\nwith the other men.{end_wait}"
 
-
 msgctxt "MsgWeyardKalayMiaShopCleared"
 msgid "11904"
 msgstr "An item seller in Altin\nwould not serve us.{page_break}A miner explained that I\nwas not the woman who\nhad taken his medicine.{end_wait}"
-
 
 msgctxt "MsgWeyardKalayWitnessShopCleared"
 msgid "11905"
 msgstr "If a healer has to prove\nher own name, something\nis very wrong.{page_break}I'll tell people what\nI saw. Not what I assumed.{end_wait}"
 
-
 msgctxt "MsgWeyardTolbiListTourWatcher"
 msgid "11906"
 msgstr "A sailor warned me about\na man selling passenger\nlists.{page_break}If you're looking for\nsomeone, ask the crew.\nDon't pay a stranger.{end_wait}"
-
 
 msgctxt "MsgWeyardTolbiListStrandedWoman"
 msgid "11907"
@@ -66359,16 +66032,13 @@ msgctxt "MsgWeyardVaultMessageRequest"
 msgid "11908"
 msgstr "The knight who came here\nwas searching for a girl.{page_break}Ask our innkeeper to keep\nmessages for families\nlooking for travelers.{end_wait}"
 
-
 msgctxt "MsgWeyardVaultMessageDelivered"
 msgid "11909"
 msgstr "I'll keep their messages.\nNo names on display.{page_break}People should decide\nwho knows where they are.{end_wait}"
 
-
 msgctxt "MsgWeyardVaultMessageRepeat"
 msgid "11910"
 msgstr "If someone leaves word,\nI'll hold it for the\nperson it was meant for.{end_wait}"
-
 
 msgctxt "MsgWeyardXianHouseReliefTalk"
 msgid "11911"
@@ -66394,21 +66064,17 @@ msgctxt "MsgWeyardTolbiDiceListMind"
 msgid "11916"
 msgstr "Losing money at dice is\none thing.{page_break}Selling hope to someone\nwho misses their family...\nThat's another matter.{end_wait}"
 
-
 msgctxt "MsgWeyardVaultSarahMerchantBefore"
 msgid "11917"
 msgstr "Master Hammet lost his\nrod here, you know.{page_break}A knight was asking\nabout a missing girl.\nI couldn't help her.{page_break}All these people looking\nfor something. And the\nroads are getting worse.{end_wait}"
-
 
 msgctxt "MsgWeyardVaultSarahMerchantAfter"
 msgid "11918"
 msgstr "Hammet never made it\nto Kalay, they say.{page_break}That knight looking\nfor a girl has gone,\ntoo. I hope she's safe.{end_wait}"
 
-
 msgctxt "MsgWeyardVaultSarahMerchantMind"
 msgid "11919"
 msgstr "I told her to ask the\nmerchants on the road.{page_break}I wonder if she'll find\nany of them. Half of us\nare afraid to travel.{end_wait}"
-
 
 msgctxt "MsgWeyardVaultSarahWelcomeMind"
 msgid "11920"
@@ -66418,16 +66084,13 @@ msgstr ""
 "someone to find.{page_break}I hope she finds the girl\n"
 "before the roads get worse.{end_wait}"
 
-
 msgctxt "MsgWeyardBilibinRoadWarningTalk"
 msgid "11921"
 msgstr "The palace guards have\nwarned us about the hired\nmen on the Kolima road.{page_break}If you see anything odd,\ntell a guard. We need to\nkeep the roads safe.{end_wait}"
 
-
 msgctxt "MsgWeyardBilibinRoadWarningMind"
 msgid "11922"
 msgstr "The curse was enough.\nNow we have to wonder\nwho to trust on the road.{end_wait}"
-
 
 msgctxt "MsgWeyardBilibinWitnessMind"
 msgid "11923"
@@ -66585,16 +66248,13 @@ msgctxt "MsgWeyardAjaLetterCaravanMind"
 msgid "11961"
 msgstr "My family travels\nthose roads.{page_break}I never thought about who\nmight be reading the lists.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinHoldGaretProof"
 msgid "11962"
 msgstr "Why not read the man's\nmind, Ivan? Then we can\nput an end to this.{end_wait}"
 
-
 msgctxt "MsgWeyardAltinHoldIvanProof"
 msgid "11963"
 msgstr "I could see what he saw.\nBut the shopkeeper can't.\nShe needs to hear him.{end_wait}"
-
 
 msgctxt "MsgWeyardAltinHoldGaretListen"
 msgid "11964"
@@ -66672,16 +66332,13 @@ msgctxt "MsgWeyardSurveyGolemWarning"
 msgid "11982"
 msgstr "There's still Psynergy\ninside this statue.{page_break}If we disturb it,\nit may come to life.{end_wait}"
 
-
 msgctxt "MsgWeyardSurveyGolemChoice"
 msgid "11983"
 msgstr "Disturb the statue?{end_now}"
 
-
 msgctxt "MsgWeyardSurveyGolemDormant"
 msgid "11984"
 msgstr "It isn't moving.\nWe can try again.{end_wait}"
-
 
 msgctxt "MsgWeyardSurveyGolemDecline"
 msgid "11985"
@@ -67003,7 +66660,6 @@ msgctxt "MsgWeyardNorthroadWatcherReserve"
 msgid "12064"
 msgstr "The wool is staying here.\nI will bring anyone who\ncannot walk to the hearth.{end_wait}"
 
-
 msgctxt "MsgWeyardXianManifestQuestion"
 msgid "12065"
 msgstr "She gave me the name Mia.\nBut you looked troubled\nwhen she said it.{page_break}I have to write a receipt\nfor the families in Altin.\nI can leave her name off.{end_wait}"
@@ -67035,7 +66691,6 @@ msgstr "The food from Xian helped\nus get by. The receipt\nnamed only the villag
 msgctxt "MsgWeyardAltinManifestWitness"
 msgid "12072"
 msgstr "The receipt said that was\nthe name she gave them.\nThey could not verify it.{end_wait}"
-
 
 msgctxt "MsgWeyardSarahRouteOffer"
 msgid "12073"
@@ -67072,7 +66727,6 @@ msgstr "Then someone listened.\nGood. I can stop looking\nat the road as it was.
 msgctxt "MsgWeyardSarahRoutePlan"
 msgid "12081"
 msgstr "I will ask the drivers\nwhat they saw, not who\nfirst raised the alarm.{page_break}There may be people on\nthat road who still need\nhelp finding their kin.{end_wait}"
-
 
 msgctxt "MsgWeyardCampaignHeartThreat"
 msgid "12082"
@@ -67134,7 +66788,6 @@ msgctxt "MsgWeyardCampaignLayanaPrivate"
 msgid "12096"
 msgstr "We'll keep our other\nconcern between us,\nIsaac. For now.{end_wait}"
 
-
 msgctxt "MsgWeyardCampaignAjaIodem"
 msgid "12097"
 msgstr "The quartermaster gave\nAja a copy of the routes\nour patrols use, my lord.{end_wait}"
@@ -67190,7 +66843,6 @@ msgstr "They gave us dry wool\nfor the road. I can leave\nwith the next group.{e
 msgctxt "MsgWeyardNorthroadTravelerReserve"
 msgid "12110"
 msgstr "The dry wool stays here.\nI will wait until my\ncoat is dry before I go.{end_wait}"
-
 
 msgctxt "MsgWeyardCampaignSearchMia"
 msgid "12111"
@@ -68583,7 +68235,6 @@ msgctxt "MsgWeyardParishShelterMind"
 msgid "12444"
 msgstr "My sister still has not\nreturned from the road.{end_wait}"
 
-
 msgctxt "MsgWeyardDockRumorAsk"
 msgid "12445"
 msgstr "About that girl we heard\nof on the quay...{end_wait}"
@@ -68603,7 +68254,6 @@ msgstr "That's where the story\nstarted. We still have\nno sighting of Jenna.{en
 msgctxt "MsgWeyardGateRumorChecked"
 msgid "12449"
 msgstr "The last rumor was wrong.\nTell me only what you\nsaw yourself.{end_wait}"
-
 
 msgctxt "MsgWeyardGaolReportIsaac"
 msgid "12450"
@@ -69025,7 +68675,6 @@ msgctxt "MsgWeyardBilibinRoadGearGiven"
 msgid "12554"
 msgstr "Keep your companions\nclose on the road.\nWe will watch this one.{end_wait}"
 
-
 msgctxt "MsgWeyardVaultSmokeFound"
 msgid "12555"
 msgstr "A pouch lay behind the\ncrate. A smoke bomb\nis still intact.{end_wait}"
@@ -69037,7 +68686,6 @@ msgstr "Take the Smoke Bomb?{end_now}"
 msgctxt "MsgWeyardVaultSmokeFull"
 msgid "12557"
 msgstr "No room in the bag.\nWe can come back for it.{end_wait}"
-
 
 msgctxt "MsgWeyardValeRescueDanger"
 msgid "12558"
@@ -69067,21 +68715,17 @@ msgctxt "MsgSurveyGuardianDirectReport"
 msgid "12564"
 msgstr "Isaac: The stone guardian\nin the ruins is defeated.\nThe crew can return.{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentVenusCopyIsaac"
 msgid "12565"
 msgstr "I asked for a copy of\nthe sketch at Kalay.\nDid you find another mark?{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentVenusCopyReply"
 msgid "12566"
 msgstr "You can search the\nrecords. I have the\nfragment itself.{end_wait}"
 
-
 msgctxt "MsgWeyardFragmentVenusPrivateIsaac"
 msgid "12567"
 msgstr "We left the sketch with\nthe tunnel guard. What\ndid you find?{end_wait}"
-
 
 msgctxt "MsgWeyardFragmentVenusPrivateReply"
 msgid "12568"
@@ -69539,7 +69183,6 @@ msgctxt "MsgAjaDockMerchantWitnessRecall"
 msgid "12681"
 msgstr "You saw her take what\nI had left. If anyone\nasks, tell them that.{end_wait}"
 
-
 msgctxt "MsgWeyardBabiFaranWitnessHint"
 msgid "12682"
 msgstr "Ask the man who saw\nthem pass. He may know\nhow the door opens.{end_wait}"
@@ -69547,7 +69190,6 @@ msgstr "Ask the man who saw\nthem pass. He may know\nhow the door opens.{end_wai
 msgctxt "MsgWeyardBabiFaranRevealHint"
 msgid "12683"
 msgstr "He saw a flash by the\nwall. Look to the left\nof the sealed door.{end_wait}"
-
 
 msgctxt "MsgVeilrestXianRoute"
 msgid "12684"
@@ -69896,7 +69538,6 @@ msgstr "Your bags are full. I'll\nkeep the Hard Nut here.{end_wait}"
 msgctxt "MsgWeyardMournhollowJointReward"
 msgid "12768"
 msgstr "Isaac received a Hard Nut!{end_wait}"
-
 
 msgctxt "MsgWeyardCoastalReliefBoat"
 msgid "12769"
@@ -70686,7 +70327,6 @@ msgctxt "MsgRiftAtroposApproachChoice"
 msgid "12965"
 msgstr "Approach the figure\nat the altar?{end_now}"
 
-
 msgctxt "MsgWeyardAshDockBait"
 msgid "12966"
 msgstr "They say a red-haired\ngirl passed this way.\nDid you hear them, Isaac?{end_wait}"
@@ -70763,6 +70403,14 @@ msgctxt "MsgWeyardParishOrchardAfter"
 msgid "12984"
 msgstr "I used to leave fruit\nwhere no one could see.\nNow I can fill the hall.{end_wait}"
 
+msgctxt "MsgWeyardRiftHeartDebt"
+msgid "12985"
+msgstr "Let me settle my debt\nfrom Suhalla first.{end_wait}"
+
+msgctxt "MsgWeyardRiftHeartOrder"
+msgid "12986"
+msgstr "You will leave him alive.\nI have use for his power.{end_wait}"
+
 msgctxt "MsgWeyardSanctumInscription"
 msgid "12987"
 msgstr "Still the water first.\nRaise the seed second.\nShift the stone third.{page_break}Then let sight reach\nbeyond the fourth circle.{end_wait}"
@@ -70778,6 +70426,34 @@ msgstr "The circle responds.\nThe next awaits.{end_wait}"
 msgctxt "MsgWeyardSanctumOpen"
 msgid "12990"
 msgstr "The four circles answer.\nThe northern seal opens.{end_wait}"
+
+msgctxt "MsgEnemyGraveKeeper"
+msgid "12991"
+msgstr "Grave Keeper"
+
+msgctxt "MsgEnemyBoneScribe"
+msgid "12992"
+msgstr "Bone Scribe"
+
+msgctxt "MsgWeyardAltinReserveAudience"
+msgid "12993"
+msgstr "We filed the Altin docket.\nThieves knew the route.\nKeep relief orders apart.{end_wait}"
+
+msgctxt "MsgWeyardOssuarySealedGrave"
+msgid "12994"
+msgstr "The lid has been sealed.\nNo name is carved here.\nOnly a date remains.{end_wait}"
+
+msgctxt "MsgWeyardGaolWardFreed"
+msgid "12995"
+msgstr "The bars are open...\nI can leave when I am\nready. Thank you.{end_wait}"
+
+msgctxt "MsgWeyardGaolWardFreedMind"
+msgid "12996"
+msgstr "I can hear footsteps.\nEven with the gate open,\nI keep waiting for them.{end_wait}"
+
+msgctxt "MsgWeyardTretRootsTactics"
+msgid "12997"
+msgstr "Seal the little ones\nto curb their Psynergy.{page_break}The larger one is weak\nto Sleep. Keep your\nwounds tended.{end_wait}"
 
 msgctxt "MsgWeyardSanctumRevealHint"
 msgid "12998"
@@ -70819,14 +70495,6 @@ msgctxt "MsgWeyardVeilrestPatientAfterMind"
 msgid "13007"
 msgstr "They brought us water.\nPerhaps we can stay\na while.{end_wait}"
 
-msgctxt "MsgWeyardRiftHeartDebt"
-msgid "12985"
-msgstr "Let me settle my debt\nfrom Suhalla first.{end_wait}"
-
-msgctxt "MsgWeyardRiftHeartOrder"
-msgid "12986"
-msgstr "You will leave him alive.\nI have use for his power.{end_wait}"
-
 msgctxt "MsgWeyardMournhollowCopyDesk"
 msgid "13008"
 msgstr "Loose pages lie here.\nThe names are repeated\nin a second hand.{end_wait}"
@@ -70835,30 +70503,18 @@ msgctxt "MsgWeyardMournhollowCopyDeskAfter"
 msgid "13009"
 msgstr "The duplicate list ends\non the same date.\nNo later entry remains.{end_wait}"
 
-msgctxt "MsgEnemyGraveKeeper"
-msgid "12991"
-msgstr "Grave Keeper"
+msgctxt "MsgWeyardFarewellAshQuestion"
+msgid "13010"
+msgstr "Ash Jenna asked me what\nI'd do if I couldn't\nsave everyone.{end_wait}"
 
-msgctxt "MsgEnemyBoneScribe"
-msgid "12992"
-msgstr "Bone Scribe"
+msgctxt "MsgWeyardFarewellGaretAnswer"
+msgid "13011"
+msgstr "You don't have to be\nthe one who saves\nall of us, Isaac.{end_wait}"
 
-msgctxt "MsgWeyardAltinReserveAudience"
-msgid "12993"
-msgstr "We filed the Altin docket.\nThieves knew the route.\nKeep relief orders apart.{end_wait}"
+msgctxt "MsgWeyardFarewellIsaacTrust"
+msgid "13012"
+msgstr "Then if I'm wrong,\nsay so. Don't let me\nlead you blindly.{end_wait}"
 
-msgctxt "MsgWeyardOssuarySealedGrave"
-msgid "12994"
-msgstr "The lid has been sealed.\nNo name is carved here.\nOnly a date remains.{end_wait}"
-
-msgctxt "MsgWeyardGaolWardFreed"
-msgid "12995"
-msgstr "The bars are open...\nI can leave when I am\nready. Thank you.{end_wait}"
-
-msgctxt "MsgWeyardGaolWardFreedMind"
-msgid "12996"
-msgstr "I can hear footsteps.\nEven with the gate open,\nI keep waiting for them.{end_wait}"
-
-msgctxt "MsgWeyardTretRootsTactics"
-msgid "12997"
-msgstr "Seal the little ones\nto curb their Psynergy.{page_break}The larger one is weak\nto Sleep. Keep your\nwounds tended.{end_wait}"
+msgctxt "MsgWeyardFarewellGaretPromise"
+msgid "13013"
+msgstr "Count on it.\nYou'd do the same\nfor me.{end_wait}"

@@ -3990,6 +3990,30 @@
       "context": "MsgWeyardTretRootsTactics",
       "text": "Seal the little ones\nto curb their Psynergy.{page_break}The larger one is weak\nto Sleep. Keep your\nwounds tended.{end_wait}",
       "reason": "Optional repeated Mind Read: Gnome rows are Seal-weak; Mauler is Sleep-weak. Does not grant abilities or alter enemy stats."
+    },
+    {
+      "id": "13010",
+      "context": "MsgWeyardFarewellAshQuestion",
+      "text": "Ash Jenna asked me what\nI'd do if I couldn't\nsave everyone.{end_wait}",
+      "reason": "Conditional post-Venus farewell after completed Lalivero Ash Jenna encounter; no changes to the original ship or Black Orb."
+    },
+    {
+      "id": "13011",
+      "context": "MsgWeyardFarewellGaretAnswer",
+      "text": "You don't have to be\nthe one who saves\nall of us, Isaac.{end_wait}",
+      "reason": "Conditional post-Venus farewell after completed Lalivero Ash Jenna encounter; no changes to the original ship or Black Orb."
+    },
+    {
+      "id": "13012",
+      "context": "MsgWeyardFarewellIsaacTrust",
+      "text": "Then if I'm wrong,\nsay so. Don't let me\nlead you blindly.{end_wait}",
+      "reason": "Conditional post-Venus farewell after completed Lalivero Ash Jenna encounter; no changes to the original ship or Black Orb."
+    },
+    {
+      "id": "13013",
+      "context": "MsgWeyardFarewellGaretPromise",
+      "text": "Count on it.\nYou'd do the same\nfor me.{end_wait}",
+      "reason": "Conditional post-Venus farewell after completed Lalivero Ash Jenna encounter; no changes to the original ship or Black Orb."
     }
   ],
   "item_slot_allocations": [
@@ -4267,6 +4291,27 @@
       "original": "Thank you for telling\\nher what we know,\\nnot what we hope.{end_wait}",
       "revised": "Thank you for sharing\nwhat we know,\nnot what we hope.{end_wait}",
       "reason": "Worker thanks either delivery route without assuming the recipient."
+    },
+    {
+      "id": "10413",
+      "context": "message",
+      "original": "{actor_name:1}, we're really\\ngoing to sea. I never\\nthought we'd get here.{end_wait}",
+      "revised": "All that way, {actor_name:1}.\nWe still haven't found\nJenna or Kraden.{end_wait}",
+      "reason": "Garet acknowledges the unresolved pursuit after Venus, without asserting anyone is dead."
+    },
+    {
+      "id": "10414",
+      "context": "message",
+      "original": "The ship's ready.\\nWe should leave\\nwhile we can.{end_wait}",
+      "revised": "We have a ship now.\nWe can look beyond\nthis shore.{end_wait}",
+      "reason": "Mia connects the new means of travel to the search; preserve the departure."
+    },
+    {
+      "id": "10415",
+      "context": "message",
+      "original": "It's a long way out.\\nWe'll stay together.\\nLet's go.{end_wait}",
+      "revised": "We still owe Babi\nour word. We must\nlook for Lemuria too.{end_wait}",
+      "reason": "Ivan preserves the Lemuria obligation alongside the search."
     }
   ]
 }

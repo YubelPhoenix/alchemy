@@ -55,9 +55,9 @@
 10410	MsgGotBlackOrb	{actor_name:1} got the Black\nOrb.{end_wait}
 10411	message	Babi's ship waits\nat the wharf. The guard\nwill let you through.{end_wait}
 10412	message	Go safely. If you\nfind Lemuria, bring\nword to Tolbi.{end_wait}
-10413	message	{actor_name:1}, we're really\ngoing to sea. I never\nthought we'd get here.{end_wait}
-10414	message	The ship's ready.\nWe should leave\nwhile we can.{end_wait}
-10415	message	It's a long way out.\nWe'll stay together.\nLet's go.{end_wait}
+10413	message	All that way, {actor_name:1}.\nWe still haven't found\nJenna or Kraden.{end_wait}
+10414	message	We have a ship now.\nWe can look beyond\nthis shore.{end_wait}
+10415	message	We still owe Babi\nour word. We must\nlook for Lemuria too.{end_wait}
 
 # The ship at Idejima was not Babi's.
 10417	message	Babi's ship is here,\nat Lalivero's wharf.{end_wait}
