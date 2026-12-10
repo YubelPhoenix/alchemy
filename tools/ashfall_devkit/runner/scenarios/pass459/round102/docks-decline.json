@@ -1,0 +1,118 @@
+{
+  "name": "Round102 Tolbi private statement decline",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 2,
+    "xz": [
+      152,
+      280
+    ],
+    "flags": [
+      "0x93e",
+      "0x8aa"
+    ],
+    "clear": [
+      "0x950",
+      "0xa39",
+      "0xa8a",
+      "0xb86"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_TolbiDocks",
+        "flags": {
+          "0xa39": 0,
+          "0xb86": 0
+        },
+        "actor_xz": {
+          "16": [
+            160,
+            248
+          ],
+          "17": [
+            136,
+            248
+          ]
+        }
+      }
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.65,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "aja-intercepts"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa39": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "16": [
+            -64,
+            -64
+          ],
+          "17": [
+            136,
+            248
+          ]
+        },
+        "flags": {
+          "0xa39": 1,
+          "0xb86": 0
+        },
+        "dialogue": "open"
+      }
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "shot": "merchant-offer"
+    },
+    {
+      "free": true,
+      "max": 35,
+      "wait": 0.7,
+      "reject_menu": true,
+      "pre": "RIGHT"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa39": 1,
+          "0xb86": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "control-returned"
+    }
+  ]
+}

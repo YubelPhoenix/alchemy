@@ -70998,3 +70998,7 @@ msgstr "The flame must reach the\nmarked stone before the\nfalling water douses 
 msgctxt "MsgVaultCaveSwitchAlreadySet"
 msgid "13153"
 msgstr "The switch is already set.\nThe mechanism has moved.{end_wait}"
+
+msgctxt "MsgAjaDockPrivateStatement"
+msgid "13154"
+msgstr "She has gone. Please,\nI need a word with you\nbefore you leave.{end_wait}"

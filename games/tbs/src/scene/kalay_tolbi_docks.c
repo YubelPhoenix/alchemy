@@ -1189,9 +1189,10 @@ static void KalayTolbiDocks_TalkToAja(void) {
   Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_MERCHANT, 0);
   Actor_FaceActor(ACTOR_DOCKS_MERCHANT, ACTOR_DOCKS_AJA, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiMerchant01);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiAja01);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND |
+                           SPEAKER_PORTRAIT_RIGHT, 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DOCKS_AJA, 0);
   Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_PARTY_LEADER, 0);
   if (GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE)) {
@@ -1199,20 +1200,37 @@ static void KalayTolbiDocks_TalkToAja(void) {
   } else {
     Event_SetMessageId(MsgWeyardAjaTolbiIsaacUnknown);
   }
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND |
+                           SPEAKER_PORTRAIT_LEFT, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiAja02);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND |
+                           SPEAKER_PORTRAIT_RIGHT, 0);
   Actor_FaceActor(ACTOR_DOCKS_AJA, ACTOR_DOCKS_MERCHANT, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiMerchant02);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT, 0);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_SetMessageId(MsgWeyardAjaTolbiAja03);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND |
+                           SPEAKER_PORTRAIT_RIGHT, 0);
   Event_SetMessageId(MsgWeyardAjaDockFinalOrder);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA, 0);
+  Event_ShowMessageAndWait(ACTOR_DOCKS_AJA | SPEAKER_WINDOW_BOTTOM_BAND |
+                           SPEAKER_PORTRAIT_RIGHT, 0);
   Actor_SetAnimationAndWait(ACTOR_DOCKS_MERCHANT, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_DOCKS_MERCHANT, ANIM_NOD);
+  // The merchant cannot safely volunteer evidence while Aja is listening.
+  // Follow the open road west, avoiding the merchant and the terrace edge.
+  Actor_WalkToAndWait(ACTOR_DOCKS_AJA, 160, 264);
+  Actor_WalkToAndWait(ACTOR_DOCKS_AJA, 104, 264);
+  Actor_WalkToAndWait(ACTOR_DOCKS_AJA, 56, 248);
+  Actor_WalkToAndWait(ACTOR_DOCKS_AJA, 24, 232);
+  Actor_SetPosition(ACTOR_DOCKS_AJA, PIXELS(-64), PIXELS(-64));
   GameFlag_Set(FLAG_WEYARD_AJA_DOCKS_WITNESSED);
+  if (!GameFlag_Get(FLAG_WEYARD_AJA_WAGE_STATEMENT) &&
+      !GameFlag_Get(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS)) {
+    Actor_FaceActor(ACTOR_DOCKS_MERCHANT, ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgAjaDockPrivateStatement);
+    Event_ShowMessageAndWait(ACTOR_DOCKS_MERCHANT | SPEAKER_WINDOW_BOTTOM_BAND, 0);
+  }
   KalayTolbiDocks_OfferWageStatement(ACTOR_DOCKS_MERCHANT);
   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   Event_End();

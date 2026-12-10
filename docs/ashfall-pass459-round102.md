@@ -1,0 +1,8 @@
+# Round 102 — Aja's departure and private Tolbi wage statement
+
+Base `cf2e48b9ed`. The signed wage statement previously appeared while Aja was still standing beside the merchant. Preserve the existing seizure/debt scene, prior-encounter branch, wage acceptance/refusal and independent Iodem order gating. After her last order, Aja walks around the merchant and down the western road toward Tolbi, exits the current scene, and only then can the merchant speak privately. Reuse the witnessed flag so she remains absent upon reentry. A fixed bottom dialogue band for the confrontation, with separate portrait sides, keeps the principal figures visible in sampled native frames. Add one registered message; no new flags, reward, stats, map, campaign trigger, or existing dialogue changes. The historical ledger now also reflects the author's Round94 Karis chronology correction; preserve the previous wording in editorial history, with no change to the actual Wraith script in this round.
+
+Final native headless mGBA 0.10.5: two exact-ROM diagnostic cases (45 steps). Actual first acceptance, continuous refusal/return to merchant/retry, native Save/Continue, Aja absent after reload, world exit on acceptance. Host tests 10/10; the initial stale ledger assertion was reconciled (no weakening of tests). 8432 story contracts; all 62 tracker assignments preserved, 356 warnings and zero release-blocking structural errors. Natural ship-to-Tolbi-to-Iodem progression and other approach angles remain open; the merchant's later ordinary dialogue framing has not been comprehensively audited. No main merge.
+
+ROM 24cd2c9643752d5c40a24bce091d849dd8db2717aede17c297468318d5e01302
+ELF 8d115284c21022845e1975dd64ca7c6f675ed29c10561be5456eff6d7c8b53be

@@ -4230,7 +4230,7 @@
     {
       "id": "13128",
       "context": "MsgRiftWraithApproach",
-      "text": "You look the same, Ivan.\nAs if nothing happened.{end_wait}",
+      "text": "You look so young, Ivan.\nAs if nothing happened.{end_wait}",
       "reason": "Round 66: author-approved Wraith arc confined to the Rift; conditional continuity with existing Ritual Room revelation."
     },
     {
@@ -4244,6 +4244,12 @@
       "context": "MsgRiftWraithIvanAfter",
       "text": "Not before this place.\nBut the way she\nlooked at me...{end_wait}",
       "reason": "Round 66: author-approved Wraith arc confined to the Rift; conditional continuity with existing Ritual Room revelation."
+    },
+    {
+      "id": "13154",
+      "context": "MsgAjaDockPrivateStatement",
+      "text": "She has gone. Please,\nI need a word with you\nbefore you leave.{end_wait}",
+      "reason": "Round102: the merchant approaches Isaac privately after Aja departs, only before the statement or independent orders are recorded."
     }
   ],
   "item_slot_allocations": [
@@ -4877,6 +4883,13 @@
       "previous": "How do you know my name?\\nWhy do you look like me?{end_wait}",
       "revised": "That face...\\nWhat did you just do?{end_wait}",
       "reason": "Stage acquisition of Mia’s likeness on screen while concealing Kegare’s true form."
+    },
+    {
+      "id": "13128",
+      "context": "MsgRiftWraithApproach",
+      "previous": "You look the same, Ivan.\\nAs if nothing happened.{end_wait}",
+      "revised": "You look so young, Ivan.\\nAs if nothing happened.{end_wait}",
+      "reason": "Round94 author correction: Karis knows Ivan from thirty years later; Ivan cannot remember her. Round102 reconciles the historical ledger only."
     }
   ]
 }
