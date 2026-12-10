@@ -1,0 +1,1115 @@
+{
+  "name": "Round109 Gaol connected depot comparison to archive and anonymous report",
+  "note": "Diagnostic Blackmere depot starting with prior account and ledger earned in fixture; no comparison, escort or Gaol/report progress seeded. Controller-only progression through optional quest; not natural campaign arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereDepot",
+    "entrance": 1,
+    "xz": [
+      184,
+      184
+    ],
+    "flags": [
+      "0x111",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160",
+      "0xa9e",
+      "0xa9f",
+      "0xaa0",
+      "0xaa4",
+      "0xaa5"
+    ],
+    "clear": [
+      "0xa8f",
+      "0xa90",
+      "0xa91",
+      "0xa92",
+      "0xa93",
+      "0xa94",
+      "0xa95",
+      "0xaa9",
+      "0xaaa",
+      "0xab0",
+      "0xab1",
+      "0xab2",
+      "0xab3",
+      "0xab4",
+      "0xac9",
+      "0xaa6",
+      "0xaf1",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereDepot",
+        "near": [
+          184,
+          176,
+          10
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 0.4
+    },
+    {
+      "shot": "clerk-approach"
+    },
+    {
+      "press": "A",
+      "wait": 2.0,
+      "hold": 0.35
+    },
+    {
+      "shot": "clerk-dialogue"
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xaa5": 1,
+          "0xaa6": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xaa6": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.35,
+      "wait": 1.2,
+      "max": 10,
+      "shots": true
+    },
+    {
+      "free": true,
+      "hold": 0.35,
+      "wait": 1,
+      "max": 6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaa5": 1,
+          "0xaa6": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "clerk-complete"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "escort-offer"
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolIntake",
+        "dialogue": "closed",
+        "flags": {
+          "0xaa6": 1
+        }
+      }
+    },
+    {
+      "shot": "escort-arrived"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolIntake",
+        "flags": {
+          "0xa8f": 0,
+          "0xa90": 0,
+          "0xa91": 0,
+          "0xa92": 0,
+          "0xa93": 0,
+          "0xa94": 0,
+          "0xa95": 0,
+          "0xaa9": 0,
+          "0xaaa": 0,
+          "0xab0": 0,
+          "0xab1": 0,
+          "0xab2": 0,
+          "0xab3": 0,
+          "0xab4": 0,
+          "0xac9": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolIntake",
+      "map": "Field_EditorGaolIntake",
+      "avoid_behaviors": [
+        1,
+        2,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa8f": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "walk_to": [
+        88,
+        152
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolIntake",
+      "map": "Field_EditorGaolIntake",
+      "avoid_behaviors": [
+        1,
+        2,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaa9": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "walk_to": [
+        164,
+        152
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolIntake",
+      "map": "Field_EditorGaolIntake",
+      "avoid_behaviors": [
+        1,
+        2,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa91": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "intake-earned-open"
+    },
+    {
+      "walk_to": [
+        216,
+        152
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolIntake",
+      "map": "Field_EditorGaolIntake",
+      "avoid_behaviors": [
+        1,
+        2,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "walk_to": [
+        216,
+        24
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolIntake"
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard"
+      }
+    },
+    {
+      "shot": "ward-arrival"
+    },
+    {
+      "walk_to": [
+        88,
+        152
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard",
+      "map": "Field_EditorGaolWard",
+      "avoid_behaviors": [
+        1,
+        2,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa92": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "walk_to": [
+        232,
+        280
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard",
+      "map": "Field_EditorGaolWard",
+      "avoid_behaviors": [
+        1,
+        2,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa94": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "ward-east-open"
+    },
+    {
+      "walk_to": [
+        248,
+        280
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        248,
+        264
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        264,
+        264
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        264,
+        232
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        376,
+        232
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        376,
+        184
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaaa": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "ward-marks-earned"
+    },
+    {
+      "walk_to": [
+        376,
+        200
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        264,
+        200
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        264,
+        136
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa95": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "ward-release-earned"
+    },
+    {
+      "walk_to": [
+        216,
+        136
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "walk_to": [
+        216,
+        24
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive"
+      }
+    },
+    {
+      "shot": "archive-arrival"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xab0": 0,
+          "0xab1": 0,
+          "0xab2": 0,
+          "0xab3": 0,
+          "0xab4": 0,
+          "0xac9": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        104,
+        104
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive",
+      "map": "Field_EditorGaolArchive",
+      "avoid_behaviors": [
+        1,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab0": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "ledger-earned"
+    },
+    {
+      "walk_to": [
+        312,
+        200
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive",
+      "map": "Field_EditorGaolArchive",
+      "avoid_behaviors": [
+        1,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab1": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "slip-earned"
+    },
+    {
+      "walk_to": [
+        232,
+        216
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive",
+      "map": "Field_EditorGaolArchive",
+      "avoid_behaviors": [
+        1,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab2": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "gate-open"
+    },
+    {
+      "walk_to": [
+        200,
+        88
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        200,
+        40
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        184,
+        40
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        184,
+        24
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "side-register-dialogue"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab3": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "side-register-reward"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        184,
+        40
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        200,
+        40
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        200,
+        88
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        200,
+        328
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "shot": "returned-to-archive-entrance"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xab0",
+          "0xab1",
+          "0xab2",
+          "0xab3",
+          "0xab4",
+          "0xac9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xab0": 1,
+          "0xab1": 1,
+          "0xab2": 1,
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolWard",
+        "flags": {
+          "0xa95": 1
+        }
+      }
+    },
+    {
+      "shot": "return-ward"
+    },
+    {
+      "walk_to": [
+        216,
+        360
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolWard"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolIntake",
+        "flags": {
+          "0xa91": 1,
+          "0xa95": 1
+        }
+      }
+    },
+    {
+      "shot": "return-intake"
+    },
+    {
+      "walk_to": [
+        216,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolIntake"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereDepot",
+        "flags": {
+          "0xa91": 1,
+          "0xa95": 1,
+          "0xab2": 1,
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "return-blackmere-depot"
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 4,
+      "budget": 35,
+      "expect_scene": "SceneId_BlackmereDepot"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereDepot",
+        "flags": {
+          "0xaa6": 1,
+          "0xab3": 1,
+          "0xaf1": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "report-start"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_BlackmereDepot",
+        "flags": {
+          "0xaa6": 1,
+          "0xab3": 1,
+          "0xaf1": 1
+        }
+      }
+    },
+    {
+      "shot": "report-completed"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xaf1",
+          "0xab3",
+          "0xab4",
+          "0xac9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_BlackmereDepot",
+        "flags": {
+          "0xaf1": 1,
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "report-persisted"
+    }
+  ]
+}

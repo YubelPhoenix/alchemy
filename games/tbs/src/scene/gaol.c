@@ -379,35 +379,35 @@ static void ArchiveVest(void) {
  if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||
      GameFlag_Get(FLAG_GAOL_ARCHIVE_VEST)) return;
  if (!GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS)) {
-   FieldMessage_Show(GameFlag_Get(FLAG_GAOL_WARD_MARKS) ? MsgWeyardGaolLockerNumber : MsgWeyardGaolLockerBoth,1);
+   FieldMessage_Show(GameFlag_Get(FLAG_GAOL_WARD_MARKS) ? MsgWeyardGaolLockerNumber : MsgWeyardGaolLockerBoth,0x41);
    return;
  }
  if (!GameFlag_Get(FLAG_GAOL_WARD_MARKS)) {
-   FieldMessage_Show(MsgWeyardGaolLockerCode,1);
+   FieldMessage_Show(MsgWeyardGaolLockerCode,0x41);
    return;
  }
  if (PartyInventory_Add(ITEM_WARDED_VEST)==-1) {
-   FieldMessage_Show(MsgWeyardGaolVestFull,1);
+   FieldMessage_Show(MsgWeyardGaolVestFull,0x41);
  } else {
    GameFlag_Set(FLAG_GAOL_ARCHIVE_VEST);
-   FieldMessage_Show(MsgWeyardGaolVestFound,1);
+   FieldMessage_Show(MsgWeyardGaolVestFound,0x41);
  }
 }
 static void ArchiveRegister(void) {
  Event_Start();
  if (GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN)) {
    if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ)) {
-     FieldMessage_Show(MsgWeyardGaolArchiveRegister,1);
+     FieldMessage_Show(MsgWeyardGaolArchiveRegister,0x41);
      GameFlag_Set(FLAG_GAOL_ARCHIVE_READ);
    } else if (GameFlag_Get(FLAG_GAOL_ARCHIVE_REWARD)) {
-     FieldMessage_Show(MsgWeyardGaolArchiveRepeat,1);
+     FieldMessage_Show(MsgWeyardGaolArchiveRepeat,0x41);
    }
    // Prioritize the evidence-earned equipment over the ordinary consumable
    // when only one inventory slot remains. Both remain independently retryable.
    ArchiveVest();
    if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_REWARD)) {
-     if (PartyInventory_Add(ITEM_VIAL)==-1) FieldMessage_Show(MsgWeyardGaolArchiveFull,1);
-     else { GameFlag_Set(FLAG_GAOL_ARCHIVE_REWARD); FieldMessage_Show(MsgWeyardGaolArchiveReward,1); }
+     if (PartyInventory_Add(ITEM_VIAL)==-1) FieldMessage_Show(MsgWeyardGaolArchiveFull,0x41);
+     else { GameFlag_Set(FLAG_GAOL_ARCHIVE_REWARD); FieldMessage_Show(MsgWeyardGaolArchiveReward,0x41); }
    }
  }
  Event_End();

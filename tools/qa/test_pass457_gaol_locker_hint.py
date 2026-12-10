@@ -11,7 +11,7 @@ enum{'''+','.join(symbols)+''',N};
 static int f[N],slots,depth,n,logbuf[10],vest,vial;
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void Event_Start(void){assert(depth++==0);}static void Event_End(void){assert(--depth==0);}
-static void FieldMessage_Show(int m,int a){assert(depth==1&&a==1&&n<10);logbuf[n++]=m;}
+static void FieldMessage_Show(int m,int a){assert(depth==1&&a==0x41&&n<10);logbuf[n++]=m;}
 static int PartyInventory_Add(int i){if(!slots)return -1;slots--;if(i==ITEM_WARDED_VEST)vest++;else {assert(i==ITEM_VIAL);vial++;}return 0;}
 '''+body+'''
 int main(void){for(int scraps=0;scraps<2;scraps++)for(int marks=0;marks<2;marks++)for(int capacity=0;capacity<3;capacity++)for(int claimed=0;claimed<2;claimed++)for(int opened=0;opened<2;opened++){

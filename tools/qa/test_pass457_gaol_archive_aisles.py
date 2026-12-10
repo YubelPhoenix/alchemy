@@ -34,7 +34,7 @@ def test_exact_shelf_relocation():
             old = b' if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||\n     !GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS) ||\n     !GameFlag_Get(FLAG_GAOL_WARD_MARKS) ||\n     GameFlag_Get(FLAG_GAOL_ARCHIVE_VEST)) return;'
             revised = b' if (!GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) ||\n     GameFlag_Get(FLAG_GAOL_ARCHIVE_VEST)) return;\n if (!GameFlag_Get(FLAG_GAOL_INTAKE_SCRAPS)) {\n   FieldMessage_Show(GameFlag_Get(FLAG_GAOL_WARD_MARKS) ? MsgWeyardGaolLockerNumber : MsgWeyardGaolLockerBoth,1);\n   return;\n }\n if (!GameFlag_Get(FLAG_GAOL_WARD_MARKS)) {\n   FieldMessage_Show(MsgWeyardGaolLockerCode,1);\n   return;\n }'
             assert archive(original).count(old)==1
-            assert archive(current)==archive(original).replace(old,revised)
+            assert archive(current).replace(b",0x41)", b",1)")==archive(original).replace(old,revised)
         elif f.endswith('/item_table.c'):
             # Later approved Vigil Ring allocation is the only post-aisles
             # item-table change. The archive reward row remains byte-exact.

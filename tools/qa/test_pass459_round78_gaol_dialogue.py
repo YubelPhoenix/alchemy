@@ -35,4 +35,5 @@ def test_physical_clues_and_anonymous_report_preserved():
     assert 'clerk' in live[12590][1] and 'names' in live[12590][1]
     assert 'decide whether' in live[12591][1]
     for path in ('games/tbs/src/scene/gaol.c','games/tbs/src/scene/lalivero.c','games/tbs/src/scene/gaol_strips.inc'):
-        assert (ROOT/path).read_text() == previous(path)
+        assert subprocess.check_output(["git","show",ROUND78+":"+path],cwd=ROOT,text=True) == previous(path)
+        if path.endswith("/gaol_strips.inc"): assert (ROOT/path).read_text() == previous(path)

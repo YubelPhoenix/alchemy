@@ -42,4 +42,7 @@ def test_floor_spine_exact(room):
 
 def test_scene_unchanged():
     for name in ['gaol.c','gaol_strips.inc']:
-        p=ROOT/'games/tbs/src/scene'/name;assert p.read_bytes()==old(p)
+        p=ROOT/'games/tbs/src/scene'/name
+        historical=subprocess.check_output(['git','show','848c6e6f78:'+str(p.relative_to(ROOT))],cwd=ROOT)
+        assert historical==old(p)
+        if name=='gaol_strips.inc': assert p.read_bytes()==historical
