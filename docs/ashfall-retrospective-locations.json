@@ -569,6 +569,110 @@
       ],
       "owner": "observatory",
       "status": "review_required"
+    },
+    {
+      "row": 257,
+      "scenes": [
+        "HollowRootsF1"
+      ],
+      "owner": "hollow-roots",
+      "status": "review_required"
+    },
+    {
+      "row": 258,
+      "scenes": [
+        "HollowRootsF2"
+      ],
+      "owner": "hollow-roots",
+      "status": "review_required"
+    },
+    {
+      "row": 259,
+      "scenes": [
+        "HollowRootsF3"
+      ],
+      "owner": "hollow-roots",
+      "status": "review_required"
+    },
+    {
+      "row": 260,
+      "scenes": [
+        "NorthroadMoonlightKeeperHome"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 261,
+      "scenes": [
+        "NorthroadMoonlightInn"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 262,
+      "scenes": [
+        "NorthroadMoonlightWesternHome"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 263,
+      "scenes": [
+        "NorthroadMoonlightEasternHome"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 264,
+      "scenes": [
+        "NorthroadMoonlightMeetingHouse"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 265,
+      "scenes": [
+        "NorthroadMoonlightVillage"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 266,
+      "scenes": [
+        "NorthroadNytheraAccess"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 267,
+      "scenes": [
+        "NorthroadNytheraReflection"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 268,
+      "scenes": [
+        "NorthroadNytheraSpillway"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
+    },
+    {
+      "row": 269,
+      "scenes": [
+        "NorthroadNytheraReceiver"
+      ],
+      "owner": "architecture",
+      "status": "review_required"
     }
   ],
   "additional_scope": [
