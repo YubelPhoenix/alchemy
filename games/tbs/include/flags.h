@@ -3471,3 +3471,6 @@
 // Wraith sightings are local to the Rift; never gate the Ritual duel.
 #define FLAG_RIFT_WRAITH_GLIMPSED 0xb43
 #define FLAG_RIFT_WRAITH_APPROACHED 0xb44
+
+// Alderwatch: one optional gift after the first Aja victory.
+#define FLAG_ALDERWATCH_AJA_GIFT 0xb45

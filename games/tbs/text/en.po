@@ -70976,3 +70976,31 @@ msgstr "How do you know my name?{end_wait}"
 msgctxt "MsgRiftWraithIvanAfter"
 msgid "13130"
 msgstr "Not before this place.\nBut the way she\nlooked at me...{end_wait}"
+
+msgctxt "MsgAlderwatchAjaGateAfter"
+msgid "13131"
+msgstr "I saw her leave.\nShe never once looked\nback at the village.{end_wait}"
+
+msgctxt "MsgAlderwatchAjaGiftOffer"
+msgid "13132"
+msgstr "My old leather gloves.\nThey served me well\non the winter patrol.{end_wait}"
+
+msgctxt "MsgAlderwatchAjaGiftChoice"
+msgid "13133"
+msgstr "Will you take them?{end_now}"
+
+msgctxt "MsgAlderwatchAjaGiftFull"
+msgid "13134"
+msgstr "Your pack is full.\nI can keep them here\nuntil you have room.{end_wait}"
+
+msgctxt "MsgAlderwatchAjaGiftDecline"
+msgid "13135"
+msgstr "Very well.\nThe offer stands.{end_wait}"
+
+msgctxt "MsgAlderwatchAjaScoutAfter"
+msgid "13136"
+msgstr "She walked down the road\nas if she knew it.\nI wish I had that nerve.{end_wait}"
+
+msgctxt "MsgAlderwatchAjaGateMind"
+msgid "13137"
+msgstr "She did not even run.\nWhat would I have done\nif she turned around?{end_wait}"

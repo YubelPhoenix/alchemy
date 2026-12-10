@@ -9,6 +9,8 @@
 #include "flags.h"
 #include "save_block.h"
 #include "ability_ids.h"
+#include "item_ids.h"
+#include "unit/game/game.h"
 #include "songs.h"
 #include "text/msg_ids.h"
 #include "unit/overworld/overworld.h"

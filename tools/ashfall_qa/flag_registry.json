@@ -1,5 +1,10 @@
 {
  "allocations": {
+  "0xb45": {
+   "name": "FLAG_ALDERWATCH_AJA_GIFT",
+   "owner": "GPT",
+   "state": "registered"
+  },
   "0x888": {
    "name": "FLAG_DARK_MENARDI_DUEL_DONE",
    "owner": "Ashfall",
