@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[About](#return-to-weyard) · [Features](#features-in-development) · [Download](#download) · [Installation](#installation) · [Development](#development-status) · [Credits](#credits)**
+**[About](#return-to-weyard) · [Features](#features-in-development) · [Characters](#new-faces-of-weyard) · [FAQ](docs/public/faq.md) · [Download](#download) · [Installation](#installation) · [Development](#development-status) · [Credits](#credits)**
 
 </div>
 
@@ -33,9 +33,30 @@ Ashfall preserves the foundations of the original adventure while exploring the 
 - **Expanded Weyard:** additional settlements, dungeons, optional quests and maritime exploration are being developed.
 - **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
 - **Expanded combat:** new abilities, battle mechanics and tactical challenges.
-- **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style.
+- **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style, with environmental lighting and a day/night cycle in development.
 
 These describe the project's scope, not a feature-complete public build. Some features remain experimental or are undergoing integration and gameplay testing.
+
+## New faces of Weyard
+
+Not everyone Isaac encounters belongs to the story you remember.
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/public/art/aja-idle.png" width="96" alt="Aja development sprite" /><br/><strong>Aja</strong><br/>A composed, calculating stranger whose ambitions extend beyond the party's immediate struggle.</td>
+<td width="50%" align="center"><img src="assets/ash_jenna/v2/idle1.png" width="96" alt="Ash Jenna development sprite" /><br/><strong>Ash Jenna</strong><br/>A disturbing reflection of a familiar face, whose presence calls the party's sense of certainty into question.</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="assets/kegare/idle1.png" width="96" alt="Kegare development sprite" /><br/><strong>Kegare</strong><br/>An unsettling adversary with a particular interest in Mia.</td>
+<td width="50%" align="center"><img src="assets/sarah/idle_new.png" width="96" alt="Sarah development sprite" /><br/><strong>Sarah</strong><br/>An independent investigator following a trail of her own.</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="assets/heart/v3/idle1.png" width="96" alt="??? Heart development sprite" /><br/><strong>??? Heart</strong><br/>A disfigured warrior with an unexplained hatred of Isaac.</td>
+<td width="50%" align="center"><img src="assets/mystery/idle0.png" width="96" alt="??? development sprite" /><br/><strong>???</strong><br/>A concealed figure whose purpose and identity remain unknown.</td>
+</tr>
+</table>
+
+*Development sprite artwork from the existing project. These are not battle screenshots, and the designs may be refined before release. Character origins and story outcomes are intentionally withheld.*
 
 ## Download
 
@@ -48,9 +69,9 @@ Public downloads are intended to be IPS patch packages, accompanied by installat
 
 ## Gameplay screenshots
 
-A spoiler-free gallery of authentic in-game captures is planned for the first release. The banner above is promotional artwork, not a gameplay screenshot.
+A spoiler-free gallery of authentic mGBA captures is being prepared to show exploration, new locations and combat. The banner is promotional artwork; the character sprites above are development art, not gameplay screenshots.
 
-<!-- Add verified in-game captures here using relative repository image paths. -->
+See the [development roadmap](docs/public/roadmap.md) for the scope of the upcoming previews.
 
 ## Installation
 
@@ -75,6 +96,12 @@ Keep a backup of your original ROM and save files. A fresh save is recommended f
 ## Development status
 
 Ashfall is under active development across story, exploration, combat and technical integration. The first public release remains subject to gameplay acceptance and distribution review. A successful build alone does not establish gameplay readiness.
+
+For players and visitors:
+
+- [Development roadmap](docs/public/roadmap.md) — priorities and milestones, without release-date promises.
+- [Frequently asked questions](docs/public/faq.md) — scope, compatibility, downloads and feedback.
+- [Report a bug or share feedback](https://github.com/YubelPhoenix/alchemy/issues/new/choose) — use the relevant template and identify the build.
 
 For contributors and technical readers:
 
