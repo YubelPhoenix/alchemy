@@ -130,6 +130,8 @@
 
 #include "flags.h"
 #include "ash_warp.h"
+#define SARAH_SCENE_SPEAKER_FLAGS (SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT)
+#define SARAH_SCENE_FRAME() FieldCamera_MoveTo(PIXELS(300), -1, PIXELS(358), 0)
 #include "sarah_fight.h"
 #include "djinn_ids.h"
 #include "songs.h"
@@ -582,7 +584,7 @@ const struct Trigger *Kalay_GetTriggers(void) {
 /// Sarah's next message, shown with her own mugshot.
 static void Kalay_SarahSays(void) {
   GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
-  Event_ShowMessageThenWait(ACTOR_SARAH, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_SARAH | SARAH_SCENE_SPEAKER_FLAGS, 0, 20);
   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
 }
 
@@ -591,6 +593,7 @@ static void Kalay_SarahSays(void) {
 static void Kalay_TalkToSarah(void) {
   s32 returning;
   Event_Start();
+  SARAH_SCENE_FRAME();
   /* Legacy notice holders have already heard the lead. Independent
    * evidence exchanges below remain available after a refusal. */
   returning = GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_MET) ||
@@ -608,7 +611,7 @@ static void Kalay_TalkToSarah(void) {
   if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
     Event_SetMessageId(MsgWeyardSarahTracksIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
     Event_SetMessageId(MsgWeyardSarahTracksAnswer);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
@@ -619,7 +622,7 @@ static void Kalay_TalkToSarah(void) {
       GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) {
     Event_SetMessageId(MsgWeyardSarahUpperTrace);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
     Event_SetMessageId(MsgWeyardSarahUpperTraceReply);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
@@ -627,7 +630,7 @@ static void Kalay_TalkToSarah(void) {
   if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
     Event_SetMessageId(MsgWeyardMogallRecordSarahIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
     Event_SetMessageId(MsgWeyardMogallRecordSarahReply);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
@@ -637,7 +640,7 @@ static void Kalay_TalkToSarah(void) {
       GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
     Event_SetMessageId(MsgWeyardMogallRescueSarahIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
     Event_SetMessageId(MsgWeyardMogallRescueSarahReply);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
@@ -645,7 +648,7 @@ static void Kalay_TalkToSarah(void) {
   if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
     Event_SetMessageId(MsgSarahEscortIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
     Event_SetMessageId(MsgSarahEscortReply);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_ESCORT_SHARED);
@@ -653,7 +656,7 @@ static void Kalay_TalkToSarah(void) {
   if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
     Event_SetMessageId(MsgWeyardSarahMournhollowIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
     Event_SetMessageId(MsgWeyardSarahMournhollowReply);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
@@ -666,7 +669,7 @@ static void Kalay_TalkToSarah(void) {
     Event_SetMessageId(MsgWeyardSarahKalayNotice);
     Kalay_SarahSays();
     Event_SetMessageId(MsgWeyardKalayMerchantNotice);
-    Event_ShowMessageThenWait(ACTOR_ITEM_MERCHANT, 0, 10);
+    Event_ShowMessageThenWait(ACTOR_ITEM_MERCHANT | SPEAKER_WINDOW_BOTTOM_BAND, 0, 10);
     Event_SetMessageId(MsgWeyardSarahKalayOthers);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_KALAY_NOTICE);
@@ -675,14 +678,14 @@ static void Kalay_TalkToSarah(void) {
   }
   if (!returning) {
     Event_SetMessageId(MsgDarkSarahIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
     Event_SetMessageId(GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT)
                        ? MsgSarahKalayRematch : MsgDarkSarahChallenge);
     Kalay_SarahSays();
   }
   // The merchant's missing-person list is independent of Isaac's duel.
   Event_SetMessageId(MsgWeyardSarahSparChoice);
-  FieldMessage_ShowAtActor(ACTOR_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
     Event_SetMessageId(MsgWeyardSarahKalayDefer);
     Kalay_SarahSays();

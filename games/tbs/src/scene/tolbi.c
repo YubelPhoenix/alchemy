@@ -61,6 +61,8 @@
 #include "event_layer.h"
 #include "event_inline.h"
 #include "ash_warp.h"
+#define SARAH_SCENE_SPEAKER_FLAGS (SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT)
+#define SARAH_SCENE_FRAME() FieldCamera_MoveTo(PIXELS(232), -1, PIXELS(336), 0)
 #include "sarah_fight.h"
 #include "world_state.h"
 #include "text/msg_ids.h"
@@ -593,7 +595,7 @@ static s32 Tolbi_SarahListFollowup(void) {
   }
   SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListPending);
   Event_SetMessageId(MsgWeyardSarahListWithdrawChoice);
-  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
     GameFlag_Clear(FLAG_WEYARD_SARAH_LIST_REQUEST);
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListWithdraw);
@@ -658,6 +660,7 @@ static void Tolbi_SarahMogallReports(void) {
 
 static void Tolbi_TalkToSarah(void) {
   Event_Start();
+  SARAH_SCENE_FRAME();
   Tolbi_SarahRouteRelay();
   Tolbi_SarahTracks();
   Tolbi_SarahUpperTrace();
@@ -691,7 +694,7 @@ static void Tolbi_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListOffer);
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListAsk);
     Event_SetMessageId(MsgWeyardSarahListChoice);
-    FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+    FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
     if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
       SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListAccepted);
       GameFlag_Set(FLAG_WEYARD_SARAH_LIST_REQUEST);
@@ -707,7 +710,7 @@ static void Tolbi_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgSarahTolbiRematch);
   }
   Event_SetMessageId(MsgWeyardSarahListSparChoice);
-  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
     SARAH_START_BATTLE(2, SceneId_Tolbi);
   } else {

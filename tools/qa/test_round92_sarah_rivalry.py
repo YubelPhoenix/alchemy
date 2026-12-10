@@ -8,7 +8,7 @@ def test_earned_rematches_preserve_unearned_and_repeat_routes():
     run_c('''#include <assert.h>
 enum {FLAG_DARK_SARAH_VAULT_FOUGHT, FLAG_DARK_SARAH_FOUGHT};
 enum {MsgDarkSarahIsaac, MsgSarahKalayRematch, MsgDarkSarahChallenge, MsgDarkSarahTolbiIsaac, MsgDarkSarahTolbiChallenge, MsgSarahTolbiRematch};
-enum {ACTOR_PARTY_LEADER, ACTOR_TOLBI_SARAH};
+enum {ACTOR_PARTY_LEADER, ACTOR_TOLBI_SARAH, SARAH_SCENE_SPEAKER_FLAGS=0xE000};
 static int f[2], seen[6], msg;
 static int GameFlag_Get(int id){return f[id];}
 static void Event_SetMessageId(int m){msg=m;}

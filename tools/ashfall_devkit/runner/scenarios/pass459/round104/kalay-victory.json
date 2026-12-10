@@ -1,0 +1,166 @@
+{
+  "name": "Round104 kalay actual rivalry victory and framing",
+  "note": "Diagnostic seeded earlier fight; ordinary town input, actual battle, native Save/Continue. Boosted party; not representative combat balance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 9,
+    "xz": [
+      300,
+      342
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0x8ec"
+    ],
+    "clear": [
+      "0x950",
+      "0x8e5",
+      "0xb37",
+      "0xa25",
+      "0xa9a",
+      "0xacc",
+      "0xa97",
+      "0xb23",
+      "0x8e6"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "flags": {
+          "0xb37": 0,
+          "0xa25": 0,
+          "0x8e5": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8,
+      "max": 60,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 383,
+        "flags": {
+          "0x8e6": 1,
+          "0x8e5": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "sarah-formation"
+    },
+    {
+      "shot": "battle"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "open",
+        "sequence_result": 1
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5,
+      "max": 350
+    },
+    {
+      "wait": 2
+    },
+    {
+      "shot": "victory-page-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "victory-page-2"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x8e5": 1,
+          "0x8e6": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 60
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "flags": {
+          "0x8e5": 1,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "departed"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8e5",
+          "0x8e6"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0x8e5": 1,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ]
+}

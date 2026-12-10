@@ -9,12 +9,19 @@
 #include "flags.h"
 #include "ash_warp.h"
 
+/* Only scenes opting in use staged framing; Vault and Lalivero retain their
+ * existing layout. Frame again after the battle transition. */
+#ifndef SARAH_SCENE_SPEAKER_FLAGS
+#define SARAH_SCENE_SPEAKER_FLAGS 0
+#define SARAH_SCENE_FRAME() ((void)0)
+#endif
+
 /// Her next message, shown with her own mugshot.
 #define SARAH_SAYS(actorId, message)                                           \
   do {                                                                         \
     Event_SetMessageId(message);                                               \
     GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);                                    \
-    Event_ShowMessageThenWait((actorId), 0, 20);                               \
+    Event_ShowMessageThenWait((actorId) | SARAH_SCENE_SPEAKER_FLAGS, 0, 20);                               \
     GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);                                  \
   } while (0)
 
@@ -22,7 +29,7 @@
 #define SARAH_ISAAC_SAYS(message)                                              \
   do {                                                                         \
     Event_SetMessageId(message);                                               \
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);                       \
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);                       \
   } while (0)
 
 /// Her battle at `stage` has been started here and not yet settled; a battle
@@ -107,6 +114,7 @@
       WaitFrames(1); \
       Event_StartScreenTransition(); \
       Event_WaitTransitionFrames(); \
+      SARAH_SCENE_FRAME(); \
       SARAH_SAYS((actorId), (beatenMessage)); \
       leave; \
       Actor_SetPosition((actorId), PIXELS(0), PIXELS(0)); \
