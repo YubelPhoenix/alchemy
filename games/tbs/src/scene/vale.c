@@ -1719,6 +1719,16 @@ static void Vale_TalkToAshJenna(void) {
   Vale_AshJennaSays();
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
   Vale_AshJennaSays();
+  Event_SetMessageId(MsgWeyardAshValeChoice);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_OpenMessage(ACTOR_ASH_JENNA_AFTER_KALAY, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardAshValeRefusal);
+    Vale_AshJennaSays();
+    Event_End();
+    return;
+  }
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 4);

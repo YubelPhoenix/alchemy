@@ -71004,3 +71004,12 @@ msgstr "She walked down the road\nas if she knew it.\nI wish I had that nerve.{e
 msgctxt "MsgAlderwatchAjaGateMind"
 msgid "13137"
 msgstr "She did not even run.\nWhat would I have done\nif she turned around?{end_wait}"
+
+
+msgctxt "MsgWeyardAshValeChoice"
+msgid "13138"
+msgstr "Will you fight me, Isaac?{end_now}"
+
+msgctxt "MsgWeyardAshValeRefusal"
+msgid "13139"
+msgstr "Go on, then.\nTell your mother why\nyou left me here.{end_wait}"
