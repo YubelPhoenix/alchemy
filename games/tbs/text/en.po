@@ -70973,3 +70973,15 @@ msgstr "Mother is humming again.\nI like that sound.{end_wait}"
 msgctxt "MsgWeyardVeilrestFamilyHomeMind"
 msgid "13127"
 msgstr "I can stop watching\nthe door every night.{end_wait}"
+
+msgctxt "MsgRiftWraithApproach"
+msgid "13128"
+msgstr "You look the same, Ivan.\nAs if nothing happened.{end_wait}"
+
+msgctxt "MsgRiftWraithIvanQuestion"
+msgid "13129"
+msgstr "How do you know my name?{end_wait}"
+
+msgctxt "MsgRiftWraithIvanAfter"
+msgid "13130"
+msgstr "Not before this place.\nBut the way she\nlooked at me...{end_wait}"

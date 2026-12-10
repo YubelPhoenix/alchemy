@@ -7,14 +7,15 @@ class Fractured(unittest.TestCase):
         code=section('umbral_rift.c','static void UmbralRift_FracturedGate(void) {','static struct SceneEntrance sUmbralFracturedEntrances')
         run_c('''#include <assert.h>
 enum{FLAG_DARK_RIFT_PAIR_MAZE,FLAG_DARK_RIFT_SHORTCUT_OPEN,FLAG_RIFT_FRACTURED_VALE,FLAG_RIFT_FRACTURED_KALAY,SE_WARP,UMBRAL_FRACTURED_TO_MAZE,MsgRiftFracturedGate};
-static int flags[4],start,end,exit_req,sounds,shown,retreated,speed;
+static int flags[4],start,end,exit_req,sounds,shown,retreated,speed,glimpses;
+static void UmbralRift_WraithGlimpse(void){glimpses++;}
 #define PIXELS(x) ((x)*65536)
 #define ACTOR_PARTY_LEADER 0
 static void Actor_SetSpeed(int a,int v,int accel){assert(a==0&&v==PIXELS(1)&&accel==PIXELS(1)/2);speed++;}
 static void Actor_WalkToAndWait(int a,int x,int z){assert(a==0&&x==376&&z==120&&shown==1&&end==0);retreated++;}
 static int GameFlag_Get(int f){return flags[f];}static void Event_Start(void){start++;}static void Event_End(void){end++;}
 static void Sound_PlaySong(int x){assert(x==SE_WARP);sounds++;}static void Import_EventSetExitRequest(int x){assert(x==UMBRAL_FRACTURED_TO_MAZE);exit_req++;}static void FieldMessage_Show(int x,int a){assert(x==MsgRiftFracturedGate&&a==1);shown++;}
-'''+code+'''int main(void){for(int m=0;m<16;m++){for(int i=0;i<4;i++)flags[i]=(m>>i)&1;start=end=exit_req=sounds=shown=retreated=speed=0;UmbralRift_FracturedGate();int open=flags[0]||flags[1]||(flags[2]&&flags[3]);assert(start==1&&end==1&&exit_req==open&&sounds==open&&shown==!open&&retreated==!open&&speed==!open);}return 0;}''')
+'''+code+'''int main(void){for(int m=0;m<16;m++){for(int i=0;i<4;i++)flags[i]=(m>>i)&1;start=end=exit_req=sounds=shown=retreated=speed=glimpses=0;UmbralRift_FracturedGate();int open=flags[0]||flags[1]||(flags[2]&&flags[3]);assert(start==1&&end==1&&exit_req==open&&sounds==open&&shown==!open&&retreated==!open&&speed==!open&&glimpses==open);}return 0;}''')
     def test_two_independent_discoveries_and_repeats(self):
         code=section('umbral_rift.c','static void UmbralRift_FracturedRemember(s32 flag, s32 message) {','static void UmbralRift_FracturedGate(void)')
         run_c('''#include <assert.h>

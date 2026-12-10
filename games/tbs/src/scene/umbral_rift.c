@@ -166,7 +166,7 @@ enum { UMBRAL_FRACTURED_FROM_MAZE = 1 };
 enum { UMBRAL_FRACTURED_TO_CROSSBONE = 1, UMBRAL_FRACTURED_TO_MAZE = 2,
        UMBRAL_FRACTURED_VALE_STEP = 38, UMBRAL_FRACTURED_KALAY_STEP = 39,
        UMBRAL_FRACTURED_GATE_STEP = 40 };
-enum { ACTOR_FRACTURED_VALE = ACTOR_FIRST_PLACED, ACTOR_FRACTURED_KALAY };
+enum { ACTOR_FRACTURED_VALE = ACTOR_FIRST_PLACED, ACTOR_FRACTURED_KALAY, ACTOR_FRACTURED_WRAITH };
 
 enum { UMBRAL_ARCHIVE_TO_MEMORY = 1 };
 enum { ACTOR_ARCHIVE_WEST = ACTOR_FIRST_PLACED, ACTOR_ARCHIVE_EAST, ACTOR_ARCHIVE_REWARD };
@@ -185,7 +185,8 @@ enum { UMBRAL_CAUSEWAY_WEST_STEP = 0x22, UMBRAL_CAUSEWAY_EAST_STEP = 0x23 };
 /// ??? and Heart where they are glimpsed: after the feature in the Fountain
 /// Hall and Memory Room, the only actors in the Twin Maze.
 enum { ACTOR_PAIR_MYSTERY = ACTOR_FIRST_PLACED + 1, ACTOR_PAIR_HEART };
-enum { ACTOR_MAZE_MYSTERY = ACTOR_FIRST_PLACED, ACTOR_MAZE_HEART };
+enum { ACTOR_MAZE_MYSTERY = ACTOR_FIRST_PLACED, ACTOR_MAZE_HEART, ACTOR_MAZE_WRAITH };
+enum { UMBRAL_WRAITH_APPROACH_STEP = 0x24 };
 
 enum {
   ACTOR_RIFT_MYSTERY = ACTOR_FIRST_PLACED,
@@ -199,6 +200,7 @@ static void UmbralRift_PairEcho(s32 mystery, s32 heart, s32 flag, s32 facing);
 static void UmbralRift_PairShow(s32 mystery, s32 heart);
 static void UmbralRift_KarisAftermath(void);
 static void UmbralRift_PairDark(void);
+static void UmbralRift_WraithPrepare(s32 actor);
 
 /// The floor cells before each echo of ??? and Heart.
 enum { UMBRAL_ECHO_STEP = 0x20 };
@@ -486,6 +488,12 @@ s32 UmbralRift_Initialize(void) {
     } else Sound_PlaySong(MUS_UMBRAL_RIFT);
     return 0;
   }
+  // The two Wraith glimpses are independent of the throne pair. A cleared
+  // Ritual duel suppresses both even on legacy saves with no sighting flags.
+  if (UMBRAL_SCENE_IS(UmbralFractured))
+    UmbralRift_WraithPrepare(ACTOR_FRACTURED_WRAITH);
+  if (UMBRAL_SCENE_IS(UmbralMaze))
+    UmbralRift_WraithPrepare(ACTOR_MAZE_WRAITH);
   // Reconstruct earned bridges on every entry, including native Continue.
   if (UMBRAL_SCENE_IS(UmbralFractured)) {
     if (GameFlag_Get(FLAG_RIFT_FRACTURED_VALE))
@@ -562,6 +570,62 @@ static void UmbralRift_FlickerOut(s32 a, s32 b) {
     Actor_ConfigureSpriteColor(b, SPRITE_COLOR_BLACK);
     Event_WaitFrames(6 - i);
   }
+}
+
+// Keep the same silhouette as the Ritual Room. Missing actors are normal
+// once a sighting flag is set; never spawn a second Wraith after victory.
+static void UmbralRift_WraithPrepare(s32 actor) {
+  if (!Actor_GetById(actor)) return;
+  if (GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN)) {
+    Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_HIDDEN);
+    Actor_SetPosition(actor, PIXELS(-9), PIXELS(488));
+  } else {
+    Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_BLACK);
+    Actor_SetSpritePriority(actor, 1);
+  }
+}
+
+static void UmbralRift_WraithVanish(s32 actor, s32 seen) {
+  UmbralRift_FlickerOut(actor, actor);
+  Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(actor, PIXELS(-9), PIXELS(488));
+  GameFlag_Set(seen);
+}
+
+// A silent first glimpse, distinct from the two historical echoes. The
+// gate still opens normally; the apparition never controls access.
+static void UmbralRift_WraithGlimpse(void) {
+  if (GameFlag_Get(FLAG_RIFT_WRAITH_GLIMPSED) ||
+      GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) ||
+      !Actor_GetById(ACTOR_FRACTURED_WRAITH)) return;
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 0);
+  Event_WaitFrames(45);
+  Actor_FaceDirection(ACTOR_FRACTURED_WRAITH, FACING_EAST, 0);
+  Event_WaitFrames(20);
+  UmbralRift_WraithVanish(ACTOR_FRACTURED_WRAITH, FLAG_RIFT_WRAITH_GLIMPSED);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+}
+
+// Near the Ritual arch she addresses Ivan, not Isaac. No name or family
+// relationship is disclosed. The player can enter the duel regardless.
+static void UmbralRift_WraithApproach(void) {
+  if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED) ||
+      GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) ||
+      !Actor_GetById(ACTOR_MAZE_WRAITH)) return;
+  Event_Start();
+  // The door's overhang clips Isaac at the trigger cells. Step back onto
+  // the clear corridor before framing the apparition and Ivan's reply.
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 392, 280);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 0);
+  Actor_FaceDirection(ACTOR_MAZE_WRAITH, FACING_WEST, 0);
+  Event_WaitFrames(20);
+  FieldMessage_Show(MsgRiftWraithApproach, 1);
+  UmbralRift_Say(MsgRiftWraithIvanQuestion, ACTOR_IVAN);
+  Actor_FaceDirection(ACTOR_MAZE_WRAITH, FACING_NORTH, 0);
+  Event_WaitFrames(36);
+  UmbralRift_WraithVanish(ACTOR_MAZE_WRAITH, FLAG_RIFT_WRAITH_APPROACHED);
+  Event_End();
 }
 
 /// ??? and Heart stand in black as the room fades in, a moment, then flicker
@@ -970,6 +1034,9 @@ static struct ActorTemplate sUmbralMazeActorTemplates[] = {
     {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_PAIR_MAZE,
      MOVEMENT_TYPE_STAND, PIXELS(272), 0, PIXELS(520), FACING_EAST,
      TALK_FACING_KEEP, 0},
+    {SPRITE_YOUNG_WOMAN_IN_GREEN, FLAG_RIFT_WRAITH_APPROACHED,
+     MOVEMENT_TYPE_STAND, PIXELS(440), 0, PIXELS(280), FACING_WEST,
+     TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1111,6 +1178,10 @@ static struct Trigger sUmbralMazeTriggers[] = {
     {TRIGGER_EXIT, EDITOR_MAZE_TO_HARMEL_EAST, CONDITION_ALWAYS, EDITOR_MAZE_TO_HARMEL_EAST},
     {TRIGGER_STEP, UMBRAL_ECHO_STEP, FLAG_DARK_RIFT_PAIR_MAZE,
      EVENT(UmbralRift_ApproachMazeEcho)},
+    {TRIGGER_STEP, UMBRAL_WRAITH_APPROACH_STEP, FLAG_RIFT_WRAITH_APPROACHED,
+     EVENT(UmbralRift_WraithApproach)},
+    {TRIGGER_TALK, ACTOR_MAZE_WRAITH, FLAG_RIFT_WRAITH_APPROACHED,
+     EVENT(UmbralRift_WraithApproach)},
     {TRIGGERS_END},
 };
 
@@ -1241,7 +1312,9 @@ static void UmbralRift_KarisAftermath(void) {
   GameFlag_Set(FLAG_DARK_RIFT_KARIS_BEATEN);
   UmbralRift_Say(MsgDarkRiftKaris005, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris017, ACTOR_GARET);
-  UmbralRift_Say(MsgDarkRiftKaris018, ACTOR_IVAN);
+  UmbralRift_Say(GameFlag_Get(FLAG_RIFT_WRAITH_GLIMPSED) ||
+                 GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED) ?
+                 MsgRiftWraithIvanAfter : MsgDarkRiftKaris018, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris019, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftKaris020, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris021, ACTOR_PARTY_LEADER);
@@ -1513,6 +1586,7 @@ static void UmbralRift_FracturedGate(void) {
       GameFlag_Get(FLAG_DARK_RIFT_SHORTCUT_OPEN) ||
       (GameFlag_Get(FLAG_RIFT_FRACTURED_VALE) && GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY))) {
     Sound_PlaySong(SE_WARP);
+    UmbralRift_WraithGlimpse();
     Import_EventSetExitRequest(UMBRAL_FRACTURED_TO_MAZE);
   } else {
     FieldMessage_Show(MsgRiftFracturedGate, 1);
@@ -1533,6 +1607,9 @@ static struct ActorTemplate sUmbralFracturedActors[] = {
      PIXELS(120), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
      PIXELS(520), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_YOUNG_WOMAN_IN_GREEN, FLAG_RIFT_WRAITH_GLIMPSED,
+     MOVEMENT_TYPE_STAND, PIXELS(408), 0, PIXELS(104), FACING_SOUTH,
+     TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 static struct Trigger sUmbralFracturedTriggers[] = {

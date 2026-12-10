@@ -4226,6 +4226,24 @@
       "context": "MsgWeyardVeilrestFamilyHomeMind",
       "text": "I can stop watching\nthe door every night.{end_wait}",
       "reason": "Veilrest child’s visible return home after herb donation; existing aid flag only."
+    },
+    {
+      "id": "13128",
+      "context": "MsgRiftWraithApproach",
+      "text": "You look the same, Ivan.\nAs if nothing happened.{end_wait}",
+      "reason": "Round 66: author-approved Wraith arc confined to the Rift; conditional continuity with existing Ritual Room revelation."
+    },
+    {
+      "id": "13129",
+      "context": "MsgRiftWraithIvanQuestion",
+      "text": "How do you know my name?{end_wait}",
+      "reason": "Round 66: author-approved Wraith arc confined to the Rift; conditional continuity with existing Ritual Room revelation."
+    },
+    {
+      "id": "13130",
+      "context": "MsgRiftWraithIvanAfter",
+      "text": "Not before this place.\nBut the way she\nlooked at me...{end_wait}",
+      "reason": "Round 66: author-approved Wraith arc confined to the Rift; conditional continuity with existing Ritual Room revelation."
     }
   ],
   "item_slot_allocations": [

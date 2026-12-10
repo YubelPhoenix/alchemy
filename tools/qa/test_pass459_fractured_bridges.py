@@ -53,7 +53,10 @@ def test_packed_independent_world_bridges_preserve_base_and_triggers():
 def test_existing_gate_and_return_are_unmodified_and_reapply_is_flag_based():
     t=(ROOT/SCENE).read_text();before=old(SCENE)
     a='static void UmbralRift_FracturedGate(void) {'; b='// Optional archive:'
-    assert t.split(a,1)[1].split(b,1)[0]==before.split(a,1)[1].split(b,1)[0]
+    # The author-approved local Wraith sighting adds one non-gating call and actor.
+    current=t.split(a,1)[1].split(b,1)[0]
+    current=current.replace('    UmbralRift_WraithGlimpse();\n','').replace('    {SPRITE_YOUNG_WOMAN_IN_GREEN, FLAG_RIFT_WRAITH_GLIMPSED,\n     MOVEMENT_TYPE_STAND, PIXELS(408), 0, PIXELS(104), FACING_SOUTH,\n     TALK_FACING_KEEP, 0},\n','')
+    assert current==before.split(a,1)[1].split(b,1)[0]
     init=t.split('s32 UmbralRift_Initialize(void) {',1)[1].split('// Reaching the Memory Room',1)[0]
     for flag,side in (('VALE','West'),('KALAY','East')):
         assert f'if (GameFlag_Get(FLAG_RIFT_FRACTURED_{flag}))\n      UmbralRift_ApplyFracturedBridge(sFractured{side}Bridge);' in init

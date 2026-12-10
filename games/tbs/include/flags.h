@@ -3467,3 +3467,7 @@
 /* Nythera: containment and reward remain separate for full-bag retries. */
 #define FLAG_NYTHERA_CONTAINED 0xb41
 #define FLAG_NYTHERA_REWARD 0xb42
+
+// Wraith sightings are local to the Rift; never gate the Ritual duel.
+#define FLAG_RIFT_WRAITH_GLIMPSED 0xb43
+#define FLAG_RIFT_WRAITH_APPROACHED 0xb44
