@@ -60748,10 +60748,7 @@ msgstr ""
 
 msgctxt "MsgDarkKegareIsaacReady"
 msgid "10821"
-msgstr ""
-"Stay away from Mia,\n"
-"Kegare. We won't let you\n"
-"take her place.{end_wait}"
+msgstr "Mia, if she seals your\nPsynergy, guard yourself.\nWe'll look after you.{end_wait}"
 
 msgctxt "MsgDarkLamakanJennaWatch"
 msgid "10822"
@@ -61134,27 +61131,15 @@ msgstr ""
 
 msgctxt "MsgDarkKegareMiaRefutes"
 msgid "10884"
-msgstr ""
-"But why did you choose me?\n"
-"What do you want?{end_wait}"
+msgstr "You could have chosen\nany face. Why mine?{end_wait}"
 
 msgctxt "MsgDarkKegareThreatens"
 msgid "10885"
-msgstr ""
-"I've seen how your friends\n"
-"treat you, Mia. They worry\n"
-"when you're hurt.{page_break}I wonder if they'd do\n"
-"the same for me if they\n"
-"thought I was you.{page_break}I'd like to find out.\n"
-"But there can't be two\n"
-"of us, can there?{end_wait}"
+msgstr "When one of them is hurt,\nwho do they turn to, Mia?{page_break}I've watched them call\nyour name so many times.{page_break}Let's see if they still\nneed you when I take\nyour Psynergy away.{end_wait}"
 
 msgctxt "MsgDarkKegareMiaResolves"
 msgid "10886"
-msgstr ""
-"They're my friends, Kegare.\n"
-"Getting rid of me won't\n"
-"make them yours.{end_wait}"
+msgstr "I won't let you decide\nwhat I mean to them.\nOr what they mean to me.{end_wait}"
 
 msgctxt "MsgDarkTolbiJennaProtest"
 msgid "10887"
@@ -61465,16 +61450,11 @@ msgstr ""
 
 msgctxt "MsgDarkKegareBeaten"
 msgid "10932"
-msgstr ""
-"I had your face...\n"
-"I even learned your voice.{page_break}Why wasn't that enough?{end_wait}"
+msgstr "Even in a fight like this,\nthey never asked you to\nprove you deserved them.{page_break}I thought I understood\nwhat made them need you.{end_wait}"
 
 msgctxt "MsgDarkKegareMiaAfter"
 msgid "10933"
-msgstr ""
-"You could have come to us\n"
-"as yourself, Kegare.\n"
-"I wish you had.{end_wait}"
+msgstr "They didn't ask me to\nbe their healer first.\nThey asked me to come.{page_break}You could have come to us\nas yourself, Kegare.{end_wait}"
 
 msgctxt "MsgDarkMystery01"
 msgid "10934"
@@ -63326,9 +63306,7 @@ msgstr "As myself? You wouldn't\nhave let me anywhere near\nyou{page_break}if yo
 
 msgctxt "MsgDarkKegareMiaChance"
 msgid "11249"
-msgstr ""
-"You never gave us that\n"
-"chance.{end_wait}"
+msgstr "You didn't have to\ntake my place to ask.{end_wait}"
 
 msgctxt "MsgDarkKegareSmile"
 msgid "11250"
@@ -69323,7 +69301,7 @@ msgstr "Are you ready to face me?{end_now}"
 
 msgctxt "MsgWeyardKegareChallengeDefer"
 msgid "12723"
-msgstr "Go on, Mia. Let him\nanswer for you again.{end_wait}"
+msgstr "How careful they are with\nyou. I wonder what that's\nlike.{end_wait}"
 
 msgctxt "MsgWeyardGaolWardBothOpen"
 msgid "12724"
@@ -69375,7 +69353,7 @@ msgstr "An empty flour sack.\nThe provisioner may\nhave kept a record.{end_wait}
 
 msgctxt "MsgWeyardKegareChallengeReturn"
 msgid "12736"
-msgstr "Still speaking for her?\nI'd rather hear Mia.{end_wait}"
+msgstr "Back again, Mia?\nDid they miss their healer\nor did they miss you?{end_wait}"
 
 msgctxt "MsgWeyardSarahKalayReturn"
 msgid "12737"
@@ -71005,3 +70983,7 @@ msgstr "We have medicine to spare\nfor the trail now.\nKeep to the old path.{end
 msgctxt "MsgWeyardVeilrestLookoutMind"
 msgid "13142"
 msgstr "I know every footfall\non this trail. I hope\nI never hear soldiers.{end_wait}"
+
+msgctxt "MsgWeyardKegareMiaDefer"
+msgid "13143"
+msgstr "We are leaving because\nwe choose to. I have\nnothing to prove to you.{end_wait}"

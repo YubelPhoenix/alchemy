@@ -1746,6 +1746,21 @@ static void Lalivero_TalkToKegare(void) {
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
     Event_SetMessageId(MsgWeyardKegareChallengeDefer);
     Event_ShowMessageAndWait(actor, 0);
+    // Mia answers for herself without consuming the confrontation or battle.
+    // Use the same safe lanes and portrait framing as the accepted challenge.
+    staged = Lalivero_StageKegareMia(actor);
+    framed = Lalivero_FrameKegare(actor, staged);
+    Event_SetMessageId(MsgWeyardKegareMiaDefer);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+    if (framed) {
+      Actor_WalkToAndWait(actor, 328, 344);
+      Actor_WalkToAndWait(actor, 376, 344);
+      Actor_WalkToAndWait(actor, 376, 328);
+      Actor_WalkToAndWait(actor, KEGARE_X, KEGARE_Z);
+      Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
+      FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+    }
+    Lalivero_UnstageKegareMia(staged);
     Actor_FaceDirection(actor, FACING_SOUTH, 0);
     Event_End();
     return;

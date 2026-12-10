@@ -17,7 +17,7 @@ static void show(void){assert(count<64);logbuf[count++]=message;}
 static void FieldMessage_ShowAtActor(int actor,int arg){assert(message==MsgWeyardKegareChallengeChoice);show();}
 static int Event_AskYesNoWithActorAnimation(int a,int b){return decision;}
 static void Event_ShowMessageAndWait(int a,int b){assert(message==MsgWeyardKegareChallengeDefer);show();}
-static void Event_ShowMessageThenWait(int a,int b,int c){show();}
+static void Event_ShowMessageThenWait(int a,int b,int c){if(message==MsgWeyardKegareMiaDefer)assert(a==ACTOR_MIA);show();}
 static void Actor_FaceDirection(int a,int b,int c){}
 static void Actor_FaceActor(int a,int b,int c){}
 static int Lalivero_StageKegareMia(int a){return 1;}
@@ -43,7 +43,7 @@ int expected[64],n=0;
 #define SAY(m) expected[n++]=m
 #define HAS(f) flags[f]
 SAY(MsgWeyardKegareChallengeChoice);
-if(decision){SAY(MsgWeyardKegareChallengeDefer);}
+if(decision){SAY(MsgWeyardKegareChallengeDefer);SAY(MsgWeyardKegareMiaDefer);}
 else{
  if(met){SAY(MsgWeyardKegareChallengeReturn);}
  else{
@@ -52,6 +52,7 @@ else{
   else{SAY(MsgDarkKegareRise);SAY(MsgDarkKegareIsaac);}
   SAY(MsgDarkKegareName);
   if(HAS(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)){SAY(MsgWeyardKegareLaliveroRecall);}
+  if(HAS(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)){SAY(MsgWeyardKegareRouteMia);SAY(MsgWeyardKegareRouteAnswer);}
   if(HAS(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)){SAY(MsgWeyardKegareAltinMia);SAY(MsgWeyardKegareAltinAnswer);}
   if(HAS(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)){
    SAY(MsgWeyardKegareMedicineMia);SAY(MsgWeyardKegareMedicineAnswer);
