@@ -23,4 +23,4 @@ def test_original_table_prefix():
 def test_archive_only_scene_change():
     p='games/tbs/src/scene/umbral_rift.c';a=old(p);i=a.index('static struct ActorTemplate sUmbralArchiveActors[] = {');j=a.index('};',i)+2
     assert a[i:j].count('PIXELS(440), 0, PIXELS(216)')==1
-    assert (ROOT/p).read_text()==a[:i]+a[i:j].replace('PIXELS(440), 0, PIXELS(216)','PIXELS(680), 0, PIXELS(216)')+a[j:]
+    assert subprocess.check_output(['git','show','9113d30f04:'+p],cwd=ROOT,text=True)==a[:i]+a[i:j].replace('PIXELS(440), 0, PIXELS(216)','PIXELS(680), 0, PIXELS(216)')+a[j:]

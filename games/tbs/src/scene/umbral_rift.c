@@ -508,6 +508,14 @@ s32 UmbralRift_Initialize(void) {
     } else Sound_PlaySong(MUS_UMBRAL_RIFT);
     return 0;
   }
+  // Continue restores placed-actor snapshots after the templates are loaded.
+  // The Archive east record moved in Round 116; only migrate its old anchor.
+  // Keep the leader position, the other records and all quest flags intact.
+  if (UMBRAL_SCENE_IS(UmbralArchive)) {
+    struct Actor *east = Actor_Get(ACTOR_ARCHIVE_EAST);
+    if (east && east->x.fixed == PIXELS(440) && east->z.fixed == PIXELS(216))
+      Actor_SetPosition(ACTOR_ARCHIVE_EAST, PIXELS(680), PIXELS(216));
+  }
   // The two Wraith glimpses are independent of the throne pair. A cleared
   // Ritual duel suppresses both even on legacy saves with no sighting flags.
   if (UMBRAL_SCENE_IS(UmbralFractured))
