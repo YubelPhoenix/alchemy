@@ -22,6 +22,7 @@ The shared integration branch contains newer material than this branch. Read the
 | [Current canon](https://github.com/YubelPhoenix/alchemy/blob/dev/integration/docs/ashfall-current-canon.md) | Story constraints; newer approved corrections take precedence. |
 | [Location manifests](https://github.com/YubelPhoenix/alchemy/tree/dev/integration/docs/locations) | Location-specific acceptance. |
 | [Development tools](https://github.com/YubelPhoenix/alchemy/tree/dev/integration/tools) | Build, QA and content authoring tools. |
+| [Recovery and publication audit](repository-publication-audit-20261210.md) | Source recovery, public readiness and non-destructive asset review. |
 | [Repository maintenance audit](repository-maintenance-20261210.md) | Branch retirement candidates, storage and workflow review. |
 
 ## Historical records
