@@ -1,0 +1,48 @@
+{
+ "name": "Nythera rebuilt exterior: resident actor 12 at her new stand, Talk",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadMoonlightVillage",
+  "entrance": 1,
+  "xz": [
+   104,
+   184
+  ],
+  "flags": [
+   "0x855",
+   "0x854",
+   "0x850",
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xcfa"
+  ]
+ },
+ "steps": [
+  {
+   "press": "UP"
+  },
+  {
+   "press": "A",
+   "wait": 0.8
+  },
+  {
+   "expect": {
+    "dialogue": "open",
+    "talk_actor": 12
+   }
+  },
+  {
+   "shot": "talk"
+  },
+  {
+   "press": "A"
+  },
+  {
+   "press": "A"
+  },
+  {
+   "press": "A"
+  }
+ ]
+}

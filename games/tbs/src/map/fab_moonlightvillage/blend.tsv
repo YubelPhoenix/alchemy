@@ -1,4 +1,4 @@
-control	0x3f42
-level	0xc04	65535
+control	0x3000
+level	0x0	65535
 jump	0
 end

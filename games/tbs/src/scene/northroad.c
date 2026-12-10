@@ -272,6 +272,30 @@ const struct Trigger *Scene_GetTriggers(void) {
 
 /* First visit: an unnamed resident attacks, recovers and flees. Her identity,
  * nature and reason for attacking remain deliberately undisclosed. */
+#include "nythera_exterior_walkable.inc"
+
+/* Nythera's exterior was rebuilt (December 9, 2026). A save made under the earlier layout restores the party where
+ * it stood then, which may now be rock, water or a terrace face. If the leader's kept position is not walkable
+ * ground of this layout, place the party at the world-map arrival instead of stranding it. Positions recorded in this
+ * layout are always walkable, so ordinary returns keep their place. */
+static void Northroad_NytheraSettleKeptPosition(void) {
+    struct Actor *leader;
+    s32 cx, cz;
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+        return;
+    leader = Actor_Get(ACTOR_PARTY_LEADER);
+    if (leader == NULL)
+        return;
+    cx = leader->x.part.pixel >> 4;
+    cz = leader->z.part.pixel >> 4;
+    if (cx >= 0 && cx < NYTHERA_EXTERIOR_W && cz >= 0 && cz < NYTHERA_EXTERIOR_H &&
+        (sNytheraExteriorWalkable[cz][cx >> 3] & (1 << (cx & 7))))
+        return;
+    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(296), PIXELS(488));
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+    MapGrid_CenterOnFollowedPoint();
+}
+
 #define ACTOR_MOONLIGHT_BURGUNDY (ACTOR_FIRST_PLACED + 8)
 static void Northroad_MoonlightFirstArrival(void) {
     if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
@@ -281,16 +305,20 @@ static void Northroad_MoonlightFirstArrival(void) {
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 456);
+    /* Staged mid-screen (December 9 rebuild): Isaac walks up the path into the village first, so neither he nor the
+     * visitor sits at the camera's bottom edge or under a dialogue box. Every waypoint is open, uncovered ground. */
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 296, 408);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 376);
     Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
     Event_WaitFrames(12);
     Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 478);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 398);
     Event_PlaySong(SE_IMPACT);
     Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_LEADER_LEAN_BACK);
     Event_WaitFrames(12);
     Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_STAND);
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 464);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 384);
     Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
     Actor_SetAnimationAndWait(ACTOR_MOONLIGHT_BURGUNDY, ANIM_SHAKE_HEAD);
     Event_SetMessageId(MsgMoonlightFirstAttackApology);
@@ -300,9 +328,9 @@ static void Northroad_MoonlightFirstArrival(void) {
     Event_SetMessageId(MsgMoonlightFirstAttackFascination);
     Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY, 0, 15);
     Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
-    /* Follow the dry southern bank, then the western path out of view. */
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 424);
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 424);
+    /* Back up the path, then west along the plaza and out of view toward the pool's western bank. */
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 344);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 344);
     Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 312);
     /* Release sprite, shadow and collision together after the visible retreat. */
     Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY);
@@ -328,6 +356,7 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) {
         GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        Northroad_NytheraSettleKeptPosition();
         Northroad_MoonlightFirstArrival();
     }
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }

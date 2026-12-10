@@ -1,0 +1,64 @@
+{
+ "name": "Nythera rebuilt exterior: east stairs up to the terrace (32 px) and down",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadMoonlightVillage",
+  "entrance": 1,
+  "xz": [
+   456,
+   264
+  ],
+  "flags": [
+   "0x855",
+   "0x854",
+   "0x850",
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xcfa"
+  ]
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "height": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "press": "UP",
+   "hold": 1.6,
+   "wait": 0.4
+  },
+  {
+   "expect": {
+    "height": [
+     32,
+     3
+    ]
+   }
+  },
+  {
+   "shot": "terrace"
+  },
+  {
+   "press": "DOWN",
+   "hold": 1.6,
+   "wait": 0.4
+  },
+  {
+   "expect": {
+    "height": [
+     0,
+     3
+    ]
+   }
+  },
+  {
+   "shot": "below"
+  }
+ ]
+}

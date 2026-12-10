@@ -1,0 +1,51 @@
+{
+ "name": "Nythera rebuilt exterior: native save by the pool reloads in place (not moved to the arrival)",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadMoonlightVillage",
+  "entrance": 1,
+  "xz": [
+   280,
+   296
+  ],
+  "flags": [
+   "0x855",
+   "0x854",
+   "0x850",
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xcfa"
+  ]
+ },
+ "steps": [
+  {
+   "native_save": {
+    "flags": [
+     "0xcfa"
+    ]
+   }
+  },
+  {
+   "reload": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "flags": {
+     "0xcfa": 1
+    }
+   }
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "near": [
+     280,
+     296,
+     6
+    ]
+   }
+  },
+  {
+   "shot": "reloaded"
+  }
+ ]
+}

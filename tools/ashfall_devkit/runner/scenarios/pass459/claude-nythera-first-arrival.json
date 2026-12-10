@@ -1,0 +1,134 @@
+{
+ "name": "Nythera first arrival, mid-screen staging (Isaac walks to 296,408 first): retimed copy of pass459_moonlight_first_arrival",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_WorldMap",
+  "entrance": 109,
+  "xz": [
+   6192,
+   1432
+  ],
+  "flags": [
+   "0x855",
+   "0x854",
+   "0x850",
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0x160"
+  ],
+  "clear": [
+   "0xcfa"
+  ]
+ },
+ "steps": [
+  {
+   "shot": "world-icon"
+  },
+  {
+   "press": "RIGHT",
+   "hold": 0.53,
+   "wait": 0.15
+  },
+  {
+   "shot": "approach"
+  },
+  {
+   "press": "UP",
+   "hold": 1.5,
+   "wait": 1.8
+  },
+  {
+   "wait": 5.5
+  },
+  {
+   "shot": "first-apology"
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "dialogue": "open",
+    "flags": {
+     "0xcfa": 0
+    }
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.12,
+   "wait": 0.8
+  },
+  {
+   "shot": "apology-complete"
+  },
+  {
+   "press": "A",
+   "hold": 0.12,
+   "wait": 1.4
+  },
+  {
+   "shot": "isaac-reply"
+  },
+  {
+   "press": "A",
+   "hold": 0.12,
+   "wait": 1.5
+  },
+  {
+   "shot": "fascination"
+  },
+  {
+   "press": "A",
+   "hold": 0.12,
+   "wait": 1.4
+  },
+  {
+   "shot": "her-decision"
+  },
+  {
+   "press": "A",
+   "hold": 0.12,
+   "wait": 1.2
+  },
+  {
+   "shot": "retreat"
+  },
+  {
+   "wait": 5
+  },
+  {
+   "shot": "aftermath"
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "actor_present": {
+     "16": false
+    },
+    "dialogue": "open"
+   }
+  },
+  {
+   "press": "A",
+   "hold": 0.12,
+   "wait": 2.5
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "flags": {
+     "0xcfa": 1,
+     "0x104": 0,
+     "0x106": 0
+    },
+    "actor_present": {
+     "16": false
+    },
+    "dialogue": "closed"
+   }
+  },
+  {
+   "shot": "control-returned"
+  }
+ ]
+}
