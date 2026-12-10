@@ -3165,26 +3165,27 @@
       "id": "abilities",
       "group": "Combat and progression",
       "name": "Physical techniques / Psynergy / summons",
-      "last_known_pass": null,
-      "evidence_level": "unverified",
-      "known": "Claude frameworks exist; acceptance varies; Pass457 Sarah: healed existing four-party diagnostic fixture (levels 21/21/21/26, full HP/PP, unchanged equipment and stats) wins formation 383 and persists victory through native Save/Continue on both prior and current build. Original injured fixture still loses safely on current build. Corrected Sarah Potion formula classification to mask field/battle use bits for her as well as existing bandit/thief exceptions. Scoped C regression expanded to enemy ID 143. Potion consumption/recovery not isolated in native trace; no boss HP/damage changed.; Pass457 endgame fixture: native growth/class/gear-based synthetic level-40 six-Djinn party. Current ROM diagnostics [833, 835, 837, 840] confirm both formation entries, Atropos damage (9999 to 9914), attack-only defeat and Save/Continue; parent raw passes [834, 839] rejected for stale derived stats. Tactical victory/reward/balance and natural acquisition remain open.; Pass457 paired commander utility logic: P-Vortex and Glepnir each use their own staged cooldowns, no change to other bosses, ability definitions, stats or rewards. Existing group buff removal natively observed (953); full guard-round negative (954). Representative tactical battle and outcome remain open.",
-      "next": "Observe actual Potion consumption and healing; boss mechanics balance.; Use pinned diagnostic fixture for deliberate healing, defensive Psynergy, Djinn and summon tactics; verify actual victory/rewards/persistence and natural endgame party acquisition separately.",
+      "last_known_pass": 459,
+      "evidence_level": "diagnostic",
+      "known": "Claude frameworks exist; acceptance varies; Pass457 Sarah: healed existing four-party diagnostic fixture (levels 21/21/21/26, full HP/PP, unchanged equipment and stats) wins formation 383 and persists victory through native Save/Continue on both prior and current build. Original injured fixture still loses safely on current build. Corrected Sarah Potion formula classification to mask field/battle use bits for her as well as existing bandit/thief exceptions. Scoped C regression expanded to enemy ID 143. Potion consumption/recovery not isolated in native trace; no boss HP/damage changed.; Pass457 endgame fixture: native growth/class/gear-based synthetic level-40 six-Djinn party. Current ROM diagnostics [833, 835, 837, 840] confirm both formation entries, Atropos damage (9999 to 9914), attack-only defeat and Save/Continue; parent raw passes [834, 839] rejected for stale derived stats. Tactical victory/reward/balance and natural acquisition remain open.; Pass457 paired commander utility logic: P-Vortex and Glepnir each use their own staged cooldowns, no change to other bosses, ability definitions, stats or rewards. Existing group buff removal natively observed (953); full guard-round negative (954). Representative tactical battle and outcome remain open.; Round97: actual player signature catalogue reconciled in levels.c/abilities.c: Regenerate, Reflect, Djinn's Grace, Ember Burst, Sky Breaker, Rune Strike, Starfall, Vertigo and Falling Wind present; provisional Garet Ember Burst 131 level 16→12, power 70→50, cost 10→8, range/effect/animation unchanged. Native diagnostic level-only 11/12 menu controls prove unlock threshold; level35 actual cast from previous four-party save spends 8 PP (112→104), damages all three formation405 members (54/66/47), lowers two resistance stages by one. Initial wrong-page command rejected; corrected native paging readback and repeat passed. Not natural leveling or representative balance. Other abilities, historical framework reconciliation and boss tactics remain open.",
+      "next": "Observe actual Potion consumption and healing; boss mechanics balance.; Use pinned diagnostic fixture for deliberate healing, defensive Psynergy, Djinn and summon tactics; verify actual victory/rewards/persistence and natural endgame party acquisition separately.; Round97: assess Ember Burst on naturally leveled party, validate other signature techniques and reconcile frameworks.",
       "status": "open",
       "audit": {
         "audited_pass": 456,
-        "classification": "requires_historical_reconciliation",
-        "last_implementation_pass": 457,
-        "last_evidence_pass": 457,
+        "classification": "partial",
+        "last_implementation_pass": 459,
+        "last_evidence_pass": 459,
         "last_text_pass": null,
-        "date_finding": "Only \"Claude frameworks exist\" is recorded; which frameworks and their state is unknown.",
+        "date_finding": "Only \"Claude frameworks exist\" is recorded; which frameworks and their state is unknown. Round97 source reconciliation identifies the player signature catalogue; older framework scope remains open.",
         "blocked_by": [],
         "findings": [
           "No evidence of what exists.",
           "Pass457 Sarah: healed existing four-party diagnostic fixture (levels 21/21/21/26, full HP/PP, unchanged equipment and stats) wins formation 383 and persists victory through native Save/Continue on both prior and current build. Original injured fixture still loses safely on current build. Corrected Sarah Potion formula classification to mask field/battle use bits for her as well as existing bandit/thief exceptions. Scoped C regression expanded to enemy ID 143. Potion consumption/recovery not isolated in native trace; no boss HP/damage changed.",
-          "Pass457 paired commander utility logic: P-Vortex and Glepnir each use their own staged cooldowns, no change to other bosses, ability definitions, stats or rewards. Existing group buff removal natively observed (953); full guard-round negative (954). Representative tactical battle and outcome remain open."
+          "Pass457 paired commander utility logic: P-Vortex and Glepnir each use their own staged cooldowns, no change to other bosses, ability definitions, stats or rewards. Existing group buff removal natively observed (953); full guard-round negative (954). Representative tactical battle and outcome remain open.",
+          "Round97: actual player signature catalogue reconciled in levels.c/abilities.c: Regenerate, Reflect, Djinn's Grace, Ember Burst, Sky Breaker, Rune Strike, Starfall, Vertigo and Falling Wind present; provisional Garet Ember Burst 131 level 16→12, power 70→50, cost 10→8, range/effect/animation unchanged. Native diagnostic level-only 11/12 menu controls prove unlock threshold; level35 actual cast from previous four-party save spends 8 PP (112→104), damages all three formation405 members (54/66/47), lowers two resistance stages by one. Initial wrong-page command rejected; corrected native paging readback and repeat passed. Not natural leveling or representative balance. Other abilities, historical framework reconciliation and boss tactics remain open."
         ],
         "open_native_failures": [],
-        "next_step": "Observe actual Potion consumption and healing; boss mechanics balance."
+        "next_step": "Verify representative level12 combat and remaining signature techniques, reconcile historical frameworks, then boss tactics."
       }
     },
     {
@@ -5982,7 +5983,8 @@
         "aqueduct",
         "vault",
         "mogall",
-        "observatory"
+        "observatory",
+        "abilities"
       ],
       "substantive": true
     }
