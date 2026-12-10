@@ -786,9 +786,13 @@ static void LunpaFortress_TakeCellKey(void) {
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
   ItemDisplay_ShowItem(ITEM_CELL_KEY, 3);
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
+  // The key is not indispensable; the native full-inventory prompt can
+  // leave it behind. Keep the pickup available until it is actually held.
   PartyInventory_GiveItem(ITEM_CELL_KEY, 0);
-  GameFlag_Set(FLAG_LUNPA_FORTRESS_CELL_KEY);
-  Import_ActorSetPosition(ACTOR_UPPER_FLOOR_CELL_KEY, 0, 0);
+  if (PartyInventory_FindMember(ITEM_CELL_KEY) != -1) {
+    GameFlag_Set(FLAG_LUNPA_FORTRESS_CELL_KEY);
+    Import_ActorSetPosition(ACTOR_UPPER_FLOOR_CELL_KEY, 0, 0);
+  }
 }
 /// Where the patrolling pair cannot see the leader: the west end of their
 /// corridor and the cells below its gap.
@@ -3344,8 +3348,17 @@ static void LunpaFortress_InitializeUpperFloor(void) {
   if (GameFlag_Get(FLAG_LUNPA_FORTRESS_EAST_GUARD_BEATEN)) {
     Actor_SetPosition(ACTOR_UPPER_FLOOR_EAST_GUARD, PIXELS(0), PIXELS(0));
   }
-  if (GameFlag_Get(FLAG_LUNPA_FORTRESS_CELL_KEY)) {
+  // Recover a discarded key (including old saves with a premature pickup
+  // flag) before Hammet's rescue. Do not respawn the completed quest's key.
+  if (PartyInventory_FindMember(ITEM_CELL_KEY) != -1) {
+    GameFlag_Set(FLAG_LUNPA_FORTRESS_CELL_KEY);
     Actor_SetPosition(ACTOR_UPPER_FLOOR_CELL_KEY, PIXELS(0), PIXELS(0));
+  } else if (GameFlag_Get(FLAG_LUNPA_FORTRESS_CELL_KEY)) {
+    if (GameFlag_Get(FLAG_DODONPA_LOCKED_UP)) {
+      Actor_SetPosition(ACTOR_UPPER_FLOOR_CELL_KEY, PIXELS(0), PIXELS(0));
+    } else {
+      GameFlag_Clear(FLAG_LUNPA_FORTRESS_CELL_KEY);
+    }
   }
   switch (gSaveBlock.entrance) {
   case LUNPA_FORTRESS_UPPER_FLOOR_FROM_LUNPA_FORTRESS_GROUND_FLOOR_SOUTH:

@@ -4823,8 +4823,8 @@
       "name": "Existing Golden Sun optional areas",
       "last_known_pass": 459,
       "evidence_level": "diagnostic",
-      "known": "Existing optional areas retained; Pass459 Harmel altar option and chapel furniture repaired; diagnostic entrance, aisle walks and decline/retry verified. Round100 Vault Cave: optional northern timed-pillar door shows condition-specific clue or extinguished-flame feedback, and operated pool switch responds on repeat. Four final-build native diagnostics (50 steps) verify both door states and first/repeat switch interaction including first-to-repeat in one run. Existing entrances, puzzles, chest rewards and flag logic preserved.",
-      "next": "Complete Vault Cave natural entrance, timed pillar success/failure and reset, Frost and Whirlwind route, actual mimic/Vambrace rewards and persistence; reconcile Lunpa relief/rescue and Crossbone Isle records with existing rift assignment.",
+      "known": "Existing optional areas retained; Pass459 Harmel altar option and chapel furniture repaired; diagnostic entrance, aisle walks and decline/retry verified. Round100 Vault Cave: optional northern timed-pillar door shows condition-specific clue or extinguished-flame feedback, and operated pool switch responds on repeat. Four final-build native diagnostics (50 steps) verify both door states and first/repeat switch interaction including first-to-repeat in one run. Existing entrances, puzzles, chest rewards and flag logic preserved. Round101 Lunpa: fix nonindispensable Cell Key pickup flag/actor disappearance when full-bag prompt drops new key; pre-rescue reentry restores lost key from stale flag, with post-judgment behavior preserved. Four exact-build native diagnostic cases (71 steps): normal pickup/save/reload, stale flag recovery, actual full-bag decline and accepted discard exchange. Original rescue and reward scripts unchanged.",
+      "next": "Complete Vault Cave natural entrance, timed pillar success/failure and reset, Frost and Whirlwind route, actual mimic/Vambrace rewards and persistence; Lunpa connected key-to-Toadonpa-to-Hammet rescue, Donpa/Tonic, repeat pickup after full-bag decline and actual door/guard route, then Crossbone Isle reconciliation.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -4837,7 +4837,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next. Round100 native switch first/repeat and two seeded pillar-state door feedback branches pass."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Round100 native switch first/repeat and two seeded pillar-state door feedback branches pass. Round101: actual key acquisition and full-bag accept/decline and stale-flag recovery verified."
         },
         "narrative": {
           "status": "review_required",
@@ -4845,7 +4845,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next. Four exact-build local diagnostic scenarios, 50 steps, not natural arrival or completed dungeon."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Four exact-build local diagnostic scenarios, 50 steps, not natural arrival or completed dungeon. Round101: four diagnostic upper-floor cases, 71 steps, including native save and Continue. No natural rescue acceptance."
         }
       },
       "audit": {
@@ -4860,10 +4860,11 @@
         ],
         "findings": [
           "Overlap with rift: Crossbone Isle.",
-          "Round100: Vault Cave three scenes, pool switch, north/south pillar, Frost puddles, ivy, mimic and Vambrace; native local feedback only."
+          "Round100: Vault Cave three scenes, pool switch, north/south pillar, Frost puddles, ivy, mimic and Vambrace; native local feedback only.",
+          "Round101: native Cell Key transactions and stale-flag recovery proven; full rescue not tested. Source contains separate pre-existing possible third ground-floor door index mismatch; investigate actual trigger reachability before changing."
         ],
         "open_native_failures": [],
-        "next_step": "Complete Vault Cave natural entrance, timed pillar success/failure and reset, Frost and Whirlwind route, actual mimic/Vambrace rewards and persistence; reconcile Lunpa relief/rescue and Crossbone Isle records with existing rift assignment."
+        "next_step": "Complete Vault Cave natural entrance, timed pillar success/failure and reset, Frost and Whirlwind route, actual mimic/Vambrace rewards and persistence; Lunpa connected key-to-Toadonpa-to-Hammet rescue, Donpa/Tonic, repeat pickup after full-bag decline and actual door/guard route, then Crossbone Isle reconciliation."
       }
     },
     {
