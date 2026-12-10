@@ -1,0 +1,96 @@
+{
+  "name": "Round105 Sixth floor guard victory and automatic east entrance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CrossboneIsleSixthFloor",
+    "entrance": 1,
+    "xz": [
+      712,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8cd",
+      "0x8d7"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleSixthFloor",
+        "flags": {
+          "0x8cd": 0,
+          "0x8d7": 0
+        }
+      }
+    },
+    {
+      "shot": "closed-door"
+    },
+    {
+      "press": "UP",
+      "hold": 0.9,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 297,
+        "sequence_result": 0
+      }
+    },
+    {
+      "battle_checkpoint": "guards"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleBane",
+        "sequence_result": 2,
+        "flags": {
+          "0x8cd": 1,
+          "0x8d7": 0
+        }
+      }
+    },
+    {
+      "shot": "side-room"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8cd",
+          "0x8d7"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_CrossboneIsleBane",
+        "flags": {
+          "0x8cd": 1,
+          "0x8d7": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ],
+  "note": "Diagnostic corridor approach with boosted party. Actual battle, side-room entry, and Save/Continue; not natural dungeon or balance acceptance."
+}

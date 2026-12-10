@@ -1,0 +1,96 @@
+{
+  "name": "Round105 Second floor guard victory and automatic east entrance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CrossboneIsleSecondFloor",
+    "entrance": 1,
+    "xz": [
+      712,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8c9",
+      "0x8d3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleSecondFloor",
+        "flags": {
+          "0x8c9": 0,
+          "0x8d3": 0
+        }
+      }
+    },
+    {
+      "shot": "closed-door"
+    },
+    {
+      "press": "UP",
+      "hold": 0.9,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 292,
+        "sequence_result": 0
+      }
+    },
+    {
+      "battle_checkpoint": "guards"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleIcePillars",
+        "sequence_result": 3,
+        "flags": {
+          "0x8c9": 1,
+          "0x8d3": 0
+        }
+      }
+    },
+    {
+      "shot": "side-room"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8c9",
+          "0x8d3"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_CrossboneIsleIcePillars",
+        "flags": {
+          "0x8c9": 1,
+          "0x8d3": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ],
+  "note": "Diagnostic corridor approach with boosted party. Actual battle, side-room entry, and Save/Continue; not natural dungeon or balance acceptance."
+}
