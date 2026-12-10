@@ -2100,7 +2100,11 @@
             "pass": 457,
             "triage": "Byte-exact guard-victory save. Explicit Ash Jenna completion flag, ordinary world travel and reward assertions; diagnostic ancestry retained."
           },
-          "Round21: earned-save stump/ivy visibility and Move interaction unresolved; preserve native-save-5.sav; origin probe failed, coordinate/height candidate passed numeric probe but failed visual inspection."
+          {
+            "run": "round21-goma-earned-save-move",
+            "error": "Round21: earned-save stump/ivy visibility and Move interaction unresolved; preserve native-save-5.sav; origin probe failed, coordinate/height candidate passed numeric probe but failed visual inspection.",
+            "note": "converted from plain text on 2026-12-09 (Claude); text unchanged"
+          }
         ],
         "next_step": "Resume from goma-stream-entry.sav; traverse Goma interior to bridge, cargo and guard, then Bilibin. Full-bag retry and author approval remain open."
       }
