@@ -156,6 +156,9 @@ def neglect_audit(data):
         if row['status'] == 'open' and ident not in last_logged and not a.get('date_finding'):
             warnings.append(f'{ident}: never appears as substantive work in the pass log')
         for f in a.get('open_native_failures', []):
+            if not isinstance(f, dict):
+                errors.append(f'{ident}: audit.open_native_failures holds plain text, not a record with run/error: {str(f)[:60]}')
+                continue
             warnings.append(f'{ident}: unresolved native failure from pass {f.get("pass")}: {f.get("run")}: {f.get("error", "")[:90]}')
     return errors, warnings
 
