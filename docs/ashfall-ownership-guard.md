@@ -31,3 +31,5 @@ Round120: GPT-owned Blackmere first-visit theft only. Exact runtime scope verifi
 Round121: GPT-owned optional Vale Ash Jenna superboss only. Exact runtime scope: visibility/old-anchor migration, Ash Jenna dialogue/camera and battle return functions, actor template, optional entrance 18. All unrelated runtime bytes unchanged against Round120; no mandatory, text or Claude-reserved edits.
 
 Round122: GPT-owned optional Aja Bilibin cargo account / Kalay soldier and caravan witness QA only. No runtime edits. Corrected existing caravan fixture to actual actor 11, repaired two GPT-owned host harnesses and removed only their two resolved expected-failure entries; tracker/evidence updated. All author/Claude-owned runtime paths unchanged.
+
+Round123: GPT-owned Parish pantry only. Runtime diff restricted to map_editor_parishpantry/map.txt, 24 encoded records. No Forge spec relocation, other map, scene, dialogue, art tables, Claude-reserved content or mandatory campaign edit. Existing native crate/torch module reused. Independent sampled native review retained; full visual approval remains open.

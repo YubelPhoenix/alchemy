@@ -1,0 +1,181 @@
+{
+  "name": "Round123 Parish pantry before hearing, supply bay and route",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 6,
+    "xz": [
+      456,
+      408
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "press": "UP",
+      "hold": 0.6,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ParishPantry"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "walk_to": [
+        120,
+        168
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        136,
+        168
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "UP",
+      "hold": 0.45,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ParishPantry",
+        "near": [
+          136,
+          168,
+          10
+        ]
+      }
+    },
+    {
+      "shot": "stock-collision"
+    },
+    {
+      "walk_to": [
+        120,
+        168
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "shot": "clear-aisle"
+    },
+    {
+      "walk_to": [
+        136,
+        136
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "talk"
+    },
+    {
+      "free": true,
+      "max": 8,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.18,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind-read"
+    },
+    {
+      "free": true,
+      "max": 8,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "tol": 5,
+      "budget": 25
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "near": [
+          456,
+          408,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}
