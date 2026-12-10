@@ -18,11 +18,13 @@ static int GameFlag_Get(int flag){return f[flag];}
 static void GameFlag_Set(int flag){f[flag]=1;}
 static void Event_Start(void){depth++;}
 static void Event_End(void){depth--;}
+#define SARAH_SCENE_FRAME() ((void)0)
+#define SPEAKER_WINDOW_BOTTOM_BAND 0x300
 #define SARAH_SAYS(a,m) (assert((a)==ACTOR_LALIVERO_SARAH),seen[m]++)
 #define SARAH_ISAAC_SAYS(m) (seen[m]++)
 #define SARAH_START_BATTLE(stage,scene) (assert((stage)==3&&(scene)==SceneId_Lalivero),battles++)
 static void Event_SetMessageId(int m){current=m;}
-static void FieldMessage_ShowAtActor(int a,int x){assert(a==ACTOR_LALIVERO_SARAH&&current==MsgWeyardSarahSparChoice);}
+static void FieldMessage_ShowAtActor(int a,int x){assert(a==(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND)&&current==MsgWeyardSarahSparChoice);}
 static int Event_AskYesNoWithActorAnimation(int a,int x){assert(a==ACTOR_PARTY_LEADER);offers++;return answer;}
 '''+body+'''
 static void clear(void){memset(seen,0,sizeof(seen));}

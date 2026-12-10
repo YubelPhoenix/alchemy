@@ -1278,13 +1278,14 @@ static void Lalivero_WomanAfterVenus(void) {
     Actor_FaceActor(ACTOR_LALIVERO_SARAH, ACTOR_WOMAN_TRUSTING_FARAN, 0);
     Event_SetMessageId(MsgWeyardSarahLaliveroAsk);
     Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    // Frame the existing dedicated Sarah sprite and the resident for her reply.
-    // Neither actor moves; return to the leader before the next message.
-    FieldCamera_MoveTo(PIXELS(156), 0, PIXELS(252), 0);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_ABOVE,
+    // Cut to Sarah for her reply, then return to the resident and leader.
+    // The wider separation at her new safe standing point would otherwise
+    // put her behind the top message window. No actors are moved here.
+    FieldCamera_MoveTo(PIXELS(176), 0, PIXELS(224), 0);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
                MsgWeyardSarahLaliveroGive);
     if (GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE)) {
-      SARAH_SAYS(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_ABOVE,
+      SARAH_SAYS(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
                  MsgWeyardSarahLaliveroSendNames);
     }
     FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 0);
@@ -1310,6 +1311,20 @@ static void Lalivero_WomanAfterVenus(void) {
 
 // The brothers' request in Kalay is fulfilled before the optional spar.
 // The reunion must have been witnessed; a registry entry alone is not enough.
+/* Stage only the optional rivalry, not the resident handover above or other
+ * Lalivero scenes. The south approach no longer stands under the palm. */
+static void Lalivero_SarahFrame(void) {
+  const struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+  s32 z = leader->z.part.pixel + 16;
+  s32 minimum = leader->z.part.pixel >= 208 ? 248 : 232;
+  if (z < minimum) z = minimum;
+  FieldCamera_MoveTo(PIXELS(176), 0, PIXELS(z), 0);
+}
+#undef SARAH_SCENE_SPEAKER_FLAGS
+#undef SARAH_SCENE_FRAME
+#define SARAH_SCENE_SPEAKER_FLAGS (SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT)
+#define SARAH_SCENE_FRAME() Lalivero_SarahFrame()
+
 static void Lalivero_SarahReunionReport(void) {
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_REUNITED) ||
       GameFlag_Get(FLAG_WEYARD_SARAH_REUNION_REPORTED)) return;
@@ -1355,6 +1370,7 @@ static void Lalivero_SarahLamakanReports(void) {
 static void Lalivero_TalkToSarah(void) {
   s32 returning = GameFlag_Get(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
   Event_Start();
+  SARAH_SCENE_FRAME();
   // Late delivery remains possible if Isaac already sparred in Tolbi.
   if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED) &&
       GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN) &&
@@ -1445,7 +1461,7 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroRetrySpar);
   }
   Event_SetMessageId(MsgWeyardSarahSparChoice);
-  FieldMessage_ShowAtActor(ACTOR_LALIVERO_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroDefer);
     Event_End();
@@ -1998,7 +2014,7 @@ s32 Lalivero_Initialize(void) {
     // Back from Sarah's battle: she walks east along the open street by the
     // wharf, off the screen.
     if (SARAH_PENDING_AT(3)) {
-      SARAH_AFTERMATH_BY(ACTOR_LALIVERO_SARAH, 176, 264,
+      SARAH_AFTERMATH_BY(ACTOR_LALIVERO_SARAH, 176, 240,
                          MsgDarkSarahLaliveroBeaten,
                          FLAG_DARK_SARAH_LALIVERO_FOUGHT,
                          SARAH_WALK_EAST(ACTOR_LALIVERO_SARAH, 144));
@@ -2242,7 +2258,7 @@ struct ActorTemplate gLaliveroActorTemplatesAfterLighthouse[] = {
         PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     // Sarah, waiting by the wharf until she is beaten.
     { SPRITE_SARAH, FLAG_DARK_SARAH_LALIVERO_FOUGHT, MOVEMENT_TYPE_STAND,
-        PIXELS(176), 0, PIXELS(240), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+        PIXELS(176), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
     { ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
