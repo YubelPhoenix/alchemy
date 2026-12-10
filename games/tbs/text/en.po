@@ -70895,7 +70895,7 @@ msgstr "I can stop watching\nthe door every night.{end_wait}"
 
 msgctxt "MsgRiftWraithApproach"
 msgid "13128"
-msgstr "You look the same, Ivan.\nAs if nothing happened.{end_wait}"
+msgstr "You look so young, Ivan.\nAs if nothing happened.{end_wait}"
 
 msgctxt "MsgRiftWraithIvanQuestion"
 msgid "13129"
@@ -70969,12 +70969,12 @@ msgstr "You know my reach by now.\nThis time I will make\nyou come to me.{end_wa
 
 msgctxt "MsgRiftWraithRitualRecognizes"
 msgid "13146"
-msgstr "So you came, Ivan.\nYou still have no idea\nwho I am.{end_wait}"
+msgstr "Even now, I recognize\nthose eyes.{end_wait}"
 
 msgctxt "MsgRiftWraithRitualIvan"
 msgid "13147"
-msgstr "You knew my name.\nBut I've never seen you\nbefore this place.{end_wait}"
+msgstr "How do you know my name?{end_wait}"
 
 msgctxt "MsgRiftWraithRitualReply"
 msgid "13148"
-msgstr "You don't remember.\nOf course you don't.{end_wait}"
+msgstr "You haven't met me yet.{end_wait}"

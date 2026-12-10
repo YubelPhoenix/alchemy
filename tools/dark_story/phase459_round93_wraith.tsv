@@ -1,4 +1,4 @@
 # Ritual callback after the spoken Maze sighting; no new flags or gates.
-13146	MsgRiftWraithRitualRecognizes	So you came, Ivan.\nYou still have no idea\nwho I am.{end_wait}
-13147	MsgRiftWraithRitualIvan	You knew my name.\nBut I've never seen you\nbefore this place.{end_wait}
-13148	MsgRiftWraithRitualReply	You don't remember.\nOf course you don't.{end_wait}
+13146	MsgRiftWraithRitualRecognizes	Even now, I recognize\nthose eyes.{end_wait}
+13147	MsgRiftWraithRitualIvan	How do you know my name?{end_wait}
+13148	MsgRiftWraithRitualReply	You haven't met me yet.{end_wait}
