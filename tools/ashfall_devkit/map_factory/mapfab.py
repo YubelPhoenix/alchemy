@@ -1033,7 +1033,46 @@ def map_asm(spec, primary, extra):
     return '\n'.join(lines) + '\n'
 
 
-def write_output(spec, b, out, only=None):
+PROVENANCE = ROOT / 'out/mapfab/.provenance'
+
+
+def provenance(spec):
+    """The last generated grid of a spec (before hand-made areas), kept in build output, never in games/."""
+    return PROVENANCE / (dirname(spec) + '.txt')
+
+
+def built_size(out):
+    """[W, H] of the map already on disk, from its map.s header (windows depend on it)."""
+    m = re.search(r'map_header\s+0,\s*0,\s*(\d+),\s*(\d+)', (out / 'map.s').read_text())
+    need(m, f'{out}/map.s: no map_header')
+    return int(m[1]) // 2, int(m[2]) // 2
+
+
+def authored_cells(spec, out):
+    """Cells on disk that differ from the last generated grid and are not locked: hand edits a rebuild would
+    discard. None when there is no provenance to compare with."""
+    prov = provenance(spec)
+    if not prov.is_file() or not (out / 'map.s').is_file():
+        return None
+    W, H = built_size(out)
+    disk = parse_grid((out / 'map.txt').read_text(), W, H)
+    gen = parse_grid(prov.read_text(), W, H)
+    locked = {(x, y) for x0, y0, w, h in spec.get('locked', []) for x in range(x0, x0 + w) for y in range(y0, y0 + h)}
+    return sorted({(k % W, k // W) for li in range(3) for k in range(W * H)
+                   if disk[li][k] != gen[li][k] and (k % W, k // W) not in locked})
+
+
+def authored_guard(spec, out, discard_edits):
+    """Refuse a rebuild that would silently drop hand edits made outside `locked`."""
+    cells = authored_cells(spec, out)
+    if cells and not discard_edits:
+        xs, ys = [c[0] for c in cells], [c[1] for c in cells]
+        raise FabError(f'{len(cells)} hand-edited cells outside `locked` would be lost (bounding rect '
+                       f'{[min(xs), min(ys), max(xs) - min(xs) + 1, max(ys) - min(ys) + 1]}, first {cells[:6]}): '
+                       f'add them to `locked`, or rebuild with --discard-edits')
+
+
+def write_output(spec, b, out, only=None, discard_edits=False):
     """Write the map folder. With only=SECTION, keep every cell outside that section's rect as it is on disk."""
     m = b.m; fill = (resolve_fill(b.primary)[0])
     fill = b.tables.adopt(b.primary, fill, 0)
@@ -1046,16 +1085,22 @@ def write_output(spec, b, out, only=None):
                 for x in range(m.W):
                     if not Builder.clip(r, x, y):
                         m.layers[li][y * m.W + x] = old[li][y * m.W + x]
+    generated = grid_text(m, fill)          # this spec's own cells, before hand-made areas are copied in
+    if (out / 'map.txt').is_file() and not only:
+        authored_guard(spec, out, discard_edits)
     if spec.get('locked') and (out / 'map.txt').is_file():
         # Hand-made areas: every rebuild copies these rectangles from disk untouched (their cells keep their
-        # metatile numbers because a locked spec always rebuilds over the tables on disk).
-        old = parse_grid((out / 'map.txt').read_text(), m.W, m.H)
+        # metatile numbers because a locked spec always rebuilds over the tables on disk). The disk map is read
+        # at its own size, so a spec grown east/south keeps them at the same map cells.
+        oW, oH = built_size(out)
+        old = parse_grid((out / 'map.txt').read_text(), oW, oH)
         for x0, y0, w, h in spec['locked']:
+            need(x0 + w <= oW and y0 + h <= oH, f'locked {[x0, y0, w, h]} lies outside the built {oW}x{oH} map')
             for li in range(3):
                 for y in range(y0, y0 + h):
                     for x in range(x0, x0 + w):
                         if m.inside(x, y):
-                            m.layers[li][y * m.W + x] = old[li][y * m.W + x]
+                            m.layers[li][y * m.W + x] = old[li][y * oW + x]
     out.mkdir(parents=True, exist_ok=True)
     extra = {}
     for kind, name in (('ANIMATION', 'tileset_anims.tsv'), ('BLEND', 'blend.tsv')):
@@ -1078,6 +1123,10 @@ def write_output(spec, b, out, only=None):
     (out / 'shapes.tsv').write_text(table_text(hdr_sh, b.tables.shapes, False))
     (out / 'map.txt').write_text(grid_text(m, fill))
     (out / 'map.s').write_text(map_asm(spec, b.primary, extra))
+    if not only:
+        prov = provenance(spec)
+        prov.parent.mkdir(parents=True, exist_ok=True)
+        prov.write_text(generated)
     if b.composite:
         b.comp.write(out)
     return extra
@@ -1449,6 +1498,7 @@ def main(argv=None):
         p = sub.add_parser(name); p.add_argument('spec'); p.add_argument('--out')
         if name == 'build':
             p.add_argument('--only'); p.add_argument('--preview'); p.add_argument('--overlay'); p.add_argument('--scale', type=int, default=1)
+            p.add_argument('--discard-edits', action='store_true', help='rebuild even over hand edits outside `locked`')
         if name == 'check':
             p.add_argument('--json')
         if name == 'repair':
@@ -1472,7 +1522,7 @@ def main(argv=None):
             spec = load_spec(a.spec); out = Path(a.out) if a.out else ROOT / 'out/mapfab' / dirname(spec)
             if a.cmd == 'build':
                 existing = read_tables(out) if ((a.only or spec.get('locked')) and (out / 'metatiles.tsv').is_file()) else None
-                b = Builder(spec, existing, out); b.build(); extra = write_output(spec, b, out, a.only)
+                b = Builder(spec, existing, out); b.build(); extra = write_output(spec, b, out, a.only, a.discard_edits)
                 r = dict(spec=spec['id'], out=str(out), size=spec['size'], metatiles=len(b.tables.mt), shapes=len(b.tables.shapes),
                          placements=len(b.m.placements), only=a.only, files=sorted(os.listdir(out)), warnings=b.warnings,
                          triggers=trigger_cells(b))
