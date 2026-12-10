@@ -70540,7 +70540,7 @@ msgstr "A stair lies beneath\nthe broken stone.\nEnter the ruins?{end_now}"
 
 msgctxt "MsgObservatoryLensHint"
 msgid "13020"
-msgstr "Move the western lens.\nStrike the eastern lens.\nReveal the hidden marks.{end_wait}"
+msgstr "Seat west lens in its ring.\nStrike east from the south.\nReveal the southern ring.{end_wait}"
 
 msgctxt "MsgObservatoryLensSet"
 msgid "13021"

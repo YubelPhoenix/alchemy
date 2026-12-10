@@ -4622,6 +4622,13 @@
       "original": "How do you know my name?\\nWhy do you look like me?{end_wait}",
       "revised": "That face...\nWhat did you just do?{end_wait}",
       "reason": "Stage acquisition of Mia’s likeness on screen while concealing Kegare’s true form."
+    },
+    {
+      "id": "13020",
+      "context": "MsgObservatoryLensHint",
+      "original": "Move the western lens.\\nStrike the eastern lens.\\nReveal the hidden marks.{end_wait}",
+      "revised": "Seat west lens in its ring.\\nStrike east from the south.\\nReveal the southern ring.{end_wait}",
+      "reason": "Round 61: explain the physical socket, directional Force and southern Reveal ring in the optional Observatory. Not vanilla campaign dialogue."
     }
   ],
   "restored_vanilla": [

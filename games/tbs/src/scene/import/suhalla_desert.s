@@ -9,6 +9,7 @@
 	.set import.Actor_Create, 1
 	.set import.Actor_SetMoveTarget, 1
 	.set import.MapGrid_CopyCellAttributeRect, 1
+	.set import.MapGrid_CopyMetatileCellsRect, 1
 	.set import.Actor_SetSpriteFlags, 1
 	.set import.Actor_SetBlendMode, 1
 	.set import.GameFlag_Get, 1

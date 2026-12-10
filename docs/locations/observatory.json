@@ -2,21 +2,21 @@
  "id": "observatory",
  "name": "Buried Observatory",
  "group": "Dungeons",
- "tracker_known": "Pass459 desert candidate: two registered maps, compiled ROM, diagnostic native summit reward and duplicate prevention passed; no natural completion acceptance.",
- "tracker_next": "Polish architecture and real elevation, complete physical lens puzzles and guardian, verify natural entry and transitions, equipment and persistence.",
+ "tracker_known": "Pass459 desert candidate: two registered maps, compiled ROM, diagnostic native summit reward and duplicate prevention passed; no natural completion acceptance.; Round61: actual Move/Force/Reveal alignment, native shutter/stair restoration and Save/Continue verified in six independent final diagnostic starts.",
+ "tracker_next": "Complete continuous three-lens route from the unaligned hall, reciprocal summit return, guardian actual victory/defeat and Astral Circlet full-bag retry/equip/persistence, natural Suhalla access and full architecture/elevation/animation/music review; preserve approved optional Heart linkage and concealed identity.",
  "purpose": "OPEN: build and verify the approved design (2026-12-06): Alchemy-era instrument that tracked the lighthouses' light, half buried in the Suhalla Desert",
  "player_objective": "OPEN: build and verify the approved design (2026-12-06): Realign three lens arrays (one per room) to open the central dome and read where the light was sent",
  "why_the_party_visits": "OPEN: build and verify the approved design (2026-12-06): Found near the site of Heart's battle in the Suhalla Desert, after that battle",
  "entrances": "OPEN: build and verify the approved design (2026-12-06): Suhalla Desert, near suhalla_desert.c's battle site (exact cell to be allocated)",
  "exits": "OPEN: build and verify the approved design (2026-12-06): Back to Suhalla Desert",
  "required_progression": "OPEN: build and verify the approved design (2026-12-06): Heart's Suhalla Desert battle completed",
- "quest_and_puzzle_dependencies": "OPEN: build and verify the approved design (2026-12-06): Move star dials, Force lens pillars, Reveal constellation marks; three arrays open the dome",
+ "quest_and_puzzle_dependencies": "Western lens must be Moved into its etched socket, eastern lens struck with Force from south, southern ring investigated with Reveal; all three saved flags restore the solid shutter to traversable stairs. OPEN: continuous unaligned-to-guardian journey and natural arrival.",
  "npc_interactions": "OPEN: build and verify the approved design (2026-12-06): None required; records read in the dome",
  "encounters": "OPEN: build and verify the approved design (2026-12-06): Optional lens automaton guardian (formation from GPT); defeat returns to the entrance",
  "rewards": "OPEN: build and verify the approved design (2026-12-06): One late-game equipment piece and a lore record (no new Djinn)",
  "environmental_animations": "OPEN: build and verify the approved design (2026-12-06): Light beams, rotating dials",
  "narrative_connections": "OPEN: build and verify the approved design (2026-12-06): Names the Apollo Lens as one of several instruments and hints at recent use; Heart callback only if approved; ???'s identity never revealed",
- "persistence": "OPEN: build and verify the approved design (2026-12-06): Each array's alignment and the dome stay solved after save/reload",
+ "persistence": "Native Move final case saves and Continues with both lens positions and aligned flag restored. Separate aligned scene entry reaches summit. OPEN: complete quest, guardian and reward persistence on same save.",
  "architecture_review": "OPEN: build and verify the approved design (2026-12-06): Multi-level dome using the elevation kit; desert ruin art (mixed tileset)",
  "native_tests": [
   {
@@ -30,6 +30,12 @@
    "kind": "diagnostic",
    "status": "passed",
    "evidence": "observatory-native-final/report.json; ROM SHA256 74206eb235414484ef39f7d52cc3a83e99cf6fd58f581619224c6df8f49d35ef"
+  },
+  {
+   "test": "six independent exact-build lens / collision / summit / persistence diagnostics",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/ashfall-pass459-round61-evidence.json; ROM e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d"
   }
  ],
  "visual_findings": [
@@ -47,6 +53,11 @@
    "finding": "Ankohl donor masonry and Suhalla sand; flat composite architecture still needs proper elevation, visual polish and native ascent testing.",
    "status": "open",
    "evidence": "Pass459-Observatory-Hall.png; Pass459-Observatory-Summit.png"
+  },
+  {
+   "finding": "Closed gate had looked identical to open floor; distinct shutter and stair art now visible in exact-build native screenshots. Full architecture review remains open.",
+   "status": "resolved",
+   "evidence": "native-final/closed/closed-gate.png; native-final/open/open-gate.png"
   }
  ],
  "map_inventory": [

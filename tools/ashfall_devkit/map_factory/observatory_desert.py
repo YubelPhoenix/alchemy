@@ -102,6 +102,89 @@ def export(name,label,images,walk,anchors,exits,out,events=None,chests=None):
     report=dict(source_commit=t.PIN,source_map='Field_Map031',source_row='0xc1',sand_donor='TBS Field_Map148 (summit only)',size=[W,H],tiles=len(tiles),metatiles=len(mt),palette_rows=len(palettes),reachable=len(seen),anchors=anchors,exits=[[*p,v] for p,v in exits.items()],registered=False,native_tested=False)
     (out/'layout.json').write_text(json.dumps(report,indent=2)+'\n');return report
 
+# The four cells across the north threshold are solid masonry until every
+# lens is aligned. Preserve the exact open cells (including both exits) in
+# the unused fourth quadrant of the layered grid for the native scene to copy.
+# Neither the donor nor any of the other three visible layers is changed.
+HALL_GATE = (16, 3, 4, 1)
+HALL_GATE_SOURCE = (36, 32)
+
+
+def install_hall_gate(out):
+    p = out / 'map.txt'
+    lines = p.read_text().splitlines()
+    rows = [row.split() for row in lines[1:]]
+    x, y, width, height = HALL_GATE
+    sx, sy = HALL_GATE_SOURCE
+    assert height == 1 and len(rows) == 64 and len(rows[0]) == 72
+    open_cells = rows[y][x:x+width]
+    assert [int(cell.split(':')[1], 16) for cell in open_cells] == [0, 2, 2, 0]
+    assert all(c == '0:ff:0' for c in rows[sy][sx:sx+width])
+    # The stone cap, dark recess and bright stair edges all use existing
+    # Ankohl-derived sandstone palette rows. Append metatiles; do not reorder
+    # any original map tiles or change the RGB of an existing palette.
+    report = json.loads((out / 'layout.json').read_text())
+    with Image.open(out / 'palette.png') as im:
+        raw_palette = im.getpalette()
+    with Image.open(out / 'tiles_a.png') as im:
+        sheet = im.copy()
+    mt, _ = mapfab.read_tables(out)
+    tile_count = report['tiles']
+    tiles = {tuple(sheet.crop((i%32*8,i//32*8,i%32*8+8,i//32*8+8)).getdata()):i for i in range(tile_count)}
+    def encode(im, palette, behavior):
+        nonlocal tile_count
+        colors = [tuple(raw_palette[palette*48+i*3:palette*48+i*3+3]) for i in range(16)]
+        vals = [min(range(1,16),key=lambda j:sum((c[k]-colors[j][k])**2 for k in range(3))) for c in im.getdata()]
+        words = []
+        for ty in (0,8):
+            for tx in (0,8):
+                tile = tuple(vals[(ty+j)*16+tx+i] for j in range(8) for i in range(8))
+                if tile not in tiles:
+                    assert tile_count < 512
+                    q=Image.new('P',(8,8)); q.putdata(tile)
+                    sheet.paste(q,(tile_count%32*8,tile_count//32*8))
+                    tiles[tile]=tile_count;tile_count+=1
+                words.append(palette<<12 | tiles[tile])
+        key=tuple(words)
+        if key not in mt:mt.append(key)
+        return mapfab.hexcell((0x8000|mt.index(key),behavior,0))
+    with Image.open(out / 'preview.png') as im:
+        opened = im.copy()
+    cap=opened.crop((x*16,(y-1)*16,(x+width)*16,y*16))
+    closed=cap.copy(); draw=ImageDraw.Draw(closed)
+    # Pair of recessed carved slabs in the central doorway. The flanking
+    # sandstone retains its native donor texture; the interior is a distinct
+    # physical shutter, not another copy of the floor.
+    draw.rectangle((15,0,48,15),fill=(56,40,32))
+    draw.rectangle((16,1,47,14),fill=(112,88,64),outline=(192,152,104))
+    draw.rectangle((19,3,44,12),fill=(72,56,40),outline=(136,104,72))
+    draw.line((31,2,31,13),fill=(40,32,24),width=2)
+    for cx in (25,38):
+        draw.polygon(((cx,4),(cx+3,7),(cx,10),(cx-3,7)),outline=(216,168,120))
+    stairs=opened.crop((x*16,y*16,(x+width)*16,(y+1)*16)); draw=ImageDraw.Draw(stairs)
+    draw.rectangle((16,0,47,15),fill=(112,88,64))
+    for j in (0,5,10):
+        draw.rectangle((17,j,46,min(15,j+3)),fill=(176,136,96))
+        draw.line((17,j,46,j),fill=(216,168,120))
+        draw.line((17,min(15,j+4),46,min(15,j+4)),fill=(80,64,48))
+    for i in range(width):
+        if i in (1,2):
+            open_cells[i]=encode(stairs.crop((i*16,0,(i+1)*16,16)),1,2)
+        rows[y][x+i]=encode(closed.crop((i*16,0,(i+1)*16,16)),1,255)
+    rows[sy][sx:sx+width]=open_cells
+    sheet.save(out/'tiles_a.png')
+    (out/'metatiles.tsv').write_text(mapfab.table_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16',mt,True))
+    p.write_text(lines[0]+'\n'+'\n'.join(' '.join(row) for row in rows)+'\n')
+    # Source-art previews only. Native screenshots use the linked ROM.
+    opened.paste(stairs,(x*16,y*16)); opened.save(out/'preview-aligned.png')
+    opened.paste(closed,(x*16,y*16)); opened.save(out/'preview.png')
+    report['tiles']=tile_count;report['metatiles']=len(mt)
+    report['reachable_closed']=report['reachable']-width
+    report['gate'] = dict(closed=list(HALL_GATE), open_source=list(HALL_GATE_SOURCE),
+                          condition='all three lens flags', open_exits=[17,18])
+    (out / 'layout.json').write_text(json.dumps(report,indent=2)+'\n')
+    return report
+
 def build(out):
     d=donor();rng=random.Random(459)
     floor=[stone(cell(d,*p),.78) for p in ((7,18),(7,19),(11,19),(12,19),(13,19),(14,19),(16,20))]
@@ -146,6 +229,7 @@ def build(out):
                 im[y-1][x]=(stone(cell(d,14,16),.95),'wall');walk.remove((x,y-1))
     a={'entry':(17,29),'move_array':(8,15),'force_array':(27,16),'reveal_array':(17,27),'summit_stair':(17,3)}
     lower=export('observatory_desert_hall','ObservatoryDesertHall',im,walk,a,{(17,30):1,(18,30):1,(17,3):2,(18,3):2},out/'fab_observatory_desert_hall')
+    lower=install_hall_gate(out/'fab_observatory_desert_hall')
     W,H=32,24; im=blank(W,H); walk=set()
     # Use Ankohl's mountain pixels, but omit the original jungle. Lower horizon
     # is a separate arid sandstone panorama, not the roof's native forest.

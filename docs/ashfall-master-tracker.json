@@ -1046,9 +1046,9 @@
       "group": "Dungeons",
       "name": "Buried Observatory",
       "last_known_pass": 459,
-      "evidence_level": "unverified",
-      "known": "Previously established design; current readiness not independently confirmed; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.; Pass459 reconciled follow-up: new editable 44×40 Map Factory architecture prototype with three lens anchor cells and a central dome anchor. Sol Sanctum hall brush; all flat walkable cells connected. No native scene, TLA masonry, mechanisms or world access yet.; Pass459 546784108a: registered desert hall and summit (rows 255–256), source-rendered Ankohl/Suhalla tiles, native diagnostic one-time Astral Circlet chest. This supersedes prototype-only readiness; full lens mechanisms, guardian, elevation, natural access and visual polish still open.; Pass459: chest now intercepts unopened guardian via formation 409, retains native chest/reward after confirmed victory; legacy collected reward preserved. Native entry, refusal and seeded won reward/duplicate control passed. Earned victory/return, physical puzzles and polished architecture remain open.",
-      "next": "Recover and inspect actual assets, implement/verify native progression; Develop actual lens mechanisms, decorative TLA architecture, staged dome opening and entrance after Heart; register and native-test.",
+      "evidence_level": "diagnostic",
+      "known": "Previously established design; current readiness not independently confirmed; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.; Pass459 reconciled follow-up: new editable 44×40 Map Factory architecture prototype with three lens anchor cells and a central dome anchor. Sol Sanctum hall brush; all flat walkable cells connected. No native scene, TLA masonry, mechanisms or world access yet.; Pass459 546784108a: registered desert hall and summit (rows 255–256), source-rendered Ankohl/Suhalla tiles, native diagnostic one-time Astral Circlet chest. This supersedes prototype-only readiness; full lens mechanisms, guardian, elevation, natural access and visual polish still open.; Pass459: chest now intercepts unopened guardian via formation 409, retains native chest/reward after confirmed victory; legacy collected reward preserved. Native entry, refusal and seeded won reward/duplicate control passed. Earned victory/return, physical puzzles and polished architecture remain open.; Pass459 Round61: physical directional western Move and eastern Force, southern Reveal, four-cell collision and visibly distinct shutter/stair state, restored lens positions and gate on Continue. All six final exact-ROM native diagnostic scenarios passed; two exact-source tests and two-map graphics check passed. See docs/ashfall-pass459-round61-evidence.json. Earlier candidate native six passes retained. No natural/full location acceptance.",
+      "next": "Complete continuous three-lens route from the unaligned hall, reciprocal summit return, guardian actual victory/defeat and Astral Circlet full-bag retry/equip/persistence, natural Suhalla access and full architecture/elevation/animation/music review; preserve approved optional Heart linkage and concealed identity.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -1057,11 +1057,11 @@
         },
         "visual_presentation": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Round61 actual native gate art distinction verified; overall art/elevation/animation and author review still pending."
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Round61 directional Move, Force, Reveal and physically blocked/open threshold verified; guardian and continuous route still open."
         },
         "narrative": {
           "status": "review_required",
@@ -1069,26 +1069,27 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Six final diagnostic passes including native save/Continue; no natural completion. Round61 evidence index."
         }
       },
       "audit": {
-        "audited_pass": 456,
-        "classification": "requires_historical_reconciliation",
-        "last_implementation_pass": null,
-        "last_evidence_pass": null,
-        "last_text_pass": null,
-        "date_finding": "No implementation recorded; Pass 384 git search found only the manifest. Handoffs Pass 445-448 reserve recovery for Claude.",
+        "audited_pass": 459,
+        "classification": "partial",
+        "last_implementation_pass": 459,
+        "last_evidence_pass": 459,
+        "last_text_pass": 459,
+        "date_finding": "Round61: historical Pass456 absence finding preserved below; new approved design implemented in Pass459, not recovered historical source.",
         "blocked_by": [],
         "findings": [
           "Recovered requirement: reserved for genuine Claude recovery (handoffs Pass 445-448); untouched since Pass 384.",
           "Pass 456 Claude recovery search (exhaustive): case-insensitive content and path search of all 21,654 commits on 61 remote and all local refs (including archived main d9c078ed3e), every map_editor_* and fab_* map ever committed, all dark_story TSVs and docs, and the Pass 455/456 packages and continuation handoff. The only mentions are the tracker and manifests from Pass 369 on (\"previously established design\" with no source) and later handoff reminders; no map, scene, flag, message or design note exists. Pass 384 reached the same result. Not yet searched: the Library archives the handoffs cite (Main-Sync bundle file_00000000f74481f5930e4e82698f0d58, Pass247 archive file_0000000057c881f5860ec20df5de2801) and the author's original design notes. Do not invent a replacement.",
           "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
           "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md.",
-          "Author approved the design proposal (docs/ashfall-historical-dungeon-proposals.md) on 2026-12-06. Open choices within it are being settled with the author before the manifest is written."
+          "Author approved the design proposal (docs/ashfall-historical-dungeon-proposals.md) on 2026-12-06. Open choices within it are being settled with the author before the manifest is written.",
+          "Round61 reconciled implementation history against registered hall/summit and actual source/native evidence. Earlier no-source finding retained as historical, not current state."
         ],
         "open_native_failures": [],
-        "next_step": "Settle the proposal's open choices with the author, answer the manifest from the approved design, reserve scenes and Claude-range flags, build with Map Factory (elevation kit, Growth/Frost/Reveal puzzles), then the location gates.",
+        "next_step": "Complete continuous three-lens route from the unaligned hall, reciprocal summit return, guardian actual victory/defeat and Astral Circlet full-bag retry/equip/persistence, natural Suhalla access and full architecture/elevation/animation/music review; preserve approved optional Heart linkage and concealed identity.",
         "preliminary_concept": {
           "text": "ancient celestial machinery, alignment puzzles, late-game exploration and connections to Heart and ???",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
@@ -5790,7 +5791,8 @@
         "maritime-e4",
         "aqueduct",
         "vault",
-        "mogall"
+        "mogall",
+        "observatory"
       ],
       "substantive": true
     }
