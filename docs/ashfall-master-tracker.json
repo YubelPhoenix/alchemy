@@ -50,7 +50,7 @@
       "last_known_pass": 459,
       "evidence_level": "diagnostic",
       "known": "Eight maps; quests/services; shortened Aja exit compiled; Pass397 exact-ROM blanket +30 and no duplicate, road +40, all 42 static terrain targets reachable across eight maps; no natural acceptance.; Pass431 diagnostic all seven reciprocal doors (57 steps) and road reward +40 once, native save/reload (17 steps) passed on exact candidate. Existing architecture, Aja and natural route still open.; Pass434: native diagnostic defeat return at gate and ordinary walk back to repeat formation 392; historical four-party fixture victory, full aftermath, movement restored and completion flag saved/reloaded. Stale pending and completed controls passed. Architecture and natural route remain open.; Pass435: elderly well keeper and east-home resident share sprite 0x54; fixed native voice 268 to 280, both diagnostic interaction readbacks passed. South resident and mender 276, girl 260 confirmed. Audible full catalogue/scene survey remains open.; Round68: both entrance guards relocated to road shoulders (296,552)/(344,552), face inward and restore post facing after talk. Aja-report relief reassignment preserved. Exact-ROM diagnostic verifies both NPC interactions and bidirectional passage; visual approval and natural arrival remain open.; Round69: author rejected diagonal facing; left guard faces EAST, right guard WEST. Final diagnostic screenshot and both talk/pass checks verified, including returned facing.; Round70: original Area 2 entry reproduced on visible grass, one fern replaced by grass to connect garden strip; final native outward/return route, tree/boulder/cliff controls and gate regression passed. All 21 exterior targets reachable; 9 remaining isolated-area findings.",
-      "next": "Natural quest orders, reward persistence from acceptance, nine remaining exterior isolated-area findings plus interior and heuristic collision review, Aja departure timing, retry and save/reload; native visual and dynamic collision sweep.",
+      "next": "Natural quest orders, reward persistence from acceptance, exterior isolated-area diagnostic probes passed; interior and heuristic collision review, Aja departure timing, retry and save/reload; native visual and dynamic collision sweep.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -85,10 +85,11 @@
           "Diagnostic native coverage broad (9 passed, 1 failed retained in manifest); 4 open visual findings; natural arrival untested.",
           "Round68 author relayed Reddit concern: two guards faced empty fields. Corrected both normal actor templates and relief-watch runtime override. Native final guard-post scenario passed; initial candidate failed left guard interaction because override kept old position. 40 collision host tests passed; quest suite stopped at local Git safe-directory error (22 passed).",
           "Round69: direct east/west facing replaces diagonal posts after author feedback; relief runtime override corrected too. Final ROM gate scenario passed and screenshots visibly show inward facing on arrival and return. Author visual approval still pending.",
-          "Round70: former Area 2 no longer isolated in static audit; five final native diagnostic scenarios and 40 collision host tests passed; original failed assertion retained. No natural acceptance."
+          "Round70: former Area 2 no longer isolated in static audit; five final native diagnostic scenarios and 40 collision host tests passed; original failed assertion retained. No natural acceptance.",
+          "Round71: removed six timber cells at the south gate after author reported guards and timber blocked lateral NPC access. Direct east/west traversal, scout actor 13 talk and return, both guard talks, cliff shoulders, garden and all ten exterior isolated-area probes passed on final ROM. 40 host collision tests passed; baseline and candidate failures retained. Natural arrival, full quest chain and visual approval open."
         ],
         "open_native_failures": [],
-        "next_step": "Review remaining isolated areas and native collision; natural arrival and visual approval pending."
+        "next_step": "Review natural arrival and remaining interior/heuristic collision and visual findings; all ten exterior isolated-area probes now pass on Round71."
       }
     },
     {
