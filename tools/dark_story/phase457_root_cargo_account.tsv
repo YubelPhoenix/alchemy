@@ -1,14 +1,14 @@
 # Root recovery and earned cargo account additions
 12861	MsgWeyardTretConfirmHint	The roots are clear.\nRead Laurel before we\nuse the water.{end_wait}
 12862	MsgWeyardTretConfirmLaurel	I can feel him again.\nThe living roots are\nready to drink.{end_wait}
-12863	MsgWeyardAjaCargoWorkerOffer	You saw our lost cargo.\nThe watch in Kalay needs\na separate account.{page_break}Aja sought our routes.\nWe cannot say she took\nthose supplies.{end_wait}
-12864	MsgWeyardAjaCargoChoice	Carry the loss account\nwith the warning?{end_now}
-12865	MsgWeyardAjaCargoWorkerTaken	Here is my account.\nIt names the loss,\nnot the thief.{end_wait}
-12866	MsgWeyardAjaCargoWorkerDecline	I will keep the copy.\nAsk if you change\nyour mind.{end_wait}
-12867	MsgWeyardAjaCargoWorkerRemind	The watch at Kalay\ncan keep the account\nwith their own records.{end_wait}
-12868	MsgWeyardAjaCargoWorkerFiled	Good. A copy exists\nbeyond these walls.\nWe can speak of the loss.{end_wait}
-12869	MsgWeyardAjaCargoGuardIsaac	This is a record of\nmissing supplies on\nthe road to Bilibin.{page_break}It does not accuse Aja.\nBut the merchants need\nto know what was lost.{end_wait}
-12870	MsgWeyardAjaCargoGuardReply	We will keep a copy\napart from the route\nlists and their seals.{end_wait}
-12871	MsgWeyardAjaCargoGuardAfter	The loss is recorded.\nWe will not let a seal\nerase what was reported.{end_wait}
-12872	MsgWeyardAjaCargoCaravanAfter	We will count the loads\nbefore they leave and\nagain when they arrive.{page_break}The families will hold\na copy. No merchant can\nspeak for all of us.{end_wait}
-12873	MsgWeyardAjaCargoCaravanMind	If someone changes the\nlist, we will have our\nown account to compare.{end_wait}
+12863	MsgWeyardAjaCargoWorkerOffer	You saw the empty crates.\nWe had food in those.\nWill you tell Kalay?{page_break}Aja asked about our road.\nThat's all I know.\nI never saw the thief.{end_wait}
+12864	MsgWeyardAjaCargoChoice	Take the worker's account\nto Kalay?{end_now}
+12865	MsgWeyardAjaCargoWorkerTaken	Here. I counted every\nmissing sack myself.\nThey need to see this.{end_wait}
+12866	MsgWeyardAjaCargoWorkerDecline	Fair enough.\nI'll find a traveler\nheading south.{end_wait}
+12867	MsgWeyardAjaCargoWorkerRemind	Please show the watch\nwhat we lost. They're\nexpecting more wagons.{end_wait}
+12868	MsgWeyardAjaCargoWorkerFiled	They heard you?\nGood. Perhaps now we'll\nget something to eat.{end_wait}
+12869	MsgWeyardAjaCargoGuardIsaac	These supplies vanished\non the road to Bilibin.\nThe workers need help.{page_break}We don't know who did it.\nPlease warn the merchants\nbefore more goes missing.{end_wait}
+12870	MsgWeyardAjaCargoGuardReply	I'll alert the caravans.\nWe'll keep this safe\nin case it happens again.{end_wait}
+12871	MsgWeyardAjaCargoGuardAfter	I have your account.\nThe traders can check\ntheir loads against it.{end_wait}
+12872	MsgWeyardAjaCargoCaravanAfter	I'll help the drivers\ncount their sacks before\nthey leave the gate.{page_break}If one goes missing,\nwe'll know it before\nthe wagon gets far.{end_wait}
+12873	MsgWeyardAjaCargoCaravanMind	I used to wave goodbye\nfrom the gate. Now I\nhelp load the carts.{end_wait}
