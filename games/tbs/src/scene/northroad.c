@@ -18,6 +18,7 @@
 #include "quest_veylan_register.inc"
 #include "unit/shop/shop.h"
 #include "songs.h"
+#include "heart_campaign.h"
 /* Local inn uses the normal rest flow; no change to the permanent night. */
 static void Northroad_TalkMoonlightInn(void) {
     Event_Start();
@@ -180,6 +181,45 @@ static void Northroad_FreezeSpillway(void) {
     Event_PlaySong(SE_STONE_GRIND);
     Northroad_OpenSpillwayGate();
 }
+/* The receiver's defenses react to the party examining the statue. A
+ * distinct return entrance and a pending flag reject stale victory results.
+ * Do not activate the final containment system here: that is a later action. */
+static void Northroad_ChallengeReceiver(void) {
+    s16 oldSpecial, oldMusic;
+    if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        !GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN) ||
+        GameFlag_Get(FLAG_NYTHERA_GUARD_WON) ||
+        GameFlag_Get(FLAG_NYTHERA_GUARD_PENDING) ||
+        gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+        GameFlag_Get(FLAG_LINK_BATTLE)) return;
+    Event_Start();
+    oldSpecial = gSaveBlock.special;
+    oldMusic = gSaveBlock.battleMusic;
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_NYTHERA_RECEIVER, 0);
+    if (gFieldWork->encounter == FORMATION_NYTHERA_RECEIVER_GUARD) {
+        gSaveBlock.sequenceResult = 0;
+        GameFlag_Set(FLAG_NYTHERA_GUARD_PENDING);
+        Battle_SetType(BATTLE_TYPE_SCRIPTED);
+        Event_SetAfterBattleDestination((s32)&SceneId_NorthroadNytheraReceiver, 2);
+        Event_SetDefeatDestination(-1, -1);
+    } else {
+        gFieldWork->encounter = 0;
+        gSaveBlock.special = oldSpecial;
+        gSaveBlock.battleMusic = oldMusic;
+    }
+    Event_End();
+}
+static void Northroad_InitializeReceiver(void) {
+    if (GameFlag_Get(FLAG_NYTHERA_GUARD_PENDING) &&
+        GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) &&
+        GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN) &&
+        !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+        gSaveBlock.entrance == 2 && gSaveBlock.sequenceResult == 2) {
+        GameFlag_Set(FLAG_NYTHERA_GUARD_WON);
+        Import_ActorSetPosition(ACTOR_FIRST_PLACED, -64, -64);
+    }
+    GameFlag_Clear(FLAG_NYTHERA_GUARD_PENDING);
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"
@@ -278,6 +318,9 @@ s32 Northroad_Initialize(void) {
         GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
         if (GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) Northroad_OpenSpillwayGate();
     }
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) {
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        Northroad_InitializeReceiver();
+    }
     return 0;
 }

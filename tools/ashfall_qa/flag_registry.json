@@ -1569,6 +1569,16 @@
    "name": "FLAG_NYTHERA_COOLANT_FROZEN",
    "owner": "GPT",
    "state": "registered"
+  },
+  "0xcfe": {
+   "name": "FLAG_NYTHERA_GUARD_PENDING",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xcff": {
+   "name": "FLAG_NYTHERA_GUARD_WON",
+   "owner": "GPT",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

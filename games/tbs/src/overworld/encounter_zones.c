@@ -817,5 +817,10 @@ const struct EncounterZone gEncounterZones[] = {
         .level = 15,
         .enemies = {FORMATION_ALTIN_SUPPLY_GUARD},
     },
+    // 124: Jenei receiver defenses, no random encounters.
+    {
+        .level = 18,
+        .enemies = {FORMATION_NYTHERA_RECEIVER_GUARD},
+    },
 };
 // clang-format on

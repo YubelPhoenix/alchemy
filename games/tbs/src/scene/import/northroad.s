@@ -15,4 +15,8 @@
 	.set import.MapGrid_CopyMetatileCellsRect, 1
 	.set import.Import_ActorSetPosition, 1
 	.set import.Import_ActorSetAnimation, 1
+	.set import.GameFlag_Clear, 1
+	.set import.Field_RequestBattleFromEncounterTable, 1
+	.set import.Event_SetAfterBattleDestination, 1
+	.set import.Event_SetDefeatDestination, 1
 	.include "games/tbs/src/system/overlay.inc"

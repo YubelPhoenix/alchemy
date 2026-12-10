@@ -3459,3 +3459,7 @@
 
 /* Nythera: freezing the spillway coolant opens the receiver passage. */
 #define FLAG_NYTHERA_COOLANT_FROZEN 0xcfd
+
+/* Nythera receiver: battle return is distinct from victory. */
+#define FLAG_NYTHERA_GUARD_PENDING 0xcfe
+#define FLAG_NYTHERA_GUARD_WON 0xcff

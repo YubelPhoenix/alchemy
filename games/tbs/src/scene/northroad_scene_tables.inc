@@ -508,6 +508,7 @@ static struct Trigger sNorthroadNytheraSpillwayTriggers[] = {
 /* NorthroadNytheraReceiver (scene_gen nythera_facility: Map Factory map row 269) */
 static struct SceneEntrance sNorthroadNytheraReceiverEntrances[] = {
 { 1, CONDITION_ALWAYS, 264, 0, 456, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 264, 0, 216, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadNytheraReceiverExits[] = {
@@ -516,9 +517,12 @@ SCENE_EXIT(1, NorthroadNytheraSpillway, 2),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadNytheraReceiverActors[] = {
+    { SPRITE_STONE_STATUE, FLAG_NYTHERA_GUARD_WON, MOVEMENT_TYPE_STAND,
+      PIXELS(264), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadNytheraReceiverTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, ACTOR_FIRST_PLACED, FLAG_NYTHERA_GUARD_WON, EVENT(Northroad_ChallengeReceiver) },
     { TRIGGERS_END },
 };

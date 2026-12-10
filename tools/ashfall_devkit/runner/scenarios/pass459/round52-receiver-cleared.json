@@ -1,0 +1,63 @@
+{
+  "name": "Jenei receiver guardian cleared",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraReceiver",
+    "entrance": 1,
+    "xz": [
+      264,
+      216
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc",
+      "0xcfd",
+      "0xcff"
+    ],
+    "clear": [
+      "0xcfe"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "flags": {
+          "0xcfe": 0,
+          "0xcff": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.06,
+      "wait": 0.5
+    },
+    {
+      "shot": "receiver-before"
+    },
+    {
+      "press": "A",
+      "hold": 0.25,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "flags": {
+          "0xcfe": 0,
+          "0xcff": 1
+        }
+      }
+    },
+    {
+      "shot": "receiver-control"
+    }
+  ]
+}
