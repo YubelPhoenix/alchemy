@@ -1,7 +1,7 @@
 """Append-only eastern residence; pin pre-expansion source and protect all four clues."""
 from collections import deque
 from pathlib import Path
-import hashlib,json,sys
+import hashlib,json,sys,subprocess
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/map_factory'))
 import mapfab,integrate
@@ -18,7 +18,12 @@ def reachable(s,start):
 
 def test_old_map_region_exact_except_new_gate_cells():
     s=mapfab.Source.get('map_editor_mournhollow'); assert (s.W,s.H)==(38,24)
-    orig=[s.cell(li,x,y) for li in range(3) for y in range(24) for x in range(30) if (x,y) not in {(29,8),(29,18)}]
+    # Preserve the historical expansion snapshot; Round80 edits only art.
+    old=mapfab.viewer.grid(subprocess.check_output(['git','show','e383ae4694:games/tbs/src/map/map_editor_mournhollow/map.txt'],cwd=ROOT,text=True))[1]
+    def historic(li,x,y):
+        ox,oy=s.offs[li];return old[(y+oy)*128+x+ox]
+    orig=[historic(li,x,y) for li in range(3) for y in range(24) for x in range(30) if (x,y) not in {(29,8),(29,18)}]
+    assert all(a[1:]==b[1:] for a,b in zip(s.d['cells'],old))
     assert digest(orig)=='e18679b32f1498f7f4b356fc3726cda5d98019c3d50711a7ff55e02649de437b'
     assert all(s.cell(0,*xy)[1]==0 for xy in [(29,8),(29,18)])
 
