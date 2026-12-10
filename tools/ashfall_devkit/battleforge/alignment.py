@@ -36,6 +36,9 @@ VANILLA_SPRITE_LAST = 493                  # sprites up to here are The Broken S
 # robed casters on sprite 404 sit 1 px above their spots, most others 2-4 px below), its standing loops bob up to
 # 4.9 px and its back frames drift up to 2.5 px. Only Ashfall/TLA sprites are held to the base game's envelope.
 GROUND_TOLERANCE = 5.5                     # screen px: grounded members of one formation may differ by this much
+# An imported sprite may stand at most this far from the median of its grounded formation-mates (screen px before
+# perspective). Native capture of formation 405 (Round 86) showed a 3.6 px residual as a clearly forward enemy.
+IMPORT_OUTLIER = 2.5
 ROTATION_TOLERANCE = 2.5                   # screen px: a back frame may sit this far from its front frame
 RETURN_TOLERANCE = 3.0                     # screen px: standing frames may bob this much
 
@@ -225,6 +228,14 @@ def audit(defs, names=None, formations=None):
         if spread > GROUND_TOLERANCE:
             problems.append(f'formation {fid}: grounded feet differ by {spread} px '
                             + ', '.join(f"{n or c}={v:+}" for c, n, v, _ in entry['members']))
+        for r in grounded:
+            if r['sprite'] <= VANILLA_SPRITE_LAST:
+                continue
+            others = [o['rest'] for o in grounded if o is not r]
+            residual = round(r['rest'] - statistics.median(others), 1)
+            if abs(residual) > IMPORT_OUTLIER:
+                problems.append(f"formation {fid}: {r['name'] or r['class_id']} (sprite {r['sprite']}) stands "
+                                f"{residual:+} px {'below' if residual > 0 else 'above'} its formation-mates")
         if len(depth_set) > 1:
             problems.append(f'formation {fid}: grounded members stand at different depths {sorted(depth_set)}')
     native = [r['rest'] for c, r in enemies.items()

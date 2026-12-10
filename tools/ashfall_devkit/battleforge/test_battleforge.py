@@ -101,3 +101,18 @@ def test_align_flags_a_bad_anchor(monkeypatch, data):
     res = alignment.audit(data['defines'], bf.enemy_names(data['defines']), data['formations'])
     assert any('sprite 507' in p for p in res['problems'])
     assert any(p.startswith('formation 405:') for p in res['problems'])
+
+
+def test_align_catches_the_round86_native_defect(monkeypatch, data):
+    # Round 86 native capture (Grave Keeper battle): the Skull Mage, drawn in the middle, stood forward of the
+    # Mummy and the Lich. With its imported TLA anchor (adjust_y 4) back, the check must fail on formation 405.
+    meta = alignment.metadata()
+    meta[508] = dict(meta[508], adjust_y=4)
+    monkeypatch.setattr(alignment, 'metadata', lambda: meta)
+    res = alignment.audit(data['defines'], bf.enemy_names(data['defines']), data['formations'])
+    assert any('formation 405: ossuary_ghost_mage (sprite 508) stands +3.5 px below' in p for p in res['problems'])
+
+
+def test_align_skull_mage_anchor_is_its_measured_feet():
+    r = alignment.measure(508, alignment.metadata(), alignment.frame_sources()[508])
+    assert r['rest_foot_margin'] == 0 and r['adjust_y'] == 2
