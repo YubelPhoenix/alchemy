@@ -5,7 +5,7 @@ from test_pass295_continuity import section, run_c
 
 def test_earned_declined_delivered_and_repeat():
     worker = section('mccoy_palace_grounds.c', 'static void McCoyPalaceGrounds_TalkToNorthWorkerAfterCurse(void) {', '// Optional conversation.')
-    guard = section('kalay.c', 'static void Kalay_ReceiveAjaLetterWarning(void) {', 'static void Kalay_CaravanAccountAftermath(void)')
+    guard = section('kalay.c', 'static void Kalay_ReceiveAjaLetterWarning(void) {', '// The returned signed account changes how caravan families view the records.')
     source = worker + guard
     ids = sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+|ACTOR_\w+)', source)))
     run_c('''#include <assert.h>

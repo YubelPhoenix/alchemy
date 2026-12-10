@@ -6,8 +6,8 @@
     "scene": "SceneId_Kalay",
     "entrance": 9,
     "xz": [
-      199,
-      257
+      328,
+      158
     ],
     "flags": [
       "0x96f",
@@ -34,9 +34,9 @@
         "scene": "SceneId_Kalay",
         "dialogue": "closed",
         "actor_xz": {
-          "18": [
-            199,
-            233
+          "11": [
+            328,
+            134
           ]
         }
       }
@@ -54,7 +54,7 @@
     {
       "expect": {
         "dialogue": "open",
-        "talk_actor": 18
+        "talk_actor": 11
       }
     },
     {

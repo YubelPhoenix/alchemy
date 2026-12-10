@@ -29,3 +29,5 @@ Round119: GPT-owned Archive only; changed west-record template x and exact old a
 Round120: GPT-owned Blackmere first-visit theft only. Exact runtime scope verified: two local staging edits in BlackmereTheftArrival and three original Blackmere message changes (12801,12810,12812); all unrelated gaol.c and text bytes identical to Round119. No mandatory or Claude changes.
 
 Round121: GPT-owned optional Vale Ash Jenna superboss only. Exact runtime scope: visibility/old-anchor migration, Ash Jenna dialogue/camera and battle return functions, actor template, optional entrance 18. All unrelated runtime bytes unchanged against Round120; no mandatory, text or Claude-reserved edits.
+
+Round122: GPT-owned optional Aja Bilibin cargo account / Kalay soldier and caravan witness QA only. No runtime edits. Corrected existing caravan fixture to actual actor 11, repaired two GPT-owned host harnesses and removed only their two resolved expected-failure entries; tracker/evidence updated. All author/Claude-owned runtime paths unchanged.
