@@ -9,12 +9,14 @@ class RiftNexus(unittest.TestCase):
 typedef int s32;
 enum{ACTOR_PARTY_LEADER,FLAG_RIFT_NEXUS_WEST=1,FLAG_RIFT_NEXUS_EAST=2,SE_WARP=3};
 struct Coord{struct{int pixel;}part;};struct Actor{struct Coord x,z;};
-static struct Actor leader;static int missing,flags[3],sounds;
+static struct Actor leader;static int missing,flags[3],sounds,signals[3];
+static const int sNexusWestSignal[]={1}, sNexusEastSignal[]={2};
+static void UmbralRift_ApplyFracturedBridge(const int *s){signals[*s]++;}
 static struct Actor *Actor_GetById(int i){assert(i==ACTOR_PARTY_LEADER);return missing?0:&leader;}
 static int GameFlag_Get(int f){return flags[f];}static void GameFlag_Set(int f){flags[f]=1;}
 static void Sound_PlaySong(int song){assert(song==SE_WARP);sounds++;}
 '''+code+'''
-int main(void){for(int x=0;x<640;x+=4)for(int z=0;z<672;z+=4){flags[1]=flags[2]=sounds=0;leader.x.part.pixel=x;leader.z.part.pixel=z;int w=x>=120&&x<=184&&z>=344&&z<=408;int e=x>=456&&x<=520&&z>=344&&z<=408;UmbralRift_NexusReveal();assert(flags[1]==w&&flags[2]==e&&sounds==(w||e));UmbralRift_NexusReveal();assert(sounds==(w||e));}missing=1;flags[1]=flags[2]=sounds=0;UmbralRift_NexusReveal();assert(!sounds&&!flags[1]&&!flags[2]);return 0;}
+int main(void){for(int x=0;x<640;x+=4)for(int z=0;z<672;z+=4){flags[1]=flags[2]=sounds=signals[1]=signals[2]=0;leader.x.part.pixel=x;leader.z.part.pixel=z;int w=x>=120&&x<=184&&z>=344&&z<=408;int e=x>=456&&x<=520&&z>=344&&z<=408;UmbralRift_NexusReveal();assert(flags[1]==w&&flags[2]==e&&sounds==(w||e));UmbralRift_NexusReveal();assert(sounds==(w||e)&&signals[1]==w&&signals[2]==e);}missing=1;flags[1]=flags[2]=sounds=0;UmbralRift_NexusReveal();assert(!sounds&&!flags[1]&&!flags[2]);return 0;}
 ''')
     def test_gate_requires_both_or_legacy_crossing(self):
         code=section('umbral_rift.c','static void UmbralRift_NexusGate(void) {','static struct SceneEntrance sUmbralNexusEntrances')

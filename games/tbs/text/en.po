@@ -69871,11 +69871,11 @@ msgstr "A second reflection\nforms in the orb.\nFollow it?{end_now}"
 
 msgctxt "MsgRiftArchiveWest"
 msgid "12855"
-msgstr "A list of names. The\nink runs where the\nplace should be written.{end_wait}"
+msgstr "A list of names. The\nink runs where the\nplace should be written.{page_break}One fought in front.\nThe other tore our\nwards away.{end_wait}"
 
 msgctxt "MsgRiftArchiveEast"
 msgid "12856"
-msgstr "The same names, but\na different ending.\nOne account is torn.{end_wait}"
+msgstr "The same names, but\na different ending.\nOne account is torn.{page_break}We spent our strength\nraising the wards again.\nNo one was left to heal.{end_wait}"
 
 msgctxt "MsgRiftArchiveHint"
 msgid "12857"

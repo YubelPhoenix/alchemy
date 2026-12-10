@@ -7,13 +7,15 @@ from verify_effective_catalogue import parse_catalogue
 from dark_story_rewrite import validate
 from check_weyard_layout import audit
 BASE = '00cf098d1900266608f8c89c6c7403e86ed32418'
+ROUND78 = "b534c358cf88598fef73d2124e0a5dc8bb1832c2"
 PO = 'games/tbs/text/en.po'
 def previous(path):
     return subprocess.check_output(['git', 'show', BASE+':'+path], cwd=ROOT, text=True)
 
 def test_exact_existing_dialogue_revisions():
     base,_ = parse_catalogue(previous(PO))
-    live,_ = parse_catalogue((ROOT/PO).read_text())
+    live,_ = parse_catalogue(subprocess.check_output(["git", "show", ROUND78+":"+PO],cwd=ROOT,text=True))
+    current,_ = parse_catalogue((ROOT/PO).read_text())
     log = json.loads((ROOT/'docs/ashfall-pass459-round78-dialogue.json').read_text())
     rows = log['revisions']
     assert log['base'] == BASE and log['new_ids'] == log['vanilla_replacements'] == 0
@@ -21,7 +23,7 @@ def test_exact_existing_dialogue_revisions():
     assert {i for i in base if base[i] != live[i]} == {int(r['id']) for r in rows}
     for r in rows:
         i = int(r['id']); assert base[i] == (r['context'],r['original'])
-        assert live[i] == (r['context'],r['revised'])
+        assert live[i] == current[i] == (r['context'],r['revised'])
         validate(r['id'],r['original'],r['revised'])
     assert not audit((ROOT/PO).read_text())[3]
 

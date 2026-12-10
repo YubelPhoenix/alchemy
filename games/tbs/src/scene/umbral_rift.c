@@ -465,6 +465,7 @@ static s32 UmbralRift_KarisRewardAvailable(void) {
 // The two discovery flags are the sole saved state; no extra save bits needed.
 struct RiftStrip { s32 x, y, width, dx, dy; };
 #include "rift_fractured_strips.inc"
+#include "rift_nexus_strips.inc"
 static void UmbralRift_ApplyFracturedBridge(const struct RiftStrip *s) {
   for (; s->x >= 0; ++s)
     MapGrid_CopyMetatileCellsRect(s->x, s->y, s->width, 1, s->dx, s->dy);
@@ -504,6 +505,13 @@ s32 UmbralRift_Initialize(void) {
       UmbralRift_ApplyFracturedBridge(sFracturedWestBridge);
     if (GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY))
       UmbralRift_ApplyFracturedBridge(sFracturedEastBridge);
+  }
+  // The anchors and gate sockets remember each independently charged light.
+  if (UMBRAL_SCENE_IS(UmbralNexus)) {
+    if (GameFlag_Get(FLAG_RIFT_NEXUS_WEST))
+      UmbralRift_ApplyFracturedBridge(sNexusWestSignal);
+    if (GameFlag_Get(FLAG_RIFT_NEXUS_EAST))
+      UmbralRift_ApplyFracturedBridge(sNexusEastSignal);
   }
   // Reaching the Memory Room by its front door (from the maze) opens the
   // Fountain Hall's right arch as the way back to it.
@@ -1517,6 +1525,8 @@ static void UmbralRift_NexusReveal(void) {
     flag = FLAG_RIFT_NEXUS_EAST;
   if (flag && !GameFlag_Get(flag)) {
     GameFlag_Set(flag);
+    UmbralRift_ApplyFracturedBridge(flag == FLAG_RIFT_NEXUS_WEST ?
+        sNexusWestSignal : sNexusEastSignal);
     Sound_PlaySong(SE_WARP);
   }
 }
