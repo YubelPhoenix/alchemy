@@ -37,4 +37,4 @@ def test_dialogue_and_equipment():
     for i in ('12925','12926','12927'):
         assert i not in old and any(r['id']==i for r in ledger['additions']);validate(i,now[i][1],now[i][1])
     table=(ROOT/'games/tbs/src/game/item_table.c').read_text().split('// Vigil Ring:')[1].split('// Machete')[0]
-    assert '.type = ITEM_TYPE_RING' in table and 'EQUIP_EFFECT_ADD_HP_REGEN, .amount = 3' in table and 'EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 10' in table
+    assert '.type = ITEM_TYPE_RING' in table and 'EQUIP_EFFECT_ADD_HP_REGEN, .amount = 6' in table and 'EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 15' in table

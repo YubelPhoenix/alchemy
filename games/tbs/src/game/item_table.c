@@ -169,8 +169,8 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .icon = 171,
         .element = ELEMENT_NONE,
         .effects = {
-            {.kind = EQUIP_EFFECT_ADD_HP_REGEN, .amount = 3},
-            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 10},
+            {.kind = EQUIP_EFFECT_ADD_HP_REGEN, .amount = 6},
+            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 15},
         },
     },
     // Machete
