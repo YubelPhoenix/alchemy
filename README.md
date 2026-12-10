@@ -8,24 +8,15 @@
 
 **A darker, story-driven reimagining of Golden Sun for the Game Boy Advance.**
 
-[![Release status](https://img.shields.io/badge/status-release%20candidate-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
+[![Release status](https://img.shields.io/badge/status-active%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Features](#features) · [Installation](#installation) · [Credits](#credits)**
+**[About](#return-to-weyard) · [Features](#features) · [Download](#download) · [Installation](#installation) · [Development](#development-status) · [Credits](#credits)**
 
 </div>
 
 ---
-
-## Download
-
-> [!IMPORTANT]
-> Ashfall is undergoing final gameplay testing. Its first public release has not yet been published.
-
-### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
-
-Published versions will be available here as IPS patch packages with release notes. See the [release notes and readiness checklist](docs/ashfall-release-readiness.md) for the planned first release. Temporary development artifacts may be available through [GitHub Actions](https://github.com/YubelPhoenix/alchemy/actions). They are not a substitute for a tested public release and may expire.
 
 ## Return to Weyard
 
@@ -35,13 +26,25 @@ As their journey unfolds, new encounters test the bonds between the Adepts. Stra
 
 Ashfall preserves the foundations of the original adventure while exploring the consequences of its events through a darker, more personal narrative. The familiar world of Golden Sun remains at its heart.
 
-## Features
+## Features in development
 
 - **A reimagined campaign:** rewritten dialogue, expanded character interactions and new story events woven into the original adventure.
 - **New encounters:** optional superbosses with distinct attack patterns, custom battle artwork and animations.
+- **Expanded Weyard:** additional settlements, dungeons, optional quests and maritime exploration are being developed.
 - **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
 - **Expanded combat:** new abilities, battle mechanics and tactical challenges.
 - **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style.
+
+These describe the project's scope, not a feature-complete public build. Some features remain experimental or are undergoing integration and gameplay testing.
+
+## Download
+
+> [!IMPORTANT]
+> Ashfall is in active development. No first public release has been published yet.
+
+[Official releases page](https://github.com/YubelPhoenix/alchemy/releases)
+
+Public downloads are intended to be IPS patch packages, accompanied by installation instructions, checksums and release notes. Temporary [GitHub Actions artifacts](https://github.com/YubelPhoenix/alchemy/actions) are development builds, may expire and are not a substitute for a tested release.
 
 ## Gameplay screenshots
 
@@ -71,9 +74,15 @@ Keep a backup of your original ROM and save files. A fresh save is recommended f
 
 ## Development status
 
-Ashfall is in its release-candidate phase. Current work focuses on stability, narrative continuity, gameplay testing and release presentation. A successful automated build does not guarantee that every gameplay sequence has been tested.
+Ashfall is under active development across story, exploration, combat and technical integration. The first public release remains subject to gameplay acceptance and distribution review. A successful build alone does not establish gameplay readiness.
 
-For technical information, see the [build instructions](INSTALL.md), the [official Ashfall workflow](.github/workflows/build-ashfall.yml), and the original [Alchemy documentation](https://alchemy.pascalpixel.com).
+For contributors and technical readers:
+
+- [Documentation index](docs/README.md) — start here for project records and development resources.
+- [Build instructions](INSTALL.md) and [official build workflow](.github/workflows/build-ashfall.yml).
+- [Release readiness checklist](docs/ashfall-release-readiness.md).
+- [Shared development branch](https://github.com/YubelPhoenix/alchemy/tree/dev/integration) — ongoing integration; not a public release.
+- [Upstream Alchemy documentation](https://alchemy.pascalpixel.com).
 
 ## Credits
 
