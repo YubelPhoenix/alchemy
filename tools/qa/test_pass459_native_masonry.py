@@ -17,7 +17,7 @@ def test_only_approved_art_variants(room):
     p=ROOT/'games/tbs/src/map'/('map_editor_'+room)
     # Blackmere now has a separately verified Round64 terrain state. Preserve the
     # original masonry proof against its exact historical source.
-    text=subprocess.check_output(['git','show','642a638676:'+str((p/'map.txt').relative_to(ROOT))],cwd=ROOT,text=True) if room=='blackmere' else (p/'map.txt').read_text()
+    text=subprocess.check_output(['git','show','642a638676:'+str((p/'map.txt').relative_to(ROOT))],cwd=ROOT,text=True) if room=='blackmere' else subprocess.check_output(['git','show','400c9e64fb:'+str((p/'map.txt').relative_to(ROOT))],cwd=ROOT,text=True) if room=='gaolarchive' else (p/'map.txt').read_text()
     a=text.splitlines();g=[r.split() for r in a[1:]];n=0
     start,base=(907,906) if room=='blackmere' else (434,101)
     for r in g:

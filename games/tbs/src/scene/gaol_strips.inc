@@ -61,6 +61,6 @@ static const struct GaolStrip sWardRelease[] = {
 static const struct GaolStrip sArchiveOpen[] = {
   {90, 32, 6, 10, 3},
   {90, 33, 6, 36, 3},
-  {90, 34, 6, 10, 25},
+  {90, 34, 6, 10, 26},
   {-1, 0, 0, 0, 0}
 };

@@ -1333,7 +1333,12 @@ s32 Gaol_Initialize(void){
   BlackmereTheftArrival();
  }
  if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();
- if(GAOL_IS(GaolArchive)&&GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);
+ if(GAOL_IS(GaolArchive)) {
+  /* Keep the complete actor sprite inside the viewport at the rear register.
+   * The archive layout reserves an empty metatile row above each layer. */
+  MapGrid_SetCameraBounds(0, -PIXELS(16), PIXELS(416), PIXELS(352));
+  if(GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);
+ }
  if(GAOL_IS(GaolIntake)&&GameFlag_Get(FLAG_GAOL_INTAKE_OPEN))Apply(sIntakeOpen);
  if(GAOL_IS(GaolWard)){
   if(GameFlag_Get(FLAG_GAOL_WARD_RELEASED)){Apply(sWardRelease);Apply(sWardBoth);}

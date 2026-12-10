@@ -6,7 +6,7 @@ Field_EditorGaolArchive:
 	map_header 0, 0, 52, 44, 3, 1, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 52, 0, 16, 16, 0, 0, 255, 255
-	map_layer 0, 44, 16, 16, 0, 0, 255, 255
+	map_layer 0, 46, 16, 16, 0, 0, 255, 255
 	map_offset Field_EditorGaolArchive, .LField_EditorGaolArchive_METATILES
 	map_offset Field_EditorGaolArchive, .LField_EditorGaolArchive_SHAPES
 	map_offset Field_EditorGaolArchive, .LField_EditorGaolArchive_GRID

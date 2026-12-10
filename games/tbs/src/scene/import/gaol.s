@@ -23,4 +23,5 @@
 	.set import.GameFlag_GetByte, 1
 	.set import.GameFlag_SetByte, 1
 	.set import.Party_AdjustCoins, 1
+	.set import.MapGrid_SetCameraBounds, 1
 	.include "games/tbs/src/system/overlay.inc"
