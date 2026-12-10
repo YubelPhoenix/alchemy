@@ -70949,3 +70949,7 @@ msgstr "The dark no longer\nreaches the road.\nLeave the lamp burning.{end_wait}
 msgctxt "MsgNytheraKeeperAfterMind"
 msgid "13119"
 msgstr "That light is ours again.\nYet the missing remain\nmissing.{end_wait}"
+
+msgctxt "MsgWeyardAltinReliefChief"
+msgid "13120"
+msgstr "Leave the crate, boy.\nWe were paid for every\nbox, not for your blood.{end_wait}"

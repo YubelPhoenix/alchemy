@@ -202,6 +202,15 @@ static void AltinPeak_ChallengeRemnants(void) {
   Event_End();
 }
 
+enum {
+  ACTOR_WEST_EXIT_ROOM_BOULDER = ACTOR_FIRST_PLACED,
+  ACTOR_WEST_EXIT_ROOM_PILLAR,
+  ACTOR_WEST_EXIT_RELIEF_CRATE,
+  ACTOR_WEST_EXIT_RELIEF_CHIEF,
+  ACTOR_WEST_EXIT_RELIEF_THIEF_A,
+  ACTOR_WEST_EXIT_RELIEF_THIEF_B,
+};
+
 // This new obligation is armed only by a fresh remnants win. Older saves
 // whose Lifting Gem/route was already completed never acquire it retroactively.
 static s32 AltinPeak_SupplyActive(void) {
@@ -215,16 +224,39 @@ static s32 AltinPeak_SupplyVictory(void) {
       gSaveBlock.entrance == ENTRANCE_AFTER_SUPPLY &&
       gSaveBlock.sequenceResult == 3 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
 }
+// Stage the actual hired crew during the encounter, not as permanent blockers.
+// Retreat and a rejected encounter request return them to their parked state.
+static void AltinPeak_StageSupplyCrew(s32 visible) {
+  s32 i;
+  static const s16 positions[3][2] = {{72, 152}, {104, 128}, {136, 112}};
+  for (i = 0; i < 3; i++) {
+    s32 id = ACTOR_WEST_EXIT_RELIEF_CHIEF + i;
+    if (!Actor_GetById(id)) continue;
+    Actor_SetPosition(id, PIXELS(visible ? positions[i][0] : -64),
+                         PIXELS(visible ? positions[i][1] : -64));
+    if (visible) Actor_FaceActor(id, ACTOR_PARTY_LEADER, 0);
+  }
+  if (visible && Actor_GetById(ACTOR_WEST_EXIT_RELIEF_CHIEF))
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEST_EXIT_RELIEF_CHIEF, 0);
+}
 static void AltinPeak_ChallengeSupplyGuard(void) {
   s16 oldSpecial, oldMusic;
   if (!AltinPeak_SupplyActive() || gFieldWork->encounter ||
       gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
+  AltinPeak_StageSupplyCrew(1);
+  // Frame the ambush rather than leaving the crew above the camera.
+  FieldCamera_MoveWithinMapBounds(PIXELS(120), 0, PIXELS(174), 0);
+  Event_WaitFrames(12);
   Event_SetMessageId(MsgWeyardAltinSupplyDocket);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   if (GameFlag_Get(FLAG_WEYARD_MOGALL_FREIGHT_HEARD)) {
     Event_SetMessageId(MsgWeyardAltinFreightRecall);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
+  if (Actor_GetById(ACTOR_WEST_EXIT_RELIEF_CHIEF)) {
+    Event_SetMessageId(MsgWeyardAltinReliefChief);
+    Event_ShowMessageAndWait(ACTOR_WEST_EXIT_RELIEF_CHIEF, 0);
   }
   Event_SetMessageId(MsgWeyardAltinSupplyThreat);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
@@ -235,6 +267,7 @@ static void AltinPeak_ChallengeSupplyGuard(void) {
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     // Retreat to the established tunnel entrance, north of exit trigger 4.
     // The pending flag and the locked exit remain unchanged.
+    AltinPeak_StageSupplyCrew(0);
     Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
     Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 73, 190);
     Event_End();
@@ -250,6 +283,7 @@ static void AltinPeak_ChallengeSupplyGuard(void) {
     Event_SetDefeatDestination(-1, -1);
     Battle_SetType(BATTLE_TYPE_SCRIPTED);
   } else {
+    AltinPeak_StageSupplyCrew(0);
     gFieldWork->encounter = 0;
     gSaveBlock.special = oldSpecial;
     gSaveBlock.battleMusic = oldMusic;
@@ -368,15 +402,7 @@ enum {
   ACTOR_STATUE_SHADOW
 };
 
-enum {
-  /// ★ Named from what the player sees: a round brown boulder by the mine's
-  /// west exit (its render)
-  ACTOR_WEST_EXIT_ROOM_BOULDER = ACTOR_FIRST_PLACED,
-  /// ★ Named from what the player sees: a stone pillar south of the boulder
-  /// (its render)
-  ACTOR_WEST_EXIT_ROOM_PILLAR,
-  ACTOR_WEST_EXIT_RELIEF_CRATE
-};
+
 
 /// The rooms' frozen puddles and Garet at the sign: scene temp flags, kept
 /// within one visit to a room, across its battles.
@@ -3239,6 +3265,12 @@ struct ActorTemplate gAltinPeak_WestExitActorTemplates[] = {
     {SPRITE_STONE_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), 0, PIXELS(328), FACING_SOUTH,
         TALK_FACING_KEEP, 0},
     {SPRITE_CRATE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(88), 0, PIXELS(168), FACING_SOUTH,
+        TALK_FACING_KEEP, 0},
+    {SPRITE_BALD_MAN_IN_RED, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH,
+        TALK_FACING_KEEP, 0},
+    {SPRITE_PERSON_IN_PURPLE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH,
+        TALK_FACING_KEEP, 0},
+    {SPRITE_PERSON_IN_PURPLE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH,
         TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
