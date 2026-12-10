@@ -1036,9 +1036,63 @@ def map_asm(spec, primary, extra):
 PROVENANCE = ROOT / 'out/mapfab/.provenance'
 
 
-def provenance(spec):
-    """The last generated grid of a spec (before hand-made areas), kept in build output, never in games/."""
-    return PROVENANCE / (dirname(spec) + '.txt')
+def provenance(spec, root=None):
+    """The last generated grid of a spec (before hand-made areas), kept in build output, never in games/.
+    `root` (or MAPFAB_PROVENANCE) isolates it, e.g. a temporary workspace for a test checkout."""
+    return Path(root or os.environ.get('MAPFAB_PROVENANCE') or PROVENANCE) / (dirname(spec) + '.txt')
+
+
+def layer_pixels(b, layers=None, size=None, tables=None):
+    """Each layer drawn alone (other layers disabled in the header), as RGB arrays: what a locked area looks
+    like, metatile art, shapes and palette included. `size` renders a map of another size; `tables` (mt, shapes)
+    renders it over other tables, such as the ones on disk."""
+    import numpy as np
+    from types import SimpleNamespace
+    if size or tables:
+        W, H = size or (b.m.W, b.m.H)
+        t = b.tables if tables is None else SimpleNamespace(mt=tables[0], shapes=tables[1], adopt=b.tables.adopt)
+        b = SimpleNamespace(m=SimpleNamespace(W=W, H=H, layers=layers or b.m.layers), primary=b.primary,
+                            tables=t, composite=b.composite, comp=getattr(b, 'comp', None), spec=b.spec)
+    out = []
+    for i in range(3):
+        d = scene_data(b, layers)
+        hd = d['header']
+        for j in range(3):
+            if j != i:
+                hd[4 + j] = 0
+        im, _, _ = project().render_detailed(b.primary.row, scene_data=d, blend_report=None)
+        out.append(np.asarray(im.convert('RGB')))
+    return out
+
+
+def saved_pixels(spec, prov_root, W, H):
+    """The per-layer renders the last build saved beside its provenance grid, if they match a W x H map."""
+    import numpy as np
+    from PIL import Image
+    prov = provenance(spec, prov_root)
+    paths = [prov.with_suffix(f'.layer{li}.png') for li in range(3)]
+    if not all(p.is_file() for p in paths):
+        return None
+    out = [np.asarray(Image.open(p).convert('RGB')) for p in paths]
+    return out if all(a.shape[:2] == (H * 16, W * 16) for a in out) else None
+
+
+def saved_final(spec, prov_root, W, H):
+    """The grid the last build wrote (locked areas included), if it was a W x H map."""
+    p = provenance(spec, prov_root).with_suffix('.final.txt')
+    return parse_grid(p.read_text(), W, H) if p.is_file() else None
+
+
+def locked_pixel_changes(spec, before, after):
+    """[(layer, rect, pixels)] where a locked rect's rendered pixels differ between two layer_pixels results."""
+    bad = []
+    for x, y, w, h in spec.get('locked', []):
+        sl = (slice(y * 16, (y + h) * 16), slice(x * 16, (x + w) * 16))
+        for li in range(3):
+            n = int((before[li][sl] != after[li][sl]).any(-1).sum())
+            if n:
+                bad.append((li, [x, y, w, h], n))
+    return bad
 
 
 def built_size(out):
@@ -1048,10 +1102,10 @@ def built_size(out):
     return int(m[1]) // 2, int(m[2]) // 2
 
 
-def authored_cells(spec, out):
+def authored_cells(spec, out, prov_root=None):
     """Cells on disk that differ from the last generated grid and are not locked: hand edits a rebuild would
     discard. None when there is no provenance to compare with."""
-    prov = provenance(spec)
+    prov = provenance(spec, prov_root)
     if not prov.is_file() or not (out / 'map.s').is_file():
         return None
     W, H = built_size(out)
@@ -1062,9 +1116,9 @@ def authored_cells(spec, out):
                    if disk[li][k] != gen[li][k] and (k % W, k // W) not in locked})
 
 
-def authored_guard(spec, out, discard_edits):
+def authored_guard(spec, out, discard_edits, prov_root=None):
     """Refuse a rebuild that would silently drop hand edits made outside `locked`."""
-    cells = authored_cells(spec, out)
+    cells = authored_cells(spec, out, prov_root)
     if cells and not discard_edits:
         xs, ys = [c[0] for c in cells], [c[1] for c in cells]
         raise FabError(f'{len(cells)} hand-edited cells outside `locked` would be lost (bounding rect '
@@ -1072,7 +1126,7 @@ def authored_guard(spec, out, discard_edits):
                        f'add them to `locked`, or rebuild with --discard-edits')
 
 
-def write_output(spec, b, out, only=None, discard_edits=False):
+def write_output(spec, b, out, only=None, discard_edits=False, prov_root=None, accept_pixel_changes=False):
     """Write the map folder. With only=SECTION, keep every cell outside that section's rect as it is on disk."""
     m = b.m; fill = (resolve_fill(b.primary)[0])
     fill = b.tables.adopt(b.primary, fill, 0)
@@ -1087,7 +1141,8 @@ def write_output(spec, b, out, only=None, discard_edits=False):
                         m.layers[li][y * m.W + x] = old[li][y * m.W + x]
     generated = grid_text(m, fill)          # this spec's own cells, before hand-made areas are copied in
     if (out / 'map.txt').is_file() and not only:
-        authored_guard(spec, out, discard_edits)
+        authored_guard(spec, out, discard_edits, prov_root)
+    before = None
     if spec.get('locked') and (out / 'map.txt').is_file():
         # Hand-made areas: every rebuild copies these rectangles from disk untouched (their cells keep their
         # metatile numbers because a locked spec always rebuilds over the tables on disk). The disk map is read
@@ -1101,6 +1156,26 @@ def write_output(spec, b, out, only=None, discard_edits=False):
                     for x in range(x0, x0 + w):
                         if m.inside(x, y):
                             m.layers[li][y * m.W + x] = old[li][y * oW + x]
+        # What the locked areas look like now (disk cells over the tables on disk, which a locked build extends,
+        # never renumbers), against what they will look like: composite art or palette changes show here.
+        # Disk cells over the disk's tables (and today's art and palette) catch changed metatiles and shapes.
+        # Where the disk still holds exactly what the last build wrote, its saved renders are the truth and
+        # also catch a composite art or palette change; hand edits since then are judged on disk cells alone.
+        disk_tables = read_tables(out) if (out / 'metatiles.tsv').is_file() else None
+        before = layer_pixels(b, old, (oW, oH), disk_tables)
+        saved, last = saved_pixels(spec, prov_root, oW, oH), saved_final(spec, prov_root, oW, oH)
+        if saved is not None and last is not None:
+            for x0, y0, w, h in spec['locked']:
+                if all(old[li][y * oW + x] == last[li][y * oW + x] for li in range(3)
+                       for y in range(y0, y0 + h) for x in range(x0, x0 + w)):
+                    sl = (slice(y0 * 16, (y0 + h) * 16), slice(x0 * 16, (x0 + w) * 16))
+                    for li in range(3):
+                        before[li] = before[li].copy()
+                        before[li][sl] = saved[li][sl]
+        changed = locked_pixel_changes(spec, before, layer_pixels(b))
+        need(not changed or accept_pixel_changes,
+             f'locked areas would look different (layer, rect, pixels): {changed[:6]}; '
+             f'rebuild with --accept-pixel-changes if intended')
     out.mkdir(parents=True, exist_ok=True)
     extra = {}
     for kind, name in (('ANIMATION', 'tileset_anims.tsv'), ('BLEND', 'blend.tsv')):
@@ -1124,9 +1199,13 @@ def write_output(spec, b, out, only=None, discard_edits=False):
     (out / 'map.txt').write_text(grid_text(m, fill))
     (out / 'map.s').write_text(map_asm(spec, b.primary, extra))
     if not only:
-        prov = provenance(spec)
+        prov = provenance(spec, prov_root)
         prov.parent.mkdir(parents=True, exist_ok=True)
         prov.write_text(generated)
+        prov.with_suffix('.final.txt').write_text(grid_text(m, fill))
+        from PIL import Image
+        for li, a in enumerate(layer_pixels(b)):
+            Image.fromarray(a).save(prov.with_suffix(f'.layer{li}.png'))
     if b.composite:
         b.comp.write(out)
     return extra
@@ -1499,6 +1578,8 @@ def main(argv=None):
         if name == 'build':
             p.add_argument('--only'); p.add_argument('--preview'); p.add_argument('--overlay'); p.add_argument('--scale', type=int, default=1)
             p.add_argument('--discard-edits', action='store_true', help='rebuild even over hand edits outside `locked`')
+            p.add_argument('--accept-pixel-changes', action='store_true', help='rebuild even if locked areas would render differently')
+            p.add_argument('--provenance', help='provenance directory (default out/mapfab/.provenance or $MAPFAB_PROVENANCE)')
         if name == 'check':
             p.add_argument('--json')
         if name == 'repair':
@@ -1522,7 +1603,7 @@ def main(argv=None):
             spec = load_spec(a.spec); out = Path(a.out) if a.out else ROOT / 'out/mapfab' / dirname(spec)
             if a.cmd == 'build':
                 existing = read_tables(out) if ((a.only or spec.get('locked')) and (out / 'metatiles.tsv').is_file()) else None
-                b = Builder(spec, existing, out); b.build(); extra = write_output(spec, b, out, a.only, a.discard_edits)
+                b = Builder(spec, existing, out); b.build(); extra = write_output(spec, b, out, a.only, a.discard_edits, a.provenance, a.accept_pixel_changes)
                 r = dict(spec=spec['id'], out=str(out), size=spec['size'], metatiles=len(b.tables.mt), shapes=len(b.tables.shapes),
                          placements=len(b.m.placements), only=a.only, files=sorted(os.listdir(out)), warnings=b.warnings,
                          triggers=trigger_cells(b))
