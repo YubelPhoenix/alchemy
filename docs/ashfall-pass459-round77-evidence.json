@@ -1,0 +1,62 @@
+{
+  "round": 77,
+  "base": "848c6e6f7840ecf06b6433be21cf5a861dbc54ec",
+  "rom_sha256": "7699a7f0ab0d9ab8ff89877d4ce5846aca9db6187a7e60ef7fef845919804c83",
+  "elf_sha256": "5638d25d4cfc10f23c6a651c3670ebcf1c2ccfea5e0a6a690d408d74875ac217",
+  "ordinary_fixture_sha256": "3a91bc8a6f2d157176a2d4d18207c72965286b86cbd4ca2bda8167db23eb1a69",
+  "reports": {
+    "tactical1": {
+      "scenario": "round76-throne-tactical-command-probe",
+      "ok": false,
+      "error": "fight ended defeat, wanted victory",
+      "sha256": "7131aa1b783d5273230c9a02c14f3e1fe795441b92e86935007b4c39b4f51948"
+    },
+    "ordinary-tactical": {
+      "scenario": "round76-throne-tactical-command-probe",
+      "ok": false,
+      "error": "fight ended defeat, wanted victory",
+      "sha256": "29bdb0aa60994971d565c6d6fa8d0b736d0f812403f7f57d88903d02c5c6f61a"
+    },
+    "gaol-earned1": {
+      "scenario": "round77-gaol-archive-entrance-to-earned-reward",
+      "ok": true,
+      "error": null,
+      "sha256": "a5980bfae4aea1a46a9a096553fda5c8d140c2def37a1ea0cbbe470bcf4810e5"
+    },
+    "gaol-earned-final": {
+      "scenario": "round77-gaol-archive-entrance-to-earned-reward",
+      "ok": true,
+      "error": null,
+      "sha256": "8836a7fdb75678a4aa964cbfedaf98a57d8f1cff62e926642372e09fd50bd988"
+    },
+    "gaol-chain1": {
+      "scenario": "round77-gaol-three-room-evidence-chain",
+      "ok": false,
+      "error": "walk_to ended in scene 229, wanted 230",
+      "sha256": "3884f167c7a0d3235caba73d2c5f883c97f424003698bda8e4f09463aeae5bc6"
+    },
+    "gaol-chain2": {
+      "scenario": "round77-gaol-three-room-evidence-chain",
+      "ok": false,
+      "error": "walk_to did not reach (296,280) within 4: (264.8,264.7)",
+      "sha256": "4efd41707c9c77aabcb0d9605730df77d02feb637a01319a97cc97dfa9ca206f"
+    },
+    "gaol-chain3": {
+      "scenario": "round77-gaol-three-room-evidence-chain",
+      "ok": true,
+      "error": null,
+      "sha256": "a8b57c8370ece6aa05903667aa022ce8471259bc532b89c6eb042df5b23368fe"
+    },
+    "gaol-chain-final": {
+      "scenario": "round77-gaol-three-room-evidence-chain",
+      "ok": true,
+      "error": null,
+      "sha256": "911924cae18d975cfb3f8cdb7ae4bc6d05b549e53e3f95792a7fa971f186adbb"
+    }
+  },
+  "host_tests": 20,
+  "story_contracts": 8412,
+  "layout_violations": 0,
+  "game_content_changed": false,
+  "acceptance": "diagnostic only; no assignment promoted"
+}

@@ -1,0 +1,345 @@
+{
+  "name": "round77-gaol-archive-entrance-to-earned-reward",
+  "note": "Diagnostic start at archive entrance with prior-room physical evidence. No archive progress seeded; walk the room and earn both records, gate, rewards and return.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolArchive",
+    "entrance": 1,
+    "xz": [
+      200,
+      328
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaa9",
+      "0xaaa",
+      "0xa91",
+      "0xa95"
+    ],
+    "clear": [
+      "0xab0",
+      "0xab1",
+      "0xab2",
+      "0xab3",
+      "0xab4",
+      "0xac9"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xab0": 0,
+          "0xab1": 0,
+          "0xab2": 0,
+          "0xab3": 0,
+          "0xab4": 0,
+          "0xac9": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        104,
+        104
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive",
+      "map": "Field_EditorGaolArchive",
+      "avoid_behaviors": [
+        1,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab0": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "ledger-earned"
+    },
+    {
+      "walk_to": [
+        312,
+        200
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive",
+      "map": "Field_EditorGaolArchive",
+      "avoid_behaviors": [
+        1,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab1": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "slip-earned"
+    },
+    {
+      "walk_to": [
+        232,
+        216
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive",
+      "map": "Field_EditorGaolArchive",
+      "avoid_behaviors": [
+        1,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab2": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "gate-open"
+    },
+    {
+      "walk_to": [
+        200,
+        88
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        200,
+        40
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        184,
+        40
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        184,
+        24
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "side-register-dialogue"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab3": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "side-register-reward"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        184,
+        40
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        200,
+        40
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        200,
+        88
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "walk_to": [
+        200,
+        328
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "shot": "returned-to-archive-entrance"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xab0",
+          "0xab1",
+          "0xab2",
+          "0xab3",
+          "0xab4",
+          "0xac9"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xab0": 1,
+          "0xab1": 1,
+          "0xab2": 1,
+          "0xab3": 1,
+          "0xab4": 1,
+          "0xac9": 1
+        },
+        "item_count": {
+          "0xfd": 1,
+          "0xb6": 1
+        }
+      }
+    }
+  ]
+}
