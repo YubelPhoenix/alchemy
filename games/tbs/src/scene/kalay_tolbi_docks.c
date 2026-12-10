@@ -363,9 +363,18 @@ static void KalayTolbiDocks_AshLandfallDecoy(void) {
   AshWarp_In(ACTOR_DOCKS_ASH_DECOY);
   Actor_ConfigureSpriteColor(ACTOR_DOCKS_ASH_DECOY, SPRITE_COLOR_NORMAL);
   GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
+  Actor_FaceActor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, ACTOR_DOCKS_ASH_DECOY, 0);
   Event_SetMessageId(MsgWeyardAshDockBait);
   Event_ShowMessageAndWait(ACTOR_DOCKS_ASH_DECOY, 0);
   GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  // The civilian refuses to turn a rumor into an eyewitness account.
+  // This is not a completed source interview: the player still investigates.
+  Actor_ShowEmote(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP,
+                  EMOTE_IN_FRONT | EMOTE_QUESTION, 30);
+  Event_SetMessageId(MsgWeyardAshDockWitnessResists);
+  Event_ShowMessageAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
+  Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardAshDockIsaac);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
@@ -376,6 +385,7 @@ static void KalayTolbiDocks_AshLandfallDecoy(void) {
   Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(-64), PIXELS(-64));
   GameFlag_Set(FLAG_WEYARD_ASH_DOCKS_DECOY);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
+  Actor_FaceActor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, ACTOR_PARTY_LEADER, 0);
   // The earlier detour still uniquely earns the immediate interview.
   if (!GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) ||
       !GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) ||

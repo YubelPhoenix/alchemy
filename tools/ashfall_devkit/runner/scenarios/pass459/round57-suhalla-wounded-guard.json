@@ -1,0 +1,69 @@
+{
+  "name": "Round57 wounded Colosso victor dialogue (diagnostic)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 0,
+    "xz": [
+      184,
+      424
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8e4"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaGateCheckpoint"
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "colosso-victor"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.1
+    },
+    {
+      "shot": "fellow-soldiers"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.7,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_SuhallaGateCheckpoint"
+      }
+    }
+  ]
+}

@@ -2280,6 +2280,13 @@
       "original": "Lord McCoy has been\\nquite frightened\\nsince the incident.{end_wait}",
       "revised": "Lord McCoy hasn't been\nout in days.{page_break}I set two places at supper.\nMy husband went to Kolima.\nI keep his bowl warm.{end_wait}",
       "reason": "Give a Bilibin resident a concrete stake in the Kolima curse, while retaining McCoy’s absence."
+    },
+    {
+      "id": "09832",
+      "context": "MsgSuhallaPityColossoVictor",
+      "original": "It's a pity a Colosso\\nvictor should end up\\nlike this...{page_break}Next time I see them,\\nI'll be sure to settle\\nthe score!{end_wait}",
+      "revised": "I won at Colosso.\\nNow I can barely stand.{page_break}I want to get my men\\nhome before I think\\nabout revenge.{end_wait}",
+      "reason": "Wounded Colosso victor prioritizes his fellow soldiers before revenge; no new culprit knowledge."
     }
   ],
   "additions": [
@@ -3736,8 +3743,8 @@
     {
       "id": "12966",
       "context": "MsgWeyardAshDockBait",
-      "text": "They say a red-haired\ngirl passed this way.\nDid you hear them, Isaac?{end_wait}",
-      "reason": "New pre-Colosso Ash Jenna landfall scene; exploits existing rumor, no confirmed Jenna sighting."
+      "text": "Tell him what you heard.\nGo on. The girl with\nred hair.{end_wait}",
+      "reason": "Ash Jenna pressures the nearby rumor source in front of Isaac, without claiming verified knowledge."
     },
     {
       "id": "12967",
@@ -4170,6 +4177,12 @@
       "context": "MsgSarahVaultSparOffer",
       "text": "I have a long road ahead.\nIf you have a moment,\nwill you spar with me?{end_wait}",
       "reason": "Sarah’s first introduction; independent inquiry and optional spar."
+    },
+    {
+      "id": "13121",
+      "context": "MsgWeyardAshDockWitnessResists",
+      "text": "Wait. I never saw her.\nI only heard the story.{end_wait}",
+      "reason": "Civilian rejects Ash Jenna’s pressure without completing the optional source inquiry."
     }
   ],
   "item_slot_allocations": [

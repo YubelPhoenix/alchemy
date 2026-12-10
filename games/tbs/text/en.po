@@ -54393,12 +54393,7 @@ msgstr "Oh...{pause_20_skippable} I can't stand.\nThe other men need\nhelp as mu
 
 msgctxt "MsgSuhallaPityColossoVictor"
 msgid "09832"
-msgstr ""
-"It's a shame a Colosso\n"
-"victor should end up\n"
-"like this...{page_break}When I find them,\n"
-"I'll make them answer\n"
-"for what they've done!{end_wait}"
+msgstr "I won at Colosso.\nNow I can barely stand.{page_break}I want to get my men\nhome before I think\nabout revenge.{end_wait}"
 
 msgctxt "MsgSuhallaAshamedBeforeIodem"
 msgid "09833"
@@ -70332,7 +70327,7 @@ msgstr "Approach the figure\nat the altar?{end_now}"
 
 msgctxt "MsgWeyardAshDockBait"
 msgid "12966"
-msgstr "They say a red-haired\ngirl passed this way.\nDid you hear them, Isaac?{end_wait}"
+msgstr "Tell him what you heard.\nGo on. The girl with\nred hair.{end_wait}"
 
 msgctxt "MsgWeyardAshDockIsaac"
 msgid "12967"
@@ -70953,3 +70948,7 @@ msgstr "That light is ours again.\nYet the missing remain\nmissing.{end_wait}"
 msgctxt "MsgWeyardAltinReliefChief"
 msgid "13120"
 msgstr "Leave the crate, boy.\nWe were paid for every\nbox, not for your blood.{end_wait}"
+
+msgctxt "MsgWeyardAshDockWitnessResists"
+msgid "13121"
+msgstr "Wait. I never saw her.\nI only heard the story.{end_wait}"
