@@ -494,11 +494,14 @@ SCENE_EXIT(2, NorthroadNytheraReceiver, 1),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadNytheraSpillwayActors[] = {
+    { SPRITE_PUDDLE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+      PIXELS(264), 0, PIXELS(360), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadNytheraSpillwayTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGER_EXIT, 2, IF_FLAG_SET(FLAG_NYTHERA_COOLANT_FROZEN), 2 },
+    { PSYNERGY_ON_ACTOR(ABILITY_FROST), ACTOR_FIRST_PLACED, FLAG_NYTHERA_COOLANT_FROZEN, EVENT(Northroad_FreezeSpillway) },
     { TRIGGERS_END },
 };
 

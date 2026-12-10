@@ -3456,3 +3456,6 @@
 
 /* Nythera: a displaced reflector opens the gallery gate persistently. */
 #define FLAG_NYTHERA_REFLECTOR_ALIGNED 0xcfc
+
+/* Nythera: freezing the spillway coolant opens the receiver passage. */
+#define FLAG_NYTHERA_COOLANT_FROZEN 0xcfd

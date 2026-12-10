@@ -1,0 +1,142 @@
+{
+  "name": "Jenei spillway coolant Frost and persistent gate",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraSpillway",
+    "entrance": 1,
+    "xz": [
+      264,
+      392
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa",
+      "0xcfc"
+    ],
+    "clear": [
+      "0xcfd"
+    ],
+    "shortcut_l": "0x18"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xcfc": 1,
+          "0xcfd": 0
+        },
+        "actor_xz": {
+          "8": [
+            264,
+            360
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "coolant-before"
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 5
+    },
+    {
+      "free": true,
+      "max": 14,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcfc": 1,
+          "0xcfd": 1
+        }
+      }
+    },
+    {
+      "shot": "coolant-frozen"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xcfc",
+          "0xcfd"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xcfc": 1,
+          "0xcfd": 1
+        }
+      }
+    },
+    {
+      "shot": "coolant-persisted"
+    },
+    {
+      "walk_to": [
+        168,
+        392
+      ],
+      "tol": 8,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        168,
+        152
+      ],
+      "tol": 8,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        264,
+        152
+      ],
+      "tol": 8,
+      "budget": 80
+    },
+    {
+      "walk_to": [
+        264,
+        24
+      ],
+      "tol": 8,
+      "budget": 80
+    },
+    {
+      "press": "UP",
+      "hold": 0.6,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReceiver",
+        "flags": {
+          "0xcfc": 1,
+          "0xcfd": 1
+        }
+      }
+    },
+    {
+      "shot": "receiver-arrival"
+    }
+  ]
+}

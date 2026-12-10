@@ -1564,6 +1564,11 @@
    "name": "FLAG_NYTHERA_REFLECTOR_ALIGNED",
    "owner": "GPT",
    "state": "registered"
+  },
+  "0xcfd": {
+   "name": "FLAG_NYTHERA_COOLANT_FROZEN",
+   "owner": "GPT",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

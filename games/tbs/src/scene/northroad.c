@@ -167,6 +167,19 @@ static void Northroad_MoveReflectionStone(void) {
         Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(248), PIXELS(328));
     }
 }
+/* Frost the exposed coolant pool to release the receiver passage. The
+ * original dry floor is copied over the six closed cells on each load. */
+static void Northroad_OpenSpillwayGate(void) {
+    MapGrid_CopyCells(15, 4, 6, 1, 15, 5);
+    Import_ActorSetAnimation(ACTOR_FIRST_PLACED, PUDDLE_ANIMATION_PILLAR);
+}
+static void Northroad_FreezeSpillway(void) {
+    if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) return;
+    GameFlag_Set(FLAG_NYTHERA_COOLANT_FROZEN);
+    Event_PlaySong(SE_STONE_GRIND);
+    Northroad_OpenSpillwayGate();
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"
@@ -261,7 +274,10 @@ s32 Northroad_Initialize(void) {
             Northroad_OpenReflectionGate();
         }
     }
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) {
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        if (GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) Northroad_OpenSpillwayGate();
+    }
     if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     return 0;
 }
