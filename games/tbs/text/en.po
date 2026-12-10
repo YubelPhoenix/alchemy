@@ -70993,3 +70993,15 @@ msgstr "Will you draw your sword?{end_now}"
 msgctxt "MsgWeyardAshValeRefusal"
 msgid "13139"
 msgstr "Run along, then.\nYou're getting quite good\nat leaving Jenna behind.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestLookout"
+msgid "13140"
+msgstr "The healer is north of\nthe well. Speak softly\nwhen you come and go.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestLookoutAfter"
+msgid "13141"
+msgstr "We have medicine to spare\nfor the trail now.\nKeep to the old path.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestLookoutMind"
+msgid "13142"
+msgstr "I know every footfall\non this trail. I hope\nI never hear soldiers.{end_wait}"

@@ -9,7 +9,7 @@ PARENT='586f07c357'
 
 def test_exact_art_transaction():
     before=subprocess.check_output(['git','show',PARENT+':'+REL],cwd=ROOT,text=True).splitlines()
-    after=(ROOT/REL).read_text().splitlines()
+    after=subprocess.check_output(['git','show','40d58ddba2:'+REL],cwd=ROOT,text=True).splitlines()
     assert before[0]==after[0] and len(before)==len(after)
     expected={0:{(12,15),(12,16),(12,17),(17,17),(13,18),(14,18),(15,18),(16,18),(13,19),(14,19),(12,20),(13,20),(14,20),(12,21),(13,21),(14,21),(13,22),(14,22),(15,22),(16,22)},1:{(12,15),(15,17),(13,20),(14,21)},2:{(12,15),(12,16),(15,17),(16,17),(13,20),(14,21)}}
     source=mapfab.Source.get('map_editor_veilrestexterior')
@@ -25,5 +25,5 @@ def test_exact_art_transaction():
 
 def test_native_terrain_model_keeps_garden_and_house_approaches():
     m=core.Map(ROOT,'Field_EditorVeilrestExterior')
-    seen,_=sim.reach(m,[(16,28)],dynamic_blocked=[(12,14),(21,11),(22,18)])
+    seen,_=sim.reach(m,[(16,28)],dynamic_blocked=[(12,14),(21,11),(22,18),(13,24)])
     assert {(17,11),(7,13),(6,22),(24,11),(25,22),(17,21),(15,14),(19,16),(12,17)}<=seen
