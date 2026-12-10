@@ -476,6 +476,16 @@ static void UmbralRift_ApplyFracturedBridge(const struct RiftStrip *s) {
     MapGrid_CopyMetatileCellsRect(s->x, s->y, s->width, 1, s->dx, s->dy);
 }
 
+// The Venus reliquary is physically separated from the Mercury ritual hall.
+// Open the two-tile passage only after the actual Wraith victory, including
+// Continue from older cartridges. The three raw layer strips share the same
+// flag; no separate gate or migration bit can disagree with the reward.
+static void UmbralRift_OpenRitualAnnex(void) {
+  MapGrid_CopyMetatileCellsRect(96, 100, 1, 2, 15, 8);
+  MapGrid_CopyMetatileCellsRect(97, 100, 1, 2, 49, 8);
+  MapGrid_CopyMetatileCellsRect(98, 100, 1, 2, 15, 24);
+}
+
 s32 UmbralRift_Initialize(void) {
   if (UMBRAL_SCENE_IS(ForbiddenSanctum)) { ForbiddenSanctum_Initialize(); return 0; }
   if (UMBRAL_SCENE_IS(EditorExportTrial) || UMBRAL_SCENE_IS(HarmelChapel)) {
@@ -568,6 +578,9 @@ s32 UmbralRift_Initialize(void) {
       Actor_SetSpritePriority(ACTOR_RITUAL_KARIS, 1);
     }
   }
+  if (UMBRAL_SCENE_IS(UmbralRitual) &&
+      GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN))
+    UmbralRift_OpenRitualAnnex();
   // Back from the fight on the dais. A loss is handled by the restart point
   // (the fight flag is cleared there), so only a win returns here.
   if (UmbralRift_ThroneVictoryReturn())
@@ -1383,7 +1396,7 @@ static struct SceneEntrance sUmbralRitualEntrances[] = {
      -1, -1, 0},
     {UMBRAL_RITUAL_FROM_KARIS_BATTLE, CONDITION_ALWAYS, 136, 0, 72,
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
-    {2, CONDITION_ALWAYS, 216, 0, 152, FACING_WEST, 0, -1, -1, -1, -1, 0},
+    {2, CONDITION_ALWAYS, 424, 0, 72, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1413,6 +1426,8 @@ static struct Trigger sUmbralRitualRewardTriggers[] = {
      UMBRAL_RITUAL_TO_MAZE},
     {EXAMINE_TRIGGER(EXAMINE_CHEST), UMBRAL_RITUAL_CHEST, FLAG_CHEST_UMBRAL_RITUAL,
      FIND_ITEM(ITEM_KIKUICHIMONJI)},
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 50, IF_FLAG_SET(FLAG_DARK_RIFT_KARIS_BEATEN),
+     EVENT(ForbiddenSanctum_ReadInscription)},
     {TRIGGERS_END},
 };
 

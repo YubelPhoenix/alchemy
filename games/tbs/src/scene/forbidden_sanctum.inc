@@ -121,11 +121,24 @@ static const struct ActorTemplate sForbiddenSanctumActors[] = {
   {SPRITE_STONE_PILLAR,CONDITION_ALWAYS,MOVEMENT_TYPE_STAND,PIXELS(168),0,PIXELS(280),FACING_SOUTH,TALK_FACING_KEEP,0},
   {SCENE_TABLE_END},
 };
+// Examine values use FIND_MESSAGE or an event pointer, not a talk MSGNO.
+// Linker-assigned message IDs are not constant expressions for FIND_MESSAGE
+// in this toolchain, so use the native event wrapper for both inscriptions.
+static void ForbiddenSanctum_ReadInscription(void) {
+  Event_Start();
+  FieldMessage_Show(MsgWeyardSanctumInscription, 1);
+  Event_End();
+}
+static void ForbiddenSanctum_ReadRevealHint(void) {
+  Event_Start();
+  FieldMessage_Show(MsgWeyardSanctumRevealHint, 1);
+  Event_End();
+}
 static const struct Trigger sForbiddenSanctumTriggers[] = {
   {TRIGGER_EXIT,1,CONDITION_ALWAYS,1},
-  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,MSGNO(MsgWeyardSanctumInscription)},
+  {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_ReadInscription)},
   {EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_Archive)},
-  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,MSGNO(MsgWeyardSanctumRevealHint)},
+  {EXAMINE_TRIGGER(EXAMINE_SILENT),52,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_ReadRevealHint)},
   {PSYNERGY_ON_ACTOR(ABILITY_FROST),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_Frost)},
   {PSYNERGY_ON_ACTOR(ABILITY_GROWTH),ACTOR_FIRST_PLACED+1,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_Growth)},
   {PSYNERGY_ON_ACTOR(ABILITY_MOVE),ACTOR_FIRST_PLACED+2,CONDITION_ALWAYS,EVENT(ForbiddenSanctum_Move)},

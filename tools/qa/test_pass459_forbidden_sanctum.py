@@ -76,7 +76,7 @@ def test_map_gate_and_entrance():
     assert all(s.cell(0,x,12)[1]==255 for x in (20,21))
     assert all(s.cell(0,x,19)[1]==0 for x in (23,24))
     for x,y in actors:assert {(x-1,y),(x+1,y),(x,y-1),(x,y+1)} & closed_reach
-    parent=mapfab.Source.get('map_192'); assert parent.cell(0,14,9)[1]==2 and parent.cell(0,13,9)[1]==0
+    parent=mapfab.Source.get('map_192'); assert parent.cell(0,26,3)[1]==2 and parent.cell(0,26,4)[1]==0 and parent.cell(0,14,9)[1]==0
     assert 'SCENE_EXIT(2, ForbiddenSanctum, ENTRANCE_DEFAULT)' in (ROOT/'games/tbs/src/scene/umbral_rift.c').read_text()
 
 def test_veilrest_patient_reachable_and_existing_caregiver_preserved():

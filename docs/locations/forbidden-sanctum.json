@@ -2,14 +2,14 @@
   "id": "forbidden-sanctum",
   "name": "Forbidden Sanctum",
   "group": "Dungeons",
-  "tracker_known": "Previously established assignment; Pass459 restored actual registered 48×42 annex and reworked art, with native diagnostic proof.",
-  "tracker_next": "Full unseeded ritual and guardian outcome, visual polish and natural arrival.",
+  "tracker_known": "Previously established assignment; Pass459 restored actual registered 48×42 annex and reworked art, with native diagnostic proof.; Round103: Ritual Room expanded from 16x13 to 34x16 with a complete native Venus Lighthouse reliquary, 62 new traversable cells and two victory-opened gate cells. Original ritual layers, Wraith dialogue/battle/reward, flags and return anchor preserved except relocated Sanctum exit. Native actual Wraith victory (boosted diagnostic party) opens annex; separate closed control, continuous two-way Sanctum route, clue, no accidental Antidote, and native Save/Continue pass. Original Sanctum inscription and Reveal clue now use native event callbacks rather than incorrect talk-message encoding; both native clue readbacks pass. Initial false menu/readback and unintended item result retained. No natural arrival or representative balance claim.",
+  "tracker_next": "Full unseeded ritual and guardian outcome, visual polish and natural arrival.; Round103: author review of convergence architecture, legacy pre-expansion cartridge Continue, full natural Maze-to-Wraith-to-Sanctum progression, Wraith reward pickup and full-bag retry, all four unseeded rites and guardian victory/reward remain open.",
   "purpose": "OPEN: build and verify the approved design (2026-12-06): A sealed place where Alchemy was attempted through ritual; fragments explain why such knowledge was sealed",
   "player_objective": "OPEN: build and verify the approved design (2026-12-06): Restore four ritual circles in the right order to open the inner archive",
   "why_the_party_visits": "OPEN: build and verify the approved design (2026-12-06): Reached from the far side of the Umbral Rift's optional Ritual room",
-  "entrances": "OPEN: build and verify the approved design (2026-12-06): Umbral Rift Ritual room (umbral_rift.c), far side",
+  "entrances": "OPEN: build and verify the approved design (2026-12-06): Umbral Rift Ritual room (umbral_rift.c), far side Round103: reciprocal Sanctum/Ritual link at the annex north arch; return at (424,72).",
   "exits": "OPEN: build and verify the approved design (2026-12-06): Back to the Ritual room",
-  "required_progression": "OPEN: build and verify the approved design (2026-12-06): Umbral Rift Ritual room reached",
+  "required_progression": "OPEN: build and verify the approved design (2026-12-06): Umbral Rift Ritual room reached Round103: actual Wraith victory opens the two-tile Ritual annex gate; pre-victory entry blocked.",
   "quest_and_puzzle_dependencies": "OPEN: build and verify the approved design (2026-12-06): Frost, Growth, Move and Reveal in a sequence read from inscriptions; a wrong order resets the circle",
   "npc_interactions": "OPEN: build and verify the approved design (2026-12-06): None; the story is told by records",
   "encounters": "OPEN: build and verify the approved design (2026-12-06): Few battles; one ritual guardian (formation from GPT)",
@@ -17,7 +17,7 @@
   "environmental_animations": "Four inlays switch to element-colored states on cast, reset together on incorrect order, restore on load. Discrete state change, not continuously animated.",
   "narrative_connections": "OPEN: build and verify the approved design (2026-12-06): Attempts to open a way between worlds and their cost; never reveals ???; the Vengeful Wraith stays separate",
   "persistence": "OPEN: build and verify the approved design (2026-12-06): Restored circles and the archive stay open after save/reload",
-  "architecture_review": "TLA map183 masonry, custom archive dais and dark inlays; existing walk cells retained. Further furniture/elevation and author visual approval needed.",
+  "architecture_review": "TLA map183 masonry, custom archive dais and dark inlays; existing walk cells retained. Further furniture/elevation and author visual approval needed.; Round103: Ritual Room expanded from 16x13 to 34x16 with a complete native Venus Lighthouse reliquary, 62 new traversable cells and two victory-opened gate cells. Original ritual layers, Wraith dialogue/battle/reward, flags and return anchor preserved except relocated Sanctum exit. Native actual Wraith victory (boosted diagnostic party) opens annex; separate closed control, continuous two-way Sanctum route, clue, no accidental Antidote, and native Save/Continue pass. Original Sanctum inscription and Reveal clue now use native event callbacks rather than incorrect talk-message encoding; both native clue readbacks pass. Initial false menu/readback and unintended item result retained. No natural arrival or representative balance claim.",
   "native_tests": [
     {
       "test": "natural arrival-to-completion playthrough, save and reload",
@@ -54,6 +54,24 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "b7d09e48eb346730eb1abb7cfd2caf29a85a86f18c9df4751235e219ccf07c6b"
+    },
+    {
+      "test": "Round103 annex-roundtrip-final",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Round103 recovery evidence/annex-roundtrip-final/report.json SHA256 3b99f179c773bcf13745ec45ca3153d795811ef9e97681d6978f1f01ce13b5d8"
+    },
+    {
+      "test": "Round103 sanctum-inscription-final2",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Round103 recovery evidence/sanctum-inscription-final2/report.json SHA256 4eaa122588c57f983da477e4a6f84da97b93dcbd70689fe53bf06307ac07228d"
+    },
+    {
+      "test": "Round103 sanctum-reveal-hint-final2",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Round103 recovery evidence/sanctum-reveal-hint-final2/report.json SHA256 72dd32b3d5d470dad3f295466cdfbd68464af105069a95b660118f7143f3710c"
     }
   ],
   "visual_findings": [
