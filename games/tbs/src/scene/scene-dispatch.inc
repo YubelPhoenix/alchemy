@@ -44,7 +44,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
         s32 reported = GameFlag_Get(FLAG_WEYARD_ALDERWATCH_AJA_REPORT);
         sAlderwatchActors[4].x = reported ? PIXELS(152) : PIXELS(296);
         sAlderwatchActors[4].z = reported ? PIXELS(424) : PIXELS(552);
-        sAlderwatchActors[4].facing = reported ? FACING_WEST : FACING_SOUTHEAST;
+        sAlderwatchActors[4].facing = reported ? FACING_WEST : FACING_EAST;
         return sAlderwatchActors;
     }
     if (ALDERWATCH_SCENE_IS(AlderwatchInn)) return sAlderwatchInnActors;
