@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[About](#return-to-weyard) · [Features](#features) · [Download](#download) · [Installation](#installation) · [Development](#development-status) · [Credits](#credits)**
+**[About](#return-to-weyard) · [Features](#features-in-development) · [Download](#download) · [Installation](#installation) · [Development](#development-status) · [Credits](#credits)**
 
 </div>
 
