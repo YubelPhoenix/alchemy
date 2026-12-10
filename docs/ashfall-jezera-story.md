@@ -1,0 +1,63 @@
+# Jezera — The Unseen Companion
+
+Pass 459 Round 44. Author direction: Jezera is a recurring female nonhuman humanoid from Nythera, fascinated by Isaac and potentially aiding him in the shadows. Her developer-facing name and nature stay concealed until a separately staged later reveal. Everything below beyond the first meeting is a proposed scene design, not implemented gameplay. This is not a new numbered assignment or a new location. It is an extension of the existing character and Nythera workstreams.
+
+## I. The first meeting (implemented, protected)
+
+The burgundy-cloaked woman attacks Isaac, regains her composure, apologizes, finds his heartbeat and eyes unnervingly fascinating, then retreats. Preserve the actual encounter and its completion flag (`FLAG_MOONLIGHT_ATTACK_SEEN` / `0xcfa`), rather than retelling it with a new explanation. The other residents neither identify her nor explain her actions. Her first meeting is not a declaration of romance or allegiance.
+
+## II. The broken rope (proposed, Port Veylan)
+
+An optional revisit to the existing harbor, after the Nythera encounter and legitimate maritime access. A loose mooring rope lashes across the existing pier as Isaac approaches. The burgundy-cloaked woman catches it from behind a stack of harbor supplies before it can strike him. Isaac turns, but she has already disappeared around a verified walkable corner. The rope stays secured. This is a brief staged physical action, not an item delivery or ship ownership shortcut. A crew member reacts only to what she or he actually sees, not to the woman's identity.
+
+Optional Isaac line (two lines, <=27 columns):
+
+```
+That cloak...
+Was it the same woman?
+```
+
+No named speaker label or hidden-name disclosure. The encounter never fires without the earlier meeting. The mooring event must not change actual berth, ownership, or world-map collision. Use an existing native rope/coil prop if suitable; do not steal an important canonical NPC sprite. If the required staging cannot be made convincing with the actual port geometry, defer the scene rather than replace it with a note or an unearned reward.
+
+## III. A voice beyond the wind (proposed, Suhalla)
+
+After the first meeting, near an existing safe rock shelter on the desert route, the player briefly sees a familiar cloak through the blowing dust. She signals toward the shelter as the wind rises, then withdraws. The party must still traverse the desert and defeat its existing enemies through the normal route. This scene does not reveal the location of Felix or Jenna, promise a rescue, establish supernatural knowledge, or attribute any attack to Aja. The same mandatory encounter remains accessible to players who never met her. If Isaac speaks to her at the edge of the shelter, her voice is hesitant and personally concerned, not explanatory:
+
+```
+You are bleeding.
+May I come closer?
+```
+
+If he hesitates, she draws her hand back:
+
+```
+I see. Then I will stay
+where you cannot see me.
+```
+
+The precise trigger and safe blocking must be proven on the actual map; no additional map is needed. No item or stat penalty is imposed for declining contact. These are sample lines, not registered message IDs.
+
+## IV. A second choice (proposed, Nythera revisit)
+
+After one of the later appearances, she waits in the shadow of a house. Isaac may approach or leave. She remembers the first meeting and asks whether he still fears her. She does not explain her species or connect herself to the Jenei apparatus. This encounter is optional even if the facility has not been completed.
+
+```
+I remember what I did.
+You need not forgive me.
+```
+
+```
+I thought I could leave.
+Then I heard your voice
+in the quiet.
+```
+
+Her interest is uncanny, but she is capable of restraint; Isaac is free to refuse contact. No mandatory rescue, forced romance, jealousy arc, party recruitment, or new lore about the origin of Nythera. Reserve the actual name reveal for a later approved scene and do not use it as a speaker label yet.
+
+## Implementation gates
+
+- Always require the first-arrival flag for later appearances, and explicit existing campaign/area prerequisites; no time-travel knowledge, no interference with the pursuit gap or the established antagonist scenes.
+- The Veylan and Suhalla scenes are independently reachable in either order if the player visited Nythera late. Do not write dialogue that presumes one occurred before the other unless a tested persistent flag proves it. The optional revisit may use either encounter as its prerequisite. A missed scene is not a mandatory obstacle.
+- Review the remaining GPT flag range before allocating any bits. The Jenei facility also needs persistent puzzle and completion state; reserve sufficient capacity. No guessed flags or message IDs.
+- Use Map Factory and existing actor staging routines; verify reachability, no blocking on exits, no hidden actor collisions, save/reload, once-only behavior, and never-met controls. Native diagnostic evidence is separate from the author's natural playthrough. Keep the approved first visit unchanged.
+- Keep the ordinary darker narrative and varied voices: her speech is intimate and uncertain, not Aja's transaction language, Ash Jenna's taunting, Kegare's identity imitation, or the narrator's terse aphorisms.

@@ -3107,7 +3107,8 @@
           "Pass459: Forbidden Sanctum 48×42 dark masonry and inlaid ritual circles, source-rendered and native diagnostic.",
           "Pass459 outdoor lighting/waterfall: Fuchin map_060 waterfall frames and revised moonlit pond north lip in unregistered village candidate; source collision checks and graphics budgets pass. 399 reachable, 710 tiles, 12 palette rows, 263 animation-frame tiles; actual world access, interiors, landscaping and native gameplay pending.",
           "Round23: four unregistered moonlit interiors (inn, keeper home, western home, eastern home) built from native furnished donor rooms; static Map Factory reachability/encoding passed. World location, registration, reciprocal runtime entrances, lighting, inhabitants and music outstanding.",
-          "Pass459 Round33 Nythera: two relocated houses, separate Garoh headwater ridge, five native door round trips, local indoor palette and preserved TLA animated pond. Source collision and graphics budget pass; visual final approval, pond outlet and ruins pending."
+          "Pass459 Round33 Nythera: two relocated houses, separate Garoh headwater ridge, five native door round trips, local indoor palette and preserved TLA animated pond. Source collision and graphics budget pass; visual final approval, pond outlet and ruins pending.",
+          "Pass459 Round44 Nythera: TLA map 220 cloud texture adapted to native two-density animated foreground; 831/1152 cells, 512 dense, 756/1024 tiles, 496/512 frame tiles. Four exact-build native diagnostics passed, including first arrival and keeper/meeting round trips. Motion verified; stippled effect remains below desired translucent fog standard. Jezera later arc drafted and canon recorded, not implemented. No new assignment acceptance."
         ],
         "open_native_failures": [
           {

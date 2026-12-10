@@ -85,6 +85,22 @@ class Village(unittest.TestCase):
             words={word&1023 for li in (0,2) for row in self.d['metatile_words'][li][y:y+h] for cell in row[x:x+w] for word in cell}
             self.assertTrue(words & moving,rect)
         self.assertEqual(uy+uh,v.WATERFALL[-1])
+    def test_village_fog_animation_and_capacity(self):
+        mist = self.d['mist']
+        self.assertEqual(mist['donor'], 'tla/map_220')
+        self.assertGreater(len(mist['sites']), v.W*v.H//2)
+        self.assertGreater(len(mist['dense_sites']), 0)
+        self.assertLessEqual(max(mist['destination_tiles']), 1023)
+        self.assertLessEqual(max(mist['ram_tiles']), 511)
+        script = (self.out/'tileset_anims.tsv').read_text()
+        dest = set(mist['destination_tiles'])
+        frames = [line.split('\t') for line in script.splitlines() if line.startswith('frame\t')]
+        motion = [f for f in frames if int(f[3], 0) in dest]
+        self.assertEqual(len(motion), mist['frames'])
+        self.assertEqual(len({int(f[1], 0) for f in motion}), mist['frames'])
+        self.assertTrue(all(int(f[2], 0) == len(dest) for f in motion))
+        self.assertTrue(all(int(f[4], 0) > 0 for f in motion))
+
     def test_native_movement(self):
         # Use the actual encoded-source grid, not the design BFS.
         _,cells,_=viewer.grid((self.out/'map.txt').read_text())
