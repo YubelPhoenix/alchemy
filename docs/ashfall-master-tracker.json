@@ -1047,8 +1047,8 @@
       "name": "Buried Observatory",
       "last_known_pass": 459,
       "evidence_level": "diagnostic",
-      "known": "Previously established design; current readiness not independently confirmed; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.; Pass459 reconciled follow-up: new editable 44×40 Map Factory architecture prototype with three lens anchor cells and a central dome anchor. Sol Sanctum hall brush; all flat walkable cells connected. No native scene, TLA masonry, mechanisms or world access yet.; Pass459 546784108a: registered desert hall and summit (rows 255–256), source-rendered Ankohl/Suhalla tiles, native diagnostic one-time Astral Circlet chest. This supersedes prototype-only readiness; full lens mechanisms, guardian, elevation, natural access and visual polish still open.; Pass459: chest now intercepts unopened guardian via formation 409, retains native chest/reward after confirmed victory; legacy collected reward preserved. Native entry, refusal and seeded won reward/duplicate control passed. Earned victory/return, physical puzzles and polished architecture remain open.; Pass459 Round61: physical directional western Move and eastern Force, southern Reveal, four-cell collision and visibly distinct shutter/stair state, restored lens positions and gate on Continue. All six final exact-ROM native diagnostic scenarios passed; two exact-source tests and two-map graphics check passed. See docs/ashfall-pass459-round61-evidence.json. Earlier candidate native six passes retained. No natural/full location acceptance.",
-      "next": "Complete continuous three-lens route from the unaligned hall, reciprocal summit return, guardian actual victory/defeat and Astral Circlet full-bag retry/equip/persistence, natural Suhalla access and full architecture/elevation/animation/music review; preserve approved optional Heart linkage and concealed identity.",
+      "known": "Previously established design; current readiness not independently confirmed; Pass384 named git path/history search found location manifest only; detached asset recovery remains outstanding.; Pass459 reconciled follow-up: new editable 44×40 Map Factory architecture prototype with three lens anchor cells and a central dome anchor. Sol Sanctum hall brush; all flat walkable cells connected. No native scene, TLA masonry, mechanisms or world access yet.; Pass459 546784108a: registered desert hall and summit (rows 255–256), source-rendered Ankohl/Suhalla tiles, native diagnostic one-time Astral Circlet chest. This supersedes prototype-only readiness; full lens mechanisms, guardian, elevation, natural access and visual polish still open.; Pass459: chest now intercepts unopened guardian via formation 409, retains native chest/reward after confirmed victory; legacy collected reward preserved. Native entry, refusal and seeded won reward/duplicate control passed. Earned victory/return, physical puzzles and polished architecture remain open.; Pass459 Round61: physical directional western Move and eastern Force, southern Reveal, four-cell collision and visibly distinct shutter/stair state, restored lens positions and gate on Continue. All six final exact-ROM native diagnostic scenarios passed; two exact-source tests and two-map graphics check passed. See docs/ashfall-pass459-round61-evidence.json. Earlier candidate native six passes retained. No natural/full location acceptance.; Pass459 Round62: Lens Sentinel formation 409 genuine native victory with level-35 diagnostic party, +1 Astral Circlet and no duplicate, saved and continued; level-30 basic-attack defeat, corrected hall entrance return (1 HP leader, pending clear, three aligned lenses remain); full party inventory refusal, actual Herb discard, successful claim and Save/Continue. Three final exact-ROM diagnostic passes with recorded exits; failed attempts preserved in docs/ashfall-pass459-round62-evidence.json. No changes to guardian balance. No natural or author acceptance.",
+      "next": "Complete continuous three-lens route from the unaligned hall, reciprocal summit and Suhalla return, native Astral Circlet equip/unequip effects, natural access from earned checkpoint, architecture/elevation/animation/music review and author approval. Verify representative tactical combat (level-30 attack-only attempt lost; level-35 attack-only won), no balance acceptance. Preserve approved optional Heart linkage and concealed identity.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -1061,7 +1061,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Round61 directional Move, Force, Reveal and physically blocked/open threshold verified; guardian and continuous route still open."
+          "evidence": "Round61 physical alignment; Round62 actual victory/defeat and reward, full bag refusal/ordinary menu retry, save persistence verified. Continuous route and equip effect pending."
         },
         "narrative": {
           "status": "review_required",
@@ -1069,7 +1069,7 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Six final diagnostic passes including native save/Continue; no natural completion. Round61 evidence index."
+          "evidence": "Round61 and Round62 final-build diagnostics, no natural arrival. Evidence indices retained."
         }
       },
       "audit": {
@@ -1086,10 +1086,11 @@
           "Author (2026-12-06): preserve; never retire. Both Library archives still exist; inspect them. If no implementation survives, Claude drafts new design proposals from the preliminary concept for author approval.",
           "Pass 457: GPT searched both Library archives (not exhaustively across every commit) and found no implementation; Claude's exhaustive history search found none (it cannot open the archives; Main-Sync history is already in its search). Design proposal drafted from the preliminary concept: docs/ashfall-historical-dungeon-proposals.md.",
           "Author approved the design proposal (docs/ashfall-historical-dungeon-proposals.md) on 2026-12-06. Open choices within it are being settled with the author before the manifest is written.",
-          "Round61 reconciled implementation history against registered hall/summit and actual source/native evidence. Earlier no-source finding retained as historical, not current state."
+          "Round61 reconciled implementation history against registered hall/summit and actual source/native evidence. Earlier no-source finding retained as historical, not current state.",
+          "Round62 initial native defeat returned to last Sanctum contrary to approved local entrance; fixed to hall entrance 1 and verified exact build. Failed reward input attempts corrected; reports retained. Level-30 attack-only defeat remains balance evidence, not proof of unfairness."
         ],
         "open_native_failures": [],
-        "next_step": "Complete continuous three-lens route from the unaligned hall, reciprocal summit return, guardian actual victory/defeat and Astral Circlet full-bag retry/equip/persistence, natural Suhalla access and full architecture/elevation/animation/music review; preserve approved optional Heart linkage and concealed identity.",
+        "next_step": "Complete continuous three-lens route from the unaligned hall, reciprocal summit and Suhalla return, native Astral Circlet equip/unequip effects, natural access from earned checkpoint, architecture/elevation/animation/music review and author approval. Verify representative tactical combat (level-30 attack-only attempt lost; level-35 attack-only won), no balance acceptance. Preserve approved optional Heart linkage and concealed identity.",
         "preliminary_concept": {
           "text": "ancient celestial machinery, alignment puzzles, late-game exploration and connections to Heart and ???",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"

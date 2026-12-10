@@ -61,6 +61,13 @@ int main(void){
  assert(actors[0].z.fixed==PIXELS(72)&&!copies);
  Actor_SetPosition(0,PIXELS(120),PIXELS(232));Observatory_Initialize();
  assert(actors[0].x.fixed==PIXELS(120)&&actors[0].z.fixed==PIXELS(232));
+ /* An actual defeat leaves all lens flags but never earns a reward. */
+ flags[FLAG_KEEP_PARTY_POSITION]=0;flags[FLAG_OBSERVATORY_MOVE]=1;
+ flags[FLAG_OBSERVATORY_FORCE]=1;flags[FLAG_OBSERVATORY_REVEAL]=1;
+ flags[FLAG_OBSERVATORY_ALIGNED]=1;flags[FLAG_OBSERVATORY_GUARD_PENDING]=1;
+ gSaveBlock.entrance=1;gSaveBlock.sequenceResult=-1;
+ Observatory_Initialize();assert(!flags[FLAG_OBSERVATORY_GUARD_PENDING]&&!flags[FLAG_OBSERVATORY_GUARD_WON]&&!flags[FLAG_OBSERVATORY_REWARD]);
+ assert(flags[FLAG_OBSERVATORY_ALIGNED]&&actors[4].x.fixed==PIXELS(136)&&actors[5].z.fixed==PIXELS(248));
  flags[FLAG_OBSERVATORY_REWARD]=1;Observatory_Initialize();assert(flags[FLAG_OBSERVATORY_GUARD_WON]);
  return 0;
 }''')
@@ -89,3 +96,13 @@ def test_actual_grid_gate_and_all_mechanism_approaches():
     after=reach()
     assert {(17,3),(18,3)}<=after and before<=after
     assert after-before=={(x,3) for x in range(16,20)}
+
+
+def test_guardian_defeat_route_is_local_and_pending_cannot_leak():
+    src=(ROOT/'games/tbs/src/scene/observatory_desert.inc').read_text()
+    guardian=src[src.index('static void Observatory_Guardian'):src.index('static void Observatory_Initialize')]
+    assert 'Event_SetDefeatDestination((s32)&SceneId_ObservatoryHall,1)' in guardian
+    assert 'Event_SetAfterBattleDestination((s32)&SceneId_ObservatorySummit,2)' in guardian
+    defeat=(ROOT/'games/tbs/src/overworld/overworld/sequence_manager.c').read_text()
+    loss=defeat[defeat.index('if (result == -1)'):defeat.index('sceneId = gSaveBlock.defeatScene;')]
+    assert 'GameFlag_ClearFar(FLAG_OBSERVATORY_GUARD_PENDING);' in loss

@@ -76,7 +76,9 @@ static void Observatory_Guardian(void) {
       gSaveBlock.sequenceResult=0;
       GameFlag_Set(FLAG_OBSERVATORY_GUARD_PENDING);
       Event_SetAfterBattleDestination((s32)&SceneId_ObservatorySummit,2);
-      Event_SetDefeatDestination(-1,-1);
+      /* A failed attempt returns to the ruin entrance, not a distant Sanctum.
+       * The hall has no encounters; the revived leader may safely leave. */
+      Event_SetDefeatDestination((s32)&SceneId_ObservatoryHall,1);
       Battle_SetType(BATTLE_TYPE_SCRIPTED);
     } else {
       gFieldWork->encounter=0;gSaveBlock.special=oldSpecial;gSaveBlock.battleMusic=oldMusic;

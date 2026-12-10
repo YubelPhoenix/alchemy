@@ -175,6 +175,7 @@ void Scene_ReturnFromSequence(s32 result) {
     // Failed Ossuary/Altin battles must not consume a later battle result.
     // Retain Altin's supply obligation and all earned clear/reward flags.
     GameFlag_ClearFar(FLAG_OSSUARY_GUARDIAN_PENDING);
+    GameFlag_ClearFar(FLAG_OBSERVATORY_GUARD_PENDING);
     GameFlag_ClearFar(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
     // ... and Karis in her pentagram.
     if (GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN) == 0)
