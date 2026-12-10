@@ -39,16 +39,16 @@ def test_redeveloped_shelves_and_exit():
     import json, sys
     sys.path.insert(0, str(ROOT/'tools/ashfall_devkit/map_factory'))
     from mapfab import Source
-    spec = json.loads((ROOT/'docs/rift-redevelopment/archive-pass457.json').read_text())
+    spec = json.loads((ROOT/'docs/rift-redevelopment/archive-pass459-round116.json').read_text())
     source = Source.get('fab_rift_archive')
-    assert (source.W, source.H) == (38, 38)
+    assert (source.W, source.H) == tuple(spec['size'])
     ops = spec['sections'][0]['ops']
     from mapfab import Library
     lib = Library(spec['library'], mixed=True)
     furniture = [o for o in ops if o.get('solid_base')]
-    assert sum(o['prefab'] == 'vault_bookcase' for o in furniture) == 8
-    assert sum(o['prefab'] == 'palace_reading_table' for o in furniture) == 2
-    assert sum(o['prefab'] == 'palace_cupboard' for o in furniture) == 1
+    assert sum(o['prefab'] == 'vault_bookcase' for o in furniture) == 10
+    assert sum(o['prefab'] == 'palace_reading_table' for o in furniture) == 3
+    assert sum(o['prefab'] == 'palace_cupboard' for o in furniture) == 2
     footprints = set()
     for o in furniture:
         x, y = o['at']; w, h = lib.prefabs[o['prefab']]['rect'][2:]
@@ -60,10 +60,10 @@ def test_redeveloped_shelves_and_exit():
                 assert source.cell(2, xx, yy)[1] == 0
         for xx in range(x, x+w):
             assert not source.transparent(2, source.cell(2, xx, y+h-1)[0] & 4095)
-    for x, y in [(8, 17), (27, 13), (19, 7), (19, 35)]:
+    for x, y in [(8, 17), (42, 13), (19, 7), (19, 35)]:
         assert source.grounded(0, x, y, 0)[1:] == (0, (0, 0, 0, 0))
     triggers = {(x, y, source.grounded(0, x, y, 0)[1])
-                for y in range(38) for x in range(38)
+                for y in range(source.H) for x in range(source.W)
                 if 1 <= source.grounded(0, x, y, 0)[1] < 240}
     assert triggers == {(x, 37, 1) for x in range(17, 21)}
 
