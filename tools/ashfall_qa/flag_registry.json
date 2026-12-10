@@ -1579,6 +1579,16 @@
    "name": "FLAG_NYTHERA_GUARD_WON",
    "owner": "GPT",
    "state": "registered"
+  },
+  "0xb41": {
+   "name": "FLAG_NYTHERA_CONTAINED",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xb42": {
+   "name": "FLAG_NYTHERA_REWARD",
+   "owner": "GPT",
+   "state": "registered"
   }
  },
  "existing_unnamed": {

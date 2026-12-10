@@ -209,6 +209,35 @@ static void Northroad_ChallengeReceiver(void) {
     }
     Event_End();
 }
+/* The final receiver is a separate action, never an automatic reward for
+ * victory. Keep containment even if the party cannot carry the crystal. */
+static void Northroad_ContainReceiver(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_NYTHERA_GUARD_WON) ||
+        !GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        !GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) {
+        FieldMessage_Show(MsgNytheraReceiverBlocked, FIELD_MESSAGE_ZOOM);
+    } else {
+        if (!GameFlag_Get(FLAG_NYTHERA_CONTAINED)) {
+            if (!QuestVeylanRegister_Ask(ACTOR_FIRST_PLACED + 1, MsgNytheraReceiverOffer)) {
+                Event_End();
+                return;
+            }
+            GameFlag_Set(FLAG_NYTHERA_CONTAINED);
+            Event_PlaySong(SE_STONE_GRIND);
+            FieldMessage_Show(MsgNytheraReceiverClosed, FIELD_MESSAGE_ZOOM);
+        }
+        if (GameFlag_Get(FLAG_NYTHERA_REWARD)) {
+            FieldMessage_Show(MsgNytheraReceiverDone, FIELD_MESSAGE_ZOOM);
+        } else if (PartyInventory_Add(ITEM_PSY_CRYSTAL) != -1) {
+            GameFlag_Set(FLAG_NYTHERA_REWARD);
+            FieldMessage_Show(MsgNytheraReceiverReward, FIELD_MESSAGE_ZOOM);
+        } else {
+            FieldMessage_Show(MsgNytheraReceiverFull, FIELD_MESSAGE_ZOOM);
+        }
+    }
+    Event_End();
+}
 static void Northroad_InitializeReceiver(void) {
     if (GameFlag_Get(FLAG_NYTHERA_GUARD_PENDING) &&
         GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) &&

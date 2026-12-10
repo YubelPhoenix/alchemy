@@ -431,6 +431,8 @@ static struct ActorTemplate sNorthroadMoonlightMeetingHouseActors[] = {
 };
 static struct Trigger sNorthroadMoonlightMeetingHouseTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_TALK, 8, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgNytheraKeeperAfter) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgNytheraKeeperAfterMind) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6Mind) },
     { TRIGGERS_END },
@@ -519,10 +521,13 @@ SCENE_EXITS_END,
 static struct ActorTemplate sNorthroadNytheraReceiverActors[] = {
     { SPRITE_STONE_STATUE, FLAG_NYTHERA_GUARD_WON, MOVEMENT_TYPE_STAND,
       PIXELS(264), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_BLUE_ORB, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+      PIXELS(264), 0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadNytheraReceiverTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
     { TRIGGER_TALK, ACTOR_FIRST_PLACED, FLAG_NYTHERA_GUARD_WON, EVENT(Northroad_ChallengeReceiver) },
+    { TRIGGER_TALK, ACTOR_FIRST_PLACED + 1, CONDITION_ALWAYS, EVENT(Northroad_ContainReceiver) },
     { TRIGGERS_END },
 };

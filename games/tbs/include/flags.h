@@ -3463,3 +3463,7 @@
 /* Nythera receiver: battle return is distinct from victory. */
 #define FLAG_NYTHERA_GUARD_PENDING 0xcfe
 #define FLAG_NYTHERA_GUARD_WON 0xcff
+
+/* Nythera: containment and reward remain separate for full-bag retries. */
+#define FLAG_NYTHERA_CONTAINED 0xb41
+#define FLAG_NYTHERA_REWARD 0xb42

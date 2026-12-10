@@ -70917,3 +70917,35 @@ msgstr "So you survived.\nGood. I would have been\nterribly disappointed.{end_wa
 msgctxt "MsgMoonlightLaliveroAfterVisitorMind"
 msgid "13111"
 msgstr "Why did I come so far?\nHe is merely human.{end_wait}"
+
+msgctxt "MsgNytheraReceiverBlocked"
+msgid "13112"
+msgstr "The stone hums.\nThe guardian still bars\nits controls.{end_wait}"
+
+msgctxt "MsgNytheraReceiverOffer"
+msgid "13113"
+msgstr "Close the outer channel?{end_now}"
+
+msgctxt "MsgNytheraReceiverClosed"
+msgid "13114"
+msgstr "The outer channel shuts.\nThe inner light remains.{end_wait}"
+
+msgctxt "MsgNytheraReceiverReward"
+msgid "13115"
+msgstr "Received a Psy Crystal.{end_wait}"
+
+msgctxt "MsgNytheraReceiverFull"
+msgid "13116"
+msgstr "A crystal rests here.\nMake room in your pack.{end_wait}"
+
+msgctxt "MsgNytheraReceiverDone"
+msgid "13117"
+msgstr "The outer channel is shut.\nThe inner light pulses.{end_wait}"
+
+msgctxt "MsgNytheraKeeperAfter"
+msgid "13118"
+msgstr "The dark no longer\nreaches the road.\nLeave the lamp burning.{end_wait}"
+
+msgctxt "MsgNytheraKeeperAfterMind"
+msgid "13119"
+msgstr "That light is ours again.\nYet the missing remain\nmissing.{end_wait}"
