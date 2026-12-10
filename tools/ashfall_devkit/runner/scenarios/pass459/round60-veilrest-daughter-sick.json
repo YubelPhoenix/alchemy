@@ -1,0 +1,80 @@
+{
+  "name": "round60-veilrest-daughter-sick",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VeilrestInfirmary",
+    "entrance": 1,
+    "xz": [
+      120,
+      112
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xaeb"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "10": [
+            120,
+            88
+          ]
+        },
+        "flags": {
+          "0xaeb": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "daughter-sick"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "daughter-mind"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    }
+  ]
+}

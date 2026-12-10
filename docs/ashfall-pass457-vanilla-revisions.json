@@ -2287,6 +2287,13 @@
       "original": "It's a pity a Colosso\\nvictor should end up\\nlike this...{page_break}Next time I see them,\\nI'll be sure to settle\\nthe score!{end_wait}",
       "revised": "I won at Colosso.\\nNow I can barely stand.{page_break}I want to get my men\\nhome before I think\\nabout revenge.{end_wait}",
       "reason": "Wounded Colosso victor prioritizes his fellow soldiers before revenge; no new culprit knowledge."
+    },
+    {
+      "id": "06695",
+      "context": "MsgXianThePeopleWhoClearedTheRockslide",
+      "original": "The people who cleared\\nthe rockslide told me\\nLamakan Desert is red.{page_break}Why is it red?{end_wait}",
+      "revised": "Traders say Lamakan is\nred. I asked how many\nfamilies made it through.{end_wait}",
+      "reason": "The Xian resident’s concern for displaced families supports the existing Veilrest route without identifying new witnesses or adding progression."
     }
   ],
   "additions": [
@@ -4183,6 +4190,42 @@
       "context": "MsgWeyardAshDockWitnessResists",
       "text": "Wait. I never saw her.\nI only heard the story.{end_wait}",
       "reason": "Civilian rejects Ash Jenna’s pressure without completing the optional source inquiry."
+    },
+    {
+      "id": "13122",
+      "context": "MsgWeyardVeilrestDaughterSick",
+      "text": "Can I go home soon?\nI miss my blanket.{end_wait}",
+      "reason": "Veilrest child’s visible return home after herb donation; existing aid flag only."
+    },
+    {
+      "id": "13123",
+      "context": "MsgWeyardVeilrestDaughterSickMind",
+      "text": "I miss hearing Mother\nhum when she sews.{end_wait}",
+      "reason": "Veilrest child’s visible return home after herb donation; existing aid flag only."
+    },
+    {
+      "id": "13124",
+      "context": "MsgWeyardVeilrestDaughterReady",
+      "text": "The healer says I can\ngo home when I feel\na little stronger.{end_wait}",
+      "reason": "Veilrest child’s visible return home after herb donation; existing aid flag only."
+    },
+    {
+      "id": "13125",
+      "context": "MsgWeyardVeilrestDaughterHome",
+      "text": "Mother tucked me in.\nI have my blanket again.{end_wait}",
+      "reason": "Veilrest child’s visible return home after herb donation; existing aid flag only."
+    },
+    {
+      "id": "13126",
+      "context": "MsgWeyardVeilrestDaughterHomeMind",
+      "text": "Mother is humming again.\nI like that sound.{end_wait}",
+      "reason": "Veilrest child’s visible return home after herb donation; existing aid flag only."
+    },
+    {
+      "id": "13127",
+      "context": "MsgWeyardVeilrestFamilyHomeMind",
+      "text": "I can stop watching\nthe door every night.{end_wait}",
+      "reason": "Veilrest child’s visible return home after herb donation; existing aid flag only."
     }
   ],
   "item_slot_allocations": [

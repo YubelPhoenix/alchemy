@@ -34959,10 +34959,7 @@ msgstr ""
 
 msgctxt "MsgXianThePeopleWhoClearedTheRockslide"
 msgid "06695"
-msgstr ""
-"Traders say the sand\n"
-"in Lamakan is red.{page_break}I've never gone\n"
-"that far west.{end_wait}"
+msgstr "Traders say Lamakan is\nred. I asked how many\nfamilies made it through.{end_wait}"
 
 msgctxt "MsgXianHsuIsVeryGoodAtKung"
 msgid "06696"
@@ -68187,7 +68184,7 @@ msgstr "Give an Herb?{end_now}"
 
 msgctxt "MsgWeyardVeilrestThanks"
 msgid "12433"
-msgstr "Thank you. I can make\na fresh remedy tonight.{end_wait}"
+msgstr "Thank you. I can make\na fresh remedy for her.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestDecline"
 msgid "12434"
@@ -68195,7 +68192,7 @@ msgstr "Keep it if you need it.\nWe will manage.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestRepeat"
 msgid "12435"
-msgstr "The fever has broken.\nShe is sleeping now.{end_wait}"
+msgstr "Her fever has eased.\nShe can rest at home now.{end_wait}"
 
 msgctxt "MsgWeyardAltinRouteSupplies"
 msgid "12436"
@@ -68391,7 +68388,7 @@ msgstr "We came here last winter.\nMy daughter has a fever.\nThe healer is with 
 
 msgctxt "MsgWeyardVeilrestFamilyAfter"
 msgid "12484"
-msgstr "She slept all night.\nI had forgotten how quiet\nthis house could be.{end_wait}"
+msgstr "She is home again.\nThe healer says she\nstill needs rest.{end_wait}"
 
 msgctxt "MsgWeyardVeilrestFamilyMind"
 msgid "12485"
@@ -70952,3 +70949,27 @@ msgstr "Leave the crate, boy.\nWe were paid for every\nbox, not for your blood.{
 msgctxt "MsgWeyardAshDockWitnessResists"
 msgid "13121"
 msgstr "Wait. I never saw her.\nI only heard the story.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestDaughterSick"
+msgid "13122"
+msgstr "Can I go home soon?\nI miss my blanket.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestDaughterSickMind"
+msgid "13123"
+msgstr "I miss hearing Mother\nhum when she sews.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestDaughterReady"
+msgid "13124"
+msgstr "The healer says I can\ngo home when I feel\na little stronger.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestDaughterHome"
+msgid "13125"
+msgstr "Mother tucked me in.\nI have my blanket again.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestDaughterHomeMind"
+msgid "13126"
+msgstr "Mother is humming again.\nI like that sound.{end_wait}"
+
+msgctxt "MsgWeyardVeilrestFamilyHomeMind"
+msgid "13127"
+msgstr "I can stop watching\nthe door every night.{end_wait}"
