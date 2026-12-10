@@ -1514,6 +1514,8 @@ static s32 Lalivero_StageKegareMia(s32 actor) {
   // Avoid moving a party actor already used by another event.
   if (mia && (mia->x.fixed != 0 || mia->z.fixed != 0 || !mia->sprite)) return 0;
   x = leader->x.part.pixel <= KEGARE_X ? 408 : 376;
+  if (z == 328 && leader->x.part.pixel <= KEGARE_X &&
+      Lalivero_KegareMiaLaneClear(actor, 424, z)) x = 424;
   if (!Lalivero_KegareMiaLaneClear(actor, x, z)) return 0;
   staged = mia ? 2 : 1;
   if (!mia) {
@@ -1687,13 +1689,42 @@ static void Lalivero_KegareAftermath(void) {
   Event_End();
 }
 
+// Keep the three actors in the lower half of the frame on the verified
+// southern approach. Other approaches retain the existing fallback.
+static s32 Lalivero_FrameKegare(s32 actor, s32 staged) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  struct Actor *mia = Actor_GetById(ACTOR_MIA);
+  if (!staged || !leader || !mia || leader->z.part.pixel < 320 ||
+      mia->x.part.pixel < 408 ||
+      !Lalivero_KegareMiaLaneClear(actor, 376, 328) ||
+      !Lalivero_KegareMiaLaneClear(actor, 376, 344) ||
+      !Lalivero_KegareMiaLaneClear(actor, 328, 344) ||
+      !Lalivero_KegareMiaLaneClear(actor, 328, 328)) return 0;
+  Actor_SetSpeed(actor, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(actor, 376, 328);
+  Actor_WalkToAndWait(actor, 376, 344);
+  Actor_WalkToAndWait(actor, 328, 344);
+  Actor_WalkToAndWait(actor, 328, 328);
+  Actor_FaceActor(actor, ACTOR_MIA, 0);
+  Actor_FaceActor(ACTOR_MIA, actor, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, actor, 0);
+  FieldCamera_MoveWithinMapBounds(PIXELS(384), -1, PIXELS(304), 0);
+  return 1;
+}
+
+static s32 Lalivero_KegareSpeaker(s32 speaker, s32 framed) {
+  if (!framed) return speaker;
+  return speaker | SPEAKER_WINDOW_ABOVE |
+      (speaker == ACTOR_MIA ? SPEAKER_PORTRAIT_RIGHT : SPEAKER_PORTRAIT_LEFT);
+}
+
 /// Kegare, a demon from another age wearing Mia's face, challenges the party.
 /// Her battle is slot 2 of ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI; a win returns
 /// to Lalivero with FLAG_DARK_KEGARE_FOUGHT set, and she is gone.
 static void Lalivero_TalkToKegare(void) {
   s32 actor = Lalivero_KegareActor();
   s16 oldSpecial, oldMusic;
-  s32 staged;
+  s32 staged, framed;
   if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
       GameFlag_Get(FLAG_DARK_KEGARE_BEATEN) ||
       GameFlag_Get(FLAG_DARK_KEGARE_PENDING) ||
@@ -1715,93 +1746,102 @@ static void Lalivero_TalkToKegare(void) {
     return;
   }
   staged = Lalivero_StageKegareMia(actor);
+  framed = Lalivero_FrameKegare(actor, staged);
   // The encounter memory means the first confrontation already happened.
   // Retrying must not introduce Kegare or recount earlier testimony again.
   if (GameFlag_Get(FLAG_DARK_KEGARE_MET)) {
     Event_SetMessageId(MsgWeyardKegareChallengeReturn);
-    Event_ShowMessageThenWait(actor, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   } else {
     GameFlag_Set(FLAG_DARK_KEGARE_MET);
     if (!staged) Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
     if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
     Event_SetMessageId(MsgWeyardEarlyKegareRecall);
-    Event_ShowMessageThenWait(actor, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     Event_SetMessageId(MsgWeyardEarlyKegareRecallMia);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     } else if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
       Event_SetMessageId(MsgWeyardKegareTrustBattle);
-      Event_ShowMessageThenWait(actor, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     } else {
       Event_SetMessageId(MsgDarkKegareRise);
-      Event_ShowMessageThenWait(actor, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
       Event_SetMessageId(MsgDarkKegareIsaac);
-      Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
     }
     Event_SetMessageId(MsgDarkKegareName);
-    Event_ShowMessageThenWait(actor, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) {
       Event_SetMessageId(MsgWeyardKegareLaliveroRecall);
-      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     }
     if (GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)) {
       Event_SetMessageId(MsgWeyardKegareRouteMia);
-      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
       Event_SetMessageId(MsgWeyardKegareRouteAnswer);
-      Event_ShowMessageThenWait(actor, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     }
     if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)) {
       Event_SetMessageId(MsgWeyardKegareAltinMia);
-      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
       Event_SetMessageId(MsgWeyardKegareAltinAnswer);
-      Event_ShowMessageThenWait(actor, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     }
     // The stolen supplies and the earlier impersonation are distinct witnesses.
     if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)) {
       Event_SetMessageId(MsgWeyardKegareMedicineMia);
-      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
       Event_SetMessageId(MsgWeyardKegareMedicineAnswer);
-      Event_ShowMessageThenWait(actor, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
       if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
         Event_SetMessageId(MsgWeyardKegareMinerMia);
-        Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
         Event_SetMessageId(MsgWeyardKegareMinerAnswer);
-        Event_ShowMessageThenWait(actor, 0, 20);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
       }
       // Restitution is optional; Mia cannot claim to have donated if she did not.
       if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
         Event_SetMessageId(MsgWeyardKegareRestitutionMia);
-        Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
         Event_SetMessageId(MsgWeyardKegareRestitutionAnswer);
-        Event_ShowMessageThenWait(actor, 0, 20);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
       }
     }
     if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
       if (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
         Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
             MsgWeyardKegareManifestMia : MsgWeyardKegareManifestNamed);
-        Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
         Event_SetMessageId(MsgWeyardKegareManifestAnswer);
       } else {
         Event_SetMessageId(MsgWeyardKegareManifestUnrecorded);
-        Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
         Event_SetMessageId(MsgWeyardKegareManifestUnrecordedAnswer);
       }
-      Event_ShowMessageThenWait(actor, 0, 20);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     }
     Event_SetMessageId(MsgDarkKegareMiaRefutes);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     Event_SetMessageId(MsgDarkKegareThreatens);
-    Event_ShowMessageThenWait(actor, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   }
   Event_SetMessageId(MsgDarkKegareMiaResolves);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   if (staged) {
     // Eventforge: Mia looks to Isaac before committing to the fight.
     Actor_FaceActor(ACTOR_MIA, ACTOR_PARTY_LEADER, 0);
     Event_WaitFrames(12);
   }
   Event_SetMessageId(MsgDarkKegareIsaacReady);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
+  if (framed) {
+    Actor_WalkToAndWait(actor, 328, 344);
+    Actor_WalkToAndWait(actor, 376, 344);
+    Actor_WalkToAndWait(actor, 376, 328);
+    Actor_WalkToAndWait(actor, KEGARE_X, KEGARE_Z);
+    Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  }
   Lalivero_UnstageKegareMia(staged);
   // Only a confirmed request for the single-enemy campaign formation may
   // own the aftermath. Preserve any unrelated battle already queued.

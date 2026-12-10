@@ -9,7 +9,7 @@ def test_decline_preserves_first_confrontation():
     messages=sorted(set(re.findall(r'Msg\w+',body)))
     run_c('''#include <assert.h>
 #include <string.h>
-enum{ACTOR_PARTY_LEADER,ACTOR_MIA,FACING_SOUTH};
+enum{ACTOR_PARTY_LEADER,ACTOR_MIA,FACING_SOUTH,KEGARE_X=392,KEGARE_Z=312};
 '''+'enum{'+','.join(flags)+'};\nenum{'+','.join(messages)+'};\n'+f'#define NFLAGS {len(flags)}\n'+'''
 static int decision,flags[NFLAGS],ended,message,count,logbuf[64];
 static void Event_SetMessageId(int m){message=m;}
@@ -21,12 +21,18 @@ static void Event_ShowMessageThenWait(int a,int b,int c){show();}
 static void Actor_FaceDirection(int a,int b,int c){}
 static void Actor_FaceActor(int a,int b,int c){}
 static int Lalivero_StageKegareMia(int a){return 1;}
+static int Lalivero_FrameKegare(int a,int staged){return staged;}
+static int Lalivero_KegareSpeaker(int a,int framed){assert(framed==1);return a;}
+static void Actor_WalkToAndWait(int a,int x,int z){}
+#define PIXELS(x) (x)
+static void Actor_SetPosition(int a,int x,int z){assert(x==392&&z==312);}
+static void FieldCamera_FollowActor(int a,int keep){}
 static void Lalivero_UnstageKegareMia(int a){assert(a==1);}
 static void Event_WaitFrames(int n){}
 static void Event_End(void){ended++;}
 static int GameFlag_Get(int f){return flags[f];}
 static void GameFlag_Set(int f){assert(f==FLAG_DARK_KEGARE_MET);flags[f]=1;}
-static void challenge(void){int actor=24,staged;
+static void challenge(void){int actor=24,staged,framed;
 '''+body+'''}
 int main(void){for(int mask=0;mask<(1<<NFLAGS);mask++)for(decision=0;decision<2;decision++){
 for(int f=0;f<NFLAGS;f++)flags[f]=(mask>>f)&1;
