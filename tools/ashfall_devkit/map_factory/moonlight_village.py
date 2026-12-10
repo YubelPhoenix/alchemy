@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Registered original village exterior built from selected Garoh art."""
+"""Nythera exterior (map row 265), rebuilt to the approved December 9 layout from authentic Garoh art."""
 import argparse,json,random
 from pathlib import Path
 from types import SimpleNamespace
@@ -10,35 +10,59 @@ import mapfab
 import viewer
 
 W,H=36,32
-# Graphics coordinates (screen cells) are distinct from ground coordinates.
-# Map Factory terrace convention: 8 pixels per height unit; a height of six
-# raises the artwork by three metatiles, while collision stays at ground z.
-HEIGHT=6
-EDGE=16
-STAIRS=(8,24)  # Kalay 4x3 prefab; the inner two columns are walkable.
-BUILDINGS=[('keeper_home',(12,18,5,6),(11,1)),('inn',(19,19,7,6),(25,3)),
-           ('western_home',(7,19,6,6),(3,20)),('eastern_home',(7,7,5,6),(27,20)),
-           ('meeting_house',(11,10,8,6),(2,1))]
-DOORS={'keeper_home':(13,10),'inn':(27,12),'western_home':(6,26),'eastern_home':(28,26),'meeting_house':(5,10)}
-DOOR_IDS={name: i for i,name in enumerate(('keeper_home','inn','western_home','eastern_home','meeting_house'),2)}
-POND=(15,20,5,5)
-NPCS=[(10,12),(23,11),(13,19),(21,25),(22,13),(7,28),(27,19),(22,28)]
-ENTRY=(18,31)
-# Lower-bank stone doorway at the western side of the waterfall.
-FACILITY_DOORS={(12,16),(13,16)}
-FACILITY_RETURN=(13,17)
-FACILITY_EXIT=7
-VIEWPOINTS={(17,25),(14,22),(20,22),(14,19)}
-# Source Goma waterfall, from the Map Factory goma prefab library.
-# The cascade descends from the terrace to the northern lip of the pond.
-WATERFALL=(5,2,6,7,14,13)
-# Fit the source lip, falling water, spray and outflow to the original height.
+# Nythera exterior, approved layout (December 9, 2026; Claude). An enclosed moonlit hollow: two irregular
+# terraces of authentic Garoh 054 cliff (2-metatile faces, so the terraces stand 32 pixels high), a waterfall
+# that drops into its own basin and vanishes under boulders, and the Moon Pool in Garoh 055's full rock rim.
+# Screen cells are what the render shows; raised ground lies HEIGHT//2 rows further south in ground cells.
+HEIGHT=4
+SH=HEIGHT//2
+# Lip picture row (screen) of each terrace column; the face shows on the two rows below it. Segments step,
+# so the cliff is never one straight band. Columns absent here are lower ground (or the waterfall gap).
+LIP={**{x:11 for x in range(0,5)},**{x:12 for x in range(5,10)},**{x:10 for x in range(10,15)},
+     **{x:9 for x in range(21,25)},**{x:11 for x in range(25,31)},**{x:13 for x in range(31,36)}}
+NORTH_FACE=0          # the hollow's north wall: face rows 0-1 above both terraces
+STAIRS=(7,28)         # first tread column of each two-column stair (west and east, different depths)
+# (name, Garoh 054 source rect, screen destination). Door approach = (dest x + DOOR_DX, dest y + h) in screen.
+BUILDINGS=[('keeper_home',(12,18,6,6),(9,2)),('inn',(19,19,8,6),(25,2)),
+           ('western_home',(8,19,5,6),(3,19)),('eastern_home',(7,8,5,5),(28,19)),
+           ('meeting_house',(11,10,8,6),(1,2))]
+DOOR_DX={'keeper_home':2,'inn':2,'western_home':2,'eastern_home':1,'meeting_house':3}
+POND=(14,11,7,6)      # Garoh 055 pond with its whole rock rim (screen = ground: lower level)
+POND_SRC=(8,7)
+WATERFALL=(5,2,6,7,15,1)   # Goma map_020 crop: source x, y, w, h -> destination x, y (screen)
 WATERFALL_ROWS=(12,13,14,15,16,16,16)
-# Upper spring is a real water body at terrace height, not a cliff decal.
-SPRING=(14,10,6,3)
+FACILITY_CAVE=13      # Garoh cave mouth in the NW face beside the pool
+ENTRY=(18,31)
+FACILITY_EXIT=7
 
-def ground_y(y):
-    return y+HEIGHT//2 if y<EDGE-HEIGHT//2+1 else y
+
+def screen_to_ground(x, y):
+    """Ground row of the cell pictured at screen (x, y)."""
+    return y + SH if x in LIP and y <= LIP[x] else y
+
+
+def ground_of_door(name):
+    _, (sx, sy, w, h), (dx, dy) = next(b for b in BUILDINGS if b[0] == name)
+    x, y = dx + DOOR_DX[name], dy + h
+    return (x, screen_to_ground(x, y))
+
+
+DOORS = {name: ground_of_door(name) for name, _, _ in BUILDINGS}
+DOOR_IDS = {name: i for i, name in enumerate(('keeper_home', 'inn', 'western_home', 'eastern_home', 'meeting_house'), 2)}
+FACILITY_DOORS = {(FACILITY_CAVE, LIP[FACILITY_CAVE] + SH)}
+FACILITY_RETURN = (FACILITY_CAVE, LIP[FACILITY_CAVE] + SH + 1)
+# Residents, in ground cells, each where her own line belongs (ids 8-15 in order).
+NPCS = [(9, 16),    # 8  "Mind the steps": foot of the west stair
+        (22, 6),    # 9  "the water beneath us": NE terrace above the falls
+        (14, 11),   # 10 "the moon below": NW terrace lookout over the pool
+        (13, 16),   # 11 "the stones are slick": west bank
+        (6, 10),    # 12 "the meeting house is open": at its door
+        (21, 28),   # 13 "you brought the daylight": first to meet a visitor
+        (21, 14),   # 14 "the water is colder": east bank
+        (13, 28)]   # 15 "do not touch the flowers": by the flower bed
+VIEWPOINTS = {(13, 14), (21, 13), (17, 17)}
+# Jezera's existing first-visit waypoints and return stand (pixels, northroad.c), kept walkable.
+JEZERA_CELLS = {(18, y) for y in range(26, 31)} | {(x, 26) for x in range(14, 19)} | {(14, y) for y in range(19, 27)} | {(10, 27)}
 
 
 def nocturnal_terrain(palette):
@@ -151,11 +175,7 @@ def add_local_mist(comp, cells, out):
 def build(out):
     rng=random.Random(459)
     village,pond=load(54),load(55)
-    # The village donor shares its graphics palette with the path. Do not
-    # preserve the path's moon shades on ordinary village art.
     vpal=night_palette(village['palette'])
-    # Garoh's path-transition bank duplicates the grassy RGB values. Recolor
-    # all exact copies together so the donor's organic path edges blend.
     grass_rgb={tuple(village['palette'][i]) for i in (8,9,10,11,79)}
     earth_rgb={tuple(village['palette'][i]) for i in (65,66,67,68,69,76)}
     for i,rgb in enumerate(village['palette']):
@@ -164,14 +184,10 @@ def build(out):
         elif tuple(rgb) in earth_rgb:
             r,g,b=rgb; lum=(2*(r//8)+4*(g//8)+b//8)*1024//96
             vpal[i]=tuple(min(31,lum*t//1024)*8 for t in (6,6,9))
-    # Preserve the distinction between thatch, timber and stone at night.
-    # The donor's two house banks share the same seven roof/wall shades.
     for bank in (2,9):
         for k,rgb in enumerate(((112,104,104),(96,88,96),(80,72,88),(72,56,72),(56,48,64),(48,40,56),(32,32,48)),1):
             vpal[bank*16+k]=rgb
-    # Override only the village's lit-window color as the original scene does.
     vpal[30]=(216,200,160)
-    # No moon accent colors on the village donor: use the same night formula.
     for i in range(97,106):
         r,g,b=village['palette'][i]; lum=(2*(r//8)+4*(g//8)+b//8)*1024//96
         vpal[i]=tuple(min(31,lum*t//1024)*8 for t in (5,6,12))
@@ -180,34 +196,38 @@ def build(out):
         src=SimpleNamespace(ref='moonlight_'+tag,dir='tla/map_'+('054' if tag=='village' else '055'),d=dict(d,palette=pal)); srcs.append(src)
     comp._frames={s.ref:first_frames(s.d) for s in srcs}
     blank=(0,0,0,0); cells=[[[blank for x in range(W)] for y in range(H)] for l in range(3)]
-    blocked={(x,y) for y in range(H) for x in range(W) if x in (0,W-1) or y<HEIGHT//2 or (y==H-1 and x!=ENTRY[0])}
-    # All world collision is assigned in ground coordinates. The face is
-    # painted only in screen coordinates, matching Townforge's op_terrace.
-    shapes={(x,y):(0,HEIGHT if y<=EDGE else 0,0,0) for y in range(H) for x in range(W)}
+    v,p=srcs
+
+    def upper(x,g):          # ground cell on a terrace
+        return x in LIP and g<=LIP[x]+SH
+    shapes={(x,g):(0,HEIGHT if upper(x,g) else 0,0,0) for g in range(H) for x in range(W)}
+    blocked={(x,g) for g in range(H) for x in range(W) if x in (0,W-1) or (g==H-1 and x!=ENTRY[0])}
+    for x in LIP:
+        blocked.update((x,g) for g in range(NORTH_FACE+2+SH))       # behind the hollow's north wall
+        blocked.add((x,LIP[x]+SH))                                    # retaining edge
+        for nx in (x-1,x+1):                                          # side drop where the neighbour's edge is shallower
+            if nx in LIP and LIP[nx]<LIP[x]:
+                blocked.update((x,g) for g in range(LIP[nx]+SH+1,LIP[x]+SH+1))
+
     def stamp(src,sx,sy,x,y,is_pond=False):
         layers=[tuple(comp.translate(src,l,metatile(src.d,l,sx,sy))) for l in range(3)]
         if is_pond:
             for l in range(3):cells[l][y][x]=layers[l]
         else:
-            cells[0][y][x]=layers[0]; cells[1][y][x]=blank
-            cells[2][y][x]=layers[1]
-    v,p=srcs
-    # A bent lower approach forks around the pond. Upper footpaths connect
-    # the two stairways with homes and the meeting house, not a town-wide grid.
+            # Garoh's third plane carries overhangs (cave arches, eaves); merge it in front, keeping BG2 for the moon.
+            cells[0][y][x]=layers[0]; cells[1][y][x]=blank; cells[2][y][x]=tuple(a or b for a,b in zip(layers[2],layers[1]))
+
+    # Worn paths (screen cells), autotiled from Garoh's own grass/earth ground so edges are organic.
     path_cells=set()
     def lane(x0,y0,x1,y1,w=2):
-        assert x0==x1 or y0==y1
         for y in range(min(y0,y1),max(y0,y1)+1):
             for x in range(min(x0,x1),max(x0,x1)+1):
                 for dy in range(w if y0==y1 else 1):
                     for dx in range(w if x0==x1 else 1):path_cells.add((x+dx,y+dy))
-    for seg in [(18,27,18,31),(6,26,28,26),(12,18,12,26),(23,17,23,26),
-                (9,17,12,17),(23,17,25,17),(5,7,5,10),(5,10,14,10),(9,10,9,13),(13,7,13,10),(21,10,28,10),(25,9,25,13),
-                (13,7,14,7),(22,8,25,8),(22,8,22,10),(27,9,27,10),(12,19,23,19),(14,25,20,25)]:lane(*seg)
-    # Map Factory composite: harvest complete Garoh ground metatiles whose
-    # pixels are only the native grass/path colors. Match their quadrant
-    # coverage to the local path mask, so paths use native irregular edges
-    # instead of an abrupt rectangular grass/dirt boundary.
+    for seg in [(18,28,18,31),(17,25,17,28),(16,19,16,25),(13,17,22,17),(12,13,12,17),
+                (7,16,7,17),(7,16,11,16),(28,15,28,19),(22,17,22,19),(22,19,28,19),
+                (7,8,7,12),(4,8,11,8),(27,8,27,11)]:lane(*seg)
+    for seg in [(10,18,10,25),(5,25,10,25),(24,20,24,24),(24,24,29,24)]:lane(*seg)
     ground_candidates=[]; known=set()
     for sy in range(2,30):
         for sx in range(2,30):
@@ -223,185 +243,172 @@ def build(out):
                 coverage.append(sum(c in earth_rgb for c in rgb)/64.0)
             if len(coverage)==4:ground_candidates.append((tuple(coverage),words))
     assert len(ground_candidates)>20, len(ground_candidates)
+    # Soft earth patches like Garoh's own mottled ground, so open lawn is never one flat colour.
+    mottle=set(); mr=random.Random(55)
+    for _ in range(40):
+        cx,cy=mr.randrange(2,W-2),mr.randrange(3,H-2)
+        for dy in range(-1,2):
+            for dx in range(-2,3):
+                if abs(dx)+abs(dy)<=2 and mr.random()<.7: mottle.add((cx+dx,cy+dy))
+    earthy=path_cells|mottle
     for y in range(H):
         for x in range(W):
-            center=(x,y) in path_cells
+            center=(x,y) in earthy
             coverage=[]
             for dx,dy in ((-1,-1),(1,-1),(-1,1),(1,1)):
-                h=(x+dx,y) in path_cells; v_=(x,y+dy) in path_cells
-                diagonal=(x+dx,y+dy) in path_cells
-                if center: coverage.append(1.0 if h and v_ else .73 if h or v_ else .35)
+                h=(x+dx,y) in earthy; v_=(x,y+dy) in earthy
+                diagonal=(x+dx,y+dy) in earthy
+                if center and (x,y) not in path_cells: coverage.append(.12)          # mottle: a light speckle of earth
+                elif center: coverage.append(1.0 if h and v_ else .73 if h or v_ else .35)
                 else: coverage.append(.30 if h and v_ else .09 if h or v_ or diagonal else 0.0)
             scores=[sum((a-b)**2 for a,b in zip(coverage,cov)) for cov,_ in ground_candidates]
             best=min(scores); choices=[row for (_,row),score in zip(ground_candidates,scores) if score<=best+.015]
             cells[0][y][x]=tuple(comp.translate(v,0,rng.choice(choices)))
-    for name,(sx,sy,w,h),(dx,dy) in BUILDINGS:
-        for yy in range(h):
-            for xx in range(w):
-                x,y=dx+xx,dy+yy
-                # The inn's top-left donor row belongs to the neighboring well,
-                # not the roof. Do not copy isolated foreign objects.
-                if name=='inn' and ((yy==0 and xx<3) or (yy==1 and xx<2)):continue
-                # The shared Garoh yard at donor x=12 contains two standalone
-                # timber props. Neither belongs to the circular house shell.
-                # Preserve the destination terrain instead of duplicating them
-                # as disembodied doors beside both homes.
-                if name in ('keeper_home','western_home') and sx+xx==12 and sy+yy in (21,22):continue
-                old=cells[0][y][x]
-                stamp(v,sx+xx,sy+yy,x,y)
-                if name!='meeting_house' and not any(cells[2][y][x]): cells[0][y][x]=old
-                blocked.add((x,ground_y(y)))
-    # The meeting house is cut into a massif, not a freestanding rock arch.
-    # Connect its original Garoh wall to the map's north and western edges.
-    # The face is a two-dimensional rock mass with a sloping eastern end;
-    # all of it is solid ground collision, not an unexplained walkable roof.
-    massif_rows=(range(0,11),range(0,11),range(0,5),range(0,4),range(0,3),range(0,2),range(0,1))
-    massif=set()
-    for y,span in enumerate(massif_rows):
-        for x in span:
-            # Native Garoh interior wall and corner cells; no doorway copied.
-            sx=13+(x+y)%4; sy=11+(y%2)
-            if x==max(span):
-                sx,sy=(18,11) if y==0 else (18,12)
-            stamp(v,sx,sy,x,y)
-            massif.add((x,y));blocked.add((x,ground_y(y)))
-    px,py,pw,ph=POND
-    for yy in range(ph):
-        for xx in range(pw):stamp(p,9+xx,7+yy,px+xx,py+yy,True);blocked.add((px+xx,py+yy))
-    # Reuse the exact cliff and staircase crops from Townforge's harbor
-    # prefab library. Their static layers stay out of BG2 (moon only).
-    harbor=mapfab.Library('harbor',mixed=True)
+
+    # Garoh cliff: lip (row 10), face top (row 11) and foot (row 12) of the x 13-17 run; end caps at x 12 and 18.
+    lip=lambda x:(13+x%5,10); top=lambda x:(13+x%5,11); foot=lambda x:(13+x%5,12)
+    stair_cols={c for sx in STAIRS for c in (sx,sx+1)}
+    def face(x,y,left,right):
+        stamp(v,*((12,11) if left else (18,11) if right else top(x)),x,y)
+        stamp(v,*((12,12) if left else (18,12) if right else foot(x)),x,y+1)
+    for x in LIP:                                                       # the hollow's north wall
+        face(x,NORTH_FACE,False,False)
+    for x in range(WATERFALL[4],WATERFALL[4]+WATERFALL[2]):
+        face(x,NORTH_FACE,False,False)
+    for x in sorted(LIP):
+        y=LIP[x]
+        stamp(v,*lip(x),x,y)
+        if x in stair_cols: continue
+        left=(x-1 not in LIP) or LIP[x-1]!=y or (x-1 in stair_cols)
+        right=(x+1 not in LIP) or LIP[x+1]!=y or (x+1 in stair_cols)
+        face(x,y+1,left and not right,right and not left)
+    # Stairs: Kalay's two tread columns, all three rows, the foot jutting onto the lower ground; ramp 4 -> 0 over 3 rows.
     kalay=mapfab.Source.get('map_093')
     kpal=[]
     for r,g,b in kalay.d['palette']:
         lum=(2*(r//8)+4*(g//8)+b//8)*1024//96
         kpal.append(tuple(min(31,lum*t//1024)*8 for t in (5,6,12)))
     ks=SimpleNamespace(ref='moonlight_terrace',dir='tbs/map_093',d=dict(kalay.d,palette=kpal))
-    def terrace_picture(name,dx,dy):
-        sx,sy,w,h=harbor.prefabs[name]['rect']
+    harbor=mapfab.Library('harbor',mixed=True)
+    ssx,ssy,_,_=harbor.prefabs['stairs']['rect']
+    for sx in STAIRS:
+        ey=LIP[sx]+SH
+        for c in (0,1):
+            x=sx+c
+            for k,row in enumerate((0,1,2)):   # the whole flight; its foot juts one row onto the lower ground
+                for li in (0,1,2):
+                    srcrow=tuple(kalay.d['mt'][kalay.cell(li,ssx+1+c,ssy+row)[0]&4095])
+                    t_=tuple(comp.translate(ks,li,srcrow))
+                    if li==0: cells[0][LIP[sx]+1+k][x]=t_
+                    else: cells[2][LIP[sx]+1+k][x]=tuple(a or b for a,b in zip(t_,cells[2][LIP[sx]+1+k][x]))
+            for k,(hi,lo) in enumerate(((4,3),(3,1),(1,0))):
+                blocked.discard((x,ey-1+k)); shapes[x,ey-1+k]=(2,hi,lo,0)
+    # Facility: a Garoh cave mouth cut into the NW face beside the pool (lower-bank height).
+    fx=FACILITY_CAVE; fy=LIP[fx]+1
+    stamp(v,10,14,fx,fy); stamp(v,10,15,fx,fy+1)
+    for c in FACILITY_DOORS:
+        blocked.discard(c); shapes[c]=(0,0,0,0)
+    # Buildings: complete Garoh crops with their own foundations (no ground restored over them).
+    for name,(sx,sy,w,h),(dx,dy) in BUILDINGS:
         for yy in range(h):
             for xx in range(w):
                 x,y=dx+xx,dy+yy
-                for li in (0,1,2):
-                    srcrow=tuple(kalay.d['mt'][kalay.cell(li,sx+xx,sy+yy)[0]&4095])
-                    row=tuple(comp.translate(ks,li,srcrow))
-                    if li==0: cells[0][y][x]=row
-                    else: cells[2][y][x]=tuple(a or b for a,b in zip(row,cells[2][y][x]))
-    stair_columns={x for sx in STAIRS for x in range(sx,sx+4)}
-    for x in range(0,W,2):
-        if x not in stair_columns:terrace_picture('cliff',x,EDGE-HEIGHT//2+1)
-    for x in range(W):blocked.add((x,EDGE))
-    for sx in STAIRS:
-        terrace_picture('stairs',sx,EDGE-HEIGHT//2+1)
-        for x in (sx+1,sx+2):
-            for k in range(3):
-                y=EDGE-2+k
-                blocked.discard((x,y));shapes[x,y]=(2,HEIGHT-2*k,HEIGHT-2*(k+1),0)
-    # Goma's actual animated waterfall: import its cliff and water crop
-    # into the village's static ground/foreground, not the reflection plane.
-    # The donor's darker RGB555 palette is local; Garoh's moon is untouched.
+                if name=='inn' and ((yy==0 and xx<3) or (yy==1 and xx<2)):continue
+                if name in ('keeper_home','western_home') and sx+xx==12 and sy+yy in (21,22):continue
+                stamp(v,sx+xx,sy+yy,x,y)
+                if (sx+xx,sy+yy)==(10,21):        # Garoh's shop sign on this hut: keep the wall, drop the sign
+                    cells[2][y][x]=tuple(comp.translate(v,1,metatile(v.d,1,sx+xx,sy+yy)))
+                blocked.add((x,screen_to_ground(x,y)))
+    # Moon Pool: Garoh 055's whole pond and rock rim; the reflection stays alone on BG2.
+    px,py,pw,ph=POND
+    for yy in range(ph):
+        for xx in range(pw):
+            x,y=px+xx,py+yy
+            stamp(p,POND_SRC[0]+xx,POND_SRC[1]+yy,x,y,True)
+            if not upper(x,y): blocked.add((x,y))     # pond art over a cliff face has no ground of its own
+    # Waterfall: Goma's animated falls from the north wall into its own basin; boulders swallow the outflow,
+    # so the falling water never meets the still pool ("the water beneath us").
     falls=mapfab.Source.get('map_020'); fpal=[]
     for r,g,b in falls.d['palette']:
         lum=(2*(r//8)+4*(g//8)+b//8)//7
-        # One authored 8-shade waterfall ramp, before palette packing.
         shade=(lum*7+15)//31
-        if b>r+24 and b>g-40:
-            fpal.append((shade*8,shade*24,min(248,shade*32)))
-        elif g>r+20 and g>b+30:
-            fpal.append(nocturnal_terrain([(r,g,b)])[0])
-        else:
-            fpal.append(((shade*12)&~7,(shade*12)&~7,shade*24))
+        if b>r+24 and b>g-40: fpal.append((shade*8,shade*24,min(248,shade*32)))
+        elif g>r+20 and g>b+30: fpal.append(nocturnal_terrain([(r,g,b)])[0])
+        else: fpal.append(((shade*12)&~7,(shade*12)&~7,shade*24))
     fs=SimpleNamespace(ref='moonlight_waterfall',dir='tbs/map_020',d=dict(falls.d,palette=fpal))
     sx,sy,fw,fh,dx,dy=WATERFALL
-    waterfall_cells={(dx+xx,dy+yy) for yy in range(fh) for xx in range(fw)}
+    waterfall_cells=set()
     for yy in range(fh):
         for xx in range(fw):
             x,y=dx+xx,dy+yy
-            source_y=WATERFALL_ROWS[yy]
-            source_x=sx+xx
-            ground=tuple(comp.translate(fs,0,tuple(falls.d['mt'][falls.cell(0,source_x,source_y)[0]&4095])))
-            upper=blank
+            sy_=WATERFALL_ROWS[yy]
+            ground=tuple(comp.translate(fs,0,tuple(falls.d['mt'][falls.cell(0,sx+xx,sy_)[0]&4095])))
+            up=blank
             for li in (2,1):
-                row=tuple(comp.translate(fs,li,tuple(falls.d['mt'][falls.cell(li,source_x,source_y)[0]&4095])))
-                upper=tuple(a or b for a,b in zip(row,upper))
-            cells[0][y][x]=ground;cells[2][y][x]=upper
-    # Upper spring: use Goma's real water/lip tiles, with a stone bank
-    # across the head of the basin. Match the exact waterfall channel width.
-    # Cap the north half of the source with the adjacent cliff's stone,
-    # not a black void or unrelated pond reflection.
-    ux,uy,uw,uh=SPRING
-    def fall_row(x,y,li):
-        return tuple(comp.translate(fs,li,tuple(falls.d['mt'][falls.cell(li,x,y)[0]&4095])))
-    for yy in range(uh):
-        for xx in range(uw):
-            x,y=ux+xx,uy+yy
-            waterfall_cells.add((x,y));blocked.add((x,ground_y(y)))
-            donor_x=5+xx
-            donor_y=11
-            ground=fall_row(donor_x,donor_y,0)
-            upper=tuple(a or b for a,b in zip(fall_row(donor_x,donor_y,1),fall_row(donor_x,donor_y,2)))
-            if yy==0 and xx not in (2,3):
-                # The north bank is a complete horizontal half-metatile
-                # of the waterfall's own rock texture, feeding the spring.
-                rock=fall_row(5 if xx<3 else 10,3,0)
-                ground=rock[:2]+ground[2:]; upper=(0,0)+upper[2:]
-            cells[0][y][x]=ground;cells[2][y][x]=upper
-    # Complete Garoh ridge isolates the headwater from the homes.
-    for yy in range(3):
-        for xx in range(8):
-            stamp(v,18+xx,4+yy,14+xx,7+yy);blocked.add((14+xx,ground_y(7+yy)))
-    # Water emerges from the rock face through a two-cell spring mouth.
-    for x in (ux+2,ux+3):
-        y=uy-1
-        cells[0][y][x]=fall_row(5+x-ux,11,0)
-        cells[2][y][x]=tuple(a or b for a,b in zip(fall_row(5+x-ux,11,1),fall_row(5+x-ux,11,2)))
-        waterfall_cells.add((x,y));blocked.add((x,ground_y(y)))
-    # Open a narrow channel in the northern rock lip of the Garoh pond.
-    # The reflected moon remains on its independent BG2 layer, untouched.
-    for x in range(15,19):
-        source_x=x-9
-        for li in (0,2):
-            donor_li=0 if li==0 else 1
-            row=tuple(comp.translate(fs,donor_li,tuple(falls.d['mt'][falls.cell(donor_li,source_x,16)[0]&4095])))
-            cells[li][20][x]=row
-    # All cascade art is off-limits; the western bank still permits viewing.
-    blocked.update((x,y) for x in range(15,20) for y in range(15,20))
-    # Reserve the complete physical ground below the face. The two stairs
-    # are the only crossings, and the side walls remain solid.
-    # Whole boulder crops instead of disconnected donor cliff fragments.
-    for sx,sy,w,h,dx,dy in [(20,7,5,4,30,17)]:
-        for yy in range(h):
-            for xx in range(w):stamp(v,sx+xx,sy+yy,dx+xx,dy+yy);blocked.add((dx+xx,ground_y(dy+yy)))
-    # Import the complete two-cell Garoh doorway from the meeting-house
-    # crop into the retaining face beside the falls. The aperture has
-    # lower-bank height; the upper terrace cannot enter across the drop.
-    for yy in range(2):
-        for xx in range(2):
-            x,y=12+xx,15+yy
-            for li in (0,2): cells[li][y][x]=cells[li][4+yy][5+xx]
-            cells[1][y][x]=blank
-    for x,y in FACILITY_DOORS:
-        blocked.discard((x,y)); shapes[x,y]=(0,0,0,0)
-    # Harvest complete trees using the existing Map Factory library. Use a
-    # static foreground for them, leaving BG2 entirely free for the pond.
+                row=tuple(comp.translate(fs,li,tuple(falls.d['mt'][falls.cell(li,sx+xx,sy_)[0]&4095])))
+                up=tuple(a or b for a,b in zip(row,up))
+            cells[0][y][x]=ground;cells[2][y][x]=up;waterfall_cells.add((x,y))
+    blocked.update((x,y) for x in range(dx,dx+fw) for y in range(0,py))
+    # Boulders between basin and pool: Garoh 054's 2x2 rock group, whole cells (its own Garoh ground).
+    for bx,by in [(15,dy+fh),(17,dy+fh),(19,dy+fh)]:
+        for yy in range(2):
+            for xx in range(2):
+                x,y=bx+xx,by+yy
+                if x<dx+fw and y<py: stamp(v,3+xx,12+yy,x,y)
+    # Weathered stones (Kalay's gravestone prefab, stones only): the memorial by the meeting house and the shrine
+    # where the burgundy visitor waits on later visits.
+    gx,gy,gw,gh=harbor.prefabs.get('gravestones',{'rect':(2,23,3,3)})['rect'] if 'gravestones' in harbor.prefabs else (2,23,3,3)
+    for ox,oy in [(0,8),(7,27)]:
+        for yy in range(gh):
+            for xx in range(gw):
+                x,y=ox+xx,oy+yy
+                over=blank
+                for li in (1,2):
+                    row=tuple(comp.translate(ks,li,tuple(kalay.d['mt'][kalay.cell(li,gx+xx,gy+yy)[0]&4095])))
+                    over=tuple(a or b for a,b in zip(row,over))
+                if any(over) and not any(cells[2][y][x]):
+                    cells[2][y][x]=over; blocked.add((x,screen_to_ground(x,y)))
+    # Rocky knoll south of the plaza: a small unwalkable Garoh outcrop (top, lip, two-row face, end caps).
+    KX0,KX1,KY=19,24,24
+    for x in range(KX0,KX1):
+        stamp(v,*lip(x),x,KY+1)
+        face(x,KY+2,x==KX0,x==KX1-1)
+        blocked.update((x,y) for y in range(KY,KY+4))
+    # Garoh boulder piles (whole 2x2 groups on their own Garoh ground) and single stones in the open ground.
+    for (bx,by),(sx_,sy_) in [((11,21),(3,12)),((26,15),(10,4)),((15,29),(3,12)),((31,15),(10,4)),
+                              ((21,7),(10,4)),((5,30),(10,4))]:
+        for yy in range(2):
+            for xx in range(2):
+                stamp(v,sx_+xx,sy_+yy,bx+xx,by+yy); blocked.add((bx+xx,screen_to_ground(bx+xx,by+yy)))
+    for x,y,(sx_,sy_) in [(2,12,(21,6)),(23,9,(23,6)),(27,22,(25,8)),(6,13,(19,8)),(16,23,(21,6)),(9,30,(23,6))]:
+        stamp(v,sx_,sy_,x,y)
+    # Trees: native trunk/canopy only (no donor ground), clustered into a closed boundary.
     tbs=mapfab.Source.get('map_031'); tpal=[]
     for r,g,b in tbs.d['palette']:
         lum=(2*(r//8)+4*(g//8)+b//8)*1024//96
         tpal.append(tuple(min(31,lum*t//1024)*8 for t in (5,6,12)))
     ts=SimpleNamespace(ref='moonlight_trees',dir='tbs/map_031',d=dict(tbs.d,palette=tpal))
-    # The leaf/trunk palette rows identify the complete tree, independent of
-    # the donor's neighboring grass and cliffs. Take both static object layers.
     tree_variants=[(2,7,3),(4,7,12),(3,23,7)]
-    tree_sites=[(8,0),(11,1),(22,0),(32,0),(0,5),(0,9),(31,8),
-                (10,3),(20,5),(2,25),(10,27),(13,28),(21,28),(31,27),
-                (1,20),(31,21),(11,21),(21,21),(0,28),(33,12),(31,13),
-                (2,11),(12,0),(24,0),(29,0),(32,4),(1,29),(25,28),
-                (0,17),(3,17),(0,21),(32,24),(12,9),(20,9),(29,10),(0,1),
-                (8,28),(24,27),(3,29),(31,29),(11,5),(21,3),(30,2),(16,0),(18,2),(21,0),(25,1),(0,0),(0,13),(31,16)]
-    targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN,ENTRY}|{(x,y) for sx in STAIRS for x in (sx+1,sx+2) for y in range(13,19)}
-    for n,(dx,dy) in enumerate(tree_sites):
+    # Non-overlapping 3x4 crowns: a closed belt on the west, south and east, and accents on the terraces.
+    tree_sites=[(0,14),(0,18),(0,22),(0,25),(3,15),(1,28),(4,28),(11,26),(13,28),(20,28),(23,28),(26,28),
+                (29,28),(32,28),(32,9),(33,17),(33,21),(33,25),(30,22),(32,2),(32,6),(29,14),(19,20),
+                (25,26),(30,17),(22,2),(5,10)]
+    targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN,ENTRY}|JEZERA_CELLS
+    targets|={(x,LIP[sx]+SH+k) for sx in STAIRS for x in (sx,sx+1) for k in (-2,-1,0,1,2)}
+    canopy=set()
+    def connected(bl):
+        walk_={(x,y) for x in range(W) for y in range(H)}-bl-set(NPCS)
+        seen_={ENTRY}; q_=deque(seen_)
+        while q_:
+            x,y=q_.popleft()
+            for c in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
+                if c in walk_ and c not in seen_ and (shapes[c][1]==shapes[(x,y)][1] or 2 in (shapes[c][0],shapes[(x,y)][0])):
+                    seen_.add(c);q_.append(c)
+        need_=set(DOORS.values())|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN}|JEZERA_CELLS
+        return need_<=seen_ and all(any((x+dx,y+dy) in seen_ for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))) for x,y in NPCS)
+    def try_tree(n,tx,ty):
         sx,sy,bank=tree_variants[n%len(tree_variants)]
-        if dx+3>W or dy+4>H:continue
+        if tx+3>W or ty+4>H:return False
         grouped={}
         for yy in range(4):
             for xx in range(3):
@@ -410,67 +417,51 @@ def build(out):
                     row=tbs.d['mt'][tbs.cell(li,sx+xx,sy+yy)[0]&4095]
                     translated=tuple(t if e>>12==bank else 0 for e,t in zip(row,comp.translate(ts,li,tuple(row))))
                     combined=tuple(a or b for a,b in zip(translated,combined))
-                if any(combined):grouped[(dx+xx,dy+yy)]=combined
-        # Trees may not cover the retaining face or stairs, even visually.
-        if any(EDGE-HEIGHT//2+1<=y<=EDGE for x,y in grouped) or set(grouped)&waterfall_cells:continue
-        footprint={(x,ground_y(y)) for x,y in grouped}
-        if not grouped or footprint&targets or any((x,y) in blocked and 0<x<W-1 and HEIGHT//2<=y<H-1 for x,y in footprint):continue
-        for (x,y),row in grouped.items():cells[2][y][x]=row;blocked.add((x,ground_y(y)))
-    # Small native rock and scrub clusters break up empty ground. Keep
-    # foliage off routes and the pond, and avoid reusing entire map fragments.
-    rocks=[(1,28,2,2),(21,29,2,2),(7,28,3,2)]
-    rock_sites=[(3,10),(11,11),(21,12),(30,11),(2,19),(10,20),
-                (25,20),(32,26),(14,27),(23,29),(5,30),(30,29),(12,2)]
-    for i,(dx,dy) in enumerate(rock_sites):
-        sx,sy,w,h=rocks[i%len(rocks)]
-        if dx+w>W or dy+h>H:continue
-        footprint={(dx+xx,ground_y(dy+yy)) for yy in range(h) for xx in range(w)}
-        if footprint & (targets|blocked) or any((dx+xx,dy+yy) in waterfall_cells or (dx+xx,dy+yy) in path_cells or EDGE-HEIGHT//2+1<=dy+yy<=EDGE for yy in range(h) for xx in range(w)):continue
-        for yy in range(h):
-            for xx in range(w):
-                # The rock prefab uses the donor's full ground picture.
-                # Never borrow donor collision or its unrelated overlays.
-                x,y=dx+xx,dy+yy
-                row=tuple(tbs.d['mt'][tbs.cell(0,sx+xx,sy+yy)[0]&4095])
-                cells[0][y][x]=tuple(comp.translate(ts,0,row))
-                for li in (1,2):
-                    row=tuple(tbs.d['mt'][tbs.cell(li,sx+xx,sy+yy)[0]&4095])
-                    cells[2][y][x]=tuple(a or b for a,b in zip(comp.translate(ts,li,row),cells[2][y][x]))
+                if any(combined):grouped[(tx+xx,ty+yy)]=combined
+        faces={(x,y) for x in LIP for y in (LIP[x]+1,LIP[x]+2)}|{(x,y) for x in range(W) for y in (0,1)}
+        if not grouped or set(grouped)&(faces|waterfall_cells|canopy): return False
+        # Only the trunk rows are solid; the upper crown is overhead and the party walks behind it.
+        solid={(x,y) for x,y in grouped if y>=ty+2}
+        if solid&path_cells: return False
+        footprint={(x,screen_to_ground(x,y)) for x,y in solid}
+        near={(x+dx,y+dy) for x,y in footprint for dx in (-1,0,1) for dy in (-1,0,1)}
+        if footprint&targets or near&set(NPCS) or any(c in blocked and 0<c[0]<W-1 and 0<c[1]<H-1 for c in footprint):return False
+        if any(any(cells[2][y][x]) for x,y in grouped): return False          # never paint over roofs, stones or rocks
+        if not connected(blocked|footprint): return False                     # a tree may never cut a route
+        for (x,y),row in grouped.items():cells[2][y][x]=row;canopy.add((x,y))
         blocked.update(footprint)
-    # Bilibin's harvested flower-meadow texture, used as garden beds near
-    # the houses and along the square. No donor triggers or collision imported.
-    garden_sites=[(2,8),(27,1),(24,15),(2,23),(24,28),(8,29),(30,24),(16,2),(4,11),(20,21),(11,27),(25,18),(7,18),(22,7)]
-    for dx,dy in garden_sites:
-        for yy in range(2):
-            for xx in range(4):
-                x,y=dx+xx,dy+yy
-                if not(0<x<W-1 and 0<=y<H-1):continue
-                if (x,ground_y(y)) in blocked|targets or (x,y) in path_cells|waterfall_cells:continue
-                if EDGE-HEIGHT//2+1<=y<=EDGE or (px<=x<px+pw and py<=y<py+ph):continue
-                if any(cells[2][y][x]):continue
-                row=tuple(tbs.d['mt'][tbs.cell(0,0,30)[0]&4095])
-                cells[0][y][x]=tuple(comp.translate(ts,0,row))
-    # Check every reserved approach, NPC stand and pond viewing edge.
-    targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN}
-    assert not (blocked & targets), blocked & targets
+        return True
+    for n,(tx,ty) in enumerate(tree_sites): try_tree(n,tx,ty)
+    # Groves: fill each open zone with every crown that fits (paths, doors, residents and Jezera's route stay clear).
+    zones=[(1,25,13,31),(19,19,25,24),(25,25,34,31),(1,13,10,19),(26,14,34,23),(0,8,9,13),(21,2,35,12),(11,20,16,27)]
+    n=len(tree_sites)
+    for x0,y0,x1,y1 in zones:
+        for ty in range(y0,y1-2):
+            for tx in range(x0,x1-1):
+                if try_tree(n,tx,ty): n+=1
+    # Checks: every reserved cell open, and reachable from the arrival over ground (stairs are the only joins).
+    assert not (blocked & targets), sorted(blocked & targets)
     walk={(x,y) for x in range(W) for y in range(H)}-blocked-set(NPCS)
     seen={ENTRY}; queue=deque(seen)
     while queue:
         x,y=queue.popleft()
         for q in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
-            if q in walk and q not in seen:seen.add(q);queue.append(q)
-    assert set(DOORS.values())|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN} <= seen
+            if q in walk and q not in seen and (shapes[q][1]==shapes[(x,y)][1] or 2 in (shapes[q][0],shapes[(x,y)][0])):
+                seen.add(q);queue.append(q)
+    need=set(DOORS.values())|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN}|JEZERA_CELLS
+    assert need <= seen, sorted(need-seen)
     assert all(any((x+dx,y+dy) in seen for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))) for x,y in NPCS)
     comp.finalize(); out.mkdir(parents=True,exist_ok=True);comp.write(out)
-    mist=add_local_mist(comp,cells,out)
-    data=dict(mist=mist,size=[W,H],buildings={name:[*dest,src[2],src[3]] for name,src,dest in BUILDINGS},meeting_massif=sorted(massif),spring_ridge=[14,7,8,3],spring_mouth=[[ux+2,uy-1],[ux+3,uy-1]],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020','tla/map_220'],waterfall=list(WATERFALL),spring=list(SPRING),layers=['BG3','BG2','BG1'],priority=[3,2,1],
+    data=dict(size=[W,H],buildings={name:[*dest,src[2],src[3]] for name,src,dest in BUILDINGS},source_commit=PIN,
+        source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020'],waterfall=list(WATERFALL),
+        layers=['BG3','BG2','BG1'],priority=[3,2,1],lip=LIP,
         metatile_words=[[[[comp.final_word(e) for e in cell] for cell in row] for row in layer] for layer in cells],
-        blocked=sorted(blocked),height=HEIGHT,terrace_edge=EDGE,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=True)
-    data["report"]["animated_tiles"] += len(mist["destination_tiles"])
+        blocked=sorted(blocked),height=HEIGHT,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],
+        entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=True)
     write_native_tables(data,out)
     (out/'village.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
     pal=[c for row in comp._filled() for c in row]; im=Image.new('RGBA',(W*16,H*16),(0,0,0,255))
-    for li in (0,1,2):
+    for li in (1,0,2):
         overlay=Image.new('RGBA',im.size)
         for y,row in enumerate(data['metatile_words'][li]):
             for x,cell in enumerate(row):
@@ -481,13 +472,10 @@ def build(out):
                         for i in range(8):
                             c=t[(7-j if e&2048 else j)*8+(7-i if e&1024 else i)];pixels.append((*pal[(e>>12)*16+c],255) if c else (0,0,0,0))
                     tile=Image.new('RGBA',(8,8));tile.putdata(pixels);overlay.paste(tile,(x*16+k%2*8,y*16+k//2*8))
-        if li==2: overlay.putalpha(overlay.getchannel("A").point(lambda a:a*4//16))
         im.alpha_composite(overlay)
-    # Preview the actual imported cloak, not a drawn stand-in. These are
-    # registered actor positions; preview is artwork, not emulator evidence.
     sprite=Image.open(mapfab.ROOT/'games/tbs/src/graphics/sprite/spr_449.png').crop((0,0,32,32))
     rgb=sprite.convert('RGBA'); rgb.putalpha(Image.frombytes('L',sprite.size,bytes(255 if i else 0 for i in sprite.getdata())))
-    for x,y in NPCS: im.alpha_composite(rgb,(x*16-8,(y-(HEIGHT//2 if y<=EDGE else 0))*16-16))
+    for x,y in NPCS: im.alpha_composite(rgb,(x*16-8,(y-(SH if upper(x,y) else 0))*16-16))
     im.convert('RGB').resize((W*32,H*32),Image.Resampling.NEAREST).save(out/'village-preview.png')
     return data
 
@@ -512,7 +500,8 @@ def write_native_tables(data,out):
     (out/'map.txt').write_text(mapfab.grid_text(model,(0,255,0)))
     (out/'metatiles.tsv').write_text(mapfab.table_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16',table,True))
     (out/'shapes.tsv').write_text(mapfab.table_text('shape:u8\theight0:u8\theight1:u8\theight2:u8',shape_table,False))
-    (out/'blend.tsv').write_text('control\t0x3f42\nlevel\t0xc04\t65535\njump\t0\nend\n')
+    # No blending until the drifting fog lands on BG1 (coordinated with Ayre); the tile-grid cloud field is retired.
+    (out/'blend.tsv').write_text('control\t0x0\nlevel\t0x0\t65535\njump\t0\nend\n')
     spec=dict(id='moonlightvillage',label='MoonlightVillage',size=[W,H],composite=True)
     primary=SimpleNamespace(dir='Garoh art composite',d={'header':[0,0,2*W,2*H,3,2,1,1,1,1,0,0],
         'layers':[[0,0,16,16,0,0,255,255]]*3})
