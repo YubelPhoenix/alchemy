@@ -66995,7 +66995,7 @@ msgstr "The intake ledger lists\ntravelers as cargo.\nTheir names are missing.{e
 
 msgctxt "MsgWeyardGaolIntakeWitness"
 msgid "12149"
-msgstr "They called me a debtor.\nI never owed them a coin.\nRead the transfer list.{end_wait}"
+msgstr "They say I owe them money.\nAsk to see the debt.\nThere isn't one.{end_wait}"
 
 msgctxt "MsgWeyardGaolWardLedger"
 msgid "12150"
@@ -67003,7 +67003,7 @@ msgstr "The transfer list has\nno destinations. Only\nmarks beside the names.{en
 
 msgctxt "MsgWeyardGaolWardWitness"
 msgid "12151"
-msgstr "They took the others.\nI heard the gate close.\nNo one came back.{end_wait}"
+msgstr "I knew the other voices.\nNow I hear only the gate.\nPlease, don't go yet.{end_wait}"
 
 msgctxt "MsgWeyardGaolAlreadyOpen"
 msgid "12152"
@@ -67099,19 +67099,19 @@ msgstr "Their concern is not mine.\nBut if they stand aside,\nI have no need of 
 
 msgctxt "MsgWeyardGaolScraps"
 msgid "12174"
-msgstr "The scraps list names\nand a locker number.\nSomeone kept a record.{end_wait}"
+msgstr "Names were saved on scraps\nof paper. One bears\na locker number.{end_wait}"
 
 msgctxt "MsgWeyardGaolWardMarks"
 msgid "12175"
-msgstr "The marks list cells\nand dates of transfer.\nA locker code is below.{page_break}Someone counted the days\nuntil they were taken.{end_wait}"
+msgstr "Each mark gives a cell\nand a date of transfer.\nA locker code is below.{page_break}Someone kept count here\nwhen no one else would.{end_wait}"
 
 msgctxt "MsgWeyardGaolIntakeThought"
 msgid "12176"
-msgstr "They listed us as cargo.\nI never owed them money.\nWhere are our names?{end_wait}"
+msgstr "I used to have a name.\nNow they call for me\nby a number.{end_wait}"
 
 msgctxt "MsgWeyardGaolWardThought"
 msgid "12177"
-msgstr "The marks on the wall...\nEach time they took one\nof us, I made another.{end_wait}"
+msgstr "If they come for me next,\nwho will make a mark\non the wall for me?{end_wait}"
 
 msgctxt "MsgWeyardMogallRecordHint"
 msgid "12178"
@@ -67419,7 +67419,7 @@ msgstr "The vault latch releases.{end_wait}"
 
 msgctxt "MsgWeyardGaolArchiveRegister"
 msgid "12244"
-msgstr "The names match, but no\nrelease was recorded.{page_break}A burial site is marked\nsoutheast of Blackmere.\nWe should look there.{end_wait}"
+msgstr "The names match. None\nwere recorded as freed.{page_break}A burial site is marked\nsoutheast of Blackmere.\nWe should look there.{end_wait}"
 
 msgctxt "MsgWeyardGaolArchiveFull"
 msgid "12245"
@@ -68259,7 +68259,7 @@ msgstr "I understand. Keep it\nsafe. The gaol is still\nopen to you.{end_wait}"
 
 msgctxt "MsgWeyardGaolReportMind"
 msgid "12454"
-msgstr "They can burn the lists.\nThey cannot erase every\ncopy we keep.{end_wait}"
+msgstr "If someone comes looking,\nI can show them the way\nwithout exposing a name.{end_wait}"
 
 msgctxt "MsgWeyardAqueductWest"
 msgid "12455"
@@ -68803,11 +68803,11 @@ msgstr "Blackmere has a copy\nof the burial location.\nNo names were shared.{end
 
 msgctxt "MsgWeyardSarahGaolReportSarah"
 msgid "12590"
-msgstr "Then I will send people\nto the clerk, not ask\nfor the register.{end_wait}"
+msgstr "I'll direct the families\nto the clerk. No need\nto circulate the names.{end_wait}"
 
 msgctxt "MsgWeyardSarahGaolReportPlan"
 msgid "12591"
-msgstr "I know how it feels\nto follow a name that\nleads nowhere.{page_break}I will not send another\nfamily down a false trail.{end_wait}"
+msgstr "Let them decide whether\nthey want to go there.{page_break}I won't tell a family\nmore than we can prove.{end_wait}"
 
 msgctxt "MsgWeyardAltinWitnessCorrection"
 msgid "12592"

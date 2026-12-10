@@ -26,11 +26,15 @@ def test_visitor_position_not_in_any_fixed_approach_or_farewell_lane():
         assert beh==0 and src.d['shapes'][shape]==[0,0,0,0]
 
 def test_exact_dialogue_changes_are_registered_not_new_or_vanilla():
-    original,_=parse_catalogue(old(PO));current,_=parse_catalogue((ROOT/PO).read_text())
+    original,_=parse_catalogue(old(PO))
+    # The historical exact diff belongs to its own commit; later work may
+    # legitimately revise unrelated messages without invalidating that proof.
+    current,_=parse_catalogue(subprocess.check_output(['git','show','f402a2c349:'+PO],cwd=ROOT,text=True))
+    live,_=parse_catalogue((ROOT/PO).read_text())
     ledger=json.loads((ROOT/'docs/ashfall-pass459-round75-dialogue.json').read_text())
     assert ledger['new_ids']==ledger['vanilla_replacements']==0
     rows=ledger['revisions'];assert len(rows)==8 and original.keys()==current.keys()
     assert {i for i in original if original[i]!=current[i]}=={int(r['id']) for r in rows}
     for r in rows:
-        i=int(r['id']);assert original[i]==(r['context'],r['original']);assert current[i]==(r['context'],r['revised'])
+        i=int(r['id']);assert original[i]==(r['context'],r['original']);assert current[i]==(r['context'],r['revised']);assert live[i]==current[i]
         assert all(len(line.replace('{end_wait}',''))<=27 for line in r['revised'].split(r'\n'))
