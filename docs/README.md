@@ -14,6 +14,8 @@ The shared integration branch contains newer material than this branch. Read the
 
 | Resource | Purpose |
 | --- | --- |
+| [Developer navigation](developer-navigation.md) | Find the appropriate production and verification tool. |
+| [Ownership and maintenance](ownership-and-maintenance.md) | Current coordination boundaries and cleanup safety. |
 | [Development policy](https://github.com/YubelPhoenix/alchemy/blob/dev/integration/docs/ashfall-development-policy.md) | Collaboration rules; reconcile responsibility changes with the latest author-approved handoffs. |
 | [Master tracker](https://github.com/YubelPhoenix/alchemy/blob/dev/integration/docs/ashfall-master-tracker.json) | Machine-readable assignments and acceptance evidence. |
 | [Tracker policy](https://github.com/YubelPhoenix/alchemy/blob/dev/integration/docs/ashfall-tracker-policy.md) | Tracker validation and recordkeeping. |
