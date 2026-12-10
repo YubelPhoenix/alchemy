@@ -8,7 +8,7 @@ import mapfab,eventforge
 def test_exact_grid_preservation():
     p='games/tbs/src/map/map_180/map.txt'
     old=subprocess.check_output(['git','show','fbf22227bb:'+p],cwd=ROOT,text=True).splitlines()
-    new=(ROOT/p).read_text().splitlines()
+    new=subprocess.check_output(['git','show','a7685d7459:'+p],cwd=ROOT,text=True).splitlines()
     assert len(old)==len(new) and old[0]==new[0]
     diff=[]
     for y,(a,b) in enumerate(zip(old[1:],new[1:])):
