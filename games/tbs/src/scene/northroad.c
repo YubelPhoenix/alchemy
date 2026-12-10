@@ -305,16 +305,20 @@ static void Northroad_MoonlightFirstArrival(void) {
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 456);
+    /* Staged mid-screen (December 9 rebuild): Isaac walks up the path into the village first, so neither he nor the
+     * visitor sits at the camera's bottom edge or under a dialogue box. Every waypoint is open, uncovered ground. */
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 296, 408);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 376);
     Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
     Event_WaitFrames(12);
     Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 478);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 398);
     Event_PlaySong(SE_IMPACT);
     Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_LEADER_LEAN_BACK);
     Event_WaitFrames(12);
     Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_STAND);
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 464);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 384);
     Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
     Actor_SetAnimationAndWait(ACTOR_MOONLIGHT_BURGUNDY, ANIM_SHAKE_HEAD);
     Event_SetMessageId(MsgMoonlightFirstAttackApology);
@@ -324,9 +328,9 @@ static void Northroad_MoonlightFirstArrival(void) {
     Event_SetMessageId(MsgMoonlightFirstAttackFascination);
     Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY, 0, 15);
     Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
-    /* Follow the dry southern bank, then the western path out of view. */
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 424);
-    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 424);
+    /* Back up the path, then west along the plaza and out of view toward the pool's western bank. */
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 344);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 344);
     Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 312);
     /* Release sprite, shadow and collision together after the visible retreat. */
     Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY);

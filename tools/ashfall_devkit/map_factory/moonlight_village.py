@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Nythera exterior (map row 265), rebuilt to the approved December 9 layout from authentic Garoh art."""
-import argparse,json,random
+import argparse,json,os,random
 from pathlib import Path
 from types import SimpleNamespace
 from collections import deque
@@ -61,8 +61,9 @@ NPCS = [(9, 16),    # 8  "Mind the steps": foot of the west stair
         (21, 14),   # 14 "the water is colder": east bank
         (13, 28)]   # 15 "do not touch the flowers": by the flower bed
 VIEWPOINTS = {(13, 14), (21, 13), (17, 17)}
-# Jezera's existing first-visit waypoints and return stand (pixels, northroad.c), kept walkable.
-JEZERA_CELLS = {(18, y) for y in range(26, 31)} | {(x, 26) for x in range(14, 19)} | {(14, y) for y in range(19, 27)} | {(10, 27)}
+# Jezera's first visit, staged mid-screen (northroad.c): Isaac walks up the path to (296,408); she waits at (296,344),
+# lunges to (296,398), retreats to (232,344) and (232,312). Her return stand is (168,440).
+JEZERA_CELLS = {(18, y) for y in range(21, 31)} | {(x, 21) for x in range(14, 19)} | {(14, y) for y in range(19, 22)} | {(10, 27)}
 
 
 def nocturnal_terrain(palette):
@@ -212,7 +213,10 @@ def build(out):
     def stamp(src,sx,sy,x,y,is_pond=False):
         layers=[tuple(comp.translate(src,l,metatile(src.d,l,sx,sy))) for l in range(3)]
         if is_pond:
-            for l in range(3):cells[l][y][x]=layers[l]
+            # Garoh draws the reflection (its layer 1) BEHIND the water (layer 0). This map's planes are BG3 (priority 3,
+            # back), BG2 (2), BG1 (1): so the reflection goes on BG3 and the water on BG2, or the opaque night sky of the
+            # reflection covers the water as a black box (the defect in the author's December 9 screenshot).
+            cells[0][y][x]=layers[1]; cells[1][y][x]=layers[0]; cells[2][y][x]=layers[2]
         else:
             # Garoh's third plane carries overhangs (cave arches, eaves); merge it in front, keeping BG2 for the moon.
             cells[0][y][x]=layers[0]; cells[1][y][x]=blank; cells[2][y][x]=tuple(a or b for a,b in zip(layers[2],layers[1]))
@@ -319,7 +323,7 @@ def build(out):
                 if (sx+xx,sy+yy)==(10,21):        # Garoh's shop sign on this hut: keep the wall, drop the sign
                     cells[2][y][x]=tuple(comp.translate(v,1,metatile(v.d,1,sx+xx,sy+yy)))
                 blocked.add((x,screen_to_ground(x,y)))
-    # Moon Pool: Garoh 055's whole pond and rock rim; the reflection stays alone on BG2.
+    # Moon Pool: Garoh 055's whole pond and rock rim; BG2 holds only the pond water, in front of its reflection.
     px,py,pw,ph=POND
     for yy in range(ph):
         for xx in range(pw):
@@ -396,6 +400,11 @@ def build(out):
     targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN,ENTRY}|JEZERA_CELLS
     targets|={(x,LIP[sx]+SH+k) for sx in STAIRS for x in (sx,sx+1) for k in (-2,-1,0,1,2)}
     canopy=set()
+    # Important sprites stay unobscured: no canopy over a resident's, Jezera's or an arrival's body (cell and cell above).
+    def body(x,g_):
+        y=g_-SH if upper(x,g_) else g_
+        return {(x,y),(x,y-1)}
+    sprite_body=set().union(*[body(*c) for c in set(NPCS)|JEZERA_CELLS|set(DOORS.values())|{ENTRY,FACILITY_RETURN}])
     def connected(bl):
         walk_={(x,y) for x in range(W) for y in range(H)}-bl-set(NPCS)
         seen_={ENTRY}; q_=deque(seen_)
@@ -419,7 +428,7 @@ def build(out):
                     combined=tuple(a or b for a,b in zip(translated,combined))
                 if any(combined):grouped[(tx+xx,ty+yy)]=combined
         faces={(x,y) for x in LIP for y in (LIP[x]+1,LIP[x]+2)}|{(x,y) for x in range(W) for y in (0,1)}
-        if not grouped or set(grouped)&(faces|waterfall_cells|canopy): return False
+        if not grouped or set(grouped)&(faces|waterfall_cells|canopy|sprite_body): return False
         # Only the trunk rows are solid; the upper crown is overhead and the party walks behind it.
         solid={(x,y) for x,y in grouped if y>=ty+2}
         if solid&path_cells: return False
@@ -463,7 +472,7 @@ def build(out):
         write_ground_bitmap(blocked)
     (out/'village.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
     pal=[c for row in comp._filled() for c in row]; im=Image.new('RGBA',(W*16,H*16),(0,0,0,255))
-    for li in (1,0,2):
+    for li in (0,1,2):          # native order: BG3 (priority 3) at the back, then BG2, then BG1
         overlay=Image.new('RGBA',im.size)
         for y,row in enumerate(data['metatile_words'][li]):
             for x,cell in enumerate(row):
@@ -475,6 +484,7 @@ def build(out):
                             c=t[(7-j if e&2048 else j)*8+(7-i if e&1024 else i)];pixels.append((*pal[(e>>12)*16+c],255) if c else (0,0,0,0))
                     tile=Image.new('RGBA',(8,8));tile.putdata(pixels);overlay.paste(tile,(x*16+k%2*8,y*16+k//2*8))
         im.alpha_composite(overlay)
+        if os.environ.get('NYTHERA_LAYERS'): overlay.save(out/f'layer{li}.png')   # design previews only
     sprite=Image.open(mapfab.ROOT/'games/tbs/src/graphics/sprite/spr_449.png').crop((0,0,32,32))
     rgb=sprite.convert('RGBA'); rgb.putalpha(Image.frombytes('L',sprite.size,bytes(255 if i else 0 for i in sprite.getdata())))
     for x,y in NPCS: im.alpha_composite(rgb,(x*16-8,(y-(SH if upper(x,y) else 0))*16-16))

@@ -45,12 +45,13 @@ class Village(unittest.TestCase):
         self.assertGreaterEqual(len(set(v.LIP.values())),5)
 
     def test_reflection_plane_and_no_tile_grid_fog(self):
-        """BG2 holds only the Moon Pool reflection; the rejected tile-grid cloud layer and its blend are gone
-        (the drifting BG1 fog is a separate, coordinated change)."""
+        """BG2 holds only the Moon Pool's water, drawn in front of its reflection on BG3 (Garoh's own order); the
+        rejected tile-grid cloud layer and its blend are gone (the drifting fog is a separate, coordinated change)."""
         px,py,pw,ph=v.POND
         for y,row in enumerate(self.d['metatile_words'][1]):
             for x,words in enumerate(row):
                 if not(px<=x<px+pw and py<=y<py+ph):self.assertFalse(any(words),(x,y))
+        self.assertTrue(any(any(w) for row in self.d['metatile_words'][1][py:py+ph] for w in row[px:px+pw]))
         self.assertNotIn('mist',self.d)
         self.assertNotIn('tla/map_220',self.d['source_maps'])
         state=viewer.blend_inventory((self.out/'blend.tsv').read_text())
@@ -148,7 +149,8 @@ class Village(unittest.TestCase):
             self.assertIn('MsgMoonlightFirstAttack'+name,intro)
         self.assertEqual(intro.count('Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2)'),2)
         self.assertIn('Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY)',intro)
-        path={(18,y) for y in range(26,30)} | {(x,26) for x in range(14,19)} | {(14,y) for y in range(19,27)}
+        path=v.JEZERA_CELLS        # mid-screen staging of December 9 (Isaac walks to 296,408; she lunges from 296,344)
+        for z in ('296, 408','296, 344','296, 376','296, 398','296, 384','232, 344','232, 312'):self.assertIn(z,intro)
         self.assertFalse(path & (set(map(tuple,self.d['blocked'])) | set(v.NPCS)))
         self.assertIn('tla/map_054',self.d['source_maps'])
         self.assertIn('tla/map_055',self.d['source_maps'])

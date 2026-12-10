@@ -38,6 +38,21 @@ sketch on December 9; visual acceptance remains the author's, after native scree
     the party is placed at the world-map arrival (296, 488).
   - Positions recorded in this layout are always walkable, so ordinary returns are unaffected.
 
+## Follow-up (December 9, after Ayre's review)
+- **The Moon Pool black box is fixed at its source.** Garoh draws the reflection behind the water. This map's
+  header gives BG3 priority 3 (back), BG2 priority 2 and BG1 priority 1. So the reflection now goes on BG3 and the
+  water on BG2. Before, the opaque night sky covered the water; that was the black rectangle in the author's
+  screenshot. The generator preview now composes in native order, so it can no longer hide this.
+- **Jezera's first visit is staged mid-screen.** After the fade-in Isaac walks up the path to (296,408). She waits at
+  (296,344) (template moved from 424), lunges to (296,398), recovers at (296,384), and retreats via (296,344) and
+  (232,344) to (232,312). At the camera clamp, Isaac's feet are at screen y 80/160 and hers at 56–66, away from the
+  bottom edge and the dialogue box. Messages, flags, timing and the release are unchanged.
+  - `claude-nythera-first-arrival.json` is the retimed copy (wait 5.5 s). The originals
+    `pass459_moonlight_first_arrival` and `round41-first-arrival` need the longer wait and are superseded.
+- **No canopy covers an important sprite's body.** This applies to residents, Jezera's route and stands, door
+  arrivals and the entrance (the cell and the cell above). Resident 13 was half under a canopy and is now clear.
+- **Fog:** see `docs/ashfall-nythera-fog-design.md` (OBJ overlay, no BG layer, no BG palette).
+
 ## Tests
 `tools/qa/test_pass459_moonlight_village.py`: 8 passed. The geometry and fog assertions are rewritten to the new
 layout. The following functional coverage is kept:
