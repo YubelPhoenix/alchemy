@@ -128,6 +128,28 @@ static void Northroad_TalkVeylanPilot(void) {
     }
     Event_End();
 }
+/* One optional gesture of assistance; repeat and full-inventory paths do not
+ * change her introduction or the ship's ownership/berth state. */
+#if ASHFALL_NAVAL_EASTERN
+#define ACTOR_VEYLAN_BURGUNDY 12
+#else
+#define ACTOR_VEYLAN_BURGUNDY 11
+#endif
+static void Northroad_TalkBurgundyAtVeylan(void) {
+    Event_Start();
+    if (GameFlag_Get(FLAG_MOONLIGHT_VISITOR_AID)) {
+        QuestVeylanRegister_Say(ACTOR_VEYLAN_BURGUNDY, MsgMoonlightVeylanVisitorAfter);
+    } else {
+        QuestVeylanRegister_Say(ACTOR_VEYLAN_BURGUNDY, MsgMoonlightVeylanVisitor);
+        if (PartyInventory_GiveItem(ITEM_VIAL, 0) != -1) {
+            GameFlag_Set(FLAG_MOONLIGHT_VISITOR_AID);
+            QuestVeylanRegister_Say(ACTOR_VEYLAN_BURGUNDY, MsgMoonlightVeylanVisitorAfter);
+        } else {
+            QuestVeylanRegister_Say(ACTOR_VEYLAN_BURGUNDY, MsgMoonlightVeylanVisitorFull);
+        }
+    }
+    Event_End();
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"

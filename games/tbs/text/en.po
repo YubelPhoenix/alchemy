@@ -70836,3 +70836,36 @@ msgstr "She stopped herself.\nWhat came over her?{end_wait}"
 msgctxt "MsgMoonlightAreaLabel"
 msgid "13091"
 msgstr "Nythera"
+
+msgctxt "MsgMoonlightBilibinVisitor"
+msgid "13092"
+msgstr "I thought the daylight\nwould hurt more than this.\nI wanted to see you.{end_wait}"
+
+msgctxt "MsgMoonlightBilibinVisitorMind"
+msgid "13093"
+msgstr "He did not strike back.\nWhy?{end_wait}"
+
+msgctxt "MsgMoonlightVisitorReturn"
+msgid "13094"
+msgstr "You came back...\nI thought I had frightened\nyou away.{end_wait}"
+
+msgctxt "MsgMoonlightVisitorReturnMind"
+msgid "13095"
+msgstr "I know his footsteps now.\nEven in the mist.{end_wait}"
+
+msgctxt "MsgMoonlightVeylanVisitor"
+msgid "13096"
+msgstr "You look tired.\nHere, take this.\nIt will help.{end_wait}"
+
+msgctxt "MsgMoonlightVeylanVisitorAfter"
+msgid "13097"
+msgstr "You need not thank me.\nI only wanted to know\nyou were safe.{end_wait}"
+
+msgctxt "MsgMoonlightVeylanVisitorFull"
+msgid "13098"
+msgstr "Oh... There is no room.\nI can wait.{end_wait}"
+
+msgctxt "MsgMoonlightVeylanVisitorMind"
+msgid "13099"
+msgstr "His hands are warm.\nI wonder what that is like.{end_wait}"
+

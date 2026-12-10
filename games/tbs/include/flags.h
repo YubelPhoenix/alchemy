@@ -3452,3 +3452,4 @@
 
 /* Moonlit village: first encounter, independent of the ruins quest. */
 #define FLAG_MOONLIGHT_ATTACK_SEEN 0xcfa
+#define FLAG_MOONLIGHT_VISITOR_AID 0xcfb

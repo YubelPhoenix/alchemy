@@ -4,7 +4,7 @@ import argparse,json,random
 from pathlib import Path
 from types import SimpleNamespace
 from collections import deque
-from PIL import Image
+from PIL import Image, ImageFilter
 from tla_moonlight import load,night_palette,metatile,first_frames,Composite, PIN
 import mapfab
 import viewer
@@ -78,13 +78,12 @@ def interior_palette(out):
 
 
 def add_local_mist(comp, cells, out):
-    """Native animated fog banks adapted from TLA map 220.
+    """Use native BG1 alpha blending, not opaque ordered dithering.
 
-    All three backgrounds already carry village art. Use the empty foreground
-    cells for continuous, repeating cloud banks in two density variants. The
-    repeating pattern is aligned in world coordinates, not restarted at each
-    patch. Dithering approximates translucency without changing GBA blend
-    registers, collision, actor palettes or the moon reflection.
+    Move the solid village foreground to BG2, and swap the reflection
+    and water planes within the pond so the original draw order survives.
+    The remaining pond foreground shares the alpha plane; its appearance
+    requires native review. No ground shape or trigger is changed.
     """
     donor = load(220)
     li = 2
@@ -99,29 +98,24 @@ def add_local_mist(comp, cells, out):
                         p = pix[j*8+i]
                         r,g,b = donor['palette'][(e>>12)*16+p]
                         texture.putpixel((x*16+k%2*8+i,y*16+k//2*8+j),(2*r+4*g+b)//7 if p else 0)
-    # Periodic 32px texture, horizontal drift loops without a reversal.
-    sample = texture.resize((32,32), Image.Resampling.BOX)
+    # Smooth the actual donor luminance rather than generating a dot mask.
+    sample = texture.resize((64,64), Image.Resampling.BOX).filter(ImageFilter.GaussianBlur(2.5))
     bank = next((i for i,row in reversed(list(enumerate(comp.rows))) if sum(c is None for c in row[1:])>=3),None)
     if bank is None: raise ValueError('Nythera fog needs three free palette entries')
     slots = [i for i,c in enumerate(comp.rows[bank]) if i and c is None][:3]
-    for i,c in zip(slots,[(64,72,96),(80,88,112),(104,112,136)]):comp.rows[bank][i]=c
-    bayer=((0,8,2,10),(12,4,14,6),(3,11,1,9),(15,7,13,5))
+    for i,c in zip(slots,[(56,64,80),(88,96,112),(120,128,144)]):comp.rows[bank][i]=c
+    lo,hi=sample.getextrema()
     frames=[]
-    for f in range(8):
-        frame=[]
-        for strength in (.26,.60):
-            pixels=[]
-            for y in range(32):
-                for x in range(32):
-                    cloud=sample.getpixel(((x+4*f)%32,y))/255
-                    density=strength*(.22+.78*cloud)
-                    threshold=(bayer[y%4][x%4]+.5)/16
-                    pixels.append(slots[min(2,int(cloud*3))] if density>threshold else 0)
-            frame.extend(tuple(pixels[(ty*8+j)*32+tx*8+i] for j in range(8) for i in range(8)) for ty in range(4) for tx in range(4))
-        frames.append(frame)
+    for shift in (0,4,8,4):
+        pixels=[]
+        for y in range(64):
+            for x in range(64):
+                cloud=(sample.getpixel(((x+shift)%64,y))-lo)/max(1,hi-lo)
+                pixels.append(slots[min(2,int(cloud*3))])
+        frames.append([tuple(pixels[(ty*8+j)*64+tx*8+i] for j in range(8) for i in range(8)) for ty in range(8) for tx in range(8)])
     script=(out/'tileset_anims.tsv').read_text(); channels=[int(l.split('\t')[1],0) for l in script.splitlines() if l.startswith('channel\t')]
     chan=max(channels,default=-1)+1; dest=len(comp.tiles); start=len(comp.d_tiles)
-    count=32
+    count=64
     if chan>=16 or dest+count>1024 or start+count*len(frames)>512:raise ValueError('Nythera fog exceeds native animation capacity')
     comp.tiles.extend(frames[0]); comp.d_tiles.extend(t for frame in frames for t in frame)
     comp.sources.add("tla/map_220")
@@ -129,19 +123,25 @@ def add_local_mist(comp, cells, out):
     lines=[f'channel\t0x{chan:x}']+[f'frame\t0x{1536+start+count*f:x}\t{count}\t0x{dest:x}\t12' for f in range(len(frames))]+['jump\t0','end']
     (out/'tileset_anims.tsv').write_text(script.removesuffix('end\n')+'\n'.join(lines)+'\n')
     sites=[]; dense=[]
+    px,py,pw,ph=POND
     for y in range(H):
         for x in range(W):
-            if any(cells[2][y][x]):continue
-            # Dense banks hug the cliffs, outskirts and the pond. Streets
-            # retain the lighter cloud texture so the path is legible.
-            heavy=x<5 or x>=31 or y<4 or y>=29 or (12<=x<=23 and 17<=y<=26) or (13<=y<=16 and 3<=x<=32)
-            a=dest+(16 if heavy else 0)+(y%2)*8+(x%2)*2
-            cells[2][y][x]=tuple((bank<<12)|i for i in (a,a+1,a+4,a+5))
+            if px<=x<px+pw and py<=y<py+ph:
+                # Reflection below the water, with the original upper art
+                # preserved on BG1. Do not overwrite any pond animation.
+                cells[0][y][x],cells[1][y][x]=cells[1][y][x],cells[0][y][x]
+                continue
+            assert not any(cells[1][y][x]), (x,y)
+            cells[1][y][x]=cells[2][y][x]
+            # Contiguous alpha-blended cloud field, aligned to the world.
+            a=dest+(y%4)*16+(x%4)*2
+            cells[2][y][x]=tuple((bank<<12)|i for i in (a,a+1,a+8,a+9))
             sites.append((x,y))
-            if heavy:dense.append((x,y))
+            if x<5 or x>=31 or y<4 or y>=29:dense.append((x,y))
     return dict(donor='tla/map_220',sites=sites,dense_sites=dense,frames=len(frames),channel=chan,
                 destination_tiles=list(range(dest,dest+count)),ram_tiles=list(range(start,start+count*len(frames))),
-                mode='continuous world-aligned foreground fog banks, two densities; no global scrolling BG')
+                mode='native BG1 alpha blend, contiguous cloud texture; no dithering')
+
 
 
 def build(out):
@@ -449,14 +449,14 @@ def build(out):
     assert all(any((x+dx,y+dy) in seen for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))) for x,y in NPCS)
     comp.finalize(); out.mkdir(parents=True,exist_ok=True);comp.write(out)
     mist=add_local_mist(comp,cells,out)
-    data=dict(mist=mist,size=[W,H],buildings={name:[*dest,src[2],src[3]] for name,src,dest in BUILDINGS},meeting_massif=sorted(massif),spring_ridge=[14,7,8,3],spring_mouth=[[ux+2,uy-1],[ux+3,uy-1]],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020','tla/map_220'],waterfall=list(WATERFALL),spring=list(SPRING),layers=['BG3','BG2','BG1'],priority=[2,3,1],
+    data=dict(mist=mist,size=[W,H],buildings={name:[*dest,src[2],src[3]] for name,src,dest in BUILDINGS},meeting_massif=sorted(massif),spring_ridge=[14,7,8,3],spring_mouth=[[ux+2,uy-1],[ux+3,uy-1]],source_commit=PIN,source_maps=['tla/map_054','tla/map_055','tbs/map_031','tbs/map_093','tbs/map_020','tla/map_220'],waterfall=list(WATERFALL),spring=list(SPRING),layers=['BG3','BG2','BG1'],priority=[3,2,1],
         metatile_words=[[[[comp.final_word(e) for e in cell] for cell in row] for row in layer] for layer in cells],
         blocked=sorted(blocked),height=HEIGHT,terrace_edge=EDGE,stairs=STAIRS,ground_shapes=[[list(shapes[x,y]) for x in range(W)] for y in range(H)],entry=ENTRY,door_approaches=DOORS,npc_stands=NPCS,reachable_cells=len(seen),report=comp.report(),registered=True)
     data["report"]["animated_tiles"] += len(mist["destination_tiles"])
     write_native_tables(data,out)
     (out/'village.json').write_text(json.dumps(data,separators=(',',':'))+'\n')
     pal=[c for row in comp._filled() for c in row]; im=Image.new('RGBA',(W*16,H*16),(0,0,0,255))
-    for li in (1,0,2):
+    for li in (0,1,2):
         overlay=Image.new('RGBA',im.size)
         for y,row in enumerate(data['metatile_words'][li]):
             for x,cell in enumerate(row):
@@ -467,6 +467,7 @@ def build(out):
                         for i in range(8):
                             c=t[(7-j if e&2048 else j)*8+(7-i if e&1024 else i)];pixels.append((*pal[(e>>12)*16+c],255) if c else (0,0,0,0))
                     tile=Image.new('RGBA',(8,8));tile.putdata(pixels);overlay.paste(tile,(x*16+k%2*8,y*16+k//2*8))
+        if li==2: overlay.putalpha(overlay.getchannel("A").point(lambda a:a*4//16))
         im.alpha_composite(overlay)
     # Preview the actual imported cloak, not a drawn stand-in. These are
     # registered actor positions; preview is artwork, not emulator evidence.
@@ -497,9 +498,9 @@ def write_native_tables(data,out):
     (out/'map.txt').write_text(mapfab.grid_text(model,(0,255,0)))
     (out/'metatiles.tsv').write_text(mapfab.table_text('top_left:u16\ttop_right:u16\tbottom_left:u16\tbottom_right:u16',table,True))
     (out/'shapes.tsv').write_text(mapfab.table_text('shape:u8\theight0:u8\theight1:u8\theight2:u8',shape_table,False))
-    (out/'blend.tsv').write_text('end\n')
+    (out/'blend.tsv').write_text('control\t0x3f42\nlevel\t0xc04\t65535\njump\t0\nend\n')
     spec=dict(id='moonlightvillage',label='MoonlightVillage',size=[W,H],composite=True)
-    primary=SimpleNamespace(dir='Garoh art composite',d={'header':[0,0,2*W,2*H,2,3,1,1,1,1,0,0],
+    primary=SimpleNamespace(dir='Garoh art composite',d={'header':[0,0,2*W,2*H,3,2,1,1,1,1,0,0],
         'layers':[[0,0,16,16,0,0,255,255]]*3})
     (out/'map.s').write_text(mapfab.map_asm(spec,primary,{'ANIMATION':'tileset_anims.tsv','BLEND':'blend.tsv'}))
 

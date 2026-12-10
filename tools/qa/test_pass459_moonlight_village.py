@@ -56,12 +56,22 @@ class Village(unittest.TestCase):
         self.assertIn('msgctxt "MsgMoonlightAreaLabel"\nmsgid "13091"\nmsgstr "Nythera"',text)
         self.assertNotIn('Jezera',text)
 
-    def test_bg2_exclusivity(self):
+    def test_fog_layer_is_hardware_alpha(self):
         px,py,pw,ph=v.POND
-        for y,row in enumerate(self.d['metatile_words'][1]):
+        fog=set(self.d['mist']['destination_tiles'])
+        # BG1 is exclusively cloud artwork outside the pond; the underlying
+        # village foreground and the original pond tiles stay independent.
+        for y,row in enumerate(self.d['metatile_words'][2]):
             for x,words in enumerate(row):
-                if not(px<=x<px+pw and py<=y<py+ph):self.assertFalse(any(words))
-        self.assertTrue(any(any(w) for row in self.d['metatile_words'][1] for w in row))
+                if not(px<=x<px+pw and py<=y<py+ph):
+                    self.assertTrue(all(w&1023 in fog for w in words))
+                else:
+                    self.assertFalse(any(w&1023 in fog for w in words))
+        state=viewer.blend_inventory((self.out/'blend.tsv').read_text())
+        self.assertEqual(state['effect'],'alpha')
+        self.assertEqual(state['firstTargets'],['BG1'])
+        self.assertEqual(state['alpha'],0xc04)
+        self.assertEqual(self.d['priority'],[3,2,1])
     def test_waterfall_import_and_collision(self):
         self.assertIn('tbs/map_020',self.d['source_maps'])
         self.assertEqual(self.d['waterfall'],list(v.WATERFALL))
@@ -82,7 +92,7 @@ class Village(unittest.TestCase):
         moving={dst for dst,src in frames.items() if len(src)>1}
         for rect in (v.SPRING,(v.WATERFALL[4],v.WATERFALL[5],v.WATERFALL[2],v.WATERFALL[3])):
             x,y,w,h=rect
-            words={word&1023 for li in (0,2) for row in self.d['metatile_words'][li][y:y+h] for cell in row[x:x+w] for word in cell}
+            words={word&1023 for li in (0,1,2) for row in self.d['metatile_words'][li][y:y+h] for cell in row[x:x+w] for word in cell}
             self.assertTrue(words & moving,rect)
         self.assertEqual(uy+uh,v.WATERFALL[-1])
     def test_village_fog_animation_and_capacity(self):
@@ -105,7 +115,7 @@ class Village(unittest.TestCase):
         # Use the actual encoded-source grid, not the design BFS.
         _,cells,_=viewer.grid((self.out/'map.txt').read_text())
         m=core.Map.__new__(core.Map);m.cells=cells;m.d=dict(cells=cells,shapes=viewer.table((self.out/'shapes.tsv').read_text(),['u8']*4),
-            header=[0,0,2*v.W,2*v.H,2,3,1,1,1,1,0,0],layers=[[0,0,16,16,0,0,255,255],[2*v.W,0,16,16,0,0,255,255],[0,2*v.H,16,16,0,0,255,255]])
+            header=[0,0,2*v.W,2*v.H,3,2,1,1,1,1,0,0],layers=[[0,0,16,16,0,0,255,255],[2*v.W,0,16,16,0,0,255,255],[0,2*v.H,16,16,0,0,255,255]])
         m.terrain=terrain;m.lookup=mapfab.project().terrain_tables();m.gx0=m.gz0=0;m.gx1=v.W;m.gz1=v.H
         seen,_=sim.reach(m,[v.ENTRY],dynamic_blocked=v.NPCS)
         self.assertTrue(v.VIEWPOINTS <= seen)
@@ -142,7 +152,8 @@ class Village(unittest.TestCase):
         actors=tables.split('sNorthroadMoonlightVillageActors[] = {',1)[1].split('};',1)[0]
         # Spawn adds terrain height; nonzero template height would float.
         self.assertNotIn('PIXELS(48)',actors)
-        self.assertEqual(actors.count('PIXELS(0)'),9)
+        self.assertEqual(actors.count('PIXELS(0)'),10)
+        self.assertIn('IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN)',actors)
         inn=tables.split('sNorthroadMoonlightInnActors[] = {',1)[1].split('};',1)[0]
         self.assertIn('PIXELS(152), PIXELS(0), PIXELS(120)',inn)
         self.assertIn('EVENT(Northroad_TalkMoonlightInn)',tables)
