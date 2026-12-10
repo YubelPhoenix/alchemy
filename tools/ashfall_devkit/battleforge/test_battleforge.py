@@ -59,3 +59,45 @@ def test_estimate_is_monotonic(data):
     strong = bf.estimate(None, party, data, enemy=dict(hp=1500, atk=200, level=20, agi=80, turns=2, **{'def': 40}))
     assert strong['rounds_to_fell'] > weak['rounds_to_fell']
     assert strong['enemy_round_share_of_party_hp'] > weak['enemy_round_share_of_party_hp']
+
+
+# --------------------------------------------------------------------------- enemy alignment (align)
+
+import alignment  # noqa: E402
+
+
+@pytest.fixture(scope='module')
+def align(data):
+    return alignment.audit(data['defines'], bf.enemy_names(data['defines']), data['formations'])
+
+
+def test_align_reads_every_enemy_sprite(align):
+    assert len(align['enemies']) > 150
+    assert all(r['rest_foot_margin'] is not None for r in align['enemies'].values())
+
+
+def test_align_projection_matches_sprite_draw():
+    # Witch (404): adjust_y 4, idle feet 5 rows above the frame bottom, scale 0xc0, drawn at 1.3:
+    # (4 - 5) * 0.75 * 1.3 = -0.975 px, i.e. a hair above the spot.
+    r = alignment.measure(404, alignment.metadata(), alignment.frame_sources()[404])
+    assert r['rest'] == -1.0 and r['adjust_y'] == 4 and r['rest_foot_margin'] == 5
+
+
+def test_align_base_game_is_clean_and_aja_is_excluded(align):
+    assert align['problems'] == []
+    assert all(r['aja_table'] for r in align['enemies'].values() if r['draw'] == alignment.KIND_AJA)
+
+
+def test_align_ossuary_guardian_formation(align):
+    f = next(r for r in align['formations'] if r['formation'] == 405)
+    assert f['depths'] == [-80]                                  # one depth plane for all three
+    assert f['grounded_spread'] <= alignment.GROUND_TOLERANCE
+
+
+def test_align_flags_a_bad_anchor(monkeypatch, data):
+    meta = alignment.metadata()
+    meta[507] = dict(meta[507], adjust_y=12)                     # feet pushed ~8 px below the spot
+    monkeypatch.setattr(alignment, 'metadata', lambda: meta)
+    res = alignment.audit(data['defines'], bf.enemy_names(data['defines']), data['formations'])
+    assert any('sprite 507' in p for p in res['problems'])
+    assert any(p.startswith('formation 405:') for p in res['problems'])

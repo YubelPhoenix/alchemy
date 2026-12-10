@@ -9,6 +9,9 @@
     python3 battleforge.py formation ID MEMBERS...   a formation entry as C (MEMBER = row[:min[:max]])
     python3 battleforge.py estimate ROW --party FIXTURE.json
                                                      a rough fight estimate against a party fixture
+    python3 battleforge.py align [--formation ID] [--preview OUT.png] [--strict]
+                                                     enemy ground alignment: feet against the battle spot per
+                                                     class, pose landings, back frames, formation spread
 
 Battleforge never edits games/: every output is a C snippet or JSON for a person to review and place. Balance
 numbers here are a first estimate from the native curve and Golden Sun's damage formula; a fight is accepted only
@@ -314,6 +317,8 @@ def main(argv=None):
     a = sub.add_parser('formation'); a.add_argument('id', type=int); a.add_argument('members', nargs='+')
     a.add_argument('--comment', default='Battleforge proposal'); a.add_argument('--layout', type=int)
     a = sub.add_parser('estimate'); a.add_argument('row', type=int); a.add_argument('--party', required=True)
+    a = sub.add_parser('align'); a.add_argument('--formation', type=int); a.add_argument('--preview')
+    a.add_argument('--strict', action='store_true', help='exit 1 when any problem is found')
     args = p.parse_args(argv)
     data = load()
     names = enemy_names(data['defines'])
@@ -337,6 +342,24 @@ def main(argv=None):
         print(formation_c(args.id, ms, args.comment, args.layout))
     elif args.cmd == 'estimate':
         print(json.dumps(estimate(args.row, json.loads(Path(args.party).read_text()), data), indent=1))
+    elif args.cmd == 'align':
+        import alignment
+        res = alignment.audit(data['defines'], names, data['formations'])
+        if args.formation is not None:
+            f = next((r for r in res['formations'] if r['formation'] == args.formation), None)
+            first = data['defines'].get('ENEMY_ID_FIRST', 8)
+            ids = [c for c, *_ in f['members']] if f else []
+            print(json.dumps(dict(formation=f, enemies=[res['enemies'][c] for c in ids],
+                                  native_rest_median=res['native_rest_median'], native_rest_range=res['native_rest_range'],
+                                  problems=[p for p in res['problems'] if f'formation {args.formation}:' in p
+                                            or any(f'class {c} ' in p for c in ids)]), indent=1, default=str))
+            if args.preview and ids:
+                alignment.preview(ids, data['defines'], args.preview)
+        else:
+            print(json.dumps(dict(native_rest_median=res['native_rest_median'], native_rest_range=res['native_rest_range'], problems=res['problems'],
+                                  enemies=len(res['enemies']), formations_checked=len(res['formations'])), indent=1))
+        if args.strict and res['problems']:
+            return 1
 
 
 if __name__ == '__main__':
