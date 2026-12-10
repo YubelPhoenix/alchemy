@@ -67,7 +67,7 @@ static void Lalivero_TalkAboutIdejimaShip(void);
 /// entrance from 0 to 99, reaches them.
 enum { ENTRANCE_FROM_AERIE = 90, ENTRANCE_FROM_AERIE_QUIETLY = 91,
        ENTRANCE_FROM_KEGARE = 92 };
-enum { KEGARE_X = 392, KEGARE_Z = 312, KEGARE_RETURN_Z = 296 };
+enum { KEGARE_X = 392, KEGARE_Z = 312, KEGARE_RETURN_Z = 328 };
 
 /// The placed actors, numbered in the order of
 /// gLaliveroActorTemplates. gLaliveroActorTemplatesAfterLighthouse,
@@ -1618,10 +1618,13 @@ static void Lalivero_OldManAfterVenus(void) {
   Event_End();
 }
 
+static s32 Lalivero_FrameKegare(s32 actor, s32 staged);
+static s32 Lalivero_KegareSpeaker(s32 speaker, s32 framed);
+
 /// Kegare's farewell after a successful battle.
 static void Lalivero_KegareAftermath(void) {
   s32 actor = Lalivero_KegareActor();
-  s32 beat, staged;
+  s32 beat, staged, framed;
   Event_Start();
   Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
   Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
@@ -1631,30 +1634,31 @@ static void Lalivero_KegareAftermath(void) {
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
   staged = Lalivero_StageKegareMia(actor);
+  framed = Lalivero_FrameKegare(actor, staged);
   Event_SetMessageId(MsgDarkKegareBeaten);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareMiaAfter);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareSelf);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareMiaChance);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   // Only recall the man Kegare helped if the party witnessed the exchange.
   // Her decision to stay with him was her own, not an act of impersonation.
   if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
     Event_SetMessageId(MsgWeyardKegareFarewellMia);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     Event_SetMessageId(MsgWeyardKegareFarewellAnswer);
-    Event_ShowMessageThenWait(actor, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     Event_SetMessageId(MsgWeyardKegareNameRequest);
-    Event_ShowMessageThenWait(actor, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   }
   Event_SetMessageId(MsgDarkKegareSmile);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareMiaName);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareEnvy);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   Event_WaitFrames(24);
   Event_PlaySong(SE_WARP);
   // A restrained flicker using existing actor color modes, not a global fade.
@@ -1668,23 +1672,24 @@ static void Lalivero_KegareAftermath(void) {
   Actor_SetPosition(actor, PIXELS(-64), PIXELS(-64));
   Event_WaitFrames(16);
   Event_SetMessageId(MsgDarkKegareMiaReflects);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
     Event_SetMessageId(MsgWeyardKegareAfterIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
     Event_SetMessageId(MsgWeyardKegareAfterMia);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     Event_SetMessageId(MsgWeyardKegareAfterIsaacReply);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
     Event_SetMessageId(MsgWeyardKegareAfterMiaReply);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   }
   else if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
     Event_SetMessageId(MsgWeyardKegareRestoredAfterIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
     Event_SetMessageId(MsgWeyardKegareRestoredAfterMia);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   }
+  if (framed) FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   Lalivero_UnstageKegareMia(staged);
   Event_End();
 }

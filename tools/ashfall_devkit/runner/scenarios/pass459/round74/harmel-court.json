@@ -1,0 +1,101 @@
+{
+  "name": "round74-harmel-court-northern-route",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_EditorExportTrial",
+    "entrance": 0,
+    "xz": [
+      312,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df",
+      "0x160"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "court-start"
+    },
+    {
+      "walk_to": [
+        312,
+        88
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "shot": "memorial-court"
+    },
+    {
+      "walk_to": [
+        296,
+        56
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "shot": "memorial-north"
+    },
+    {
+      "walk_to": [
+        312,
+        136
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 5,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb29",
+          "0x8df"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_EditorExportTrial",
+        "near": [
+          312,
+          136,
+          6
+        ]
+      }
+    },
+    {
+      "shot": "memorial-return"
+    }
+  ]
+}

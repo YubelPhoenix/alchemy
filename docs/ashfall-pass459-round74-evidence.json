@@ -1,0 +1,169 @@
+{
+  "round": 74,
+  "base": "ebaf74c1bd",
+  "reports": {
+    "chapel/report.json": {
+      "scenario": "harmel-chapel-roundtrip",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "39c6a27b2a9e058c3a6e44845eabc5e650027b2f092a1707e660c9c4ab79001b",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "circlet/report.json": {
+      "scenario": "round74-astral-circlet-ivan-equip",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "2f4aab54dbfbaf52f599c25c26a868a5932160e9d2bf00688a0ee94aca25f01b",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "circlet-unequip/report.json": {
+      "scenario": "round74-astral-circlet-ivan-unequip",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "1825a34082bb2409d6a28cc27957c70950fec52fcb517d95afa95fda469ceb78",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "harmel/report.json": {
+      "scenario": "round74-harmel-memorial-tour",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "f6a3d13a788f5eabdce8f28db7706287affc3b99169bef46ab0e62e679be905b",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "harmel-court/report.json": {
+      "scenario": "round74-harmel-court-northern-route",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "5aae6d9db03c66d8d7721f5377f8f56619b2c279c64ad50ed2ec1ea5ce99fa9d",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "kegare/report.json": {
+      "scenario": "round74-kegare-victory-farewell",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "9ab462264e0ebcbf352053deeda1e3f1b1100118bfb8c409555559c05a7f6204",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "kegare-north/report.json": {
+      "scenario": "round74-kegare-north-approach-victory",
+      "ok": false,
+      "error": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x2032fbc', 'flags': 0, 'duration': 0}; flag 0xa0f != 1",
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "243a22db5af3a9db0dd83d3ebf9785d18e7264ca4bf3262501b6872a4720ca91",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "kegare-north-isolated/report.json": {
+      "scenario": "round74-kegare-north-without-burgundy-visitor",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "77c6eca4d6371302c3d310564afd84f094b4254127fcdbcb0c3306de50d738b0",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "vest/report.json": {
+      "scenario": "round74-warded-vest-native-equip",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "0f824ed4ac1a9a0bd8fa1a8482b12a43fea19f14aafb0cc00a7b92b13afe44b7",
+      "classification": "diagnostic (not natural acceptance)"
+    },
+    "vest-unequip/report.json": {
+      "scenario": "gaol-archive-vest-unequip",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "9d0aba11dff69274f0301d5711aa12b2b4e6811a0e614e27efaf51d9fee0e7f8",
+      "elf_sha256": "5e8c3b67dbb0bb2f047763182bc8c6b5d52215e0da213e1dafcd66c7e4bc12cb",
+      "report_sha256": "11317f25c0de7251fc275d4d3cc8ae4ecb43512a50c68df887236737720514e5",
+      "classification": "diagnostic (not natural acceptance)"
+    }
+  },
+  "host_tests": 15,
+  "inherited_expected_failure": 1,
+  "story_contracts": 8412,
+  "layout_violations": 0,
+  "gear_readback": {
+    "warded_vest": {
+      "equipped": {
+        "sha256": "26dd5ee2e9ce4e97fe50390d404af6c16e251c428fa455e13ee675e88b5a68d0",
+        "unit": 0,
+        "level": 35,
+        "class_id": 3,
+        "equipped": true,
+        "pp_max": 111,
+        "defense": 104,
+        "attack": 219,
+        "jupiter_power": 77,
+        "jupiter_resistance": 97
+      },
+      "removed": {
+        "sha256": "ad03aff2b658a9b550af1810625a8663c992c9c6c4f8ba507d84587926a03bcb",
+        "unit": 0,
+        "level": 35,
+        "class_id": 3,
+        "equipped": false,
+        "pp_max": 104,
+        "defense": 98,
+        "attack": 219,
+        "jupiter_power": 77,
+        "jupiter_resistance": 87
+      },
+      "delta": {
+        "pp_max": 7,
+        "defense": 6,
+        "attack": 0,
+        "jupiter_power": 0,
+        "jupiter_resistance": 10
+      }
+    },
+    "astral_circlet": {
+      "equipped": {
+        "sha256": "57139e5cbfaffed04ca70efd5bcce2644cb9413dd20d3849e7e4b4126373b84f",
+        "unit": 2,
+        "level": 35,
+        "class_id": 22,
+        "equipped": true,
+        "pp_max": 289,
+        "defense": 72,
+        "attack": 125,
+        "jupiter_power": 144,
+        "jupiter_resistance": 139
+      },
+      "removed": {
+        "sha256": "0f2a6e638e9a2e35d5fe7655961522afdcf8b4e32cce99b4f781d7905ad8b3e7",
+        "unit": 2,
+        "level": 35,
+        "class_id": 22,
+        "equipped": false,
+        "pp_max": 270,
+        "defense": 46,
+        "attack": 125,
+        "jupiter_power": 129,
+        "jupiter_resistance": 139
+      },
+      "delta": {
+        "pp_max": 19,
+        "defense": 26,
+        "attack": 0,
+        "jupiter_power": 15,
+        "jupiter_resistance": 0
+      }
+    }
+  },
+  "limitations": "All starts diagnostic or unmodified diagnostic saves, not natural. Northern interaction with burgundy visitor present reached Jezera instead of Kegare. Isolated northern retry passed; combined-scene issue remains. Initial host extraction boundary failure corrected without weakening assertions. Warded Vest is an additional class-specific regression; stale initial derived stats discarded. No balance or other original arc development claimed."
+}

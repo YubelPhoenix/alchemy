@@ -4,7 +4,7 @@ from test_pass457_xian_aftercare import entries,validate
 import json,subprocess
 
 def test_existing_name_and_trust_require_speakers():
- code=section('lalivero.c','static void Lalivero_OldManAfterVenus(void) {','/// Kegare\'s farewell after a successful battle.')
+ code=section('lalivero.c','static void Lalivero_OldManAfterVenus(void) {','static s32 Lalivero_FrameKegare(s32 actor, s32 staged);')
  # section returns content beginning with the start marker.
  if not code.startswith('static void'): code='static void Lalivero_OldManAfterVenus(void) {'+code
  run_c('''#include <assert.h>
