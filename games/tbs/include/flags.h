@@ -3453,3 +3453,6 @@
 /* Moonlit village: first encounter, independent of the ruins quest. */
 #define FLAG_MOONLIGHT_ATTACK_SEEN 0xcfa
 #define FLAG_MOONLIGHT_VISITOR_AID 0xcfb
+
+/* Nythera: a displaced reflector opens the gallery gate persistently. */
+#define FLAG_NYTHERA_REFLECTOR_ALIGNED 0xcfc

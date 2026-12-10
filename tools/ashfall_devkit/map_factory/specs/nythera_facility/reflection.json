@@ -8,7 +8,7 @@
     32
   ],
   "seed": 45943,
-  "note": "Nythera Jenei facility architecture. Diagnostic-only until mechanisms and return access are complete. Native TBS hall donor; TLA trim and light state art pending.",
+  "note": "Nythera Jenei facility architecture. Diagnostic-only until mechanisms and return access are complete. Native TBS hall donor; TLA trim and light state art pending. Round 49 installed map has a hand-authored persistent gate at cells (16..19,12) and a native floor socket at (16,20). Do not regenerate over the installed map without reapplying these changes.",
   "sections": [
     {
       "name": "reflection",

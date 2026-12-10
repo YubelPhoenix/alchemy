@@ -150,6 +150,23 @@ static void Northroad_TalkBurgundyAtVeylan(void) {
     }
     Event_End();
 }
+/* The gallery reflector must actually reach the inlaid socket. Move from
+ * the wrong side returns the stone to its cradle; merely casting is not
+ * enough. Opening copies the original floor cells, including collision. */
+static void Northroad_OpenReflectionGate(void) {
+    MapGrid_CopyCells(16, 11, 4, 1, 16, 12);
+}
+static void Northroad_MoveReflectionStone(void) {
+    struct Actor *stone = Actor_Get(ACTOR_FIRST_PLACED);
+    if (!stone || GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) return;
+    if (stone->x.fixed == PIXELS(264) && stone->z.fixed == PIXELS(328)) {
+        GameFlag_Set(FLAG_NYTHERA_REFLECTOR_ALIGNED);
+        Event_PlaySong(SE_STONE_GRIND);
+        Northroad_OpenReflectionGate();
+    } else {
+        Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(248), PIXELS(328));
+    }
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"
@@ -237,7 +254,13 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
-    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) {
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        if (GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {
+            Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(264), PIXELS(328));
+            Northroad_OpenReflectionGate();
+        }
+    }
     if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     return 0;

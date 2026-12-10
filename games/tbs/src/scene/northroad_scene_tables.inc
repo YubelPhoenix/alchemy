@@ -470,11 +470,14 @@ SCENE_EXIT(2, NorthroadNytheraSpillway, 1),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadNytheraReflectionActors[] = {
+    { SPRITE_STONE_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+      PIXELS(248), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadNytheraReflectionTriggers[] = {
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGER_EXIT, 2, IF_FLAG_SET(FLAG_NYTHERA_REFLECTOR_ALIGNED), 2 },
+    { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_FIRST_PLACED, FLAG_NYTHERA_REFLECTOR_ALIGNED, EVENT(Northroad_MoveReflectionStone) },
     { TRIGGERS_END },
 };
 
