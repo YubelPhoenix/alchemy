@@ -9,7 +9,7 @@
     python3 battleforge.py formation ID MEMBERS...   a formation entry as C (MEMBER = row[:min[:max]])
     python3 battleforge.py estimate ROW --party FIXTURE.json
                                                      a rough fight estimate against a party fixture
-    python3 battleforge.py align [--formation ID] [--preview OUT.png] [--strict]
+    python3 battleforge.py align [--formation ID] [--preview OUT.png [--order IDS]] [--strict]
                                                      enemy ground alignment: feet against the battle spot per
                                                      class, pose landings, back frames, formation spread
 
@@ -318,6 +318,7 @@ def main(argv=None):
     a.add_argument('--comment', default='Battleforge proposal'); a.add_argument('--layout', type=int)
     a = sub.add_parser('estimate'); a.add_argument('row', type=int); a.add_argument('--party', required=True)
     a = sub.add_parser('align'); a.add_argument('--formation', type=int); a.add_argument('--preview')
+    a.add_argument('--order', help='class ids left to right for --preview, as the battle draws them (e.g. 189,190,25)')
     a.add_argument('--strict', action='store_true', help='exit 1 when any problem is found')
     args = p.parse_args(argv)
     data = load()
@@ -354,7 +355,12 @@ def main(argv=None):
                                   problems=[p for p in res['problems'] if f'formation {args.formation}:' in p
                                             or any(f'class {c} ' in p for c in ids)]), indent=1, default=str))
             if args.preview and ids:
-                alignment.preview(ids, data['defines'], args.preview)
+                order = [int(c) for c in args.order.split(',')] if args.order else ids
+                alignment.preview(order, data['defines'], args.preview)
+            if args.strict and (f is None or any(f'formation {args.formation}:' in p or any(f'class {c} ' in p for c in ids)
+                                                 for p in res['problems'])):
+                return 1
+            return 0
         else:
             print(json.dumps(dict(native_rest_median=res['native_rest_median'], native_rest_range=res['native_rest_range'], problems=res['problems'],
                                   enemies=len(res['enemies']), formations_checked=len(res['formations'])), indent=1))

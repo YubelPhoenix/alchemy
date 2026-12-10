@@ -9,6 +9,9 @@ TBS = ROOT / 'games/tbs/src/graphics'
 TLA = ROOT / 'games/tla/src/graphics'
 ASSETS = ((131, 498, None), (548, 505, 'treant'), (540, 506, 'man_eater'),
           (552, 507, 'mummy'), (539, 508, 'skull_mage'))
+# Ground anchors re-measured for the TBS battle (docs/ashfall-enemy-battle-alignment.md): metadata column -> value.
+# The Skull Mage's art has no empty row under its feet, so TLA's adjust_y 4 stood it 4 rows below its spot.
+GROUND_ANCHORS = {508: {5: '2'}}
 
 
 def rows(path):
@@ -45,7 +48,10 @@ class TlaSpriteImport(unittest.TestCase):
             dest = rows(TBS / 'sprite' / f'{edition}.tsv')
             for i, j, monster in ASSETS:
                 a, b = source[f'SPR_{i:03}'], dest[f'SPR_{j:03}']
-                self.assertEqual(a[:8], b[:8])
+                expected = list(a[:8])
+                for column, value in GROUND_ANCHORS.get(j, {}).items():
+                    expected[column] = value
+                self.assertEqual(expected, b[:8])
                 self.assertEqual(b[8], '0' if monster else a[8])
                 self.assertEqual(b[9], '-' if monster else f'SPR_{j:03}')
                 self.assertEqual(b[10], f'SPR_{j:03}')

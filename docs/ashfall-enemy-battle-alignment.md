@@ -1,6 +1,36 @@
 # Enemy battle alignment — Ossuary formation 405 (Claude, Dec 10)
 
-Status: **static investigation on Round 55 source; root cause in the native build not yet confirmed.** Round 86
+## Update — Round 86 native evidence and correction
+
+Native capture (Round 86 `021ad1daaf`, ROM SHA256 `095f3667…b979`, ELF `6d517f4d…7f9e`, headless libmgba 0.10.5,
+diagnostic start) shows the runtime draw order **Mummy (507), Skull Mage (508), Lich (404)** — not the formation's
+row order. The middle enemy is the **Ossuary Ghost Mage (Skull Mage)**, and its feet sit about 5 native px below
+the line through its neighbours' feet, in the opening view and in the rotated command view alike.
+
+**Root cause.** TLA's Skull Mage art has no empty row under its feet (idle foot margin 0), but it was imported with
+TLA's generic monster anchor `adjust_y 4`, which assumes four. `Render_PlaceProjectedSprite` therefore draws its
+feet 4 sprite rows (3.9 px at 0.75 × 1.3, before perspective) below its battle spot. Its neighbours stand at
++1.7 px (Mummy: anchor 2 on a 0-margin frame, at the smaller 0xa6 scale) and −1.0 px (the Lich, native witch
+sprite, which hovers as every robed caster on sprite 404 does in the base game). Depth, spacing, scale and the
+battle code were not at fault.
+
+**Correction (metadata only).** `SPR_508 adjust_y 4 → 2` in sprites.tsv, spriteja.tsv and spriteit.tsv: the
+Skull Mage's ground anchor now matches the Mummy's (two rows under a zero-margin frame), putting its feet at
++1.9 px. Residual against its formation-mates: +3.5 → +1.6 px. Nothing else moves: Lich, Mummy, Treant,
+Man Eater, every base-game sprite, Aja and all enemy stats are unchanged. `test_pass459_tla_sprite_import.py`
+now records this one re-measured anchor (`GROUND_ANCHORS`) instead of requiring the donor value.
+
+**Validator.** `align` now also flags an imported sprite standing more than 2.5 px from the median of its grounded
+formation-mates (the Round 86 defect gives +3.5 and is caught by a test that restores the old anchor), `--order`
+draws `--preview` in the battle's runtime order, and `--strict` with `--formation` is scoped to that formation.
+
+**Still needed (native, Ayre/CI):** after-capture of formation 405 at the same diagnostic start; a mixed
+TBS/TLA formation (406/407 Hollow Roots, unchanged here); an enemy turn from the Mummy and Skull Mage to see
+attack/cast/damage returns natively (the Round 86 run never captured an enemy action). ROM/ELF hashes with each.
+
+---
+
+Original status (Dec 10, morning): **static investigation on Round 55 source; root cause in the native build not yet confirmed.** Round 86
 (`021ad1daaf`) was not available here, and there is no ARM toolchain or emulator in this environment, so no
 native screenshots are included. The image in `docs/evidence/pass459-ossuary-405-host-sketch.png` is a host
 sketch, not native evidence.
