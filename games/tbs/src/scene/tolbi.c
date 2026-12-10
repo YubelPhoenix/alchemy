@@ -702,6 +702,10 @@ static void Tolbi_TalkToSarah(void) {
   }
   SARAH_ISAAC_SAYS(MsgDarkSarahTolbiIsaac);
   SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgDarkSarahTolbiChallenge);
+  if (GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) ||
+      GameFlag_Get(FLAG_DARK_SARAH_FOUGHT)) {
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgSarahTolbiRematch);
+  }
   Event_SetMessageId(MsgWeyardSarahListSparChoice);
   FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {

@@ -676,7 +676,8 @@ static void Kalay_TalkToSarah(void) {
   if (!returning) {
     Event_SetMessageId(MsgDarkSarahIsaac);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
-    Event_SetMessageId(MsgDarkSarahChallenge);
+    Event_SetMessageId(GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT)
+                       ? MsgSarahKalayRematch : MsgDarkSarahChallenge);
     Kalay_SarahSays();
   }
   // The merchant's missing-person list is independent of Isaac's duel.
