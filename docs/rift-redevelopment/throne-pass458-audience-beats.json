@@ -6,7 +6,7 @@
   "beats": [
     {"camera": [352, 128]},
     {"wait": 24},
-    {"camera": "leader"},
+    {"camera": [352, 156]},
     {"wait": 8}
   ]
 }

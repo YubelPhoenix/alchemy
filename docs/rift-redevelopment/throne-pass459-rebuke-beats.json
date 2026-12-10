@@ -4,11 +4,11 @@
   "map": "Field_Map180",
   "actors": ["ACTOR_RIFT_HEART", "ACTOR_RIFT_MYSTERY", "ACTOR_PARTY_LEADER"],
   "beats": [
-    {"camera": [352, 128]},
+    {"camera": [352, 156]},
     {"walk": "ACTOR_RIFT_HEART", "to": [392,152], "speed": 1},
     {"face": "ACTOR_RIFT_HEART", "toward": "ACTOR_RIFT_MYSTERY"},
     {"wait": 12},
     {"walk": "ACTOR_RIFT_HEART", "to": [376,152], "speed": 1},
-    {"camera": "leader"}
+    {"camera": [352, 156]}
   ]
 }

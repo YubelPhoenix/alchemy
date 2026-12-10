@@ -223,7 +223,11 @@ static void UmbralRift_Say(s32 message, s32 actor) {
   if (heartSpeaking)
     GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_SetMessageId(message);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  if (UMBRAL_SCENE_IS(UmbralThrone) && !GameFlag_Get(FLAG_DARK_RIFT_BEATEN))
+    Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_BOTTOM_BAND |
+        (heartSpeaking ? SPEAKER_PORTRAIT_RIGHT : SPEAKER_PORTRAIT_LEFT), 0, 20);
+  else
+    Event_ShowMessageThenWait(actor, 0, 20);
   if (UMBRAL_SCENE_IS(UmbralThrone) &&
       GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0) {
     Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
@@ -698,6 +702,7 @@ static void UmbralRift_PairDark(void) {
 /// Post-battle dialogue comes before ??? and Heart leave. Isaac speaks first.
 static void UmbralRift_Aftermath(void) {
   Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(156), 0);
   MapGrid_CenterOnFollowedPoint();
   WaitFrames(1);
   Event_StartScreenTransition();
@@ -741,6 +746,7 @@ static void UmbralRift_Aftermath(void) {
   GameFlag_Set(FLAG_DARK_RIFT_PAIR_FOUNTAIN);
   GameFlag_Set(FLAG_DARK_RIFT_PAIR_MAZE);
   GameFlag_Set(FLAG_DARK_RIFT_PAIR_MEMORY);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   UmbralRift_Say(MsgDarkRiftPost025, ACTOR_GARET);
   UmbralRift_Say(MsgDarkRiftPost026, ACTOR_PARTY_LEADER);
   Event_End();
@@ -755,6 +761,17 @@ static void UmbralRift_TalkToMystery(void) {
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+  // The southern Heart approach leaves Isaac directly in front of her.
+  // The floor strip below her is unobstructed; move him onto the center
+  // aisle before the dialogue, without crossing Heart or the dais stairs.
+  if (Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel >= 352 &&
+      Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel < 400 &&
+      Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel >= 160 &&
+      Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel < 192) {
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 344,
+                        Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 344, 144);
+  }
   // Either actor can initiate the audience. Address the actual party position.
   Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 0);
@@ -762,7 +779,8 @@ static void UmbralRift_TalkToMystery(void) {
   FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(128), 1);
   FieldCamera_WaitForArrival();
   Event_WaitFrames(24);
-  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(156), 1);
+  FieldCamera_WaitForArrival();
   Event_WaitFrames(8);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
     UmbralRift_Say(MsgDarkRiftValeKnown, ACTOR_PARTY_LEADER);
@@ -847,7 +865,7 @@ static void UmbralRift_TalkToMystery(void) {
   if (Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel < 352 ||
       Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel < 112 ||
       Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel > 192) {
-    FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(128), 1);
+    FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(156), 1);
     FieldCamera_WaitForArrival();
     Actor_SetSpeed(ACTOR_RIFT_HEART, PIXELS(1), PIXELS(1) / 2);
     Actor_WalkToAndWait(ACTOR_RIFT_HEART, 392, 152);
@@ -855,7 +873,8 @@ static void UmbralRift_TalkToMystery(void) {
     Event_WaitFrames(12);
     Actor_SetSpeed(ACTOR_RIFT_HEART, PIXELS(1), PIXELS(1) / 2);
     Actor_WalkToAndWait(ACTOR_RIFT_HEART, 376, 152);
-    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+    FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(156), 1);
+    FieldCamera_WaitForArrival();
   }
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
@@ -926,7 +945,7 @@ static void UmbralRift_TalkToMystery(void) {
 static struct SceneEntrance sUmbralThroneEntrances[] = {
     {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 328, 0, 616, FACING_NORTH, 0, -1, -1,
      -1, -1, 0},
-    {UMBRAL_THRONE_FROM_RIFT_BATTLE, CONDITION_ALWAYS, 328, 0, 200,
+    {UMBRAL_THRONE_FROM_RIFT_BATTLE, CONDITION_ALWAYS, 328, 0, 144,
      FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };

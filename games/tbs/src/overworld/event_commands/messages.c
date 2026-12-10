@@ -119,7 +119,9 @@ struct Window *FieldMessage_ShowAtActor(s32 actorId, s32 unused) {
       Text_GetMessageSizeAltFar(message, &left, &top, (u32 *)&width,
                                 (u32 *)&height);
       left = x - width / 2;
-      if (flags & SPEAKER_WINDOW_ABOVE)
+      if ((flags & SPEAKER_WINDOW_BOTTOM_BAND) == SPEAKER_WINDOW_BOTTOM_BAND)
+        top = 20 - height;
+      else if (flags & SPEAKER_WINDOW_ABOVE)
         top = y - height - 1;
       else if (!(flags & SPEAKER_WINDOW_BELOW) && y <= 8)
         top = y - height - 1;
@@ -270,7 +272,7 @@ void Event_ShowMessageAndWait(s32 actorId, s32 flags) {
   // A party member the scene does not place has its portrait under its
   // character id, as FieldMessage_ShowAtActor opened it.
   sprite = Actor_ReadActiveValue(actorId);
-  if (actorId <= 7) {
+  if ((actorId & 0x0fff) <= 7) {
     member = actorId & 0x0fff;
 
     if (Scene_FindActorTemplate(member) == 0) {
