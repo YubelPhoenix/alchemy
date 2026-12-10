@@ -70986,3 +70986,15 @@ msgstr "I know you're not him.\nBut I can't look at you\nwithout seeing him!{end
 msgctxt "MsgRiftMysterySuhallaRebuke"
 msgid "13150"
 msgstr "His face means nothing.\nHis power is what I need.{end_wait}"
+
+msgctxt "MsgVaultCavePillarExtinguished"
+msgid "13151"
+msgstr "The pillar's flame is out.\nThe mechanism will not\nmove.{end_wait}"
+
+msgctxt "MsgVaultCavePillarWaterClue"
+msgid "13152"
+msgstr "The flame must reach the\nmarked stone before the\nfalling water douses it.{end_wait}"
+
+msgctxt "MsgVaultCaveSwitchAlreadySet"
+msgid "13153"
+msgstr "The switch is already set.\nThe mechanism has moved.{end_wait}"

@@ -4821,10 +4821,10 @@
       "id": "side-areas",
       "group": "Dungeons",
       "name": "Existing Golden Sun optional areas",
-      "last_known_pass": null,
-      "evidence_level": "unverified",
-      "known": "Existing optional areas retained; Pass459 Harmel altar option and chapel furniture repaired; diagnostic entrance, aisle walks and decline/retry verified.",
-      "next": "Inventory Vault Cave, Lunpa, Crossbone Isle and other optional routes; audit changed flags and rewards; Natural entry and boss outcomes remain open.",
+      "last_known_pass": 459,
+      "evidence_level": "diagnostic",
+      "known": "Existing optional areas retained; Pass459 Harmel altar option and chapel furniture repaired; diagnostic entrance, aisle walks and decline/retry verified. Round100 Vault Cave: optional northern timed-pillar door shows condition-specific clue or extinguished-flame feedback, and operated pool switch responds on repeat. Four final-build native diagnostics (50 steps) verify both door states and first/repeat switch interaction including first-to-repeat in one run. Existing entrances, puzzles, chest rewards and flag logic preserved.",
+      "next": "Complete Vault Cave natural entrance, timed pillar success/failure and reset, Frost and Whirlwind route, actual mimic/Vambrace rewards and persistence; reconcile Lunpa relief/rescue and Crossbone Isle records with existing rift assignment.",
       "status": "open",
       "quality_gate": {
         "architecture": {
@@ -4837,7 +4837,7 @@
         },
         "gameplay": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Round100 native switch first/repeat and two seeded pillar-state door feedback branches pass."
         },
         "narrative": {
           "status": "review_required",
@@ -4845,24 +4845,25 @@
         },
         "native_verification": {
           "status": "review_required",
-          "evidence": "Full location-specific retrospective review not completed; see known and next."
+          "evidence": "Full location-specific retrospective review not completed; see known and next. Four exact-build local diagnostic scenarios, 50 steps, not natural arrival or completed dungeon."
         }
       },
       "audit": {
         "audited_pass": 456,
         "classification": "requires_historical_reconciliation",
-        "last_implementation_pass": null,
-        "last_evidence_pass": null,
-        "last_text_pass": null,
-        "date_finding": "Crossbone Isle reconstruction (Passes 448-455) is recorded under rift; no inventory of the other optional areas exists.",
+        "last_implementation_pass": 459,
+        "last_evidence_pass": 459,
+        "last_text_pass": 459,
+        "date_finding": "Crossbone Isle reconstruction (Passes 448-455) is recorded under rift; no inventory of the other optional areas exists. Round100 inspected Vault Cave scene source and Lunpa relief entry; full optional-area inventory remains incomplete.",
         "blocked_by": [
           "rift"
         ],
         "findings": [
-          "Overlap with rift: Crossbone Isle."
+          "Overlap with rift: Crossbone Isle.",
+          "Round100: Vault Cave three scenes, pool switch, north/south pillar, Frost puddles, ivy, mimic and Vambrace; native local feedback only."
         ],
         "open_native_failures": [],
-        "next_step": "Inventory Vault Cave, Lunpa, Crossbone Isle and other optional routes from source."
+        "next_step": "Complete Vault Cave natural entrance, timed pillar success/failure and reset, Frost and Whirlwind route, actual mimic/Vambrace rewards and persistence; reconcile Lunpa relief/rescue and Crossbone Isle records with existing rift assignment."
       }
     },
     {
