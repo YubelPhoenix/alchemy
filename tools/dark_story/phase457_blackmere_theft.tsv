@@ -1,6 +1,6 @@
 # First-visit Blackmere theft; original dialogue additions.
 12800	MsgWeyardBlackmereTheftBump	Sorry! I didn't mean to!{end_wait}
-12801	MsgWeyardBlackmereTheftGaret	Hey! That kid just took\nyour coins!{end_wait}
+12801	MsgWeyardBlackmereTheftGaret	Hey! That kid just\nwent for your purse!{end_wait}
 12802	MsgWeyardBlackmereTheftNotice	The child reached\nfor the party's purse.{end_wait}
 12803	MsgWeyardBlackmereTheftFifty	50 coins are missing.{end_wait}
 12804	MsgWeyardBlackmereTheftShort	Every coin is gone.{end_wait}
@@ -9,9 +9,9 @@
 12807	MsgWeyardBlackmereTheftSlip	A discarded ration slip.\nThree mouths. No issue.\nThe date is yesterday.{end_wait}
 12808	MsgWeyardBlackmereTheftSlipAfter	An old ration slip.\nThree mouths. No issue.\nDated before the audit.{end_wait}
 12809	MsgWeyardBlackmereTheftAuntEvidence	My sister's boy is still\na child himself. He\nworries about the others.{page_break}They have gone hungry.\nHe won't tell me\nwhere he went today.{end_wait}
-12810	MsgWeyardBlackmereTheftMind	They wouldn't stop crying.\nI couldn't find any bread.\nMaybe I should put it back.{page_break}What if Auntie finds out?\nShe's going to be so mad.{end_wait}
+12810	MsgWeyardBlackmereTheftMind	They wouldn't stop crying.\nI couldn't find any bread.\nI shouldn't have done it.{page_break}What if Auntie finds out?\nShe's going to be so mad.{end_wait}
 12811	MsgWeyardBlackmereTheftDeny	Please don't tell Auntie.\nWe haven't got anything\nelse.{end_wait}
-12812	MsgWeyardBlackmereTheftConfess	I took it. My brother\nand sister were crying\nlast night.{page_break}Auntie said we had no\nbread. I thought I could\nbuy them some.{end_wait}
+12812	MsgWeyardBlackmereTheftConfess	My brother and sister\nwere crying last night.{page_break}Auntie said we had no\nbread. I thought I could\nbuy them some.{end_wait}
 12813	MsgWeyardBlackmereTheftPurse	Look, I still have it!\nI didn't spend any.{end_wait}
 12814	MsgWeyardBlackmereTheftNoPurse	There wasn't anything\nin your purse.\nI'm sorry I tried.{end_wait}
 12815	MsgWeyardBlackmereTheftChoice	Do you want your\ncoins back?{end_now}

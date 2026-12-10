@@ -69583,7 +69583,7 @@ msgstr "Sorry! I didn't mean to!{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftGaret"
 msgid "12801"
-msgstr "Hey! That kid just took\nyour coins!{end_wait}"
+msgstr "Hey! That kid just\nwent for your purse!{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftNotice"
 msgid "12802"
@@ -69619,7 +69619,7 @@ msgstr "My sister's boy is still\na child himself. He\nworries about the others.
 
 msgctxt "MsgWeyardBlackmereTheftMind"
 msgid "12810"
-msgstr "They wouldn't stop crying.\nI couldn't find any bread.\nMaybe I should put it back.{page_break}What if Auntie finds out?\nShe's going to be so mad.{end_wait}"
+msgstr "They wouldn't stop crying.\nI couldn't find any bread.\nI shouldn't have done it.{page_break}What if Auntie finds out?\nShe's going to be so mad.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftDeny"
 msgid "12811"
@@ -69627,7 +69627,7 @@ msgstr "Please don't tell Auntie.\nWe haven't got anything\nelse.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftConfess"
 msgid "12812"
-msgstr "I took it. My brother\nand sister were crying\nlast night.{page_break}Auntie said we had no\nbread. I thought I could\nbuy them some.{end_wait}"
+msgstr "My brother and sister\nwere crying last night.{page_break}Auntie said we had no\nbread. I thought I could\nbuy them some.{end_wait}"
 
 msgctxt "MsgWeyardBlackmereTheftPurse"
 msgid "12813"

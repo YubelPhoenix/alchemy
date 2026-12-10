@@ -125,13 +125,13 @@ static void BlackmereTheftArrival(void) {
  Party_AdjustCoins(-amount);
  GameFlag_SetByte(FLAG_BLACKMERE_THEFT_AMOUNT,amount);
  GameFlag_Set(FLAG_BLACKMERE_THEFT_SEEN);
- BlackmereSay(BLACKMERE_THIEF,MsgWeyardBlackmereTheftBump);
  Actor_WalkToAndWait(BLACKMERE_THIEF,216,352);
+ BlackmereSay(BLACKMERE_THIEF,MsgWeyardBlackmereTheftBump);
  Actor_WalkToAndWait(BLACKMERE_THIEF,216,360);
  Actor_WalkToAndWait(BLACKMERE_THIEF,88,360);
  Actor_WalkToAndWait(BLACKMERE_THIEF,88,344);
  Actor_ReleaseById(BLACKMERE_THIEF);
- if (GameFlag_Get(FLAG_IN_PARTY(GARET))) BlackmereSay(ACTOR_GARET,MsgWeyardBlackmereTheftGaret);
+ if (GameFlag_Get(FLAG_IN_PARTY(GARET))) BlackmereSay(ACTOR_GARET|SPEAKER_WINDOW_ABOVE,MsgWeyardBlackmereTheftGaret);
  else FieldMessage_Show(MsgWeyardBlackmereTheftNotice,1);
  FieldMessage_Show(amount==50?MsgWeyardBlackmereTheftFifty:amount?MsgWeyardBlackmereTheftShort:MsgWeyardBlackmereTheftEmpty,1);
  Event_End();

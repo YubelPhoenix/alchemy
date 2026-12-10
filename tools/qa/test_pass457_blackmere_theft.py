@@ -13,7 +13,7 @@ def test_actual_scene_debit_and_resolution():
     run_c('''#include <assert.h>
 #include <string.h>
 typedef int s32;
-enum{ACTOR_FIRST_PLACED=8,ACTOR_PARTY_LEADER=0,ACTOR_GARET=1,GARET=1,EMOTE_IN_FRONT=256,EMOTE_WINCE=2};
+enum{ACTOR_FIRST_PLACED=8,ACTOR_PARTY_LEADER=0,ACTOR_GARET=1,GARET=1,EMOTE_IN_FRONT=256,EMOTE_WINCE=2,SPEAKER_WINDOW_ABOVE=0x4000};
 #define FLAG_IN_PARTY(x) (x)
 #define BLACKMERE_THIEF 13
 #define BLACKMERE_HOME_THIEF 9
@@ -31,7 +31,7 @@ static void Actor_SetSpeed(int a,int s,int c){assert(a==13&&s>0&&c>0);}
 static void Actor_WalkToAndWait(int a,int x,int z){assert(a==13&&x>0&&z>0);walks++;}
 static void Actor_ShowEmote(int a,int e,int t){assert(a==gSaveBlock.leaderActorId&&e&&t);}
 static void Party_AdjustCoins(int x){adjust++;gSaveBlock.coins+=x;assert(gSaveBlock.coins>=0&&gSaveBlock.coins<=999999);}
-static void BlackmereSay(int a,int m){speaker=a;last=m;}
+static void BlackmereSay(int a,int m){speaker=a&0xfff;last=m;}
 static void FieldMessage_Show(int m,int a){(void)a;last=m;}
 static void Event_SetMessageId(int m){last=m;}
 static void Event_OpenMessage(int a,int b){(void)b;assert(a==9);}
