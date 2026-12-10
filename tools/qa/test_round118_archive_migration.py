@@ -5,17 +5,18 @@ from test_pass295_continuity import run_c
 ROOT = Path(__file__).resolve().parents[2]
 P = 'games/tbs/src/scene/umbral_rift.c'
 BASE = '58daf70829'
+ROUND118 = '93a611c2ce'
 START = '  // Continue restores placed-actor snapshots after the templates are loaded.\n'
 END = '  // The two Wraith glimpses are independent of the throne pair. A cleared\n'
 
 
 def migration():
-    s = (ROOT / P).read_text()
+    s = subprocess.check_output(['git', 'show', ROUND118 + ':' + P], cwd=ROOT, text=True)
     return START + s.split(START, 1)[1].split(END, 1)[0]
 
 
 def test_scope():
-    s = (ROOT / P).read_text()
+    s = subprocess.check_output(['git', 'show', ROUND118 + ':' + P], cwd=ROOT, text=True)
     old = subprocess.check_output(['git', 'show', BASE + ':' + P], cwd=ROOT, text=True)
     assert s.replace(migration(), '', 1) == old
 

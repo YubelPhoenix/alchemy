@@ -513,8 +513,12 @@ s32 UmbralRift_Initialize(void) {
   // Keep the leader position, the other records and all quest flags intact.
   if (UMBRAL_SCENE_IS(UmbralArchive)) {
     struct Actor *east = Actor_Get(ACTOR_ARCHIVE_EAST);
+    struct Actor *west = Actor_Get(ACTOR_ARCHIVE_WEST);
     if (east && east->x.fixed == PIXELS(440) && east->z.fixed == PIXELS(216))
       Actor_SetPosition(ACTOR_ARCHIVE_EAST, PIXELS(680), PIXELS(216));
+    // The west record needs a clear reading space away from the shelf.
+    if (west && west->x.fixed == PIXELS(136) && west->z.fixed == PIXELS(280))
+      Actor_SetPosition(ACTOR_ARCHIVE_WEST, PIXELS(152), PIXELS(280));
   }
   // The two Wraith glimpses are independent of the throne pair. A cleared
   // Ritual duel suppresses both even on legacy saves with no sighting flags.
@@ -1703,20 +1707,46 @@ static struct Trigger sUmbralFracturedTriggers[] = {
 };
 
 // Optional archive: two records can be read in either order. The return is never gated.
-static void UmbralRift_ArchiveRecord(s32 flag, s32 msg) {
+// The talk target is already acquired and paused by Scene_TalkToActor.
+// Float the record clear of the reader and the dialogue window. From the
+// north, lift and move it sideways so the shelves cannot hide it. Restore
+// the original anchor before releasing the event (interaction range unchanged).
+static s32 UmbralRift_ArchiveRaise(s32 id, s32 *restingX) {
+  struct Actor *light = Actor_Get(id);
+  struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+  s32 restingY = light->y.fixed;
+  s32 dx = leader->x.fixed - light->x.fixed;
+  *restingX = light->x.fixed;
+  if (dx > -PIXELS(12) && dx < PIXELS(12)) {
+    if (leader->z.fixed >= light->z.fixed)
+      light->y.fixed += PIXELS(20);
+    else {
+      light->x.fixed -= PIXELS(20);
+      light->y.fixed += PIXELS(28);
+    }
+  }
+  return restingY;
+}
+static void UmbralRift_ArchiveRecord(s32 actor, s32 flag, s32 msg) {
+  s32 x, y;
   Event_Start();
+  y = UmbralRift_ArchiveRaise(actor, &x);
   FieldMessage_Show(msg, 1);
   GameFlag_Set(flag);
+  Actor_Get(actor)->x.fixed = x;
+  Actor_Get(actor)->y.fixed = y;
   Event_End();
 }
 static void UmbralRift_ArchiveWest(void) {
-  UmbralRift_ArchiveRecord(FLAG_RIFT_ARCHIVE_WEST, MsgRiftArchiveWest);
+  UmbralRift_ArchiveRecord(ACTOR_ARCHIVE_WEST, FLAG_RIFT_ARCHIVE_WEST, MsgRiftArchiveWest);
 }
 static void UmbralRift_ArchiveEast(void) {
-  UmbralRift_ArchiveRecord(FLAG_RIFT_ARCHIVE_EAST, MsgRiftArchiveEast);
+  UmbralRift_ArchiveRecord(ACTOR_ARCHIVE_EAST, FLAG_RIFT_ARCHIVE_EAST, MsgRiftArchiveEast);
 }
 static void UmbralRift_ArchiveReward(void) {
+  s32 x, y;
   Event_Start();
+  y = UmbralRift_ArchiveRaise(ACTOR_ARCHIVE_REWARD, &x);
   if (GameFlag_Get(FLAG_RIFT_ARCHIVE_CLAIMED)) {
     FieldMessage_Show(MsgRiftArchiveEmpty, 1);
   } else if (!GameFlag_Get(FLAG_RIFT_ARCHIVE_WEST) || !GameFlag_Get(FLAG_RIFT_ARCHIVE_EAST)) {
@@ -1728,6 +1758,8 @@ static void UmbralRift_ArchiveReward(void) {
     FieldMessage_Show(MsgRiftArchiveReward, 1);
     ItemDisplay_ShowItem(ITEM_WATER_OF_LIFE, 3);
   }
+  Actor_Get(ACTOR_ARCHIVE_REWARD)->x.fixed = x;
+  Actor_Get(ACTOR_ARCHIVE_REWARD)->y.fixed = y;
   Event_End();
 }
 static struct SceneEntrance sUmbralArchiveEntrances[] = {
@@ -1736,7 +1768,7 @@ static struct SceneEntrance sUmbralArchiveEntrances[] = {
 };
 static struct ActorTemplate sUmbralArchiveActors[] = {
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-     PIXELS(136), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0},
+     PIXELS(152), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
      PIXELS(680), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
