@@ -70204,7 +70204,7 @@ msgstr "I will ask the travelers\nwho came through Kalay.\nTracks alone tell lit
 
 msgctxt "MsgWeyardSarahStrapLateReply"
 msgid "12934"
-msgstr "A strap from that cave?\nI will keep it in my notes.\nIt cannot name its owner.{end_wait}"
+msgstr "Let me see that strap.\nI know the cave you mean.\nBut whose was it?{end_wait}"
 
 msgctxt "MsgWeyardAjaReserveTakeChoice"
 msgid "12935"
@@ -70564,7 +70564,7 @@ msgstr "The record describes\nseveral instruments.\nOne was a great lens.{page_b
 
 msgctxt "MsgWeyardKegareRouteOffer"
 msgid "13024"
-msgstr "She asked about routes.\nWe can warn the traders\nwithout naming anyone.{end_wait}"
+msgstr "She wanted to know where\nthe wagons were headed.\nWe should warn them.{end_wait}"
 
 msgctxt "MsgWeyardKegareRouteChoice"
 msgid "13025"
@@ -70584,11 +70584,11 @@ msgstr "Check with your own people\nbefore giving a stranger\nyour caravan route
 
 msgctxt "MsgWeyardKegareRouteReply"
 msgid "13029"
-msgstr "We will keep the routes\nwithin our own families.\nThank you for the warning.{end_wait}"
+msgstr "I will tell my sister.\nShe knows the drivers\nbetter than I do.{end_wait}"
 
 msgctxt "MsgWeyardKegareRouteRepeat"
 msgid "13030"
-msgstr "We check each request now.\nNo route leaves this place\nwithout a second voice.{end_wait}"
+msgstr "A stranger asked for the\nnext wagon this morning.\nI sent for my sister.{end_wait}"
 
 msgctxt "MsgWeyardKegareRouteThought"
 msgid "13031"
@@ -70809,7 +70809,7 @@ msgstr "The seedlings turned\ntoward the pond again.\nThere is no sun there.{end
 
 msgctxt "MsgMoonlightLocalInside6"
 msgid "13085"
-msgstr "We sing for the missing.\nStand still if you listen.\nDo not join in.{end_wait}"
+msgstr "We sing for the missing.\nDo not join in.{page_break}A door lies by the falls.\nTake someone who can\ncommand the cold.{end_wait}"
 
 msgctxt "MsgMoonlightLocalInside6Mind"
 msgid "13086"

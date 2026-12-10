@@ -120,7 +120,11 @@ class Village(unittest.TestCase):
         seen,_=sim.reach(m,[v.ENTRY],dynamic_blocked=v.NPCS)
         self.assertTrue(v.VIEWPOINTS <= seen)
         self.assertTrue(all((x,v.EDGE-3) in seen and (x,v.EDGE+1) in seen for sx in v.STAIRS for x in (sx+1,sx+2)))
-        self.assertTrue(all(not sim.edge(m,x,v.EDGE+1,'N') for x in range(1,v.W-1) if x not in {x for sx in v.STAIRS for x in (sx+1,sx+2)}))
+        self.assertTrue(all(not sim.edge(m,x,v.EDGE+1,'N') for x in range(1,v.W-1) if x not in {x for sx in v.STAIRS for x in (sx+1,sx+2)} and (x,v.EDGE) not in v.FACILITY_DOORS))
+        self.assertTrue(v.FACILITY_DOORS <= seen)
+        for x,y in v.FACILITY_DOORS:
+            self.assertTrue(sim.edge(m,x,y+1,'N'),(x,y,'N'))
+            self.assertFalse(sim.edge(m,x,y,'N'),(x,y,'upper terrace'))
         self.assertEqual(len(seen),self.d['reachable_cells'])
         for sx in v.STAIRS:
             for x in (sx+1,sx+2):
@@ -142,6 +146,10 @@ class Village(unittest.TestCase):
         tables=(ROOT/'games/tbs/src/scene/northroad_scene_tables.inc').read_text()
         for name in ('KeeperHome','Inn','WesternHome','EasternHome','MeetingHouse'):
             self.assertIn('NorthroadMoonlight'+name+'Exits',tables)
+        for x,y in v.FACILITY_DOORS:
+            self.assertEqual(cells[y*128+x][1],v.FACILITY_EXIT)
+        self.assertIn('SCENE_EXIT(7, NorthroadNytheraAccess, 1)',tables)
+        self.assertIn('SCENE_EXIT(1, NorthroadMoonlightVillage, 7)',tables)
         self.assertEqual(cells[v.ENTRY[1]*128+v.ENTRY[0]][1],1)
         self.assertIn("SCENE_EXIT(1, WorldMap, WORLD_MAP_FROM_MOONLIGHT_VILLAGE)",tables)
         # Baked Garoh art must not receive a second global tint.

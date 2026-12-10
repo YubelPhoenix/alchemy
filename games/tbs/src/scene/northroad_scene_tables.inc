@@ -277,6 +277,7 @@ static struct SceneEntrance sNorthroadMoonlightVillageEntrances[] = {
 { 4, CONDITION_ALWAYS, 104, 0, 440, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 5, CONDITION_ALWAYS, 456, 0, 440, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { 6, CONDITION_ALWAYS, 88, 48, 184, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ 7, CONDITION_ALWAYS, 216, 0, 280, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sNorthroadMoonlightVillageExits[] = {
@@ -287,6 +288,7 @@ SCENE_EXIT(3, NorthroadMoonlightInn, 1),
 SCENE_EXIT(4, NorthroadMoonlightWesternHome, 1),
 SCENE_EXIT(5, NorthroadMoonlightEasternHome, 1),
 SCENE_EXIT(6, NorthroadMoonlightMeetingHouse, 1),
+SCENE_EXIT(7, NorthroadNytheraAccess, 1),
 SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadMoonlightVillageActors[] = {
@@ -310,6 +312,7 @@ static struct Trigger sNorthroadMoonlightVillageTriggers[] = {
     { TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4 },
     { TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5 },
     { TRIGGER_EXIT, 6, CONDITION_ALWAYS, 6 },
+    { TRIGGER_EXIT, 7, CONDITION_ALWAYS, 7 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside0) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside0Mind) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalOutside1) },
@@ -446,7 +449,7 @@ static struct SceneEntrance sNorthroadNytheraAccessEntrances[] = {
 };
 static u32 sNorthroadNytheraAccessExits[] = {
 SCENE_EXITS(NorthroadNytheraAccess),
-SCENE_EXIT(1, NorthroadMoonlightVillage, 1),
+SCENE_EXIT(1, NorthroadMoonlightVillage, 7),
 SCENE_EXIT(2, NorthroadNytheraReflection, 1),
 SCENE_EXITS_END,
 };

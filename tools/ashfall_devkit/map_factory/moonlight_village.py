@@ -24,6 +24,10 @@ DOOR_IDS={name: i for i,name in enumerate(('keeper_home','inn','western_home','e
 POND=(15,20,5,5)
 NPCS=[(10,12),(23,11),(13,19),(21,25),(22,13),(7,28),(27,19),(22,28)]
 ENTRY=(18,31)
+# Lower-bank stone doorway at the western side of the waterfall.
+FACILITY_DOORS={(12,16),(13,16)}
+FACILITY_RETURN=(13,17)
+FACILITY_EXIT=7
 VIEWPOINTS={(17,25),(14,22),(20,22),(14,19)}
 # Source Goma waterfall, from the Map Factory goma prefab library.
 # The cascade descends from the terrace to the northern lip of the pond.
@@ -368,6 +372,16 @@ def build(out):
     for sx,sy,w,h,dx,dy in [(20,7,5,4,30,17)]:
         for yy in range(h):
             for xx in range(w):stamp(v,sx+xx,sy+yy,dx+xx,dy+yy);blocked.add((dx+xx,ground_y(dy+yy)))
+    # Import the complete two-cell Garoh doorway from the meeting-house
+    # crop into the retaining face beside the falls. The aperture has
+    # lower-bank height; the upper terrace cannot enter across the drop.
+    for yy in range(2):
+        for xx in range(2):
+            x,y=12+xx,15+yy
+            for li in (0,2): cells[li][y][x]=cells[li][4+yy][5+xx]
+            cells[1][y][x]=blank
+    for x,y in FACILITY_DOORS:
+        blocked.discard((x,y)); shapes[x,y]=(0,0,0,0)
     # Harvest complete trees using the existing Map Factory library. Use a
     # static foreground for them, leaving BG2 entirely free for the pond.
     tbs=mapfab.Source.get('map_031'); tpal=[]
@@ -384,7 +398,7 @@ def build(out):
                 (2,11),(12,0),(24,0),(29,0),(32,4),(1,29),(25,28),
                 (0,17),(3,17),(0,21),(32,24),(12,9),(20,9),(29,10),(0,1),
                 (8,28),(24,27),(3,29),(31,29),(11,5),(21,3),(30,2),(16,0),(18,2),(21,0),(25,1),(0,0),(0,13),(31,16)]
-    targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS|{ENTRY}|{(x,y) for sx in STAIRS for x in (sx+1,sx+2) for y in range(13,19)}
+    targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN,ENTRY}|{(x,y) for sx in STAIRS for x in (sx+1,sx+2) for y in range(13,19)}
     for n,(dx,dy) in enumerate(tree_sites):
         sx,sy,bank=tree_variants[n%len(tree_variants)]
         if dx+3>W or dy+4>H:continue
@@ -437,7 +451,7 @@ def build(out):
                 row=tuple(tbs.d['mt'][tbs.cell(0,0,30)[0]&4095])
                 cells[0][y][x]=tuple(comp.translate(ts,0,row))
     # Check every reserved approach, NPC stand and pond viewing edge.
-    targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS
+    targets=set(DOORS.values())|set(NPCS)|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN}
     assert not (blocked & targets), blocked & targets
     walk={(x,y) for x in range(W) for y in range(H)}-blocked-set(NPCS)
     seen={ENTRY}; queue=deque(seen)
@@ -445,7 +459,7 @@ def build(out):
         x,y=queue.popleft()
         for q in ((x+1,y),(x-1,y),(x,y+1),(x,y-1)):
             if q in walk and q not in seen:seen.add(q);queue.append(q)
-    assert set(DOORS.values())|VIEWPOINTS <= seen
+    assert set(DOORS.values())|VIEWPOINTS|FACILITY_DOORS|{FACILITY_RETURN} <= seen
     assert all(any((x+dx,y+dy) in seen for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))) for x,y in NPCS)
     comp.finalize(); out.mkdir(parents=True,exist_ok=True);comp.write(out)
     mist=add_local_mist(comp,cells,out)
@@ -492,7 +506,7 @@ def write_native_tables(data,out):
                 # the field collision uses behavior 0xff for impassable cells.
                 sh=tuple(data['ground_shapes'][y][x]) if li==0 else (0,0,0,0)
                 if sh not in shape_lookup:shape_lookup[sh]=len(shape_table);shape_table.append(sh)
-                layer.append((lookup[k] | (0x8000 if li==0 else 0), (255 if (x,y) in blocked else (1 if (x,y)==ENTRY else next((DOOR_IDS[n] for n,cell in DOORS.items() if cell==(x,y)),0))) if li==0 else 0,shape_lookup[sh]))
+                layer.append((lookup[k] | (0x8000 if li==0 else 0), (255 if (x,y) in blocked else (1 if (x,y)==ENTRY else FACILITY_EXIT if (x,y) in FACILITY_DOORS else next((DOOR_IDS[n] for n,cell in DOORS.items() if cell==(x,y)),0))) if li==0 else 0,shape_lookup[sh]))
         layers.append(layer)
     model=SimpleNamespace(W=W,H=H,layers=layers)
     (out/'map.txt').write_text(mapfab.grid_text(model,(0,255,0)))
