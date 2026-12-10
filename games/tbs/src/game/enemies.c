@@ -1908,8 +1908,9 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .abilities = {428, 428, 474, 474, ABILITY_WICKED_HOWL, ABILITY_WICKED_HOWL, ABILITY_ATTACK, ABILITY_ATTACK},
         .weakEffects = {ABILITY_EFFECT_RESISTANCE_DOWN_2, ABILITY_EFFECT_RESISTANCE_DOWN},
         .coins = 212,
-        .item = 25,
-        .itemChance = 9,
+        // Kikuichimonji is now the one-time Umbral Ritual reward.
+        .item = 0,
+        .itemChance = 0,
         .experience = 402,
     },
     // Stone Soldier
