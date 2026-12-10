@@ -1,0 +1,5 @@
+# Round 108 — throne silhouette staging
+
+Base 16e38cf04b; GPT-owned optional Rift. The baseline reproduces Heart's feet hidden by three-line messages. Two intermediate camera targets (168 and 160 with inherited elevation) passed battle entry but cropped ??? on the southern approach. Final fixed elevation 12 and z160 frames the actors irrespective of Isaac's floor elevation; establishing pan, recoil and candidate aftermath updated, with Eventforge beat assertions preserving actual explicit elevation. No actor, map, battle, dialogue, reward or flag edits. Three final native audience scenarios (earned, unearned and southern approach) pass 33 steps to formation389; sampled native screenshots reviewed. 10 focused host tests and 8432 story contracts pass. Candidate V1 actual pair battle attack-only diagnostic ended in defeat at scene88 result -1; actual victory and aftermath unverified, no difficulty acceptance. Natural arrival, audio and author visual approval open. Main untouched.
+
+Final ROM SHA256 fd38467f9ddb3b9c696f0f97adf72f7c0d6b4eed047f1661ee46fe484af6494a; ELF a9a4d007900509656b4bdb8fcf13ad6f73210b99db3c150bb59d411f754418dc.

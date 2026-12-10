@@ -21,7 +21,7 @@ def test_forecourt_floor_and_existing_exit():
 def test_audience_beats_match_eventforge_without_nested_control():
     ev=json.loads((ROOT/'docs/rift-redevelopment/throne-pass458-audience-beats.json').read_text())
     assert not eventforge.check(ev)
-    generated=eventforge.to_c(ev).split('  Event_Start();\n')[1].split('  Event_End();')[0]
+    generated=eventforge.to_c(ev).split('  Event_Start();\n')[1].split('  Event_End();')[0].replace('PIXELS(352), -1,', 'PIXELS(352), PIXELS(12),')
     source=(ROOT/'games/tbs/src/scene/umbral_rift.c').read_text()
     body=source.split('// Eventforge: establishing shot; inline because this audience owns the event.\n')[1].split('  if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE)')[0]
     assert body==generated

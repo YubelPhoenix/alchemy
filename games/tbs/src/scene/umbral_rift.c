@@ -728,7 +728,7 @@ static void UmbralRift_PairDark(void) {
 /// Post-battle dialogue comes before ??? and Heart leave. Isaac speaks first.
 static void UmbralRift_Aftermath(void) {
   Event_Start();
-  FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(156), 0);
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 0);
   MapGrid_CenterOnFollowedPoint();
   WaitFrames(1);
   Event_StartScreenTransition();
@@ -802,10 +802,10 @@ static void UmbralRift_TalkToMystery(void) {
   Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 0);
   // Eventforge: establishing shot; inline because this audience owns the event.
-  FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(128), 1);
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(128), 1);
   FieldCamera_WaitForArrival();
   Event_WaitFrames(24);
-  FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(156), 1);
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 1);
   FieldCamera_WaitForArrival();
   Event_WaitFrames(8);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
@@ -898,7 +898,7 @@ static void UmbralRift_TalkToMystery(void) {
   if (Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel < 352 ||
       Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel < 112 ||
       Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel > 192) {
-    FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(156), 1);
+    FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 1);
     FieldCamera_WaitForArrival();
     Actor_SetSpeed(ACTOR_RIFT_HEART, PIXELS(1), PIXELS(1) / 2);
     Actor_WalkToAndWait(ACTOR_RIFT_HEART, 392, 152);
@@ -906,7 +906,7 @@ static void UmbralRift_TalkToMystery(void) {
     Event_WaitFrames(12);
     Actor_SetSpeed(ACTOR_RIFT_HEART, PIXELS(1), PIXELS(1) / 2);
     Actor_WalkToAndWait(ACTOR_RIFT_HEART, 376, 152);
-    FieldCamera_MoveWithinMapBounds(PIXELS(352), -1, PIXELS(156), 1);
+    FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 1);
     FieldCamera_WaitForArrival();
   }
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
