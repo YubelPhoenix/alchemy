@@ -1,0 +1,38 @@
+{
+  "round": 64,
+  "base": "642a6386761b041a9af30a953e9e35b0495ef8b4",
+  "rom_sha256": "d082ee4200b35ca0062ee4fe597cf1a8982bf37373e5e7965efdcb0669f910a2",
+  "elf_sha256": "0b534542db4cdaeb502bc241d569c731f2884ddb30e47102e043e6243ade0777",
+  "reports": {
+    "held": {
+      "scenario": "round64-blackmere-stock-held",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "d082ee4200b35ca0062ee4fe597cf1a8982bf37373e5e7965efdcb0669f910a2",
+      "elf_sha256": "0b534542db4cdaeb502bc241d569c731f2884ddb30e47102e043e6243ade0777",
+      "report_sha256": "45a6f6aadcd1fdce4e71ddf05b4ef48774eaece482ef3283e18a2f1ce273a41b",
+      "archive_path": "held/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "released": {
+      "scenario": "round64-blackmere-stock-released",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "d082ee4200b35ca0062ee4fe597cf1a8982bf37373e5e7965efdcb0669f910a2",
+      "elf_sha256": "0b534542db4cdaeb502bc241d569c731f2884ddb30e47102e043e6243ade0777",
+      "report_sha256": "36e0c24e30e68970811530de1c2a0d18f1b3d9fe779d3433970da74e00526bdc",
+      "archive_path": "released/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "earned": {
+      "scenario": "round64-blackmere-rations-earned",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "d082ee4200b35ca0062ee4fe597cf1a8982bf37373e5e7965efdcb0669f910a2",
+      "elf_sha256": "0b534542db4cdaeb502bc241d569c731f2884ddb30e47102e043e6243ade0777",
+      "report_sha256": "54cc1ef78ca7fd5dc8e0be03a015bc8165858a7b3533de51a480b984a4980b56",
+      "archive_path": "earned/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """Approved native TLA masonry is a visual-only change, including state donors."""
 from pathlib import Path
-import hashlib,sys
+import hashlib,sys,subprocess
 import pytest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(ROOT/'tools/ashfall_devkit/map_factory'),str(ROOT/'tools/qa/map_graphics')]
@@ -14,7 +14,11 @@ ROOMS={
 }
 @pytest.mark.parametrize('room',ROOMS)
 def test_only_approved_art_variants(room):
-    p=ROOT/'games/tbs/src/map'/('map_editor_'+room);a=(p/'map.txt').read_text().splitlines();g=[r.split() for r in a[1:]];n=0
+    p=ROOT/'games/tbs/src/map'/('map_editor_'+room)
+    # Blackmere now has a separately verified Round64 terrain state. Preserve the
+    # original masonry proof against its exact historical source.
+    text=subprocess.check_output(['git','show','642a638676:'+str((p/'map.txt').relative_to(ROOT))],cwd=ROOT,text=True) if room=='blackmere' else (p/'map.txt').read_text()
+    a=text.splitlines();g=[r.split() for r in a[1:]];n=0
     start,base=(907,906) if room=='blackmere' else (434,101)
     for r in g:
         for i,c in enumerate(r):

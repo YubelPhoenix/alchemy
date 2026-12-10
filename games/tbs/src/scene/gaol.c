@@ -25,6 +25,7 @@
 #define GAOL_IS(n) (gSaveBlock.sceneId == (s32)&SceneId_##n)
 struct GaolStrip { s32 x,y,width,dx,dy; };
 #include "gaol_strips.inc"
+#include "blackmere_ration_strips.inc"
 static void Apply(const struct GaolStrip *s) { for (; s->x >= 0; ++s) MapGrid_CopyMetatileCellsRect(s->x,s->y,s->width,1,s->dx,s->dy); }
 static void Read(s32 flag,s32 msg) { Event_Start(); FieldMessage_Show(msg,1); GameFlag_Set(flag); Event_End(); }
 static void Witness(s32 flag,s32 msg) { Event_Start(); Event_SetMessageId(msg); Event_ShowMessageAndWait(ACTOR_FIRST_PLACED,0); GameFlag_Set(flag); Event_End(); }
@@ -1322,7 +1323,11 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(AqueductGallery)){if(GameFlag_Get(FLAG_AQUEDUCT_WEST))Apply(sAqueductWest);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET))Apply(sAqueductOutlet);if(GameFlag_Get(FLAG_AQUEDUCT_WEST)&&GameFlag_Get(FLAG_AQUEDUCT_OUTLET)&&GameFlag_Get(FLAG_AQUEDUCT_EAST))Apply(sAqueductEast);}
  if(GAOL_IS(AqueductRegulator)&&GameFlag_Get(FLAG_AQUEDUCT_DRAINED))Apply(sAqueductRegulator);
  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
- if(GAOL_IS(Blackmere))BlackmereTheftArrival();
+ if(GAOL_IS(Blackmere)){
+  /* The depot authorizes release; show the collected stock on every exterior load. */
+  if(GameFlag_Get(FLAG_BLACKMERE_RATIONS_RECONCILED))Apply(sBlackmereRationsReleased);
+  BlackmereTheftArrival();
+ }
  if(GAOL_IS(OssuaryVault))OssuaryGuardianReturn();
  if(GAOL_IS(GaolArchive)&&GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);
  if(GAOL_IS(GaolIntake)&&GameFlag_Get(FLAG_GAOL_INTAKE_OPEN))Apply(sIntakeOpen);

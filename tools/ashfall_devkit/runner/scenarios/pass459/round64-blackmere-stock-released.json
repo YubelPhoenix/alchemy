@@ -1,0 +1,81 @@
+{
+  "name": "round64-blackmere-stock-released",
+  "note": "Seeded diagnostic controls, not natural arrival. Same location and held/released flag states.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 1,
+    "xz": [
+      248,
+      40
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb68",
+      "0xaf1",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "flags": {
+          "0xb3d": 1
+        },
+        "near": [
+          248,
+          40,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "yard-before-walk"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.24,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          264,
+          40,
+          7
+        ]
+      }
+    },
+    {
+      "shot": "released-walk"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb3d"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Blackmere",
+        "flags": {
+          "0xb3d": 1
+        }
+      }
+    },
+    {
+      "shot": "released-continued"
+    }
+  ]
+}
