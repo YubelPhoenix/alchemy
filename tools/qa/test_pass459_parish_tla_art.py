@@ -14,7 +14,8 @@ def test_exact_grid_and_donor_sources():
   ox,oy=s.offs[li];i=(y+oy)*128+x+ox
   assert expected[i][0]==a and a&0xf000==b&0xf000
   expected[i]=(b,*expected[i][1:])
- assert list(s.d['cells'])==expected
+ # Pin the historical import; subsequent intentional grid edits have their own live test.
+ assert mapfab.viewer.grid(subprocess.check_output(['git','show','a01069f487:'+P+'map.txt'],cwd=ROOT,text=True))[1]==expected
  assert len(expected)==16384 and all(a[1:]==b[1:] for a,b in zip(before,expected))
  assert len(MAN['changes'])==259
  for p,sha in MAN['donor_hashes'].items():assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==sha

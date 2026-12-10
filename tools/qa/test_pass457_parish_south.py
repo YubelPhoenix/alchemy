@@ -18,7 +18,7 @@ class ParishSouth(unittest.TestCase):
  def old_cell(self,li,x,y):
   ox,oy=self.s.offs[li];return self.historical[(y+oy)*128+x+ox]
  def test_entire_grid_and_other_regions(self):
-  s=self.s;current=s.d['cells'];c=baseline();self.assertEqual(len(current),16384);self.assertEqual([x[1:] for x in current],[x[1:] for x in c])
+  s=self.s;current=s.d['cells'];c=baseline();self.assertEqual(len(current),16384);self.assertEqual([x[1:] for x in mapfab.viewer.grid(subprocess.check_output(['git','show','a01069f487:'+REL],cwd=ROOT,text=True))[1]],[x[1:] for x in c])
   # The later scoped art edit is independently pinned cell-for-cell by test_pass459_parish.
   allowed={(y+oy)*128+x+ox for ox,oy in s.offs for x in [*range(3,15),*range(22,33)] for y in range(28,32)}
   self.assertEqual(digest([list(x[1:]) for x in c]),'08d292b1e6f62cb60d53c9c48fc5a63948d30d48b911a30271484378fcc2eaf7')

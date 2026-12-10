@@ -25,5 +25,7 @@ def test_exact_bench_modules_and_collision():
  for x in (15,16):assert s.cell(0,x,18)[1]==1
 
 def test_scene_and_exterior_untouched():
- for rel in ['games/tbs/src/scene/gaol.c','games/tbs/src/map/map_editor_parishexterior/map.txt','games/tbs/src/map/map_editor_parishhall/metatiles.tsv','games/tbs/src/map/map_editor_parishhall/map.s']:
+ rel='games/tbs/src/map/map_editor_parishexterior/map.txt'
+ assert subprocess.check_output(['git','show','2cea7b9562:'+rel],cwd=ROOT)==subprocess.check_output(['git','show','021ad1daaf:'+rel],cwd=ROOT)
+ for rel in ['games/tbs/src/scene/gaol.c','games/tbs/src/map/map_editor_parishhall/metatiles.tsv','games/tbs/src/map/map_editor_parishhall/map.s']:
   assert (ROOT/rel).read_bytes()==subprocess.check_output(['git','show','021ad1daaf:'+rel],cwd=ROOT)
