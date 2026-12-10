@@ -19,9 +19,7 @@ tools/dark_story/test_dark_story_checks.py::test_dialogue_check[check_weyard_sar
 # Mostly stale tests: C harnesses that no longer compile after scene identifiers changed, tracker tests that expect
 # the older record shape, and assertions tied to earlier layouts. Owners re-target or retire each; Aqueduct ones are
 # Claude's. Owner GPT means the author of the feature, to agree with Ayre. Nothing here is deleted or skipped.
-tools/qa/test_location_manifest.py::test_every_location_has_a_valid_manifest	GPT	assertion encodes an earlier version of the code or data: AssertionError: assert (not ['missing rows [257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269]; stale rows []'])
 tools/qa/test_master_tracker.py::test_coverage	GPT	assertion encodes an earlier version of the code or data: assert False
-tools/qa/test_master_tracker.py::test_checkpoint_generator	GPT	follows from the missing tracker rows 257-269
 tools/qa/test_northroad_rest.py::NorthroadRest::test_price_and_sleep_host	GPT	C harness no longer compiles against the current scene code: ‘INN_MOONLIGHT_VILLAGE’ undeclared (first use in this function)
 tools/qa/test_northroad_rest.py::NorthroadRest::test_trigger_contract	GPT	assertion encodes an earlier version of the code or data: ValueError: substring not found
 tools/qa/test_pass298_routes.py::Pass298::test_commander_request_and_public_report	GPT	C harness no longer compiles against the current scene code: ‘struct <anonymous>’ has no member named ‘sequenceResult’
@@ -95,6 +93,5 @@ tools/qa/test_pass459_balanced_ossuary_babi.py::test_ossuary_encounter_preserves
 tools/qa/test_pass459_veylan_pilot_supply.py::test_pilot_supply_state_matrix	GPT	C harness no longer compiles against the current scene code: ‘FLAG_MOONLIGHT_VISITOR_AID’ undeclared (first use in this function)
 tools/qa/test_pass_gate.py::test_current_validator_findings_are_all_tracked	GPT	assertion encodes an earlier version of the code or data: AssertionError: assert (not [] and not ['major CONNECT-C5-NorthroadNytheraAccess (waystation) not in the tracker', 'major CONNECT-C5-Northroad
 tools/qa/test_pass_gate.py::test_handoff_comes_from_records	GPT	KeyError in the handoff records after the Round 21-49 tracker changes
-tools/qa/test_retrospective_locations.py::test_exact_scope	GPT	assertion encodes an earlier version of the code or data: AssertionError: assert not ['missing rows [257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269]; stale rows []']
 tools/qa/test_sarah_route_relay.py::RouteRelay::test_public_private_retry_and_late_delivery	GPT	C harness no longer compiles against the current scene code: ‘Tolbi_SarahTracks’ defined but not used [-Werror=unused-function]
 tools/qa/test_validators.py::test_unlinked_original_locations_found	GPT	assertion encodes an earlier version of the code or data: AssertionError: assert {'CONNECT-C5-...-C5-Veilrest'} <= {'CONNECT-C5-...heraSpillway'}
