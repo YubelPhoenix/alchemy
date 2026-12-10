@@ -146,6 +146,7 @@ enum TolbiActorId {
   /// Sarah, her third fight (stage 2, level 21), waiting until she is beaten
   /// (FLAG_DARK_SARAH_TOLBI_FOUGHT); in the slot after Ash Jenna's.
   ACTOR_TOLBI_SARAH = 34,
+  ACTOR_TOLBI_BURGUNDY = 35,
 };
 
 /// The metatile behaviors Tolbi's coord and examine triggers answer besides the

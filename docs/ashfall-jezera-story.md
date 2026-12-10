@@ -61,3 +61,11 @@ Her interest is uncanny, but she is capable of restraint; Isaac is free to refus
 - Review the remaining GPT flag range before allocating any bits. The Jenei facility also needs persistent puzzle and completion state; reserve sufficient capacity. No guessed flags or message IDs.
 - Use Map Factory and existing actor staging routines; verify reachability, no blocking on exits, no hidden actor collisions, save/reload, once-only behavior, and never-met controls. Native diagnostic evidence is separate from the author's natural playthrough. Keep the approved first visit unchanged.
 - Keep the ordinary darker narrative and varied voices: her speech is intimate and uncertain, not Aja's transaction language, Ash Jenna's taunting, Kegare's identity imitation, or the narrator's terse aphorisms.
+
+## Round 45–46 implementation status
+
+The author requires frequent recurring appearances rather than a handful of cameos. The initial Nythera introduction remains unchanged. Round 45 adds Bilibin Talk/Mind Read, one optional Vial in Veylan (with a persistent one-time aid flag), and a Nythera return interaction. These are simpler than the proposed mooring action scene above; that scene is not implemented. Round 46 adds distinct optional Talk/Mind Read in Tolbi during the festival, finals day, and after Colosso; Suhalla Gate after Babi's audience; and Lalivero before and after Venus. None discloses her name or origins, and none assumes the player witnessed another optional appearance. The Lalivero farewell and pre-Venus conversation use distinct current-phase wording.
+
+Future development: Mogall, Altin, Lamakan, Kalay, Altmiller, Babi Lighthouse, Gondowan and the Venus approach remain opportunities. Build actual actions, movement and consequences, not more static conversations alone. Preserve the existing pursuit gap and other characters' scenes.
+
+Native evidence: all six Round 46 Talk scenarios and Tolbi/Lalivero never-met controls passed on ROM SHA-256 `0d54466a4fc9fbcbffeff966ff8aa8853efcdfdcef3210c33f658226d8678c97`. Mind Read registrations are static only until native readback. The first attempts failed at elevation/facing; Suhalla was moved to the lower lane (104,392). Natural traversal, collision sweeps and visual approval are open.

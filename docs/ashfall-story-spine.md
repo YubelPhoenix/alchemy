@@ -21,7 +21,7 @@ December 9, Pass 459. Author granted broad editorial authority after Claude's na
 | ??? Heart | Suhalla encounter and optional Rift exchange | Anger rooted in Matthew, not Isaac's deeds; visible coercion by ???. |
 | ??? | Venus approach; optional Rift audience | Controlled authority and interest in Isaac's Psynergy. The optional Rift demonstrates stabilization and closure of a local anchor, not her identity, destination or ultimate objective. |
 
-Optional Nythera: permanent darkness, unsettling cloaked female residents and a distinct Jenei facility arc. Jezera's first attack and retreat introduce her uncanny fascination with Isaac; later optional appearances may show discreet assistance without revealing her name or origins, changing the mandatory pursuit, or replacing the main antagonists. See `ashfall-jezera-story.md` for proposed staging; none of its later scenes are implemented yet.
+Optional Nythera: permanent darkness, unsettling cloaked female residents and a distinct Jenei facility arc. Jezera's first attack and retreat introduce her uncanny fascination with Isaac; later optional appearances may show discreet assistance without revealing her name or origins, changing the mandatory pursuit, or replacing the main antagonists. See `ashfall-jezera-story.md` for staged and proposed appearances. Current optional interactions: Bilibin, Port Veylan, Nythera return, Tolbi festival/finals/aftermath, Suhalla Gate, and Lalivero before/after Venus. The player may miss any of these without blocking the campaign.
 
 Optional Rift: preserve Menardi Atropos at Harmel Chapel and Wraith's final "Dad...". Do not make their fights mandatory. Keep optional knowledge separate from the main route.
 

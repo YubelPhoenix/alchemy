@@ -1,0 +1,36 @@
+{
+  "name": "Round46 lalivero-never",
+  "note": "Independent diagnostic; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      416,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950"
+    ],
+    "clear": [
+      "0xcfa",
+      "0x9a7"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "actor_present": {
+          "28": false
+        },
+        "flags": {
+          "0xcfa": 0
+        }
+      }
+    }
+  ]
+}

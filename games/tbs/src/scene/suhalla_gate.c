@@ -106,7 +106,8 @@ enum SuhallaGateCheckpointActorId {
   ACTOR_IODEM,
   /// Ash Jenna, an optional challenge after Iodem's report, until she is
   /// beaten (FLAG_DARK_ASH_GATE_FOUGHT).
-  ACTOR_ASH_JENNA
+  ACTOR_ASH_JENNA,
+  ACTOR_GATE_BURGUNDY
 };
 
 /// The actors of the second scene (SuhallaGateDew), numbered in the order
@@ -1074,10 +1075,14 @@ struct ActorTemplate gSuhallaGateCheckpointActorTemplatesAfterAudience[] = {
     // Ash Jenna waits beside the north passage; passing does not start a fight.
     { SPRITE_ASH_JENNA, FLAG_DARK_ASH_GATE_FOUGHT, MOVEMENT_TYPE_STAND,
         PIXELS(184), 0, PIXELS(388), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+        PIXELS(104), 0, PIXELS(392), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
 struct Trigger gSuhallaGateTriggersOther[] = {
+    { TRIGGER_TALK, ACTOR_GATE_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightGateVisitor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GATE_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightGateVisitorMind) },
     { TRIGGER_TALK, ACTOR_ASH_JENNA, FLAG_DARK_ASH_GATE_FOUGHT, EVENT(SuhallaGate_TalkToAshJenna) },
     { TRIGGER_STEP, 1, CONDITION_ALWAYS, EVENT(SuhallaGate_LeaveForWorldMap) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, SUHALLA_GATE_CHECKPOINT_TO_SUHALLA_GATE_DEW_WEST },

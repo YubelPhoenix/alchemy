@@ -70869,3 +70869,51 @@ msgctxt "MsgMoonlightVeylanVisitorMind"
 msgid "13099"
 msgstr "His hands are warm.\nI wonder what that is like.{end_wait}"
 
+
+msgctxt "MsgMoonlightTolbiVisitor"
+msgid "13100"
+msgstr "All these voices...\nI could hear yours\nabove them.{end_wait}"
+
+msgctxt "MsgMoonlightTolbiVisitorMind"
+msgid "13101"
+msgstr "How do they bear\nso much noise?{end_wait}"
+
+msgctxt "MsgMoonlightTolbiFinalsVisitor"
+msgid "13102"
+msgstr "They cheer for blood?\nPlease be careful.{end_wait}"
+
+msgctxt "MsgMoonlightTolbiFinalsVisitorMind"
+msgid "13103"
+msgstr "I cannot go in there.\nToo many eyes.{end_wait}"
+
+msgctxt "MsgMoonlightTolbiAfterVisitor"
+msgid "13104"
+msgstr "I saw you come back.\nI had to see for myself\nthat you were alive.{end_wait}"
+
+msgctxt "MsgMoonlightTolbiAfterVisitorMind"
+msgid "13105"
+msgstr "He has friends.\nWhy do I still follow?{end_wait}"
+
+msgctxt "MsgMoonlightGateVisitor"
+msgid "13106"
+msgstr "Please, let me see.\nAre you hurt?\nNo? Then go.{end_wait}"
+
+msgctxt "MsgMoonlightGateVisitorMind"
+msgid "13107"
+msgstr "I cannot follow him\nthrough every door.{end_wait}"
+
+msgctxt "MsgMoonlightLaliveroVisitor"
+msgid "13108"
+msgstr "Will you be gone long?\nI will wait here.\nDo not ask me why.{end_wait}"
+
+msgctxt "MsgMoonlightLaliveroVisitorMind"
+msgid "13109"
+msgstr "If he does not come back,\nwhat will I do?{end_wait}"
+
+msgctxt "MsgMoonlightLaliveroAfterVisitor"
+msgid "13110"
+msgstr "I heard the earth shake.\nI came looking for you.\nI am glad you are alive.{end_wait}"
+
+msgctxt "MsgMoonlightLaliveroAfterVisitorMind"
+msgid "13111"
+msgstr "I want to go with him.\nBut I must not ask.{end_wait}"

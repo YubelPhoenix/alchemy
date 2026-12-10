@@ -6,3 +6,15 @@
 13097	MsgMoonlightVeylanVisitorAfter	You need not thank me.\nI only wanted to know\nyou were safe.{end_wait}
 13098	MsgMoonlightVeylanVisitorFull	Oh... There is no room.\nI can wait.{end_wait}
 13099	MsgMoonlightVeylanVisitorMind	His hands are warm.\nI wonder what that is like.{end_wait}
+13100	MsgMoonlightTolbiVisitor	All these voices...\nI could hear yours\nabove them.{end_wait}
+13101	MsgMoonlightTolbiVisitorMind	How do they bear\nso much noise?{end_wait}
+13102	MsgMoonlightTolbiFinalsVisitor	They cheer for blood?\nPlease be careful.{end_wait}
+13103	MsgMoonlightTolbiFinalsVisitorMind	I cannot go in there.\nToo many eyes.{end_wait}
+13104	MsgMoonlightTolbiAfterVisitor	I saw you come back.\nI had to see for myself\nthat you were alive.{end_wait}
+13105	MsgMoonlightTolbiAfterVisitorMind	He has friends.\nWhy do I still follow?{end_wait}
+13106	MsgMoonlightGateVisitor	Please, let me see.\nAre you hurt?\nNo? Then go.{end_wait}
+13107	MsgMoonlightGateVisitorMind	I cannot follow him\nthrough every door.{end_wait}
+13108	MsgMoonlightLaliveroVisitor	Will you be gone long?\nI will wait here.\nDo not ask me why.{end_wait}
+13109	MsgMoonlightLaliveroVisitorMind	If he does not come back,\nwhat will I do?{end_wait}
+13110	MsgMoonlightLaliveroAfterVisitor	I heard the earth shake.\nI came looking for you.\nI am glad you are alive.{end_wait}
+13111	MsgMoonlightLaliveroAfterVisitorMind	I want to go with him.\nBut I must not ask.{end_wait}
