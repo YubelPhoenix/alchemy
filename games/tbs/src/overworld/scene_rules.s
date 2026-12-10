@@ -242,6 +242,10 @@ gArea_NameRules:
 	scene_name NorthroadMoonlightWesternHome, -1, 10632
 	scene_name NorthroadMoonlightEasternHome, -1, 10632
 	scene_name NorthroadMoonlightMeetingHouse, -1, 10632
+	scene_name NorthroadNytheraAccess, -1, 10632
+	scene_name NorthroadNytheraReflection, -1, 10632
+	scene_name NorthroadNytheraSpillway, -1, 10632
+	scene_name NorthroadNytheraReceiver, -1, 10632
 	.endif
 	area_name 0, -1, 0
 	area_name 1, -1, 1

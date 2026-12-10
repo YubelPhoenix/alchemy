@@ -304,6 +304,10 @@ gScenes:
 	scene NorthroadMoonlightWesternHome, 0x44f, 0x11, 2, 0x106
 	scene NorthroadMoonlightEasternHome, 0x44f, 0x11, 2, 0x107
 	scene NorthroadMoonlightMeetingHouse, 0x44f, 0x11, 2, 0x108
+	scene NorthroadNytheraAccess, 0x44f, 0x11, 2, 0x10a
+	scene NorthroadNytheraReflection, 0x44f, 0x11, 2, 0x10b
+	scene NorthroadNytheraSpillway, 0x44f, 0x11, 2, 0x10c
+	scene NorthroadNytheraReceiver, 0x44f, 0x11, 2, 0x10d
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

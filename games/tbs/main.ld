@@ -64,11 +64,14 @@ SECTIONS
                                                                           0x0808a000);
         INCLUDE "rom_main_04.ld"
         /* Experimental EN maritime chart: borrow 0x600 from the following
-           menu bank padding; all linked symbols and overlays are regenerated. */
+           menu bank padding. Pass 459 R48: four Nythera facility scene
+           rows and area names exceed 04 by 0x38; reserve another 0x80
+           from measured menu padding. All linked symbols and overlays
+           are regenerated; other editions unchanged. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1600 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1680 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :

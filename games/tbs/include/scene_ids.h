@@ -605,6 +605,10 @@ extern char SceneId_NorthroadMoonlightInn;
 extern char SceneId_NorthroadMoonlightWesternHome;
 extern char SceneId_NorthroadMoonlightEasternHome;
 extern char SceneId_NorthroadMoonlightMeetingHouse;
+extern char SceneId_NorthroadNytheraAccess;
+extern char SceneId_NorthroadNytheraReflection;
+extern char SceneId_NorthroadNytheraSpillway;
+extern char SceneId_NorthroadNytheraReceiver;
 /// Ashfall: one past the last row of gScenes (field/scenes.s).
 extern char SceneId_Count;
 

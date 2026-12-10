@@ -1126,3 +1126,7 @@ main	rom_tail_02	games/tbs/src/map/fab_moonlight_western_home/map
 main	rom_tail_02	games/tbs/src/map/fab_moonlight_eastern_home/map
 main	rom_tail_02	games/tbs/src/map/fab_moonlightmeeting/map
 main	rom_tail_02	games/tbs/src/map/fab_moonlightvillage/map
+main	rom_tail_02	games/tbs/src/map/fab_nythera_access/map
+main	rom_tail_02	games/tbs/src/map/fab_nythera_reflection/map
+main	rom_tail_02	games/tbs/src/map/fab_nythera_spillway/map
+main	rom_tail_02	games/tbs/src/map/fab_nythera_receiver/map

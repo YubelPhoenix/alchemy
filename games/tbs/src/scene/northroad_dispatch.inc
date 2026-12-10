@@ -32,6 +32,10 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeEntrances;
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeEntrances;
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) return sNorthroadNytheraAccessEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) return sNorthroadNytheraReflectionEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) return sNorthroadNytheraSpillwayEntrances;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) return sNorthroadNytheraReceiverEntrances;
     return sNorthroadFallbackEntrance;
 }
 const u32 *Scene_GetExits(void) {
@@ -51,6 +55,10 @@ const u32 *Scene_GetExits(void) {
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeExits;
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeExits;
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseExits;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) return sNorthroadNytheraAccessExits;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) return sNorthroadNytheraReflectionExits;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) return sNorthroadNytheraSpillwayExits;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) return sNorthroadNytheraReceiverExits;
     return sNorthroadFallbackExits;
 }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
@@ -70,6 +78,10 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeActors;
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeActors;
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseActors;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) return sNorthroadNytheraAccessActors;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) return sNorthroadNytheraReflectionActors;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) return sNorthroadNytheraSpillwayActors;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) return sNorthroadNytheraReceiverActors;
     return sNorthroadNoActors;
 }
 const struct Trigger *Scene_GetTriggers(void) {
@@ -89,6 +101,10 @@ const struct Trigger *Scene_GetTriggers(void) {
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) return sNorthroadMoonlightWesternHomeTriggers;
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) return sNorthroadMoonlightEasternHomeTriggers;
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) return sNorthroadMoonlightMeetingHouseTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) return sNorthroadNytheraAccessTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) return sNorthroadNytheraReflectionTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) return sNorthroadNytheraSpillwayTriggers;
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) return sNorthroadNytheraReceiverTriggers;
     return sNorthroadNoTriggers;
 }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

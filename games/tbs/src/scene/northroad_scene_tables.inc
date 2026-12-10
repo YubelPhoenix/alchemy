@@ -435,3 +435,84 @@ static struct Trigger sNorthroadMoonlightMeetingHouseTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgMoonlightLocalInside6Mind) },
     { TRIGGERS_END },
 };
+
+/* NorthroadNytheraAccess (scene_gen nythera_facility: Map Factory map row 266) */
+static struct SceneEntrance sNorthroadNytheraAccessEntrances[] = {
+{ 1, CONDITION_ALWAYS, 232, 0, 424, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 232, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadNytheraAccessExits[] = {
+SCENE_EXITS(NorthroadNytheraAccess),
+SCENE_EXIT(1, NorthroadMoonlightVillage, 1),
+SCENE_EXIT(2, NorthroadNytheraReflection, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadNytheraAccessActors[] = {
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadNytheraAccessTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGERS_END },
+};
+
+/* NorthroadNytheraReflection (scene_gen nythera_facility: Map Factory map row 267) */
+static struct SceneEntrance sNorthroadNytheraReflectionEntrances[] = {
+{ 1, CONDITION_ALWAYS, 264, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 264, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadNytheraReflectionExits[] = {
+SCENE_EXITS(NorthroadNytheraReflection),
+SCENE_EXIT(1, NorthroadNytheraAccess, 2),
+SCENE_EXIT(2, NorthroadNytheraSpillway, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadNytheraReflectionActors[] = {
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadNytheraReflectionTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGERS_END },
+};
+
+/* NorthroadNytheraSpillway (scene_gen nythera_facility: Map Factory map row 268) */
+static struct SceneEntrance sNorthroadNytheraSpillwayEntrances[] = {
+{ 1, CONDITION_ALWAYS, 264, 0, 488, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ 2, CONDITION_ALWAYS, 264, 0, 24, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadNytheraSpillwayExits[] = {
+SCENE_EXITS(NorthroadNytheraSpillway),
+SCENE_EXIT(1, NorthroadNytheraReflection, 2),
+SCENE_EXIT(2, NorthroadNytheraReceiver, 1),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadNytheraSpillwayActors[] = {
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadNytheraSpillwayTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGERS_END },
+};
+
+/* NorthroadNytheraReceiver (scene_gen nythera_facility: Map Factory map row 269) */
+static struct SceneEntrance sNorthroadNytheraReceiverEntrances[] = {
+{ 1, CONDITION_ALWAYS, 264, 0, 456, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sNorthroadNytheraReceiverExits[] = {
+SCENE_EXITS(NorthroadNytheraReceiver),
+SCENE_EXIT(1, NorthroadNytheraSpillway, 2),
+SCENE_EXITS_END,
+};
+static struct ActorTemplate sNorthroadNytheraReceiverActors[] = {
+    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
+};
+static struct Trigger sNorthroadNytheraReceiverTriggers[] = {
+    { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+    { TRIGGERS_END },
+};
