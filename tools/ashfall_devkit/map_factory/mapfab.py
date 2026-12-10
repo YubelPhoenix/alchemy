@@ -783,6 +783,7 @@ class Builder:
         `attrs_from`, as Alpine Crossing keeps its vine cells at (14, 6)): `at` [x, y], `cells` rows of
         [behavior, height] or "climb"/"wall"/"floor". Only collision changes; put it where nobody walks."""
         x0, y0 = op['at']
+        self.stashes = getattr(self, 'stashes', []) + [[x0, y0, max(map(len, op['cells'])), len(op['cells'])]]
         named = {'climb': (MB_CLIMB, None), 'wall': (MB_WALL, None), 'floor': (0, None)}
         for dy, row in enumerate(op['cells']):
             for dx, c in enumerate(row):
@@ -1475,6 +1476,8 @@ def main(argv=None):
                 r = dict(spec=spec['id'], out=str(out), size=spec['size'], metatiles=len(b.tables.mt), shapes=len(b.tables.shapes),
                          placements=len(b.m.placements), only=a.only, files=sorted(os.listdir(out)), warnings=b.warnings,
                          triggers=trigger_cells(b))
+                import reservations
+                r['reservations'] = reservations.with_grid(reservations.from_builder(b), *spec['size'])
                 if a.preview or a.overlay:
                     layers = parse_grid((out / 'map.txt').read_text(), b.m.W, b.m.H)
                     if a.preview:
