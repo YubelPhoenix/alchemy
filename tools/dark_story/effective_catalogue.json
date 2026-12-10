@@ -229,6 +229,46 @@
       "context": "MsgVenusLighthouseUhnnnIfOnlyICouldMove",
       "tsv": "Uhnnn... If only I could\\nstand again...{page_break}The lighthouse is open\\nat last, but{pause_20_skippable}{pause_20_skippable} at what\\ncost?{end_wait}",
       "effective": "I can't even stand.\\nWe spent years trying\\nto open that door.{page_break}Now it's open.\\nHow many of us will\\nlive to study it?{end_wait}"
+    },
+    "13108": {
+      "context": "MsgMoonlightLaliveroVisitor",
+      "tsv": "Another lighthouse?\\nVery well. Show me what\\nmakes you so exceptional.{end_wait}",
+      "effective": "Another lighthouse?\\nShow me something worthy\\nof my attention.{end_wait}"
+    },
+    "13109": {
+      "context": "MsgMoonlightLaliveroVisitorMind",
+      "tsv": "I will not watch him fall.\\nNot from so near.{end_wait}",
+      "effective": "He invites disaster.\\nI refuse to be denied\\nmy answer.{end_wait}"
+    },
+    "13110": {
+      "context": "MsgMoonlightLaliveroAfterVisitor",
+      "tsv": "So you survived.\\nGood. I would have been\\nterribly disappointed.{end_wait}",
+      "effective": "So you survived.\\nAt last, something to\\njustify my interest.{end_wait}"
+    },
+    "N302": {
+      "context": "MsgDarkLaliveroAshSurvival",
+      "tsv": "And you couldn't\\nsave either one.\\nThat must hurt.{end_wait}",
+      "effective": "You watched them fall.\\nAll that power, Isaac.\\nDid it help?{end_wait}"
+    },
+    "N304": {
+      "context": "MsgDarkLaliveroAshSearch",
+      "tsv": "You'd search the sea\\nwithout knowing\\nif they're alive?{end_wait}",
+      "effective": "Go on, then. Search.\\nEvery empty shore will\\nremind you of this.{end_wait}"
+    },
+    "N312": {
+      "context": "MsgDarkLaliveroAshStrangers",
+      "tsv": "What difference\\ndoes that make?\\nThey're strangers.{end_wait}",
+      "effective": "They aren't my people.\\nWhy should I care\\nwhat becomes of them?{end_wait}"
+    },
+    "12789": {
+      "context": "MsgWeyardSarahFelixReply",
+      "tsv": "Then his name matters\\nto the search too.\\nSomeone may know him.{end_wait}",
+      "effective": "Then we're looking for\\ntwo survivors, not one.\\nI'll tell the boatmen.{end_wait}"
+    },
+    "12787": {
+      "context": "MsgWeyardSarahLaliveroReturn",
+      "tsv": "The search goes on.\\nHave you learned anything\\nsince we last spoke?{end_wait}",
+      "effective": "I've asked at the wharf.\\nAnything new on your end?{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

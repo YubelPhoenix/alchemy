@@ -1332,7 +1332,8 @@
           "Pass457: completed Lamakan detour (finale, accepted detour, first survey and upper trace) independently enables voluntary warning at mandatory Suhalla briefing, retaining existing Tolbi source priority and West Guard retry. Native 963–968 include missing/legacy controls, accept/refuse and worker delivery. No new flag, scene, reward, Ash Jenna dialogue or story knowledge beyond firsthand search. Natural connected journey remains open.",
           "Pass458: Suhalla-only row 0/formation 387 now budgets one area fire, one Demon Fire and one Meltdown per round, with ordinary Attack fallback, curse-spreading and defense-break targeting preferences. No stats, turns, rewards or dialogue changes to Ash Jenna or Vale. Native diagnostic preliminary 1105, final five-round 1106, earned/unearned entry 1107–1108, ordinary seeded party defeat 1109 (no victory flag). Final battle victory, retry and representative balance remain open. EN bank boundary +0x200 after measured overflow; 304/616 bytes left in banks 07/08.",
           "Pass459: New pre-Colosso Ash Jenna appearance on Tolbi landfall after witnessed Lamakan finale and palace search decision, exploiting the existing rumor. Persistent 0xb87; original earned trace inquiry retained; no credit for unearned witness or changes to later approved encounters. Final native earned accept/refuse and unearned manual inquiry after Continue pass (1126,1127,1129); preliminary versions and failed choice/reload input retained (1122–1125,1128). Natural voyage and full later witness/Colosso/Suhalla chain open.",
-          "Pass459 dated implementation/evidence from landfall 1122–1129; no change in evidence level."
+          "Pass459 dated implementation/evidence from landfall 1122–1129; no change in evidence level.",
+          "Round75: three existing optional Lalivero coda messages sharpen cruelty toward Isaac without new claims or flags. Native full coda completes on final ROM; natural callback sequence remains open."
         ],
         "open_native_failures": [
           {
@@ -1401,7 +1402,8 @@
           "Pass459: Mia corrects Kalay witness after confirmed Kegare victory and party presence; earned and unearned native diagnostic controls passed with Save/Continue. Repeat and Mind Read source added.",
           "Pass459: Kalay witnessed-identity warning has an optional acceptance and separate caravan NPC delivery; earned callback in Lalivero only after actual relay. Native accept/refuse and seeded relay with Save/Continue passed.",
           "Round23: Mogall first encounter walks from eastern trees as silhouette, changes to Mia likeness, returns east and conceals silhouette before cleanup; native reentry, encounter flag and dialogue closure passed on final exact ROM. Not natural campaign acceptance.",
-          "Round74: Actual formation394 victory with strengthened diagnostic party now returns to south street; reuse verified staged three-actor composition and portrait sides through farewell. Native south victory, final dialogue and Save/Continue passed; isolated north victory/aftermath passed with burgundy visitor absent. Combined northern approach reached Jezera instead of Kegare; unresolved. No dialogue, flags or enemy stat changes. Representative tactical balance and natural routes remain open."
+          "Round74: Actual formation394 victory with strengthened diagnostic party now returns to south street; reuse verified staged three-actor composition and portrait sides through farewell. Native south victory, final dialogue and Save/Continue passed; isolated north victory/aftermath passed with burgundy visitor absent. Combined northern approach reached Jezera instead of Kegare; unresolved. No dialogue, flags or enemy stat changes. Representative tactical balance and natural routes remain open.",
+          "Round75: combined northern challenge now targets actor28 with Jezera present (0xcfa) and Aja order revoked (0xa45); actual victory, clear farewell staging and native save/reload pass. Historical Round74 failure retained with corrected rerun. No enemy stats changed."
         ],
         "open_native_failures": [
           {
@@ -1431,7 +1433,7 @@
             "run": "round74-kegare-north-approach-victory",
             "error": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x2032fbc', 'flags': 0, 'duration': 0}; flag 0xa0f != 1",
             "pass": 459,
-            "triage": "Native screenshot shows burgundy visitor Jezera dialogue; isolated retry with 0xcfa clear passes. Combined northern route remains unresolved; no Jezera changes."
+            "triage": "Historical failure retained; Round75 combined rerun passes with both Jezera and order-revoked soldier present, actual victory, farewell and Save/Continue. Earlier placement candidates rejected before final."
           }
         ],
         "next_step": "Native post-victory natural return, repeat and Mind Read readback.; Natural connected witness-to-caravan walk and Lalivero earned callback native verification still open.",
@@ -1479,7 +1481,8 @@
           "Round7 exact-source Mogall report helper checks all 16 flag combinations, message order and repeat; caller wiring retained. Native natural relay not newly tested.",
           "Pass459: Lalivero shore-watch resident grants one Water of Life after completed oil delivery, full inventory retry and one-time flag. 64 host state/capacity cases; actual mGBA reward and Save/Continue pass on diagnostic start. Initial NPC approach missed and retained; coordinate probe corrected it.",
           "Round 22: old Vault fixture returned nominal pass but targeted actor 10, not Sarah; not introduction evidence.",
-          "Round23: native diagnostic actor 25 confirmed, walks to witness (392,360) and returns (392,376); No branch closes without setting fought flag; final exact ROM native pass. Earlier wrong-actor fixture not accepted."
+          "Round23: native diagnostic actor 25 confirmed, walks to witness (392,360) and returns (392,376); No branch closes without setting fought flag; final exact ROM native pass. Earlier wrong-actor fixture not accepted.",
+          "Round75: two existing Lalivero first/revisit responses distinguish active coastal investigation. Native first report and late consent plus return dialogue pass; spar and natural routes remain open."
         ],
         "open_native_failures": [
           {
@@ -3219,7 +3222,8 @@
           "Date corrected unknown -> 449.",
           "Native throne dialogue opening on prior exact build report 472 passed; not Heart portrait or voice acceptance. New exact build report 473 interrupted before Heart live assertion; existing source portrait routing retained, full live visual/voice QA pending.",
           "Pass457 Heart presentation: narrowly scoped Event_ShowMessageAndWait change defers Heart portrait close until message acknowledgement, timeout or fast-forward completion; ordinary speakers retain prior behavior. Exact-source host test covers eight combinations of speaker flag, timeout and fast-forward. Native 480 prior-build throne captured Heart dark mugshot and voice_sound 268; failed assertion used scripted_voice_sound while conversation active. New-build 481 interrupted before reaching Heart. New-build 482 Fuchin interaction passed: flag set, voice 268, dark mugshot visible after 3.5 seconds; A advances, flag clears, next portrait and voice 276. Prior-build control 483 also passed and reading screenshots byte-identical; this does not prove a visible improvement or the reported missing-portrait root cause. Scoped source change is a candidate only, not full character/Throne acceptance. Full native later dialogue, aftermath, audio and natural arrival remain open.",
-          "Pass459 NPC identity: ten actor placements corrected; family sprite guard added to original overlay and forge-plan checks. Custom donor art visual provenance remains open."
+          "Pass459 NPC identity: ten actor placements corrected; family sprite guard added to original overlay and forge-plan checks. Custom donor art visual provenance remains open.",
+          "Round75: Jezera moved to independent flat northern street position (376,184) both Lalivero visits. Native Talk/Mind Read and Kegare combined farewell verify separation; no sprite asset changes."
         ],
         "open_native_failures": [
           {
@@ -3373,7 +3377,8 @@
           "Pass459: 10436 replaced in existing TSV and ledger; four new shore-watch messages. Catalogue verified, 8341 story contracts passed.",
           "Round23: one revised vanilla welcome (04642), no new message allocation, full effective catalogue 6844 TSV rows and layout 1732 messages/2114 pages clean.",
           "Pass459 Round33: existing original Nythera NPC lines 13061/13062/13071/13072/13074/13079 revised for varied voices, 13091 renamed; no new dialogue IDs or vanilla replacements; Jezera name stays developer-only.",
-          "Round40: seven existing dialogue lines revised, 6848 catalogue rows, 8368 contracts, 280 protected messages and 27-column layout passed; native family and pilot reserve diagnostics passed."
+          "Round40: seven existing dialogue lines revised, 6848 catalogue rows, 8368 contracts, 280 protected messages and 27-column layout passed; native family and pilot reserve diagnostics passed.",
+          "Round75: eight registered existing Ashfall revisions (Jezera 3, Ash Jenna 3, Sarah 2); 0 genuine vanilla replacements, 0 additions. 6892 catalogue rows verified; 8412 story contracts; 0 layout violations."
         ],
         "open_native_failures": [
           {
@@ -3555,7 +3560,8 @@
           "Round21: 46 host tests and 2 subtests passed; pair introduction diagnostic runs passed. Goma actor reload candidate remains visually failed.",
           "Round23: final SHA256 90191dd8a972fb3c54a919ea10d2de256a8b8b1c570571a812f9d16b5e60313c; both seeded introduction diagnostics passed; earlier wrong input/coordinate failures retained.",
           "Pass459 Round33 Nythera: exact final English ROM e1a9a27f5fed41c61ea8b13f4b45f8eac243a2451abd0bebaebe0b77df0c2e27; ten diagnostic native passes, 47 focused host tests; water-only pixel differences; no natural campaign acceptance.",
-          "Round74: Round74 exact consolidated ROM: nine passing diagnostics and one retained failed combined northern Kegare route; 15 focused host passes and one inherited xfail; 8412 story contracts, no layout errors. No natural acceptance promotion."
+          "Round74: Round74 exact consolidated ROM: nine passing diagnostics and one retained failed combined northern Kegare route; 15 focused host passes and one inherited xfail; 8412 story contracts, no layout errors. No natural acceptance promotion.",
+          "Round75: six final diagnostics pass, including combined northern Kegare victory and farewell, Jezera Talk/Mind Read both visits, Sarah first/revisit, Ash Jenna coda. Two earlier visually unsuitable placements retained. 9 host tests. No natural acceptance."
         ],
         "open_native_failures": [
           {
@@ -3988,7 +3994,7 @@
             "run": "round74-kegare-north-approach-victory",
             "error": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x2032fbc', 'flags': 0, 'duration': 0}; flag 0xa0f != 1",
             "pass": 459,
-            "triage": "Native screenshot shows burgundy visitor Jezera dialogue; isolated retry with 0xcfa clear passes. Combined northern route remains unresolved; no Jezera changes."
+            "triage": "Historical failure retained; Round75 combined rerun passes with both Jezera and order-revoked soldier present, actual victory, farewell and Save/Continue. Earlier placement candidates rejected before final."
           }
         ],
         "next_step": "Natural routes and representative combat remain open; preserve all prior evidence.; Continue natural route and representative tactical fixture work.; Use pinned diagnostic fixture for deliberate healing, defensive Psynergy, Djinn and summon tactics; verify actual victory/rewards/persistence and natural endgame party acquisition separately.; Extend the verified natural boulder chain through Felix rescue and disaster.; Restore exact host linker/binutils and libutf8proc development/runtime packages, then reproduce native build and test candidate.; Kalay identity/privacy natural connected route and remaining visual/dialogue acceptance.; Maintain diagnostic vs natural distinction, native full campaign and other open failures.; Pass459 follow-up: native connected Tolbi-to-Iodem and late/legacy controls.; Natural Harmel and full battle outcome tests; keep diagnostic distinction.; Natural progression and full battle outcome coverage remain required.; Exact-build natural connected campaign and broader old-save regression.; Round4 update: Resume from exact earned plaza save, continue existing assignments; retain all diagnostic distinctions and remaining CI/compatibility gates.; Round5 update: resume from earned adult Vale native-save-23.sav; do not reconstruct opening. Complete alternate survivor-return route from earlier earned checkpoint, adult reward outcomes and revised dialogue readback. Full Vale acceptance still pending.; Round6 update: Continue from earned adult reward saves; parallelize independent acceptance tests; full native campaign pending.; Round7: Continue Campaignforge from new earned saves; retain separate diagnostic and natural evidence, Qt parity and full CI remain open.; Round8: Reuse six recorded successful scenarios and exact save chain, no rerouting. Full CI and Qt parity remain open.; Natural routes and guardian victory/reward/representative difficulty remain open.",

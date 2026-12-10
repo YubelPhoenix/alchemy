@@ -1,0 +1,63 @@
+{
+  "base": "ae46c9c503",
+  "new_ids": 0,
+  "vanilla_replacements": 0,
+  "revisions": [
+    {
+      "id": "13108",
+      "context": "MsgMoonlightLaliveroVisitor",
+      "original": "Another lighthouse?\\nVery well. Show me what\\nmakes you so exceptional.{end_wait}",
+      "revised": "Another lighthouse?\\nShow me something worthy\\nof my attention.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "13109",
+      "context": "MsgMoonlightLaliveroVisitorMind",
+      "original": "I will not watch him fall.\\nNot from so near.{end_wait}",
+      "revised": "He invites disaster.\\nI refuse to be denied\\nmy answer.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "13110",
+      "context": "MsgMoonlightLaliveroAfterVisitor",
+      "original": "So you survived.\\nGood. I would have been\\nterribly disappointed.{end_wait}",
+      "revised": "So you survived.\\nAt last, something to\\njustify my interest.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "10891",
+      "context": "MsgDarkLaliveroAshSurvival",
+      "original": "And you couldn't\\nsave either one.\\nThat must hurt.{end_wait}",
+      "revised": "You watched them fall.\\nAll that power, Isaac.\\nDid it help?{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "10893",
+      "context": "MsgDarkLaliveroAshSearch",
+      "original": "You'd search the sea\\nwithout knowing\\nif they're alive?{end_wait}",
+      "revised": "Go on, then. Search.\\nEvery empty shore will\\nremind you of this.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "10901",
+      "context": "MsgDarkLaliveroAshStrangers",
+      "original": "What difference\\ndoes that make?\\nThey're strangers.{end_wait}",
+      "revised": "They aren't my people.\\nWhy should I care\\nwhat becomes of them?{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12789",
+      "context": "MsgWeyardSarahFelixReply",
+      "original": "Then his name matters\\nto the search too.\\nSomeone may know him.{end_wait}",
+      "revised": "Then we're looking for\\ntwo survivors, not one.\\nI'll tell the boatmen.{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    },
+    {
+      "id": "12787",
+      "context": "MsgWeyardSarahLaliveroReturn",
+      "original": "The search goes on.\\nHave you learned anything\\nsince we last spoke?{end_wait}",
+      "revised": "I've asked at the wharf.\\nAnything new on your end?{end_wait}",
+      "classification": "existing Ashfall dialogue revision"
+    }
+  ]
+}
