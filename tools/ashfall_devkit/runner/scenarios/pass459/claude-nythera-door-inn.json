@@ -1,0 +1,67 @@
+{
+ "name": "Nythera rebuilt exterior: inn door, in and back (reciprocal entrance 3)",
+ "start": {
+  "mode": "diagnostic",
+  "scene": "SceneId_NorthroadMoonlightVillage",
+  "entrance": 3,
+  "xz": [
+   440,
+   184
+  ],
+  "flags": [
+   "0x855",
+   "0x854",
+   "0x850",
+   "0x96f",
+   "0x89f",
+   "0x8e2",
+   "0xcfa"
+  ]
+ },
+ "steps": [
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "near": [
+     440,
+     184,
+     4
+    ]
+   }
+  },
+  {
+   "shot": "outside"
+  },
+  {
+   "press": "UP",
+   "hold": 0.5,
+   "wait": 1.4
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightInn"
+   }
+  },
+  {
+   "shot": "inside"
+  },
+  {
+   "press": "DOWN",
+   "hold": 0.5,
+   "wait": 1.4
+  },
+  {
+   "expect": {
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "near": [
+     440,
+     184,
+     12
+    ]
+   }
+  },
+  {
+   "shot": "returned"
+  }
+ ]
+}

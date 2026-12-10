@@ -272,6 +272,30 @@ const struct Trigger *Scene_GetTriggers(void) {
 
 /* First visit: an unnamed resident attacks, recovers and flees. Her identity,
  * nature and reason for attacking remain deliberately undisclosed. */
+#include "nythera_exterior_walkable.inc"
+
+/* Nythera's exterior was rebuilt (December 9, 2026). A save made under the earlier layout restores the party where
+ * it stood then, which may now be rock, water or a terrace face. If the leader's kept position is not walkable
+ * ground of this layout, place the party at the world-map arrival instead of stranding it. Positions recorded in this
+ * layout are always walkable, so ordinary returns keep their place. */
+static void Northroad_NytheraSettleKeptPosition(void) {
+    struct Actor *leader;
+    s32 cx, cz;
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+        return;
+    leader = Actor_Get(ACTOR_PARTY_LEADER);
+    if (leader == NULL)
+        return;
+    cx = leader->x.part.pixel >> 4;
+    cz = leader->z.part.pixel >> 4;
+    if (cx >= 0 && cx < NYTHERA_EXTERIOR_W && cz >= 0 && cz < NYTHERA_EXTERIOR_H &&
+        (sNytheraExteriorWalkable[cz][cx >> 3] & (1 << (cx & 7))))
+        return;
+    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(296), PIXELS(488));
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+    MapGrid_CenterOnFollowedPoint();
+}
+
 #define ACTOR_MOONLIGHT_BURGUNDY (ACTOR_FIRST_PLACED + 8)
 static void Northroad_MoonlightFirstArrival(void) {
     if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
@@ -328,6 +352,7 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) {
         GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        Northroad_NytheraSettleKeptPosition();
         Northroad_MoonlightFirstArrival();
     }
     if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
