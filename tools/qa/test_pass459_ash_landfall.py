@@ -11,6 +11,9 @@ def test_decoy_lifecycle():
     run_c('''#include <assert.h>
 #include <string.h>
 #define PIXELS(x) (x)
+#define SPEAKER_WINDOW_ABOVE 0x4000
+#define SPEAKER_PORTRAIT_LEFT 0x1000
+#define SPEAKER_PORTRAIT_RIGHT 0x2000
 #define SPRITE_COLOR_NORMAL 0
 #define EMOTE_IN_FRONT 1
 #define EMOTE_QUESTION 2
@@ -21,14 +24,16 @@ static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;if(x==FLAG_WEYARD_ASH_DOCKS_DECOY)writes++;}
 static void GameFlag_Clear(int x){assert(x==FLAG_DARK_ASH_JENNA_SPEAKING);f[x]=0;}
 static int Actor_GetById(int a){assert(a==ACTOR_DOCKS_ASH_DECOY);return present;}
-static void Actor_SetPosition(int a,int x,int z){assert(a==ACTOR_DOCKS_ASH_DECOY);assert((x==392&&z==280)||(x==-64&&z==-64));position=x;}
+static void Actor_SetPosition(int a,int x,int z){assert(a==ACTOR_DOCKS_ASH_DECOY);assert((x==360&&z==296)||(x==-64&&z==-64));position=x;}
 static void Actor_FaceActor(int a,int b,int c){assert(!c&&a!=b);faces++;}
 static void Actor_ShowEmote(int a,int e,int frames){assert(a==ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP&&e==3&&frames==30);emotes++;}
 static void Actor_ConfigureSpriteColor(int a,int c){assert(a==ACTOR_DOCKS_ASH_DECOY&&c==SPRITE_COLOR_NORMAL);}
-static void AshWarp_In(int a){assert(a==ACTOR_DOCKS_ASH_DECOY&&position==392);ins++;}
-static void AshWarp_Out(int a){assert(a==ACTOR_DOCKS_ASH_DECOY&&position==392&&!f[FLAG_DARK_ASH_JENNA_SPEAKING]);outs++;}
+static void AshWarp_In(int a){assert(a==ACTOR_DOCKS_ASH_DECOY&&position==360);ins++;}
+static void AshWarp_Out(int a){assert(a==ACTOR_DOCKS_ASH_DECOY&&position==360&&!f[FLAG_DARK_ASH_JENNA_SPEAKING]);outs++;}
+static void FieldCamera_MoveWithinMapBounds(int x,int y,int z,int glide){assert(x==384&&y==-1&&z==276&&!glide);}
+static void FieldCamera_FollowActor(int a,int keep){assert(a==ACTOR_PARTY_LEADER&&keep==1);}
 static void Event_SetMessageId(int m){msg=m;}
-static void Event_ShowMessageAndWait(int a,int b){assert(!b&&n<8);actor[n]=a;voice[n]=f[FLAG_DARK_ASH_JENNA_SPEAKING];log[n++]=msg;}
+static void Event_ShowMessageAndWait(int a,int b){assert(!b&&n<8);actor[n]=a&0xfff;voice[n]=f[FLAG_DARK_ASH_JENNA_SPEAKING];log[n++]=msg;}
 '''+body+'''
 int main(void){for(int bits=0;bits<(1<<COUNT);bits++)for(present=0;present<2;present++){
  for(int i=0;i<COUNT;i++)f[i]=(bits>>i)&1;

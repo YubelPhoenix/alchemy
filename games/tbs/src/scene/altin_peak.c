@@ -228,7 +228,7 @@ static s32 AltinPeak_SupplyVictory(void) {
 // Retreat and a rejected encounter request return them to their parked state.
 static void AltinPeak_StageSupplyCrew(s32 visible) {
   s32 i;
-  static const s16 positions[3][2] = {{72, 152}, {104, 128}, {136, 112}};
+  static const s16 positions[3][2] = {{168, 120}, {232, 120}, {264, 120}};
   for (i = 0; i < 3; i++) {
     s32 id = ACTOR_WEST_EXIT_RELIEF_CHIEF + i;
     if (!Actor_GetById(id)) continue;
@@ -244,31 +244,48 @@ static void AltinPeak_ChallengeSupplyGuard(void) {
   if (!AltinPeak_SupplyActive() || gFieldWork->encounter ||
       gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
+  // Lead Isaac around the crate onto the broad upper passage.
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 73, 190);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 64, 176);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 72, 160);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 104, 136);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 120, 120);
   AltinPeak_StageSupplyCrew(1);
   // Frame the ambush rather than leaving the crew above the camera.
-  FieldCamera_MoveWithinMapBounds(PIXELS(120), 0, PIXELS(174), 0);
+  FieldCamera_MoveWithinMapBounds(PIXELS(184), 0, PIXELS(120), 0);
   Event_WaitFrames(12);
   Event_SetMessageId(MsgWeyardAltinSupplyDocket);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_PARTY_LEADER, 0);
   if (GameFlag_Get(FLAG_WEYARD_MOGALL_FREIGHT_HEARD)) {
     Event_SetMessageId(MsgWeyardAltinFreightRecall);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_PARTY_LEADER, 0);
   }
   if (Actor_GetById(ACTOR_WEST_EXIT_RELIEF_CHIEF)) {
     Event_SetMessageId(MsgWeyardAltinReliefChief);
-    Event_ShowMessageAndWait(ACTOR_WEST_EXIT_RELIEF_CHIEF, 0);
+    Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_RIGHT |
+                             ACTOR_WEST_EXIT_RELIEF_CHIEF, 0);
   }
   Event_SetMessageId(MsgWeyardAltinSupplyThreat);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardAltinSupplyPrepare);
-  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  Event_OpenMessage(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                    ACTOR_PARTY_LEADER, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
     Event_SetMessageId(MsgWeyardAltinSupplyWithdraw);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_PARTY_LEADER, 0);
     // Retreat to the established tunnel entrance, north of exit trigger 4.
     // The pending flag and the locked exit remain unchanged.
     AltinPeak_StageSupplyCrew(0);
     Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 104, 136);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 72, 160);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 64, 176);
     Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 73, 190);
     Event_End();
     return;
@@ -284,6 +301,7 @@ static void AltinPeak_ChallengeSupplyGuard(void) {
     Battle_SetType(BATTLE_TYPE_SCRIPTED);
   } else {
     AltinPeak_StageSupplyCrew(0);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
     gFieldWork->encounter = 0;
     gSaveBlock.special = oldSpecial;
     gSaveBlock.battleMusic = oldMusic;

@@ -357,7 +357,9 @@ static void KalayTolbiDocks_AshLandfallDecoy(void) {
       GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_SOURCE) ||
       GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_WITNESS) ||
       !Actor_GetById(ACTOR_DOCKS_ASH_DECOY)) return;
-  Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(392), PIXELS(280));
+  // Keep the encounter on the open dock, away from the northern barrel.
+  FieldCamera_MoveWithinMapBounds(PIXELS(384), -1, PIXELS(276), 0);
+  Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(360), PIXELS(296));
   Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DOCKS_ASH_DECOY, 0);
   AshWarp_In(ACTOR_DOCKS_ASH_DECOY);
@@ -366,23 +368,27 @@ static void KalayTolbiDocks_AshLandfallDecoy(void) {
   Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
   Actor_FaceActor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, ACTOR_DOCKS_ASH_DECOY, 0);
   Event_SetMessageId(MsgWeyardAshDockBait);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_ASH_DECOY, 0);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_DOCKS_ASH_DECOY, 0);
   GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
   // The civilian refuses to turn a rumor into an eyewitness account.
   // This is not a completed source interview: the player still investigates.
   Actor_ShowEmote(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP,
                   EMOTE_IN_FRONT | EMOTE_QUESTION, 30);
   Event_SetMessageId(MsgWeyardAshDockWitnessResists);
-  Event_ShowMessageAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_RIGHT |
+                           ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
   Actor_FaceActor(ACTOR_DOCKS_ASH_DECOY, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardAshDockIsaac);
-  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | ACTOR_PARTY_LEADER, 0);
   GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
   Event_SetMessageId(MsgWeyardAshDockThreat);
-  Event_ShowMessageAndWait(ACTOR_DOCKS_ASH_DECOY, 0);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_ABOVE | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_DOCKS_ASH_DECOY, 0);
   GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
   AshWarp_Out(ACTOR_DOCKS_ASH_DECOY);
   Actor_SetPosition(ACTOR_DOCKS_ASH_DECOY, PIXELS(-64), PIXELS(-64));
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   GameFlag_Set(FLAG_WEYARD_ASH_DOCKS_DECOY);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
   Actor_FaceActor(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, ACTOR_PARTY_LEADER, 0);
@@ -420,8 +426,9 @@ static void KalayTolbiDocks_GreetArrivals(void) {
   GameFlag_Set(FLAG_TOLBI_DOCKS_ARRIVALS_GREETED);
   Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 392, 296);
   Actor_SetSpeed(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0x13333, 0x9999);
-  Actor_WalkToAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 408, 296);
-  Actor_FaceDirection(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, FACING_WEST, 0);
+  // Leave the eastern side of Isaac free for his portrait.
+  Actor_WalkToAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 376, 296);
+  Actor_FaceDirection(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, FACING_EAST, 0);
   Event_WaitFrames(20);
   // At landfall, apply the party's policy without claiming to have found Jenna.
   // Sarah's registry is an independent initiative; never advance her quest here.
@@ -454,6 +461,11 @@ static void KalayTolbiDocks_GreetArrivals(void) {
     Event_SetMessageId(MsgWeyardDockMissingReply);
     Event_ShowMessageAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 0);
   }
+  // Restore the witness's normal talk position without crossing Isaac.
+  Actor_WalkToAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 376, 312);
+  Actor_WalkToAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 408, 312);
+  Actor_WalkToAndWait(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, 408, 296);
+  Actor_FaceDirection(ACTOR_MAN_HEARING_OF_THE_SCARY_TRIP, FACING_WEST, 0);
   Event_End();
 }
 
