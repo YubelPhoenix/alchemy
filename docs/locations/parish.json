@@ -120,6 +120,12 @@
       "kind": "diagnostic",
       "status": "passed",
       "evidence": "Round90 recovery: eight reports, 150 steps; initial path and base-save configuration failures retained separately."
+    },
+    {
+      "test": "Round91 two-bed shelter entry, collision, ordinary dialogue, Mind Read and return",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Round91 recovery: r91-shelter-native/report.json, 31 steps; initial incorrect actor assertion separately retained."
     }
   ],
   "visual_findings": [
