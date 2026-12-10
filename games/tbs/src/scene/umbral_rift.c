@@ -855,11 +855,18 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgWeyardRiftHeartEarlyIsaac, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre024, ACTOR_PARTY_LEADER);
-  UmbralRift_Say(MsgDarkRiftPre025, ACTOR_RIFT_HEART);
+  // A defeated Heart already knows Isaac is not Matthew; the resemblance
+  // still provokes her. Preserve the original exchange on every other route.
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+    UmbralRift_Say(MsgRiftHeartSuhallaRecognition, ACTOR_RIFT_HEART);
+  else
+    UmbralRift_Say(MsgDarkRiftPre025, ACTOR_RIFT_HEART);
   // The rebuke interrupts Heart and redirects their attention to one another.
   Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_RIFT_HEART, 8);
   Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre028, ACTOR_RIFT_MYSTERY);
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+    UmbralRift_Say(MsgRiftMysterySuhallaRebuke, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre029, ACTOR_RIFT_HEART);
   UmbralRift_Say(MsgDarkRiftPre030, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre038, ACTOR_RIFT_MYSTERY);

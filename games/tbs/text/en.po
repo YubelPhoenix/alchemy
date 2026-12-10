@@ -70978,3 +70978,11 @@ msgstr "How do you know my name?{end_wait}"
 msgctxt "MsgRiftWraithRitualReply"
 msgid "13148"
 msgstr "You haven't met me yet.{end_wait}"
+
+msgctxt "MsgRiftHeartSuhallaRecognition"
+msgid "13149"
+msgstr "I know you're not him.\nBut I can't look at you\nwithout seeing him!{end_wait}"
+
+msgctxt "MsgRiftMysterySuhallaRebuke"
+msgid "13150"
+msgstr "His face means nothing.\nHis power is what I need.{end_wait}"
