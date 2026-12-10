@@ -226,6 +226,11 @@ static void UmbralRift_Say(s32 message, s32 actor) {
   if (UMBRAL_SCENE_IS(UmbralThrone) && !GameFlag_Get(FLAG_DARK_RIFT_BEATEN))
     Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_BOTTOM_BAND |
         (heartSpeaking ? SPEAKER_PORTRAIT_RIGHT : SPEAKER_PORTRAIT_LEFT), 0, 20);
+  else if (UMBRAL_SCENE_IS(UmbralRitual) &&
+           !GameFlag_Get(FLAG_DARK_RIFT_KARIS_FOUGHT) &&
+           !GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN))
+    Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_BOTTOM_BAND |
+                             SPEAKER_PORTRAIT_LEFT, 0, 20);
   else
     Event_ShowMessageThenWait(actor, 0, 20);
   if (UMBRAL_SCENE_IS(UmbralThrone) &&
@@ -1277,6 +1282,20 @@ static void UmbralRift_KarisSay(s32 message, s32 actor) {
   Actor_ConfigureSpriteColor(ACTOR_RITUAL_KARIS, SPRITE_COLOR_BLACK);
 }
 
+// Only an actual spoken encounter changes this greeting. The silent
+// Fractured Hall glimpse cannot establish that she knows Ivan's name.
+static void UmbralRift_RitualGreeting(void) {
+  if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED)) {
+    UmbralRift_KarisSay(MsgRiftWraithRitualRecognizes, ACTOR_RITUAL_KARIS);
+    UmbralRift_KarisSay(MsgRiftWraithRitualIvan, ACTOR_IVAN);
+    UmbralRift_KarisSay(MsgRiftWraithRitualReply, ACTOR_RITUAL_KARIS);
+  } else {
+    UmbralRift_KarisSay(MsgDarkRiftKaris001, ACTOR_RITUAL_KARIS);
+    UmbralRift_KarisSay(MsgDarkRiftKaris002, ACTOR_IVAN);
+    UmbralRift_KarisSay(MsgDarkRiftKaris003, ACTOR_RITUAL_KARIS);
+  }
+}
+
 /// The Wraith recognizes Ivan, despises his companions, and attacks.
 static void UmbralRift_SeeRitual(void) {
   s16 oldSpecial, oldMusic;
@@ -1285,15 +1304,17 @@ static void UmbralRift_SeeRitual(void) {
       gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
       GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
-  UmbralRift_KarisSay(MsgDarkRiftKaris001, ACTOR_RITUAL_KARIS);
-  UmbralRift_KarisSay(MsgDarkRiftKaris002, ACTOR_IVAN);
-  UmbralRift_KarisSay(MsgDarkRiftKaris003, ACTOR_RITUAL_KARIS);
+  // Frame both figures above the fixed dialogue band without moving either.
+  FieldCamera_MoveWithinMapBounds(PIXELS(136), -1, PIXELS(144), 1);
+  FieldCamera_WaitForArrival();
+  UmbralRift_RitualGreeting();
   UmbralRift_KarisSay(MsgDarkRiftKaris010, ACTOR_GARET);
   UmbralRift_KarisSay(MsgDarkRiftKaris011, ACTOR_RITUAL_KARIS);
   UmbralRift_KarisSay(MsgDarkRiftKaris012, ACTOR_MIA);
   UmbralRift_KarisSay(MsgDarkRiftKaris013, ACTOR_RITUAL_KARIS);
   UmbralRift_KarisSay(MsgDarkRiftKaris014, ACTOR_PARTY_LEADER);
   UmbralRift_KarisSay(MsgDarkRiftKaris006, ACTOR_RITUAL_KARIS);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_UMBRAL_KARIS, 0);

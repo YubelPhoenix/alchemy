@@ -70966,3 +70966,15 @@ msgstr "Because it might be true.\nI owe it to her to check.{page_break}You beat
 msgctxt "MsgSarahTolbiRematch"
 msgid "13145"
 msgstr "You know my reach by now.\nThis time I will make\nyou come to me.{end_wait}"
+
+msgctxt "MsgRiftWraithRitualRecognizes"
+msgid "13146"
+msgstr "So you came, Ivan.\nYou still have no idea\nwho I am.{end_wait}"
+
+msgctxt "MsgRiftWraithRitualIvan"
+msgid "13147"
+msgstr "You knew my name.\nBut I've never seen you\nbefore this place.{end_wait}"
+
+msgctxt "MsgRiftWraithRitualReply"
+msgid "13148"
+msgstr "You don't remember.\nOf course you don't.{end_wait}"
