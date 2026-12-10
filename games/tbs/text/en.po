@@ -70839,81 +70839,81 @@ msgstr "Nythera"
 
 msgctxt "MsgMoonlightBilibinVisitor"
 msgid "13092"
-msgstr "I thought the daylight\nwould hurt more than this.\nI wanted to see you.{end_wait}"
+msgstr "So this is your world.\nA rather ordinary place,\nfor such a curious human.{end_wait}"
 
 msgctxt "MsgMoonlightBilibinVisitorMind"
 msgid "13093"
-msgstr "He did not strike back.\nWhy?{end_wait}"
+msgstr "He could have struck back.\nWhy did he not?{end_wait}"
 
 msgctxt "MsgMoonlightVisitorReturn"
 msgid "13094"
-msgstr "You came back...\nI thought I had frightened\nyou away.{end_wait}"
+msgstr "Back so soon?\nI see you have better\ntaste than your companions.{end_wait}"
 
 msgctxt "MsgMoonlightVisitorReturnMind"
 msgid "13095"
-msgstr "I know his footsteps now.\nEven in the mist.{end_wait}"
+msgstr "Those footsteps again.\nI knew it was him.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanVisitor"
 msgid "13096"
-msgstr "You look tired.\nHere, take this.\nIt will help.{end_wait}"
+msgstr "You look dreadful.\nTake this before you\nembarrass yourself.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanVisitorAfter"
 msgid "13097"
-msgstr "You need not thank me.\nI only wanted to know\nyou were safe.{end_wait}"
+msgstr "Do not make a habit of\nrequiring my assistance.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanVisitorFull"
 msgid "13098"
-msgstr "Oh... There is no room.\nI can wait.{end_wait}"
+msgstr "No room? How careless.\nReturn when you have\nmade space for it.{end_wait}"
 
 msgctxt "MsgMoonlightVeylanVisitorMind"
 msgid "13099"
-msgstr "His hands are warm.\nI wonder what that is like.{end_wait}"
+msgstr "That pulse again.\nWhy does it intrigue me?{end_wait}"
 
 
 msgctxt "MsgMoonlightTolbiVisitor"
 msgid "13100"
-msgstr "All these voices...\nI could hear yours\nabove them.{end_wait}"
+msgstr "Such a din. Is this what\nhumans call a festival?\nAt least you are here.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiVisitorMind"
 msgid "13101"
-msgstr "How do they bear\nso much noise?{end_wait}"
+msgstr "They jostle one another\nlike insects.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiFinalsVisitor"
 msgid "13102"
-msgstr "They cheer for blood?\nPlease be careful.{end_wait}"
+msgstr "They cheer for blood?\nSurely you can do better\nthan amuse this rabble.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiFinalsVisitorMind"
 msgid "13103"
-msgstr "I cannot go in there.\nToo many eyes.{end_wait}"
+msgstr "Let them cheer.\nI want to see what he does.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiAfterVisitor"
 msgid "13104"
-msgstr "I saw you come back.\nI had to see for myself\nthat you were alive.{end_wait}"
+msgstr "Not entirely unimpressive.\nYou seem rather pleased\nwith yourself.{end_wait}"
 
 msgctxt "MsgMoonlightTolbiAfterVisitorMind"
 msgid "13105"
-msgstr "He has friends.\nWhy do I still follow?{end_wait}"
+msgstr "How quickly they adore him.\nDo they even know him?{end_wait}"
 
 msgctxt "MsgMoonlightGateVisitor"
 msgid "13106"
-msgstr "Please, let me see.\nAre you hurt?\nNo? Then go.{end_wait}"
+msgstr "You crossed that desert?\nSuch remarkable persistence\nfor such a foolish human.{end_wait}"
 
 msgctxt "MsgMoonlightGateVisitorMind"
 msgid "13107"
-msgstr "I cannot follow him\nthrough every door.{end_wait}"
+msgstr "He makes such poor choices.\nYet here I am again.{end_wait}"
 
 msgctxt "MsgMoonlightLaliveroVisitor"
 msgid "13108"
-msgstr "Will you be gone long?\nI will wait here.\nDo not ask me why.{end_wait}"
+msgstr "Another lighthouse?\nVery well. Show me what\nmakes you so exceptional.{end_wait}"
 
 msgctxt "MsgMoonlightLaliveroVisitorMind"
 msgid "13109"
-msgstr "If he does not come back,\nwhat will I do?{end_wait}"
+msgstr "I will not watch him fall.\nNot from so near.{end_wait}"
 
 msgctxt "MsgMoonlightLaliveroAfterVisitor"
 msgid "13110"
-msgstr "I heard the earth shake.\nI came looking for you.\nI am glad you are alive.{end_wait}"
+msgstr "So you survived.\nGood. I would have been\nterribly disappointed.{end_wait}"
 
 msgctxt "MsgMoonlightLaliveroAfterVisitorMind"
 msgid "13111"
-msgstr "I want to go with him.\nBut I must not ask.{end_wait}"
+msgstr "Why did I come so far?\nHe is merely human.{end_wait}"
