@@ -770,7 +770,8 @@
           "Pass457 Gaol locker feedback: three missing physical-evidence hints, no phantom evidence or new flags/items. Six successful native diagnostic reports 914–918 and 920: three missing-clue cases; full and one-slot inventory; full native save reused byte-exact, two actual Herbs consumed through menu, Vest then deferred Vial earned, both persist through Save/Continue. Failure 919 retained (diagonal facing entered wrong menu). No natural chain or architecture acceptance.",
           "Round8 escort regression bounded before independent ration followup; original assertion passed. No runtime change.",
           "Pass459 NPC identity: corrected Ward prisoner from Garet’s mother to an unnamed blue-dress sprite; before/after native interaction and permanent release replay passed.",
-          "Round74: Additional Warded Vest native equip/unequip on Isaac class3 (PP +7, Def +6, Jupiter Resist +10) with native Save/Continue. Prior class2 proof retained. Existing natural location/visual/music gates remain."
+          "Round74: Additional Warded Vest native equip/unequip on Isaac class3 (PP +7, Def +6, Jupiter Resist +10) with native Save/Continue. Prior class2 proof retained. Existing natural location/visual/music gates remain.",
+          "Round76: Native TLA-derived stone floor circulation spine across intake/ward/archive (114/148/123 changed art cells including gate donors). Geometry, triggers, scripts and original metatiles unchanged. Three exact-ROM diagnostics pass (intake evidence/open, permanent ward release/reload, archive Vest/Vial claim/repeat/reload). 16 focused host passes and 3 inherited xfails. Continuous connected route, author visual and music approval remain open."
         ],
         "open_native_failures": [
           {
@@ -1547,7 +1548,8 @@
           "Pass457 throne/Atropos: Throne choreography faces Isaac at recognition, ??? during rebuke, then Isaac before battle. Native 818/820 verify exact placed actor facing, unchanged coordinates and paired defeat flag cleanup; Save/Continue 820. Protected dialogue unchanged.",
           "Pass457: Revised early Fuchin/Altin command exchange (12082–12086), preserves protected introduction; Heart turns toward commander for rebuke, back to Isaac. Native full first-meeting diagnostics pass both routes. No new identity or injury disclosure.",
           "Round21: Fuchin and alternate Altin staged approach, confrontation and retreat; native diagnostic routes passed. Natural campaign encounter not accepted yet.",
-          "Round73: fixed throne audience camera and opt-in bottom message band (no bank expansion), safe southern Heart-side approach repositioning, victory entrance moved to clear center aisle. Exact final ROM 473060851c71 central audience/formation389/defeat and Save/Continue passed; southern Heart-side audience/formation389 passed. All 11 focused tests passed. Actual strengthened diagnostic attack-only victory attempt failed by defeat (both bosses retain HP); no stats changed. Paired victory/aftermath, balance, other approach angles, visual approval and natural route remain open."
+          "Round73: fixed throne audience camera and opt-in bottom message band (no bank expansion), safe southern Heart-side approach repositioning, victory entrance moved to clear center aisle. Exact final ROM 473060851c71 central audience/formation389/defeat and Save/Continue passed; southern Heart-side audience/formation389 passed. All 11 focused tests passed. Actual strengthened diagnostic attack-only victory attempt failed by defeat (both bosses retain HP); no stats changed. Paired victory/aftermath, balance, other approach angles, visual approval and natural route remain open.",
+          "Round76: level40 ordinary-stat paired battle attempt failed, plan execution incomplete; preserve failure, no balance conclusion or source change."
         ],
         "open_native_failures": [
           {
@@ -1578,6 +1580,12 @@
             "error": "fight ended defeat, wanted victory",
             "pass": 459,
             "triage": "Strengthened diagnostic basic attacks; no balance conclusion. Final exact ROM failure retained."
+          },
+          {
+            "run": "round76-throne-tactical-command-probe",
+            "error": "fight ended defeat, wanted victory",
+            "pass": 459,
+            "triage": "Ordinary-stat level40 synthetic six-Djinn fixture; intended Psynergy plan did not execute (only 2 explicit attack commands recorded), so not tactical-balance evidence. Final remaining HP 5579 and 6500. No boss stats changed."
           }
         ],
         "next_step": "Verify Heart Throne later lines and aftermath, decide whether to retain scoped lifetime change based on differentiating native evidence, complete character outcomes with checkpoint segmentation; rotate substantial mandatory campaign, dungeon/settlement architecture and independent naval disembarkation. Preserve all Claude assignments, no new scope.",
@@ -1615,7 +1623,8 @@
           "Pass457: Revised early inquiry/restraint and departure; same shared first-contact route, no revealed identity or destination. Native full first-meeting diagnostics pass.",
           "Pass457 paired throne commander (enemy 160, formation 389) now uses P-Vortex against multiple living buffed allies while Heart stands; utility uses staged cooldowns and available PP; re-pick fallback Ransnetz; no solo awakening/rescue or identity changes. Native diagnostic 953: actual Forge buffed four living allies, P-Vortex cleared all four and set cooldown=2. 954 full unbuffed guard round passed. Synthetic level-40 six-Djinn fixture; no full victory or balance certification.",
           "Round21: visible approach and departure with Heart in Fuchin and Altin; authority established through blocking movement. Both native diagnostic routes passed.",
-          "Round73: fixed throne audience camera and opt-in bottom message band (no bank expansion), safe southern Heart-side approach repositioning, victory entrance moved to clear center aisle. Exact final ROM 473060851c71 central audience/formation389/defeat and Save/Continue passed; southern Heart-side audience/formation389 passed. All 11 focused tests passed. Actual strengthened diagnostic attack-only victory attempt failed by defeat (both bosses retain HP); no stats changed. Paired victory/aftermath, balance, other approach angles, visual approval and natural route remain open."
+          "Round73: fixed throne audience camera and opt-in bottom message band (no bank expansion), safe southern Heart-side approach repositioning, victory entrance moved to clear center aisle. Exact final ROM 473060851c71 central audience/formation389/defeat and Save/Continue passed; southern Heart-side audience/formation389 passed. All 11 focused tests passed. Actual strengthened diagnostic attack-only victory attempt failed by defeat (both bosses retain HP); no stats changed. Paired victory/aftermath, balance, other approach angles, visual approval and natural route remain open.",
+          "Round76: level40 ordinary-stat paired battle attempt failed, plan execution incomplete; preserve failure, no balance conclusion or source change."
         ],
         "open_native_failures": [
           {
@@ -1648,6 +1657,12 @@
             "error": "fight ended defeat, wanted victory",
             "pass": 459,
             "triage": "Strengthened diagnostic basic attacks; no balance conclusion. Final exact ROM failure retained."
+          },
+          {
+            "run": "round76-throne-tactical-command-probe",
+            "error": "fight ended defeat, wanted victory",
+            "pass": 459,
+            "triage": "Ordinary-stat level40 synthetic six-Djinn fixture; intended Psynergy plan did not execute (only 2 explicit attack commands recorded), so not tactical-balance evidence. Final remaining HP 5579 and 6500. No boss stats changed."
           }
         ],
         "next_step": "Preserve remaining protected dialogue; native readback of revised #11258, paired battle and remaining existing requirements.",
@@ -3561,7 +3576,8 @@
           "Round23: final SHA256 90191dd8a972fb3c54a919ea10d2de256a8b8b1c570571a812f9d16b5e60313c; both seeded introduction diagnostics passed; earlier wrong input/coordinate failures retained.",
           "Pass459 Round33 Nythera: exact final English ROM e1a9a27f5fed41c61ea8b13f4b45f8eac243a2451abd0bebaebe0b77df0c2e27; ten diagnostic native passes, 47 focused host tests; water-only pixel differences; no natural campaign acceptance.",
           "Round74: Round74 exact consolidated ROM: nine passing diagnostics and one retained failed combined northern Kegare route; 15 focused host passes and one inherited xfail; 8412 story contracts, no layout errors. No natural acceptance promotion.",
-          "Round75: six final diagnostics pass, including combined northern Kegare victory and farewell, Jezera Talk/Mind Read both visits, Sarah first/revisit, Ash Jenna coda. Two earlier visually unsuitable placements retained. 9 host tests. No natural acceptance."
+          "Round75: six final diagnostics pass, including combined northern Kegare victory and farewell, Jezera Talk/Mind Read both visits, Sarah first/revisit, Ash Jenna coda. Two earlier visually unsuitable placements retained. 9 host tests. No natural acceptance.",
+          "Round76: three final Gaol diagnostics pass on exact ROM; paired boss diagnostic plan failed (only two explicit attack commands). 16 host tests passed, three inherited xfails. Native tactical selection reliability remains open."
         ],
         "open_native_failures": [
           {
@@ -3995,6 +4011,12 @@
             "error": "expect: dialogue is closed, wanted open raw={'event_flag': 0, 'gFieldWork': '0x2030000', 'messageWindow': '0x2032fbc', 'flags': 0, 'duration': 0}; flag 0xa0f != 1",
             "pass": 459,
             "triage": "Historical failure retained; Round75 combined rerun passes with both Jezera and order-revoked soldier present, actual victory, farewell and Save/Continue. Earlier placement candidates rejected before final."
+          },
+          {
+            "run": "round76-throne-tactical-command-probe",
+            "error": "fight ended defeat, wanted victory",
+            "pass": 459,
+            "triage": "Ordinary-stat level40 synthetic six-Djinn fixture; intended Psynergy plan did not execute (only 2 explicit attack commands recorded), so not tactical-balance evidence. Final remaining HP 5579 and 6500. No boss stats changed."
           }
         ],
         "next_step": "Natural routes and representative combat remain open; preserve all prior evidence.; Continue natural route and representative tactical fixture work.; Use pinned diagnostic fixture for deliberate healing, defensive Psynergy, Djinn and summon tactics; verify actual victory/rewards/persistence and natural endgame party acquisition separately.; Extend the verified natural boulder chain through Felix rescue and disaster.; Restore exact host linker/binutils and libutf8proc development/runtime packages, then reproduce native build and test candidate.; Kalay identity/privacy natural connected route and remaining visual/dialogue acceptance.; Maintain diagnostic vs natural distinction, native full campaign and other open failures.; Pass459 follow-up: native connected Tolbi-to-Iodem and late/legacy controls.; Natural Harmel and full battle outcome tests; keep diagnostic distinction.; Natural progression and full battle outcome coverage remain required.; Exact-build natural connected campaign and broader old-save regression.; Round4 update: Resume from exact earned plaza save, continue existing assignments; retain all diagnostic distinctions and remaining CI/compatibility gates.; Round5 update: resume from earned adult Vale native-save-23.sav; do not reconstruct opening. Complete alternate survivor-return route from earlier earned checkpoint, adult reward outcomes and revised dialogue readback. Full Vale acceptance still pending.; Round6 update: Continue from earned adult reward saves; parallelize independent acceptance tests; full native campaign pending.; Round7: Continue Campaignforge from new earned saves; retain separate diagnostic and natural evidence, Qt parity and full CI remain open.; Round8: Reuse six recorded successful scenarios and exact save chain, no rerouting. Full CI and Qt parity remain open.; Natural routes and guardian victory/reward/representative difficulty remain open.",
@@ -4517,7 +4539,8 @@
           "Round67: actual strengthened-party Wraith victory, both Ivan aftermath branches, diagnostic defeat and persistence passed on Round66 ROM; level-35 basic-attack defeat retained. Author approved Kikuichimonji (0x19) instead of Mystery Blade (0x18), Fenrir drop removed; unchanged chest flag and boss stats. Exact new ROM 90ffcc4c29 native reward and full-pack scenarios passed, including duplicate prevention and Save/Continue. Older claimed chest stays claimed; no retroactive weapon grants. Natural progression, tactical balance, final-build battle replay and visual approval remain open.",
           "Round72: four noisy monument footprints replaced with coherent native carved piers and lantern stonework; central purple aisle widened to three cells; gold endcaps muted. 73 locations, 81 packed art changes; all collision, shapes, upper bits, exits, scene scripts and art resources unchanged. Three exact-ROM diagnostics passed (gallery circuit, Save/Continue and Beacon return, audience/formation389/defeat and Save/Continue). Nine host tests pass. Heart partially obscured by dialogue on one page; full architecture, paired victory/aftermath, natural arrival and author visual approval remain open.",
           "Round73: fixed throne audience camera and opt-in bottom message band (no bank expansion), safe southern Heart-side approach repositioning, victory entrance moved to clear center aisle. Exact final ROM 473060851c71 central audience/formation389/defeat and Save/Continue passed; southern Heart-side audience/formation389 passed. All 11 focused tests passed. Actual strengthened diagnostic attack-only victory attempt failed by defeat (both bosses retain HP); no stats changed. Paired victory/aftermath, balance, other approach angles, visual approval and natural route remain open.",
-          "Round74: Harmel central court: TLA map183 (12,21) masonry adapted to existing palette in four unused tiles; 20 connected walkable art cells, all 16,384 collision/shape/event values unchanged; both island approaches, north memorial route/Save/Continue and chapel roundtrip pass. Further convergence architecture and all prior combat/natural/author gates remain open."
+          "Round74: Harmel central court: TLA map183 (12,21) masonry adapted to existing palette in four unused tiles; 20 connected walkable art cells, all 16,384 collision/shape/event values unchanged; both island approaches, north memorial route/Save/Continue and chapel roundtrip pass. Further convergence architecture and all prior combat/natural/author gates remain open.",
+          "Round76: level40 ordinary-stat paired battle attempt failed, plan execution incomplete; preserve failure, no balance conclusion or source change."
         ],
         "open_native_failures": [
           {
@@ -4617,6 +4640,12 @@
             "error": "fight ended defeat, wanted victory",
             "pass": 459,
             "triage": "Strengthened diagnostic basic attacks; no balance conclusion. Final exact ROM failure retained."
+          },
+          {
+            "run": "round76-throne-tactical-command-probe",
+            "error": "fight ended defeat, wanted victory",
+            "pass": 459,
+            "triage": "Ordinary-stat level40 synthetic six-Djinn fixture; intended Psynergy plan did not execute (only 2 explicit attack commands recorded), so not tactical-balance evidence. Final remaining HP 5579 and 6500. No boss stats changed."
           }
         ],
         "next_step": "Native two-charge circuit, both approach loops, full-bag reward retry and Save/Continue; finish Wraith victory/reward, convergence architecture and Harmel collision.; Complete full native first crossing, reciprocal Beacon re-entry, Heart talk, Wraith battle/victory return/aftermath, postbattle exit and Save/Continue. Continue substantial Rift convergence redevelopment beyond the throne; user visual acceptance remains pending. Resume other campaign, characters, maritime and completion priorities without repetitive isolated passes.; Prioritize Harmel exterior and chapel architecture, Menardi Atropos staging and existing optional encounter; preserve both Maze connections, chapel return, approved dialogue and independent battle flags. Verify native battle, victory/defeat, aftermath and persistence. Nexus exact-build two-anchor circuit passed; locked gate, return routes, legacy saves and natural playthrough remain open. Continue Wraith reward, Throne aftermath and wider convergence; do not make optional encounters compulsory.; Continue Harmel exterior collision/art review and Menardi actual battle outcome/aftermath, reward and Save/Continue; prioritize remaining Rift chambers, Wraith and mandatory campaign. Chapel user visual approval pending.; Correct donor lighting/blending and inspect two heuristic map candidates; native locked gate, reciprocal transitions and Save/Continue; continue Forsaken Archive, Wraith, Harmel and mandatory gameplay.; Native Archive Memory-orb Yes/No, return, full bag and Save/Continue; polish shelf lighting, floor patterns and visual density. Complete Harmel exterior collision/art, Atropos and Wraith actual victory/defeat/rewards, natural Rift progression; resume mandatory gameplay, all six character arcs and maritime rather than another isolated architecture round.; Retest initialized Atropos battle with settle delay, actual outcomes and Archive freed-slot retry.; Verify exact-build Atropos full four-party battle, actual victory/defeat, reward and Save/Continue; review historical snapshot test separately.; Verify author approval, legacy positions and remaining Rift gameplay.; Round67 remaining: representative tactical balance, connected Rift progression and author review; final-build battle replay and freed-slot retry. Prior Mystery Blade reward superseded by Kikuichimonji.; Round72: further Rift architecture, fix Heart dialogue overlap, paired victory/aftermath and natural route; no Claude-owned locations."

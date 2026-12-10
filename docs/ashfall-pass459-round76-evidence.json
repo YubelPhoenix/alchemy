@@ -1,0 +1,107 @@
+{
+  "round": 76,
+  "base": "f402a2c349",
+  "rom_sha256": "7699a7f0ab0d9ab8ff89877d4ce5846aca9db6187a7e60ef7fef845919804c83",
+  "elf_sha256": "5638d25d4cfc10f23c6a651c3670ebcf1c2ccfea5e0a6a690d408d74875ac217",
+  "native_reports": {
+    "native/gaol-archive-vest-reward/report.json": {
+      "scenario": "Forgotten Gaol evidence-earned Warded Vest and Vial (diagnostic open archive)",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "7699a7f0ab0d9ab8ff89877d4ce5846aca9db6187a7e60ef7fef845919804c83",
+      "elf_sha256": "5638d25d4cfc10f23c6a651c3670ebcf1c2ccfea5e0a6a690d408d74875ac217",
+      "report_sha256": "d82774a63c3f95027ba87bf33e0c2228f03421bcd339ffee0c56329b654fcaf0"
+    },
+    "native/gaol-intake-physical-record-and-gate/report.json": {
+      "scenario": "gaol-intake-physical-record-and-gate",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "7699a7f0ab0d9ab8ff89877d4ce5846aca9db6187a7e60ef7fef845919804c83",
+      "elf_sha256": "5638d25d4cfc10f23c6a651c3670ebcf1c2ccfea5e0a6a690d408d74875ac217",
+      "report_sha256": "f5ef2404a7551a8dad7d0bafc941aa2491126bdbb4ec47e5af5273eb60fe271a"
+    },
+    "native/gaol-ward-permanent-release/report.json": {
+      "scenario": "Gaol ward permanent release and reload",
+      "ok": true,
+      "error": null,
+      "rom_sha256": "7699a7f0ab0d9ab8ff89877d4ce5846aca9db6187a7e60ef7fef845919804c83",
+      "elf_sha256": "5638d25d4cfc10f23c6a651c3670ebcf1c2ccfea5e0a6a690d408d74875ac217",
+      "report_sha256": "58587707150cc71c6a22eb53788c15ef116cf010c5477ee914a9ef9293d2889e"
+    },
+    "native/throne-tactical/report.json": {
+      "scenario": "round76-throne-tactical-command-probe",
+      "ok": false,
+      "error": "fight ended defeat, wanted victory",
+      "rom_sha256": "7699a7f0ab0d9ab8ff89877d4ce5846aca9db6187a7e60ef7fef845919804c83",
+      "elf_sha256": "5638d25d4cfc10f23c6a651c3670ebcf1c2ccfea5e0a6a690d408d74875ac217",
+      "report_sha256": "d1143bfdb939a6b56377100231939c334919bbc4785f40234c735cf6eb3e8ecf"
+    }
+  },
+  "host_tests": {
+    "passed": 16,
+    "expected_failures": 3
+  },
+  "gaol_floor_cells": {
+    "intake": 114,
+    "ward": 148,
+    "archive": 123
+  },
+  "tactical_probe": {
+    "ending": "defeat",
+    "explicit_commands": 2,
+    "final": {
+      "active": true,
+      "formation": 389,
+      "party": [
+        {
+          "hp_max": 743,
+          "pp_max": 129,
+          "hp": 0,
+          "pp": 129,
+          "unit": 0
+        },
+        {
+          "hp_max": 694,
+          "pp_max": 162,
+          "hp": 0,
+          "pp": 147,
+          "unit": 1
+        },
+        {
+          "hp_max": 374,
+          "pp_max": 323,
+          "hp": 0,
+          "pp": 323,
+          "unit": 2
+        },
+        {
+          "hp_max": 510,
+          "pp_max": 299,
+          "hp": 0,
+          "pp": 299,
+          "unit": 3
+        }
+      ],
+      "enemies": [
+        {
+          "hp_max": 6500,
+          "pp_max": 999,
+          "hp": 5579,
+          "pp": 969,
+          "unit": 0
+        },
+        {
+          "hp_max": 6500,
+          "pp_max": 999,
+          "hp": 6500,
+          "pp": 999,
+          "unit": 1
+        }
+      ],
+      "sequence_result": 0
+    },
+    "fixture": "ordinary40.json",
+    "fight_report_sha256": "44205281fd5e424c6448b2787ae7d33b63ecb418317d72bc663ed87e4bae3fbb"
+  },
+  "limitations": "All starts diagnostic. Gaol visual acceptance, continuous connected route, music, and representative balance remain open. Paired command plan failed to complete: only two explicit attacks logged; not a valid tactical test. No stats, scripts, Claude-owned assets, mandatory campaign or dialogue changes."
+}

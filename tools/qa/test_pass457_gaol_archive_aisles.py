@@ -19,7 +19,7 @@ def test_exact_shelf_relocation():
                 ox,oy=s.offs[layer]; x,y=sx+j+ox,sy+oy; u,v=dx+j+ox,dy+oy
                 expected[y][x],expected[v][u]=expected[v][u],expected[y][x]
     # Approved Pass459 art variants are ordinary floor, not relocated shelves.
-    normalized=[['65:'+c.split(':',1)[1] if int(c.split(':')[0],16) in range(434,439) else c for c in r.split()] for r in after[1:]]
+    normalized=[['65:'+c.split(':',1)[1] if int(c.split(':')[0],16) in range(434,445) else c for c in r.split()] for r in after[1:]]
     assert expected==normalized
     assert sum(a!=b for r,t in zip(old,expected) for a,b in zip(r,t))==24
     assert not mapfab.project().render(s.row)[1]

@@ -23,6 +23,9 @@ def test_only_approved_art_variants(room):
     for r in g:
         for i,c in enumerate(r):
             v,b,s=c.split(':');m=int(v,16)
+            if room!='blackmere' and 439<=m&4095<445:
+                m=(m&0xf000)|(101,434,435,436,437,438)[(m&4095)-439]
+                r[i]=f'{m:x}:{b}:{s}'
             if start<=m&4095<start+5:
                 assert int(b,16)==0
                 r[i]=f'{(m&0xf000)|base:x}:{b}:{s}';n+=1
@@ -31,10 +34,10 @@ def test_only_approved_art_variants(room):
     assert actual==ROOMS[room][0]  # includes the prior cell release and all offscreen donors
     src=mapfab.Source.get('map_editor_'+room)
     assert not mapfab.project().render(src.row)[1]
-    assert len(src.d['mt'])==(912 if room=='blackmere' else 439)
+    assert len(src.d['mt'])==(912 if room=='blackmere' else 445)
     assert len(src.d['palette'])==224
 
 def test_shared_archive_masonry():
     a=mapfab.Source.get('map_editor_gaolarchive');w=mapfab.Source.get('map_editor_gaolward')
     assert a.labels[1:6]==w.labels[1:6]
-    for i in [101,416,417,418,426,*range(434,439)]:assert a.d['mt'][i]==w.d['mt'][i]
+    for i in [101,416,417,418,426,*range(434,445)]:assert a.d['mt'][i]==w.d['mt'][i]
