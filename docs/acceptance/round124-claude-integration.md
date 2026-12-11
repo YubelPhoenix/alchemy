@@ -105,3 +105,22 @@ The storage gate in `validate-ashfall-dev.yml` (Actions run 48681352182, and Rou
 - **References updated:** the two path references (`earned-checkpoints.json`, Round 39 evidence) point to `ci-fixtures:acceptance-library/…`, with a `fixture_note`. Every sha256, lineage segment, ROM and ELF hash is unchanged.
 - **Unchanged:** the name-only references (Round 40/41 evidence, the tracker's next step) keep the names. The storage validator is unchanged.
 - **Fetch them with:** `git fetch --depth 1 origin ci-fixtures && git archive FETCH_HEAD acceptance-library | tar -x`.
+
+## CI run 48683510832: Content Validation, 28 failures
+Three failures beyond the 25 recorded above: a Pillow API (`get_flattened_data`, Pillow ≥ 12.1, while CI installs
+apt `python3-pil`) and two `tools/dark_story` dialogue checks that the earlier local run didn't include.
+
+**Fixed in `49170f111d` (12):**
+- **The Pillow case:** falls back to `getdata()`, as `viewer.pixels()` already does.
+- **The 11 host-C harnesses:** the 9 above plus the 2 dialogue checks. They were brought up to the engine's real definitions and GPT's evidenced Pass 459 changes, with every assertion kept exact:
+  - Speaker framing (Rounds 63/104/111).
+  - The Lalivero camera (Round 111).
+  - The Wraith ritual staging (Round 93) and the Kikuichimonji reward (Round 67).
+  - Gaol window mode 0x41 for exactly its nine messages (Round 109).
+  - The `ACTOR_FIRST_PLACED` rename.
+  - Scene-local `.inc` includes.
+
+**Remaining (16): the snapshot guards.** Each round guard checks that its own round left certain files unchanged,
+by comparing the *current* tree with a pinned commit. Later Pass 459 rounds changed those files deliberately, so the
+guards fail on history, not on a defect. All 16 already failed on Round 124 alone. They are not changed here. They
+need a decision (see PR #23).
