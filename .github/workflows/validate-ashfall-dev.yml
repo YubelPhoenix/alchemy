@@ -60,7 +60,7 @@ jobs:
           python3 tools/dark_story/check_heart_canon.py games/tbs/text/en.po
           python3 tools/ashfall_qa/test_flag_registry.py
           python3 tools/ashfall_qa/flag_registry.py check .
-          python3 -m pip install --break-system-packages pytest
+          python3 -m pip install --break-system-packages pytest numpy scipy scikit-image
           # Every host test, so a stale test fails here rather than going unseen.
           python3 -m pytest -q -p no:cacheprovider tools/qa --ignore=tools/qa/map_graphics tools/ashfall_devkit tools/ashfall_qa tools/dark_story/test_weyard_layout.py tools/dark_story/test_heart_canon.py tools/dark_story/test_compiled_dialogue.py tools/dark_story/test_dark_story_checks.py
           python3 tools/qa/alloc_manifest.py check .

@@ -33,7 +33,9 @@ int main(void){
    p=t.split(' '+pname+'[] = {')[1].split('};')[0]
    count=0
    for sx,sy,n,x,y in [tuple(map(int,m)) for m in re.findall(r'\{(\d+), (\d+), (\d+), (\d+), (\d+)\}',p)]:
-    assert sx>=64 and sy>=30 and sx+n<=128
+    # The spare source rows lie outside the map's three layer windows and inside the 128x128 grid. (Was "sx>=64
+    # and sy>=30": the rebuilt gallery's statepack puts its spare area right of the windows, at x>=2W.)
+    assert sx+n<=128 and sy<128 and not any(ox<=sx<ox+w and oy<=sy<oy+h or ox<sx+n<=ox+w and oy<=sy<oy+h for ox,oy in ((0,0),(w,0),(0,h)))
     assert any(ox<=x and x+n<=ox+w and oy<=y<oy+h for ox,oy in ((0,0),(w,0),(0,h)))
     a[y][x:x+n]=a[sy][sx:sx+n];count+=n
    return count
@@ -76,7 +78,10 @@ int main(void){
    for label,patchnames,box in [('Field_AqueductGallery',['sAqueductWest','sAqueductOutlet','sAqueductEast'],(288,96,432,144)),('Field_AqueductRegulator',['sAqueductRegulator'],(288,96,304,208))]:
     idx=next(i for i,row in enumerate(p.rows) if row[0]==label)
     d=p.load(idx); self.assertEqual(p.rows[idx][2:],p.rows[57][2:]);self.assertEqual(d['animText'],source['animText']);self.assertEqual(d['ramPath'],source['ramPath'])
-    self.assertEqual(d['shapes'][1],[0,0,0,0]);cells=copy.deepcopy(d['cells'])
+    cells=copy.deepcopy(d['cells'])
+    # Control and exit cells stand on a flat shape. (Was "shape index 1 is flat": the rebuilt gallery's table
+    # numbers its flat shape 0. Claude, Dec 8.)
+    self.assertTrue(all(d['shapes'][sh]==[0,0,0,0] for m,b,sh in cells if b in (1,2,50,51,52,53,54)))
     for patch in [None]+patchnames:
      if patch:
       chunk=strip.split(' '+patch+'[] = {')[1].split('};')[0]
