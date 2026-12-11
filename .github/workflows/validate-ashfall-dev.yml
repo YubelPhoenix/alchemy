@@ -108,6 +108,20 @@ jobs:
           make bootstrap CARGO=false
           make -j2 tbs-en CARGO=false
           test -s out/tbs-en/tbs-en.gba
+      - name: Build and verify an unmodified alignment baseline
+        # Same upstream revision and checksum-verified comparison as the official build.
+        # Keep the original ROM in runner-local storage; never publish it.
+        run: |
+          git fetch https://github.com/PascalPixel/alchemy.git c93e52be8410b59e1c236b8c4d7c57b4ea665779
+          git worktree add --detach "$RUNNER_TEMP/alchemy-base" FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/alchemy-base" rev-parse HEAD)" = "c93e52be8410b59e1c236b8c4d7c57b4ea665779"
+          git -C "$RUNNER_TEMP/alchemy-base" submodule update --init --recursive -- alchemy-gcc
+          make -C "$RUNNER_TEMP/alchemy-base" bootstrap CARGO=false
+          make -C "$RUNNER_TEMP/alchemy-base" compare-tbs-en CARGO=false \
+            XGCC="$RUNNER_TEMP/alchemy-base/tools/out/compilers/xgcc -B$RUNNER_TEMP/alchemy-base/tools/out/compilers/"
+          test -s "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba"
+      - name: Check no resource lost word alignment
+        run: python3 tools/ci/check_resource_alignment.py "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba" out/tbs-en/tbs-en.gba
       - name: Main-image bank headroom (battle bank rom_main_07 is nearly full)
         run: python3 tools/ci/bank_headroom.py games/tbs/main.ld out/tbs-en/tbs-en.elf | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Independently decode linked dialogue
