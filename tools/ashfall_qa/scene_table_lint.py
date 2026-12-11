@@ -99,7 +99,9 @@ def lint(root, overlay):
         t = p.read_text(errors='replace')
         if all(re.search(r'SceneId_' + s['name'] + r'\b', t) for s in inov[:1]): src = p
     if src is None: add('ERROR', 'NO_DISPATCH', f'No Scene_GetEntrances source references overlay 0x{overlay:x}'); return f, {}
-    hdrs = [src] + [src.parent / h for h in re.findall(r'#include\s+"([^"]*editor_[^"]*)"', src.read_text()) if (src.parent / h).exists()]
+    # The scene's own includes: editor exports and scene-local .inc tables (forbidden_sanctum.inc holds its tables).
+    local = re.findall(r'#include\s+"([^"]*editor_[^"]*|[^"]+\.inc)"', src.read_text())
+    hdrs = [src] + [src.parent / h for h in dict.fromkeys(local) if (src.parent / h).exists()]
     hdrs += list((root / 'games/tbs/include').glob('scene_exits.h'))
     txt = '\n'.join(strip(h.read_text(errors='replace')) for h in hdrs)
     consts = load_consts(hdrs); consts.setdefault('ENTRANCE_DEFAULT', 0)
@@ -116,6 +118,9 @@ def lint(root, overlay):
         for sc, tb in re.findall(r'UMBRAL_SCENE_IS\((\w+)\)\)\s*return\s+(\w+)', body):
             out[sc] = tb; order.append(sc)
         tern = re.search(r'return\s+(.*?);', body[body.rfind('UMBRAL_SCENE_IS') if 'UMBRAL_SCENE_IS' in body else 0:], flags=re.S)
+        # An explicit scene test inside the conditional chain, as `UMBRAL_SCENE_IS(UmbralArchive) ? sUmbralArchiveX`.
+        for sc, tb in re.findall(r'UMBRAL_SCENE_IS\((\w+)\)\s*\?\s*(\w+)', body):
+            out[sc] = tb; order.append(sc)
         for cond, tb in re.findall(r'(UMBRAL_IN_\w+\(\))\s*\?\s*(\w+)', body):
             out[macro.get(cond, cond)] = tb; order.append(macro.get(cond, cond))
         # A branch may choose between two tables by state, as
