@@ -8,13 +8,13 @@
 
 **A story-driven ROM hack of the original Golden Sun for Game Boy Advance.**
 
-New characters. Unfamiliar corners of Weyard. A darker interpretation of Isaac's journey.
+Return to Weyard through a rewritten story, new settlements and dungeons, original adversaries, and battles that challenge familiar strategies.
 
 [![Release status](https://img.shields.io/badge/status-active%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Explore Ashfall](#return-to-weyard) · [Gameplay](#gameplay-preview) · [Characters](#new-faces-of-weyard) · [Roadmap](docs/public/roadmap.md) · [FAQ](docs/public/faq.md) · [Download](#download)**
+**[The story](#return-to-weyard) · [Gameplay](#gameplay-preview) · [Features](#what-ashfall-is-building) · [Characters](#new-faces-of-weyard) · [Roadmap](docs/public/roadmap.md) · [FAQ](docs/public/faq.md) · [Download](#download)**
 
 </div>
 
@@ -22,7 +22,7 @@ New characters. Unfamiliar corners of Weyard. A darker interpretation of Isaac's
 
 ## Return to Weyard
 
-The theft of the Elemental Stars sends Isaac and his friends on a familiar journey. But the road beyond Vale is changing. Towns struggle under unfamiliar pressures, strangers pursue their own agendas, and the Umbral Rift brings the party face to face with something that should not exist.
+The theft of the Elemental Stars sends Isaac and his friends beyond Vale. As they travel across Weyard, they encounter settlements struggling to survive, strangers with their own ambitions, and adversaries whose motives they cannot yet understand. In the Umbral Rift, even the boundaries of their world become uncertain.
 
 Ashfall revisits the first Golden Sun through a darker, more personal narrative, while preserving the original game's Psynergy, exploration and pixel-art identity. It is not a sequel or simply a difficulty hack.
 
@@ -39,6 +39,8 @@ Ashfall revisits the first Golden Sun through a darker, more personal narrative,
 
 *Authentic 240 × 160 mGBA captures from development builds. No filters or mockups; image encoding is lossless. The banner and character sprite previews are artwork rather than gameplay. [Capture details](docs/screenshots/README.md).*
 
+[View the gameplay gallery and capture details](docs/screenshots/README.md)
+
 ## What Ashfall is building
 
 | Story and characters | A world worth exploring |
@@ -47,7 +49,7 @@ Ashfall revisits the first Golden Sun through a darker, more personal narrative,
 | **Combat and progression** | **Atmosphere and presentation** |
 | New abilities, equipment, optional superbosses and tactical encounters. | Native-style sprite art, environmental lighting, original additions to the soundtrack and a day/night system in development. |
 
-These are development goals and work in progress, not a feature-complete release checklist. Some mechanics remain experimental.
+The original journey remains the foundation; the new locations, encounters and systems are intended to give returning players reasons to explore beyond it. These features are at different stages of development, and some mechanics remain experimental.
 
 ## New faces of Weyard
 
@@ -103,7 +105,7 @@ Keep a backup of your original ROM and save files. A fresh save is recommended f
 
 Ashfall is under active development across story, exploration, combat and technical integration. The first public release remains subject to gameplay acceptance and distribution review. A successful build alone does not establish gameplay readiness.
 
-**Follow the project:** star this repository if you want to support it, or use GitHub's Watch menu and select Releases to be notified when a patch is published. Constructive feedback is welcome.
+**Follow Ashfall:** star the repository to support development. To receive a notification when a patch is published, open GitHub's Watch menu, choose Custom, and select Releases. Constructive feedback is welcome.
 
 For players and visitors:
 
