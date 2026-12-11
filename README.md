@@ -14,7 +14,7 @@ Return to Weyard through a rewritten story, new settlements and dungeons, origin
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[The story](#return-to-weyard) · [Gameplay](#gameplay-preview) · [Features](#what-ashfall-is-building) · [Characters](#new-faces-of-weyard) · [Roadmap](docs/public/roadmap.md) · [FAQ](docs/public/faq.md) · [Download](#download)**
+**[The story](#return-to-weyard) · [Gameplay](#gameplay-preview) · [Features](#what-ashfall-is-building) · [Characters](#new-faces-of-weyard) · [Roadmap](docs/public/roadmap.md) · [Dev journal](docs/public/changelog.md) · [FAQ](docs/public/faq.md) · [Download](#download)**
 
 </div>
 
@@ -70,6 +70,8 @@ Not everyone Isaac encounters belongs to the story you remember.
 </tr>
 </table>
 
+[Explore the character showcase](docs/public/characters.md)
+
 *Development sprite artwork from the existing project. These are not battle screenshots, and the designs may be refined before release. Character origins and story outcomes are intentionally withheld.*
 
 ## Download
@@ -110,11 +112,13 @@ Ashfall is under active development across story, exploration, combat and techni
 For players and visitors:
 
 - [Development roadmap](docs/public/roadmap.md) — priorities and milestones, without release-date promises.
+- [Development journal](docs/public/changelog.md) — spoiler-free progress updates.
 - [Frequently asked questions](docs/public/faq.md) — scope, compatibility, downloads and feedback.
 - [Report a bug or share feedback](https://github.com/YubelPhoenix/alchemy/issues/new/choose) — use the relevant template and identify the build.
 
 For contributors and technical readers:
 
+- [Contribution guidelines](CONTRIBUTING.md) — feedback, collaboration and verification.
 - [Documentation index](docs/README.md) — start here for project records and development resources.
 - [Build instructions](INSTALL.md) and [official build workflow](.github/workflows/build-ashfall.yml).
 - [Release readiness checklist](docs/ashfall-release-readiness.md).
