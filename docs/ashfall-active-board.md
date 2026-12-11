@@ -15,7 +15,6 @@ Author-approved cleanup, 2026-12-10. Baseline `cab5116a1a` (PR #23 candidate).
 
 ## Conditional closeout (not recurring development)
 
-- Historical technical worklist (`legacy-audit`): reconcile unique outstanding defects, retain guard evidence, then retire from active scheduling.
 - Genuine Git integration (`integration`): finish PR #23 CI, native checks and failure disposition; retire the one-time reconciliation after authorized merge. Regular integration remains an engineering duty.
 
 ## Deferred from active scheduling
@@ -25,13 +24,18 @@ Author-approved cleanup, 2026-12-10. Baseline `cab5116a1a` (PR #23 candidate).
 - Maritime side content and balance (`maritime-e7`): defer until core sailing and regional terrain are established; retain acceptance requirements.
 - Ending / Lost Age bridge (`ending`): defer to the author's mandatory campaign work, not waived.
 
+## Embedded obligations (retired as standalone scheduling lanes)
+
+- Historical technical worklist (`legacy-audit`): transfer remaining flag-registry, null-table, message-mapping, Djinn discrepancy, budget/graphics and collision-review checks to Engineering and toolchain / relevant location. Keep original evidence and resolve unique defects; do not reopen the historical worklist as a recurring assignment or retire its unresolved checks.
+- Master tracker (`tracker`): maintain as part of normal round closure and integration, not a separate development round. Keep evidence, assignment IDs, acceptance decisions and failed reports.
+- Architecture and collision (`architecture`): apply as a quality gate within each settlement, dungeon and regional milestone; retain global inventory, donor provenance, collision, visual/native and author-review obligations. Do not schedule a duplicate location rebuild under this heading.
+
 ## Consolidated active workstreams
 
 | Active workstream | Canonical tracker IDs | Scope |
 |---|---|---|
 | Engineering and toolchain | Native QA / tools (`native`); Map editor and export acceptance (`map-editor`) | Preserve all original acceptance criteria; one scheduling lane, distinct evidence |
 | Narrative quality and continuity | Dialogue presentation (`dialogue`); Narrative continuity audit (`continuity`) | Preserve all original acceptance criteria; one scheduling lane, distinct evidence |
-| Location-specific quality gates | Architecture and collision (`architecture`) | Preserve all original acceptance criteria; track per-location architecture under the relevant location, retaining global audit obligations |
 | Ship mechanics and persistence | Maritime E1: ship acquisition and voyage (`maritime-e1`); Maritime E2: ownership and save persistence (`maritime-e2`) | Preserve all original acceptance criteria; separate acquisition, ownership and persistence tests |
 | Regional expansion (separate milestones) | Maritime E4: northern Varethia campaign (`maritime-e4`); Maritime E5: southern Namaris campaign (`maritime-e5`) | Preserve all original acceptance criteria; separate terrain and campaign milestones; coordinate Claude's terrain ownership |
 
@@ -77,7 +81,6 @@ Author-approved cleanup, 2026-12-10. Baseline `cab5116a1a` (PR #23 candidate).
 | Equipment and rewards | `gear` | Coordinate per current handoff |
 | Physical techniques / Psynergy / summons | `abilities` | Coordinate per current handoff |
 | Sprites and voices | `sprites` | Coordinate per current handoff |
-| Master tracker | `tracker` | Coordinate per current handoff |
 | Umbral Rift | `rift` | Coordinate per current handoff |
 | Vengeful Wraith | `wraith` | Coordinate per current handoff |
 | Existing Golden Sun optional areas | `side-areas` | Coordinate per current handoff |
@@ -89,7 +92,10 @@ Author-approved cleanup, 2026-12-10. Baseline `cab5116a1a` (PR #23 candidate).
 - Mandatory campaign and natural mandatory playthrough are author-owned; do not independently change them.
 - Claude reservations: Ossuary, Sunken Aqueduct, Northern Waystation collision, Nythera exterior/fog/environment, maritime Worldforge terrain/coasts and imported enemy alignment (including formation 405). Hold Hollow Roots pending explicit coordination. These reservations override generic board ownership.
 - Use current explicit handoffs before work; if unclear select an independent task. Keep existing six-workstream allocation and native acceptance policy.
-- Completed subtests (e.g. Mournhollow Hard Nut, Sarah final Lalivero diagnostic victory, superseded Mystery Blade reward) are not fresh assignments; retain evidence and rerun only for regression or connected acceptance.
+- Completed subtests are not fresh assignments; retain evidence and rerun only for regression or connected acceptance. Do not confuse diagnostic completion with whole-location acceptance.
+- Retire these superseded or duplicate standalone tasks: Mystery Blade Wraith reward (replaced by Kikuichimonji; keep actual reward and freed-slot requirements); Alderwatch exterior isolated-area repair probes (all ten pass Round71); Blackmere no-Garet and low/zero-purse standalone arrival/resolution cases (Round120 passes; Mind Read alternative and natural arrival remain); Mournhollow Hard Nut claim/retry/consumption (Round106 diagnostic pass); Forsaken Parish full-bag same-session retry (Round4 diagnostic pass); Sarah Lalivero standalone victory, refusal/retry and staging (Round111 diagnostic pass); Rift Archive freed-slot retry, Memory choice and old record-anchor migration (Rounds118–119 diagnostic passes; approach overlap and natural route remain); Crossbone Isle previously interrupted guard/Deadbeard reruns (Round106 complete; Catch Nut and connected dungeon remain).
+- Heart and ??? retain separate character arcs, but use one shared paired-battle/aftermath evidence run for overlapping acceptance requirements. Do not duplicate the already verified throne-audience framing except on regression or author feedback.
+- Campaignforge branch reconciliation and the nine Goma save-file storage-policy repair are historical completed integration subtasks per the PR #23 record, not new assignments. The current failing validation gate, ROM build and native acceptance remain open.
 - No new scope or main merge beyond the existing author-approved gates. This board changes scheduling only. Update this view after verified shared integration.
 
-Coverage: 62 canonical entries, 2 retired, 1 verification-only, 4 deferred, 2 conditional closeout, 53 active canonical entries represented by 49 scheduling lanes. Location quality gates are cross-cutting rather than standalone construction work.
+Coverage: 62 canonical entries, 2 retired, 1 verification-only, 4 deferred, 1 conditional closeout, 3 embedded obligations, 51 active canonical entries represented by 47 scheduling lanes. No evidence or unresolved acceptance criterion is removed.
