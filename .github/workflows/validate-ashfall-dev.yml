@@ -49,6 +49,15 @@ jobs:
           python3 tools/qa/narrative/engine.py report --out "$RUNNER_TEMP/narrative"
           python3 tools/qa/narrative/engine.py check
           cat "$RUNNER_TEMP/narrative/narrative.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Restore pinned stock Worldforge reference
+        # The merged main contains expanded geography; never use its moving head as stock.
+        run: |
+          stock=5508cb3c1c23a34a50cf2d2029034721611e309d
+          reference="$RUNNER_TEMP/worldforge-stock"
+          mkdir -p "$reference"
+          git archive "$stock" games/tbs/src/map games/tla/src/map | tar -xf - -C "$reference"
+          echo "61ad41d0264b39342a70a809401c5b3ed5a06a949b3a75aa9a9e6e5eb7fd0697  $reference/games/tbs/src/map/world/blocks.tsv" | sha256sum -c -
+          echo "ASHFALL_WORLDFORGE_REFERENCE=$reference" >> "$GITHUB_ENV"
       - name: Validate existing materialized content without generators
         run: |
           test -f tools/dark_story/effective_catalogue.json
