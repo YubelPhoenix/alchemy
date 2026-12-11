@@ -22,9 +22,10 @@ Author-approved cleanup, 2026-12-10. Baseline `cab5116a1a` (PR #23 candidate).
 - Music and audio (`music`): explicit author deferral; no new music until authorized.
 - Release and sequel portability (`release`): defer final-release preparation only; merge readiness and save compatibility remain mandatory now.
 - Maritime side content and balance (`maritime-e7`): defer until core sailing and regional terrain are established; retain acceptance requirements.
-- Ending / Lost Age bridge (`ending`): defer to the author's mandatory campaign work, not waived.
 
 ## Embedded obligations (retired as standalone scheduling lanes)
+
+- Ending / Lost Age bridge (`ending`): retired as a standalone assignment at the author's direction; its dialogue and sequel continuity requirements transfer entirely to the author-owned mandatory campaign. No independent GPT or Claude scheduling.
 
 - Historical technical worklist (`legacy-audit`): transfer remaining flag-registry, null-table, message-mapping, Djinn discrepancy, budget/graphics and collision-review checks to Engineering and toolchain / relevant location. Keep original evidence and resolve unique defects; do not reopen the historical worklist as a recurring assignment or retire its unresolved checks.
 - Master tracker (`tracker`): maintain as part of normal round closure and integration, not a separate development round. Keep evidence, assignment IDs, acceptance decisions and failed reports.
@@ -98,4 +99,4 @@ Author-approved cleanup, 2026-12-10. Baseline `cab5116a1a` (PR #23 candidate).
 - Campaignforge branch reconciliation and the nine Goma save-file storage-policy repair are historical completed integration subtasks per the PR #23 record, not new assignments. The current failing validation gate, ROM build and native acceptance remain open.
 - No new scope or main merge beyond the existing author-approved gates. This board changes scheduling only. Update this view after verified shared integration.
 
-Coverage: 62 canonical entries, 2 retired, 1 verification-only, 4 deferred, 1 conditional closeout, 3 embedded obligations, 51 active canonical entries represented by 47 scheduling lanes. No evidence or unresolved acceptance criterion is removed.
+Coverage: 62 canonical entries, 2 retired, 1 verification-only, 3 deferred, 1 conditional closeout, 4 embedded obligations, 51 active canonical entries represented by 47 scheduling lanes. No evidence or unresolved acceptance criterion is removed.
