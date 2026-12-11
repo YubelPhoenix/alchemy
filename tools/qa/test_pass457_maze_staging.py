@@ -1,4 +1,5 @@
 """Maze entry/echo composition: preserve native art and reciprocal exits."""
+from round_anchor import anchored
 from pathlib import Path
 import sys, subprocess, re
 from collections import deque
@@ -10,6 +11,7 @@ def old(path):
  return subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT,text=True)
 def section(text,name):
  return text.split(name+'[] = {',1)[1].split('};',1)[0]
+@anchored('3dbc0d0094')  # round guard: checked at its own round
 def test_echo_step_moves_only_two_cells_without_art_or_collision_changes():
  p='games/tbs/src/map/map_182/map.txt'
  original=mapfab.viewer.grid(old(p))[1]

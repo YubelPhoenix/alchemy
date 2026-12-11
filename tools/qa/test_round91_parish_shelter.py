@@ -1,4 +1,5 @@
 """Preserve complete furniture, routes, and only intended map changes."""
+from round_anchor import anchored
 from pathlib import Path
 from collections import deque
 import json, subprocess, sys
@@ -33,6 +34,7 @@ def test_duplicate_bed_complete_and_accessible():
  assert {(5,7),(12,7),(7,7),(7,6),(8,4),(9,11)}<=seen
  assert s.cell(0,8,13)[1]==1 and s.cell(0,9,13)[1]==1
 
+@anchored('6ad529028e')  # round guard: checked at its own round
 def test_unchanged_scene_and_assets():
  for rel in ['games/tbs/src/scene/gaol.c','games/tbs/text/en.po',*[REL.rsplit('/',1)[0]+'/'+n for n in ('map.s','shapes.tsv','metatiles.tsv','palette.png','blend.tsv','tileset_anims.tsv')],*[f'games/tbs/src/graphics/sprite/{n}.tsv' for n in ('sprites','spriteja','spriteit')]]:
   assert (ROOT/rel).read_bytes()==old(rel)

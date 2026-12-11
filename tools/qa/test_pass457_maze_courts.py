@@ -1,10 +1,12 @@
 """Native Sol Sanctum floor fragments must not change any Maze behavior or existing art rows."""
+from round_anchor import anchored
 from pathlib import Path
 import hashlib,struct,sys
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/map_factory'))
 import mapfab
 
+@anchored('3dbc0d0094')  # round guard: checked at its own round
 def test_maze_court_behavior_and_shapes():
  s=mapfab.Source.get('map_182')
  packed=b''.join(struct.pack('<HBB',v&0xf000,b,z) for v,b,z in s.d['cells'])

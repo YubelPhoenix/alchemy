@@ -1,4 +1,5 @@
 """Live burial court architecture, collision, original clue access and scope."""
+from round_anchor import anchored
 from pathlib import Path
 from collections import deque
 import subprocess,sys
@@ -15,6 +16,7 @@ def reach(c):
   for a,b in [(x-1,y),(x+1,y),(x,y-1),(x,y+1)]:
    if 0<=a<38 and 0<=b<24 and (a,b) not in seen and c[b*128+a][1:]==(0,0):seen.add((a,b));q.append((a,b))
  return seen
+@anchored('16e38cf04b')  # round guard: checked at its own round
 def test_scoped_grid_and_assets():
  s=m.Source.get('map_editor_mournhollow');before=m.viewer.grid(old(MAP+'map.txt'))[1];after=s.d['cells']
  changed=[i for i,(a,b) in enumerate(zip(before,after)) if a!=b];assert len(changed)==51

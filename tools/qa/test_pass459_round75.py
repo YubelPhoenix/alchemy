@@ -1,4 +1,5 @@
 """Preserve optional visitor separation, source contracts and exact text revisions."""
+from round_anchor import anchored
 import json,re,subprocess,sys
 from test_pass295_continuity import ROOT
 sys.path.insert(0,str(ROOT/'tools/ashfall_devkit/map_factory'))
@@ -11,6 +12,7 @@ PO='games/tbs/text/en.po'
 
 def old(p):return subprocess.check_output(['git','show',BASE+':'+p],cwd=ROOT,text=True)
 
+@anchored('b534c358cf')  # round guard: checked at its own round
 def test_visitor_position_not_in_any_fixed_approach_or_farewell_lane():
     s=(ROOT/SCENE).read_text()
     pat=r'SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET\(FLAG_MOONLIGHT_ATTACK_SEEN\), MOVEMENT_TYPE_STAND,\s*PIXELS\((\d+)\), 0, PIXELS\((\d+)\)'

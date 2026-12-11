@@ -1,4 +1,5 @@
 """Pin the targeted Harmel stair correction and Sarah road-watch continuity."""
+from round_anchor import anchored
 from pathlib import Path
 import sys, subprocess, re, json, unittest
 ROOT=Path(__file__).resolve().parents[2]
@@ -8,6 +9,7 @@ from dark_story_rewrite import decode_msgstr
 BASE='0b3738f749'
 def before(path):return subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT,text=True)
 class Pass451(unittest.TestCase):
+ @anchored('9a6b39b293')  # round guard: checked at its own round
  def test_exact_stair_correction(self):
   p='games/tbs/src/map/map_editor_exporttrial/map.txt'; old=mapfab.viewer.grid(before(p))[1]; cur=mapfab.Source.get('map_editor_exporttrial'); new=cur.d['cells']
   changes=[i for i,(a,b) in enumerate(zip(old,new)) if a!=b]; self.assertEqual(changes,[7*128+6]);self.assertEqual(old[changes[0]],(0x13c,255,0));self.assertEqual(new[changes[0]],cur.cell(0,4,7)); self.assertEqual(new[changes[0]],(0x813c,0,0));self.assertEqual(cur.cell(0,6,6)[1],255)

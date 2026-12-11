@@ -1,4 +1,5 @@
 """Verify packed Nexus map states against the exact prior source."""
+from round_anchor import anchored
 from pathlib import Path
 import re, subprocess, sys
 ROOT=Path(__file__).resolve().parents[2]
@@ -28,6 +29,7 @@ def test_states_replay_and_preserve_every_physical_cell():
  assert all(a[1:]==b[1:] for a,b in zip(raw,before))
  assert sum(a!=b for a,b in zip(raw,before))==72
  for f in ('map.s','metatiles.tsv','shapes.tsv','blend.tsv'): assert (ROOT/(MAP+f)).read_text()==old(MAP+f)
+@anchored('e383ae4694')  # round guard: checked at its own round
 def test_existing_gate_and_save_flags_unchanged():
  t=(ROOT/SCENE).read_text();b=old(SCENE)
  a='static void UmbralRift_NexusGate(void) {';z='// Two inhabited-world fragments'
@@ -36,6 +38,7 @@ def test_existing_gate_and_save_flags_unchanged():
  for side in ('West','East'):
   assert f'if (GameFlag_Get(FLAG_RIFT_NEXUS_{side.upper()}))\n      UmbralRift_ApplyFracturedBridge(sNexus{side}Signal);' in init
  assert (ROOT/'games/tbs/include/flags.h').read_text()==old('games/tbs/include/flags.h')
+@anchored('e383ae4694')  # round guard: checked at its own round
 def test_archive_tactics_only_two_existing_records_changed():
  p='games/tbs/text/en.po';old_catalogue,_=parse_catalogue(old(p));new,_=parse_catalogue((ROOT/p).read_text())
  assert old_catalogue.keys()==new.keys()

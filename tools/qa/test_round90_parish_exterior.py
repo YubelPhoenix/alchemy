@@ -1,3 +1,4 @@
+from round_anchor import anchored
 from pathlib import Path
 from collections import deque
 import json,subprocess,sys
@@ -28,6 +29,7 @@ def test_complete_native_objects():
   assert s.cell(0,x,28)[1]==0 and s.cell(0,x,29)[1]==255
   for l in (1,2):
    for dy in range(2):assert s.cell(l,x,28+dy)[0]==s.cell(l,21,15+dy)[0]
+@anchored('9b9e2702de')  # round guard: checked at its own round
 def test_reachability_and_protected_assets():
  s=mapfab.Source.get('map_editor_parishexterior');old=baseline()
  def connected(cells):

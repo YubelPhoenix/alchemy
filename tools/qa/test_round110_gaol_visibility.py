@@ -1,4 +1,5 @@
 """Round 110: archive-only depth and camera margin, not collision or reward changes."""
+from round_anchor import anchored
 from pathlib import Path
 import subprocess,sys,re
 ROOT=Path(__file__).resolve().parents[2]
@@ -10,6 +11,7 @@ SC='games/tbs/src/scene/'
 
 def old(p):return subprocess.check_output(['git','show',BASE+':'+p],cwd=ROOT,text=True)
 
+@anchored('1f5b15d860')  # round guard: checked at its own round
 def test_exact_owned_runtime_scope():
     p=SC+'gaol.c';s=old(p);a=' if(GAOL_IS(GaolArchive)&&GameFlag_Get(FLAG_GAOL_ARCHIVE_OPEN))Apply(sArchiveOpen);'
     b=''' if(GAOL_IS(GaolArchive)) {

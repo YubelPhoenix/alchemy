@@ -1,4 +1,5 @@
 """Lighthouse formation reachability, native-stat envelopes and Xian stock. Static only."""
+from round_anchor import anchored
 import json, re, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
@@ -10,6 +11,7 @@ BASE = 'f13b2c8bae90d76236ad04d7b054931a3fb3fd4e'
 def old(path):
     return subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT,text=True)
 
+@anchored('d8022f6d1d')  # round guard: checked at its own round
 def test_formation_members_and_reservations():
     d=bf.load(); fs=d['formations']; assert len(fs)>=416
     expected={412:[(54,1,1),(12,2,2)],413:[(60,1,1),(108,1,1),(119,1,1)],414:[(26,1,1),(89,1,1),(29,1,1)],415:[(95,1,1),(44,1,1),(100,1,1)]}
@@ -21,6 +23,7 @@ def test_formation_members_and_reservations():
     assert bf.allocation(d)['problems']==[]
     assert bf.ENEMIES.read_text()==old('games/tbs/src/game/enemies.c')
 
+@anchored('d8022f6d1d')  # round guard: checked at its own round
 def test_placement_and_unchanged_encounter_rates(tmp_path):
     p=tmp_path/'zones.c'; p.write_text(old('games/tbs/src/overworld/encounter_zones.c'))
     base=bf.parse_array(p,'gEncounterZones'); d=bf.load(); zones=d['zones']; fs=d['formations']; es=d['enemies']

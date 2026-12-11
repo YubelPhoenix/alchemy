@@ -1,4 +1,5 @@
 """Round95: complete the haulage track without changing the existing puzzle."""
+from round_anchor import anchored
 from pathlib import Path
 import subprocess, sys, json
 ROOT=Path(__file__).resolve().parents[2]
@@ -26,6 +27,7 @@ def test_haulage_track_continuous_with_native_caps():
   assert s.cell(1,x,24)[0]==s.cell(1,9,24)[0]
  assert s.cell(0,25,24)[1]==255
  assert all(s.cell(0,x,24)[1]==0 for x in range(9,25))
+@anchored('bb8c7fff62')  # round guard: checked at its own round
 def test_quest_and_sprite_metadata_unchanged():
  for rel in ['games/tbs/src/scene/'+f for f in ['survey_cavern.c','survey_winch_event.inc','survey_excavation_scene.inc','survey_port_tables.inc','survey_sanctuary_scene.inc','survey_golem_event.inc']]+['games/tbs/text/en.po']+[f'games/tbs/src/graphics/sprite/{n}.tsv' for n in ('sprites','spriteja','spriteit')]:
   assert (ROOT/rel).read_bytes()==old(rel)

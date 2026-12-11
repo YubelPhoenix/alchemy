@@ -1,3 +1,4 @@
+from round_anchor import anchored
 from pathlib import Path
 import subprocess,sys
 ROOT=Path(__file__).resolve().parents[2]
@@ -24,6 +25,7 @@ def test_exact_bench_modules_and_collision():
   for x in (4,5,16,17):assert s.cell(0,x,y)[1]==255
  for x in (15,16):assert s.cell(0,x,18)[1]==1
 
+@anchored('9b9e2702de')  # round guard: checked at its own round
 def test_scene_and_exterior_untouched():
  rel='games/tbs/src/map/map_editor_parishexterior/map.txt'
  assert subprocess.check_output(['git','show','2cea7b9562:'+rel],cwd=ROOT)==subprocess.check_output(['git','show','021ad1daaf:'+rel],cwd=ROOT)

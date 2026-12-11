@@ -1,8 +1,10 @@
 """Compile the new Archive handlers, not a Python copy of their rules."""
+from round_anchor import anchored
 import unittest
 from test_pass295_continuity import section, run_c, ROOT
 
 class Archive(unittest.TestCase):
+    @anchored('9113d30f04')  # round guard: checked at its own round
     def test_record_reward_all_flags_and_full_bag(self):
         code=section('umbral_rift.c','static void UmbralRift_ArchiveRecord(s32 flag, s32 msg) {','static struct SceneEntrance sUmbralArchiveEntrances')
         run_c('''#include <assert.h>

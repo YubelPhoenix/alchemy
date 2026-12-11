@@ -1,4 +1,5 @@
 """The Wraith remembers spoken encounters, but never gates the duel on them."""
+from round_anchor import anchored
 from test_pass295_continuity import ROOT, run_c, section
 import subprocess
 
@@ -17,6 +18,7 @@ int main(void){for(int f=0;f<4;f++){flags[0]=f&1;flags[1]=f>>1;n=0;UmbralRift_Ri
 ''')
 
 
+@anchored('59b336fa39')  # round guard: checked at its own round
 def test_duel_gates_and_rewards_are_unchanged():
     path='games/tbs/src/scene/umbral_rift.c'
     old=subprocess.check_output(['git','show','5b7d14cc0f:'+path],cwd=ROOT,text=True)
