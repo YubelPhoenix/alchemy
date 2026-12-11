@@ -21,7 +21,7 @@ Round 124 (PRs #19 and #20 whole, plus 9 equivalent commits) add no content agai
 
 Not merged, pending the author: `dev/actions-storage-maintenance`, and PR #21 (docs into main).
 
-## Author review: "Empyror's light" (provisionally retained)
+## Author review: "Empyror's light" (confirmed by the author, 2026-12-10)
 The classification change from PR #19 (`6e0a88c522`, already in Round 124) is kept provisionally. No dialogue text
 changed in this integration.
 
@@ -33,8 +33,8 @@ changed in this integration.
 - **Classification:**
   - Before, on `dev/integration`: `pending_author_review`, noted "Claude proposed approved ambiguity… pending explicit author confirmation".
   - Now: `allowed`, noted "Authorized by the author 2026-12-07 as intentional foreshadowing; the only player-facing use of 'Empyror'".
-- **For the author:** confirm or revoke the 2026-12-07 authorization, and choose between the original single-line
-  wording and the revised two-message form.
+- **Decision:** the author confirmed the authorization on 2026-12-10; the `allowed` classification and the current
+  two-message wording stand. GPT has been informed.
 
 ## Validation
 - **tools/qa:** 875 passed, 25 failed. **The same 25 fail on Round 124 alone, so this integration adds none.**
