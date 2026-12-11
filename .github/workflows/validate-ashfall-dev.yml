@@ -2,7 +2,7 @@ name: Ashfall — Private Development Validation
 
 on:
   push:
-    branches: ['dev/pass-*', 'dev/integration', 'claude/**', 'gpt/**']
+    branches: ['dev/pass-*', 'dev/integration', 'claude/**', 'gpt/**', 'fix/**']
   pull_request:
     branches: ['dev/integration']
   workflow_dispatch:
@@ -49,6 +49,15 @@ jobs:
           python3 tools/qa/narrative/engine.py report --out "$RUNNER_TEMP/narrative"
           python3 tools/qa/narrative/engine.py check
           cat "$RUNNER_TEMP/narrative/narrative.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Restore pinned stock Worldforge reference
+        # The merged main contains expanded geography; never use its moving head as stock.
+        run: |
+          stock=5508cb3c1c23a34a50cf2d2029034721611e309d
+          reference="$RUNNER_TEMP/worldforge-stock"
+          mkdir -p "$reference"
+          git archive "$stock" games/tbs/src/map games/tla/src/map | tar -xf - -C "$reference"
+          echo "61ad41d0264b39342a70a809401c5b3ed5a06a949b3a75aa9a9e6e5eb7fd0697  $reference/games/tbs/src/map/world/blocks.tsv" | sha256sum -c -
+          echo "ASHFALL_WORLDFORGE_REFERENCE=$reference" >> "$GITHUB_ENV"
       - name: Validate existing materialized content without generators
         run: |
           test -f tools/dark_story/effective_catalogue.json
@@ -90,24 +99,27 @@ jobs:
         run: |
           python3 tools/qa/collision/tests/test_collision.py
       - name: Fetch GNU sources with mirror fallback
-        # ftp.gnu.org alone has stalled whole runs. Fill in the two archives the
-        # bootstrap downloads, checked against the SHA-256 the build pins.
-        run: |
-          fetch() {  # path sha256 gnu-path
-            mkdir -p "$(dirname "$1")"
-            for m in https://ftp.gnu.org/gnu https://ftpmirror.gnu.org/gnu https://mirrors.kernel.org/gnu https://mirror.csclub.uwaterloo.ca/gnu; do
-              curl -fsSL --connect-timeout 20 --max-time 300 --retry 2 -o "$1.part" "$m/$3" &&
-                echo "$2  $1.part" | sha256sum -c - && mv "$1.part" "$1" && return 0
-            done
-            return 1
-          }
-          fetch alchemy-gcc/arm/sources/gcc-2.95.2.tar.gz "$(sed -n 's/^SHA256 := //p' alchemy-gcc/arm/Makefile)" gcc/gcc-2.95.2.tar.gz
-          fetch tools/out/toolchain/binutils-2.10.tar.gz "$(sed -n 's/^GAS_SHA256 := //p' Makefile)" binutils/binutils-2.10.tar.gz
+        run: bash tools/ci/fetch_gnu_sources.sh
       - name: Compile existing source and approved graphics
         run: |
           make bootstrap CARGO=false
           make -j2 tbs-en CARGO=false
           test -s out/tbs-en/tbs-en.gba
+      - name: Build and verify an unmodified alignment baseline
+        # Same upstream revision and checksum-verified comparison as the official build.
+        # Keep the original ROM in runner-local storage; never publish it.
+        run: |
+          git fetch https://github.com/PascalPixel/alchemy.git c93e52be8410b59e1c236b8c4d7c57b4ea665779
+          git worktree add --detach "$RUNNER_TEMP/alchemy-base" FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/alchemy-base" rev-parse HEAD)" = "c93e52be8410b59e1c236b8c4d7c57b4ea665779"
+          git -C "$RUNNER_TEMP/alchemy-base" submodule update --init --recursive -- alchemy-gcc
+          bash "$GITHUB_WORKSPACE/tools/ci/fetch_gnu_sources.sh" "$RUNNER_TEMP/alchemy-base"
+          make -C "$RUNNER_TEMP/alchemy-base" bootstrap CARGO=false
+          make -C "$RUNNER_TEMP/alchemy-base" compare-tbs-en CARGO=false \
+            XGCC="$RUNNER_TEMP/alchemy-base/tools/out/compilers/xgcc -B$RUNNER_TEMP/alchemy-base/tools/out/compilers/"
+          test -s "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba"
+      - name: Check no resource lost word alignment
+        run: python3 tools/ci/check_resource_alignment.py "$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba" out/tbs-en/tbs-en.gba
       - name: Main-image bank headroom (battle bank rom_main_07 is nearly full)
         run: python3 tools/ci/bank_headroom.py games/tbs/main.ld out/tbs-en/tbs-en.elf | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Independently decode linked dialogue

@@ -125,6 +125,7 @@ Battle_SnowfieldBackdrop:
 Battle_GrasslandBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/grassland.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/grassland.bitmap.d7"
+	.balign 4, 0	@ Keep subsequent resource-directory backdrops word-aligned.
 	.global Battle_SolSanctumBackdrop
 Battle_SolSanctumBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/sol_sanctum.gbapal"

@@ -150,7 +150,11 @@ SECTIONS
                                                                           0x08320000);
         INCLUDE "rom_tail_02.ld"
         /* New sprites' frames that did not fit before 0x08320000 (layout.tsv
-           "frames" rows), after everything else at the open end of the ROM. */
+           "frames" rows), after everything else at the open end of the ROM.
+           Word-aligned: the resource directory needs its frames and graphics on
+           4-byte boundaries, whatever rom_tail_02 ends on (its length changed
+           when the battle data moved there; check_resource_alignment.py). */
+        . = ALIGN(4);
         INCLUDE "rom_tail_03.ld"
     } > ROM
     IwramRuntime_Rom = LOADADDR(.iwram_runtime);
