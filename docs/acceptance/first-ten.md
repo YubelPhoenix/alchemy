@@ -4,6 +4,12 @@ Claude 5a94a98051 docs/acceptance/first-ten.md; user approved continuation after
 
 Two extra grouped items preserve already required later Vale return and Ossuary equipment/AI/memorial criteria; Altin relief→Kalay→boarding included in natural item; no new gameplay scope. Parish static repair credited separately from author review.
 
+## Verification is not acceptance
+A checked `[S]` or `[D]` item is **diagnostic verification**: the mechanic works from a declared start on a named ROM.
+**Formal acceptance** is per assignment: every item green, including its `[N]` natural run and `[R]` author review,
+and the author's signature. Accepted so far: Sol Sanctum and Vault (Dec 8, 2026); every other assignment is open,
+however many of its items are checked.
+
 ## Shared rules
 - Finite agreed checklist; all items green and author signs before assignment accepted. New ideas backlog only; real regression reopens with documented reason.
 - Natural means ordinary input from genuinely earned checkpoint with byte-exact ancestry; one natural arrival per location suffices.
@@ -128,3 +134,16 @@ Remaining checklist (including newly resolved items):
 
 Author sign-off: Sol Sanctum and Vault approved Dec 8, 2026. 2/62 accepted; 60 open. No scope or main changes.
 Round17: vault-01 passed; Vault author approval subsequently received. Resume at vault-thieves-complete-unrescued.sav for onward campaign.
+
+## Retained failure history
+Kept from Claude's Dec 8 draft (5a94a98051) so no failure is lost when an item turns green. Each closed one of three
+ways: fixed, triaged as harness with a passing corrected rerun on the same ROM, or still open above.
+- **vale:** storm `walk_to` trials (ascent, central, west waterfall, Felix detours) are harness history, closed by the
+  natural branches 1322–1323.
+- **tret:** earlier headless control-party defeats (plain Fight every turn) show a losing strategy, not a defect.
+- **vault:** the Pass 400 Smoke Bomb retry failure is fixed (vault-02).
+- **ossuary:** the old fixture entry stepped onto the guardian's cell (fixed, 704c7ac6f4). Second Reveal not setting
+  0xb05 in one continuous visit (ossuary-continuous-*): older failures reconciled with the passing rerun (ossuary-01).
+- **mournhollow:** east-home loop failures were exit holds too short and a menu opened instead of the table; the
+  corrected rerun passes (mournhollow-03); old runs kept.
+- **altin:** Xian approach failures triaged as harness; the original fixture passes on both builds.
