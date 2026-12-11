@@ -1,8 +1,22 @@
-# Gameplay preview — capture provenance
+# Gameplay gallery
 
-[Project home](../../README.md#gameplay-preview)
+[Project home](../../README.md#gameplay-preview) · [Roadmap](../public/roadmap.md) · [FAQ](../public/faq.md)
 
 These screenshots show native gameplay from archived development-build diagnostic runs. They do not establish full campaign acceptance or represent a final release. Neither screenshot was composited, color graded, retouched, or generated. The 240 × 160 RGB pixels were verified unchanged after lossless re-encoding for the repository.
+
+## Blackmere
+
+<img src="blackmere-street.webp" alt="Isaac exploring Blackmere" width="480" />
+
+An original settlement shaped by scarcity. This development capture shows its exterior during exploration.
+
+## Beyond the familiar route
+
+<img src="archive-exploration.png" alt="Isaac in an optional dungeon archive" width="480" />
+
+An optional dungeon interior. Its name, discoveries and encounter outcomes are withheld to avoid spoilers.
+
+## Capture provenance
 
 | Preview | Source checkpoint | Archived evidence |
 | --- | --- | --- |
