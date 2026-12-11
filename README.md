@@ -22,7 +22,7 @@ New characters. Unfamiliar corners of Weyard. A darker interpretation of Isaac's
 
 ## Return to Weyard
 
-The theft of the Elemental Stars sets Isaac and his friends on the journey they remember. But the road beyond Vale is changing. Towns struggle under unfamiliar pressures, strangers pursue their own agendas, and the Umbral Rift brings the party face to face with something that should not exist.
+The theft of the Elemental Stars sends Isaac and his friends on a familiar journey. But the road beyond Vale is changing. Towns struggle under unfamiliar pressures, strangers pursue their own agendas, and the Umbral Rift brings the party face to face with something that should not exist.
 
 Ashfall revisits the first Golden Sun through a darker, more personal narrative, while preserving the original game's Psynergy, exploration and pixel-art identity. It is not a sequel or simply a difficulty hack.
 
