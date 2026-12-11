@@ -25,7 +25,8 @@
   },
   "earned_source_sha256": "283d4ea6ab6f24aceb041ddb56721536e7a8f52a5e9d9e4108a3235980cca5e8",
   "earned_save_sha256": "825a034718c6ed10a248612c2ab8ceca57c81027a6c4058e4301241fc7ea07cb",
-  "earned_save": "docs/acceptance/library/goma-ivan-rejoined.sav",
+  "earned_save": "ci-fixtures:acceptance-library/goma-ivan-rejoined.sav",
+  "fixture_note": "moved from docs/acceptance/library/goma-ivan-rejoined.sav (storage policy); bytes and sha256 unchanged; ci-fixtures 941d9005f8",
   "passed_checklist_items": [
     "goma: Move cargo obstruction",
     "fuchin: Nyunpa acceptance"
