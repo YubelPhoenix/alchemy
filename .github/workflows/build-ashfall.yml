@@ -11,6 +11,8 @@ on:
       - 'games/tbs/sound/**'
       - 'games/tbs/objects.tsv'
       - 'Makefile'
+      - 'games/tbs/*.ld'
+      - 'tools/ci/check_resource_alignment.py'
       - 'tools/music/**'
       - 'games/tbs/src/scene/vale_stormy_night.c'
       - 'games/tbs/include/sprite_ids.h'
