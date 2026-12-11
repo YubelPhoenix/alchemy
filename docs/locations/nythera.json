@@ -1,0 +1,42 @@
+{
+  "id": "nythera",
+  "name": "Nythera",
+  "group": "Settlements",
+  "tracker_known": "Fab maps on main (fab_nythera_access, fab_nythera_reflection, fab_nythera_spillway, fab_nythera_receiver), integrated in Round 124 (PR #23, baeea7b7ba). Assigned to Claude 2026-12-10 for exterior architecture and atmosphere; Jezera's character development stays with GPT; established inhabitants and lore preserved.",
+  "tracker_next": "Exterior architecture to the Alderwatch standard (studied against original TBS/TLA settlements), environmental atmosphere and smooth animated fog; keep inhabitants, dialogue and lore unchanged; GPT native verification; author visual approval.",
+  "purpose": "Concealed permanently moonlit settlement; environmental redevelopment only.",
+  "player_objective": "OPEN: confirm existing objective and all earned progression from source; no new quest authorized.",
+  "why_the_party_visits": "OPEN: confirm current arrival narrative and Jezera encounter prerequisites with GPT.",
+  "entrances": "OPEN: verify actual access route and scene transitions.",
+  "exits": "OPEN: verify reciprocal return and all internal exits.",
+  "required_progression": "OPEN: identify and preserve current progression flags.",
+  "quest_and_puzzle_dependencies": "OPEN: inventory current reflection, spillway and receiver mechanisms; preserve their behavior.",
+  "npc_interactions": "OPEN: review existing inhabitants and Jezera scenes with GPT; no dialogue change authorized.",
+  "encounters": "OPEN: verify existing encounter triggers and return behavior.",
+  "rewards": "OPEN: inventory existing rewards and persistence.",
+  "environmental_animations": "OPEN: replace rejected granular fog with smooth animated fog; verify actual native playback.",
+  "narrative_connections": "OPEN: preserve permanently moonlit atmosphere, existing inhabitants and concealed Jezera identity; GPT owns narrative.",
+  "persistence": "OPEN: test existing saves, arrival/return, and native Save/Continue after changes.",
+  "architecture_review": "OPEN: compare original TBS/TLA donors and reach Alderwatch standard; author review required.",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "exterior fog, native animation, collision and reciprocal exits",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": ""
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "Stippled/granular fog rejected by author; smooth fog and exterior visual refinement required",
+      "status": "open",
+      "evidence": "Author direction 2026-12-09; PR23 integrates existing maps, not visual approval."
+    }
+  ]
+}

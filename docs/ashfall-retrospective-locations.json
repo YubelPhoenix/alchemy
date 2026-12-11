@@ -639,7 +639,7 @@
       "scenes": [
         "NorthroadMoonlightVillage"
       ],
-      "owner": "architecture",
+      "owner": "nythera",
       "status": "review_required"
     },
     {
@@ -647,7 +647,7 @@
       "scenes": [
         "NorthroadNytheraAccess"
       ],
-      "owner": "architecture",
+      "owner": "nythera",
       "status": "review_required"
     },
     {
@@ -655,7 +655,7 @@
       "scenes": [
         "NorthroadNytheraReflection"
       ],
-      "owner": "architecture",
+      "owner": "nythera",
       "status": "review_required"
     },
     {
@@ -663,7 +663,7 @@
       "scenes": [
         "NorthroadNytheraSpillway"
       ],
-      "owner": "architecture",
+      "owner": "nythera",
       "status": "review_required"
     },
     {
@@ -671,7 +671,7 @@
       "scenes": [
         "NorthroadNytheraReceiver"
       ],
-      "owner": "architecture",
+      "owner": "nythera",
       "status": "review_required"
     }
   ],

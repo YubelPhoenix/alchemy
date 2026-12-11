@@ -31,7 +31,7 @@
           "0xebf"
         ]
       },
-      "integration_head": "Start from the latest verified shared integration head; exchange incremental bundles against it only.",
+      "integration_head": "Start from latest validated main; integrate every 5–10 substantive rounds at most, sooner for shared systems. Exchange verified incremental source bundles; no main merge without author authorization.",
       "append_only": [
         "games/tbs/text/en.po",
         "scene trigger tables",
@@ -40,7 +40,7 @@
       "main": "Nothing merges into main without Pascal's authorization."
     },
     "asset_cross_reference": "For each new or redeveloped original area, cross-reference appropriate TBS and TLA donor maps/tilesets; record asset provenance, exact available revision or donor hashes, local palette/slot adaptation, visual fit, collision and native evidence. Review all 68 registered original maps over time; no blanket approval or compulsory import. See docs/ashfall-tracker-policy.md.",
-    "completion_gate": "Author direction Dec 8, Pass459: all 62 existing assignments must be completed before further scope expansion or advancement beyond the completion phase. No waivers or diagnostic-only acceptance. Deferred Claude assignments remain required, not exempt. Retain every failed test and resolve actual defects, re-test and obtain evidence and required author review. No main merge until strict gate is clean and author explicitly authorizes."
+    "completion_gate": "Author direction Dec 8, Pass459: all 62 existing assignments must be completed before further scope expansion or advancement beyond the completion phase. No waivers or diagnostic-only acceptance. Deferred Claude assignments remain required, not exempt. Retain every failed test and resolve actual defects, re-test and obtain evidence and required author review. No main merge until strict gate is clean and author explicitly authorizes. Post-PR23: retain all original 62 IDs and the two newly tracked existing-content assignments (64 total); no new content scope implied. Architecture review is performed within location ownership. Implementation-complete engineering milestones may be removed from active scheduling without misrepresenting natural acceptance."
   },
   "entries": [
     {
@@ -91,7 +91,8 @@
         ],
         "open_native_failures": [],
         "next_step": "Review natural arrival and remaining interior/heuristic collision and visual findings; all ten exterior isolated-area probes now pass on Round71."
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "blackmere",
@@ -196,7 +197,8 @@
           }
         ],
         "next_step": "Natural archive-to-regional account route; family native readback, full bag clear/retry and soundtrack.; Complete exact-build native investigation, all clue permutations, both outcomes, low/zero funds, missing Garet, repeat entry and Save/Continue; verify reciprocal routes, environment and natural campaign. Preserve prior outstanding tasks.; Complete natural world-entry witness, clue route, no-Garet and low/zero-purse branches, family sibling dialogues and both decisions on final build including Save/Continue. Continue Umbral Rift, maritime and mandatory campaign per established priorities.; First-visit debit, connected reclaim/mercy and mercy reentry now verified on current build; outstanding no-Garet, low/zero resolution, representative natural arrival, retrospective architecture and sibling responses.; Round120: no-Garet and low/zero-purse arrival, both connected conversation outcomes and persistence verified. Remaining native Mind Read alternate clue route, representative natural arrival, broader sibling/architecture review and complete visual approval."
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "waystation",
@@ -243,7 +245,8 @@
           "Pass459 evidence 1170–1171: initial fixture already held one Nut, retained failed zero-count assertion; corrected 95-step diagnostic exterior start, all doors and world-map re-entry, wood acceptance/delivery, one additional Nut, repeat, cartridge Save/Continue. Natural start, full visual/animation approval and remaining branch checks open.",
           "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements.",
           "Round10: 1171 exact-build native snow path, interior firewood delivery and door traversal raw SHA confirmed; four native readbacks of supplykeeper undecided/road-packs/reserve and resident delivered-wood response passed, images visually checked. waystation-01 green. Four initial facing faults corrected and retained. Remaining sweep, earned arrival, author review unchanged.",
-          "Pass459 NPC identity: replaced refuge guest; native interaction passed."
+          "Pass459 NPC identity: replaced refuge guest; native interaction passed.",
+          "Post-PR23 ownership and credit (2026-12-10): Claude prepares waystation-02 sweep of every door, both exits and 22 targets; GPT executes native batch, Claude fixes confirmed defects. Credit passed waystation-01 and prior door traversal. Earned arrival (03), four-map visual review (04) and remaining applicable checks stay open."
         ],
         "open_native_failures": [
           {
@@ -254,7 +257,7 @@
             "triage": "Corrected quantity delta; exact-build evidence 1171 passed; retained."
           }
         ],
-        "next_step": "Natural arrival and full natural playthrough; resolve 2 visual findings."
+        "next_step": "Claude prepares waystation-02 sweep of every door, both exits and 22 targets; GPT executes native batch, Claude fixes confirmed defects. Credit passed waystation-01 and prior door traversal. Earned arrival (03), four-map visual review (04) and remaining applicable checks stay open. Prior requirements retained in tracker next."
       },
       "acceptance_checklist": "docs/acceptance/first-ten.json#waystation",
       "acceptance_progress": {
@@ -266,7 +269,8 @@
           "waystation-03",
           "waystation-04"
         ]
-      }
+      },
+      "owner": "Claude"
     },
     {
       "id": "mournhollow",
@@ -403,7 +407,8 @@
           "mournhollow-04",
           "mournhollow-05"
         ]
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "parish",
@@ -488,7 +493,8 @@
           "parish-02",
           "parish-03"
         ]
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "veilrest",
@@ -633,7 +639,8 @@
           "CONNECT-C5-VeilrestKitchen",
           "CONNECT-C5-VeilrestLodging"
         ]
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "survey",
@@ -725,7 +732,8 @@
           }
         ],
         "next_step": "Natural world-map/campaign arrival and continuous five-room completion, same-session full-bag freed-slot retry, actual defeat-to-retry chain, full visual/animation, notice and dynamic collision review, representative combat and narrative acceptance.; Round8: Remaining acceptance requirements unchanged."
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "gaol",
@@ -894,7 +902,8 @@
           }
         ],
         "next_step": "Round110: complete remaining optional world-map arrival, contextual dialogue and architecture/author/music review. Do not mark accepted from local diagnostics. No Claude-owned work or mandatory campaign."
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "ossuary",
@@ -953,7 +962,8 @@
           "Round9 frozen finite checklist; historical known/next and all evidence preserved. See acceptance_progress for operational remaining requirements.",
           "Round9 report1176 raw proof independently hash-checked and repeated on exact primary ROM; east flag 0xb05 starts clear and sets after west Reveal, comparison/register/reload pass. Older continuous failures retained, no current reproduction.",
           "Round9 targeted diagnostic native acceptance checks: [('ossuary-continuous-reveal-confirmation', 1336)]; see finite checklist. No runtime source changes.",
-          "Round86: current ROM formation 405 actual victory, Spirit Armlet once and Save/Continue (28 steps) with inherited level35 non-inflated-HP diagnostic party. Separate 58-step post-guardian crypt claim and ring equip/remove passes. Old register claim test failed because reward moved to crypt; retained. No guardian stat/AI change or representative difficulty claim."
+          "Round86: current ROM formation 405 actual victory, Spirit Armlet once and Save/Continue (28 steps) with inherited level35 non-inflated-HP diagnostic party. Separate 58-step post-guardian crypt claim and ring equip/remove passes. Old register claim test failed because reward moved to crypt; retained. No guardian stat/AI change or representative difficulty claim.",
+          "Post-PR23 ownership and credit (2026-12-10): Claude owns ossuary-03 architecture, door/progression fixes only where reproduced; GPT runs ossuary-02 natural arrival/return and ossuary-04 equipped Vigil Ring, representative ability selection and memorial checks. Credit passed ossuary-01 Reveal and PR23 formation 405 victory. Retain all other unresolved requirements."
         ],
         "open_native_failures": [
           {
@@ -1005,7 +1015,7 @@
             "triage": "Corrected approach and interaction 1111 passed; retain failed record 1110."
           }
         ],
-        "next_step": "Natural world arrival, representative difficulty and AI selection, same-session full-bag freed-slot retry, memorial choice/reward, equipped Vigil Ring, final architecture/visual/animation review and dedicated soundtrack author approval.; Round4 update: Full-bag freed-slot retry verified diagnostically; natural arrival, representative combat/AI, equipment effect, memorial consequence, architecture, animation and music approval remain open."
+        "next_step": "Claude owns ossuary-03 architecture, door/progression fixes only where reproduced; GPT runs ossuary-02 natural arrival/return and ossuary-04 equipped Vigil Ring, representative ability selection and memorial checks. Credit passed ossuary-01 Reveal and PR23 formation 405 victory. Retain all other unresolved requirements. Prior requirements retained in tracker next."
       },
       "acceptance_checklist": "docs/acceptance/first-ten.json#ossuary",
       "acceptance_progress": {
@@ -1017,7 +1027,8 @@
           "ossuary-03",
           "ossuary-04"
         ]
-      }
+      },
+      "owner": "Claude"
     },
     {
       "id": "aqueduct",
@@ -1071,7 +1082,8 @@
           "Pass457 Aqueduct world access: candidate native cave icon (6992,1732) east of Altin Peak west-exit trail toward Lamakan, gated by Hydros defeat, return (6944,1732). Gallery south two collision cells changed to reciprocal exit without art changes. Existing main trail remains open. Altin post-Hydros resident provides discoverable clue until restoration. Fixed pre-existing wrong absolute area-name index (12468 -> 10009 offset) for both rooms, verified readable native banner. Five exact final build native passes: reciprocal roundtrip, pre-Hydros lock, 100-step world approach through puzzle and both rewards to world return and native Continue, resident clue, actual Lamakan bypass. Four initial passes retained as superseded due to label defect. Diagnostic starts with flags seeded and world encounters disabled; not unseeded full campaign. Public entrance enabled in standard candidate only; author placement/visual review and naval integration pending. Ring effects, reward balance and full bag native testing remain open.",
           "Combined build preserves unlocked and locked Aqueduct world entrance, round trip.",
           "Pass457 local Mercury arch framing and six-stage notice/pressure feedback; native reports 849–852 pass, including 100-step seeded world-to-puzzles-to-return route and three state-feedback controls. 9 host checks, six mechanism states zero errors. Broader layout and visual approval, natural arrival, native animation cadence and remaining repeat messages open.",
-          "Round 22: east/west waterfall diagnostic four-frame captures differ; west-drain fixture still fails dialogue closure, continuous puzzle not accepted."
+          "Round 22: east/west waterfall diagnostic four-frame captures differ; west-drain fixture still fails dialogue closure, continuous puzzle not accepted.",
+          "Post-PR23 ownership and credit (2026-12-10): Claude implements approved docs/dungeon-designs/sunken-aqueduct.md architecture, mechanisms, animated water and connected progression; design is complete, implementation and approval remain open. GPT verifies native gameplay. Credit PR23 gallery north/regulator return and south/world exits."
         ],
         "open_native_failures": [
           {
@@ -1085,12 +1097,13 @@
             "pass": 456
           }
         ],
-        "next_step": "Coordinate major layout with Claude/Dunforge; natural progression, visual approval, remaining repeat feedback, animation cadence and reward balance.",
+        "next_step": "Claude implements approved docs/dungeon-designs/sunken-aqueduct.md architecture, mechanisms, animated water and connected progression; design is complete, implementation and approval remain open. GPT verifies native gameplay. Credit PR23 gallery north/regulator return and south/world exits. Prior requirements retained in tracker next.",
         "tool_findings": [
           "CONNECT-C5-AqueductGallery",
           "CONNECT-C5-AqueductRegulator"
         ]
-      }
+      },
+      "owner": "Claude"
     },
     {
       "id": "observatory",
@@ -1152,7 +1165,8 @@
           "approved": "2026-12-06",
           "by": "author"
         }
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "hollow-roots",
@@ -1202,10 +1216,11 @@
           "Floor plan approved at Claude's discretion by the author (2026-12-06): docs/ashfall-hollow-roots-plan.md. Three floors; drain puzzle persists across floors 1-2; Growth, Frost, Move, Reveal; guardian from GPT.",
           "Pass459: Claude floor 2 dry bypass closed with rock shoulder, floor 3 redrawn with a continuous arena and three routes. Static required path uses two knots, Frost and guardian. Map specs only, no scene registration or native gameplay.",
           "Pass459: three existing floors registered; Kolima Forest stump entry after curse, reciprocal stairs, two Move weights, gated Frost crossing, Root Warden victory and one-time Fur Boots reward. Ten final-ROM diagnostic runs pass; earlier attempts retained. Natural uninterrupted route, art polish, Growth/Reveal expansion, full-bag native retry and representative balance remain open.",
-          "After restoring Kolima lumberjack greeting 05773 and removing the redundant post-clear callback, the corrected build relinked and all ten native cases passed again. 34 total recorded reports (29 passing, 5 failed earlier attempts); not natural campaign acceptance."
+          "After restoring Kolima lumberjack greeting 05773 and removing the redundant post-clear callback, the corrected build relinked and all ten native cases passed again. 34 total recorded reports (29 passing, 5 failed earlier attempts); not natural campaign acceptance.",
+          "Post-PR23 ownership and credit (2026-12-10): Claude owns Growth and Reveal puzzles and architectural polish, preserving indoor lighting. GPT runs earned route, full-bag retry and representative balance; credit PR23 native 406–408 encounter composition, zone120 and formation408 field victory/persistence. 406/407 full victories and natural acceptance are not implied."
         ],
         "open_native_failures": [],
-        "next_step": "Complete natural entry-to-reward-to-return run, representative party balance, full inventory retry, approved Growth/Reveal and architectural polish; preserve indoor lighting.",
+        "next_step": "Claude owns Growth and Reveal puzzles and architectural polish, preserving indoor lighting. GPT runs earned route, full-bag retry and representative balance; credit PR23 native 406–408 encounter composition, zone120 and formation408 field victory/persistence. 406/407 full victories and natural acceptance are not implied. Prior requirements retained in tracker next.",
         "preliminary_concept": {
           "text": "an underground woodland dungeon beneath Kolima Forest, plant-based puzzles and an original guardian",
           "source": "earlier design discussions recovered by GPT and relayed by the author (2026-12-06); preliminary, not an implementation or a final design"
@@ -1215,7 +1230,8 @@
           "approved": "2026-12-06",
           "by": "author"
         }
-      }
+      },
+      "owner": "Claude"
     },
     {
       "id": "forbidden-sanctum",
@@ -1276,7 +1292,8 @@
           "approved": "2026-12-06",
           "by": "author"
         }
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "aja",
@@ -1343,7 +1360,8 @@
           "remaining": "Representative Altin actual victory/defeat, unpatched connected route, native purchase, remaining filing dialogue, save/Continue and actual crossing.",
           "evidence": "Separate seeded exact-ROM diagnostic starts; item manually inserted offline."
         }
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "ash-jenna",
@@ -1415,7 +1433,8 @@
           "NARRATIVE-gap-ash-jenna-bilibin-lamakan",
           "NARRATIVE-ashjenna-vale-sprites"
         ]
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "kegare",
@@ -1495,7 +1514,8 @@
           "NARRATIVE-gap-kegare-kalay-lalivero",
           "NARRATIVE-gap-kegare-late-start"
         ]
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "sarah",
@@ -1570,7 +1590,8 @@
         "tool_findings": [
           "NARRATIVE-gap-sarah-mercury-kalay"
         ]
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "heart",
@@ -1670,7 +1691,8 @@
         "tool_findings": [
           "NARRATIVE-gap-heart-late-start"
         ]
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "mystery",
@@ -1770,7 +1792,8 @@
           "NARRATIVE-gap-mystery-late-start",
           "NARRATIVE-empyror-11898"
         ]
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "vale",
@@ -2032,7 +2055,8 @@
           "vale-03",
           "vale-04"
         ]
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "sol",
@@ -2076,7 +2100,8 @@
         "author_signoff": "Author approval, Dec 8 2026: I approve Sol Sanctum for assignment closure. Mark it complete and continue.",
         "remaining": []
       },
-      "acceptance_evidence": "docs/acceptance/first-ten.json#sol; docs/acceptance/sol-author-approval.md; Round 12–14 linked native reports and earned post-Sol checkpoints."
+      "acceptance_evidence": "docs/acceptance/first-ten.json#sol; docs/acceptance/sol-author-approval.md; Round 12–14 linked native reports and earned post-Sol checkpoints.",
+      "owner": "Author"
     },
     {
       "id": "vault",
@@ -2136,7 +2161,8 @@
         "author_signoff": "Author approval, Dec 8 2026: I approve Vault for assignment closure. Mark it complete and continue.",
         "remaining": []
       },
-      "acceptance_evidence": "docs/acceptance/first-ten.json#vault; docs/acceptance/vault-author-approval.md; Round 16 earned thieves sequence and Round 17 dialogue manifest."
+      "acceptance_evidence": "docs/acceptance/first-ten.json#vault; docs/acceptance/vault-author-approval.md; Round 16 earned thieves sequence and Round 17 dialogue manifest.",
+      "owner": "Author"
     },
     {
       "id": "goma",
@@ -2253,7 +2279,8 @@
           }
         ],
         "next_step": "Resume from goma-stream-entry.sav; traverse Goma interior to bridge, cargo and guard, then Bilibin. Full-bag retry and author approval remain open."
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "bilibin",
@@ -2323,7 +2350,8 @@
           }
         ],
         "next_step": "Finish natural Ivan rejoin from earlier campaign, reverse approach and native full-bag reward retry; connected Goma-to-Bilibin earned reward and Save/Continue now passed. Rotate to existing character arcs, settlement/dungeon architecture, Rift, combat and maritime tasks. Preserve all prior evidence and official pass 456."
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "tret",
@@ -2375,7 +2403,8 @@
           "tret-02",
           "tret-03"
         ]
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "mercury",
@@ -2414,7 +2443,8 @@
           }
         ],
         "next_step": "Complete natural Mercury campaign and verify Mia departure/recovery consequences without diagnostic flags."
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "mogall",
@@ -2440,7 +2470,8 @@
         ],
         "open_native_failures": [],
         "next_step": "New mandatory progression mechanics, natural route and encounter; verify fresh battle-to-rescue, both medical alternatives, blocked exit/reopening, departure, Sarah relay and save/reload naturally. Pass447: verify fresh Killer Ape-to-escort natural route, Herb/Ply in native, backtracking and Sarah relay; maintain all earlier requirements.; Round7: Natural campaign route and connected Sarah relay remain open."
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "fuchin",
@@ -2486,7 +2517,8 @@
         "tool_findings": [
           "CAMPAIGN-VANILLA-fuchin"
         ]
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "altin",
@@ -2571,7 +2603,8 @@
           "altin-03",
           "altin-04"
         ]
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "lamakan",
@@ -2627,7 +2660,8 @@
           "FLAG_LAMAKAN_SENTINEL_PREVIEW",
           "FLAG_LAMAKAN_SURVEY_PREVIEW"
         ]
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "kalay",
@@ -2690,7 +2724,8 @@
           "remaining": "Representative Altin actual victory/defeat, unpatched connected route, native purchase, remaining filing dialogue, save/Continue and actual crossing.",
           "evidence": "Separate seeded exact-ROM diagnostic starts; item manually inserted offline."
         }
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "tolbi",
@@ -2762,7 +2797,8 @@
           "remaining": "Representative Altin actual victory/defeat, unpatched connected route, native purchase, remaining filing dialogue, save/Continue and actual crossing.",
           "evidence": "Separate seeded exact-ROM diagnostic starts; item manually inserted offline."
         }
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "altmiller",
@@ -2839,7 +2875,8 @@
         "tool_findings": [
           "CAMPAIGN-VANILLA-altmiller"
         ]
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "babi",
@@ -2903,7 +2940,8 @@
         "tool_findings": [
           "CAMPAIGN-VANILLA-babi"
         ]
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "gondowan",
@@ -2951,7 +2989,8 @@
           "gondowan-04",
           "gondowan-05"
         ]
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "lalivero",
@@ -2993,7 +3032,8 @@
         ],
         "open_native_failures": [],
         "next_step": "Native fallback, before/after shared and old-save branch, ensure optional spar not required. Prior outstanding next step (retained): Native connected copy-first and witness-first full investigation, ending progression.; Natural pre-Venus execution-to-witness-to-Venus-to-local-order resolution, including ending/wharf routing and old saves."
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "venus",
@@ -3019,7 +3059,8 @@
         ],
         "open_native_failures": [],
         "next_step": "Native readback Felix/Sheba finale and natural campaign route."
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "ending",
@@ -3044,7 +3085,8 @@
         "findings": [],
         "open_native_failures": [],
         "next_step": "Final dialogue and sequel continuity review."
-      }
+      },
+      "owner": "Author"
     },
     {
       "id": "formations",
@@ -3242,7 +3284,7 @@
       "last_known_pass": 459,
       "evidence_level": "diagnostic",
       "known": "Aqueduct visual corrections, native asset animation and explicit shape row; all original locations subject to 5-category quality gate; Pass374: Parish remaining two houses use distinct furnished native room crops with original light/blend and animation data; both native entrance/exit roundtrips passed.; Pass378: Global graphics scan and review of three original map candidate regions (Alderwatch shop lamp, Survey Excavation boundary, Aqueduct Regulator cascade edge); no confirmed missing object, no automatic edits. 616 candidates and full manual location review still pending. Source-linked manifests retain all 54 map collision results; Mournhollow exterior 69 probable, Veilrest exterior 43, Umbral Beacon 40, Gaol archive 38. Prioritize review, no blind tile changes.; Pass455: actual Crossbone composite installed; isolated Sareth Townforge and Dunrath Dunforge layout candidates statically passed; no new world access.; Pass457 Gaol/outcomes: 29 paired solid floor/art furniture cells in four maps; targeted native Gaol/Blackmere interactions pass. Static previews show purpose but rooms remain sparse.; Pass457 witness: Six native paired collision/art cells; first more obstructive arrangement rejected by connectivity assertion, not applied. Native Gaol final and Blackmere intermediate traversal passed.; Pass457 throne: Throne side galleries expanded and traversed natively; still relatively flat and sparse.; Pass457 investigation: Mournhollow path coherence improved across 31 visual cells; corrected diagnostic route passes.; Pass457 records: Records room differentiated from residential interiors; static reachability 71 to 75 cells. Native four-clue investigation passes.; Pass457: southern Parish tree belt replaced with seven complete native tree compositions; 183 changed art cells, all packed collision/shape values unchanged; three targeted host tests, static graphics zero definite errors, native southern traversal and mender door pass. Two older exact-art tests already failed on previous baseline; preserve debt. Full Parish acceptance open.; Pantry reciprocal doorway passed on the same ROM.; Pass457 fifth home: exterior expanded from 30x24 to 38x24; northern and southern lane entrances, original 376 reachable cells preserved, 455 connected now; 123 flat interior cells. Append-only scene 262/map 247, native facade and tree/room art, no extra investigation clue or reward. Exact-build diagnostic report 464 passed reciprocal doorway and interior traversal with all seven investigation flags unchanged. Earlier short exit holds, interrupted west-entrance loop, table menu mis-target and interrupted retry retained. Full loop, table readback, native in-room Save/Continue and natural world unlock outstanding. 52 focused host tests passed, 4 skipped, 7894 static story contracts, narrative gate zero new proven findings.; Pass457 Ritual Room: native Venus Lighthouse floor seal and Fountain Hall masonry at 27 visual positions; pentagram, exit, reward marker, all 16384 collision/shape cells and existing tile indices preserved. Wraith accepted formation 390 now clears stale sequence result before pending; rejected requests retain previous state. Exact final diagnostic report 470 confirms four-member entry, one 9000 HP enemy and fresh result; no victory, defeat or Mystery Blade reward acceptance. Earlier failed assertion and interrupted attempts retained. 28 focused tests passed, four deselected; 7898 static story contracts, narrative gate zero new proven findings.; Pass457 Blackmere ration depot expanded existing map from 20x17 to 26x17, remapped all three native layer offsets, preserved original floor footprint, original clerk/ledger/escort and two original exit cells, added connected eastern stock bay and complete native wall/corner and crate/sack banks. Map Factory collision audit: all 88 original reachable cells retained, 40 new cells, total 128 with clerk obstruction. Fixed split lower edge in static draft. Native report 484 entrance from town verified but long walk interrupted; 485 old-to-new aisle and return passed (248 -> 360.8 -> 243.0 at z152) with all three investigation flags unchanged. Report 486 failed pre-acknowledgement ledger assertion; 487 acknowledged actual ledger and earned 0xaa5 without auto-crediting comparison. Diagnostic starts only. Complete entrance-to-ledger-to-clerk-to-Gaol route, reciprocal exterior return, Save/Continue and full settlement architecture remain open.; Pass457 Worldforge imported locally from Claude 1c081571f79090f4245153701067db47993fb9e0; all eight source blob IDs verified; missing f7c9f14fb9 prevents ancestry import but not source use. Two-bank collision correction, complete Varethia reservation, clearance/manifest gates, eleven host tests passed. Actual existing Varethia bridge applied 104 stock collision-identical lower art changes, native joins 3141 to 2946 (38.95% to 36.53% of all edges, including unknown neighbors in denominator); 9,437,184 identical collision samples; mountains, other islands, upper words, beach extent and 64px Gaia Falls buffer preserved. Reports 496–498 native beach walking, local collision and native Continue passed. Visual repetition, unknown stacks, seams and general landing remain open. No Namaris or default naval enablement.; Pass457 Parish: 5 complete existing native tree compositions restamped via Map Factory, 107 changed art words; 16,384 behavior and shape values identical; two styles, no new flags/geometry/doors. Reports 519–523,527–528 validate gated world icon roundtrip, upper hall and two southern doors, complete hearing refusal/accept, exact +1 Vial, repeat and native Continue, pre-Kolima exclusion and native north-grove capture. Remaining clipped border fragments, full-bag retry, naturally chained arrival and author visual approval open.; Pass457 Beacon lower relic court: native Venus seal and Fountain gallery masonry using Claude Map Factory, 20 visual positions, 40 changed packed art words, 10 appended metatiles; 16,384 packed behavior, shape and event-bit samples identical. Native lower court and west gallery traversal plus Causeway roundtrip (529–530); not a complete convergence redesign.; Pass457 Aqueduct spillway architectural refinement: 43 packed art positions (24 gallery, 19 regulator); native Set43 masonry supports frame waterfalls with re-aligned animated splash edges. All 32,768 packed behavior and shape samples across the two grids unchanged. Existing water-state donor strips, animation tables, puzzle flags, triggers, geometry and entrances preserved. Claude Map Factory renders, all four exact-source Aqueduct tests and three exact-build native diagnostic reports pass (571–573), including complete 80-step four-party hydraulic route and Save/Continue. Both gallery waterfall crops visibly animate. Not a complete layout redesign; public world access and user visual acceptance still outstanding. Preserve Claude’s existing architectural assignment and avoid duplicate redesign.; Map Factory actual Blackmere/depot views inspected; unchanged map courtyard host test fails blocked lane assertion. No source map changes.; Blackmere courtyard: actual source cell (14,2) was a supply crate blocking the intended lane. Moved crate art and collision together to (12,2), keeping all other cells, actors and exits intact. Map Factory native source inspection, prior failing static assertion now passes, native walk from (232,104) toward (232,24) reaches (232,28.36) within tolerance. No town redesign or full-bag work.; Pass457 Ossuary: 40 layer edits using Map Factory and existing native stone pavement connect lower tomb courts as a continuous processional aisle; all 16,384 behavior/shape samples unchanged, no art resource errors. Full 81-step native diagnostic Gallery-to-Vault route earned both inscriptions and Reveal copies, compared records and persisted after native Save/Continue. First direct vault walk hit unchanged wall and is retained; mapped detour passed.; Pass457 Twin Maze: 58 walkable floor cells use native Sol Sanctum patterned stone (map_009 donor); four appended metatiles, spare shared palette rows 4/5 only; no existing Throne palette use affected. All 16,384 packed behavior, shape and event-bit samples unchanged. Two actual native court walks and native Save/Continue pass on exact standard build (diagnostic seeded starts). Full convergence architecture and Wraith reward remain open.; Pass457 Gaol Archive: Map Factory native shelf pairs relocated (6,8)->(3,14), (6,11)->(7,14), (19,8)->(19,14), 24 packed cells changed (12 ground collision, 12 art), intact full two-cell art and all event/door/strip metadata. Strict terrain model retains 283 reachable cells, exchanges only six footprints for six newly traversable cells. West cross-aisle north/south and return pass exact-build native diagnostic 740 with puzzle flags clear. 8 focused tests pass. No scene/reward/gear stat changes. Vest diagnostic 741 wrong facing; retry 742 claimed exact one vest and vial, all flags set, then wrong item selection and interrupted; equip stats, natural entry, save and full route pending.; Pass457 Fractured Worlds: donor lighting removal and native floor shard transitions; 1848 ground cells unchanged for collision/shape, static reachability 489, no prefab damage, native room circuit report 779; visual approval pending.; Pass457 two Ward cabinets, 4 packed cells changed, 2 new solid positions; native property-bay collision route passed. Localized detail only; legacy positions and visual approval open.; Pass457 author direction Dec8: retrospective review required for all added locations after Dunforge, not only Aqueduct. New scope ledger covers all 68 registered map rows 186–253 including Harmel exterior (EditorExportTrial), Harmel Chapel, Mournhollow East Home and six Port Veylan rooms. Location manifest audit now fails closed on omissions or scene mapping drift. Review of reused vanilla maps and overworld features, maritime candidates and missing historical concepts explicitly open. Scope gate only, no visual acceptance or implementation date reset.; Pass459 Map Factory/statepack two independent bridge overlays validated in both orders; base visible map preserved.; Pass459: Forbidden Sanctum 48×42 dark masonry and inlaid ritual circles, source-rendered and native diagnostic.; Pass459 outdoor lighting/waterfall: Fuchin map_060 waterfall frames and revised moonlit pond north lip in unregistered village candidate; source collision checks and graphics budgets pass. 399 reachable, 710 tiles, 12 palette rows, 263 animation-frame tiles; actual world access, interiors, landscaping and native gameplay pending.; Round23: four unregistered moonlit interiors (inn, keeper home, western home, eastern home) built from native furnished donor rooms; static Map Factory reachability/encoding passed. World location, registration, reciprocal runtime entrances, lighting, inhabitants and music outstanding.; Pass459 Round33 Nythera: two relocated houses, separate Garoh headwater ridge, five native door round trips, local indoor palette and preserved TLA animated pond. Source collision and graphics budget pass; visual final approval, pond outlet and ruins pending.; Round41: remove four duplicated Garoh timber-prop cells beside Nythera keeper and western houses using Map Factory; reachability 377→381, native 3 door controls, encounter and water readback pass. Not visually accepted.; Round74: Harmel memorial approach uses complete native TLA masonry, 20 art positions, four safe unused tile slots. Native island traversal and chapel roundtrip preserved. Localized polish, not a full redesign or visual approval.",
-      "next": "After Dunforge readiness, inventory and review every added location including all 68 registered rooms, reused maps, overworld, maritime candidate and installed content. Prepare brief per dungeon and obtain author approval before rebuilding; validate native progression and old saves. Keep existing defects and gates.; Review bridge silhouettes, adjacent void and environmental cohesion in native play. For each new or redeveloped original area, cross-reference appropriate TBS and TLA donor maps/tilesets; record asset provenance, exact available revision or donor hashes, local palette/slot adaptation, visual fit, collision and native evidence. Review all 68 registered original maps over time; no blanket approval or compulsory import. See docs/ashfall-tracker-policy.md.; Further architecture/detail, elevation, author review and other unfinished dungeons remain open.",
+      "next": "Coordinate per-location forge-based architectural review and record all registered rooms; no separate duplicate development cycle. Preserve all previous design, native and author approval gates.",
       "status": "open",
       "audit": {
         "audited_pass": 456,
@@ -3279,7 +3321,8 @@
           "Round23: four unregistered moonlit interiors (inn, keeper home, western home, eastern home) built from native furnished donor rooms; static Map Factory reachability/encoding passed. World location, registration, reciprocal runtime entrances, lighting, inhabitants and music outstanding.",
           "Pass459 Round33 Nythera: two relocated houses, separate Garoh headwater ridge, five native door round trips, local indoor palette and preserved TLA animated pond. Source collision and graphics budget pass; visual final approval, pond outlet and ruins pending.",
           "Pass459 Round44 Nythera: TLA map 220 cloud texture adapted to native two-density animated foreground; 831/1152 cells, 512 dense, 756/1024 tiles, 496/512 frame tiles. Four exact-build native diagnostics passed, including first arrival and keeper/meeting round trips. Motion verified; stippled effect remains below desired translucent fog standard. Jezera later arc drafted and canon recorded, not implemented. No new assignment acceptance.",
-          "Round74: Harmel memorial approach uses complete native TLA masonry, 20 art positions, four safe unused tile slots. Native island traversal and chapel roundtrip preserved. Localized polish, not a full redesign or visual approval."
+          "Round74: Harmel memorial approach uses complete native TLA masonry, 20 art positions, four safe unused tile slots. Native island traversal and chapel roundtrip preserved. Localized polish, not a full redesign or visual approval.",
+          "Post-PR23: architecture review remains mandatory for every registered map, but is executed through each location owner rather than a redundant separate build cycle. GPT owns overall acceptance coordination; Claude owns his assigned maps."
         ],
         "open_native_failures": [
           {
@@ -3301,8 +3344,9 @@
             "triage": "Exact new ROM: diagnostic ledger approach, original readable ledger opens; failure asserts flag before dialogue acknowledgement. Source sets evidence only after FieldMessage_Show returns. Preserve raw failure."
           }
         ],
-        "next_step": "After Dunforge readiness, inventory and review every added location including all 68 registered rooms, reused maps, overworld, maritime candidate and installed content. Prepare brief per dungeon and obtain author approval before rebuilding; validate native progression and old saves. Keep existing defects and gates.; Further architecture/detail, elevation, author review and other unfinished dungeons remain open."
-      }
+        "next_step": "Coordinate per-location forge-based architectural review and record all registered rooms; no separate duplicate development cycle."
+      },
+      "owner": "Shared by location"
     },
     {
       "id": "music",
@@ -4235,9 +4279,9 @@
       "group": "Engineering and QA",
       "name": "Genuine Git integration",
       "last_known_pass": 459,
-      "evidence_level": "unverified",
-      "known": "Local history diverges; last reported main 5508cb3c; remote main reverified 5508cb3c1c23a34a50cf2d2029034721611e309d; object absent locally, direct Git DNS unavailable; no fabricated merge or remote writes; Claude integration branch verified 7a9e6ef3 with failed graphics guard and motion capture. Pass378 local resource-ownership correction addresses graphics guard; genuine branch objects still unavailable locally; no remote writes. Pass394: remote Claude Pass373 head 07d41a665125d490805bed46d961094d0675a5c8 confirmed via connector, private validation run 47550100766 success, battle motion run 47550100768 failure. Headless backend and map/checkpoint tools exist remotely; genuine objects absent locally and direct Git DNS unavailable. Need genuine incremental bundle and offline headless dependency payload; no copied history or merge.; Pass457 Worldforge imported locally from Claude 1c081571f79090f4245153701067db47993fb9e0; all eight source blob IDs verified; missing f7c9f14fb9 prevents ancestry import but not source use. Two-bank collision correction, complete Varethia reservation, clearance/manifest gates, eleven host tests passed. Actual existing Varethia bridge applied 104 stock collision-identical lower art changes, native joins 3141 to 2946 (38.95% to 36.53% of all edges, including unknown neighbors in denominator); 9,437,184 identical collision samples; mountains, other islands, upper words, beach extent and 64px Gaia Falls buffer preserved. Reports 496–498 native beach walking, local collision and native Continue passed. Visual repetition, unknown stacks, seams and general landing remain open. No Namaris or default naval enablement.; Claude audit part 1, baseline 1c081571, head 0757e37c: actual source blobs imported from supplied thin bundle; pack checksum and source blob IDs verified; missing Git ancestor prevents full ancestry import. Local stricter pending-author and regression baseline safeguards retained. Heart/Ash Jenna names added to draft canon. Current mechanical check zero new proven findings; 24 focused tests pass after adapting obsolete Vale wording assertion (original 23-pass/1-fail run retained). CI remains locally configured, not run remotely. Part 2 and semantic review open.; Claude audit part 2 report and parser/catalogue updates imported from supplied thin bundle (head 6ea7c179); verified pack and blob identities, retained stricter local canon safeguards. Existing local CI guard retained. Full new engine scan interrupted, remote CI not run; missing ancestor still prevents full Git import.; Pass457 coordination: Received Claude head 20dd735c (parent 6ea7c179); bundle SHA-256 44eb460c5976b6525020c2e879c7e07c0949347b33405118ced118ae9b0e63c8. Verified pack checksum, commit object and plan blob. Missing base 1c081571 still prevents actual Git import. No branch push or CI run. Plan retained locally; reconcile full ancestry separately.; Pass457 source integration: exact local standard and independent naval commits from common parent 16d8766e5e; Claude integration_check dry-run found 46 conflict paths, zero lost unilateral paths. 13 naval-only messages collide with current standard IDs; separate combined preview preserves all 12,769 current standard numeric messages, appends 13 at fresh IDs, remaps matching TSVs, zero duplicate numeric IDs, text layout passes. Preview not installed, not compiled, no combined ROM. No push or main merge. Source bundle with parent prerequisite, exact conflict report and remap plan; general landing and all integration blockers remain open.; Pass457 isolated combined candidate: resolved all 46 conflicts, preserved standard 12,769 numeric messages byte-for-byte, remapped 13 existing naval texts to 12769–12781 and retained 155 vanilla replacements; 100 additions including imported naval dialogue. Standard scene row 247/resource 920 preserved; three Veylan rooms moved to 248–250/resources 921–923. Mainland pier reuses unused actor slot 49, Aqueduct 64 and Veylan 65 preserved within 66-slot capacity. Combined enabled diagnostic build compiled; 12 native passes, 8 missing-host setup failures retained; 24 focused host tests passed after updating stale assertions. Narrative engine zero new proven findings. Standard and separate naval builds preserved; no push or main merge.; Author approved pre-Venus relief-vessel acquisition, separate from the Lemurian ending ship. First-visit Lalivero standing wharf guard offers after Colosso and wounded-soldier briefing; decline/retry, authorization only, old post-Venus offer retained after Iodem farewell. Native first-visit accept and Continue, pre-Colosso locked control and decline passed. Initial diagnostic overworld entrance from actual authorized save followed by native walk to berth, ownership, boarding, at-sea Save/Continue passed; saved movement mode 3, Venus-return/farewell/wharf-open flags all unset. Town exit segment not yet verified continuously. Ending ship code and Black Orb path unchanged; complete credits regression and visually distinct hull still pending. Pass457 combined maritime candidate: implemented collision-checked Varethia-only beach landing, persistent mooring location in reserved flag bytes without changing SaveBlock layout, native walking/chart/reboarding and Save/Continue. Three beach routes and open-water rejection passed again on final build. Prior western shoreline tests rejected landing; not unrestricted landfall. Registered berths passed on preceding beach build. Gaia Falls mask and registered port priority retained.; Pass457 Vault source candidate based on exact a8c1685534, no terrain edits included; source-only guards pass, fresh build, native acceptance, remote CI and main authorization remain pending.; Exact existing Gaol-archive ROM native diagnostic: 743 timed out during Kalay representative dialogue; 744 verified earned relief docket filing 0xb7f 0->1 with optional Bilibin flags 0xb76/0xb77 clear (stopped at flag assertion, remaining conversation not accepted); 745 filed-docket clearance set boarding 0x8a7 and consumed one native ticket 0xeb (1->0) with coins unchanged; 746 unfiled docket prevented clearance and retained ticket (1->1) with coins unchanged. Both dock scenarios used an explicitly offline preloaded ticket fixture, not a native purchase. All three complete diagnostics passed; separate seeded starts, not continuous travel, save persistence or actual ship crossing. Original representative four-member Altin fixture not recovered; no battle outcome or balance claim. 21 focused host tests passed. No ROM rebuild or gameplay source changes.; Pass457 Dec8 CI baseline: Claude reported step-7 failures at 43f39bb834 (local 899 pass, 64 fail, 42 error; 98 reported baseline hits not independently reconciled). Historical naval tests now use explicit checksum-pinned stock inputs at 16d8766e5e, no runtime fallback or terrain edits. 48 focused tests passed, including new stock/live guard; full local runner suite 146 passed, 8 failures (directional dock and eastern configuration), two subtests passed. Preserve failures; generated header/struct and stale counts remain open, no remote CI or merge approval. Pass457 Dec8 stream recovery: restored exact 57f6f693ee from verified cumulative bundles; directional C harness now extracts only NavalPilot_Transit, eastern harness explicitly tests historical and current campaign docks, all four packed beach directions, current world bounds and invalid explicit feature combinations. Full local runner suite 148 passed, 11 subtests passed, 1 pre-existing warning; no failures. No runtime, terrain, or dialogue changes. Remote CI and wider host-C/count baseline failures remain open. Pass457 Dec8 reconciliation: draft PRs 19 and 20 opened; local 323af15f18 not on GitHub. Targeted Veylan registry count repaired with exact new rows; 9 tests pass. Original 98-case list still needed; full host audit incomplete, no CI waiver or merge.; Pass457: Claude source and exact candidate files received, verified and imported as separate local refs; no merge. Original 98-case ledger preserved, 47 fail local retest. Both draft PRs held pending reconciled CI; required branch checks unconfigured.; Pass457: original 98 baseline cases retained, one earlier failing Ash Jenna gate test now passes targeted retest with actual testimony and survey branches. Latest-known 52 pass/46 fail, no complete rerun or remote CI.; Pass457 historical Sarah harness test_pass350_continuity::test_sarah_evidence_orders repaired message symbol extraction and flag array bounds. Latest known 55/98 pass and 43 fail; targeted rerun only, no waiver or remote CI.; Pass459 seven Claude forge tool-only commits cherry-picked cleanly; original b81cc537d9 preserved. 20 focused forge tests passed; broad run interrupted.; Pass459 repaired stale Kegare and Sarah host harnesses; 4752 and 512 executed cases respectively; 35 focused pytest tests pass. Exact build battle-bank 304 B, Claude bank bundle still pending. Aqueduct deferred by author. Main untouched; no broad release certification.; Pass459 isolated cherry-pick 4e8e549b62 of Claude TLA-inspired encounter priority fix, ordinary steps/pushes before pending encounter. Extracted source conflict matrix passes; native Lamakan and Aja regressions pass. True simultaneous native trigger pending. Battle bank 304 B; no main merge/push.; Pass459 local naval regression: 53/53 test_naval*.py tests passed using the existing checksum-pinned historical prototype fixture and live extended-map tests; this does not establish remote CI parity or native ship acceptance.; Round6: targeted host tests 43 passed (one pytest warning). Broad local host run interrupted after 69% with failures; missing-tool environment not equivalent to CI. Raw log retained; no all-suite result or failure attribution.; Round7 exact original 98-node local run 57 pass/41 fail; four repaired test nodes passed targeted retest, latest composite 61/98 pass and 37 unresolved. Broader tools/qa fail-fast run 198 passed and stopped at stale Wraith extraction; corrected targeted 18 pass. Raw logs and baseline reconciliation retained. No CI waiver or remote claim.; Round8 three additional original CI nodes passed targeted retest; 8 tests passed across affected files. Composite 64/98 passed, 34 unresolved. No full rerun or remote CI claim.; Pass459: sunset lighting extracted to game bank, enabled build links; 36 outdoor dungeon and 29 settlement scene allowlist, 15 environmental backdrops. Scripted and no-escape battles supported; source default off. No complete clock or default-build regression acceptance.; Round117: six Claude-base combat guard conflicts reproduced and reconciled on isolated fcdab22223 (21 focused tests passed), not applied remotely or to the newer GPT battle tables. Exact Claude Map Factory reservation/regeneration/pixel-preservation source adopted by three-way merge; 13 upstream tests passed and two disposable Archive rebuilds preserved all 5,472 layer cells. Full Forge run interrupted; no runtime modifications or new native acceptance.",
-      "next": "Resolve all 47 remaining original failures individually, verify combined CI, import GPT cumulative branch and review draft PRs without merging main. Prior: Remote CI, production configuration, old saves and ending verification; no merge yet.; Full baseline rerun on reconciled branch, remaining 46 last-known failures, no main merge.; Native forge acceptance beyond Fractured Eventforge/statepack use; ladders remain disabled. No main merge.; Round6 update: Reconcile full Campaignforge branch, run complete corrected-environment CI and resolve failures; bank candidate remains isolated.; Round7: Resolve remaining 37 original cases individually plus newer failures and full CI. Full Campaignforge reconciliation still pending.; Round8: Resolve remaining 34 original cases plus full CI and Campaignforge reconciliation.",
+      "evidence_level": "diagnostic",
+      "known": "Local history diverges; last reported main 5508cb3c; remote main reverified 5508cb3c1c23a34a50cf2d2029034721611e309d; object absent locally, direct Git DNS unavailable; no fabricated merge or remote writes; Claude integration branch verified 7a9e6ef3 with failed graphics guard and motion capture. Pass378 local resource-ownership correction addresses graphics guard; genuine branch objects still unavailable locally; no remote writes. Pass394: remote Claude Pass373 head 07d41a665125d490805bed46d961094d0675a5c8 confirmed via connector, private validation run 47550100766 success, battle motion run 47550100768 failure. Headless backend and map/checkpoint tools exist remotely; genuine objects absent locally and direct Git DNS unavailable. Need genuine incremental bundle and offline headless dependency payload; no copied history or merge.; Pass457 Worldforge imported locally from Claude 1c081571f79090f4245153701067db47993fb9e0; all eight source blob IDs verified; missing f7c9f14fb9 prevents ancestry import but not source use. Two-bank collision correction, complete Varethia reservation, clearance/manifest gates, eleven host tests passed. Actual existing Varethia bridge applied 104 stock collision-identical lower art changes, native joins 3141 to 2946 (38.95% to 36.53% of all edges, including unknown neighbors in denominator); 9,437,184 identical collision samples; mountains, other islands, upper words, beach extent and 64px Gaia Falls buffer preserved. Reports 496–498 native beach walking, local collision and native Continue passed. Visual repetition, unknown stacks, seams and general landing remain open. No Namaris or default naval enablement.; Claude audit part 1, baseline 1c081571, head 0757e37c: actual source blobs imported from supplied thin bundle; pack checksum and source blob IDs verified; missing Git ancestor prevents full ancestry import. Local stricter pending-author and regression baseline safeguards retained. Heart/Ash Jenna names added to draft canon. Current mechanical check zero new proven findings; 24 focused tests pass after adapting obsolete Vale wording assertion (original 23-pass/1-fail run retained). CI remains locally configured, not run remotely. Part 2 and semantic review open.; Claude audit part 2 report and parser/catalogue updates imported from supplied thin bundle (head 6ea7c179); verified pack and blob identities, retained stricter local canon safeguards. Existing local CI guard retained. Full new engine scan interrupted, remote CI not run; missing ancestor still prevents full Git import.; Pass457 coordination: Received Claude head 20dd735c (parent 6ea7c179); bundle SHA-256 44eb460c5976b6525020c2e879c7e07c0949347b33405118ced118ae9b0e63c8. Verified pack checksum, commit object and plan blob. Missing base 1c081571 still prevents actual Git import. No branch push or CI run. Plan retained locally; reconcile full ancestry separately.; Pass457 source integration: exact local standard and independent naval commits from common parent 16d8766e5e; Claude integration_check dry-run found 46 conflict paths, zero lost unilateral paths. 13 naval-only messages collide with current standard IDs; separate combined preview preserves all 12,769 current standard numeric messages, appends 13 at fresh IDs, remaps matching TSVs, zero duplicate numeric IDs, text layout passes. Preview not installed, not compiled, no combined ROM. No push or main merge. Source bundle with parent prerequisite, exact conflict report and remap plan; general landing and all integration blockers remain open.; Pass457 isolated combined candidate: resolved all 46 conflicts, preserved standard 12,769 numeric messages byte-for-byte, remapped 13 existing naval texts to 12769–12781 and retained 155 vanilla replacements; 100 additions including imported naval dialogue. Standard scene row 247/resource 920 preserved; three Veylan rooms moved to 248–250/resources 921–923. Mainland pier reuses unused actor slot 49, Aqueduct 64 and Veylan 65 preserved within 66-slot capacity. Combined enabled diagnostic build compiled; 12 native passes, 8 missing-host setup failures retained; 24 focused host tests passed after updating stale assertions. Narrative engine zero new proven findings. Standard and separate naval builds preserved; no push or main merge.; Author approved pre-Venus relief-vessel acquisition, separate from the Lemurian ending ship. First-visit Lalivero standing wharf guard offers after Colosso and wounded-soldier briefing; decline/retry, authorization only, old post-Venus offer retained after Iodem farewell. Native first-visit accept and Continue, pre-Colosso locked control and decline passed. Initial diagnostic overworld entrance from actual authorized save followed by native walk to berth, ownership, boarding, at-sea Save/Continue passed; saved movement mode 3, Venus-return/farewell/wharf-open flags all unset. Town exit segment not yet verified continuously. Ending ship code and Black Orb path unchanged; complete credits regression and visually distinct hull still pending. Pass457 combined maritime candidate: implemented collision-checked Varethia-only beach landing, persistent mooring location in reserved flag bytes without changing SaveBlock layout, native walking/chart/reboarding and Save/Continue. Three beach routes and open-water rejection passed again on final build. Prior western shoreline tests rejected landing; not unrestricted landfall. Registered berths passed on preceding beach build. Gaia Falls mask and registered port priority retained.; Pass457 Vault source candidate based on exact a8c1685534, no terrain edits included; source-only guards pass, fresh build, native acceptance, remote CI and main authorization remain pending.; Exact existing Gaol-archive ROM native diagnostic: 743 timed out during Kalay representative dialogue; 744 verified earned relief docket filing 0xb7f 0->1 with optional Bilibin flags 0xb76/0xb77 clear (stopped at flag assertion, remaining conversation not accepted); 745 filed-docket clearance set boarding 0x8a7 and consumed one native ticket 0xeb (1->0) with coins unchanged; 746 unfiled docket prevented clearance and retained ticket (1->1) with coins unchanged. Both dock scenarios used an explicitly offline preloaded ticket fixture, not a native purchase. All three complete diagnostics passed; separate seeded starts, not continuous travel, save persistence or actual ship crossing. Original representative four-member Altin fixture not recovered; no battle outcome or balance claim. 21 focused host tests passed. No ROM rebuild or gameplay source changes.; Pass457 Dec8 CI baseline: Claude reported step-7 failures at 43f39bb834 (local 899 pass, 64 fail, 42 error; 98 reported baseline hits not independently reconciled). Historical naval tests now use explicit checksum-pinned stock inputs at 16d8766e5e, no runtime fallback or terrain edits. 48 focused tests passed, including new stock/live guard; full local runner suite 146 passed, 8 failures (directional dock and eastern configuration), two subtests passed. Preserve failures; generated header/struct and stale counts remain open, no remote CI or merge approval. Pass457 Dec8 stream recovery: restored exact 57f6f693ee from verified cumulative bundles; directional C harness now extracts only NavalPilot_Transit, eastern harness explicitly tests historical and current campaign docks, all four packed beach directions, current world bounds and invalid explicit feature combinations. Full local runner suite 148 passed, 11 subtests passed, 1 pre-existing warning; no failures. No runtime, terrain, or dialogue changes. Remote CI and wider host-C/count baseline failures remain open. Pass457 Dec8 reconciliation: draft PRs 19 and 20 opened; local 323af15f18 not on GitHub. Targeted Veylan registry count repaired with exact new rows; 9 tests pass. Original 98-case list still needed; full host audit incomplete, no CI waiver or merge.; Pass457: Claude source and exact candidate files received, verified and imported as separate local refs; no merge. Original 98-case ledger preserved, 47 fail local retest. Both draft PRs held pending reconciled CI; required branch checks unconfigured.; Pass457: original 98 baseline cases retained, one earlier failing Ash Jenna gate test now passes targeted retest with actual testimony and survey branches. Latest-known 52 pass/46 fail, no complete rerun or remote CI.; Pass457 historical Sarah harness test_pass350_continuity::test_sarah_evidence_orders repaired message symbol extraction and flag array bounds. Latest known 55/98 pass and 43 fail; targeted rerun only, no waiver or remote CI.; Pass459 seven Claude forge tool-only commits cherry-picked cleanly; original b81cc537d9 preserved. 20 focused forge tests passed; broad run interrupted.; Pass459 repaired stale Kegare and Sarah host harnesses; 4752 and 512 executed cases respectively; 35 focused pytest tests pass. Exact build battle-bank 304 B, Claude bank bundle still pending. Aqueduct deferred by author. Main untouched; no broad release certification.; Pass459 isolated cherry-pick 4e8e549b62 of Claude TLA-inspired encounter priority fix, ordinary steps/pushes before pending encounter. Extracted source conflict matrix passes; native Lamakan and Aja regressions pass. True simultaneous native trigger pending. Battle bank 304 B; no main merge/push.; Pass459 local naval regression: 53/53 test_naval*.py tests passed using the existing checksum-pinned historical prototype fixture and live extended-map tests; this does not establish remote CI parity or native ship acceptance.; Round6: targeted host tests 43 passed (one pytest warning). Broad local host run interrupted after 69% with failures; missing-tool environment not equivalent to CI. Raw log retained; no all-suite result or failure attribution.; Round7 exact original 98-node local run 57 pass/41 fail; four repaired test nodes passed targeted retest, latest composite 61/98 pass and 37 unresolved. Broader tools/qa fail-fast run 198 passed and stopped at stale Wraith extraction; corrected targeted 18 pass. Raw logs and baseline reconciliation retained. No CI waiver or remote claim.; Round8 three additional original CI nodes passed targeted retest; 8 tests passed across affected files. Composite 64/98 passed, 34 unresolved. No full rerun or remote CI claim.; Pass459: sunset lighting extracted to game bank, enabled build links; 36 outdoor dungeon and 29 settlement scene allowlist, 15 environmental backdrops. Scripted and no-escape battles supported; source default off. No complete clock or default-build regression acceptance.; Round117: six Claude-base combat guard conflicts reproduced and reconciled on isolated fcdab22223 (21 focused tests passed), not applied remotely or to the newer GPT battle tables. Exact Claude Map Factory reservation/regeneration/pixel-preservation source adopted by three-way merge; 13 upstream tests passed and two disposable Archive rebuilds preserved all 5,472 layer cells. Full Forge run interrupted; no runtime modifications or new native acceptance.; PR #23 merged into main baeea7b7ba after exact source 78c8c281d4 passed full CI run 48694002446 and the requested native integration gate. Native diagnostic 406/407 starts, 408 field victory and Save/Continue, Aqueduct exits, Ossuary 405 victory, linker layout and preset 0 verified. This closes the consolidated implementation milestone, not natural campaign acceptance or every historical test individually.",
+      "next": "Completed implementation milestone: remove from active implementation scheduling. Keep standing integration discipline and reconcile formal engineering acceptance with Claude; current validator requires natural evidence for accepted status.",
       "status": "open",
       "audit": {
         "audited_pass": 456,
@@ -4272,10 +4316,11 @@
           "Round3 exact 16 archive SHA verification; Claude Ossuary patch reconciled locally, exact 7-commit Campaignforge branch not merged; bank candidate isolated; stale linker prerequisites corrected. No main merge or full CI run.",
           "Round6: targeted host tests 43 passed (one pytest warning). Broad local host run interrupted after 69% with failures; missing-tool environment not equivalent to CI. Raw log retained; no all-suite result or failure attribution.",
           "Round7 exact original 98-node local run 57 pass/41 fail; four repaired test nodes passed targeted retest, latest composite 61/98 pass and 37 unresolved. Broader tools/qa fail-fast run 198 passed and stopped at stale Wraith extraction; corrected targeted 18 pass. Raw logs and baseline reconciliation retained. No CI waiver or remote claim.",
-          "Round8 three additional original CI nodes passed targeted retest; 8 tests passed across affected files. Composite 64/98 passed, 34 unresolved. No full rerun or remote CI claim."
+          "Round8 three additional original CI nodes passed targeted retest; 8 tests passed across affected files. Composite 64/98 passed, 34 unresolved. No full rerun or remote CI claim.",
+          "2026-12-10: PR23 merged; CI run 48694002446 green; exact candidate native acceptance report recorded. Preserve all earlier findings and unresolved distinct requirements."
         ],
         "open_native_failures": [],
-        "next_step": "Resolve all 47 remaining original failures individually, verify combined CI, import GPT cumulative branch and review draft PRs without merging main. Prior: Remote CI, production configuration, old saves and ending verification; no merge yet.; Full baseline rerun on reconciled branch, remaining 46 last-known failures, no main merge.; Native forge acceptance beyond Fractured Eventforge/statepack use; ladders remain disabled. No main merge.; Round6 update: Reconcile full Campaignforge branch, run complete corrected-environment CI and resolve failures; bank candidate remains isolated.; Round7: Resolve remaining 37 original cases individually plus newer failures and full CI. Full Campaignforge reconciliation still pending.; Round8: Resolve remaining 34 original cases plus full CI and Campaignforge reconciliation.",
+        "next_step": "Completed implementation milestone: remove from active implementation scheduling. Keep standing integration discipline and reconcile formal engineering acceptance with Claude; current validator requires natural evidence for accepted status.",
         "pass457_docket_native_followup": {
           "reports": [
             743,
@@ -4286,7 +4331,9 @@
           "remaining": "Representative Altin actual victory/defeat, unpatched connected route, native purchase, remaining filing dialogue, save/Continue and actual crossing.",
           "evidence": "Separate seeded exact-ROM diagnostic starts; item manually inserted offline."
         }
-      }
+      },
+      "owner": "Shared: Claude CI / GPT native",
+      "completion_disposition": "implementation_complete"
     },
     {
       "id": "continuity",
@@ -4808,7 +4855,8 @@
           }
         ],
         "next_step": "Native two-charge circuit, both approach loops, full-bag reward retry and Save/Continue; finish Wraith victory/reward, convergence architecture and Harmel collision.; Complete full native first crossing, reciprocal Beacon re-entry, Heart talk, Wraith battle/victory return/aftermath, postbattle exit and Save/Continue. Continue substantial Rift convergence redevelopment beyond the throne; user visual acceptance remains pending. Resume other campaign, characters, maritime and completion priorities without repetitive isolated passes.; Prioritize Harmel exterior and chapel architecture, Menardi Atropos staging and existing optional encounter; preserve both Maze connections, chapel return, approved dialogue and independent battle flags. Verify native battle, victory/defeat, aftermath and persistence. Nexus exact-build two-anchor circuit passed; locked gate, return routes, legacy saves and natural playthrough remain open. Continue Wraith reward, Throne aftermath and wider convergence; do not make optional encounters compulsory.; Continue Harmel exterior collision/art review and Menardi actual battle outcome/aftermath, reward and Save/Continue; prioritize remaining Rift chambers, Wraith and mandatory campaign. Chapel user visual approval pending.; Correct donor lighting/blending and inspect two heuristic map candidates; native locked gate, reciprocal transitions and Save/Continue; continue Forsaken Archive, Wraith, Harmel and mandatory gameplay.; Native Archive Memory-orb Yes/No, return, full bag and Save/Continue; polish shelf lighting, floor patterns and visual density. Complete Harmel exterior collision/art, Atropos and Wraith actual victory/defeat/rewards, natural Rift progression; resume mandatory gameplay, all six character arcs and maritime rather than another isolated architecture round.; Retest initialized Atropos battle with settle delay, actual outcomes and Archive freed-slot retry.; Verify exact-build Atropos full four-party battle, actual victory/defeat, reward and Save/Continue; review historical snapshot test separately.; Archive: native freed-slot retry and legacy-position migration/collision acceptance, wider architectural variety and author review remain open.; Review new full-height native bookshelf art with author; check nine newly blocked legacy saved cells, full collision, natural arrival and freed-slot retry. Prior shelf art explicitly rejected.; Recover appropriate endgame fixture and tactical combat strategy, actual victories/aftermath/rewards, return/retry routes; existing natural and architecture checks remain open.; Complete distinctive converging-world architecture beyond the forecourt, actual victory/aftermath, natural arrival and return, camera interruption/second-speaker tests and author visual review. Retain all formal open gates.; Verify original Atropos victory/defeat and natural Harmel approach; continue meaningful converging-world architecture.; Natural Rift entrance-to-exit progression, broader visual convergence, throne composition and complete Wraith outcomes remain.; Natural route, visual convergence, throne room and Wraith victory.; Round67 remaining: representative tactical balance, connected Rift progression and author review; final-build battle replay and freed-slot retry. Prior Mystery Blade reward superseded by Kikuichimonji.; Round72: broader convergence architecture, Heart dialogue framing and paired victory/aftermath remain open.; Round79: native west/east/both/legacy reentry signal validation, actual paired combat victory and representative tactical balance remain open.; Round93: natural Maze-to-Ritual spoken encounter, after-victory staging, representative Wraith battle/reward and wider convergence architecture still open.; Round98: verify full throne aftermath and refine dialogue/silhouette framing.; Round99: gallery floor and shelf visual review, full-bag retry on current ROM, natural Memory-to-Archive route, wider convergence and Heart silhouette framing remain open.; Round103: author review of convergence architecture, legacy pre-expansion cartridge Continue, full natural Maze-to-Wraith-to-Sanctum progression, Wraith reward pickup and full-bag retry, all four unseeded rites and guardian victory/reward remain open.; Round108: audience silhouette obstruction addressed on three diagnostic starts. Actual paired victory and full aftermath, representative balance, natural optional arrival, and author visual approval remain open. Do not repeat audience framing without regression or feedback.; Round116: inspect all record approaches and old cartridge saves; full-bag retry, natural optional arrival, overall Rift completion and visual approval remain outstanding. Historical Round99 fixed-geometry assertions are snapshot-specific.; Round118: Archive freed-slot retry, connected Memory choice and old eastern-record anchor migration now pass; address light/head overlap and preserve natural progression and visual approval as open.; Round119: sampled Archive dialogue presentation and west record migration verified; do not repeat except regression or author feedback. Remaining overall Rift acceptance and approach-stage presentation review retained. Rotate to Blackmere no-Garet and low/zero-purse branches."
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "wraith",
@@ -4871,7 +4919,8 @@
           }
         ],
         "next_step": "Native tactical battle trace across successive rounds, actual victory, Mystery Blade claim and duplicate prevention, Save/Continue; assess representative party difficulty before final balance approval.; Round7: Natural Wraith victory and reward gates remain open.; Round66: verify Wraith sightings in continuous Rift arrival-to-Ritual route, actual victory dialogue conditional branches, reward acquisition/duplicate prevention and Save/Continue; tactical balance and author review remain open.; Round67 remaining: representative tactical balance, connected Rift progression and author review; final-build battle replay and freed-slot retry. Prior Mystery Blade reward superseded by Kikuichimonji."
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "side-areas",
@@ -4948,7 +4997,8 @@
         ],
         "open_native_failures": [],
         "next_step": "Recover the original editor version (recovery assignment). Claude also owns generator work here: multilevel terrain and elevation, bridges/waterfalls/cliffs, Psynergy puzzles (Force, Frost, Growth, Reveal), irregular settlement layouts, TLA asset integration when available, collision QA and the bar-redraw defect."
-      }
+      },
+      "owner": "GPT"
     },
     {
       "id": "legacy-audit",
@@ -5219,11 +5269,13 @@
           "Pass457 Worldforge imported locally from Claude 1c081571f79090f4245153701067db47993fb9e0; all eight source blob IDs verified; missing f7c9f14fb9 prevents ancestry import but not source use. Two-bank collision correction, complete Varethia reservation, clearance/manifest gates, eleven host tests passed. Actual existing Varethia bridge applied 104 stock collision-identical lower art changes, native joins 3141 to 2946 (38.95% to 36.53% of all edges, including unknown neighbors in denominator); 9,437,184 identical collision samples; mountains, other islands, upper words, beach extent and 64px Gaia Falls buffer preserved. Reports 496–498 native beach walking, local collision and native Continue passed. Visual repetition, unknown stacks, seams and general landing remain open. No Namaris or default naval enablement.",
           "Pass457 combined maritime candidate: implemented collision-checked Varethia-only beach landing, persistent mooring location in reserved flag bytes without changing SaveBlock layout, native walking/chart/reboarding and Save/Continue. Three beach routes and open-water rejection passed again on final build. Prior western shoreline tests rejected landing; not unrestricted landfall. Registered berths passed on preceding beach build. Gaia Falls mask and registered port priority retained.",
           "Pass457: exact Claude Varethia candidate diagnostic build, six seeded field/ordinary walk captures, 12288 collision samples match; registered Gaia/64px buffer gate passes. Author art approval and full maritime route/Save/Continue open; not installed.",
-          "Round 22: registered Varethia shore at 8972,5148 passed diagnostic landfall and inland route; geography/visual acceptance remains open."
+          "Round 22: registered Varethia shore at 8972,5148 passed diagnostic landfall and inland route; geography/visual acceptance remains open.",
+          "Post-PR23 ownership and credit (2026-12-10): Claude: west-facing shoreline refinement, preserving Varethia and Gaia Falls boundaries."
         ],
         "open_native_failures": [],
-        "next_step": "Resolve rejected west-facing shoreline cases; terrain quality and dedicated music."
-      }
+        "next_step": "Claude: west-facing shoreline refinement, preserving Varethia and Gaia Falls boundaries. Prior requirements retained in tracker next."
+      },
+      "owner": "Claude"
     },
     {
       "id": "maritime-e5",
@@ -5251,11 +5303,13 @@
           "User ocean survey feedback: could not disembark; new continent barren, missing trees, vegetation, soil and terrain variety. Release blocker pending canonical reproduction and substantial terrain redevelopment coordinated with Claude Worldforge. Preserve Gaia Falls/Varethia; Namaris provisional; survey ROM separate.",
           "December 7, 2026 — author playtest feedback: beaches around the island are tiny and unrealistic at actual sailing scale. Research the terrain better. This is a user-reported visual/geographic defect, not an indexed emulator report or a new scope item. The previous berth fix addresses capture tolerance only; it does not establish believable beaches.",
           "Pass457 regional runner ready for approved Worldforge coordinates, tested on existing mainland only. Current native beach envelope is Varethia-specific; no Namaris acceptance.",
-          "Pass457: exact Claude Namaris candidate diagnostic art preview; four seeded field walks and 8192 collision samples match. Placement REJECTED: 126419/126419 land samples outside shared registered navigable ocean, 48499 clearance conflicts. No placement approval or landing support. Reconcile native basin and preserve art separately."
+          "Pass457: exact Claude Namaris candidate diagnostic art preview; four seeded field walks and 8192 collision samples match. Placement REJECTED: 126419/126419 land samples outside shared registered navigable ocean, 48499 clearance conflicts. No placement approval or landing support. Reconcile native basin and preserve art separately.",
+          "Post-PR23 ownership and credit (2026-12-10): Claude: confirm Namaris placement against actual Gaia Falls basin and Apojii geography."
         ],
         "open_native_failures": [],
-        "next_step": "Await author-approved Namaris terrain; review landing support and plan with actual coordinates before running Namaris acceptance."
-      }
+        "next_step": "Claude: confirm Namaris placement against actual Gaia Falls basin and Apojii geography. Prior requirements retained in tracker next."
+      },
+      "owner": "Claude"
     },
     {
       "id": "maritime-e6",
@@ -5285,11 +5339,13 @@
           "Native refit reports 491–495 passed; host legacy failures retained; no natural acceptance.",
           "Pass457 Worldforge imported locally from Claude 1c081571f79090f4245153701067db47993fb9e0; all eight source blob IDs verified; missing f7c9f14fb9 prevents ancestry import but not source use. Two-bank collision correction, complete Varethia reservation, clearance/manifest gates, eleven host tests passed. Actual existing Varethia bridge applied 104 stock collision-identical lower art changes, native joins 3141 to 2946 (38.95% to 36.53% of all edges, including unknown neighbors in denominator); 9,437,184 identical collision samples; mountains, other islands, upper words, beach extent and 64px Gaia Falls buffer preserved. Reports 496–498 native beach walking, local collision and native Continue passed. Visual repetition, unknown stacks, seams and general landing remain open. No Namaris or default naval enablement.",
           "Pass457: exact Claude bundle and both candidate hashes verified; combined detached preview only. 20 native readbacks, 20480 samples with no mismatch; Namaris gate failed; canonical table untouched.",
-          "Pass457 974 and 979: eleven chart observations plus two mainland inland/ordinary-town-exit reads; marker coordinates and uploaded tile readback, cursor separation and persisted dock state verified; live sea coordinates correct. No terrain changed. Varethia/Namaris review open."
+          "Pass457 974 and 979: eleven chart observations plus two mainland inland/ordinary-town-exit reads; marker coordinates and uploaded tile readback, cursor separation and persisted dock state verified; live sea coordinates correct. No terrain changed. Varethia/Namaris review open.",
+          "Post-PR23 ownership and credit (2026-12-10): Claude: reduce repetitive art and resolve unknown native terrain stacks; improve beach proportions, mountains, forests and transitions."
         ],
         "open_native_failures": [],
-        "next_step": "Resolve repetitive art and unknown native stacks, keep Worldforge source shared; natural sailing/landing and author acceptance."
-      }
+        "next_step": "Claude: reduce repetitive art and resolve unknown native terrain stacks; improve beach proportions, mountains, forests and transitions. Prior requirements retained in tracker next."
+      },
+      "owner": "Claude"
     },
     {
       "id": "maritime-e7",
@@ -5316,6 +5372,102 @@
         ],
         "open_native_failures": [],
         "next_step": "Representative party balance, natural campaign on both regions, character arcs reviewed."
+      }
+    },
+    {
+      "id": "nythera",
+      "group": "Settlements",
+      "name": "Nythera",
+      "owner": "Claude",
+      "workstream": "existing_content_completion",
+      "last_known_pass": 459,
+      "evidence_level": "diagnostic",
+      "status": "open",
+      "known": "Fab maps on main (fab_nythera_access, fab_nythera_reflection, fab_nythera_spillway, fab_nythera_receiver), integrated in Round 124 (PR #23, baeea7b7ba). Assigned to Claude 2026-12-10 for exterior architecture and atmosphere; Jezera's character development stays with GPT; established inhabitants and lore preserved.",
+      "next": "Exterior architecture to the Alderwatch standard (studied against original TBS/TLA settlements), environmental atmosphere and smooth animated fog; keep inhabitants, dialogue and lore unchanged; GPT native verification; author visual approval.",
+      "quality_gate": {
+        "architecture": {
+          "status": "review_required",
+          "evidence": "New assignment 2026-12-10; no review yet."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "Animated fog not implemented."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Existing behaviour to be preserved; no change planned."
+        },
+        "narrative": {
+          "status": "review_required",
+          "evidence": "Owned by GPT (Jezera); unchanged by this assignment."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "GPT runs native checks after Claude's changes."
+        }
+      },
+      "audit": {
+        "audited_pass": 459,
+        "classification": "partial",
+        "last_implementation_pass": 459,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "Previously untracked location; Pass459 is the supplied historical implementation date, not a new verification claim.",
+        "blocked_by": [],
+        "findings": [
+          "Author rejected stippled/granular fog. Require smooth animated fog and approval; Jezera narrative remains GPT-owned."
+        ],
+        "open_native_failures": [],
+        "next_step": "Exterior architecture to the Alderwatch standard (studied against original TBS/TLA settlements), environmental atmosphere and smooth animated fog; keep inhabitants, dialogue and lore unchanged; GPT native verification; author visual approval."
+      }
+    },
+    {
+      "id": "imported-enemies",
+      "group": "Combat and progression",
+      "name": "Imported enemy battle presentation",
+      "owner": "Claude",
+      "workstream": "existing_content_completion",
+      "last_known_pass": null,
+      "evidence_level": "source",
+      "status": "open",
+      "known": "Assigned to Claude 2026-12-10, separate from the sprites entry (portraits, voices, Aja/Kegare/Heart presentation), which stays as it is.",
+      "next": "Audit every imported enemy for native battle perspective, sprite alignment and ground contact against original TBS enemies; fix offsets and perspective; GPT native battle screenshots; author approval.",
+      "quality_gate": {
+        "architecture": {
+          "status": "not_applicable",
+          "evidence": "Battle presentation, no map."
+        },
+        "visual_presentation": {
+          "status": "review_required",
+          "evidence": "No audit yet."
+        },
+        "gameplay": {
+          "status": "review_required",
+          "evidence": "Formations and stats unchanged by this assignment."
+        },
+        "narrative": {
+          "status": "not_applicable",
+          "evidence": "No dialogue."
+        },
+        "native_verification": {
+          "status": "review_required",
+          "evidence": "Native battle screenshots per enemy needed."
+        }
+      },
+      "audit": {
+        "audited_pass": 459,
+        "classification": "requires_historical_reconciliation",
+        "last_implementation_pass": null,
+        "last_evidence_pass": null,
+        "last_text_pass": null,
+        "date_finding": "New audit assignment, not a claim of substantive work in Pass459; source is the valid tracker evidence category for the submitted static scope.",
+        "blocked_by": [],
+        "findings": [
+          "No comprehensive imported-enemy alignment audit accepted; verify intended floating and large-enemy behavior without changing stats or formation composition."
+        ],
+        "open_native_failures": [],
+        "next_step": "Audit every imported enemy for native battle perspective, sprite alignment and ground contact against original TBS enemies; fix offsets and perspective; GPT native battle screenshots; author approval."
       }
     }
   ],
