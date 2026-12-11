@@ -13,6 +13,7 @@ on:
       - 'Makefile'
       - 'games/tbs/*.ld'
       - 'tools/ci/check_resource_alignment.py'
+      - 'tools/ci/fetch_gnu_sources.sh'
       - 'tools/music/**'
       - 'games/tbs/src/scene/vale_stormy_night.c'
       - 'games/tbs/include/sprite_ids.h'
@@ -272,6 +273,8 @@ jobs:
       - name: Reconstruct and verify Gotterkanone battle frames
         run: python3 tools/dark_story/build_gotterkanone_asset.py
 
+      - name: Fetch GNU sources with mirror fallback
+        run: bash tools/ci/fetch_gnu_sources.sh
       - name: Build pinned toolchain and host tools
         run: make bootstrap CARGO=false
 
@@ -309,6 +312,7 @@ jobs:
           git fetch https://github.com/PascalPixel/alchemy.git c93e52be8410b59e1c236b8c4d7c57b4ea665779
           git worktree add --detach "$RUNNER_TEMP/alchemy-base" FETCH_HEAD
           git -C "$RUNNER_TEMP/alchemy-base" submodule update --init --recursive -- alchemy-gcc
+          bash "$GITHUB_WORKSPACE/tools/ci/fetch_gnu_sources.sh" "$RUNNER_TEMP/alchemy-base"
           make -C "$RUNNER_TEMP/alchemy-base" bootstrap CARGO=false
           make -C "$RUNNER_TEMP/alchemy-base" compare-tbs-en CARGO=false \
             XGCC="ccache $RUNNER_TEMP/alchemy-base/tools/out/compilers/xgcc -B$RUNNER_TEMP/alchemy-base/tools/out/compilers/"
