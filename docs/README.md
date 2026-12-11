@@ -4,7 +4,10 @@
 
 ## Players and release preparation
 
-- [Installation and project overview](../README.md#installation)
+- [Project overview](../README.md#return-to-weyard) — story, features and original characters.
+- [Gameplay gallery](screenshots/README.md) — authentic development captures and provenance.
+- [Roadmap](public/roadmap.md) and [player FAQ](public/faq.md) — scope, progress and compatibility.
+- [Installation](../README.md#installation)
 - [First-release readiness](ashfall-release-readiness.md) — proposed candidate and acceptance checklist; not a public release announcement.
 - [Build instructions](../INSTALL.md) — for building from source.
 
