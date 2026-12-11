@@ -88,6 +88,38 @@ Author-approved cleanup, 2026-12-10. Baseline `cab5116a1a` (PR #23 candidate).
 | Maritime E3: Port Veylan harbor | `maritime-e3` | Coordinate terrain vs gameplay |
 | Maritime E6: TLA terrain import and overview | `maritime-e6` | Claude terrain reservation |
 
+## Completion freeze — author direction, December 10
+
+Use the [62-entry re-audit](ashfall-round125-full-assignment-audit.md) for historical credits, and the agreed [first-ten](acceptance/first-ten.md) / [next-ten](acceptance/next-ten.md) checklists where applicable. This freeze concerns scheduling: no claim of formal acceptance, no waiver of mandatory release requirements, no change to the allocation policy. Rechecked tracker at integration candidate `aa930f3d6b5d`; still 2 formally accepted, 60 open. Many open rows are verification rather than construction.
+
+**Do not keep developing merely because a row is open.** No new rooms, maps, characters, quests, mechanics, rewards, dialogue expansions or cosmetic revisions to finished features unless correcting a reproducible defect, implementing an already approved missing requirement, or responding to explicit author feedback. Do not treat generic "polish", "improve architecture", "develop arc" or stale next-step prose as new work. A specific visual rejection stays open until fixed and reviewed. Existing accepted and tested features are frozen against unsolicited changes.
+
+### GPT closeout batches (finite, existing scope)
+
+| Batch | Current disposition and last deliverable |
+|---|---|
+| Mournhollow / Forsaken Parish | Freeze construction. Existing agreed technical checklists are green; one earned arrival each, author map/narrative review. Reopen implementation only for a specific rejected visual or actual defect. |
+| Alderwatch / Blackmere / Forgotten Gaol / Veilrest | Freeze functioning quests, layouts and rewards. Verify only missing branch/arrival evidence: Round125 guard Mind Read, outstanding free-slot gift retry, remaining interior collision review; Blackmere alternate Mind Read/family readback; Gaol connected arrival and missing prop/dialogue readbacks (verify Warded Vest effect if evidence absent); Veilrest provisioner and lookout Mind Read. One linked route per location plus author review. |
+| Kalay Survey Cavern / Buried Observatory | Freeze existing five-room and three-lens designs. Survey actual defeat/retry, crew handover and representative victory; Observatory unaligned-to-aligned lens route and return, representative victory. Observatory defeat and inventory retry already evidenced in Round62; Survey retry and Observatory circlet equip previously recorded. Do not redo as new assignments. |
+| Rift / Wraith / Forbidden Sanctum / Heart / ??? | Single connected optional progression where possible, with branch checkpoints: guardian encounters, Wraith post-canon-change victory/reward, four unseeded rites and Sanctum guardian, actual paired formation389 victory/aftermath, persistence and representative tactics. One visual review of each existing map. Fix pre-dialogue light overlap or portrait lifecycle only if reproducible. No further expansion of archive/maze/throne or extra recurring encounters. |
+| Aja / Ash Jenna / Kegare / Sarah | Freeze existing optional scenes. Complete only missing connected report/witness/quest chains, native old-save migration where outstanding, representative battles and specific staging defects. Credit Round122 Aja worker branches, Round121 Vale defeat/retry, Round75/85 Kegare victory, Round104/111 Sarah victory/aftermath. No new regional callbacks just to make an open row look active. |
+| Existing optional areas | Vault Cave existing timed pillar/Frost/Whirlwind/Vambrace path, Lunpa existing key/rescue/Tonic path, Crossbone Catch Nut interaction and connected route. Round106 guard and Deadbeard checks are complete diagnostically. No new dungeon floors. |
+| Combat, portraits, dialogue, engineering | Consolidate remaining representative tactical/gear/ability tests into above runs, verify missing native dialogue and portraits once; original editor recovery is limited to identifying exact existing version and proving export/build/play if prior evidence cannot be recovered. No unsolicited tool rewrites. |
+| Maritime | Gameplay ownership/marker/persistence and existing Port Veylan consequences only, after stable Claude terrain. No new geography/region construction by GPT. |
+
+Music is explicitly deferred across all batches, but its release-completion requirement remains. Author owns mandatory progression; use earned campaign saves and coordinate shared crossings rather than duplicating the full campaign. Claude reservations and current CI repairs remain untouched. Hold Hollow Roots until ownership is settled.
+
+### Stop conditions
+
+- One agreed natural arrival per location; credit previously verified diagnostic mechanics unless state-dependent or regressed.
+- One recorded native screenshot per map and consolidated author review at the established quality standard. Do not iterate aesthetics after approval absent a regression or new author request.
+- A failed harness or time-limited attempt is not itself a source defect. Preserve historical reports and cite passing replacements; only unresolved behavior gets a new test or fix.
+- Once the agreed finite checklist passes and the author accepts, mark accepted in the master tracker with evidence, remove from active scheduling, and reopen only for a documented regression. Keep deferred obligations visible separately.
+- If existing evidence is missing, recover the original report first; run the smallest replacement check only if necessary. Do not require repeating every historical diagnostic on every build.
+- This is not a new expansion plan. Proposed additional requirements belong in backlog and need explicit author authorization before becoming active.
+
+Evidence boundary: reviewed all master rows, open-failure notes for GPT-owned content, both agreed checklist files, Round71 Alderwatch and Round62 Observatory evidence indexes and canon/music policies. Many later round evidence paths were not available at the checked source ref; their tracker summaries are credited provisionally, not independently replayed. Native ROM and emulator are not present in this session. No acceptance or gameplay-source change.
+
 ## Scheduling rules
 
 - Mandatory campaign and natural mandatory playthrough are author-owned; do not independently change them.
