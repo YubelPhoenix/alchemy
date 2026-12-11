@@ -5,6 +5,7 @@
 ## Players and release preparation
 
 - [Project overview](../README.md#return-to-weyard) — story, features and original characters.
+- [Character showcase](public/characters.md) and [development journal](public/changelog.md) — spoiler-free project updates.
 - [Gameplay gallery](screenshots/README.md) — authentic development captures and provenance.
 - [Roadmap](public/roadmap.md) and [player FAQ](public/faq.md) — scope, progress and compatibility.
 - [Installation](../README.md#installation)
@@ -12,6 +13,8 @@
 - [Build instructions](../INSTALL.md) — for building from source.
 
 ## Developer starting points
+
+Start with the [contribution guidelines](../CONTRIBUTING.md).
 
 The shared integration branch contains newer material than this branch. Read the current versions and verify the actual accepted integration head before developing. Do not treat this index or a historical pass report as permission to edit another contributor's assignments.
 
