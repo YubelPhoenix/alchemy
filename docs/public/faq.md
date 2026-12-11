@@ -21,7 +21,10 @@ Save compatibility across development builds is not guaranteed. Back up existing
 mGBA 0.10.5 is used for project development verification. Final hardware and emulator compatibility will be documented for the selected release; compatibility with every device is not currently certified.
 
 **Are the character images and previews finished?**  
-The README's character art comes from development sprite assets. Gameplay captures will be labeled as actual native emulator captures, with development-build context. Art, dialogue, mechanics and locations may still be refined.
+The README's character art comes from development sprite assets. The [gameplay gallery](../screenshots/README.md) contains native emulator captures with development-build provenance. Art, dialogue, mechanics and locations may still be refined.
+
+**Where can I see development progress?**  
+See the [development journal](changelog.md), [roadmap](roadmap.md), and [gameplay gallery](../screenshots/README.md). These are not release announcements.
 
 **Will you reveal the new characters' identities and story?**  
 The project will show selected artwork and spoiler-free introductions. Major revelations, encounter outcomes and character origins are deliberately reserved for the game.
