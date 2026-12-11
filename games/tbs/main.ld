@@ -55,14 +55,23 @@ SECTIONS
                      DEFINED(TBS_EDITION_EN)                            ? 0x08077700 :
                                                                           0x08077000);
         INCLUDE "rom_main_03.ld"
+        /* Pass 459 live battle lighting pilot: reserve 0x20 more for
+           the shared lighting code; the opt-in link has 0x18 free here. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08081000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x0808d600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x0808f000 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x0808a020 :
                                                                           0x0808a000);
         INCLUDE "rom_main_04.ld"
+        /* Experimental EN maritime chart: borrow 0x600 from the following
+           menu bank padding. Pass 459 R48: four Nythera facility scene
+           rows and area names exceed 04 by 0x38; reserve another 0x80
+           from measured menu padding. All linked symbols and overlays
+           are regenerated; other editions unchanged. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a1680 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :
@@ -78,11 +87,18 @@ SECTIONS
         /* Ashfall EN: expanded battle code exceeded the old bank by 0xa0.
            The last successful linker map had 0xf04 bytes of padding after
            rom_main_08. Borrow 0x400 from that padding; keep other editions
-           and the following bank's original start unchanged. */
+           and the following bank's original start unchanged.
+           Pass 398: the battle bank had 0x44 bytes left (the diagnostic
+           battle hooks overran it by 0x48) while rom_main_08 had 0xa68;
+           borrow 0x600 more, leaving about 0x640 in each
+           (tools/ci/bank_headroom.py).
+           Pass 458: gate Ash AI exceeded 07 by 0xd0; parent bank 08
+           had 0x468 bytes of measured symbol headroom. Borrow 0x200,
+           EN only; regenerate and verify both banks and overlays. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080c0000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080cae00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080cc800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080c9400 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080c9c00 :
                                                                           0x080c9000);
         INCLUDE "rom_main_08.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080e7000 :

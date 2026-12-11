@@ -1,0 +1,5 @@
+# Sarah relief return: one-time thanks, full pack retry, continuing search
+13034	MsgSarahShoreRewardGiven	The watch has oil again.\nTake this Water of Life.\nMay you return safely.{end_wait}
+13035	MsgSarahShoreRewardFull	I have a Water of Life\nfor you. Come back when\nyou have room for it.{end_wait}
+13036	MsgSarahShoreRewardRepeat	We keep the lamps lit.\nWe will not give up\non those still missing.{end_wait}
+13037	MsgSarahShoreRewardThought	Sheba may yet be alive.\nThe lamps are all we\ncan offer her now.{end_wait}

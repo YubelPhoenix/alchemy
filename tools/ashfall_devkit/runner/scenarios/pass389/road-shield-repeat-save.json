@@ -1,0 +1,195 @@
+{
+  "name": "road-shield-repeat-save",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_McCoyPalaceGrounds",
+    "entrance": 1,
+    "xz": [
+      334,
+      284
+    ],
+    "flags": [
+      "0xa20",
+      "0xa3b",
+      "0xa46",
+      "0xa56",
+      "0xa57",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x84f"
+    ],
+    "clear": [
+      "0xb0b",
+      "0xb0c"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb0b": 0,
+          "0xb0c": 0
+        },
+        "item_count": {
+          "0x77": 0,
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "wait": 2
+    },
+    {
+      "shot": "report-open"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0b": 1
+        }
+      },
+      "press": "A",
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "shot": "reported"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0c": 1
+        }
+      },
+      "press": "A",
+      "max": 16,
+      "wait": 0.8
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "free": true,
+      "max": 15
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb0b": 1,
+          "0xb0c": 1,
+          "0x84f": 1,
+          "0xa57": 1
+        },
+        "item_count": {
+          "0x77": 1,
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.5
+    },
+    {
+      "press": "B",
+      "wait": 0.6
+    },
+    {
+      "walk_to": [
+        334,
+        289
+      ],
+      "tol": 3,
+      "budget": 15
+    },
+    {
+      "until": {
+        "facing": 49152
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.4,
+      "max": 4
+    },
+    {
+      "expect": {
+        "facing": 49152,
+        "near": [
+          334,
+          281,
+          10
+        ],
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.22,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12
+      }
+    },
+    {
+      "shot": "repeat-open"
+    },
+    {
+      "free": true,
+      "max": 12
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb0b": 1,
+          "0xb0c": 1
+        },
+        "item_count": {
+          "0x77": 1,
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb0b",
+          "0xb0c",
+          "0xa57"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_McCoyPalaceGrounds",
+        "flags": {
+          "0xb0b": 1,
+          "0xb0c": 1,
+          "0xa57": 1
+        },
+        "item_count": {
+          "0x77": 1,
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ],
+  "requires_symbols": [
+    "SceneId_McCoyPalaceGrounds",
+    "MsgWeyardBilibinRoadGearChoice"
+  ]
+}

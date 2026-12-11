@@ -1,0 +1,69 @@
+{
+  "name": "Pass458 Blackmere workshop unearned Mind Read, corrected facing turn",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereWorkshop",
+    "entrance": 1,
+    "xz": [
+      184,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xae1",
+      "0xae2"
+    ],
+    "clear": [
+      "0xae3"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xae3": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3.0
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae3": 0
+        }
+      }
+    }
+  ]
+}

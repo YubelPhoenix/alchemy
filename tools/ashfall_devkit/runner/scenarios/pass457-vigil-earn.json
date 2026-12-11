@@ -1,0 +1,148 @@
+{
+  "name": "vigil-earn-retry",
+  "note": "Seeded diagnostic: native register interaction with explicit comparison and guardian conditions.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryVault",
+    "entrance": 1,
+    "xz": [
+      104,
+      169
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3",
+      "0xad0",
+      "0xad1",
+      "0xb04",
+      "0xb05",
+      "0xb08",
+      "0xb09",
+      "0xad8"
+    ],
+    "clear": [
+      "0xad6",
+      "0xad7",
+      "0xad9",
+      "0xb06",
+      "0xb07",
+      "0xb84"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.13,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault",
+        "facing": 49152,
+        "flags": {
+          "0xad8": 1,
+          "0xb06": 0,
+          "0xb84": 0
+        },
+        "item_count": {
+          "0x0e": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": {
+        "max": 22,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb06": 1,
+          "0xb84": 1,
+          "0xad8": 1
+        },
+        "item_count": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "shot": "first-interaction"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "free": {
+        "max": 16,
+        "reject_menu": true
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb84": 1
+        },
+        "item_count": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "shot": "repeat"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb84",
+          "0xb06",
+          "0xad8"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xb84": 1,
+          "0xb06": 1,
+          "0xad8": 1
+        },
+        "item_count": {
+          "0x0e": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb84": 1,
+          "0xb06": 1,
+          "0xad8": 1
+        },
+        "item_count": {
+          "0x0e": 1
+        }
+      }
+    }
+  ],
+  "requires_symbols": [
+    "MsgWeyardOssuaryVigilRing",
+    "MsgWeyardOssuaryVigilFull"
+  ]
+}

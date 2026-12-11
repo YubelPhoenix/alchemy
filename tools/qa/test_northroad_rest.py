@@ -28,7 +28,7 @@ class NorthroadRest(unittest.TestCase):
     def test_price_and_sleep_host(self):
         source = (SRC / 'shop/shop/inn.c').read_text()
         header = (ROOT / 'games/tbs/include/unit/shop/shop.h').read_text()
-        inn_id = re.search(r'^#define INN_NORTHROAD_REFUGE (\d+)', header, re.M).group(0)
+        inn_id = '\n'.join(re.search(r'^#define '+name+r' (\d+)', header, re.M).group(0) for name in ('INN_NORTHROAD_REFUGE','INN_VEILREST_REFUGE','INN_VEYLAN_LODGING'))
         prices = re.search(r'static const s8 sInnPricesPerGuest\[12\] = \{.*?\};', source, re.S).group(0)
         harness = r'''
 #include <assert.h>
@@ -94,6 +94,8 @@ int main(void) {
       for(int id=0;id<12;id++) assert(Inn_RoomPrice(id)==vanilla[id]*living);
       assert(Inn_RoomPrice(12)==10);
       assert(Inn_RoomPrice(INN_NORTHROAD_REFUGE)==8);
+      assert(Inn_RoomPrice(INN_VEILREST_REFUGE)==6);
+          assert(Inn_RoomPrice(INN_VEYLAN_LODGING)==12);
       gSaveBlock.coins=16; charges=gauges=songs=0;
       for(int repeat=1;repeat<=2;repeat++) {
         Inn_PlaySleep(Inn_RoomPrice(INN_NORTHROAD_REFUGE));
@@ -108,19 +110,20 @@ int main(void) {
     }
   }
   shop.partyMemberCount=2; shop.partyMemberIds[0]=0;shop.partyMemberIds[1]=1;
-  for(int fallback=0;fallback<=1;fallback++) for(int scenario=0;scenario<3;scenario++) {
-    no_portrait=fallback; answer=scenario==0;gSaveBlock.coins=scenario==1?7:8;
+  for(int which=0;which<3;which++) for(int fallback=0;fallback<=1;fallback++) for(int scenario=0;scenario<3;scenario++) {
+    int id=which==2?INN_VEYLAN_LODGING:which?INN_VEILREST_REFUGE:INN_NORTHROAD_REFUGE,price=which==2?12:which?6:8;
+    no_portrait=fallback; answer=scenario==0;gSaveBlock.coins=scenario==1?price-1:price;
     units[0]=(struct Unit){3,100,2,40};units[1]=(struct Unit){0,100,2,40};
     charges=gauges=songs=fallback_count=released=message_count=0;
-    assert(Inn_CheckIn(INN_NORTHROAD_REFUGE,8)==0);
-    assert(argument==8 && messages[0]==MsgInnWelcome && released==1 && !portrait.open && !money.open);
+    assert(Inn_CheckIn(id,8)==0);
+    assert(argument==price && messages[0]==MsgInnWelcome && released==1 && !portrait.open && !money.open);
     assert(fallback_count==fallback*(scenario==2?2:1));
     if(scenario==2) {
       assert(gSaveBlock.coins==0 && charges==1 && gauges==1 && songs==1);
       assert(message_count==3 && messages[1]==MsgInnWelcome+1 && messages[2]==MsgInnWelcome+4);
       assert(units[0].hp==100 && units[0].pp==40 && units[1].hp==0);
     } else {
-      assert(gSaveBlock.coins==(scenario==1?7u:8u) && charges==0 && gauges==0 && songs==0);
+      assert(gSaveBlock.coins==(u32)(scenario==1?price-1:price) && charges==0 && gauges==0 && songs==0);
       assert(message_count==2 && messages[1]==MsgInnWelcome+(scenario==1?2:3));
       assert(units[0].hp==3 && units[0].pp==2 && units[1].hp==0);
     }

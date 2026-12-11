@@ -1,0 +1,180 @@
+{
+  "name": "round85-kegare-decline",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      392,
+      336
+    ],
+    "flags": [
+      "0x950",
+      "0x873",
+      "0x9a7",
+      "0x9b8",
+      "0x8ee",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa0f",
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0xa2b",
+      "0xa21",
+      "0xa1c"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "actor_xz": {
+          "28": [
+            392,
+            312
+          ]
+        },
+        "flags": {
+          "0xa0f": 0,
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8ea": 0,
+          "0x8e9": 0,
+          "0xa2b": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xa0f": 0,
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8ea": 0,
+          "0x8e9": 0,
+          "0xa2b": 0
+        }
+      }
+    },
+    {
+      "shot": "challenge-choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "challenge-defer"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "actor_near": {
+          "28": [
+            328,
+            328,
+            1
+          ],
+          "3": [
+            424,
+            328,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "shot": "mia-answers"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 6
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 20,
+      "wait": 1.2,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0xa0f": 0,
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8ea": 0,
+          "0x8e9": 0,
+          "0xa2b": 0
+        },
+        "actor_xz": {
+          "28": [
+            392,
+            312
+          ]
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa0f",
+          "0x8b6",
+          "0x8b7",
+          "0x8ea",
+          "0x8e9",
+          "0xa2b"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xa0f": 0,
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8ea": 0,
+          "0x8e9": 0,
+          "0xa2b": 0
+        }
+      }
+    },
+    {
+      "shot": "deferred-continue"
+    }
+  ]
+}

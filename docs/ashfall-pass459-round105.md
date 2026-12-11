@@ -1,0 +1,5 @@
+# Round 105 — Crossbone Isle battle return integrity
+
+Base `54ed5a2d6e`. Guard clearance requires matching entrance, exact defeated count and no keep-position Continue flag; reset sequence result before requests. Deadbeard requires one defeated enemy. Already-earned flags remain valid. No mandatory campaign, formation or Rift changes.
+
+Earlier candidate ROM `b1410a728e34de7ed69616f213f000f51f62e8f76c69d6a5e2c31a0ad18ec841`: 12 native diagnostic passes / 139 steps, including all nine guards, Deadbeard and Demon Mail. The experimental Nut change was reverted because the native Catch test did not acquire the item; no pickup fix is claimed. Final ROM `e8f675afa7746e900aa6a8b41912ff2f0727f9abacf800938d80c6a1733aae7d`, ELF `4b2e2e9edf2fc9ea8d368947392d9484c5d495a0e1a85f3fa38e61b90246d730`: 5/12 completed native diagnostic passes / 49 steps, seven reruns interrupted by parallel timeout, not certified. Boosted diagnostic party, no representative difficulty or connected optional dungeon acceptance. 8,432 story contracts pass; tracker 62 assignments, 356 warnings and zero structural release blockers. Main untouched.

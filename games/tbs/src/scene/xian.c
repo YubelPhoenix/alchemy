@@ -360,7 +360,52 @@ static s32 Xian_ReliefCrateReady(void) {
   return column >= 16 && column <= 18 && (crate->z.fixed >> 20) == 25;
 }
 
+// Only Isaac is placed in the normal field. Bring the real Mia out of the
+// party for the confrontation, using the native party actor slot. The
+// eastern orchard lane is flat and clear; from other approaches the
+// engine can still show an unplaced party member's portrait and voice.
+static struct ActorTemplate sXianReliefMiaTemplates[] = {
+    // The party guard is in the caller. Once relief is completed this
+    // registered template must not respawn Mia during later field Psynergy.
+    { ACTOR_MIA, FLAG_WEYARD_KEGARE_XIAN_RELIEF, MOVEMENT_TYPE_STAND,
+      0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+
+static s32 Xian_StageReliefMia(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  struct Actor *mia;
+  struct Actor *crate = Actor_GetById(ACTOR_WEYARD_RELIEF_CRATES);
+  if (!leader || !crate || crate->x.part.pixel > 264 ||
+      leader->layer != 0 || Actor_GetById(ACTOR_MIA)) return 0;
+  if (leader->x.part.pixel < 268 || leader->x.part.pixel > 292 ||
+      leader->z.part.pixel < 402 || leader->z.part.pixel > 414) return 0;
+  Event_CallWithLastActiveActorId(sXianReliefMiaTemplates);
+  mia = Actor_GetById(ACTOR_MIA);
+  if (!mia || !mia->sprite) {
+    if (mia) Actor_ReleaseById(ACTOR_MIA);
+    return 0;
+  }
+  Actor_SetPosition(ACTOR_MIA, leader->x.fixed, leader->z.fixed);
+  Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_MIA, 300, 416);
+  Actor_FaceActor(ACTOR_MIA, ACTOR_WEYARD_KEGARE, 0);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_MIA, 0);
+  Event_WaitFrames(8);
+  return 1;
+}
+
+static void Xian_UnstageReliefMia(s32 staged) {
+  struct Actor *leader;
+  if (!staged) return;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader) Actor_WalkToAndWait(ACTOR_MIA, leader->x.part.pixel, leader->z.part.pixel);
+  Actor_ReleaseById(ACTOR_MIA);
+  Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 0);
+}
+
 static void Xian_TalkToReliefKegare(void) {
+  s32 staged;
   if (!Actor_GetById(ACTOR_WEYARD_KEGARE)) return;
   if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
     Event_Start();
@@ -381,6 +426,15 @@ static void Xian_TalkToReliefKegare(void) {
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardKegareXianAnswer);
     Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+    // Party membership, not field-actor placement, determines who can speak.
+    if (GameFlag_Get(FLAG_IN_PARTY(MIA))) {
+      staged = Xian_StageReliefMia();
+      Event_SetMessageId(MsgWeyardXianMiaNameClaim);
+      Event_ShowMessageAndWait(ACTOR_MIA, 0);
+      Event_SetMessageId(MsgWeyardXianKegareNameClaim);
+      Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE, 0);
+      Xian_UnstageReliefMia(staged);
+    }
     GameFlag_Set(FLAG_WEYARD_KEGARE_XIAN_RELIEF);
   }
   Event_End();
@@ -1222,6 +1276,38 @@ struct ActorTemplate gXian_ActorTemplates[] = {
     { SCENE_TABLE_END },
 };
 
+/* Sarah independently follows the lead given in Kalay. Do not skip the
+ * original resident greeting, even when the new report is available. */
+static void Xian_TalkRoadWatch(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) ?
+      MsgXianXianIsAPeacefulVillageBut : MsgXianThisIsXianTravelersAreWelcome);
+  Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH)) {
+    Event_SetMessageId(MsgSarahXianWitnessRepeat);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, 0);
+  } else {
+    Event_SetMessageId(MsgSarahXianWitnessFirst);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, 0);
+    Event_SetMessageId(MsgSarahXianWitnessDetail);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, 0);
+    GameFlag_Set(FLAG_WEYARD_SARAH_XIAN_WATCH);
+  }
+  Event_End();
+}
+
+/* Preserve both original greetings; the optional route is learned by talking. */
+static void Xian_TalkVeilrestRoute(void) {
+  Event_Start();
+  Event_SetMessageId(GameFlag_Get(FLAG_XIAN_HEARD_HSU_TRAPPED) ?
+      MsgXianThePeopleWhoClearedTheRockslide : MsgXianMartialArtsAreVeryPopularIn);
+  Event_ShowMessageAndWait(ACTOR_OLD_MAN_ON_MARTIAL_ARTS, 0);
+  Event_SetMessageId(MsgVeilrestXianRoute);
+  Event_ShowMessageAndWait(ACTOR_OLD_MAN_ON_MARTIAL_ARTS, 0);
+  GameFlag_Set(FLAG_VEILREST_ROUTE_KNOWN);
+  Event_End();
+}
+
 struct Trigger gXian_Triggers[] = {
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 1, CONDITION_ALWAYS, EVENT(Xian_OpenDoorAndLeave) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), 2, CONDITION_ALWAYS, EVENT(Xian_OpenDoorAndLeave) },
@@ -1238,11 +1324,12 @@ struct Trigger gXian_Triggers[] = {
     { TRIGGER_TALK, ACTOR_WEYARD_KEGARE, CONDITION_ALWAYS, EVENT(Xian_TalkToReliefKegare) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_WEYARD_RELIEF_CRATES, FLAG_WEYARD_KEGARE_XIAN_RELIEF, 0 },
     { TRIGGER_TALK, ACTOR_WOMAN_IN_THE_MULBERRY_ORCHARD, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(Xian_TalkToReliefWorker) },
+    { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, IF_FLAG_SET(FLAG_WEYARD_SARAH_ESCORT_SHARED), EVENT(Xian_TalkRoadWatch) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianThisIsXianTravelersAreWelcome) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_YOUNG_WARRIORS, FLAG_XIAN_HEARD_HSU_TRAPPED, EVENT(Xian_AskAboutYoungWarriors) },
     { TRIGGER_TALK, ACTOR_MAN_ON_KINU, IF_FLAG_SET(FLAG_WEYARD_KEGARE_XIAN_RELIEF), EVENT(Xian_TalkToReliefSilkWorker) },
     { TRIGGER_TALK, ACTOR_MAN_ON_KINU, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianXianIsTheVillageOfKinu) },
-    { TRIGGER_TALK, ACTOR_OLD_MAN_ON_MARTIAL_ARTS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMartialArtsAreVeryPopularIn) },
+    { TRIGGER_TALK, ACTOR_OLD_MAN_ON_MARTIAL_ARTS, FLAG_VEILREST_ROUTE_KNOWN, EVENT(Xian_TalkVeilrestRoute) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_ON_FEHS_SCHOOL, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianYouWarriorsShouldVisitMasterFehs) },
     { TRIGGER_TALK, ACTOR_BOY_ON_SILK_CLOTHES, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianMyClothesAreNotSilkSilk) },
     { TRIGGER_TALK, ACTOR_KUNG_FU_STUDENT, IF_FLAG_SET(FLAG_HSU_RESCUED), EVENT(Xian_TalkForcePractice) },
@@ -1263,6 +1350,8 @@ struct Trigger gXian_Triggers[] = {
     { PSYNERGY_PHASE_ON_ACTOR(ABILITY_FROST, PSYNERGY_PHASE_BEFORE_CAST), ACTOR_SPILLED_WATER, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_UpdatePuddlePriority) },
     { PSYNERGY_ON_ACTOR(ABILITY_FROST), ACTOR_SPILLED_WATER, FLAG_XIAN_SPILLED_WATER_FROZEN, EVENT(Xian_FreezeSpilledWater) },
     { PSYNERGY_ON_ACTOR(ABILITY_FORCE), ACTOR_FORCE_TARGET, CONDITION_ALWAYS, EVENT(Xian_StrikeTrainingTreeWithForce) },
+    // Only after hearing the resident’s road-watch report; no premature witness credit.
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, IF_FLAG_SET(FLAG_WEYARD_SARAH_XIAN_WATCH), MSGNO(MsgSarahXianWatchThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_WELCOMING_TRAVELERS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianTheseChildrenMustHaveComeTo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_YOUNG_WARRIORS, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianYouYoungWarriorsLookStrongBut) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_KINU, FLAG_XIAN_HEARD_HSU_TRAPPED, MSGNO(MsgXianIHopeManyPeopleComeTo) },

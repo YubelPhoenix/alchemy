@@ -1,0 +1,10 @@
+# Campaign witness and recovery
+04718	message	Use Mind Read carefully.\nWe need proof before\nwe accuse anyone.{end_wait}
+05858	message	The villagers have\nreturned to human form.{page_break}Then the holy tree of\nKolima must have lived\nthrough the curse, too.{end_wait}
+05890	MsgBilibinIfWantMealSpeakWaitress	If you need a meal,\nask the waitress.\nSupplies are stretched.{end_wait}
+N9928	MsgWeyardBlackmereDispatchBefore	These sacks are sealed.\nI have orders to hand out\nonly what the list allows.{end_wait}
+N9929	MsgWeyardBlackmereDispatchBeforeMind	I counted two fewer sacks\nthan the book says.\nWho would believe me?{end_wait}
+N9930	MsgWeyardBlackmereDispatchAfter	The clerk wants a second\ncount at the yard.\nI can keep that record.{end_wait}
+N9931	MsgWeyardBlackmereDispatchAfterMind	No names on this tally.\nJust sacks and what is\nmissing. That I can do.{end_wait}
+N9932	MsgWeyardAjaKalayRelayIsaac	In Suhalla the families\nwill keep their own\naccount of the stores.{end_wait}
+N9933	MsgWeyardAjaKalayRelayWorker	Then our copy must\nsurvive too. I will keep\nit apart from her lists.{end_wait}

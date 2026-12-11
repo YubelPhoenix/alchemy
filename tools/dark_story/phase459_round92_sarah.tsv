@@ -1,0 +1,3 @@
+# Optional earned spar callbacks; existing victory flags only.
+13144	MsgSarahKalayRematch	Because it might be true.\nI owe it to her to check.{page_break}You beat me in Vault.\nI have changed my guard.\nCare to test it?{end_wait}
+13145	MsgSarahTolbiRematch	You know my reach by now.\nThis time I will make\nyou come to me.{end_wait}

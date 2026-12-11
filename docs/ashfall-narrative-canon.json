@@ -1,0 +1,259 @@
+{
+ "about": "Narrative Continuity Engine canon database (tools/qa/narrative). Extends docs/ashfall-canon-registry.json (characters, protected material, retired terms, approved decisions), which stays the authority and is not copied here. This file holds what the engine needs to prove: when the party learns things, which revelations are prohibited, and which canon rules were superseded. Change only with the author's approval. DRAFT 2026-12-06: seeded by Claude for reconciliation, not author-approved.",
+ "status": "draft-for-reconciliation",
+ "names": {
+  "about": "When the party may know a character's name. A party member (speaker 0-7) saying the name on a path where none of `learned` holds is a finding. NPCs may say it: they are how the party learns.",
+  "Kegare": {
+   "learned": [
+    "FLAG_DARK_KEGARE_MET"
+   ],
+   "introduced_by": [
+    "MsgDarkKegareName"
+   ],
+   "note": "Kegare names herself in Lalivero_TalkToKegare (MsgDarkKegareName). Mogall (FLAG_WEYARD_KEGARE_EARLY) and Xian meetings do not give her name."
+  },
+  "Sarah": {
+   "learned": [],
+   "introduced_by": [],
+   "note": "TODO(author/GPT): name the flag of Sarah's first introduction (Vault)."
+  },
+  "Heart": {
+   "learned": [
+    "FLAG_DARK_HEART_MET"
+   ],
+   "introduced_by": [],
+   "note": "Draft: Heart's first named meeting. TODO confirm the introducing line."
+  },
+  "Aja": {
+   "learned": [],
+   "introduced_by": [],
+   "note": "TODO: first Aja introduction flag."
+  },
+  "Ash Jenna": {
+   "learned": [
+    "FLAG_DARK_FINALE_DONE"
+   ],
+   "introduced_by": [
+    "MsgDarkFinaleJenna2"
+   ],
+   "note": "She names herself in the second Lamakan meeting (lamakan_desert.c, sets FLAG_DARK_FINALE_DONE)."
+  }
+ },
+ "facts": [
+  {
+   "id": "kegare-altin-medicine",
+   "summary": "Kegare, wearing Mia's face, took the Altin man's last medicine (Altin_KegareSupplies).",
+   "learned": [
+    "FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES"
+   ],
+   "references": [
+    "MsgWeyardKegareMedicineMia",
+    "MsgWeyardKegareMedicineAnswer"
+   ]
+  },
+  {
+   "id": "kegare-altin-separation",
+   "summary": "Kegare told an Altin woman to send Mia's friends on without her.",
+   "learned": [
+    "FLAG_WEYARD_KEGARE_ALTIN_WITNESSED"
+   ],
+   "references": [
+    "MsgWeyardKegareAltinMia",
+    "MsgWeyardKegareAltinAnswer"
+   ]
+  },
+  {
+   "id": "kegare-mogall",
+   "summary": "The party met Mia's double in Mogall Forest.",
+   "learned": [
+    "FLAG_WEYARD_KEGARE_EARLY"
+   ],
+   "references": [
+    "MsgWeyardEarlyKegareRecall",
+    "MsgWeyardEarlyKegareRecallMia",
+    "MsgWeyardCampaignSearchKegare"
+   ]
+  },
+  {
+   "id": "kegare-kalay-witness",
+   "summary": "A Kalay woman mistook Mia for her double.",
+   "learned": [
+    "FLAG_WEYARD_MIA_DOUBLE_WITNESSED"
+   ],
+   "references": [
+    "MsgWeyardKegareLaliveroRecall"
+   ]
+  },
+  {
+   "id": "kegare-medicine-restored",
+   "summary": "The party replaced the Altin medicine.",
+   "learned": [
+    "FLAG_WEYARD_ALTIN_MEDICINE_REPLACED"
+   ],
+   "references": [
+    "MsgWeyardKegareRestitutionMia",
+    "MsgWeyardKegareRestitutionAnswer",
+    "MsgWeyardKegareRestoredAfterIsaac",
+    "MsgWeyardKegareRestoredAfterMia"
+   ]
+  },
+  {
+   "id": "aja-cargo-account-filed",
+   "summary": "The separate cargo loss account was filed with Kalay watch. It does not establish Aja as the culprit.",
+   "learned": [
+    "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED"
+   ],
+   "references": [
+    "MsgWeyardAjaReserveAccount"
+   ]
+  },
+  {
+   "id": "aja-reserve-evidence",
+   "summary": "The independent Kalay cargo account, signed Tolbi wage statement, or cleared and filed Altin relief docket provides corroboration of supply hardship; none proves Aja stole missing cargo. Iodem independently establishes the compromised routes. The Altin scene requires both CLEARED and FILED; FILED records the completed route.",
+   "learned": [
+    "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED",
+    "FLAG_WEYARD_AJA_WAGE_STATEMENT",
+    "FLAG_WEYARD_ALTIN_SUPPLY_FILED"
+   ],
+   "references": [
+    "MsgWeyardAjaReserveProposal",
+    "MsgWeyardAjaReserveChoice"
+   ]
+  },
+  {
+   "id": "aja-independent-reserve-order",
+   "summary": "The party accepted Iodem’s separate reserve order. No implication about Ash Jenna’s optional encounter.",
+   "learned": [
+    "FLAG_WEYARD_AJA_INDEPENDENT_ORDERS"
+   ],
+   "references": [
+    "MsgWeyardAjaReserveGuard",
+    "MsgWeyardAjaReserveFull",
+    "MsgWeyardAjaReserveVial"
+   ]
+  },
+  {
+   "id": "sheba-private-request",
+   "summary": "The party accepted Sheba’s anonymous request in Babi palace before her capture. No testimony about Felix.",
+   "learned": [
+    "FLAG_WEYARD_SHEBA_REQUEST_TAKEN"
+   ],
+   "references": [
+    "MsgWeyardSarahShebaRequest",
+    "MsgWeyardSarahShebaRequestLate",
+    "MsgWeyardSarahShebaPromise",
+    "MsgWeyardSarahShebaPromiseLate"
+   ]
+  },
+  {
+   "id": "sheba-request-shared",
+   "summary": "Sarah previously received the anonymous request; not evidence of a direct meeting.",
+   "learned": [
+    "FLAG_WEYARD_SHEBA_REQUEST_SHARED"
+   ],
+   "references": [
+    "MsgWeyardSarahShebaFallPromise"
+   ]
+  },
+  {
+   "id": "altin-supply-docket",
+   "summary": "The west tunnel relief route was cleared of hired thieves; party copied the diverted-supply docket. Author canon: Aja hired this crew. The docket and confrontation do not yet prove her identity to Isaac; Goma looters remain independent.",
+   "learned": [
+    "FLAG_WEYARD_ALTIN_SUPPLY_CLEARED"
+   ],
+   "references": [
+    "MsgWeyardAltinSupplyKalay",
+    "MsgWeyardAltinSupplyKalayReply",
+    "MsgWeyardDockAltinDocketRequired",
+    "MsgWeyardDockAltinDocketReport",
+    "MsgWeyardDockAltinDocketAccepted"
+   ]
+  },
+  {
+   "id": "altin-supply-filed",
+   "summary": "An earned Altin relief docket has been filed in Kalay; the party retains a copy to reconcile with the ship cargo tally. No proof of the employer or actual future delivery.",
+   "learned": [
+    "FLAG_WEYARD_ALTIN_SUPPLY_FILED"
+   ],
+   "references": [
+    "MsgWeyardDockAltinDocketReport",
+    "MsgWeyardDockAltinDocketAccepted"
+   ]
+  }
+ ],
+ "revelations": {
+  "about": "Prohibited disclosures (Revelation Guard). A shown line containing a term is a finding unless its context is in `allowed` (protected, approved text). Proper nouns only, never ordinary words.",
+  "terms": [
+   {
+    "term": "Empyror",
+    "protects": "???'s identity",
+    "allowed": [
+     "MsgMysteryEnragedContinuation"
+    ],
+    "allowed_note": "Protected fight-together battle line (boss_ai.c PartyJoin_SayKeyLine): \"You've earned a glimpse / of the Empyror's light.\" Authorized by the author 2026-12-07 as intentional foreshadowing; it is the only player-facing use of \"Empyror\". Keep unchanged; any further hint at ???'s identity needs the same authorization.",
+    "pending_author_review": []
+   },
+   {
+    "term": "Chalice",
+    "protects": "Heart is never called Chalice to the player",
+    "allowed": []
+   },
+   {
+    "term": "Chalis",
+    "protects": "Heart is never called Chalis to the player",
+    "allowed": []
+   },
+   {
+    "term": "Karis",
+    "protects": "the Vengeful Wraith is never named Karis",
+    "allowed": []
+   },
+   {
+    "term": "Tuaparang",
+    "protects": "???'s origin stays undisclosed",
+    "allowed": []
+   },
+   {
+    "term": "Masanari",
+    "protects": "Aja's past is canon background; check it is not over-explained",
+    "allowed": [],
+    "severity": "review"
+   }
+  ]
+ },
+ "revisions": [
+  {
+   "id": "ash-jenna-vale-only",
+   "superseded": "Ash Jenna may appear only in Vale",
+   "by": "Vale is exclusively her optional superboss location, not a limit on her narrative appearances (author 2026-12-06)",
+   "rule_must_stay_retired": "ashjenna-vale"
+  },
+  {
+   "id": "kegare-vault",
+   "superseded": "Kegare's optional confrontation is in the Vault",
+   "by": "Active confrontation is Lalivero_TalkToKegare (Pass 369)"
+  },
+  {
+   "id": "mystery-vale",
+   "superseded": "??? solo encounter in Vale",
+   "by": "Western approach outside Venus Lighthouse; Vale was temporary testing"
+  },
+  {
+   "id": "sarah-sheba-note",
+   "superseded": "Nov 24 writer notes: Sheba is Sarah's relative",
+   "by": "Player text keeps the relationship unconfirmed"
+  },
+  {
+   "id": "watcher-glimpses",
+   "superseded": "Cloaked watcher in Sol Sanctum corridor, statue room and Vault",
+   "by": "Retired 2026-11-28; flags 0x884-0x886 reserved"
+  }
+ ],
+ "story_implies": {
+  "about": "Mandatory progression implications the code cannot derive (later story flag implies earlier). Add as verified. The engine already derives implications from where flags are set (cflow.SceneModel.implications).",
+  "FLAG_COLOSSO_OVER": [],
+  "FLAG_DARK_ASH_JENNA_TOLBI": ["FLAG_COLOSSO_OVER", "FLAG_DARK_FINALE_DONE"],
+  "FLAG_DARK_ASH_JENNA_LALIVERO": ["FLAG_DARK_ASH_JENNA_TOLBI"],
+  "ash_jenna_note": "Verified 2026-12-09 at 1414ebb111: ACTOR_TOLBI_ASH_JENNA is parked off-map (tolbi.c:1147) and placed only under COLOSSO_OVER && DARK_FINALE_DONE (tolbi.c:519); its talk event is the only setter of DARK_ASH_JENNA_TOLBI (tolbi.c:799). ACTOR_LALIVERO_ASH_JENNA is parked (lalivero.c:2177) and placed only under DARK_ASH_JENNA_TOLBI (lalivero.c:1929); its talk event is the only setter of DARK_ASH_JENNA_LALIVERO (lalivero.c:495). The engine does not yet read setup-time actor placement."
+ }
+}

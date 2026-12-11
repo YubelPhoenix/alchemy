@@ -331,12 +331,16 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   if (GameFlag_Get(FLAG_WEYARD_PAIR_EARLY) || GameFlag_Get(FLAG_COLOSSO_OVER)) return;
   Event_Start();
   if (arriving) {
-    Actor_SetPosition(ACTOR_WEYARD_HEART_EARLY, PIXELS(312), PIXELS(472));
-    Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(328), PIXELS(472));
+    Actor_SetPosition(ACTOR_WEYARD_HEART_EARLY, PIXELS(312), PIXELS(408));
+    Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(328), PIXELS(424));
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_EARLY, 0);
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
     Event_WaitFrames(12);
+    // Heart moves ahead of her companion on recognizing Isaac.
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 312, 472);
+    Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 328, 456);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_EARLY, 0);
   }
   Actor_FaceActor(ACTOR_WEYARD_HEART_EARLY, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_EARLY, ACTOR_PARTY_LEADER, 0);
@@ -364,7 +368,12 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
-  // Preserve the original encounter and extend the commander's inquiry.
+  // Heart breaks ranks; the commander closes the distance to stop her.
+  if (arriving) {
+    Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 312, 488);
+    Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 328, 472);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_EARLY, 0);
+  }
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_SetMessageId(MsgWeyardCampaignHeartThreat);
   Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_EARLY, 0, 20);
@@ -372,12 +381,14 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   Portrait_CloseWindow(1);
   GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_EARLY, ACTOR_WEYARD_HEART_EARLY, 0);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_EARLY, ACTOR_WEYARD_MYSTERY_EARLY, 0);
   Event_SetMessageId(MsgWeyardCampaignMysteryRestraint);
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
   Actor_SetAnimationAndWait(ACTOR_WEYARD_HEART_EARLY, ANIM_NOD);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_EARLY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_WEYARD_HEART_EARLY, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardCampaignMysteryInquiry);
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);
@@ -390,11 +401,20 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   Event_ShowMessageThenWait(ACTOR_WEYARD_MYSTERY_EARLY, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
+  // Leave via the northern footpath; only park actors after they leave view.
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 328, 424);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 312, 424);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 312, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 264, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_EARLY, 264, 392);
+  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_EARLY, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(-64), PIXELS(-64));
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 312, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 264, 408);
+  Actor_WalkToAndWait(ACTOR_WEYARD_HEART_EARLY, 264, 392);
   GameFlag_Set(FLAG_WEYARD_PAIR_EARLY);
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_HEART_EARLY, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_WEYARD_HEART_EARLY, PIXELS(-64), PIXELS(-64));
-  Actor_ConfigureSpriteColor(ACTOR_WEYARD_MYSTERY_EARLY, SPRITE_COLOR_HIDDEN);
-  Actor_SetPosition(ACTOR_WEYARD_MYSTERY_EARLY, PIXELS(-64), PIXELS(-64));
   // The shared pair flag can also be set at Altin. Do not infer this event
   // from that flag; set it only after the actual Fuchin encounter.
   if (!GameFlag_Get(FLAG_NYUNPA_ENLIGHTENED)) {
@@ -432,9 +452,11 @@ static void FuchinTemple_ApeWitness(void) {
 }
 
 static void FuchinTemple_ConfrontApe(void) {
+  s16 oldSpecial, oldMusic;
   if (!FuchinTemple_ApeIncidentActive() ||
+      GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_PENDING) ||
       !Actor_GetById(ACTOR_WEYARD_FUCHIN_APE) || gFieldWork->encounter ||
-      GameFlag_Get(FLAG_LINK_BATTLE)) return;
+      gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
   Actor_FaceActor(ACTOR_WEYARD_FUCHIN_APE, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardFuchinApeChallenge);
@@ -448,13 +470,23 @@ static void FuchinTemple_ConfrontApe(void) {
   GameFlag_Clear(FLAG_WEYARD_FUCHIN_APE_PENDING);
   Sound_PlaySong(SE_BEAST_CRY);
   Event_WaitFrames(20);
-  Event_SetAfterBattleDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_APE_RETURN);
-  Event_SetDefeatDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_TEMPLE_GROUNDS_AFTER_DEFEAT);
-  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  // Commit routing only for the exact scripted formation. A rejected request
+  // must not leave the ordinary field in a scripted battle state.
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MOGALL_ALTIN_LAMAKAN, 0);
-  if (gFieldWork->encounter == FUCHIN_APE_FORMATION)
+  if (gFieldWork->encounter == FUCHIN_APE_FORMATION) {
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_WEYARD_FUCHIN_APE_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_APE_RETURN);
+    Event_SetDefeatDestination((s32)&SceneId_FuchinTempleGrounds, FUCHIN_TEMPLE_GROUNDS_AFTER_DEFEAT);
+    gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
   Event_End();
 }
 
@@ -462,7 +494,7 @@ static void FuchinTemple_ApeAftermath(void) {
   s32 victory = FuchinTemple_ApeIncidentActive() &&
       GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_PENDING) &&
       gSaveBlock.entrance == FUCHIN_APE_RETURN &&
-      gSaveBlock.sequenceResult == 2 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
+      gSaveBlock.sequenceResult == 1 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
   GameFlag_Clear(FLAG_WEYARD_FUCHIN_APE_PENDING);
   if (!victory) return;
   Event_Start();
@@ -566,6 +598,14 @@ static void FuchinTemple_MonkLetsPartyIntoGrotto(void) {
   Event_WaitFrames(30);
   Scene_PlayQueuedMusic();
   MapGrid_CopyCellAttributes(10, 24, 1, 1, 10, 22);
+  // The monks tend to the party that protected their grounds. This aid is
+  // offered once, when the trial first opens; no extra progression gate.
+  if (GameFlag_Get(FLAG_WEYARD_FUCHIN_APE_RESOLVED) &&
+      !GameFlag_Get(FLAG_FUCHIN_FALLS_GROTTO_OPENED)) {
+    Event_SetMessageId(MsgWeyardFuchinApeTrialAid);
+    Event_ShowMessageAndWait(ACTOR_FALLS_MONK, 0);
+    Party_RestoreHpPp(0);
+  }
   GameFlag_Set(FLAG_FUCHIN_FALLS_GROTTO_OPENED);
   Event_End();
 }

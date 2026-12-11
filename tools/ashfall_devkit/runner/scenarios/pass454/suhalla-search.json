@@ -1,0 +1,120 @@
+{
+  "name": "suhalla-search",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertSouth",
+    "entrance": 0,
+    "xz": [
+      440,
+      1288
+    ],
+    "flags": [
+      "0x96f",
+      "0x8e2",
+      "0x9a0",
+      "0x160",
+      "0x9b0"
+    ],
+    "clear": [
+      "0x9b5",
+      "0x1b7"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x9b5": 1
+        }
+      }
+    },
+    {
+      "until": {
+        "dialogue": "open"
+      },
+      "max": 10,
+      "wait": 1,
+      "hold": 0.1
+    },
+    {
+      "shot": "line-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-4"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-5"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-6"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-7"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-8"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0x9b5": 1
+        }
+      }
+    }
+  ]
+}

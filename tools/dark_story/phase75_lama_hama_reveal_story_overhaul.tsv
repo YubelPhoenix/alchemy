@@ -56,7 +56,7 @@
 06554	message	Reveal won't make\nthe desert cooler.\nHow does it help?{end_wait}
 06555	message	It will show you\noases hidden from\nordinary sight.{end_wait}
 06556	message	Why would the oases\nbe hidden? They're\nright out in the open.{end_wait}
-06557	message	Do you know what\na mirage is?{end_now}
+06557	message	Do you know how a mirage\ncan deceive the eye?{end_now}
 06558	message	Then you know that\nheat can trick the eye.{page_break}In Lamakan, it can\nhide the water you\nneed to survive.{end_wait}
 06559	message	Heat bends the light.\nWhat seems like water\nmay be only sand.{page_break}Reveal can help you\nfind real oases\nthrough the haze.{end_wait}
 06561	message	Good. I'd rather not\ndie of thirst in\nthe middle of nowhere.{end_wait}

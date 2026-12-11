@@ -162,7 +162,7 @@ def main():
         wide.paste(view, (0, 0))
         wide.paste(view, (W, 0))                 # shows the wrap seam
         sprite = Image.open(SPRITE).convert("RGBA").crop((0, 0, 64, 64))
-        sprite.putdata([(0, 0, 0, 0) if p[:3] == (0, 0, 0) else p for p in sprite.get_flattened_data()])
+        sprite.putdata([(0, 0, 0, 0) if p[:3] == (0, 0, 0) else p for p in getattr(sprite, 'get_flattened_data', sprite.getdata)()])  # Pillow < 12.1: getdata
         wide.alpha_composite(sprite, (W - 32 + 40, 96 - 64))
         wide.resize((W * 2 * 3, H * 3), Image.NEAREST).save(args.preview)
 

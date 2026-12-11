@@ -203,9 +203,11 @@ def check_flags_and_quest_order() -> None:
     require("Actor_SetPosition(ACTOR_ALEX" not in stars and
             "SolSanctumElementalStarRoom_FelixTakesStars();" in stars,
             "Felix's Star handover or early Alex retirement regressed")
-    require("SPRITE_GAROH_HOODED_FIGURE" in
-            (scene_dir / "vale_stormy_night.c").read_text(encoding="utf-8"),
-            "Distinct storm-night figure was accidentally retired")
+    storm = (scene_dir / "vale_stormy_night.c").read_text(encoding="utf-8")
+    require("SPRITE_GAROH_HOODED_FIGURE" not in storm and
+            "ACTOR_HOODED_FIGURE" not in storm and
+            "SPRITE_TLA_GAROH_VILLAGER" not in storm,
+            "Author-retired storm-night figure returned")
     require("Actor_SetPosition(ACTOR_ALEX, PIXELS(7644), PIXELS(3460));" in
             (scene_dir / "world_map.c").read_text(encoding="utf-8"),
             "Existing later Alex appearance was accidentally removed")
@@ -293,11 +295,26 @@ def check_flags_and_quest_order() -> None:
     require(function(lamakan, "LamakanDesert_SayMia").strip() ==
             "Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);",
             "Normal Mia must not use a retired alternate portrait")
-    require("Event_AskYesNo" not in finale and
+    # The author-approved navigation detour is not a recruitment choice.
+    require(finale.count("Event_AskYesNo") == 1 and
+            re.search(r"if \(GameFlag_Get\(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING\)\) \{\s*"
+                      r"Event_SetMessageId\(MsgWeyardAshCaveBait\);\s*"
+                      r"LamakanDesert_AshJennaSays\(\);\s*"
+                      r"Event_SetMessageId\(MsgWeyardAshCaveChoice\);\s*"
+                      r"Event_OpenMessage\(ACTOR_PARTY_LEADER, 0\);\s*"
+                      r"if \(Event_AskYesNoWithActorAnimation\(ACTOR_PARTY_LEADER, 0\) == 0\) \{\s*"
+                      r"GameFlag_Set\(FLAG_WEYARD_ASH_CAVE_DETOUR\);\s*"
+                      r"Event_SetMessageId\(MsgWeyardAshSearchAccepted\);\s*\} else \{\s*"
+                      r"Event_SetMessageId\(MsgWeyardAshSearchRefused\);\s*\}\s*"
+                      r"LamakanDesert_AshJennaSays\(\);\s*\}", finale) is not None and
             "FLAG_DARK_ASH_JENNA_ACCEPTED" not in finale and
             "FLAG_DARK_ASH_JENNA_REFUSED" not in finale,
-            "Ash Jenna cannot recruit Isaac or trigger a Lamakan choice")
-    assert_speaker(finale, "MsgDarkFinaleJenna2", "ACTOR_LAMAKAN_ASH_JENNA")
+            "Lamakan permits only the fresh-survey navigation choice, never recruitment")
+    require(re.search(r"Event_SetMessageId\(MsgDarkFinaleJenna2\);\s*LamakanDesert_AshJennaSays\(\);", finale) is not None,
+            "Lamakan Jenna2 must use Ash Jenna speaking helper")
+    ash_says = function(scene("lamakan_desert.c"), "LamakanDesert_AshJennaSays")
+    require(re.search(r"GameFlag_Set\(FLAG_DARK_ASH_JENNA_SPEAKING\);\s*Event_ShowMessageThenWait\(ACTOR_LAMAKAN_ASH_JENNA, 0, 20\);\s*GameFlag_Clear\(FLAG_DARK_ASH_JENNA_SPEAKING\);", ash_says) is not None,
+            "Lamakan Ash Jenna speaker and portrait must be scoped")
     require("MsgDarkFinaleJennaThreat" in finale and
             "GameFlag_Set(FLAG_DARK_FINALE_DONE)" in finale,
             "The linear Lamakan scene must end cleanly")
@@ -335,8 +352,8 @@ def check_flags_and_quest_order() -> None:
     # Validate Ash Jenna's original post-Colosso gating directly.
     require(
         re.search(
-            r"if\s*\(\s*GameFlag_Get\(FLAG_KALAY_REACHED\)\s*!=\s*0\s*&&\s*"
-            r"GameFlag_Get\(FLAG_COLOSSO_OVER\)\s*==\s*0\s*\)\s*\{\s*"
+            r"if\s*\(\s*GameFlag_Get\(FLAG_KALAY_REACHED\)\s*!=\s*0\s*\)\s*\{\s*"
+            r"if\s*\(\s*GameFlag_Get\(FLAG_COLOSSO_OVER\)\s*==\s*0\s*\)\s*\{\s*"
             r"Actor_SetPosition\(ACTOR_ASH_JENNA_AFTER_KALAY,\s*"
             r"PIXELS\(0\),\s*PIXELS\(0\)\);",
             vale, re.S,
@@ -363,8 +380,11 @@ def check_optional_battles() -> None:
                 f"{boss}: dedicated battle return and Sanctum defeat")
         require(f"ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, {encounter}" in talk, f"{boss}: encounter slot changed")
         victory = ("gSaveBlock.sequenceResult == 1" in entry and
-                   "!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in entry) if boss == "HEART" else (
-                   "gSaveBlock.sequenceResult > 0" in entry and "gSaveBlock.sequenceResult != 999" in entry)
+                   "!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in entry)
+        if boss == "KEGARE":
+            require("gFieldWork->encounter != FORMATION_KEGARE_CAMPAIGN" in talk
+                    and talk.index("Field_RequestBattleFromEncounterTable") < talk.index("GameFlag_Set(FLAG_DARK_KEGARE_PENDING)"),
+                    "KEGARE: exact campaign formation before pending state")
         require(f"gSaveBlock.entrance == {entrance}" in entry and victory,
                 f"{boss}: only actual victory at the correct return point")
         require(f"GameFlag_Clear(FLAG_DARK_{boss}_FOUGHT)" in entry and "FLAG_COLOSSO_OVER" in entry,
@@ -400,7 +420,8 @@ def check_mystery_rescue_encounter() -> None:
             "ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 6" in approach,
             "Mystery must remain an optional post-Colosso exterior encounter with A-button fallback")
     require("gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE" in setup and
-            "gSaveBlock.sequenceResult > 0" in setup and "gSaveBlock.sequenceResult != 999" in setup,
+            "gSaveBlock.sequenceResult == 1" in setup and
+            "!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in setup,
             "Only a genuine win at the dedicated exterior return may play the aftermath")
     require("GameFlag_Get(FLAG_COLOSSO_OVER) == 0" in approach and
             "GameFlag_Get(FLAG_DARK_MYSTERY_DONE) != 0" in approach,
@@ -463,7 +484,8 @@ def check_mystery_rescue_encounter() -> None:
     require("Event_SetMessageId(MsgDarkMysteryMiaAfter)" in aftermath,
             "Mia's thirty-year foreshadowing is missing")
     require("Event_SetDefeatDestination(-1, -1);" in approach
-            and "gSaveBlock.sequenceResult <= 0" in aftermath and "gSaveBlock.sequenceResult == 999" in aftermath,
+            and "gSaveBlock.sequenceResult != 1" in aftermath and
+            "GameFlag_Get(FLAG_KEEP_PARTY_POSITION)" in aftermath,
             "Solo duel must retain the safe defeat/restart flow")
     sequence = read("games/tbs/src/overworld/overworld/sequence_manager.c")
     defeat = sequence.split("void Scene_ReturnFromSequence(s32 result)", 1)[1]
@@ -476,6 +498,12 @@ def check_mystery_rescue_encounter() -> None:
     require(defeat.index("Party_AddMember(MIA);")
             < defeat.index("if (result == -1) {"),
             "Restore all companions before loading either destination scene")
+
+    require("if (result != 1)" in defeat and
+            approach.index("gFieldWork->encounter != FORMATION_MYSTERY_CAMPAIGN")
+            < approach.index("gSaveBlock.sequenceResult = 0;")
+            < approach.index("Party_RemoveMember(GARET)"),
+            "Mystery must reset stale results only after confirming the duel and release non-victory pending state")
 
     # Author-locked Mystery exchange: pin both original Git blobs from a88d3ad.
     # Editing the reference and the live table together must not bypass this guard.
@@ -820,3 +848,11 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def speaker_defines():
+    """The engine's speaker bits (event_layer.h), as C #defines for host harnesses, so a harness checks the
+    framing the game really uses instead of a stand-in value."""
+    import re as _re
+    text = (ROOT / 'games/tbs/include/event_layer.h').read_text()
+    return '\n'.join(_re.findall(r'^#define SPEAKER_\w+ [^\n/]*', text, _re.M))

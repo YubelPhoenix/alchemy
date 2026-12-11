@@ -1,0 +1,126 @@
+{
+  "name": "counterweight-reset",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernAncient",
+    "entrance": 1,
+    "xz": [
+      320,
+      200
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb20",
+      "0xb21"
+    ],
+    "shortcut_l": "0x8c",
+    "clear_inventory": true
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernAncient",
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        },
+        "actor_xz": {
+          "9": [
+            344,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.05,
+      "wait": 0.4
+    },
+    {
+      "shot": "before-move"
+    },
+    {
+      "press": "L",
+      "wait": 2.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 2.5
+    },
+    {
+      "shot": "first-push"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        },
+        "actor_xz": {
+          "9": [
+            360,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "walk_to": [
+        328,
+        120
+      ],
+      "tol": 4,
+      "budget": 80,
+      "expect_scene": "SceneId_SurveyCavernAncient"
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernSanctuary"
+      },
+      "press": "UP",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 12
+    },
+    {
+      "wait": 0.6
+    },
+    {
+      "until": {
+        "scene": "SceneId_SurveyCavernAncient"
+      },
+      "press": "DOWN",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 14
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernAncient",
+        "entrance": 2,
+        "flags": {
+          "0xb20": 0,
+          "0xb21": 0
+        },
+        "actor_xz": {
+          "9": [
+            344,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "shot": "reset"
+    }
+  ]
+}

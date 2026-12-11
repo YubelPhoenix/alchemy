@@ -4,9 +4,30 @@
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
-#ifdef ASHFALL_DIAG_BATTLE
 #include "heart_campaign.h"
-#endif
+
+/* Exact-count field encounters must not lose or gain enemies through
+ * flight or reinforcement.
+ * Scope this to the specific scripted battles; vanilla random encounters
+ * and Djinni keep their original ability lists and escape behavior. */
+static s32 BattleAI_RequiresAllDefeated(s32 formation) {
+  if (gSaveBlock.battleType != BATTLE_TYPE_SCRIPTED) return 0;
+  switch (formation) {
+  case FORMATION_ASH_BARRICADE_AMBUSH:
+  case FORMATION_ALTIN_REMNANTS:
+  case FORMATION_LAMAKAN_TRAIL_GUARD:
+  case FORMATION_GOMA_BRIDGE_GUARD:
+  case FORMATION_SURVEY_ALCOVE:
+  case FORMATION_TRET_ROOT_DEFENSE:
+  case FORMATION_ALTIN_FLOOD_GUARD:
+  case FORMATION_OSSUARY_GUARDIAN:
+    return 1;
+  case 138: /* Fuchin Ape incident reuses a native formation. */
+    return GameFlag_GetFar(FLAG_WEYARD_FUCHIN_APE_PENDING);
+  default:
+    return 0;
+  }
+}
 
 /// An enemy's memory of its action choice, kept in Unit.aiActionIndex (0 in
 /// every row of enemies.c, so it starts cleared). Only
@@ -169,13 +190,14 @@ select_again:
 #ifdef ASHFALL_DIAG_BATTLE
   // Diagnostic ROM only: Aja walks her eight places in order, one a turn, so
   // a capture sees every technique; the campaign Heart uses her plain attack
-  // (place 3), the motion reference.
+  // (place 2, ABILITY_ATTACK in enemies.c; place 3 is Avalanche), the motion
+  // reference.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_AJA) {
     selection = selectionMemory->selection & 7;
     if (retry != 0)
       selectionMemory->selection = selection + 1;
   } else if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN) {
-    selection = 3;
+    selection = 2;
   }
 #endif
   // A place marked for an item: use the first item held, if any. Once an
@@ -227,6 +249,14 @@ select_again:
         abilityId = item->abilityId;
         request->command = COMMAND_ITEM;
         flags = itemAction->flags;
+        // The Vault thieves and Sarah carry ordinary player-usable items.
+        // Their formula has use-location bits too. Sarah's Potion in
+        // particular is usable in the field AND in battle; classify its
+        // healing formula without changing other enemies' item policies.
+        if ((unit->id == ENEMY_BANDIT || unit->id == ENEMY_THIEF ||
+             unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH) &&
+            (flags & ABILITY_USABLE_IN_BATTLE))
+          flags &= ABILITY_FORMULA_MASK;
         request->parameter = 0;
         switch (flags) {
         case ABILITY_FORMULA_HEAL_HP:
@@ -248,6 +278,15 @@ select_again:
     // A guard or a flight becomes its own command, aimed at the user itself.
     ability = Ability_Get(abilityId);
     effect = ability->effect;
+    if ((effect == ABILITY_EFFECT_FLEE ||
+         effect == ABILITY_EFFECT_CALL_ALLY ||
+         effect == ABILITY_EFFECT_CALL_HELP) && request->command != COMMAND_ITEM &&
+        BattleAI_RequiresAllDefeated(
+            ((struct BattleWork *)HEAP_SLOT_BLOCK(HEAP_SLOT_BATTLE))->formation)) {
+      abilityId = ABILITY_ATTACK;
+      ability = Ability_Get(abilityId);
+      effect = ability->effect;
+    }
     switch (effect) {
     case ABILITY_EFFECT_DEFEND:
       request->command = COMMAND_DEFEND;

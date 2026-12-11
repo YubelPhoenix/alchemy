@@ -1,0 +1,3 @@
+# Goma Cave, second style (map_022 and map_024, tileset Set19): the same cave walls with Goma's own raised rooms.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	floor	map_022	8	14	1	1				Goma Cave floor

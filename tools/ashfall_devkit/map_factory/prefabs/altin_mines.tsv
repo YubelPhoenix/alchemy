@@ -1,0 +1,15 @@
+# Altin mines native palette (map_077-087), for the hall brush (hallbrush.py).
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_080	0	0	1	1	wall		0	black outside the tunnels
+# Props (Assetforge, curated Dec 8 by eye from `assetforge.py harvest map_077..087 --sheet`; 100 candidates).
+# Kept: single fallen boulders and one pair on open mine floor. Left out: rail pieces and points, the rail-switch
+# sign, ladders, lamps, timber frames, rock-face stubs and crates fused to walls.
+prefab	boulder_a	map_085	49	17	1	1	prop		0	fallen boulder, 2 native uses
+prefab	boulder_b	map_077	16	14	1	1	prop		0	fallen boulder
+prefab	boulder_c	map_078	10	23	1	1	prop		0	fallen boulder
+prefab	boulder_d	map_080	28	39	1	1	prop		0	fallen boulder
+prefab	boulder_e	map_081	24	19	1	1	prop		0	fallen boulder
+prefab	boulder_f	map_082	47	43	1	1	prop		0	fallen boulder
+prefab	boulder_g	map_084	57	50	1	1	prop		0	fallen boulder
+prefab	boulder_h	map_085	48	26	1	1	prop		0	fallen boulder
+prefab	boulder_pair	map_082	11	43	2	1	prop		0	two boulders side by side

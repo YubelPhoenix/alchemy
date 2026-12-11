@@ -1,0 +1,152 @@
+{
+  "name": "vault-move-supply-persistence-acceptance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LogRoomsA",
+    "entrance": 13,
+    "xz": [
+      692,
+      434
+    ],
+    "flags": [
+      "0x853",
+      "0x856"
+    ],
+    "clear": [
+      "0x859",
+      "0x855",
+      "0x854",
+      "0xb0d"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0x859": 0,
+          "0xb0d": 0
+        },
+        "actor_xz": {
+          "26": [
+            692,
+            411
+          ]
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xe2"
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "shot": "crate-before"
+    },
+    {
+      "press": "L",
+      "hold": 0.18,
+      "wait": 2.5
+    },
+    {
+      "shot": "move-target"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.1,
+      "wait": 2.5
+    },
+    {
+      "shot": "move-left"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x859": 1
+        },
+        "actor_xz": {
+          "26": [
+            676,
+            411
+          ]
+        }
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb0d": 1
+        }
+      },
+      "press": "A",
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x859": 1,
+          "0xb0d": 1
+        },
+        "item_delta": {
+          "0xe2": 1
+        }
+      }
+    },
+    {
+      "shot": "supply-secured"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x859",
+          "0xb0d"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x859": 1,
+          "0xb0d": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x859": 1,
+          "0xb0d": 1
+        },
+        "item_delta": {
+          "0xe2": 1
+        },
+        "actor_xz": {
+          "26": [
+            676,
+            411
+          ]
+        }
+      }
+    },
+    {
+      "shot": "crate-continue"
+    }
+  ]
+}

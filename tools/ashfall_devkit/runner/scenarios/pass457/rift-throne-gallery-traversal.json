@@ -1,0 +1,153 @@
+{
+  "name": "rift-throne-gallery-traversal",
+  "note": "Diagnostic: native movement from original throne entrance through new west and east galleries; original central approach retained.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralThrone",
+    "entrance": 0,
+    "xz": [
+      328,
+      616
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8dc",
+      "0xa0c"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_UmbralThrone"
+      }
+    },
+    {
+      "shot": "entrance"
+    },
+    {
+      "walk_to": [
+        328,
+        520
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        328,
+        440
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        248,
+        440
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        248,
+        360
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        168,
+        360
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        168,
+        296
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "shot": "west-gallery"
+    },
+    {
+      "walk_to": [
+        248,
+        296
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        408,
+        296
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        408,
+        456
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        488,
+        456
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "shot": "east-gallery"
+    },
+    {
+      "native_save": {
+        "flags": []
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralThrone"
+      }
+    },
+    {
+      "shot": "east-after-continue"
+    },
+    {
+      "walk_to": [
+        328,
+        456
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "walk_to": [
+        328,
+        200
+      ],
+      "tol": 6,
+      "budget": 40
+    },
+    {
+      "shot": "central-approach"
+    }
+  ]
+}

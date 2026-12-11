@@ -1,0 +1,73 @@
+{
+  "status": "installed in isolated diagnostic integration candidate; not release approval",
+  "standard_existing_contexts_preserved": 5811,
+  "remap": [
+    {
+      "context": "MsgWeyardCoastalReliefBoat",
+      "naval_id": "12707",
+      "standard_candidate_id": "12769"
+    },
+    {
+      "context": "MsgWeyardCoastalReliefOffer",
+      "naval_id": "12708",
+      "standard_candidate_id": "12770"
+    },
+    {
+      "context": "MsgWeyardCoastalReliefDirections",
+      "naval_id": "12709",
+      "standard_candidate_id": "12771"
+    },
+    {
+      "context": "MsgWeyardCoastalReliefDecline",
+      "naval_id": "12710",
+      "standard_candidate_id": "12772"
+    },
+    {
+      "context": "MsgWeyardCoastalReliefOwned",
+      "naval_id": "12711",
+      "standard_candidate_id": "12773"
+    },
+    {
+      "context": "MsgVeylanBerthReturnOffer",
+      "naval_id": "12712",
+      "standard_candidate_id": "12774"
+    },
+    {
+      "context": "MsgVeylanBerthNoBoat",
+      "naval_id": "12713",
+      "standard_candidate_id": "12775"
+    },
+    {
+      "context": "MsgVeylanResidentialNetmakerTalk",
+      "naval_id": "12714",
+      "standard_candidate_id": "12776"
+    },
+    {
+      "context": "MsgVeylanResidentialNetmakerThought",
+      "naval_id": "12715",
+      "standard_candidate_id": "12777"
+    },
+    {
+      "context": "MsgVeylanResidentialQuayHomeTalk",
+      "naval_id": "12716",
+      "standard_candidate_id": "12778"
+    },
+    {
+      "context": "MsgVeylanResidentialQuayHomeThought",
+      "naval_id": "12717",
+      "standard_candidate_id": "12779"
+    },
+    {
+      "context": "MsgVeylanResidentialPilotHomeTalk",
+      "naval_id": "12718",
+      "standard_candidate_id": "12780"
+    },
+    {
+      "context": "MsgVeylanResidentialPilotHomeThought",
+      "naval_id": "12719",
+      "standard_candidate_id": "12781"
+    }
+  ],
+  "standard_numeric_message_ids_preserved": 12769,
+  "preview_unique_numeric_ids": 12782
+}

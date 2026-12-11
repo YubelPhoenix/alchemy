@@ -1,0 +1,175 @@
+{
+ "id": "hr_f2",
+ "label": "HollowRootsF2",
+ "note": "Hollow Roots floor 2 (the sluices), cavern brush: arrival (exit 1 up to floor 1), 2A root sluices, 2B the crossing over the pinned channel, 2C hidden chamber (Reveal), stairs room (exit 2 down to floor 3). Puzzles are events (quest_gen) at the spots the build reports.",
+ "library": "hollow_roots",
+ "tileset": "map_021",
+ "composite": true,
+ "size": [
+  52,
+  34
+ ],
+ "seed": 22,
+ "sections": [
+  {
+   "name": "cave",
+   "ops": [
+    {
+     "op": "cavern",
+     "maps": [
+      "map_021"
+     ],
+     "mask": [
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                        ..          ",
+      "                                       ...!...      ",
+      "       ...                             ...!.....    ",
+      "       ..!...                         ..........    ",
+      "     ....!....                        ..........    ",
+      "     ..........                       ........      ",
+      "     ..........                     .......         ",
+      "     .........                    ........          ",
+      "        ....                     ........           ",
+      "         ....                ... ......             ",
+      "         ....               .........               ",
+      "         ....              ..........               ",
+      "          .....       ##  .......#######            ",
+      "         .......      ##  .......#######            ",
+      "        .........     ##  .......#######            ",
+      "       ..........     ##  ............##            ",
+      "      ................##   .......... ##            ",
+      "      ..............................                ",
+      "      .............................                 ",
+      "        ..........  ....... ....                    ",
+      "                             ...                    ",
+      "                             ...                    ",
+      "                             ...                    ",
+      "                           ......                   ",
+      "                        ..........                  ",
+      "                        ..........                  ",
+      "                         ........                   ",
+      "                            .....                   ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    "
+     ],
+     "pins": [
+      {
+       "from": "map_021",
+       "rect": [
+        6,
+        2,
+        2,
+        4
+       ],
+       "at": [
+        9,
+        3
+       ],
+       "snap": true,
+       "door": 1
+      },
+      {
+       "from": "map_021",
+       "rect": [
+        24,
+        5,
+        3,
+        3
+       ],
+       "at": [
+        41,
+        1
+       ],
+       "snap": true,
+       "door": 2
+      },
+      {
+       "from": "map_021",
+       "rect": [
+        14,
+        9,
+        14,
+        4
+       ],
+       "at": [
+        24,
+        15
+       ],
+       "only": "water"
+      }
+     ],
+     "rooms": [
+      {
+       "kind": "hidden",
+       "name": "rot_chamber",
+       "at": [
+        25,
+        28
+       ],
+       "dir": "west",
+       "keep_at": [
+        3,
+        30
+       ]
+      },
+      {
+       "kind": "treasure",
+       "name": "sluice_chest",
+       "at": [
+        12,
+        23
+       ],
+       "dir": "south"
+      }
+     ],
+     "face_props": [
+      {
+       "prefab": "vine_hang",
+       "count": 8
+      },
+      {
+       "prefab": "vine_creep",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "rocks",
+     "at": [
+      14,
+      17
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      33,
+      19
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      29,
+      28
+     ],
+     "layers": [
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

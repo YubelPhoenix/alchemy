@@ -1,0 +1,100 @@
+{
+  "name": "hollow-roots-guardian",
+  "note": "Diagnostic, seeded prerequisites; actual controller battle",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HollowRootsF3",
+    "entrance": 1,
+    "xz": [
+      408,
+      360
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xcf3",
+      "0xcf4",
+      "0xcf5"
+    ],
+    "clear": [
+      "0xcf6",
+      "0xcf7",
+      "0xcf8"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_HollowRootsF3",
+        "actor_xz": {
+          "8": [
+            408,
+            328
+          ]
+        },
+        "flags": {
+          "0xcf7": 0
+        }
+      }
+    },
+    {
+      "shot": "guardian-before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "shot": "guardian-choice"
+    },
+    {
+      "free": true,
+      "or_battle": true,
+      "max": 15,
+      "wait": 0.8
+    },
+    {
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 408,
+        "flags": {
+          "0xcf6": 1,
+          "0xcf7": 0
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "root-warden"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HollowRootsF3",
+        "flags": {
+          "0xcf6": 0,
+          "0xcf7": 1
+        }
+      }
+    },
+    {
+      "shot": "guardian-victory"
+    }
+  ]
+}

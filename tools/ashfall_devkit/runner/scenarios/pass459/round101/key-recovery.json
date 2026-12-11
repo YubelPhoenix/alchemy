@@ -1,0 +1,74 @@
+{
+  "name": "Round101 Lunpa key-recovery",
+  "note": "Diagnostic upper-floor entrance; no natural rescue or guard victory claim.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LunpaFortressUpperFloor",
+    "entrance": 14,
+    "xz": [
+      264,
+      872
+    ],
+    "flags": [
+      "0xf2e"
+    ],
+    "clear": [
+      "0x941"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LunpaFortressUpperFloor",
+        "flags": {
+          "0xf2e": 0
+        },
+        "item_count": {
+          "0xea": 0
+        }
+      }
+    },
+    {
+      "shot": "key-available"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.4
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.5
+    },
+    {
+      "shot": "interaction"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 30,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xf2e": 1
+        },
+        "item_count": {
+          "0xea": 1
+        }
+      }
+    },
+    {
+      "shot": "key-collected"
+    }
+  ]
+}

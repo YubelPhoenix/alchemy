@@ -1,0 +1,71 @@
+{
+  "name": "gondowan-heart-watch-no-contact",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 0,
+    "xz": [
+      140,
+      432
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa64"
+    ],
+    "clear": [
+      "0xac3",
+      "0xb7a",
+      "0x8e4",
+      "0xb1a",
+      "0xb1b"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaGateCheckpoint",
+        "flags": {
+          "0xb1a": 0,
+          "0xb1b": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "press": "A",
+      "max": 25,
+      "hold": 0.15,
+      "wait": 1.1,
+      "shots": true
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_SuhallaGateCheckpoint"
+      }
+    }
+  ]
+}

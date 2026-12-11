@@ -1183,7 +1183,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_REGENERATE,
     },
     // ?
-    // Ember Burst (Ashfall): Mars bursts on up to three foes that lower their
+    // Ember Burst (Ashfall): Early tactical Mars bursts on up to three foes that lower their
     // Resistance; unused Target Bursts.
     {
         .targetMode = ABILITY_TARGET_FOES,
@@ -1191,8 +1191,8 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .element = ELEMENT_MARS,
         .icon = 33,
         .range = 2,
-        .ppCost = 10,
-        .power = 70,
+        .ppCost = 8,
+        .power = 50,
         .effect = ABILITY_EFFECT_RESISTANCE_DOWN,
     },
     // ?

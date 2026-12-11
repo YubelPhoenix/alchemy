@@ -1,0 +1,122 @@
+{
+  "name": "kegare-witness-won",
+  "note": "Seeded diagnostic, native interactions, not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 0,
+    "xz": [
+      484,
+      278
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x873",
+      "0xa1e",
+      "0xa24",
+      "0xa61",
+      "0xa30",
+      "0x3",
+      "0x8e9"
+    ],
+    "clear": [
+      "0xa1c",
+      "0xa2f",
+      "0xb88"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "actor_xz": {
+          "13": [
+            484,
+            258
+          ]
+        },
+        "flags": {
+          "0x3": 1,
+          "0xa1c": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.1
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 13
+      }
+    },
+    {
+      "shot": "first"
+    },
+    {
+      "until": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa1c": 1,
+          "0xb88": 1
+        }
+      },
+      "max": 45,
+      "wait": 0.9,
+      "hold": 0.16,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 6,
+      "wait": 0.8,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "dialogue": "closed",
+        "flags": {
+          "0xa1c": 1,
+          "0x3": 1,
+          "0xb88": 1
+        }
+      }
+    },
+    {
+      "shot": "after"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x3",
+          "0xa1c",
+          "0xa30",
+          "0xb88"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0x3": 1,
+          "0xa1c": 1,
+          "0xa30": 1,
+          "0xb88": 1
+        }
+      }
+    }
+  ]
+}

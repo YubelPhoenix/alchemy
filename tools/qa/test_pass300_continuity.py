@@ -3,7 +3,7 @@ import unittest
 from test_pass295_continuity import section, run_c, SC
 class Pass300(unittest.TestCase):
  def test_mogall_marker(self):
-  body=section('mogall_forest.c','static void MogallForest_UpdateTrailMarker(void) {','// New-victory-only trail record.')
+  body=section('mogall_forest.c','static void MogallForest_UpdateTrailMarker(void) {','// A fresh Killer Ape victory exposes a stranded traveler')
   run_c('''#include <assert.h>
 #include <stddef.h>
 #define PIXELS(x) ((x)*65536)
@@ -22,7 +22,7 @@ for(int p=0;p<2;p++){pending=p;MogallForest_UpdateTrailMarker();assert(marker.co
   source=(SC/'mogall_forest.c').read_text();self.assertIn('SPRITE_SPARKLE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND',source)
   self.assertIn('GameFlag_Clear(FLAG_WEYARD_MOGALL_RECORD_PENDING);\n  MogallForest_UpdateTrailMarker();',source)
  def test_heart_map_leverage(self):
-  body=section('suhalla_desert.c','  // Isaac recalls her own investigation','  Event_SetMessageId(MsgDarkHeartIsaacReady);')
+  body=section('suhalla_desert.c','  // Isaac recalls her own investigation','  // Isaac can offer the physical survey findings')
   run_c('''#include <assert.h>
 enum{FLAG_WEYARD_PAIR_KALAY,FLAG_WEYARD_HEART_MAP_WITNESSED,MsgWeyardHeartMapLeverageIsaac,MsgWeyardHeartMapLeverageReply,ACTOR_PARTY_LEADER};
 static int f[2],msg,count;

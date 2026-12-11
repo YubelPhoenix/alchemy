@@ -42,9 +42,9 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
         // The relief watch is reassigned to the stores on the next outdoor
         // entry. The original gate watch and patrol remain at their posts.
         s32 reported = GameFlag_Get(FLAG_WEYARD_ALDERWATCH_AJA_REPORT);
-        sAlderwatchActors[4].x = reported ? PIXELS(152) : PIXELS(280);
-        sAlderwatchActors[4].z = reported ? PIXELS(424) : PIXELS(568);
-        sAlderwatchActors[4].facing = reported ? FACING_WEST : FACING_SOUTH;
+        sAlderwatchActors[4].x = reported ? PIXELS(152) : PIXELS(296);
+        sAlderwatchActors[4].z = reported ? PIXELS(424) : PIXELS(552);
+        sAlderwatchActors[4].facing = reported ? FACING_WEST : FACING_EAST;
         return sAlderwatchActors;
     }
     if (ALDERWATCH_SCENE_IS(AlderwatchInn)) return sAlderwatchInnActors;

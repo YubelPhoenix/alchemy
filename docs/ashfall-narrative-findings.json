@@ -1,0 +1,678 @@
+{
+ "about": "Narrative Continuity Engine findings baseline: open findings are known and awaiting author reconciliation; resolved ones are kept as history.",
+ "findings": {
+  "NCE-orphan-MsgAlderwatchAjaAfter001": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11348 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter002": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11349 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter003": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11350 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter004": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11351 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter005": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11352 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter006": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11353 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter007": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11354 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter008": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11355 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter009": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11356 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter010": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11357 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaAfter011": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11358 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved002": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11317 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved003": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11318 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved004": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11319 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved005": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11329 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved006": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11330 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved007": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11331 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved008": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11332 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved009": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11333 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved010": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11334 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved011": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11335 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved012": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11336 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAjaApproved013": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11337 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchAreaLabel": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11320 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchDebugEastHome": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11327 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchDebugHall": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11324 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchDebugItemShop": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11323 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchDebugSouthHome": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11328 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchDebugWeaponShop": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11326 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgAlderwatchDebugWestHome": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11325 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftApproachIsaac": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11192 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftApproachIvan": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11191 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftFountain002": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10999 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftFountain005": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11002 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftMaze007": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11014 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPost009": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11141 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPost024": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11156 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre027": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11063 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre032": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11068 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre033": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11069 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre034": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11070 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre035": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11071 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre036": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11072 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre037": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11073 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre044": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11080 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre045": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11081 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre046": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11082 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre062": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11098 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre063": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11099 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre064": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11100 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre069": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11105 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre072": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11108 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre073": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11109 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre074": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11110 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre075": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11111 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre079": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11115 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre083": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11119 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre084": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11120 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre085": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11121 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre086": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11122 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre092": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11128 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftPre096": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11132 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftSeal013": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11171 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftSeal014": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11172 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgDarkRiftSeal017": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11175 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgEnemyLensSentinel": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12688 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgEnemyRiteWarden": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12689 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgEnemyRootWarden": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12687 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgNorthroadAreaLabel": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12338 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgOssuaryAreaLabel": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12336 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN116": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10828 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN117": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10829 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN118": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10830 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN141": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10842 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN142": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10843 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN143": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10844 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN144": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10845 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN145": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10846 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN146": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10847 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN147": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10848 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN148": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10849 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN149": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10850 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN150": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10851 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN151": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10852 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN152": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10853 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN153": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10854 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN159": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10857 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN169": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10858 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN170": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10859 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN171": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10860 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN172": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10861 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN173": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10862 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgReservedAshfallN174": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 10863 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgSurveyCavernAreaLabel": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12337 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgSurveyWinchAlreadyOpen": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11775 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgSurveyWinchBlocked": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11773 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgSurveyWinchOpened": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11774 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgSurveyWinchRelease": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11771 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgSurveyWinchReleased": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11772 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgVeilrestAreaLabel": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12412 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgVeilrestXianRoute": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12684 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardBabiFaranRevealHint": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 12683 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardFragmentResult": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11591 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardMysteryHeartExplain": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11551 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardMysteryHeartRefusalAnswer": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11634 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardMysteryHeartReturnAnswer": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11627 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardMysteryIsaacEarly": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11550 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardMysterySurveyAnswer": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11553 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardMysterySurveyIsaac": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11552 is not named or reached by scene code"
+  },
+  "NCE-orphan-MsgWeyardPairBreakRoadAnswer": {
+   "cls": "review",
+   "first_seen": "2026-12-07",
+   "status": "open",
+   "title": "Ashfall line 11671 is not named or reached by scene code"
+  },
+  "NCE-revelation-approved-Empyror-MsgMysteryEnragedContinuation": {
+   "cls": "mystery",
+   "first_seen": "2026-12-06",
+   "resolution": "Classification superseded at integration by pending-author-review; protected text unchanged. Not approval of the draft canon.",
+   "status": "resolved",
+   "title": "approved use of \"Empyror\" kept ambiguous (???'s identity)"
+  },
+  "NCE-revelation-pending-Empyror-MsgMysteryEnragedContinuation": {
+   "cls": "review",
+   "first_seen": "2026-12-06",
+   "status": "open",
+   "title": "Protected Empyror phrase awaiting explicit author confirmation"
+  }
+ }
+}

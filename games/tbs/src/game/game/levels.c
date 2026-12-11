@@ -71,7 +71,7 @@ static const struct ClassAbility sSignatureMoves[4][10] = {
     // Garet: fire and bombs
     {{182, 6, {183}}, {167, 12, {168}}, {160, 16}, {183, 20, {184}},
      {168, 28, {169}}, {184, 44}, {169, 50},
-     {131, 16}, {132, 24}}, // Ember Burst, Sky Breaker
+     {131, 12}, {132, 24}}, // Ember Burst, Sky Breaker
     // Ivan: wind and lightning
     {{185, 4, {186}}, {191, 8}, {188, 10, {189}}, {177, 14}, {186, 22, {187}},
      {189, 30, {190}}, {187, 46}, {190, 52},

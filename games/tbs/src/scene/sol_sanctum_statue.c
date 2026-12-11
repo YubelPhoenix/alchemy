@@ -1579,8 +1579,25 @@ static void SolSanctumStatue_OpenSoutheastSeal(void) {
 /// seal's flag; when no event follows and the centre statue has not
 /// moved, the statue slides back, the leader jumps clear and the flag is
 /// cleared again.
+/* After disarming the central trap, the first two seals must balance
+ * across the diagonal. Old saves with two or more seals remain playable:
+ * any remaining seal is accepted. No additional persistent flag is needed. */
+static s32 SolSanctumStatue_SealAllowed(s32 flag) {
+  s32 nw = GameFlag_Get(FLAG_SOL_SANCTUM_NORTHWEST_SEAL_OPEN) != 0;
+  s32 ne = GameFlag_Get(FLAG_SOL_SANCTUM_NORTHEAST_SEAL_OPEN) != 0;
+  s32 sw = GameFlag_Get(FLAG_SOL_SANCTUM_SOUTHWEST_SEAL_OPEN) != 0;
+  s32 se = GameFlag_Get(FLAG_SOL_SANCTUM_SOUTHEAST_SEAL_OPEN) != 0;
+  if (!GameFlag_Get(FLAG_SOL_SANCTUM_CENTER_STATUE_MOVED) ||
+      nw + ne + sw + se != 1) return 1;
+  return (nw && flag == FLAG_SOL_SANCTUM_SOUTHEAST_SEAL_OPEN) ||
+         (ne && flag == FLAG_SOL_SANCTUM_SOUTHWEST_SEAL_OPEN) ||
+         (sw && flag == FLAG_SOL_SANCTUM_NORTHEAST_SEAL_OPEN) ||
+         (se && flag == FLAG_SOL_SANCTUM_NORTHWEST_SEAL_OPEN);
+}
+
 static void SolSanctumStatue_OpenSeal(void) {
   struct SealOpening *seal;
+  s32 wrongPair;
   s32 exitResult;
   s32 pulse;
 
@@ -1603,11 +1620,17 @@ static void SolSanctumStatue_OpenSeal(void) {
     }
     seal = &sSealOpening;
     COPY_CELLS(seal->opened);
-    GameFlag_Set(seal->flag);
-    exitResult = SolSanctumStatue_SelectStoryExit();
-    // Keep the statue reusable until the central statue has moved.
+    wrongPair = !SolSanctumStatue_SealAllowed(seal->flag);
+    if (!wrongPair) {
+      GameFlag_Set(seal->flag);
+      exitResult = SolSanctumStatue_SelectStoryExit();
+    } else {
+      exitResult = -1;
+    }
+    // Restore the actual native statue and tile state on a rejected pair,
+    // just as for the original trap's reset. Previously lit seals stay lit.
     if (exitResult == -1) {
-      if (!GameFlag_Get(FLAG_SOL_SANCTUM_CENTER_STATUE_MOVED)) {
+      if (wrongPair || !GameFlag_Get(FLAG_SOL_SANCTUM_CENTER_STATUE_MOVED)) {
         FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
         Actor_GetById(ACTOR_PARTY_LEADER)->facing = seal->facing;
         Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(2), PIXELS(2));
@@ -1622,6 +1645,9 @@ static void SolSanctumStatue_OpenSeal(void) {
         Actor_SetPositionAndCommit(seal->actorId, seal->actorX, seal->actorZ);
         Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags |= ACTOR_FACES_MOTION;
         GameFlag_Clear(seal->flag);
+        if (wrongPair) {
+          FieldMessage_Show(MsgWeyardSanctumSealRejected, 1);
+        }
       }
     } else if (exitResult == 0 &&
                GameFlag_Get(FLAG_SOL_SANCTUM_CENTER_STATUE_MOVED)) {

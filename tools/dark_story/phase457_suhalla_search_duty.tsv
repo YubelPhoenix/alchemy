@@ -1,0 +1,5 @@
+# Iodem search for Sheba: preserve choice, gate and soldier search.
+09781	message	Search the desert again,\nor go on to Lalivero?\nWe are losing time.{end_wait}
+09784	message	Yet I have my orders\nfrom Babi. I cannot\nignore them.{end_wait}
+09785	message	The guard gate lies\nahead. We need help.{end_wait}
+09786	message	We can send the guards\nto search for\n{actor_name:7}.{end_wait}

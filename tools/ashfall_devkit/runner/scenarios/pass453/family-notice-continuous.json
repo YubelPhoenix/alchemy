@@ -1,0 +1,878 @@
+{
+  "name": "family-notice-continuous",
+  "requires_symbols": [
+    "SceneId_NorthroadPortVeylan",
+    "SceneId_NorthroadVeylanStorehouse",
+    "MsgVeylanRegisterOffer"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadPortVeylan",
+    "entrance": 1,
+    "xz": [
+      152,
+      424
+    ],
+    "clear": [
+      "0xb16",
+      "0xb17",
+      "0xb18",
+      "0xb2c",
+      "0xb2d"
+    ],
+    "coins": 100,
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "flags": {
+          "0xb16": 0,
+          "0xb17": 0,
+          "0xb18": 0
+        }
+      }
+    },
+    {
+      "shot": "01-port-arrival"
+    },
+    {
+      "remember_coins": true
+    },
+    {
+      "walk_to": [
+        152,
+        284
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        200,
+        284
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "00-dockhand-before-quest"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "dialogue": "closed",
+        "flags": {
+          "0xb16": 0,
+          "0xb17": 0,
+          "0xb18": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        284
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        152,
+        220
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        136,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        136,
+        178
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse"
+      }
+    },
+    {
+      "shot": "02-storehouse-arrival"
+    },
+    {
+      "walk_to": [
+        152,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "walk_to": [
+        152,
+        156
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "03-offer-decline"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "pre": "RIGHT"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "flags": {
+          "0xb16": 0,
+          "0xb17": 0,
+          "0xb18": 0
+        }
+      }
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "04-offer-accept"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "flags": {
+          "0xb16": 1,
+          "0xb17": 0,
+          "0xb18": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "walk_to": [
+        88,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "walk_to": [
+        88,
+        240
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan"
+      }
+    },
+    {
+      "shot": "05-return-to-port"
+    },
+    {
+      "walk_to": [
+        136,
+        280
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        200,
+        284
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "06-dockhand-report"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "flags": {
+          "0xb16": 1,
+          "0xb17": 1,
+          "0xb18": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        136,
+        280
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        136,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        136,
+        178
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse"
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "walk_to": [
+        152,
+        156
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "07-register-reward"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "flags": {
+          "0xb16": 1,
+          "0xb17": 1,
+          "0xb18": 1
+        },
+        "coins_delta": 20
+      }
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "08-repeat"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "flags": {
+          "0xb16": 1,
+          "0xb17": 1,
+          "0xb18": 1
+        },
+        "coins_delta": 20
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb16",
+          "0xb17",
+          "0xb18"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "flags": {
+          "0xb16": 1,
+          "0xb17": 1,
+          "0xb18": 1
+        },
+        "coins_delta": 20
+      }
+    },
+    {
+      "shot": "09-after-reload"
+    },
+    {
+      "press": "A",
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "10-repeat-after-reload"
+    },
+    {
+      "free": true,
+      "max": 20
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadVeylanStorehouse",
+        "flags": {
+          "0xb16": 1,
+          "0xb17": 1,
+          "0xb18": 1
+        },
+        "coins_delta": 20
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "walk_to": [
+        88,
+        200
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadVeylanStorehouse"
+    },
+    {
+      "walk_to": [
+        88,
+        240
+      ],
+      "tol": 5,
+      "budget": 45,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan"
+      }
+    },
+    {
+      "shot": "11-final-exterior"
+    },
+    {
+      "walk_to": [
+        136,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        280,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        280,
+        332
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "family-offer-decline"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8,
+      "pre": "RIGHT"
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb2c": 0,
+          "0xb2d": 0
+        },
+        "coins_delta": 20
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "family-offer-accept"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb2c": 1,
+          "0xb2d": 0
+        },
+        "coins_delta": 20
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "family-waiting"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "walk_to": [
+        280,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        360,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        360,
+        340
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "family-delivery"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "shot": "family-response"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb2c": 1,
+          "0xb2d": 1
+        },
+        "coins_delta": 20
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "family-repeat"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "family-mind"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb16",
+          "0xb17",
+          "0xb18",
+          "0xb2c",
+          "0xb2d"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadPortVeylan",
+        "flags": {
+          "0xb16": 1,
+          "0xb17": 1,
+          "0xb18": 1,
+          "0xb2c": 1,
+          "0xb2d": 1
+        },
+        "coins_delta": 20
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "family-after-reload"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "walk_to": [
+        360,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        280,
+        344
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "walk_to": [
+        280,
+        332
+      ],
+      "tol": 4,
+      "budget": 60,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "worker-thanks"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb2c": 1,
+          "0xb2d": 1
+        },
+        "coins_delta": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "canon": "All female cloaked nonhuman humanoids; no men, species unknown; permanently dark, somber and unsettling. No cheerful ending or early Jezera reveal.",
+  "dialogue_revisions": [
+    {
+      "id": "13069",
+      "previous": "The meeting house is\\nopen. Visitors may listen.{end_wait}",
+      "revised": "The meeting house is open.\\nDo not disturb the women\\nwho are waiting inside.{end_wait}"
+    },
+    {
+      "id": "13070",
+      "previous": "I hope someone remembers\\nthe words tonight.{end_wait}",
+      "revised": "I have forgotten her voice.\\nI fear the others have too.{end_wait}"
+    },
+    {
+      "id": "13075",
+      "previous": "There is always a\\nplace by the hearth.{end_wait}",
+      "revised": "Do not touch the flowers.\\nThey wither in warm hands.{end_wait}"
+    },
+    {
+      "id": "13076",
+      "previous": "I hope they brought\\nseeds. The white flowers\\nhave crowded out mine.{end_wait}",
+      "revised": "She planted those flowers.\\nI cannot bear to move them.{end_wait}"
+    },
+    {
+      "id": "13079",
+      "previous": "Come in. I made the beds\\nmyself. You can rest\\nwithout fear here.{end_wait}",
+      "revised": "Ten coins for a bed.\\nKeep the shutters closed\\nuntil you leave.{end_wait}"
+    },
+    {
+      "id": "13080",
+      "previous": "They look weary. I hope the\\nroad has been kind to them.{end_wait}",
+      "revised": "Their breathing is loud.\\nI will not sleep tonight.{end_wait}"
+    },
+    {
+      "id": "13083",
+      "previous": "I tend the garden before\\nthe lamps are lit. Even\\nhere, things can grow.{end_wait}",
+      "revised": "The flowers open at night.\\nSome never open at all.{end_wait}"
+    },
+    {
+      "id": "13085",
+      "previous": "We sing for those who have\\nnot returned. You need not\\nknow the words to join us.{end_wait}",
+      "revised": "We sing for the missing.\\nStand still if you listen.\\nDo not join in.{end_wait}"
+    }
+  ]
+}

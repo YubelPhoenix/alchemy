@@ -7,34 +7,12 @@ static const struct AlderwatchTile sAlderwatchApproach[] = {
     { 21, 15 },
     { 21, 16 },
 };
+/* Keep the visible southbound departure, but do not hold player control
+ * for the full walk to the gate. Entrance 9 keeps Isaac at (344,280);
+ * (328,424) is intended to be beyond the field viewport. */
 static const struct AlderwatchTile sAlderwatchDeparture[] = {
     { 20, 16 },
-    { 20, 17 },
-    { 20, 18 },
-    { 20, 19 },
-    { 20, 20 },
-    { 20, 21 },
-    { 20, 22 },
-    { 20, 23 },
-    { 20, 24 },
-    { 20, 25 },
     { 20, 26 },
-    { 20, 27 },
-    { 20, 28 },
-    { 20, 29 },
-    { 20, 30 },
-    { 20, 31 },
-    { 19, 31 },
-    { 19, 32 },
-    { 19, 33 },
-    { 19, 34 },
-    { 19, 35 },
-    { 19, 36 },
-    { 19, 37 },
-    { 19, 38 },
-    { 19, 39 },
-    { 19, 40 },
-    { 19, 41 },
 };
 static s32 Alderwatch_Center(s32 tile) { return tile * 16 + 8; }
 static s32 Alderwatch_AtPixel(s32 id, s32 x, s32 z) {
@@ -203,7 +181,8 @@ static void Alderwatch_TestAjaAftermath(void) {
     Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
     Event_SetMessageId(11358);
     Event_ShowMessageAndWait(ACTOR_ALDERWATCH_AJA,0);
-    for(i=0;i<27;++i)
+    Actor_SetSpeed(ACTOR_ALDERWATCH_AJA,PIXELS(2),PIXELS(1)/2);
+    for(i=0;i<(s32)(sizeof(sAlderwatchDeparture)/sizeof(sAlderwatchDeparture[0]));++i)
         if(!Alderwatch_WalkTile(ACTOR_ALDERWATCH_AJA,sAlderwatchDeparture[i])) {
             /* The bounded native walk can fail on a blocked tile. Do not
              * strand a victorious encounter's actor in the active scene. */

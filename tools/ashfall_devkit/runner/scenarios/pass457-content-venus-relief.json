@@ -1,0 +1,70 @@
+{
+  "name": "pass457-content-venus-relief",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VenusLighthouseGroundFloor",
+    "entrance": 3,
+    "xz": [
+      312,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x982"
+    ],
+    "clear": [
+      "0x983"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_VenusLighthouseGroundFloor",
+        "flags": {
+          "0x982": 1,
+          "0x983": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "inscription"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 20,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0x982": 1,
+          "0x983": 0
+        }
+      }
+    }
+  ]
+}

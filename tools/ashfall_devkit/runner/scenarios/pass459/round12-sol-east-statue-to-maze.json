@@ -1,0 +1,157 @@
+{
+  "name": "sol-east-statue-to-maze",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumReliefs",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        1720,
+        280
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        1720,
+        184
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        1800,
+        184
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        1816,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        1816,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.4,
+      "wait": 2
+    },
+    {
+      "shot": "statue-moved"
+    },
+    {
+      "walk_to": [
+        1832,
+        136
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumReliefs",
+        "entrance": 6
+      }
+    },
+    {
+      "shot": "stairs-nook"
+    },
+    {
+      "walk_to": [
+        984,
+        56
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.4,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumMaze"
+      }
+    },
+    {
+      "shot": "maze-entrance"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x81a"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SolSanctumMaze",
+        "flags": {
+          "0x81a": 1
+        }
+      }
+    }
+  ]
+}

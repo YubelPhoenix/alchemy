@@ -1,0 +1,122 @@
+{
+  "prior_records": 1049,
+  "summary": {
+    "total": 1058,
+    "included_report_bytes": 804,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 763,
+      "failed": 268,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1050,
+      "sha256": "f1773bae28ce5e8b27acd6101ede428e694f5398787627fb17e5b7b1310205c7",
+      "scenario": "New Aqueduct gallery state 0 (diagnostic flag fixture)",
+      "historical_status": "failed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/forge-intake/gallery-state-0/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall/tools/ashfall_devkit/runner/original.sav'",
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1051,
+      "sha256": "737859f1c5c13d9ddd12cccd9e803e5e38ba8f16484e7ebfbdd0e180506dcb75",
+      "scenario": "ParishPantry native blend inspection",
+      "historical_status": "passed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/retrospective/ParishPantry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1052,
+      "sha256": "a65c52a2f2339cece039f07cff5dbd5ed3ac43dead7c2d879cdf494486e60cb3",
+      "scenario": "VeilrestFamilyHome native blend inspection",
+      "historical_status": "passed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/retrospective/VeilrestFamilyHome/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1053,
+      "sha256": "64327e0a9f666247af003855c126dfd43ed0d4202ce5946be8615468369a03c3",
+      "scenario": "VeilrestKitchen native blend inspection",
+      "historical_status": "passed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/retrospective/VeilrestKitchen/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1054,
+      "sha256": "d0bfff5ba6137d31f9838d8709d6ae660bdc0865c59d1d935389608e53590a37",
+      "scenario": "New Aqueduct gallery state 0 (diagnostic flag fixture)",
+      "historical_status": "passed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/retrospective/gallery-state-0-retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1055,
+      "sha256": "5a073b03b6bab04ec204086da2cfb594485f8c37b9a98786b637f4c874aea5bf",
+      "scenario": "New Aqueduct gallery state 1 (diagnostic flag fixture)",
+      "historical_status": "passed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/retrospective/gallery-state-1-retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1056,
+      "sha256": "09ad66d2cf51f191e2cbf9a165f567a0d5346edb11ba1dd9587d45fe094aa334",
+      "scenario": "New Aqueduct gallery state 2 (diagnostic flag fixture)",
+      "historical_status": "passed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/retrospective/gallery-state-2-retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1057,
+      "sha256": "9de4b3043c33b8bb6cdb764573d76693044fd2bfca72945865d79bcf2d583acb",
+      "scenario": "New Aqueduct gallery state 3 (diagnostic flag fixture)",
+      "historical_status": "passed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/retrospective/gallery-state-3-retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1058,
+      "sha256": "0b148f9872fcd057886a32f4f0deaf5a4a8c4875f1a2677377e0e8f1283ef5cf",
+      "scenario": "Pass458 integrated ROM post-Hydros diagnostic party readback",
+      "historical_status": "passed",
+      "rom_sha256": "0687e1bf396f2bb120a0f803ff4a05fffd7c66f85230c2afbbe69f9ffff32808",
+      "elf_sha256": "2430b6d89a59ff229a8a7a56262b2fc9971b51dedef4caa793a94fcf58c90ac3",
+      "path": "pass458-evidence/retrospective/party-fixture-scenario/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    }
+  ],
+  "supplementary_failures": [
+    "retrospective/gallery-state-0.log",
+    "retrospective/gallery-state-1.log",
+    "retrospective/gallery-state-2.log",
+    "retrospective/gallery-state-3.log",
+    "retrospective/assetforge-harvest.log"
+  ]
+}

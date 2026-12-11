@@ -539,6 +539,38 @@ static void BabiPalace_TalkToWarriorWithIndigestion(s32 actorId) {
   Event_End();
 }
 
+// Sheba decides what may be told outside the palace. This is not an escape
+// plan, and never requires the optional Sarah fights or a Mind Read.
+static void BabiPalace_ShebaRequest(s32 opening) {
+  Event_Start();
+  Event_SetMessageId(opening);
+  Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN)) {
+    Event_SetMessageId(MsgWeyardShebaRequestRepeat);
+    Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+  } else {
+    Event_SetMessageId(MsgWeyardShebaRequestOffer);
+    Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+    Event_SetMessageId(MsgWeyardShebaRequestChoice);
+    FieldMessage_ShowAtActor(ACTOR_SHEBA, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      Event_SetMessageId(MsgWeyardShebaRequestAccept);
+      Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+      GameFlag_Set(FLAG_WEYARD_SHEBA_REQUEST_TAKEN);
+    } else {
+      Event_SetMessageId(MsgWeyardShebaRequestDecline);
+      Event_ShowMessageAndWait(ACTOR_SHEBA, 0);
+    }
+  }
+  Event_End();
+}
+static void BabiPalace_ShebaEarlyRequest(void) {
+  BabiPalace_ShebaRequest(MsgBabiPalaceBabiIsHoldingMeHostageIn);
+}
+static void BabiPalace_ShebaFinalsRequest(void) {
+  BabiPalace_ShebaRequest(MsgBabiPalaceHmphIWishColossoWouldHurry);
+}
+
 /// Mind Read on Sheba in the palace, while Babi is missing: she cannot escape
 /// to Lalivero alone; the first time, she feels it, ends the Psynergy and
 /// asks about it. "Did you just..."
@@ -2262,6 +2294,10 @@ static void BabiPalace_MeetBabiAfterColosso(void) {
       Event_SetMessageId(MsgWeyardCampaignAjaWitness);
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
+    if (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED)) {
+      Event_SetMessageId(MsgWeyardCampaignAjaDockWitness);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
     Event_SetMessageId(MsgWeyardCampaignAjaIvan);
     Event_ShowMessageAndWait(ACTOR_IVAN, 0);
     Event_SetMessageId(MsgWeyardCampaignAjaBabi);
@@ -2269,6 +2305,49 @@ static void BabiPalace_MeetBabiAfterColosso(void) {
     Event_SetMessageId(MsgWeyardCampaignAjaOrders);
     Event_ShowMessageAndWait(ACTOR_IODEM, 0);
     GameFlag_Set(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS);
+    // Aja's possession of the patrol records is established by Iodem;
+    // the missing cargo account proves losses, not who caused them.
+    if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED) ||
+        (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) &&
+         GameFlag_Get(FLAG_WEYARD_AJA_WAGE_STATEMENT)) ||
+        (GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+         GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED))) {
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED) ?
+          MsgWeyardAjaReserveAccount :
+          (GameFlag_Get(FLAG_WEYARD_AJA_DOCKS_WITNESSED) &&
+           GameFlag_Get(FLAG_WEYARD_AJA_WAGE_STATEMENT)) ?
+          MsgWeyardAjaWageAudience : MsgWeyardAltinReserveAudience);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardAjaReserveProposal);
+      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+      Event_SetMessageId(MsgWeyardAjaReserveChoice);
+      FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        GameFlag_Set(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS);
+        Event_SetMessageId(MsgWeyardAjaReserveAccepted);
+      } else {
+        Event_SetMessageId(MsgWeyardAjaReserveDeclined);
+      }
+      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    } else if (!GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS)) {
+      // Without corroborating records, Isaac may fund a separate reserve
+      // rather than ask the palace to divert its soldiers' provisions.
+      // The order and wallet change are atomic; refusal cannot block travel.
+      Event_SetMessageId(MsgWeyardAjaReserveFundProposal);
+      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+      Event_SetMessageId(MsgWeyardAjaReserveFundChoice);
+      FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+        Event_SetMessageId(MsgWeyardAjaReserveFundDeclined);
+      } else if (gSaveBlock.coins < 100) {
+        Event_SetMessageId(MsgWeyardAjaReserveFundShort);
+      } else {
+        Party_AdjustCoins(-100);
+        GameFlag_Set(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS);
+        Event_SetMessageId(MsgWeyardAjaReserveFundPaid);
+      }
+      Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    }
     gFieldWork->message = nextMessage;
     Actor_FaceDirection(ACTOR_IODEM, FACING_EAST, 0);
   }
@@ -2916,7 +2995,7 @@ struct Trigger gBabiPalace_TriggersBabiMissing[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BY_BABIS_BED, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceIGuessLordBabiDidNot) },
     { TRIGGER_TALK, ACTOR_SORRY_FOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorHasBeenStayingAsLord) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_IN_SHEBAS_ROOM, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorWasReveredAsAChild) },
-    { TRIGGER_TALK, ACTOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceBabiIsHoldingMeHostageIn) },
+    { TRIGGER_TALK, ACTOR_SHEBA, CONDITION_ALWAYS, EVENT(BabiPalace_ShebaEarlyRequest) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SORRY_FOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorWasTakenHostageToForce) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN_IN_SHEBAS_ROOM, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorIsNotPermittedToLeave) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SHEBA, CONDITION_ALWAYS, EVENT(BabiPalace_ReadShebasMind) },
@@ -2982,7 +3061,7 @@ struct Trigger gBabiPalace_TriggersFinals[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FINALS_BY_BABIS_BED, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceWhenBabiReturnedHeHeadedOff) },
     { TRIGGER_TALK, ACTOR_FINALS_SORRY_FOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceWhatsGoingOnActorIsLooking) },
     { TRIGGER_TALK, ACTOR_FINALS_OLD_WOMAN_IN_SHEBAS_ROOM, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceTheSoldiersCameToSeeActor) },
-    { TRIGGER_TALK, ACTOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceHmphIWishColossoWouldHurry) },
+    { TRIGGER_TALK, ACTOR_SHEBA, CONDITION_ALWAYS, EVENT(BabiPalace_ShebaFinalsRequest) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FINALS_SORRY_FOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceASmileOnAPrettyGirl) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_FINALS_OLD_WOMAN_IN_SHEBAS_ROOM, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceActorIsAGoodGirlBut) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SHEBA, CONDITION_ALWAYS, MSGNO(MsgBabiPalaceIDontHaveTheLeastInterest) },

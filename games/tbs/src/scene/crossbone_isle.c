@@ -223,6 +223,16 @@ enum {
 /// Pirate Ship after Deadbeard (CrossboneIsle_FightDeadbeard).
 enum { ENTRANCE_AFTER_BATTLE = 5 };
 
+// The nine fixed guard formations (291–294, 296–298, 300–301) have these
+// exact defeated-enemy counts. A return entrance alone is not a victory.
+static s32 CrossboneIsle_GuardVictory(s32 floor) {
+  static const u8 defeats[] = {3, 3, 3, 2, 4, 2, 2, 3, 2};
+  return floor >= 0 && floor < 9 &&
+      gSaveBlock.entrance == ENTRANCE_AFTER_BATTLE &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      gSaveBlock.sequenceResult == defeats[floor];
+}
+
 static void CrossboneIsle_RestoreSunkPillar(void);
 static void CrossboneIsle_OpenEastDoorAfterBattle(void);
 static void CrossboneIsle_RestoreIvy(void);
@@ -311,6 +321,7 @@ static void CrossboneIsle_SpawnPillarMovedBurst(s32 actorId) {
 static void CrossboneIsle_FightDeadbeard(void) {
 
   Event_Start();
+  gSaveBlock.sequenceResult = 0;
   Event_SetAfterBattleDestination(gSaveBlock.sceneId, ENTRANCE_AFTER_BATTLE);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Field_RequestBattleFromEncounterTable(
@@ -377,12 +388,13 @@ s32 Scene_Initialize(void) {
       TreasureSpot_SetPosition(101, PIXELS(216), PIXELS(648));
     }
     if (gSaveBlock.sceneId == sceneId) {
-      if (gSaveBlock.entrance != ENTRANCE_AFTER_BATTLE) {
-        if (GameFlag_Get(FLAG_CROSSBONE_ISLE_DEADBEARD_DEFEATED) == 0) {
+      if (!GameFlag_Get(FLAG_CROSSBONE_ISLE_DEADBEARD_DEFEATED)) {
+        if (gSaveBlock.entrance != ENTRANCE_AFTER_BATTLE ||
+            GameFlag_Get(FLAG_KEEP_PARTY_POSITION) ||
+            gSaveBlock.sequenceResult != 1)
           return 0;
-        }
+        GameFlag_Set(FLAG_CROSSBONE_ISLE_DEADBEARD_DEFEATED);
       }
-      GameFlag_Set(FLAG_CROSSBONE_ISLE_DEADBEARD_DEFEATED);
       MapGrid_CopyCellAttributes(0, 1, 1, 1, 13, 30);
       TreasureSpot_SetPosition(100, PIXELS(216), PIXELS(488));
       return 0;
@@ -451,7 +463,8 @@ s32 Scene_Initialize(void) {
   if (current >= first) {
     if (current <= (s32)&SceneId_CrossboneIsleNinthFloor) {
       CrossboneIsle_RestoreSunkPillar();
-      if (gSaveBlock.entrance == ENTRANCE_AFTER_BATTLE) {
+      if (!GameFlag_Get(FLAG_CROSSBONE_ISLE_FIRST_EAST_DOOR_MONSTERS_DEFEATED +
+                        current - first) && CrossboneIsle_GuardVictory(current - first)) {
         CrossboneIsle_OpenEastDoorAfterBattle();
       }
     }
@@ -561,6 +574,7 @@ static void CrossboneIsle_OpenEastDoor(void) {
                    (FLAG_CROSSBONE_ISLE_FIRST_EAST_DOOR_MONSTERS_DEFEATED -
                     (s32)&SceneId_CrossboneIsleFirstFloor)) == 0) {
     Event_Start();
+    gSaveBlock.sequenceResult = 0;
     Event_SetAfterBattleDestination(gSaveBlock.sceneId, ENTRANCE_AFTER_BATTLE);
     Battle_SetType(BATTLE_TYPE_SCRIPTED);
     // The first four rooms use ENCOUNTER_ZONE_CROSSBONE_ISLE_FIRST_GUARDS; the

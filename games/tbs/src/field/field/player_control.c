@@ -3,6 +3,12 @@
 // Part of field.c.
 
 #include "../field_internal.h"
+#include "ashfall_naval_pilot.h"
+#if ASHFALL_NAVAL_PILOT
+#include "sprite_ids.h"
+#include "event_layer.h"
+#include "scene_exits.h"
+#endif
 
 // What differs by edition. On the world map, L and R raise their
 // fixed events while held in the Japanese release, and once for each press
@@ -523,6 +529,17 @@ s32 Actor_UpdatePlayerControl(struct Actor *interpreter) {
   return 1;
 }
 
+#if ASHFALL_NAVAL_PILOT
+#if ASHFALL_NAVAL_EASTERN
+/* Eastern controller uses spare ROM space in bank 02. */
+s32 NavalPilot_Control(struct Actor *actor);
+#else
+#define NAVAL_PILOT_LINKAGE static
+#include "naval_pilot.inc"
+#undef NAVAL_PILOT_LINKAGE
+#endif
+#endif
+
 /// SC_WORLD: moves the player on the world map by the direction pad, as
 /// SC_PLAYER does on the field, and turns the world map camera with the pad.
 /// Shallow water (WORLD_MAP_COLLISION_SHALLOW_WATER) leaves a ripple and a
@@ -561,6 +578,12 @@ s32 Actor_MoveOnWorldMap(struct Actor *interpreter) {
   struct Actor *ripple;
   struct Sprite *rippleSprite;
 
+#if ASHFALL_NAVAL_PILOT
+  if (NavalPilot_Control(actor)) {
+    actor->scriptCursor++;
+    return 1;
+  }
+#endif
   movementAnimation = 2;
   collision = 0;
 #if !TBS_PATCH_1

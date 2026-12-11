@@ -1,0 +1,54 @@
+{
+  "name": "maze-ritual",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralMaze",
+    "entrance": 2,
+    "xz": [
+      424,
+      280
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "maze-door"
+    },
+    {
+      "press": "UP",
+      "hold": 0.6,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual"
+      }
+    },
+    {
+      "shot": "arrival"
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze"
+      }
+    },
+    {
+      "shot": "return"
+    }
+  ]
+}

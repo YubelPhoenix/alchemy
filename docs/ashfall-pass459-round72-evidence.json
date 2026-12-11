@@ -1,0 +1,33 @@
+{
+  "round": 72,
+  "base": "12c24781a8",
+  "reports": {
+    "throne-forecourt/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "77e6b399e6ae365519ddf07c6b756c7ad31449c3ee6121f2e0acc2c33d92b580",
+      "elf_sha256": "3a9c32cbe773e9343caa4252c24fd8ab8ec9ed03e1f79546b830fd0abec3a8cf",
+      "report_sha256": "b18fdc91cf37591047dac10e11d88ad7cd5e29c7f418a3b3a8ed8dfeca8079d6",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "throne-gallery-current/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "77e6b399e6ae365519ddf07c6b756c7ad31449c3ee6121f2e0acc2c33d92b580",
+      "elf_sha256": "3a9c32cbe773e9343caa4252c24fd8ab8ec9ed03e1f79546b830fd0abec3a8cf",
+      "report_sha256": "8ba3868bfedd549511073cf865d596b1a63afbc6c694438328d465ea45459725",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "throne-rebuke/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "77e6b399e6ae365519ddf07c6b756c7ad31449c3ee6121f2e0acc2c33d92b580",
+      "elf_sha256": "3a9c32cbe773e9343caa4252c24fd8ab8ec9ed03e1f79546b830fd0abec3a8cf",
+      "report_sha256": "efcb6a1900fdc50fdc663ef7deafafcf728b88b959b038ab2f0a851386b84036",
+      "classification": "diagnostic; not natural acceptance"
+    }
+  },
+  "host_tests": 9,
+  "launch_failures": "Initial attempts used runner default ELF /home/claude/native245/... absent; all rerun with explicit ROM/ELF. Logs retained.",
+  "visual_remaining": "Heart is partially covered by the message box in dialogue.png; author visual approval open."
+}

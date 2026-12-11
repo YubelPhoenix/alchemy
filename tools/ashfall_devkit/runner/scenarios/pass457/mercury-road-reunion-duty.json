@@ -1,0 +1,49 @@
+{
+  "name": "mercury-road-reunion-duty",
+  "note": "Diagnostic entry into the active world-map road reunion, not a played Menardi victory. Capture every dialogue page and assert all three completion flags.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 86,
+    "xz": [
+      5928,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x160"
+    ],
+    "clear": [
+      "0x880",
+      "0x881",
+      "0xa05"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 3
+    },
+    {
+      "shot": "reunion-initial"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x880": 1,
+          "0x881": 1,
+          "0xa05": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "shot": "reunion-complete"
+    }
+  ]
+}

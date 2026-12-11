@@ -1,0 +1,3 @@
+# Existing Altmiller Kraden/Babi recognition dialogue
+08615	message	Kraden told you that? Do\nyou know him personally?{end_now}
+08658	message	He knew Kraden's name.\nWhy did it startle him?{end_wait}

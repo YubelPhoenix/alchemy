@@ -1,0 +1,55 @@
+{
+  "name": "mogall-escort-legacy",
+  "note": "Independent diagnostic fixture, ordinary controller input after boot.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MogallForestKillerApe",
+    "entrance": 13,
+    "xz": [
+      136,
+      472
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x89e",
+      "0xa97",
+      "0xb00"
+    ],
+    "clear": [
+      "0xa96",
+      "0xafe",
+      "0xb22",
+      "0xb23"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xb00": 1,
+          "0xb22": 0,
+          "0xb23": 0
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.5,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0xb22": 0,
+          "0xb23": 0
+        }
+      }
+    },
+    {
+      "shot": "legacy-departure"
+    }
+  ]
+}

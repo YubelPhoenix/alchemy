@@ -35,3 +35,8 @@ Field_Map180:
 Tileset_PaletteUmbral:
 	.incbin "games/tbs/src/graphics/tileset/palettes/pal_umbral.gbapal.lz"
 	.balign 4, 0
+
+	.global Tileset_UmbralThroneTilesA
+Tileset_UmbralThroneTilesA:
+	.incbin "games/tbs/src/map/map_180/throne_tiles_a.4bpp.mtf"
+	.balign 4, 0

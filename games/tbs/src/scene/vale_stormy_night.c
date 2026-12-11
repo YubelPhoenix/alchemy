@@ -170,9 +170,6 @@ enum StormNightActorId {
   /// ★ Named from what the player sees: a flickering black shadow under the
   /// Boulder, ValeStormyNight_BoulderSweepsThemAway.gif (its render)
   ACTOR_BOULDER_SHADOW,
-  /// A silent, hooded-looking figure that briefly appears behind Isaac before
-  /// vanishing as Dora and Kyle leave him alone.
-  ACTOR_HOODED_FIGURE,
   // The elders holding back the Boulder with their Psynergy ("Go aid the
   // elders!", vale_plaza.c), from gValeStormyNight_BoulderWatchers, which
   // ValeStormyNight_WatchBoulderFall places after the scene's own actors and
@@ -860,16 +857,8 @@ static void ValeStormyNight_DoraSendsIsaacToThePlaza(void) {
   Actor_SetPosition(ACTOR_DORA, 0, 0);
   Actor_SetPosition(ACTOR_KYLE, 0, 0);
 
-  // Isaac is at (302, 905) here. He turns south toward the plaza, and the
-  // figure stands on the open path 60 pixels north of him, so it is behind
-  // him as he faces away. (South of him is a cliff face; a figure there never
-  // showed.)
+  // Isaac turns toward the plaza. The retired figure no longer appears.
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
-  Actor_SetPosition(ACTOR_HOODED_FIGURE, PIXELS(302), PIXELS(845));
-  Actor_FaceDirection(ACTOR_HOODED_FIGURE, FACING_SOUTH, 0);
-  Import_ActorSetAnimation(ACTOR_HOODED_FIGURE, ANIM_STAND);
-  Event_WaitFrames(110);
-  Actor_SetPosition(ACTOR_HOODED_FIGURE, 0, 0);
 
   Import_ActorSetAnimation(ACTOR_KYLE, ANIM_STAND);
   Import_ActorSetAnimation(ACTOR_GARETS_CHEST, ANIM_WALK);
@@ -3429,8 +3418,6 @@ struct ActorTemplate gValeStormyNight_ActorTemplates[] = {
         0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { 0x120, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_SOUTH, TALK_FACING_PARTY, 0 },
-    { SPRITE_GAROH_HOODED_FIGURE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
-        0, 0, 0, FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 

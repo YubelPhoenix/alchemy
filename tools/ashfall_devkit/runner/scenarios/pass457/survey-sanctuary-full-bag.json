@@ -1,0 +1,84 @@
+{
+  "name": "Pass457 Survey guardian chest full bag retry safety",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernSanctuary",
+    "entrance": 3,
+    "xz": [
+      248,
+      128
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa52"
+    ],
+    "clear": [
+      "0xa51",
+      "0xa53"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernSanctuary",
+        "flags": {
+          "0xa51": 0,
+          "0xa52": 1,
+          "0xa53": 0
+        },
+        "item_count": {
+          "0xbd": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.3,
+      "wait": 0.6
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.5,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "chest-full-dialogue"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 18,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa52": 1,
+          "0xa53": 0
+        },
+        "item_count": {
+          "0xbd": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "chest-unclaimed"
+    }
+  ],
+  "note": "Seeded post-guardian victory; native chest examine with all eight inventories full, verify no flag or item consumed. Not battle or natural arrival evidence."
+}

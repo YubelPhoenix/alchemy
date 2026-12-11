@@ -1,6 +1,6 @@
 {
   "name": "alderwatch_well_keeper_interaction-voice",
-  "note": "Diagnostic approach; native talk request must identify actor 9, not merely an open textbox. Actor 9 at (376,360) from sAlderwatchActors and sAlderwatchTriggers. The native message window must select the expected first voice blip ID.",
+  "note": "Diagnostic approach; native talk request must identify actor 9, not merely an open textbox. Actor 9 at (376,360) from sAlderwatchActors and sAlderwatchTriggers. The native message window must select the expected first voice blip ID. Pass435: elderly male sprite 0x54; expect native old-man family 280.",
   "start": {
     "mode": "diagnostic",
     "scene": "SceneId_Alderwatch",
@@ -55,7 +55,7 @@
         "scene": "SceneId_Alderwatch",
         "dialogue": "open",
         "talk_actor": 9,
-        "voice_sound": 268
+        "voice_sound": 280
       },
       "label": "well keeper actor ID"
     },

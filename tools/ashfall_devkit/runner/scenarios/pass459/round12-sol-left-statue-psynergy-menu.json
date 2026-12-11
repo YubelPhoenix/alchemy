@@ -1,0 +1,91 @@
+{
+  "name": "sol-left-statue-psynergy-menu",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumReliefs",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        1608,
+        568
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        1608,
+        552
+      ],
+      "tol": 5,
+      "budget": 35,
+      "max_random_battles": 4
+    },
+    {
+      "press": "UP",
+      "hold": 0.05,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "whose-psynergy"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "psynergy-list"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "name": "survey-alcove-full-party",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernAncient",
+    "entrance": 3,
+    "xz": [
+      96,
+      312
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa6b",
+      "0xaba"
+    ],
+    "clear": [
+      "0xab9",
+      "0xabb",
+      "0xac5",
+      "0xa52"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xaba": 1,
+          "0xabb": 0,
+          "0xac5": 0
+        },
+        "item_count": {
+          "0x104": 0,
+          "0xba": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.06,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "shot": "full-boots-dialogue"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaba": 1,
+          "0xac5": 0,
+          "0xabb": 0
+        },
+        "item_count": {
+          "0x104": 0,
+          "0xba": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "full-boots-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xac5": 0,
+          "0xabb": 0
+        },
+        "item_count": {
+          "0x104": 0,
+          "0xba": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "full-crystal-still-recoverable"
+    }
+  ],
+  "note": "Diagnostic post-victory fixture, all eight inventories filled; no reward should be consumed."
+}

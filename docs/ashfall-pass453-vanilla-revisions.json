@@ -1,0 +1,95 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "f884b3c1df",
+  "replacements": [
+    {
+      "id": "07715",
+      "context": "MsgTolbiShipWatchSeasHelpKaja",
+      "original": "I'll watch the seas. You\\nguys help Kaja and his\\ncrew with any monsters.{end_wait}",
+      "revised": "I'll keep watch here.\nHelp Kaja and the crew\nif the monsters return.{end_wait}",
+      "reason": "Preserve lookout duty and delegation to Isaac after the first attack."
+    },
+    {
+      "id": "07716",
+      "context": "MsgTolbiShipHiddenAnchorDiscovered",
+      "original": "Yow! Those guys keep\\nstaring at me...{page_break}I wonder if they figured\\nout I was the one\\nwho hid the anchor.{end_wait}",
+      "revised": "They keep looking at me.\nDo they know I hid\nthe anchor?{page_break}I never thought the sea\nwould turn against us.{end_wait}",
+      "reason": "Preserve the hidden-anchor admission and unease after an attack."
+    },
+    {
+      "id": "07717",
+      "context": "MsgTolbiShipLookoutCannotRow",
+      "original": "So, some oarsmen were\\ninjured, huh?{page_break}No, no, I'm the lookout.\\nYou need to ask someone\\nelse.{end_wait}",
+      "revised": "Some of the rowers\nare injured?{page_break}I can't leave my post.\nFind someone else\nto take an oar.{end_wait}",
+      "reason": "Preserve injured rowers and the lookout's refusal based on duty."
+    },
+    {
+      "id": "07718",
+      "context": "MsgTolbiShipSeaTooVast",
+      "original": "The lookout? But the\\nsea is so vast, how can\\nyou spot anything?{end_wait}",
+      "revised": "I'm meant to watch\nthis entire sea.{page_break}How could I see every\ndanger in that water?{end_wait}",
+      "reason": "Preserve the lookout's doubt about the scope of his watch."
+    },
+    {
+      "id": "08035",
+      "context": "MsgTolbiShipMonstersAnywhereAroundHere",
+      "original": "Be careful{em_dash}there\\ncould be monsters\\nanywhere around here.{end_wait}",
+      "revised": "Stay alert. Monsters\ncould be hiding anywhere\naround here.{end_wait}",
+      "reason": "Retain the warning during island landfall."
+    },
+    {
+      "id": "08036",
+      "context": "MsgTolbiShipIslandTreasures",
+      "original": "You'd be surprised, the\\nkinds of treasure you can\\nfind on islands like these.{end_wait}",
+      "revised": "Islands like this can\nhide all sorts of\ntreasures.{page_break}I wonder how many ships\nnever came back for them.{end_wait}",
+      "reason": "Preserve island treasure hint with uncertainty appropriate to dangerous voyages."
+    }
+  ],
+  "additions": [
+    {
+      "id": "12673",
+      "context": "MsgVeylanFamilyNoticeOffer",
+      "text": "The families haven't\nheard what you found.\nWill you tell them?{end_now}"
+    },
+    {
+      "id": "12674",
+      "context": "MsgVeylanFamilyNoticeAccepted",
+      "text": "Tell the woman by the\npier. Don't promise the\nboats will return.{end_wait}"
+    },
+    {
+      "id": "12675",
+      "context": "MsgVeylanFamilyNoticeDeclined",
+      "text": "I understand. It's a\nhard thing to tell\nsomeone.{end_wait}"
+    },
+    {
+      "id": "12676",
+      "context": "MsgVeylanFamilyNoticeWaiting",
+      "text": "The woman by the pier\nis still waiting for\nnews of the grain boat.{end_wait}"
+    },
+    {
+      "id": "12677",
+      "context": "MsgVeylanFamilyNoticeDelivered",
+      "text": "Three nights...{page_break}At least we know when\nthey left. I'll tell\nthe other families.{end_wait}"
+    },
+    {
+      "id": "12678",
+      "context": "MsgVeylanFamilyNoticeRepeat",
+      "text": "We still wait for the\nboat. Knowing the date\nis better than rumors.{end_wait}"
+    },
+    {
+      "id": "12679",
+      "context": "MsgVeylanFamilyNoticeThanks",
+      "text": "Thank you for telling\nher what we know,\nnot what we hope.{end_wait}"
+    },
+    {
+      "id": "12680",
+      "context": "MsgVeylanFamilyNoticeThought",
+      "text": "Three nights. I keep\ncounting the hours.{end_wait}"
+    },
+    {
+      "id": "12681",
+      "context": "MsgAjaDockMerchantWitnessRecall",
+      "text": "You saw her take what\nI had left. If anyone\nasks, tell them that.{end_wait}"
+    }
+  ]
+}

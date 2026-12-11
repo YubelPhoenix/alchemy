@@ -1,0 +1,49 @@
+{
+  "prior_records": 1109,
+  "summary": {
+    "total": 1112,
+    "included_report_bytes": 858,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 809,
+      "failed": 276,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011–1020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1110,
+      "sha256": "2257fe3fddd4a12dd11cbbe2e0912299fa2ad7db353cd7dd4787f98b50d82892",
+      "scenario": "Pass458 Ossuary east court and nameless crypt",
+      "historical_status": "failed",
+      "rom_sha256": "bead0956f3f8749c5a2bd017b0390b11f29de16507276538b3a85114c1780832",
+      "elf_sha256": "809e03e426c4d4981a1d63eb7e8a8e57448404edc6b285311fb48871f458cf1e",
+      "path": "pass458-evidence/ossuary-east-crypt/native/report.json",
+      "error": "dialogue still open after max presses",
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1111,
+      "sha256": "c6c678b68da94b3b3084f312a13d559b4895edcf64b6e45360cf5bb0a5ea0bee",
+      "scenario": "Pass458 Ossuary east court and nameless crypt",
+      "historical_status": "passed",
+      "rom_sha256": "bead0956f3f8749c5a2bd017b0390b11f29de16507276538b3a85114c1780832",
+      "elf_sha256": "809e03e426c4d4981a1d63eb7e8a8e57448404edc6b285311fb48871f458cf1e",
+      "path": "pass458-evidence/ossuary-east-crypt/native-retry/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1112,
+      "sha256": "f13bb7442d46aa3eb0f489990bf534bf86b82784f24d53bb5e07250f8dbe615a",
+      "scenario": "ossuary-continuous-gallery-register-four-party",
+      "historical_status": "passed",
+      "rom_sha256": "bead0956f3f8749c5a2bd017b0390b11f29de16507276538b3a85114c1780832",
+      "elf_sha256": "809e03e426c4d4981a1d63eb7e8a8e57448404edc6b285311fb48871f458cf1e",
+      "path": "pass458-evidence/ossuary-east-crypt/continuous/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    }
+  ]
+}

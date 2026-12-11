@@ -31,4 +31,13 @@
 	.set import.ItemDisplay_ShowItem, 1
 	.set import.Scene_PlayQueuedMusic, 1
 	.set import.Sound_PlaySong, 1
+	.set import.GameFlag_Clear, 1
+	.set import.FieldMessage_Show, 1
+	.set import.Event_SetMessageId, 1
+	.set import.Event_AskYesNoWithActorAnimation, 1
+	.set import.Event_SetDestination, 1
+	.set import.MapGrid_CopyMetatileCellsRect, 1
+	.set import.Field_RequestBattleFromEncounterTable, 1
+	.set import.Event_SetAfterBattleDestination, 1
+	.set import.Event_SetDefeatDestination, 1
 	.include "games/tbs/src/system/overlay.inc"

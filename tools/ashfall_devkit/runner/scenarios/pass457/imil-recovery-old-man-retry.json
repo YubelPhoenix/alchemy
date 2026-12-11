@@ -1,0 +1,51 @@
+{
+  "name": "imil-recovery-old-man-retry",
+  "note": "Diagnostic post-Mercury readback, not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_IceRooms",
+    "entrance": 1,
+    "xz": [
+      166,
+      140
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x881",
+      "0x82b",
+      "0x82c"
+    ],
+    "clear": [],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_IceRooms",
+        "flags": {
+          "0x881": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.2
+    },
+    {
+      "press": "L",
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "recovery"
+    }
+  ]
+}

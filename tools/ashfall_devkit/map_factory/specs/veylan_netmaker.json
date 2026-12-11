@@ -1,0 +1,77 @@
+{
+  "id": "veylan_netmaker",
+  "label": "VeylanNetmaker",
+  "library": "harbor_interior",
+  "size": [
+    14,
+    13
+  ],
+  "seed": 457,
+  "note": "Port Veylan netmaker residence, distinct native furnished room.",
+  "sections": [
+    {
+      "name": "base",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        }
+      ]
+    },
+    {
+      "name": "room",
+      "rect": [
+        1,
+        1,
+        12,
+        11
+      ],
+      "ops": [
+        {
+          "op": "place",
+          "prefab": "room_00",
+          "at": [
+            1,
+            1
+          ],
+          "door": 1
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 8,
+      "y": 10
+    }
+  ],
+  "npcs": [
+    {
+      "x": 7,
+      "y": 5
+    }
+  ],
+  "intended_unreachable": [
+    [
+      6,
+      3
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      5,
+      10
+    ]
+  ]
+}

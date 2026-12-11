@@ -1,0 +1,80 @@
+{
+  "name": "pass459-kegare-warning-decline",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 0,
+    "xz": [
+      484,
+      278
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x950",
+      "0x873",
+      "0xa1e",
+      "0xa24",
+      "0xa61",
+      "0xa30",
+      "0x3"
+    ],
+    "clear": [
+      "0xa1c",
+      "0xa2f",
+      "0xb88",
+      "0x8e9",
+      "0xcec",
+      "0xced"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa1c": 0,
+          "0xcec": 0,
+          "0xced": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.1
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 13
+      }
+    },
+    {
+      "free": true,
+      "max": 55,
+      "wait": 0.8,
+      "shots": true,
+      "reject_menu": true,
+      "pre": "RIGHT"
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xa1c": 1,
+          "0xcec": 0,
+          "0xced": 0
+        }
+      }
+    },
+    {
+      "shot": "after-choice"
+    }
+  ]
+}

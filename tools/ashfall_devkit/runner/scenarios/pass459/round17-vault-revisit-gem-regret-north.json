@@ -1,0 +1,60 @@
+{
+  "name": "vault-revisit-gem-regret-north",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_LogRoomsB",
+    "entrance": 5,
+    "xz": [
+      160,
+      112
+    ],
+    "flags": [
+      "0x855",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x300"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_LogRoomsB"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.13,
+      "wait": 0.5
+    },
+    {
+      "press": "L",
+      "hold": 0.18,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "line-first"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 1.4,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_LogRoomsB"
+      }
+    }
+  ]
+}

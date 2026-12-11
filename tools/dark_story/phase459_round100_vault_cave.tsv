@@ -1,0 +1,4 @@
+# Optional Vault Cave mechanism feedback; no changes to puzzle flags or rewards.
+13151	MsgVaultCavePillarExtinguished	The pillar's flame is out.\nThe mechanism will not\nmove.{end_wait}
+13152	MsgVaultCavePillarWaterClue	The flame must reach the\nmarked stone before the\nfalling water douses it.{end_wait}
+13153	MsgVaultCaveSwitchAlreadySet	The switch is already set.\nThe mechanism has moved.{end_wait}

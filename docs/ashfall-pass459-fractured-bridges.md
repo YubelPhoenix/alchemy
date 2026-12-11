@@ -1,0 +1,9 @@
+# Pass 459 — Fractured Hall materialization
+
+The existing Vale and Kalay discoveries now independently create walkable, two-tile-wide bridges across the void. Discovery order is unrestricted; each bridge adds a shortcut while keeping the original gate/circuit. No new map, flag, reward or message ID. Map Factory/statepack generates native strips using existing art; Eventforge-generated camera beats frame each formation. Reentry reapplies the persistent flag states. Wood and stone remain visually distinct; rectangular edges and wider Rift convergence still need art review.
+
+Native mGBA 0.10.5: west-first (47 steps), east-first (38), original circuit (41) passed from diagnostic starts with normal controller inputs; native save/Continue and reciprocal exits exercised. Evidence 1119–1121. This is not a natural whole-campaign acceptance test. Host suite 41 passed, story contracts 8305, 280 protected messages unchanged. Initial host assertion failure, interrupted build and incorrect lowercase edition bank report retained. Correct EN bank07/08 free 304/616 bytes; expansion remains open.
+
+Claude intake: original bundle b81cc537d9ec9cc4f7ee62ea8b75ccf70ef0421b, prerequisite c0e4f89cff, verified SHA256 4f8a3e5e1d48fbc93be6eca5b940c69947876e2555fcadf68de76928a56030e1. Seven tool-only commits cherry-picked as 767d299b00..8af5a7882c inclusive. 20 focused forge tests pass; broader run interrupted, no full native acceptance. Ladders disabled. Aqueduct and maritime scope untouched.
+
+Same development round includes Harmel chapel batch f15a568533, two registered vanilla replacements 08374/08405, additional 12965 and native accept/decline/retry (battle entry, not outcomes). Fractured wording preserved. Ash Jenna, other character arcs, battle-bank expansion, and natural campaign coverage remain outstanding; allocation not yet complete. Main untouched.

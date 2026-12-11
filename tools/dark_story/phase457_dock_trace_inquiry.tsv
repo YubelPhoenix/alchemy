@@ -1,0 +1,3 @@
+# Preserve the original tourist response and add an earned inquiry choice.
+07958	message	The sea was calm, but\nthat monster left them\nshaken all the same.{end_wait}
+12929	MsgWeyardDockTraceInquiry	We chased a false lead.\nAsk who started this\nrumor before we go?{end_now}

@@ -29,13 +29,13 @@ int main(void){
   code=section('bilibin.c','static void Bilibin_GomaBridgeThanks(void)','struct Trigger gBilibinTriggers[]')
   msgs=sorted(set(re.findall(r'Msg\w+',code)))
   run_c('''#include <assert.h>
-enum{FLAG_WEYARD_GOMA_BRIDGE_REWARDED,FLAG_KOLIMA_CURSE_LIFTED,FLAG_WEYARD_ASH_TESTIMONY_REPORTED,ITEM_NUT,ACTOR_YOUNG_MAN_WELCOME};
-static int f[3],full,adds,starts,ends,msg;
+enum{FLAG_WEYARD_GOMA_BRIDGE_REWARDED,FLAG_KOLIMA_CURSE_LIFTED,FLAG_WEYARD_ASH_TESTIMONY_REPORTED,FLAG_WEYARD_GOMA_CARGO_SEEN,FLAG_WEYARD_GOMA_CARGO_REPORTED,ITEM_NUT,ACTOR_YOUNG_MAN_WELCOME,ACTOR_PARTY_LEADER};
+static int f[5],full,adds,starts,ends,msg,cargo;
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;}
 static int PartyInventory_Add(int i){assert(i==ITEM_NUT);if(full)return -1;adds++;return 0;}
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
-static void Event_SetMessageId(int m){msg=m;}static void Event_ShowMessageAndWait(int a,int v){assert(a==ACTOR_YOUNG_MAN_WELCOME&&!v);}
+static void Event_SetMessageId(int m){msg=m;}static void Event_ShowMessageAndWait(int a,int v){assert((a==ACTOR_YOUNG_MAN_WELCOME||a==ACTOR_PARTY_LEADER)&&!v);if(a==ACTOR_PARTY_LEADER)cargo++;}
 '''+ 'enum{'+','.join(msgs)+'};\n'+code+'''
 int main(void){full=1;Bilibin_GomaBridgeThanks();assert(!f[0]&&!adds&&msg==MsgWeyardGomaBilibinFull);
  full=0;Bilibin_GomaBridgeThanks();assert(f[0]&&adds==1&&msg==MsgWeyardGomaBilibinReward);
@@ -43,7 +43,7 @@ int main(void){full=1;Bilibin_GomaBridgeThanks();assert(!f[0]&&!adds&&msg==MsgWe
  f[1]=1;Bilibin_GomaBridgeThanks();assert(adds==1&&msg==MsgBilibinWelcomeToBilibinWellForgetThat&&starts==ends);
  f[0]=0;f[2]=1;full=1;Bilibin_GomaBridgeThanks();assert(!f[0]&&adds==1&&msg==MsgWeyardBilibinRoadWarningTalk);
  full=0;Bilibin_GomaBridgeThanks();assert(f[0]&&adds==2&&msg==MsgWeyardBilibinRoadWarningTalk);
- Bilibin_GomaBridgeThanks();assert(adds==2&&msg==MsgWeyardBilibinRoadWarningTalk&&starts==ends);return 0;}
+ Bilibin_GomaBridgeThanks();assert(adds==2&&msg==MsgWeyardBilibinRoadWarningTalk&&starts==ends);f[3]=1;Bilibin_GomaBridgeThanks();assert(f[4]&&cargo==1&&adds==2);Bilibin_GomaBridgeThanks();assert(cargo==1&&adds==2);return 0;}
 ''')
  def test_bridge_reward_trigger_priority(self):
   source=(SC/'bilibin.c').read_text(); triggers=source[source.index('struct Trigger gBilibinTriggers[]'):]

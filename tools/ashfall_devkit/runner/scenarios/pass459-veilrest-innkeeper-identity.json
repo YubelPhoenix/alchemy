@@ -1,0 +1,52 @@
+{
+  "name": "veilrest-innkeeper replacement NPC diagnostic",
+  "note": "Seeded actor location and native interaction; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VeilrestLodging",
+    "entrance": 1,
+    "xz": [
+      152,
+      224
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_VeilrestLodging",
+        "actor_xz": {
+          "8": [
+            152,
+            200
+          ]
+        }
+      }
+    },
+    {
+      "shot": "replacement-actor"
+    },
+    {
+      "press": "UP",
+      "hold": 0.16,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "replacement-dialogue"
+    }
+  ]
+}

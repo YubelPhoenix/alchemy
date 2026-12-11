@@ -1,0 +1,6 @@
+# New contiguous Observatory messages.
+13019	MsgObservatoryDesertEntry	A stair lies beneath\nthe broken stone.\nEnter the ruins?{end_now}
+13020	MsgObservatoryLensHint	Seat west lens in its ring.\nStrike east from the south.\nReveal the southern ring.{end_wait}
+13021	MsgObservatoryLensSet	The lens responds.\nLight stirs in the stone.{end_wait}
+13022	MsgObservatoryLensesOpen	All three lenses align.\nThe northern stair\nis now open.{end_wait}
+13023	MsgObservatoryRecord	The record describes\nseveral instruments.\nOne was a great lens.{page_break}They watched the light\nof the distant towers.\nThe last mark is fresh.{end_wait}

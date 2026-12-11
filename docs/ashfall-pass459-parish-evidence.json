@@ -1,0 +1,115 @@
+{
+  "prior_records": 1148,
+  "summary": {
+    "total": 1157,
+    "included_report_bytes": 903,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 843,
+      "failed": 287,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122\u20131129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130\u20131134: five native diagnostic reports; initial host compile failures retained separately. Pass459 character return 1135\u20131143: three fixture-start failure reports and six exact-build native diagnostic passes; three earlier ELF-path failures, two inherited host failures, and the initial duplicate catalogue registration retained as supplementary logs. Pass459 throne 1144\u20131148: one failed exact-coordinate intermediate test, two intermediate passes, two final corrected native passes. Earlier archives remain prerequisites. Initial bank check missing executable and interrupted corrected build retained as logs. Pass459 Parish 1149\u20131157: four initial native facing/input failures retained, one connected world-map-to-hearing and four corrected NPC passes. Rejected preview, original dialogue width failure, historical test failures and wrong bank-report invocation retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1149,
+      "sha256": "8bbbbcb9cab74385c5e9c25a4d133b928d00fa51154fe082ab7b68b22ce15ecb",
+      "scenario": "parish-actor8-before",
+      "historical_status": "failed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-actor8-before/report.json",
+      "error": "expect: talk actor None != 8",
+      "evidence_tier": "diagnostic patched starting save; exact build; resident state/facing; not natural campaign acceptance"
+    },
+    {
+      "index": 1150,
+      "sha256": "6ff706efb9d6e3584357578a5119391ebd00ef72a9bbc95caaa7cc9b35d757dc",
+      "scenario": "parish-actor8-after",
+      "historical_status": "failed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-actor8-after/report.json",
+      "error": "expect: talk actor None != 8",
+      "evidence_tier": "diagnostic patched starting save; exact build; resident state/facing; not natural campaign acceptance"
+    },
+    {
+      "index": 1151,
+      "sha256": "8c5f871d2f4ef856cb8f78ab0de38af5ef6cafac464670f17a2807cf8d39fb47",
+      "scenario": "parish-actor9-before",
+      "historical_status": "failed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-actor9-before/report.json",
+      "error": "expect: talk actor None != 9",
+      "evidence_tier": "diagnostic patched starting save; exact build; resident state/facing; not natural campaign acceptance"
+    },
+    {
+      "index": 1152,
+      "sha256": "fc85ef93d9857c97f80a6e38fcaa18f9340f2d713c1d2012ddf602b4f4ad3568",
+      "scenario": "parish-actor9-after",
+      "historical_status": "failed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-actor9-after/report.json",
+      "error": "expect: talk actor None != 9",
+      "evidence_tier": "diagnostic patched starting save; exact build; resident state/facing; not natural campaign acceptance"
+    },
+    {
+      "index": 1153,
+      "sha256": "0519b53a2ddcaac553582bd7a520b4a93c2431324ee48994ede8456e54d3d0a0",
+      "scenario": "parish-connected-hearing",
+      "historical_status": "passed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-connected-hearing/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; exact build; connected world-map arrival and earned hearing; not natural campaign acceptance"
+    },
+    {
+      "index": 1154,
+      "sha256": "da39ffc9eddd0468b7fe48231fc708f0e62af4af362a3941239f2f249a697e8b",
+      "scenario": "parish-actor8-before-final",
+      "historical_status": "passed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-actor8-before-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; exact build; resident state/facing; not natural campaign acceptance"
+    },
+    {
+      "index": 1155,
+      "sha256": "059474d765bd8ab3226863fd3a636ba7342ea070b5dbb420fa021768d2a80921",
+      "scenario": "parish-actor8-after-final",
+      "historical_status": "passed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-actor8-after-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; exact build; resident state/facing; not natural campaign acceptance"
+    },
+    {
+      "index": 1156,
+      "sha256": "29c652c440575583899fc29e8916f6563c06f314c88de1c40a636e1161513def",
+      "scenario": "parish-actor9-before-final",
+      "historical_status": "passed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-actor9-before-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; exact build; resident state/facing; not natural campaign acceptance"
+    },
+    {
+      "index": 1157,
+      "sha256": "17e42f3dcf894559acf9d2e1640f5c360f5385088473a0c906b4ac6478ea13d0",
+      "scenario": "parish-actor9-after-final",
+      "historical_status": "passed",
+      "rom_sha256": "41a3ae98b9cff064c07406a2a124e758f793073f8a2ef36251b9a7de04fdbf71",
+      "elf_sha256": "1d5c66258a2bea18058e200e9702786da212b6f3f4aef1788b7ea9b954553581",
+      "path": "pass459-evidence/parish-actor9-after-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; exact build; resident state/facing; not natural campaign acceptance"
+    }
+  ]
+}

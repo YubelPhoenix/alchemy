@@ -1,0 +1,3 @@
+# Sol Sanctum native palette and architecture (map_009, map_012), for the hall brush (hallbrush.py).
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_009	0	0	1	1	wall		0	black outside the halls

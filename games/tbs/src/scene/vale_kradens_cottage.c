@@ -212,11 +212,46 @@ static __inline__ void ValeKradensCottage_WalkTowardLeader(s32 companionId) {
 ///
 /// Reached by talking to the boy by the fence (ACTOR_BOY_BY_THE_FENCE) in the
 /// day's events.
+// The rescued villager entrusts a practical gift to the boy by the fence.
+// This is an optional reward during the adult journey, never a plot gate.
+static s32 ValeKradensCottage_OfferRescueGift(void) {
+  if (!GameFlag_Get(FLAG_VALE_THREE_YEARS_LATER) ||
+      !GameFlag_Get(FLAG_WEYARD_VALE_SURVIVOR_RESCUED) ||
+      GameFlag_Get(FLAG_WEYARD_VALE_SURVIVOR_REWARD))
+    return 0;
+  Event_Start();
+  Actor_FaceActor(ACTOR_BOY_BY_THE_FENCE, ACTOR_PARTY_LEADER, 10);
+  Event_SetMessageId(MsgWeyardValeRescueGift);
+  Event_ShowMessageAndWait(ACTOR_BOY_BY_THE_FENCE, 0);
+  Event_SetMessageId(MsgWeyardValeRescueGiftChoice);
+  Event_OpenMessage(ACTOR_BOY_BY_THE_FENCE, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    if (PartyInventory_Add(ITEM_PADDED_GLOVES) == -1) {
+      Event_SetMessageId(MsgWeyardValeRescueGiftFull);
+      Event_ShowMessageAndWait(ACTOR_BOY_BY_THE_FENCE, 0);
+    } else {
+      GameFlag_Set(FLAG_WEYARD_VALE_SURVIVOR_REWARD);
+      ItemDisplay_ShowItem(ITEM_PADDED_GLOVES, 3);
+    }
+  }
+  Actor_FaceDirection(ACTOR_BOY_BY_THE_FENCE, FACING_NORTH, 10);
+  Event_End();
+  return 1;
+}
+
 static void ValeKradensCottage_TalkToBoyByTheFence(void) {
   s32 message;
 
+  if (ValeKradensCottage_OfferRescueGift())
+    return;
+
   Event_Start();
-  if (GameFlag_Get(FLAG_VALE_PARTY_LEFT) != 0) {
+  if (GameFlag_Get(FLAG_VALE_THREE_YEARS_LATER) &&
+      GameFlag_Get(FLAG_WEYARD_VALE_SURVIVOR_RESCUED) &&
+      GameFlag_Get(FLAG_WEYARD_VALE_SURVIVOR_REWARD)) {
+    Event_SetMessageId(MsgWeyardValeRescueGiftRemembered);
+    Event_ShowMessage(ACTOR_BOY_BY_THE_FENCE, 0);
+  } else if (GameFlag_Get(FLAG_VALE_PARTY_LEFT) != 0) {
     Event_SetMessageId(MsgValeIllClimbTheFenceSomeday);
     Event_ShowMessage(ACTOR_BOY_BY_THE_FENCE, 0);
   } else {
@@ -1021,12 +1056,17 @@ s32 ValeKradensCottage_Initialize(void) {
 static void ValeKradensCottage_TalkToRockslideSurvivor(void) {
   struct Actor *leader;
   s32 message;
+  s32 returned;
 
   if (Event_GetFlag(FLAG_VALE_ROCKSLIDE_SURVIVOR_ESCAPED) == 0) {
-    if (Event_GetFlag(FLAG_VALE_ROCKSLIDE_SURVIVOR_GAVE_UP) != 0) {
+    returned = Event_GetFlag(FLAG_VALE_ROCKSLIDE_SURVIVOR_GAVE_UP) != 0;
+    if (returned && (!GameFlag_Get(FLAG_VALE_STORM_FIRST_MONSTER_FOUGHT) ||
+                     !GameFlag_Get(FLAG_VALE_STORM_SECOND_MONSTER_FOUGHT))) {
       Event_Start();
       Actor_RunRepeatedMotion(ACTOR_ROCKSLIDE_SURVIVOR, 2);
       Event_SetMessageId(MsgValeSaveYourselves);
+      Event_ShowMessageAndWait(ACTOR_ROCKSLIDE_SURVIVOR, 0);
+      Event_SetMessageId(MsgWeyardValeRescueDanger);
       Event_ShowMessageAndWait(ACTOR_ROCKSLIDE_SURVIVOR, 0);
       Event_End();
     } else {
@@ -1036,7 +1076,7 @@ static void ValeKradensCottage_TalkToRockslideSurvivor(void) {
       // He gasps out the rockslide and the monsters; Isaac and Garet hurry
       // over to him.
       message = MsgValeRockslideDestroyedFence;
-      Event_SetMessageId(message);
+      Event_SetMessageId(returned ? MsgWeyardValeRescueReturn : message);
       Event_ShowMessageThenWait(ACTOR_ROCKSLIDE_SURVIVOR, 0, 20);
       Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION,
                       30);
@@ -1053,8 +1093,9 @@ static void ValeKradensCottage_TalkToRockslideSurvivor(void) {
       Event_WaitFrames(40);
       // He asks whether he will die. Yes: he gives up and tells them to save
       // themselves.
-      FieldMessage_ShowAtActor(ACTOR_ROCKSLIDE_SURVIVOR, 0);
-      if (Event_AskYesNoWithActorAnimation(0, 0) == 0) {
+      if (!returned)
+        FieldMessage_ShowAtActor(ACTOR_ROCKSLIDE_SURVIVOR, 0);
+      if (!returned && Event_AskYesNoWithActorAnimation(0, 0) == 0) {
         Actor_RunRepeatedMotion(ACTOR_ROCKSLIDE_SURVIVOR, 2);
         Event_WaitFrames(20);
         Event_SetMessageId((message + 2));
@@ -1065,8 +1106,9 @@ static void ValeKradensCottage_TalkToRockslideSurvivor(void) {
         // warns them of the monsters on the way to the plaza.
         Actor_RunRepeatedMotion(ACTOR_ROCKSLIDE_SURVIVOR, 2);
         Event_WaitFrames(20);
-        Event_SetMessageId((message + 3));
+        Event_SetMessageId(returned ? MsgWeyardValeRescueCourage : (message + 3));
         Event_ShowMessageThenWait(ACTOR_ROCKSLIDE_SURVIVOR, 0, 40);
+        Event_SetMessageId(message + 4);
         Actor_SetAngleToward(ACTOR_ROCKSLIDE_SURVIVOR, ACTOR_PARTY_LEADER, 0);
         Import_ActorSetAnimation(ACTOR_ROCKSLIDE_SURVIVOR, ANIM_STAND);
         Actor_Jump(ACTOR_ROCKSLIDE_SURVIVOR, 4, 40);
@@ -1098,6 +1140,7 @@ static void ValeKradensCottage_TalkToRockslideSurvivor(void) {
         FieldEffect_SpawnAttached(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_ELLIPSIS,
                                   120);
         GameFlag_Set(FLAG_VALE_ROCKSLIDE_SURVIVOR_ESCAPED);
+        GameFlag_Set(FLAG_WEYARD_VALE_SURVIVOR_RESCUED);
       }
       // Garet walks back into Isaac.
       Import_ActorSetAnimation(ACTOR_GARET, ANIM_WALK);
@@ -1129,8 +1172,9 @@ static void ValeKradensCottage_FightFirstMonster(void) {
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
   work->transitionFrames = 64;
 
-  GameFlag_Set(FLAG_VALE_STORM_FIRST_MONSTER_FOUGHT);
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_VALE_VAULT, 0);
+  if (work->encounter == 1)
+    GameFlag_Set(FLAG_WEYARD_VALE_FIRST_PENDING);
   GameFlag_Set(FLAG_VALE_STORM_MONSTER_FOUGHT);
   Event_End();
 }
@@ -1150,8 +1194,9 @@ static void ValeKradensCottage_FightSecondMonster(void) {
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
   work->transitionFrames = 64;
 
-  GameFlag_Set(FLAG_VALE_STORM_SECOND_MONSTER_FOUGHT);
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_VALE_VAULT, 1);
+  if (work->encounter == 2)
+    GameFlag_Set(FLAG_WEYARD_VALE_SECOND_PENDING);
   GameFlag_Set(FLAG_VALE_STORM_MONSTER_FOUGHT);
   Event_End();
 }

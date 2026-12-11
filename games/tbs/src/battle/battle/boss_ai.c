@@ -465,6 +465,64 @@ static s32 BossAI_AshChooseTarget(struct Unit *user, const s32 *targetPositions,
 #endif
 }
 
+/// Suhalla Ash Jenna (enemy row 0, formation 387), not the Vale superboss.
+/// Limit repeated area fire and repeated curses/debuffs per round. A refused
+/// or interrupted move spends no budget; all substitute moves are existing
+/// ordinary attacks. Keep the two actions, damage and stats unchanged.
+#define ASH_GATE_ROW 0
+#define ASH_GATE_AREA_USED (1u << 4)
+#define ASH_GATE_CURSE_USED (1u << 5)
+#define ASH_GATE_BREAK_USED (1u << 6)
+#define ASH_GATE_BITS (ASH_GATE_AREA_USED | ASH_GATE_CURSE_USED | ASH_GATE_BREAK_USED)
+STATIC_ASSERT((ASH_GATE_BITS & (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
+
+static u32 BossAI_AshGateSlotBit(s32 slot) {
+  switch (slot) {
+  case 0: return ASH_GATE_CURSE_USED; // Demon Fire
+  case 1: return ASH_GATE_BREAK_USED; // Meltdown
+  case 4: case 5: case 6: case 7:
+    return ASH_GATE_AREA_USED; // Eruption / Inferno / Pyroclasm / Fire Blessing
+  default: return 0;
+  }
+}
+
+static void BossAI_AshGateBeginRound(void) {
+  struct Unit *ash = BossAI_FindRow(ASH_GATE_ROW);
+  if (ash != 0) ash->aiActionIndex &= ~ASH_GATE_BITS;
+}
+
+static void BossAI_AshGateNoteTurn(struct Unit *unit, struct BattleAction *request) {
+  unit->aiActionIndex |= BossAI_AshGateSlotBit(BossAI_RequestSlot(unit, request));
+}
+
+static s32 BossAI_AshGateChooseSlot(struct Unit *unit, s32 slot) {
+  if (unit->aiActionIndex & BossAI_AshGateSlotBit(slot))
+    return 2; // plain Attack, even on a retry after a refused move
+  return slot;
+}
+
+/// She spreads Demon Fire's curse to another living, unguarded member;
+/// for plain attacks she follows an existing defense break. A guard or
+/// restored defense removes that preference. Never force a downed target.
+static s32 BossAI_AshGateChooseTarget(struct AbilityDefinition *action,
+                                     const s32 *unitIds, s32 count) {
+  s32 i;
+  s32 best = BOSS_AIM_STOCK;
+  if (action->range != 1 || action->targetMode != ABILITY_TARGET_FOES ||
+      (action->flags & ABILITY_FORMULA_MASK) != ABILITY_FORMULA_ATTACK)
+    return best;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_GetFar(unitIds[i]);
+    if (member->hp <= 0 || member->defendLevel) continue;
+    if (action->effect == ABILITY_EFFECT_HAUNT && !member->haunt)
+      return i;
+    if (action->effect == ABILITY_EFFECT_NONE && member->defenseStage < 0 &&
+        (best < 0 || member->defenseStage < Unit_GetFar(unitIds[best])->defenseStage))
+      best = i;
+  }
+  return best;
+}
+
 /// Heart: immediate pressure, no warning or payoff rounds.
 enum HeartSlot {
  HEART_DARK_BLESSING=0, HEART_AVALANCHE=1, HEART_DRAGON_DRIVER=2,
@@ -592,8 +650,7 @@ STATIC_ASSERT((MYSTERY_ENRAGED & (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS |
                                   MYSTERY_BITS)) == 0);
 
 /// Count down tactical-move cooldowns once per round, not once per re-pick.
-static void BossAI_MysteryBeginRound(void) {
-  struct Unit *unit = BossAI_FindRow(ENEMY_ROW_MYSTERY_LEADER);
+static void BossAI_MysteryTickCooldowns(struct Unit *unit) {
   u32 memory;
   u32 glepnirWait;
   u32 vortexWait;
@@ -610,6 +667,12 @@ static void BossAI_MysteryBeginRound(void) {
   memory |= (glepnirWait << MYSTERY_GLEPNIR_WAIT_SHIFT) |
             (vortexWait << MYSTERY_VORTEX_WAIT_SHIFT);
   unit->aiActionIndex = memory;
+}
+
+static void BossAI_MysteryBeginRound(void) {
+  BossAI_MysteryTickCooldowns(BossAI_FindRow(ENEMY_ROW_MYSTERY_LEADER));
+  // The paired commander has her own cooldowns; never alias her to the solo duel.
+  BossAI_MysteryTickCooldowns(BossAI_FindRow(ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST));
 }
 
 /// Only a move that actually executes starts its cooldown.
@@ -718,6 +781,28 @@ static s32 BossAI_MysteryChooseSlot(struct Unit *unit,s32 slot,s32 firstPick) {
  return MYSTERY_RANSNETZ;
 }
 
+/// The Rift commander supports Heart by dismantling group buffs while Heart
+/// is still standing. Rejected actions and unavailable utility fall back to
+/// an existing uncosted attack. The solo awakening and rescue never run here.
+static s32 BossAI_RiftCommanderChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
+  struct BossPartyView view;
+  struct Unit *heart;
+  u32 memory = unit->aiActionIndex;
+  s32 vortexReady = ((memory >> MYSTERY_VORTEX_WAIT_SHIFT) & 3) == 0;
+  s32 glepnirReady = ((memory >> MYSTERY_GLEPNIR_WAIT_SHIFT) & 3) == 0;
+  if (!firstPick)
+    return MYSTERY_RANSNETZ;
+  BossAI_ViewParty(&view);
+  heart = BossAI_FindRow(165);
+  if (heart != 0 && heart->hp > 0 && view.buffed >= 2 && vortexReady)
+    return MYSTERY_P_VORTEX;
+  if (slot == MYSTERY_P_VORTEX && (!view.buffed || !vortexReady))
+    return MYSTERY_RANSNETZ;
+  if (slot == MYSTERY_GLEPNIR && (view.pp < 16 || !glepnirReady))
+    return MYSTERY_RANSNETZ;
+  return slot;
+}
+
 /// The Wraith fights the full party alone. Slots match enemy row 166.
 enum WraithSlot {
   WRAITH_THUNDERSTORM = 0, WRAITH_ASURA = 1, WRAITH_CYCLONE_SLASH = 2,
@@ -728,14 +813,21 @@ enum WraithSlot {
 #define WRAITH_UTILITY_USED_BIT (1u << 5)
 // Persistent preference, toggled only when a death strike actually stages.
 #define WRAITH_NEXT_DEATH_SIZE_BIT (1u << 7)
+// A staged death strike reserves the following round for other attacks.
+#define WRAITH_DEATH_RECOVERY_BIT (1u << 8)
 STATIC_ASSERT(((WRAITH_DEATH_USED_BIT | WRAITH_UTILITY_USED_BIT |
-                WRAITH_NEXT_DEATH_SIZE_BIT) &
+                WRAITH_NEXT_DEATH_SIZE_BIT | WRAITH_DEATH_RECOVERY_BIT) &
                (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
 
 static void BossAI_WraithBeginRound(void) {
   struct Unit *unit = BossAI_FindRow(ENEMY_ROW_VENGEFUL_WRAITH);
-  if (unit != 0)
-    unit->aiActionIndex &= ~(WRAITH_DEATH_USED_BIT | WRAITH_UTILITY_USED_BIT);
+  if (unit != 0) {
+    u32 memory = unit->aiActionIndex;
+    unit->aiActionIndex = memory & ~(WRAITH_DEATH_USED_BIT |
+        WRAITH_UTILITY_USED_BIT | WRAITH_DEATH_RECOVERY_BIT);
+    if (memory & WRAITH_DEATH_USED_BIT)
+      unit->aiActionIndex |= WRAITH_DEATH_RECOVERY_BIT;
+  }
 }
 
 static void BossAI_WraithNoteTurn(struct Unit *unit,
@@ -753,8 +845,9 @@ static void BossAI_WraithNoteTurn(struct Unit *unit,
 }
 
 /// A solo swordswoman must force the party to respond every round.
-/// Prioritize one death strike while multiple opponents stand; alternate
-/// the two strikes across rounds, then use Jupiter attacks or useful support.
+/// Alternate the two death strikes while multiple opponents stand, with
+/// a recovery round after each staged strike. Other turns use Jupiter
+/// attacks, sword techniques or useful support.
 static s32 BossAI_WraithChooseSlot(struct Unit *unit, s32 firstPick) {
   struct BossPartyView view;
   u32 memory = unit->aiActionIndex;
@@ -763,7 +856,8 @@ static s32 BossAI_WraithChooseSlot(struct Unit *unit, s32 firstPick) {
   if (!firstPick)
     return WRAITH_ASURA;
   BossAI_ViewParty(&view);
-  if (view.alive > 1 && !(memory & WRAITH_DEATH_USED_BIT)) {
+  if (view.alive > 1 && !(memory & (WRAITH_DEATH_USED_BIT |
+                                     WRAITH_DEATH_RECOVERY_BIT))) {
     // Death Size is an uncosted enemy strike; even when sealed she can
     // use her sword. Annihilation may be refused while Psynergy is sealed.
     if (unit->psySeal != 0 || unit->pp < 18 ||
@@ -805,14 +899,20 @@ enum AtroposSlot {
 #define ATROPOS_UTILITY_USED (1u << 5)
 #define ATROPOS_NEXT_DEATH_SIZE (1u << 7)
 #define ATROPOS_SEVERE_USED (1u << 8)
+#define ATROPOS_EXECUTION_RECOVERY (1u << 9)
 #define ATROPOS_ROUND_BITS (ATROPOS_DEATH_USED | ATROPOS_UTILITY_USED | ATROPOS_SEVERE_USED)
-STATIC_ASSERT(((ATROPOS_ROUND_BITS | ATROPOS_NEXT_DEATH_SIZE) &
+STATIC_ASSERT(((ATROPOS_ROUND_BITS | ATROPOS_NEXT_DEATH_SIZE |
+                ATROPOS_EXECUTION_RECOVERY) &
                (BOSS_RESERVED_BITS | BOSS_LAST_AIM_BITS)) == 0);
 
 static void BossAI_AtroposBeginRound(void) {
   struct Unit *unit = BossAI_FindRow(ENEMY_ROW_MENARDI_ATROPOS);
-  if (unit != 0)
-    unit->aiActionIndex &= ~ATROPOS_ROUND_BITS;
+  if (unit != 0) {
+    u32 memory = unit->aiActionIndex;
+    unit->aiActionIndex = memory & ~(ATROPOS_ROUND_BITS | ATROPOS_EXECUTION_RECOVERY);
+    if (memory & (ATROPOS_DEATH_USED | ATROPOS_SEVERE_USED))
+      unit->aiActionIndex |= ATROPOS_EXECUTION_RECOVERY;
+  }
 }
 
 static void BossAI_AtroposNoteTurn(struct Unit *unit, struct BattleAction *request) {
@@ -839,15 +939,19 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
   if (!firstPick)
     return ATROPOS_DRAGON_DRIVER;
   BossAI_ViewParty(&view);
-  if (view.alive > 1 && !(memory & ATROPOS_DEATH_USED)) {
-    if (unit->psySeal || unit->pp < 18 || (memory & ATROPOS_NEXT_DEATH_SIZE))
-      return ATROPOS_DEATH_SIZE;
-    return ATROPOS_ANNIHILATION;
-  }
   roll = Battle_RandomFar() & 0xff;
-  // Do not reduce the last survivor to 1 HP via a scripted execution chain.
-  if (view.alive > 1 && !(memory & ATROPOS_SEVERE_USED) && roll < 64)
-    return ATROPOS_SEVERE_BLOW;
+  // Death strikes and the one-HP strike share a round budget and a recovery
+  // round. Only staged actions count. Her normal Mars pressure remains active.
+  if (view.alive > 1 && !(memory & (ATROPOS_DEATH_USED | ATROPOS_SEVERE_USED |
+                                     ATROPOS_EXECUTION_RECOVERY))) {
+    if (roll < (late ? 128 : 96)) {
+      if (unit->psySeal || unit->pp < 18 || (memory & ATROPOS_NEXT_DEATH_SIZE))
+        return ATROPOS_DEATH_SIZE;
+      return ATROPOS_ANNIHILATION;
+    }
+    if (roll < 160)
+      return ATROPOS_SEVERE_BLOW;
+  }
   if (unit->psySeal)
     return ATROPOS_DRAGON_DRIVER;
   if (view.alive > 1 && !(memory & ATROPOS_UTILITY_USED)) {
@@ -869,6 +973,7 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
 void BossAI_BeginRound(void) {
   BossAI_KegareBeginRound();
   BossAI_AshBeginRound();
+  BossAI_AshGateBeginRound();
   BossAI_HeartBeginRound();
   BossAI_MysteryBeginRound();
   BossAI_WraithBeginRound();
@@ -887,9 +992,11 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
   unit = Unit_GetFar(request->unitId);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
     BossAI_AshNoteTurn(unit, request);
+  else if (unit->id == ENEMY_ID_FIRST + ASH_GATE_ROW)
+    BossAI_AshGateNoteTurn(unit, request);
   else if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART || unit->id == ENEMY_ID_FIRST + 165))
     BossAI_HeartNoteTurn(unit, request);
-  else if (IS_MYSTERY_SOLO_ID(unit->id))
+  else if (IS_MYSTERY_SOLO_ID(unit->id) || unit->id == ENEMY_RIFT_MYSTERY_LEADER)
     BossAI_MysteryNoteTurn(unit, request);
   else if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH)
     BossAI_WraithNoteTurn(unit, request);
@@ -902,12 +1009,33 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
 /// BattleAI_ChooseAction at an enemy's turn; firstPick is 0 on a re-pick after
 /// a refused move.
 s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
+  // Suhalla Heart pursues Isaac personally. Later Dark Blessing slots
+  // become a normal strike if Isaac is alive and at or below one third HP.
+  // Keep the opening debuff pair and all retry picks unchanged; never
+  // pressure a downed or absent Isaac. No extra actions or new abilities.
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN &&
+      firstPick && (slot == 5 || slot == 7)) {
+    s32 index;
+    for (index = 0; gBattleWork->partyUnits[index] != BATTLE_UNIT_LIST_END;
+         index++) {
+      if (gBattleWork->partyUnits[index] == ISAAC) {
+        struct Unit *isaac = Unit_GetFar(ISAAC);
+        if (isaac->hp > 0 && isaac->hp * 3 <= isaac->hpMax)
+          return 2;  // Campaign list: ABILITY_ATTACK.
+        break;
+      }
+    }
+  }
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE)
     return BossAI_KegareChooseSlot(unit, slot, firstPick);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE)
     return BossAI_AshChooseSlot(unit, slot, firstPick);
+  if (unit->id == ENEMY_ID_FIRST + ASH_GATE_ROW)
+    return BossAI_AshGateChooseSlot(unit, slot);
   if ((unit->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART || unit->id == ENEMY_ID_FIRST + 165))
     return BossAI_HeartChooseSlot(unit, slot, firstPick);
+  if (unit->id == ENEMY_RIFT_MYSTERY_LEADER)
+    return BossAI_RiftCommanderChooseSlot(unit, slot, firstPick);
   if (IS_MYSTERY_SOLO_ID(unit->id))
     return BossAI_MysteryChooseSlot(unit, slot, firstPick);
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH)
@@ -915,6 +1043,45 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS)
     return BossAI_AtroposChooseSlot(unit, firstPick);
   return slot;
+}
+
+/// The chief can coordinate a strike only while another hired thief can
+/// actually follow his orders. There are two copies of row 179 in this
+/// formation: scan all slots rather than asking FindRow for the first one.
+static s32 BossAI_AltinChiefHasCrew(void) {
+  s32 i;
+  for (i = 0; gBattleWork->enemyIds[i] != BATTLE_UNIT_LIST_END; i++) {
+    s32 id = gBattleWork->enemyIds[i];
+    struct Unit *member;
+    if (id == BATTLE_UNIT_REMOVED) continue;
+    member = Unit_GetFar(id);
+    if (member->id == ENEMY_ID_FIRST + ENEMY_ROW_ALTIN_HIRED_THIEF &&
+        member->hp > 0 && !member->sleep && !member->stun)
+      return 1;
+  }
+  return 0;
+}
+
+/// Altin's hired crew exploits an exposed casualty while its leader can
+/// direct them. A defensive command, recovery or incapacitating the chief
+/// removes this preference. Never choose an invalid candidate or change the
+/// stock choice for other enemies, area abilities or non-damaging actions.
+static s32 BossAI_AltinCrewTarget(const s32 *unitIds, s32 count) {
+  struct Unit *chief = BossAI_FindRow(ENEMY_ROW_ALTIN_THIEF_CHIEF);
+  s32 best = BOSS_AIM_STOCK;
+  s32 i;
+  if (!chief || chief->hp <= 0 || chief->sleep || chief->stun)
+    return best;
+  for (i = 0; i < count; i++) {
+    struct Unit *member = Unit_GetFar(unitIds[i]);
+    if (member->hp <= 0 || member->hpMax <= 0 || member->defendLevel ||
+        (member->hp * 2 > member->hpMax && member->defenseStage >= 0))
+      continue;
+    if (best < 0 || member->hp * Unit_GetFar(unitIds[best])->hpMax <
+        Unit_GetFar(unitIds[best])->hp * member->hpMax)
+      best = i;
+  }
+  return best;
 }
 
 /// A boss's aim at foes, from the candidates BattleAI_ChooseTarget settled.
@@ -925,6 +1092,88 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                         const s32 *unitIds, const s32 *targetPositions,
                         s32 count) {
   struct Unit *user = Unit_GetFar(userId);
+  s32 i;
+
+  // The chief joins the crew's pressure with either a plain strike or his
+  // existing Slice. When both accomplices are down or disabled, his stock
+  // weighted choice returns. No ability, action count or damage is changed.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_ALTIN_THIEF_CHIEF &&
+      userId > ALLY_MAX && action->targetMode == ABILITY_TARGET_FOES &&
+      action->range == 1 && BossAI_AltinChiefHasCrew() &&
+      (((action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK &&
+        action->effect == ABILITY_EFFECT_NONE) ||
+       ((action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK_MULTIPLIED &&
+        action->effect == ABILITY_EFFECT_DOUBLE_BLOW_60)))
+    return BossAI_AltinCrewTarget(unitIds, count);
+
+  // The relief ambush uses dedicated row 179 with random stock targeting.
+  // Only single-target physical strikes are coordinated; other moves and
+  // other encounters use their existing rules.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_ALTIN_HIRED_THIEF &&
+      userId > ALLY_MAX && action->range == 1 &&
+      (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK &&
+      action->effect == ABILITY_EFFECT_NONE)
+    return BossAI_AltinCrewTarget(unitIds, count);
+
+  // Suhalla's Heart uses a distinct ordered ability list. A direct strike
+  // or Heartrender seeks Isaac, not a random party member. Candidates were
+  // already filtered by the native effect/HP check; when Isaac is absent or
+  // cannot be affected, retain the stock valid-target selection.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_HEART_CAMPAIGN &&
+      userId > ALLY_MAX && action->range == 1) {
+    for (i = 0; i < count; i++) {
+      if (unitIds[i] == ISAAC)
+        return i;
+    }
+  }
+
+  // The campaign double follows a successful seal with a direct blow at
+  // Mia. Restoring her Psynergy removes this priority. Other party members,
+  // area attacks and the optional superboss keep their original targeting.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
+      userId > ALLY_MAX && action->range == 1 &&
+      (action->flags & ABILITY_FORMULA_MASK) == ABILITY_FORMULA_ATTACK &&
+      action->effect != ABILITY_EFFECT_DRAIN_PP &&
+      action->effect != ABILITY_EFFECT_SEAL) {
+    for (i = 0; i < count; i++) {
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+      if (unitIds[i] == MIA && member->hp > 0 && member->psySeal) {
+        s32 j;
+        s32 best = -1;
+        // Defending the sealed healer counters the follow-up. If another
+        // exposed living foe is reachable, strike the most injured one.
+        if (member->defendLevel != 0) {
+          for (j = 0; j < count; j++) {
+            struct Unit *other = Unit_GetFar(unitIds[j]);
+            if (unitIds[j] == MIA || other->hp <= 0 || other->hpMax <= 0 ||
+                other->defendLevel != 0)
+              continue;
+            if (best < 0 || other->hp * Unit_GetFar(unitIds[best])->hpMax <
+                Unit_GetFar(unitIds[best])->hp * other->hpMax)
+              best = j;
+          }
+        }
+        return best >= 0 ? best : i;
+      }
+    }
+  }
+
+  // Lalivero Kegare tries to silence the healer whose identity she stole.
+  // Only prefer Mia for single-target Psynergy denial, never force a dead,
+  // empty-PP or already sealed target. Other attacks retain stock aim.
+  if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE_CAMPAIGN &&
+      userId > ALLY_MAX && action->range == 1 &&
+      (action->effect == ABILITY_EFFECT_DRAIN_PP ||
+       action->effect == ABILITY_EFFECT_SEAL)) {
+    for (i = 0; i < count; i++) {
+      struct Unit *member = Unit_GetFar(unitIds[i]);
+      if (unitIds[i] == MIA && member->hp > 0 && member->pp > 0 &&
+          (action->effect != ABILITY_EFFECT_SEAL || !member->psySeal))
+        return i;
+    }
+    return BossAI_AimAtPp(unitIds, count,
+                          action->effect == ABILITY_EFFECT_SEAL);
+  }
 
   if (user->id == ENEMY_ID_FIRST + ENEMY_ROW_KEGARE) {
     if (action->effect == ABILITY_EFFECT_DRAIN_PP ||
@@ -933,12 +1182,17 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
                             action->effect == ABILITY_EFFECT_SEAL);
     return BossAI_KegareChooseTarget(unitIds, targetPositions, count, userId);
   }
+  if (user->id == ENEMY_ID_FIRST + ASH_GATE_ROW && userId > ALLY_MAX)
+    return BossAI_AshGateChooseTarget(action, unitIds, count);
   if (user->id == ENEMY_ID_FIRST + ENEMY_ASH_JENNA_VALE &&
       userId > ALLY_MAX) {
     if (action->effect == ABILITY_EFFECT_DRAIN_PP)
       return BossAI_AimAtPp(unitIds, count, 0);
     return BossAI_AshChooseTarget(user, targetPositions, count);
   }
+  if (user->id == ENEMY_RIFT_MYSTERY_LEADER && userId > ALLY_MAX &&
+      action->effect == ABILITY_EFFECT_DRAIN_PP)
+    return BossAI_AimAtPp(unitIds, count, 0);
   if (IS_MYSTERY_SOLO_ID(user->id) &&
       userId > ALLY_MAX) {
     if (action->effect == ABILITY_EFFECT_DRAIN_PP ||

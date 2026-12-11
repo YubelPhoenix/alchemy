@@ -1,0 +1,104 @@
+{
+  "prior_records": 1084,
+  "summary": {
+    "total": 1092,
+    "included_report_bytes": 838,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 792,
+      "failed": 273,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011–1020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1085,
+      "sha256": "c0cba7fc5dc44244b38c580dc4fb07e6c18732ad8be5a87d50c2e25182288a12",
+      "scenario": "Pass458 Kegare accepted: Mia visibly steps out to confront her double",
+      "historical_status": "failed",
+      "rom_sha256": "69e0dc61bb67c6f399bc02a80adb98b84ba670f0737aa659bb905ad24f604178",
+      "elf_sha256": "7f30dae5a4f38f9141fd205083db378a7a9e06fde755284a2c683ea7963e6fc2",
+      "path": "pass458-evidence/kegare-staging/kegare-mia-staged/report.json",
+      "error": "expect: actor 3 presence != False",
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1086,
+      "sha256": "c6188d98cca48354dd68d7c5ca65137675a01d8a6ce1d9c500441520ceac3c38",
+      "scenario": "Pass458 Kegare post-Venus: parked Mia steps out to confront her double",
+      "historical_status": "passed",
+      "rom_sha256": "69e0dc61bb67c6f399bc02a80adb98b84ba670f0737aa659bb905ad24f604178",
+      "elf_sha256": "7f30dae5a4f38f9141fd205083db378a7a9e06fde755284a2c683ea7963e6fc2",
+      "path": "pass458-evidence/kegare-staging/kegare-mia-staged-postvenus/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1087,
+      "sha256": "d8af7f52d62540b32b8f6fe087c3eefe65adda9e4fa631e5c507ee8899404d09",
+      "scenario": "Pass458 Kegare pre-Venus: Mia steps out to confront her double",
+      "historical_status": "passed",
+      "rom_sha256": "69e0dc61bb67c6f399bc02a80adb98b84ba670f0737aa659bb905ad24f604178",
+      "elf_sha256": "7f30dae5a4f38f9141fd205083db378a7a9e06fde755284a2c683ea7963e6fc2",
+      "path": "pass458-evidence/kegare-staging/kegare-mia-staged-prevenus/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1088,
+      "sha256": "c2ead4b112939c85b6c50560bb244fa2712aab5c80ac0c261152009b3522201e",
+      "scenario": "Pass458 Kegare staged challenge actual defeat (extended input budget)",
+      "historical_status": "passed",
+      "rom_sha256": "69e0dc61bb67c6f399bc02a80adb98b84ba670f0737aa659bb905ad24f604178",
+      "elf_sha256": "7f30dae5a4f38f9141fd205083db378a7a9e06fde755284a2c683ea7963e6fc2",
+      "path": "pass458-evidence/kegare-staging/kegare-staged-defeat/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1089,
+      "sha256": "b75581fbdec88abbfc3a5a7dd4bc8701f1005faf3661dddbd1548bda34f78d95",
+      "scenario": "Pass457 Kegare actual defeat preserves encounter memory and does not award victory",
+      "historical_status": "failed",
+      "rom_sha256": "69e0dc61bb67c6f399bc02a80adb98b84ba670f0737aa659bb905ad24f604178",
+      "elf_sha256": "7f30dae5a4f38f9141fd205083db378a7a9e06fde755284a2c683ea7963e6fc2",
+      "path": "pass458-evidence/kegare-staging/pass457-kegare-actual-defeat/report.json",
+      "error": "expect: sequence_result=0 != -1; flag 0x8b6 != 0; flag 0x8ea != 0",
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1090,
+      "sha256": "865685d38f6a1dd7111ed12663801a1a0130d97da7267f9e23141fce96ee5cfe",
+      "scenario": "Kegare optional challenge defer, diagnostic Lalivero",
+      "historical_status": "passed",
+      "rom_sha256": "69e0dc61bb67c6f399bc02a80adb98b84ba670f0737aa659bb905ad24f604178",
+      "elf_sha256": "7f30dae5a4f38f9141fd205083db378a7a9e06fde755284a2c683ea7963e6fc2",
+      "path": "pass458-evidence/kegare-staging/pass457-kegare-challenge-defer/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1091,
+      "sha256": "f765af7f4a255eae819562befe4321c646c3b804f81132dab2edb2cbc3841e4e",
+      "scenario": "Pass457 Kegare previously accepted confrontation: retry without repeating introduction",
+      "historical_status": "passed",
+      "rom_sha256": "69e0dc61bb67c6f399bc02a80adb98b84ba670f0737aa659bb905ad24f604178",
+      "elf_sha256": "7f30dae5a4f38f9141fd205083db378a7a9e06fde755284a2c683ea7963e6fc2",
+      "path": "pass458-evidence/kegare-staging/pass457-kegare-challenge-return/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1092,
+      "sha256": "d754edb9900bfde1aff3d1efa78e4f926e03367c6070738f37dd2db8cc990231",
+      "scenario": "Pass457 Kegare challenge denied without active Mia",
+      "historical_status": "passed",
+      "rom_sha256": "69e0dc61bb67c6f399bc02a80adb98b84ba670f0737aa659bb905ad24f604178",
+      "elf_sha256": "7f30dae5a4f38f9141fd205083db378a7a9e06fde755284a2c683ea7963e6fc2",
+      "path": "pass458-evidence/kegare-staging/pass457-kegare-mia-absent/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    }
+  ]
+}

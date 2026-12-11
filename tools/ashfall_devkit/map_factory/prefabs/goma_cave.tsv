@@ -1,0 +1,4 @@
+# Goma Cave library (map_021, tileset Set18, the only map on it). The cavern op learns its pictures and collision
+# from the map directly; the terrain here is only the plain floor other ops can fill with.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	floor	map_021	8	8	1	1				Goma Cave floor

@@ -1,0 +1,277 @@
+{
+  "name": "maze-circuits-bypass",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralMaze",
+    "entrance": 0,
+    "xz": [
+      424,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "original-arrival"
+    },
+    {
+      "walk_to": [
+        328,
+        504
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "walk_to": [
+        328,
+        456
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "walk_to": [
+        328,
+        408
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "shot": "lower-gallery"
+    },
+    {
+      "walk_to": [
+        264,
+        408
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "walk_to": [
+        216,
+        408
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "walk_to": [
+        216,
+        280
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "shot": "old-spine"
+    },
+    {
+      "walk_to": [
+        376,
+        280
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "walk_to": [
+        376,
+        232
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "walk_to": [
+        376,
+        168
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "shot": "upper-court"
+    },
+    {
+      "walk_to": [
+        360,
+        120
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "walk_to": [
+        360,
+        56
+      ],
+      "map": "map_182",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "shot": "north-return"
+    },
+    {
+      "walk_to": [
+        360,
+        104
+      ],
+      "map": "map_182",
+      "tol": 3,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "walk_to": [
+        552,
+        104
+      ],
+      "map": "map_182",
+      "tol": 3,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "shot": "safe-bypass"
+    },
+    {
+      "press": "UP",
+      "hold": 1.5,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMemory"
+      }
+    },
+    {
+      "shot": "memory-arrival"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze"
+      }
+    },
+    {
+      "shot": "memory-return"
+    }
+  ]
+}

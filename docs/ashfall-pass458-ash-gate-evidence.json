@@ -1,0 +1,71 @@
+{
+  "prior_records": 1104,
+  "summary": {
+    "total": 1109,
+    "included_report_bytes": 855,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 807,
+      "failed": 275,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence."
+  },
+  "new_records": [
+    {
+      "index": 1105,
+      "sha256": "6d92826879028eaacf8d58e1cd9c9e92214d91d1b176ea766864bb1320493b55",
+      "scenario": "Suhalla Ash Jenna native rhythm trace",
+      "historical_status": "passed",
+      "rom_sha256": "e9a011a2f9d712ba26c38c6772ee52cd813a5538a78bbd6334a7a65402f9e23a",
+      "elf_sha256": "d930b76acfb8178198a1532b360d0db964b97b9ccf163c0f1b18c2816439c125",
+      "path": "pass458-evidence/ash-gate-rhythm/rhythm-native/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance; preliminary build (two area spells not budgeted)"
+    },
+    {
+      "index": 1106,
+      "sha256": "1518b5bb22f9de81ba666125355c271c7901dd9ea32da23666688872d576adea",
+      "scenario": "Suhalla Ash Jenna native rhythm trace",
+      "historical_status": "passed",
+      "rom_sha256": "ad1c4ed3477e7ab7d368803cfbcfaf428ee5fc6d64a3fd28a13c139958f05a38",
+      "elf_sha256": "f8c84feab939d49cc1fd5fafcde07e317bf0fd9b392f1e183f5157f0c4197692",
+      "path": "pass458-evidence/ash-gate-rhythm/rhythm-final/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1107,
+      "sha256": "31a55173bebf61a84610160e004f280548a02be6a4a66dc0937f56e345b8b4cf",
+      "scenario": "ash-gate-testimony-earned",
+      "historical_status": "passed",
+      "rom_sha256": "ad1c4ed3477e7ab7d368803cfbcfaf428ee5fc6d64a3fd28a13c139958f05a38",
+      "elf_sha256": "f8c84feab939d49cc1fd5fafcde07e317bf0fd9b392f1e183f5157f0c4197692",
+      "path": "pass458-evidence/ash-gate-rhythm/final-earned/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1108,
+      "sha256": "1a9c47048d622dd7a2d161ae2befc0ef187db3bb59747c6112bf2e4cffcd890a",
+      "scenario": "ash-gate-testimony-unearned",
+      "historical_status": "passed",
+      "rom_sha256": "ad1c4ed3477e7ab7d368803cfbcfaf428ee5fc6d64a3fd28a13c139958f05a38",
+      "elf_sha256": "f8c84feab939d49cc1fd5fafcde07e317bf0fd9b392f1e183f5157f0c4197692",
+      "path": "pass458-evidence/ash-gate-rhythm/final-unearned/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    },
+    {
+      "index": 1109,
+      "sha256": "a5010e97cee4e9ab704a0b757cd9a3671585106d618c053f827cdeb68419aa75",
+      "scenario": "Pass458 Suhalla Ash Jenna ordinary party defeat control",
+      "historical_status": "passed",
+      "rom_sha256": "ad1c4ed3477e7ab7d368803cfbcfaf428ee5fc6d64a3fd28a13c139958f05a38",
+      "elf_sha256": "f8c84feab939d49cc1fd5fafcde07e317bf0fd9b392f1e183f5157f0c4197692",
+      "path": "pass458-evidence/ash-gate-rhythm/final-defeat/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic fixture; not natural campaign acceptance"
+    }
+  ]
+}

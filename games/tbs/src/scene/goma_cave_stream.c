@@ -141,10 +141,21 @@ static void GomaCaveBridge_Guard(void) {
   Event_Start();
   Event_SetMessageId(MsgWeyardGomaBridgeGuard);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardGomaBridgeChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardGomaBridgeRetreat);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 552, 312);
+    Event_End();
+    return;
+  }
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_GOMA_BRIDGE_GUARD, 0);
   if (gFieldWork->encounter == FORMATION_GOMA_BRIDGE_GUARD) {
+    gSaveBlock.sequenceResult=0;
     GameFlag_Set(FLAG_WEYARD_GOMA_BRIDGE_FIGHT);
     Event_SetAfterBattleDestination((s32)&SceneId_GomaCaveBridge,
                                     GOMA_BRIDGE_AFTER_GUARD);
@@ -158,13 +169,14 @@ static void GomaCaveBridge_Guard(void) {
   Event_End();
 }
 
-/* Diagnostic prototype: Move the abandoned crate off the main trail.
- * Native displacement accepted in Pass 320; arming is fresh-rejoin only.
- * A newly armed flag is cleared only after actual displacement. */
+/* Move the abandoned crate off the main trail. The connected walkable
+ * route from the west entrance runs at z=200 (ground y=0); z=216 is
+ * the disconnected cliff face and must not be used as a playtest start.
+ * Template y is relative to terrain. Clear only after displacement. */
 static void GomaCaveBridge_CrateMoved(void) {
   struct Actor *crate = Actor_GetById(ACTOR_FIRST_PLACED);
   if (!GameFlag_Get(FLAG_WEYARD_GOMA_DEBRIS_PENDING) || !crate) return;
-  if (crate->x.fixed == PIXELS(392) && crate->z.fixed == PIXELS(184)) return;
+  if (crate->x.fixed == PIXELS(392) && crate->z.fixed == PIXELS(200)) return;
   GameFlag_Clear(FLAG_WEYARD_GOMA_DEBRIS_PENDING);
   crate->collisionFlags = ACTOR_NOT_TARGETED;
   Actor_ConfigureSpriteColor(ACTOR_FIRST_PLACED, SPRITE_COLOR_HIDDEN);
@@ -172,6 +184,9 @@ static void GomaCaveBridge_CrateMoved(void) {
   Event_Start();
   Event_SetMessageId(MsgWeyardGomaDebrisClear);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
+  Event_SetMessageId(MsgWeyardGomaCargoMark);
+  Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
+  GameFlag_Set(FLAG_WEYARD_GOMA_CARGO_SEEN);
   Event_End();
 }
 static void GomaCaveBridge_DebrisHint(void) {
@@ -371,7 +386,7 @@ struct ActorTemplate gGomaCaveStreamActorTemplates[] = {
 
 struct ActorTemplate gGomaCaveBridgeActorTemplates[] = {
     {SPRITE_CRATE, IF_FLAG_SET(FLAG_WEYARD_GOMA_DEBRIS_PENDING), MOVEMENT_TYPE_STAND,
-      PIXELS(392), 0, PIXELS(184), FACING_SOUTH, TALK_FACING_KEEP, 0},
+      PIXELS(392), 0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 

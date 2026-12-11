@@ -1,0 +1,155 @@
+{
+  "name": "Earned Goma stump reunion: settled facing",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCaveEntrance",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveEntrance",
+        "flags": {
+          "0x862": 1,
+          "0x863": 1,
+          "0x865": 0,
+          "0x860": 0
+        },
+        "actor_xz": {
+          "8": [
+            192,
+            184
+          ]
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.24,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "facing": 32768
+      }
+    },
+    {
+      "shot": "west-facing"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.25,
+      "times": 2
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.0
+    },
+    {
+      "shot": "move-animation"
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.3,
+      "wait": 3.0
+    },
+    {
+      "shot": "move-finished"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 90,
+      "wait": 2.0
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x865": 1,
+          "0x862": 1,
+          "0x863": 1
+        }
+      }
+    },
+    {
+      "shot": "ivan-rejoined"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x862",
+          "0x863",
+          "0x865",
+          "0xab5"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveEntrance",
+        "flags": {
+          "0x865": 1,
+          "0x862": 1,
+          "0x863": 1,
+          "0xab5": 1
+        }
+      }
+    },
+    {
+      "shot": "rejoined-after-continue"
+    }
+  ]
+}

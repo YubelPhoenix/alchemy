@@ -1,0 +1,121 @@
+{
+  "floors": {
+    "f1": "hr_f1.json",
+    "f2": "hr_f2.json",
+    "f3": "hr_f3.json"
+  },
+  "start": [
+    "f1",
+    10,
+    5
+  ],
+  "goal": [
+    "f3",
+    24,
+    31
+  ],
+  "links": [
+    [
+      "f1",
+      29,
+      3,
+      "f2",
+      10,
+      4
+    ],
+    [
+      "f2",
+      42,
+      2,
+      "f3",
+      10,
+      5
+    ]
+  ],
+  "blocked": {
+    "f3": [
+      [
+        20,
+        26,
+        12,
+        1
+      ]
+    ]
+  },
+  "puzzles": [
+    {
+      "key": "west_root",
+      "floor": "f2",
+      "at": [
+        12,
+        19
+      ],
+      "opens": {}
+    },
+    {
+      "key": "east_root",
+      "floor": "f2",
+      "at": [
+        25,
+        21
+      ],
+      "opens": {}
+    },
+    {
+      "key": "frost_crossing",
+      "floor": "f2",
+      "at": [
+        30,
+        17
+      ],
+      "requires": [
+        "west_root",
+        "east_root"
+      ],
+      "opens": {
+        "f2": [
+          [
+            30,
+            16,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "key": "root_warden",
+      "floor": "f3",
+      "at": [
+        25,
+        20
+      ],
+      "requires": [
+        "frost_crossing"
+      ],
+      "opens": {
+        "f3": [
+          [
+            24,
+            26,
+            1,
+            1
+          ],
+          [
+            25,
+            26,
+            1,
+            1
+          ],
+          [
+            26,
+            26,
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "note": "Static model only. Uses exact current map trigger cells and a provisional Frost crossing; gates and actors are not implemented in the ROM."
+}

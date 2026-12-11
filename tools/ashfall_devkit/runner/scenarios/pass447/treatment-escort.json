@@ -1,0 +1,270 @@
+{
+  "name": "mogall-treatment-escort",
+  "note": "Diagnostic post-victory fixture, original cloth already read. Ordinary controller inputs after boot. Treatment, escort, blocked exit, save/power cycle and departure.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MogallForestKillerApe",
+    "entrance": 13,
+    "xz": [
+      148,
+      456
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x89e",
+      "0xa97",
+      "0xafe"
+    ],
+    "clear": [
+      "0xa96",
+      "0xaff",
+      "0xb00",
+      "0xb22",
+      "0xb23"
+    ]
+  },
+  "requires_symbols": [
+    "SceneId_MogallForestKillerApe",
+    "MsgWeyardMogallSplintFound",
+    "MsgWeyardMogallRescueThanks"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "flags": {
+          "0xafe": 1,
+          "0xaff": 0,
+          "0xb00": 0
+        }
+      }
+    },
+    {
+      "shot": "clearing"
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "hold": 0.16,
+      "wait": 0.3,
+      "max": 3
+    },
+    {
+      "expect": {
+        "x": {
+          "min": 144,
+          "max": 159.99
+        },
+        "z": {
+          "min": 448,
+          "max": 463.99
+        },
+        "facing": 0,
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "branch"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafe": 1,
+          "0xaff": 1,
+          "0xb00": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        120,
+        456
+      ],
+      "tol": 7,
+      "budget": 30
+    },
+    {
+      "until": {
+        "facing": 32768
+      },
+      "press": "LEFT",
+      "hold": 0.12,
+      "wait": 0.3,
+      "max": 3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "traveler"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xafe": 0,
+          "0xaff": 1,
+          "0xb00": 1,
+          "0xb22": 1,
+          "0xb23": 0
+        },
+        "dialogue": "closed",
+        "actor_xz": {
+          "24": [
+            120,
+            472
+          ]
+        }
+      }
+    },
+    {
+      "shot": "rescued"
+    },
+    {
+      "walk_to": [
+        136,
+        472
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.2,
+      "wait": 0.8
+    },
+    {
+      "shot": "exit-blocked"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 12
+    },
+    {
+      "expect": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "flags": {
+          "0xb22": 1,
+          "0xb23": 0
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb22",
+          "0xb23",
+          "0xb00"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_MogallForestKillerApe",
+        "flags": {
+          "0xb22": 1,
+          "0xb23": 0,
+          "0xb00": 1
+        }
+      }
+    },
+    {
+      "expect": {
+        "actor_xz": {
+          "24": [
+            120,
+            472
+          ]
+        }
+      }
+    },
+    {
+      "shot": "escort-after-reload"
+    },
+    {
+      "walk_to": [
+        136,
+        472
+      ],
+      "tol": 5,
+      "budget": 40
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "escort-depart"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 20
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb22": 0,
+          "0xb23": 1,
+          "0xb00": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "escort-complete"
+    },
+    {
+      "walk_to": [
+        136,
+        472
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.5,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0xb22": 0,
+          "0xb23": 1
+        }
+      }
+    },
+    {
+      "shot": "world-departure"
+    }
+  ]
+}

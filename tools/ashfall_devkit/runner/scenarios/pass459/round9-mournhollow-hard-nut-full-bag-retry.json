@@ -1,0 +1,323 @@
+{
+  "note": "Diagnostic already earned Smoke Bomb; test joint review reward transaction and repeat/save or full/control.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereWorkshop",
+    "entrance": 1,
+    "xz": [
+      184,
+      168
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3",
+      "0xae1",
+      "0xae2",
+      "0xae3",
+      "0xad0",
+      "0xad1",
+      "0xad5",
+      "0xad6",
+      "0xb04",
+      "0xb05",
+      "0xb06",
+      "0xb08",
+      "0xb09",
+      "0xb07",
+      "0xb3e"
+    ],
+    "clear": [
+      "0xb3f"
+    ],
+    "fill_inventory": "party"
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xb4",
+        "0xc2"
+      ]
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 0
+        },
+        "scene": "SceneId_BlackmereWorkshop"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "workshop-offer"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.85
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 0
+        },
+        "scene": "SceneId_BlackmereWorkshop"
+      }
+    },
+    {
+      "shot": "reward-result"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 0
+        },
+        "item_delta": {
+          "0xc2": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right1"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.4
+    },
+    {
+      "shot": "right2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "enter-menu"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-member"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "select-item"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-selected"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-prompt"
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "shot": "drop-left"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "shot": "drop-done"
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0xb4": -1,
+          "0xc2": 0
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.12,
+      "wait": 0.6,
+      "times": 4
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "walk_to": [
+        184,
+        168
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "workshop-offer"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.85
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "scene": "SceneId_BlackmereWorkshop",
+        "item_count": {
+          "0xc2": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-result"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "reward-repeat"
+    },
+    {
+      "free": true,
+      "max": 18,
+      "wait": 0.85
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "scene": "SceneId_BlackmereWorkshop",
+        "item_count": {
+          "0xc2": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb3e",
+          "0xb3f"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_BlackmereWorkshop",
+        "flags": {
+          "0xb3e": 1,
+          "0xb3f": 1
+        },
+        "item_count": {
+          "0xc2": 1
+        }
+      }
+    },
+    {
+      "shot": "reward-continued"
+    }
+  ],
+  "name": "mournhollow-hard-nut-full-bag-retry"
+}

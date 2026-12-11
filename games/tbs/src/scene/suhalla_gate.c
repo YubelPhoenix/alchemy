@@ -106,7 +106,8 @@ enum SuhallaGateCheckpointActorId {
   ACTOR_IODEM,
   /// Ash Jenna, an optional challenge after Iodem's report, until she is
   /// beaten (FLAG_DARK_ASH_GATE_FOUGHT).
-  ACTOR_ASH_JENNA
+  ACTOR_ASH_JENNA,
+  ACTOR_GATE_BURGUNDY
 };
 
 /// The actors of the second scene (SuhallaGateDew), numbered in the order
@@ -167,11 +168,21 @@ static void SuhallaGate_TalkToAshJenna(void) {
       SuhallaGate_AshJennaSays();
     }
   }
+  // Isaac knows the hireling gave evidence only after the palace report.
+  // Neither accepting the request nor winning the ambush is sufficient.
+  if (GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED)) {
+    Event_SetMessageId(MsgWeyardAshGateTestimonyIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshGateTestimonyReply);
+    SuhallaGate_AshJennaSays();
+  }
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 5);
   // Only the confirmed Suhalla Ash Jenna formation can own this aftermath.
   if (gFieldWork->encounter == 387) {
+    // Only this encounter may supply the next victory count.
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_DARK_ASH_GATE_PENDING);
     gFieldWork->transition =
         SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
@@ -208,7 +219,8 @@ static void SuhallaGate_AshJennaAftermath(void) {
   // Release the fixed camera now: while it is held, the bottom rows of the
   // map stay scrambled from the battle until it lets go.
   FieldCamera_MoveTo(-1, -1, -1, 0);
-  if (gSaveBlock.sequenceResult != 1) {
+  if (gSaveBlock.entrance != 0 ||
+      GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.sequenceResult != 1) {
     Event_End();
     return;
   }
@@ -450,6 +462,39 @@ static void SuhallaGate_GuardsBlockPassage(void) {
   Event_End();
 }
 
+// A completed Lamakan detour is independent firsthand evidence. A strap
+// by itself, or a merely accepted search, is not a report of deception.
+static void SuhallaGate_OfferAshWarning(s32 firstBriefing) {
+  s32 tolbi = GameFlag_Get(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD);
+  s32 cave = GameFlag_Get(FLAG_DARK_FINALE_DONE) &&
+      GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
+      GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
+  if (!tolbi && !cave) return;
+  if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+    if (firstBriefing) return;
+    Event_SetMessageId(MsgWeyardAshWarningReturned);
+  } else if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_ACCEPTED)) {
+    if (firstBriefing) return;
+    Event_SetMessageId(MsgWeyardAshWarningReminder);
+  } else {
+    Event_SetMessageId(tolbi ? MsgWeyardAshWarningIsaac :
+        MsgWeyardAshWarningCaveReport);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAshWarningRequest);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+    Event_SetMessageId(MsgWeyardAshWarningChoice);
+    FieldMessage_ShowAtActor(ACTOR_WEST_GUARD, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_ASH_WARNING_ACCEPTED);
+      Event_SetMessageId(MsgWeyardAshWarningAccepted);
+    } else {
+      Event_SetMessageId(MsgWeyardAshWarningDeclined);
+    }
+  }
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+}
+
 /// In Suhalla Gate (SceneId_SuhallaGateCheckpoint) after Babi's audience, on
 /// reaching the passage (metatile behavior 10), once: Iodem steps out of the
 /// party and demands to know what happened. "What is the meaning of this!?" The
@@ -558,12 +603,35 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
     Event_SetMessageId(MsgWeyardCampaignAjaGateResolve);
     Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    // Carrying Iodem's separate order preserves the independent reserve.
+    if (GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS)) {
+      Event_SetMessageId(MsgWeyardAjaGateReserveConfirmed);
+      Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+    }
   }
   if (GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK) ?
         MsgWeyardGateSearchCheck : MsgWeyardGateSearchUrgent);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    if (GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_SOURCE) &&
+        GameFlag_Get(FLAG_WEYARD_DOCK_RUMOR_WITNESS)) {
+      Event_SetMessageId(MsgWeyardGateRumorChecked);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
     Event_SetMessageId(MsgWeyardGateSearchReply);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
+  // The desert warning is voluntary and does not identify the attackers.
+  if (GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_DESERT_WARN)) {
+    Event_SetMessageId(MsgWeyardHeartRoadGateReport);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+    Event_SetMessageId(MsgWeyardHeartRoadGateReply);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH) ?
+        MsgWeyardGondowanBriefNorth : MsgWeyardGondowanBriefSouth);
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
   Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
@@ -590,6 +658,7 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   }
   GameFlag_Set(FLAG_SUHALLA_GATE_ATTACK_SEEN);
+  SuhallaGate_OfferAshWarning(1);
   // After the report, Ash Jenna waits off the passage for optional talk.
   Actor_SetPosition(ACTOR_ASH_JENNA, PIXELS(184), PIXELS(388));
   Actor_ConfigureSpriteColor(ACTOR_ASH_JENNA, SPRITE_COLOR_NORMAL);
@@ -603,9 +672,34 @@ static void SuhallaGate_IodemQuestionsGuards(void) {
 /// Afterwards, wounded, he vows to settle the score.
 // The destroyed stores are a separate problem from the warning and Herb gift.
 // A refusal never consumes the offer. A bundle is tracked outside inventory.
+/* The dispatch decision changes available aid, never the main exit. */
+static void SuhallaGate_DispatchRelief(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) return;
+  if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH)) {
+    if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_NORTH_PARCEL)) return;
+    if (PartyInventory_Add(ITEM_HERB) == -1) {
+      Event_SetMessageId(MsgWeyardGondowanParcelFull);
+    } else {
+      GameFlag_Set(FLAG_WEYARD_GONDOWAN_NORTH_PARCEL);
+      Event_SetMessageId(MsgWeyardGondowanParcelHerb);
+    }
+  } else {
+    // A prior request does not mean the cloth has been obtained. A late
+    // dispatch can still fulfill it, but never replace a collected bundle.
+    if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED) ||
+        GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) return;
+    GameFlag_Set(FLAG_WEYARD_GATE_COURIER_DRESSINGS);
+    GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_REQUEST);
+    GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED);
+    Event_SetMessageId(MsgWeyardGondowanCourierCloth);
+  }
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+}
+
 static void SuhallaGate_RequestDressings(void) {
   if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
-    Event_SetMessageId(MsgWeyardGateDressingsWestThanks);
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+        MsgWeyardGondowanCourierWestThanks : MsgWeyardGateDressingsWestThanks);
   } else if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED)) {
     Event_SetMessageId(MsgWeyardGateDressingsWestReturn);
   } else if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST)) {
@@ -629,43 +723,61 @@ static void SuhallaGate_DeliverDressings(void) {
   if (!GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_REQUEST) ||
       !GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_COLLECTED) ||
       GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) return;
-  Event_SetMessageId(MsgWeyardGateDressingsHandOver);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+      MsgWeyardGondowanCourierHandOver : MsgWeyardGateDressingsHandOver);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-  Event_SetMessageId(MsgWeyardGateDressingsEastThanks);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+      MsgWeyardGondowanCourierThanks : MsgWeyardGateDressingsEastThanks);
   Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
   GameFlag_Set(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED);
+}
+
+// The independent reserve is not the supplies destroyed by Ash Jenna.
+// A full bag leaves the reserve available. A deliberate donation or claim
+// closes the choice permanently, independently of the dressing quest.
+static void SuhallaGate_AjaReserveRelief(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_AJA_INDEPENDENT_ORDERS) ||
+      GameFlag_Get(FLAG_WEYARD_AJA_RELIEF_CLAIMED)) return;
+  if (GameFlag_Get(FLAG_WEYARD_AJA_RELIEF_DONATED)) {
+    Event_SetMessageId(MsgWeyardAjaReserveDonatedRepeat);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+    return;
+  }
+  Event_SetMessageId(MsgWeyardAjaReserveGuard);
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  Event_SetMessageId(MsgWeyardAjaReserveTakeChoice);
+  FieldMessage_ShowAtActor(ACTOR_WEST_GUARD, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    GameFlag_Set(FLAG_WEYARD_AJA_RELIEF_DONATED);
+    Event_SetMessageId(MsgWeyardAjaReserveDonated);
+  } else if (PartyInventory_Add(ITEM_VIAL) == -1) {
+    Event_SetMessageId(MsgWeyardAjaReserveFull);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_AJA_RELIEF_CLAIMED);
+    Event_SetMessageId(MsgWeyardAjaReserveVial);
+  }
+  Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
 }
 
 static void SuhallaGate_TalkToWestGuardAfterAttack(void) {
   Event_Start();
   Event_SetMessageId(MsgSuhallaSendHelpFromTower);
   Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  // The roadside warning has meaning only after Iodem's checkpoint briefing.
+  if (GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) &&
+      GameFlag_Get(FLAG_WEYARD_HEART_DESERT_WARN)) {
+    Event_SetMessageId(MsgWeyardHeartRoadWatchFollowup);
+    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
+  }
   if (GameFlag_Get(FLAG_WEYARD_GONDOWAN_DISPATCH_SENT)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GONDOWAN_WARN_NORTH) ?
         MsgWeyardGondowanGateNorth : MsgWeyardGondowanGateSouth);
     Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
   }
-  if (GameFlag_Get(FLAG_WEYARD_ASH_TOLBI_FALSE_LEAD)) {
-    if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
-      Event_SetMessageId(MsgWeyardAshWarningReturned);
-    } else if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_ACCEPTED)) {
-      Event_SetMessageId(MsgWeyardAshWarningReminder);
-    } else {
-      Event_SetMessageId(MsgWeyardAshWarningIsaac);
-      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
-      Event_SetMessageId(MsgWeyardAshWarningRequest);
-      Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
-      Event_SetMessageId(MsgWeyardAshWarningChoice);
-      FieldMessage_ShowAtActor(ACTOR_WEST_GUARD, 0);
-      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
-        GameFlag_Set(FLAG_WEYARD_ASH_WARNING_ACCEPTED);
-        Event_SetMessageId(MsgWeyardAshWarningAccepted);
-      } else {
-        Event_SetMessageId(MsgWeyardAshWarningDeclined);
-      }
-    }
-    Event_ShowMessageAndWait(ACTOR_WEST_GUARD, 0);
-  }
+  SuhallaGate_OfferAshWarning(0);
+  SuhallaGate_AjaReserveRelief();
+  SuhallaGate_DispatchRelief();
   SuhallaGate_RequestDressings();
   Event_End();
 }
@@ -963,10 +1075,14 @@ struct ActorTemplate gSuhallaGateCheckpointActorTemplatesAfterAudience[] = {
     // Ash Jenna waits beside the north passage; passing does not start a fight.
     { SPRITE_ASH_JENNA, FLAG_DARK_ASH_GATE_FOUGHT, MOVEMENT_TYPE_STAND,
         PIXELS(184), 0, PIXELS(388), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+        PIXELS(104), 0, PIXELS(392), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
 struct Trigger gSuhallaGateTriggersOther[] = {
+    { TRIGGER_TALK, ACTOR_GATE_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightGateVisitor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GATE_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightGateVisitorMind) },
     { TRIGGER_TALK, ACTOR_ASH_JENNA, FLAG_DARK_ASH_GATE_FOUGHT, EVENT(SuhallaGate_TalkToAshJenna) },
     { TRIGGER_STEP, 1, CONDITION_ALWAYS, EVENT(SuhallaGate_LeaveForWorldMap) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, SUHALLA_GATE_CHECKPOINT_TO_SUHALLA_GATE_DEW_WEST },
@@ -979,13 +1095,14 @@ struct Trigger gSuhallaGateTriggersOther[] = {
     { TRIGGER_TALK, ACTOR_WEST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToWestGuardAfterAttack) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, CONDITION_ALWAYS, EVENT(SuhallaGate_TalkToEastGuard) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaObeyBabiOrders) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED), MSGNO(MsgWeyardGateWarningWestThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaAshamedBeforeIodem) },
     { PSYNERGY_ON_ACTOR(ABILITY_PLY), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_SUHALLA_GATE_ATTACK_SEEN), EVENT(SuhallaGate_PlyAid) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, FLAG_SUHALLA_GATE_ATTACK_SEEN, MSGNO(MsgSuhallaSeeColossoNextYear) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED), MSGNO(MsgWeyardGateDressingsEastThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_HERB_GIVEN), MSGNO(MsgWeyardGateHerbThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_GATE_PLY_AID), MSGNO(MsgWeyardGatePlyThought) },
-    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, CONDITION_ALWAYS, MSGNO(MsgSuhallaSurvivedAttack) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_GUARD, CONDITION_ALWAYS, MSGNO(MsgWeyardGateUnassistedThought) },
     { TRIGGER_TALK, ACTOR_VANISHING_SOLDIER, FLAG_SUHALLA_GATE_SOLDIER_VANISHED, EVENT(SuhallaGate_SoldierVanishes) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), TRIGGER_SUBJECT_OWN_EFFECT | ACTOR_VANISHING_SOLDIER, FLAG_SUHALLA_GATE_SOLDIER_VANISHED, EVENT(SuhallaGate_SoldierVanishes) },
     { TRIGGERS_END },

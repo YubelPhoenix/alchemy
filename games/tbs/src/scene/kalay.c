@@ -130,6 +130,8 @@
 
 #include "flags.h"
 #include "ash_warp.h"
+#define SARAH_SCENE_SPEAKER_FLAGS (SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT)
+#define SARAH_SCENE_FRAME() FieldCamera_MoveTo(PIXELS(300), -1, PIXELS(358), 0)
 #include "sarah_fight.h"
 #include "djinn_ids.h"
 #include "songs.h"
@@ -582,25 +584,82 @@ const struct Trigger *Kalay_GetTriggers(void) {
 /// Sarah's next message, shown with her own mugshot.
 static void Kalay_SarahSays(void) {
   GameFlag_Set(FLAG_DARK_SARAH_SPEAKING);
-  Event_ShowMessageThenWait(ACTOR_SARAH, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_SARAH | SARAH_SCENE_SPEAKER_FLAGS, 0, 20);
   GameFlag_Clear(FLAG_DARK_SARAH_SPEAKING);
 }
 
 /// Sarah in Kalay, her second fight (stage 1, level 15): a battle Isaac can
 /// pick or leave; a defeat comes back here and she waits to be fought again.
 static void Kalay_TalkToSarah(void) {
+  s32 returning;
   Event_Start();
-  Event_SetMessageId(MsgDarkSarahGreet);
-  Kalay_SarahSays();
-  Event_SetMessageId(MsgWeyardSarahKalayChecked);
-  Kalay_SarahSays();
+  SARAH_SCENE_FRAME();
+  /* Legacy notice holders have already heard the lead. Independent
+   * evidence exchanges below remain available after a refusal. */
+  returning = GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_MET) ||
+              GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE);
+  if (returning) {
+    Event_SetMessageId(MsgWeyardSarahKalayReturn);
+    Kalay_SarahSays();
+  } else {
+    Event_SetMessageId(MsgDarkSarahGreet);
+    Kalay_SarahSays();
+    Event_SetMessageId(MsgWeyardSarahKalayChecked);
+    Kalay_SarahSays();
+  }
+  GameFlag_Set(FLAG_WEYARD_SARAH_KALAY_MET);
   if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
       !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
     Event_SetMessageId(MsgWeyardSarahTracksIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
     Event_SetMessageId(MsgWeyardSarahTracksAnswer);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
+  }
+  /* The second discovery is independent: an earlier conversation must not
+   * suppress a clue found on a later trip. Legacy saves may hear it once. */
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) {
+    Event_SetMessageId(MsgWeyardSarahUpperTrace);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
+    Event_SetMessageId(MsgWeyardSarahUpperTraceReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
+    Event_SetMessageId(MsgWeyardMogallRecordSarahIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
+    Event_SetMessageId(MsgWeyardMogallRecordSarahReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
+  }
+  /* Rescue may be earned after the record was reported. */
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
+    Event_SetMessageId(MsgWeyardMogallRescueSarahIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
+    Event_SetMessageId(MsgWeyardMogallRescueSarahReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_ESCORT_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_ESCORT_SHARED)) {
+    Event_SetMessageId(MsgSarahEscortIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
+    Event_SetMessageId(MsgSarahEscortReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_ESCORT_SHARED);
+  }
+  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
+    Event_SetMessageId(MsgWeyardSarahMournhollowIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
+    Event_SetMessageId(MsgWeyardSarahMournhollowReply);
+    Kalay_SarahSays();
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
   }
   // This action is independent of battle victory; preserve it after defeat.
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
@@ -610,66 +669,38 @@ static void Kalay_TalkToSarah(void) {
     Event_SetMessageId(MsgWeyardSarahKalayNotice);
     Kalay_SarahSays();
     Event_SetMessageId(MsgWeyardKalayMerchantNotice);
-    Event_ShowMessageThenWait(ACTOR_ITEM_MERCHANT, 0, 10);
+    Event_ShowMessageThenWait(ACTOR_ITEM_MERCHANT | SPEAKER_WINDOW_BOTTOM_BAND, 0, 10);
     Event_SetMessageId(MsgWeyardSarahKalayOthers);
     Kalay_SarahSays();
     GameFlag_Set(FLAG_WEYARD_SARAH_KALAY_NOTICE);
     Actor_FaceDirection(ACTOR_ITEM_MERCHANT, FACING_WEST, 0);
     Actor_FaceActor(ACTOR_SARAH, ACTOR_PARTY_LEADER, 0);
   }
-  Event_SetMessageId(MsgDarkSarahIsaac);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
-  Event_SetMessageId(MsgDarkSarahChallenge);
-  Kalay_SarahSays();
+  if (!returning) {
+    Event_SetMessageId(MsgDarkSarahIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SARAH_SCENE_SPEAKER_FLAGS, 0, 2);
+    Event_SetMessageId(GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT)
+                       ? MsgSarahKalayRematch : MsgDarkSarahChallenge);
+    Kalay_SarahSays();
+  }
   // The merchant's missing-person list is independent of Isaac's duel.
   Event_SetMessageId(MsgWeyardSarahSparChoice);
-  FieldMessage_ShowAtActor(ACTOR_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
     Event_SetMessageId(MsgWeyardSarahKalayDefer);
     Kalay_SarahSays();
     Event_End();
     return;
   }
-  GameFlag_Set(FLAG_DARK_SARAH_PENDING);
-  // Her second fight: stage 1 (level 16).
-  GameFlag_Set(FLAG_DARK_SARAH_STAGE_BIT0);
-  GameFlag_Clear(FLAG_DARK_SARAH_STAGE_BIT1);
-  gFieldWork->transition =
-      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
-  Event_SetAfterBattleDestination((s32)&SceneId_Kalay, 0);
-  // A defeat goes to the restart point (the last Sanctum).
-  Event_SetDefeatDestination(-1, -1);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
-  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 1);
+  SARAH_START_BATTLE(1, SceneId_Kalay);
   Event_End();
 }
 
 /// Back from Sarah's battle: after a win she says her last words and goes;
 /// after a defeat she waits.
 static void Kalay_SarahAftermath(void) {
-  GameFlag_Clear(FLAG_DARK_SARAH_PENDING);
-  Event_Start();
-  // The party comes back where it stood to face her, not at the door it
-  // entered by.
-  Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(300), PIXELS(342));
-  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
-  MapGrid_CenterOnFollowedPoint();
-  WaitFrames(1);
-  Event_StartScreenTransition();
-  Event_WaitTransitionFrames();
-  if (gSaveBlock.sequenceResult == -1) {
-    // Release the fixed camera before player control returns.
-    FieldCamera_MoveTo(-1, -1, -1, 0);
-    Event_End();
-    return;
-  }
-  Event_SetMessageId(MsgDarkSarahBeaten);
-  Kalay_SarahSays();
-  SARAH_WALK_AWAY(ACTOR_SARAH);
-  Actor_SetPosition(ACTOR_SARAH, PIXELS(0), PIXELS(0));
-  GameFlag_Set(FLAG_DARK_SARAH_FOUGHT);
-  FieldCamera_MoveTo(-1, -1, -1, 0);
-  Event_End();
+  SARAH_AFTERMATH_BY(ACTOR_SARAH, 300, 342, MsgDarkSarahBeaten,
+                     FLAG_DARK_SARAH_FOUGHT, SARAH_WALK_AWAY(ACTOR_SARAH));
 }
 
 // A witness mistakes Mia for someone who has been asking about her party.
@@ -927,11 +958,11 @@ static void Kalay_TalkToTunnelHeart(void) {
 }
 
 // A written report is local quest state, not an inventory item or a passage unlock.
-// Keep Heart's visit out of the report; the record alone establishes the collapse.
+// Keep Heart's private visit out of the report; it is not a prerequisite.
+// The two women have already been encountered during the tunnel survey.
 static s32 Kalay_SurveyReportAvailable(void) {
   return GameFlag_Get(FLAG_WEYARD_SURVEY_RECORD_READ) &&
       GameFlag_Get(FLAG_SURVEY_WINCH_OPEN) &&
-      GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
       GameFlag_Get(FLAG_WEYARD_TUNNEL_SURVEY) &&
       GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY);
 }
@@ -972,20 +1003,27 @@ static void Kalay_DeliverSurveyReport(void) {
 
 /* A separate report about the guardian, independent of the lower drain.
  * Retain the soldier's established conversation before the new follow-up. */
+/* Both members of the Kalay watch can relay the news. Keep the town
+ * conversation and the tunnel inquiry independent of the shared report. */
+static void Kalay_RelaySurveyGuardian(s32 guard) {
+  if (!GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) return;
+  if (GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
+    Kalay_PairSay(GameFlag_Get(FLAG_SURVEY_CREW_TOOLS_RETURNED) ?
+        MsgWeyardSurveyCrewClosed : MsgSurveyGuardianRepeat, guard);
+  } else {
+    Kalay_PairSay(GameFlag_Get(FLAG_SURVEY_ANCIENT_WARNING_READ) ?
+        MsgSurveyGuardianIsaac : MsgSurveyGuardianDirectReport, ACTOR_PARTY_LEADER);
+    Kalay_PairSay(MsgSurveyGuardianSoldier, guard);
+    GameFlag_Set(FLAG_SURVEY_GUARDIAN_REPORTED);
+  }
+}
+
 static void Kalay_ReportSurveyGuardian(void) {
   Event_Start();
   Kalay_PairSay(GameFlag_Get(FLAG_WEYARD_SURVEY_REPORT_DELIVERED) ?
       MsgWeyardKalaySurveyPatrol : MsgKalaySoldiersProtectPeace,
       ACTOR_SOLDIER_PROTECTING_THE_PEACE);
-  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN)) {
-    if (GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
-      Kalay_PairSay(MsgSurveyGuardianRepeat, ACTOR_SOLDIER_PROTECTING_THE_PEACE);
-    } else {
-      Kalay_PairSay(MsgSurveyGuardianIsaac, ACTOR_PARTY_LEADER);
-      Kalay_PairSay(MsgSurveyGuardianSoldier, ACTOR_SOLDIER_PROTECTING_THE_PEACE);
-      GameFlag_Set(FLAG_SURVEY_GUARDIAN_REPORTED);
-    }
-  }
+  Kalay_RelaySurveyGuardian(ACTOR_SOLDIER_PROTECTING_THE_PEACE);
   Event_End();
 }
 
@@ -1017,8 +1055,24 @@ static void Kalay_TalkAboutForeignTraveler(void) {
   Event_End();
 }
 
+/* Only Mia, after a confirmed victory, can correct this witness's account.
+ * Do not disclose Kegare's name or claim that all danger has ended. */
+static void Kalay_KegareWitnessCorrection(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED) ||
+      !GameFlag_Get(FLAG_DARK_KEGARE_WON) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_WEYARD_KEGARE_KALAY_CORRECTED)) return;
+  Event_SetMessageId(MsgWeyardKegareKalayCorrectMia);
+  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_SetMessageId(MsgWeyardKegareKalayCorrectWitness);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  GameFlag_Set(FLAG_WEYARD_KEGARE_KALAY_CORRECTED);
+}
+
 static void Kalay_MiaReputationFollowup(void) {
-  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED) || !Actor_GetById(ACTOR_MIA)) return;
+  // A party member need not have a visible field actor to speak.
+  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA))) return;
   Event_SetMessageId(MsgWeyardKalayMiaShopCleared);
   Event_ShowMessageAndWait(ACTOR_MIA, 0);
   Event_SetMessageId(MsgWeyardKalayWitnessShopCleared);
@@ -1031,11 +1085,32 @@ static void Kalay_MiaReputationFollowup(void) {
   }
 }
 
+/* Only witnessed impersonation can justify this voluntary warning. The
+ * actual caravan contact sets delivery; no route or private names are shared. */
+static void Kalay_KegareRouteWarning(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED) ||
+      !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_WON) ||
+      GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED)) return;
+  Event_SetMessageId(MsgWeyardKegareRouteOffer);
+  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_SetMessageId(MsgWeyardKegareRouteChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    GameFlag_Set(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED);
+    Event_SetMessageId(MsgWeyardKegareRouteAccept);
+  } else Event_SetMessageId(MsgWeyardKegareRouteDecline);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+}
+
 static void Kalay_RepeatMiaDouble(void) {
   Event_Start();
-  Event_SetMessageId(MsgWeyardKegareKalayRepeat);
+  Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_KEGARE_KALAY_CORRECTED) ?
+      MsgWeyardKegareKalayCorrectRepeat : MsgWeyardKegareKalayRepeat);
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
   Kalay_MiaReputationFollowup();
+  Kalay_KegareWitnessCorrection();
+  Kalay_KegareRouteWarning();
   Event_End();
 }
 
@@ -1043,6 +1118,11 @@ static void Kalay_WitnessMiaDouble(void) {
   Event_Start();
   Event_SetMessageId(MsgKalayLamakanTrouble);
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
+  // Joined-party history is not proof that Mia is currently available.
+  if (!GameFlag_Get(FLAG_IN_PARTY(MIA))) {
+    Event_End();
+    return;
+  }
   Event_SetMessageId(MsgWeyardKegareKalayWitness);
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
   Event_SetMessageId(MsgWeyardKegareKalayMia);
@@ -1063,6 +1143,8 @@ static void Kalay_WitnessMiaDouble(void) {
   Event_ShowMessageAndWait(ACTOR_WOMAN_ON_LAMAKAN_DESERT, 0);
   Kalay_MiaReputationFollowup();
   GameFlag_Set(FLAG_WEYARD_MIA_DOUBLE_WITNESSED);
+  Kalay_KegareWitnessCorrection();
+  Kalay_KegareRouteWarning();
   Event_End();
 }
 
@@ -1086,6 +1168,73 @@ static void Kalay_ReceiveAjaLetterWarning(void) {
     Event_SetMessageId(MsgWeyardAjaLetterGuardAfter);
     Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
   }
+  if (GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_REPORTED) &&
+      GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN)) {
+    if (!GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
+      Event_SetMessageId(MsgWeyardAjaCargoGuardIsaac);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardAjaCargoGuardReply);
+      Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
+      GameFlag_Set(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED);
+    } else {
+      Event_SetMessageId(MsgWeyardAjaCargoGuardAfter);
+      Event_ShowMessageAndWait(ACTOR_WELCOMING_SOLDIER, 0);
+    }
+  }
+  Event_End();
+}
+
+// The returned signed account changes how caravan families view the records.
+// Keep the separate warning from the watch if it was actually delivered.
+static void Kalay_DeliverKegareRouteWarning(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED) ||
+      !GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) return;
+  if (!GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardKegareRouteRelay);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardKegareRouteReply);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+    GameFlag_Set(FLAG_WEYARD_KEGARE_WARNING_DELIVERED);
+  } else {
+    Event_SetMessageId(MsgWeyardKegareRouteRepeat);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+}
+static void Kalay_CaravanWarningOnly(void) {
+  Event_Start();
+  Event_SetMessageId(MsgKalayHammetOnJourney);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardAjaLetterCaravan);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+  Kalay_DeliverKegareRouteWarning();
+  Event_End();
+}
+
+static void Kalay_CaravanAccountAftermath(void) {
+  Event_Start();
+  if (GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardAjaLetterCaravan);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
+    Event_SetMessageId(MsgWeyardAjaCaravanAccountAfter);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+  // The Suhalla relay is independent of the Kalay account and warning.
+  // Report only the local refusal; no claim that other posts obey it.
+  if (GameFlag_Get(FLAG_WEYARD_AJA_SUHALLA_RELAY)) {
+    Event_SetMessageId(MsgWeyardAjaCaravanRelayIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardAjaCaravanRelayReply);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
+    Event_SetMessageId(MsgWeyardAjaCargoCaravanAfter);
+    Event_ShowMessageAndWait(ACTOR_WOMAN_ON_HAMMETS_CARAVANS, 0);
+  }
+  Kalay_DeliverKegareRouteWarning();
   Event_End();
 }
 
@@ -1094,7 +1243,13 @@ static void Kalay_ReceiveAjaLetterWarning(void) {
 static void Kalay_AjaAccount(void) {
   if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) return;
   if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
-    Event_SetMessageId(MsgWeyardAjaAccountWorkerRepeat);
+    if (GameFlag_Get(FLAG_WEYARD_AJA_SUHALLA_RELAY)) {
+      Event_SetMessageId(MsgWeyardAjaKalayRelayIsaac);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+      Event_SetMessageId(MsgWeyardAjaKalayRelayWorker);
+    } else {
+      Event_SetMessageId(MsgWeyardAjaAccountWorkerRepeat);
+    }
   } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RESOLVED)) {
     Event_SetMessageId(MsgWeyardAjaAccountIsaacReturn);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
@@ -1102,6 +1257,10 @@ static void Kalay_AjaAccount(void) {
       Event_SetMessageId(MsgWeyardAjaAccountLetterLink);
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
+    Event_SetMessageId(MsgWeyardAjaAccountWorkerBurden);
+    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    Event_SetMessageId(MsgWeyardAjaAccountIsaacBurden);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardAjaAccountWorkerReturn);
     GameFlag_Set(FLAG_WEYARD_AJA_ACCOUNT_RETURNED);
   } else if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_ACCEPTED)) {
@@ -1121,8 +1280,52 @@ static void Kalay_AjaAccount(void) {
   Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
 }
 
+// The docket closes either way. The allowance comes from the merchant,
+// not from the relief cargo already left with the miners. No new save flag.
+static void Kalay_OfferReliefTravelAllowance(void) {
+  s32 before, received;
+  if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) ||
+      GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) return;
+  // Legacy saves that first file after Colosso do not reopen the travel offer.
+  if (GameFlag_Get(FLAG_COLOSSO_OVER)) {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+    return;
+  }
+  Event_SetMessageId(MsgWeyardAltinTravelAllowance);
+  FieldMessage_ShowAtActor(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    before = gSaveBlock.coins;
+    // No yield between recording the filing and changing the wallet.
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+    Party_AdjustCoins(100);
+    received = gSaveBlock.coins - before;
+    if (received > 0) {
+      MessageArgument_Push(received, MESSAGE_ARGUMENT_NUMBER);
+      FieldMessage_Show(MsgGotCoins, 1);
+    }
+    Event_SetMessageId(MsgWeyardAltinTravelAllowanceAccept);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FILED);
+    Event_SetMessageId(MsgWeyardAltinTravelAllowanceLeave);
+  }
+  Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+}
+
 static void Kalay_TalkAboutAjaRecords(void) {
   Event_Start();
+  // Independent of the optional signed account and the Bilibin warning.
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FILED)) {
+    Event_SetMessageId(MsgWeyardAltinSupplyKalay);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    if (GameFlag_Get(FLAG_WEYARD_MOGALL_FREIGHT_HEARD)) {
+      Event_SetMessageId(MsgWeyardAltinFreightFiling);
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
+    Event_SetMessageId(MsgWeyardAltinSupplyKalayReply);
+    Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
+    Kalay_OfferReliefTravelAllowance();
+  }
   if (!GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED)) {
     Event_SetMessageId(MsgKalayHammetBusinessSkill);
     Event_ShowMessageAndWait(ACTOR_STRONGMAN_ON_HAMMETS_KNACK, 0);
@@ -1164,6 +1367,15 @@ static void Kalay_AskAboutCaveAccess(void) {
 
   leader = Actor_GetById(ACTOR_PARTY_LEADER);
   relativeFacing = (leader->facing + 0xfffff000) << 16;
+  /* Returning explorers can report directly to the watch at the tunnel.
+   * Do not intercept ordinary cave access or the separate written report. */
+  if (GameFlag_Get(FLAG_SURVEY_GOLEM_BEATEN) &&
+      !GameFlag_Get(FLAG_SURVEY_GUARDIAN_REPORTED)) {
+    Event_Start();
+    Kalay_RelaySurveyGuardian(ACTOR_TUNNEL_GUARD);
+    Event_End();
+    return;
+  }
   if (relativeFacing > 0x60000000) {
     Event_Start();
     Actor_LinkPair(ACTOR_PARTY_LEADER, ACTOR_TUNNEL_GUARD, 0);
@@ -1254,6 +1466,7 @@ static s32 Kalay_MerchantPrivacyAvailable(void) {
   return GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) &&
          GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED) &&
          GameFlag_Get(FLAG_MIA_JOINED_PARTY) &&
+         GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
          !GameFlag_Get(FLAG_WEYARD_KALAY_LIST_PRIVACY);
 }
 
@@ -1296,6 +1509,39 @@ static void Kalay_RouteRelay(void) {
   Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
 }
 
+/* Never infer receipt from the two independent local arrangements. The
+ * resident must actually have entrusted the list to the party first. */
+/* A sealed parcel is quest cargo, not a party inventory item. The
+ * private list stays with the merchant; no names travel with the oil. */
+static void Kalay_SarahOilDispatch(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_CARRIED) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_OIL_CARRIED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_OIL_DELIVERED)) return;
+  Event_SetMessageId(MsgWeyardSarahOilOffer);
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+  Event_SetMessageId(MsgWeyardSarahOilChoice);
+  Event_OpenMessage(ACTOR_ITEM_MERCHANT, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardSarahOilDefer);
+  } else {
+    GameFlag_Set(FLAG_WEYARD_SARAH_OIL_CARRIED);
+    Event_SetMessageId(MsgWeyardSarahOilAccept);
+  }
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+}
+
+static void Kalay_SarahReliefReceipt(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_CARRIED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED)) return;
+  Event_SetMessageId(MsgWeyardKalayLaliveroReport);
+  Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
+  GameFlag_Set(FLAG_WEYARD_SARAH_RELIEF_DELIVERED);
+}
+
 /// In Kalay, across the counter, the leader facing east, the item shop opens;
 /// from elsewhere the merchant praises Lady Layana.
 static void Kalay_TalkToItemMerchant(void) {
@@ -1323,12 +1569,8 @@ static void Kalay_TalkToItemMerchant(void) {
         Event_SetMessageId(MsgWeyardKalayListRepeat);
         Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
       }
-      // Sarah's Lalivero scene only promises to send names to Kalay if
-      // this list already existed. Both witnessed events are required.
-      if (GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF)) {
-        Event_SetMessageId(MsgWeyardKalayLaliveroReport);
-        Event_ShowMessageAndWait(ACTOR_ITEM_MERCHANT, 0);
-      }
+      Kalay_SarahReliefReceipt();
+      Kalay_SarahOilDispatch();
     }
     Kalay_TravelerLead();
     Kalay_RouteRelay();
@@ -3395,6 +3637,8 @@ struct SceneEntrance gKalay_TownEntrances[] = {
      0, -1, -1, -1, -1, 0},
     {KALAY_FROM_KALAY_TUNNEL_TREASURE_ROOM, CONDITION_ALWAYS, 440, 0, 88,
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {SARAH_RETURN_ENTRANCE, CONDITION_ALWAYS, 224, 0, 280, FACING_SOUTH, 0,
+     -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3681,10 +3925,15 @@ struct Trigger gKalay_TownTriggers[] = {
     { TRIGGER_STEP, 10, CONDITION_ALWAYS, EVENT(Kalay_WatchTourGroupDeparture) },
     { TRIGGER_TALK, ACTOR_WELCOMING_SOLDIER, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN), EVENT(Kalay_ReceiveAjaLetterWarning) },
     { TRIGGER_TALK, ACTOR_WELCOMING_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgKalayWelcomeInPeace) },
+    { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_GOLEM_BEATEN), EVENT(Kalay_ReportSurveyGuardian) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_SURVEY_ANCIENT_WARNING_READ), EVENT(Kalay_ReportSurveyGuardian) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrol) },
     { TRIGGER_TALK, ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersProtectPeace) },
     { TRIGGER_TALK, ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetGenerousMerchant) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED), EVENT(Kalay_CaravanAccountAftermath) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_SUHALLA_RELAY), EVENT(Kalay_CaravanAccountAftermath) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), EVENT(Kalay_CaravanAccountAftermath) },
+    { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_KEGARE_WARNING_ACCEPTED), EVENT(Kalay_CaravanWarningOnly) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravan) },
     { TRIGGER_TALK, ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetOnJourney) },
     { TRIGGER_TALK, ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalayNorthernBridgeRebuilt) },
@@ -3710,9 +3959,13 @@ struct Trigger gKalay_TownTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, IF_FLAG_SET(FLAG_WEYARD_SURVEY_REPORT_DELIVERED), MSGNO(MsgWeyardKalaySurveyPatrolMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_SOLDIER_PROTECTING_THE_PEACE, CONDITION_ALWAYS, MSGNO(MsgKalayGuardsJudgeVisitors) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_YOUNG_MAN_ON_HAMMET_THE_MERCHANT, CONDITION_ALWAYS, MSGNO(MsgKalayHammetPeaceAndLiberty) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_KEGARE_WARNING_DELIVERED), MSGNO(MsgWeyardKegareRouteThought) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED), MSGNO(MsgWeyardAjaCargoCaravanMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_ACCOUNT_RETURNED), MSGNO(MsgWeyardAjaCaravanAccountMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, IF_FLAG_SET(FLAG_WEYARD_AJA_LETTER_WARNING_DELIVERED), MSGNO(MsgWeyardAjaLetterCaravanMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_HAMMETS_CARAVANS, CONDITION_ALWAYS, MSGNO(MsgKalayHammetCanBeRash) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_MAN_ON_THE_REBUILT_BRIDGE, CONDITION_ALWAYS, MSGNO(MsgKalaySoldiersWentToVault) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_WEYARD_KEGARE_KALAY_CORRECTED), MSGNO(MsgWeyardKegareKalayCorrectThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_WEYARD_MIA_DOUBLE_WITNESSED), MSGNO(MsgWeyardKalayWitnessAfterThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, IF_FLAG_SET(FLAG_MIA_JOINED_PARTY), MSGNO(MsgWeyardKegareKalayThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_ON_LAMAKAN_DESERT, CONDITION_ALWAYS, MSGNO(MsgKalayStrangeEvents) },

@@ -31,6 +31,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ashfall_devkit/runner'))
 from qt_driver import Session, Gdb  # noqa: E402
 
+DEFEND_LABEL = [None]           # the command name box showing Defend (learned on the first row)
+HEADLESS = False                # --backend headless: libmgba 0.10.5, one `run 1` per game frame
+
 # struct offsets (games/tbs/include; see the module docstring)
 WORK_OBJECTS = 116          # BattleWork.objects
 OBJECT_SIZE = 44            # sizeof(struct BattleObject)
@@ -87,6 +90,20 @@ class Stepper:
         raise IOError('no stop after continue')
 
 
+class FrameStepper:
+    """Headless: the core stops at the end of every frame by itself, so a step is one frame."""
+    def __init__(self, session): self.s = session
+    def arm(self): pass
+    def disarm(self): pass
+    def step(self): self.s.run(1)
+
+
+def pause(s, seconds):
+    """Wall clock with Qt; game time headless."""
+    if HEADLESS: s.advance(seconds)
+    else: time.sleep(seconds)
+
+
 class Reader:
     def __init__(self, g, sym):
         self.g, self.sym = g, sym
@@ -139,12 +156,46 @@ def menu_up(img):
     return px[0] < 60 and px[1] > 80 and px[2] > 120
 
 
+def label(img):
+    """The text inside the command name box ("Attack", ...). Inside the box only: the selected icon to its
+    left pulses, so a crop that touches it differs from frame to frame."""
+    return img.convert('RGB').crop((184, 141, 236, 153)).tobytes()
+
+
+def same_label(a, b):
+    """Equal but for a few pixels (at most 2% of the text box differ)."""
+    if a is None or b is None or len(a) != len(b): return False
+    diff = sum(1 for i in range(0, len(a), 3) if a[i:i + 3] != b[i:i + 3])
+    return diff <= len(a) // 3 // 50
+
+
 def portrait(img):
     return tuple(img.getpixel((x, 140))[:3] for x in (4, 10, 16, 22))
 
 
-def defend_all(s, log):
+def defend_all(s, log, shots=None):
     """At the round's first menu: Fight, then Defend for each member."""
+    if HEADLESS:
+        # Defend is always the last icon, but the row's length varies (Summon only while a Djinni is on
+        # standby, Djinn only when enough are set) and the row remembers its last choice, so no fixed count of
+        # presses is right. On the battle's first row the cursor is on Attack: one LEFT wraps to Defend, and the
+        # name box's picture there becomes the Defend template; later rows press LEFT until the name box shows it.
+        s.press('A', 1.0)
+        for member in range(4):
+            presses = 0
+            if DEFEND_LABEL[0] is None:
+                s.press('LEFT', 0.4); presses = 1
+                DEFEND_LABEL[0] = label(s.frame())
+            else:
+                while not same_label(label(s.frame()), DEFEND_LABEL[0]):
+                    if presses >= 7:
+                        if shots is not None: s.frame(shots / f'member{member}-lost.png')
+                        raise SystemExit(f'member {member}: the name box never showed Defend; see {shots}')
+                    s.press('LEFT', 0.4); presses += 1
+            if shots is not None: s.frame(shots / f'member{member}-defend.png')
+            s.press('A', 1.0)
+            log.append(f'member {member}: Defend after {presses} LEFT')
+        return
     s.press('A', 0.9)
     for member in range(4):
         start = portrait(s.frame())
@@ -155,6 +206,17 @@ def defend_all(s, log):
             if portrait(img) != start or not menu_up(img): break
             s.press('A', 0.7)
         log.append(f'member {member}: defend')
+
+
+def wait_menu(s, log, what, limit=90):
+    """Free-running: press A for any waiting message until the command menu."""
+    t0, presses = (s.frames / 60 if HEADLESS else time.time()), 0
+    while True:
+        pause(s, 0.6)
+        if menu_up(s.frame()): return
+        if (s.frames / 60 if HEADLESS else time.time()) - t0 > limit: raise SystemExit(f'{what}: no command menu after {limit}s')
+        s.press('A', 0.4); presses += 1
+        log.append(f'{what}: A for a message ({presses})')
 
 
 def busy(st):
@@ -202,7 +264,9 @@ def measure(trace):
         if hit:
             out.update(contact=hit[0], contact_after_arrive=hit[0] - arrive,
                        frame_at_contact=e[hit[0]]['frame'], pose_at_contact=e[hit[0]]['pose'])
-        ret = e[far:back] if back is not None else e[far:]
+        # The walk back: from the first frame she leaves the stop (the strike itself is held at the stop).
+        home = next((i for i in range(far, len(e)) if dist[i] < dist[far] - 0.5), far)
+        ret = e[home:back] if back is not None else e[home:]
         out['return_poses'] = sorted({(v['pose'], v['frame']) for v in ret if v['pose'] is not None})
     else:
         hit = next((i for i, t in enumerate(trace) for p in t['party'] if p.get('pose') == 5), None)
@@ -214,21 +278,36 @@ def measure(trace):
     bad = {}
     for t in trace:
         for p in t['party']:
-            if p.get('frame') in (None, 255) or p.get('anim') is None:
+            # frame 255 with a sprite anim is a pose held past its last frame (the damage pose under a long
+            # message), and the sprite is still drawn: pass-398 capture, Ivan under Barrage. Missing is no anim.
+            if p.get('anim') is None or p.get('frame') is None:
                 bad.setdefault(p['unit'], 0); bad[p['unit']] += 1
     out['party_frames_missing'] = bad
     return out
 
 
-def sheet(images, labels, path, cols=10):
+def sheet(images, labels, path, cols=10, w=120, h=80):
+    """Every frame at half size, labelled with its index, game frame, pose,
+    shown frame and height."""
     from PIL import Image, ImageDraw
-    w, h = 240, 160
     rows = (len(images) + cols - 1) // cols
-    out = Image.new('RGB', (cols * w, rows * (h + 12)), (20, 20, 20))
+    out = Image.new('RGB', (cols * w, rows * (h + 11)), (20, 20, 20))
     d = ImageDraw.Draw(out)
     for k, (im, lab) in enumerate(zip(images, labels)):
-        x, y = (k % cols) * w, (k // cols) * (h + 12)
-        out.paste(im.convert('RGB'), (x, y + 12)); d.text((x + 2, y), lab, fill=(255, 255, 0))
+        x, y = (k % cols) * w, (k // cols) * (h + 11)
+        out.paste(im.convert('RGB').resize((w, h)), (x, y + 11)); d.text((x + 1, y), lab, fill=(255, 255, 0))
+    out.save(path, optimize=True)
+
+
+def keyframes(images, m, path):
+    """Full-size strip of the moments the measurements name."""
+    from PIL import Image, ImageDraw
+    keys = [(k, m.get(k)) for k in ('leave', 'arrive', 'contact', 'returned_at')]
+    keys = [(k, i) for k, i in keys if isinstance(i, int) and 0 <= i < len(images)] + [('final', len(images) - 1)]
+    out = Image.new('RGB', (len(keys) * 244, 176), (20, 20, 20))
+    d = ImageDraw.Draw(out)
+    for n, (k, i) in enumerate(keys):
+        out.paste(images[i].convert('RGB'), (n * 244, 14)); d.text((n * 244 + 2, 1), f'{k} (frame {i})', fill=(255, 255, 0))
     out.save(path, optimize=True)
 
 
@@ -237,74 +316,114 @@ def write_span(out, name, trace, images):
     m = measure(trace)
     (out / f'{name}.json').write_text(json.dumps(dict(measure=m, trace=trace), indent=1))
     rt = images[::2]
-    rt[0].save(out / f'{name}.gif', save_all=True, append_images=rt[1:], duration=33, loop=0)
+    rt[0].save(out / f'{name}.gif', save_all=True, append_images=rt[1:], duration=33, loop=0, optimize=True)
     labels = []
     for i, t in enumerate(trace):
         e = t['enemy']
-        labels.append(f"{i} f{t['f']} p{e['pose']} fr{e['frame']} y{-e['y']:.0f}")
+        labels.append(f"{i} p{e['pose']} fr{e['frame']} y{-e['y']:.0f}")
     sheet(images, labels, out / f'{name}-sheet.png')
+    keyframes(images, m, out / f'{name}-keys.png')
     return m
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rom', required=True); ap.add_argument('--elf', required=True)
-    ap.add_argument('--appdir', required=True); ap.add_argument('--out', required=True)
+    ap.add_argument('--appdir'); ap.add_argument('--out', required=True)
+    ap.add_argument('--backend', choices=('qt', 'headless'), default='qt')
     ap.add_argument('--rounds', type=int, default=8); ap.add_argument('--label', default='enemy')
     ap.add_argument('--max-round-frames', type=int, default=2400)
+    ap.add_argument('--entry-frames', type=int, default=240)
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     sym = symbols(a.elf)
     log, summary = [], dict(label=a.label, evidence='diagnostic native gameplay, frame-stepped', actions=[])
-    s = Session(Path(a.appdir), Path(a.rom), out / 'session', gdb=True, isolate=False, gdb_port=2345)
+    global HEADLESS
+    HEADLESS = a.backend == 'headless'
+    if HEADLESS:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'ashfall_devkit/runner/headless'))
+        from headless_driver import HeadlessSession
+        s = HeadlessSession(Path(a.rom), out / 'session')
+        summary['evidence'] = 'diagnostic native gameplay, frame-stepped (headless libmgba 0.10.5, game time)'
+    else:
+        if not a.appdir: raise SystemExit('--appdir is required with the Qt backend')
+        s = Session(Path(a.appdir), Path(a.rom), out / 'session', gdb=True, isolate=False, gdb_port=2345)
     s.start()
     try:
         g = s.gdb(); g.resume()
-        st = Stepper(g, sym['Oam_BuildBuffer']); rd = Reader(g, sym)
+        st = FrameStepper(s) if HEADLESS else Stepper(g, sym['Oam_BuildBuffer']); rd = Reader(g, sym)
         # battle entry: step from the first battle frame to the first menu
-        t0 = time.time()
-        while time.time() - t0 < 60:
+        for _ in range(300):
             g.halt(); ok = rd.state(); g.resume()
             if ok: break
-            time.sleep(0.2)
+            pause(s, 0.2)
         else:
             raise SystemExit('the battle never started')
         st.arm()
         entry, eimg = [], []
-        for _ in range(1500):
+        while len(entry) < a.entry_frames:
             st.step(); state = rd.state()
             if state is None: continue
-            img = s.frame(); entry.append(state); eimg.append(img)
-            if menu_up(img): break
+            entry.append(state); eimg.append(s.frame())
+        # Offsets: the enemy stands on its anchor and its sprite anim appears
+        # within the entry window (it is allocated a few frames in).
         e0 = entry[0]['enemy']
-        summary['offsets_check'] = dict(anchor=(e0['ax'], e0['az']), position=(e0['x'], e0['z']), anim=e0['anim'])
-        if abs(e0['x'] - e0['ax']) > 2 or abs(e0['z'] - e0['az']) > 2 or e0['anim'] is None:
+        anims = {t['enemy']['anim'] for t in entry} - {None}
+        summary['offsets_check'] = dict(anchor=(e0['ax'], e0['az']), position=(e0['x'], e0['z']), anims=sorted(anims))
+        if abs(e0['x'] - e0['ax']) > 2 or abs(e0['z'] - e0['az']) > 2 or not anims:
             raise SystemExit(f'offset check failed: {summary["offsets_check"]}')
         m = write_span(out / 'entry', 'entry', entry, eimg)
         summary['entry'] = dict(frames=len(entry), poses=m['poses'], rear_frames=m['rear_frames'],
-                                yaw=[entry[0]['yaw'], entry[-1]['yaw']])
+                                yaw=[entry[0]['yaw'], entry[-1]['yaw']],
+                                party_frames_missing=m['party_frames_missing'])
         st.disarm()
         for rnd in range(a.rounds):
-            t0 = time.time()
-            while not menu_up(s.frame()):
-                if time.time() - t0 > 90: raise SystemExit(f'round {rnd}: no menu')
-                time.sleep(0.3)
-            defend_all(s, log)
+            wait_menu(s, log, f'round {rnd + 1}')
+            shots = out / f'inputs-round{rnd + 1:02d}'; shots.mkdir(exist_ok=True)
+            defend_all(s, log, shots if HEADLESS else None)
             st.arm()
-            trace, imgs, quiet = [], [], 0
+            trace, imgs, quiet, still, prev, held, estill, eprev = [], [], 0, 0, None, 0, 0, None
             for n in range(a.max_round_frames):
                 st.step(); state = rd.state()
                 if state is None: continue
                 img = s.frame(); trace.append(state); imgs.append(img)
-                if n > 30 and menu_up(img): break
+                # Probe (pass 398): the stretch after the strike, every 60 frames, and the frame the menu returns.
+                if HEADLESS and ((n % 60 == 0 and n >= 240) or (rnd == 0 and n % 20 == 0)):
+                    probe = out / f'probe-round{rnd + 1:02d}'; probe.mkdir(exist_ok=True); img.save(probe / f'f{n:05d}.png')
+                if n > 30 and menu_up(img) and not held:
+                    if HEADLESS: img.save(out / f'probe-round{rnd + 1:02d}-menu-f{n:05d}.png')
+                    break
                 quiet = 0 if busy(state) else quiet + 1
-                if quiet > 900:   # a message waiting for A
-                    st.disarm(); s.press('A', 0.5); st.arm(); quiet = 0
+                # Nothing at all changes (a message waits for A while the enemy holds a pose): same picture of
+                # the enemy and party for 240 frames.
+                sig = json.dumps([state['enemy'], [(p.get('x'), p.get('z'), p.get('pose'), p.get('frame')) for p in state['party']]], sort_keys=True)
+                if HEADLESS and prev is not None and sig != prev and n >= 240 and len(log) < 400:
+                    a_, b_ = json.loads(prev), json.loads(sig)
+                    log.append(f'round {rnd + 1}: frame {n} changed: ' + ('enemy ' + json.dumps({k: b_[0][k] for k in b_[0] if a_[0].get(k) != b_[0][k]}) if a_[0] != b_[0] else 'party ' + json.dumps(b_[1])))
+                still = still + 1 if sig == prev else 0; prev = sig
+                # The enemy alone frozen (the party's idle frames keep changing, so `still` never fills while a
+                # damage message waits under a held strike pose).
+                esig = json.dumps(state['enemy'], sort_keys=True)
+                estill = estill + 1 if esig == eprev else 0; eprev = esig
+                if HEADLESS and held:                           # keep recording while A is down
+                    held -= 1
+                    if held == 0: s._cmd('keys 0')
+                elif quiet > 300 or (HEADLESS and (still > 240 or estill > 90)):  # a message waiting for A
+                    if HEADLESS:
+                        # Hold A for 8 frames through the stepper, so every frame after it (the enemy's walk
+                        # back to its spot happens here) is traced; s.press would run them unrecorded.
+                        # 8 frames was not enough: the waiting damage message only took A held through a
+                        # longer window (the press that worked was the one left down past the loop's end).
+                        s._cmd('keys 1'); held = 40
+                    else:
+                        st.disarm(); s.press('A', 0.5); st.arm()
+                    quiet = still = estill = 0
+                    log.append(f'round {rnd + 1}: A for a waiting message at frame {n}')
+            if HEADLESS and held: s._cmd('keys 0')
             st.disarm()
             for k, (lo, hi) in enumerate(segments(trace)):
                 name = f'round{rnd + 1:02d}-action{k + 1}'
                 m = write_span(out / name, name, trace[lo:hi + 1], imgs[lo:hi + 1])
-                m.pop('poses', None)
                 summary['actions'].append(dict(name=name, **m))
                 print(name, json.dumps(m), flush=True)
             (out / 'summary.json').write_text(json.dumps(summary, indent=1))

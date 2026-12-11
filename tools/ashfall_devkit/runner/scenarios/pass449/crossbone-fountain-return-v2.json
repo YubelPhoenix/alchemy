@@ -1,0 +1,49 @@
+{
+  "name": "expanded-crossbone-fountain-return-v2",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCrossbone",
+    "entrance": 1,
+    "xz": [
+      152,
+      504
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.95,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFountain"
+      }
+    },
+    {
+      "shot": "arrived"
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralCrossbone"
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

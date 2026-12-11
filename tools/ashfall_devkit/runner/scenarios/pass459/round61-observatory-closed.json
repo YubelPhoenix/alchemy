@@ -1,0 +1,63 @@
+{
+  "name": "round61-observatory-closed",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ObservatoryHall",
+    "entrance": 1,
+    "xz": [
+      280,
+      72
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xce7",
+      "0xce8",
+      "0xce9",
+      "0xcea",
+      "0xceb",
+      "0xcef",
+      "0xcf0"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xcea": 0
+        }
+      }
+    },
+    {
+      "shot": "closed-gate"
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ObservatoryHall",
+        "flags": {
+          "0xcea": 0
+        },
+        "z": {
+          "min": 64,
+          "max": 80
+        }
+      }
+    },
+    {
+      "shot": "closed-blocks"
+    }
+  ]
+}

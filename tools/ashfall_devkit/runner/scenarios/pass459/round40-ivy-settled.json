@@ -1,0 +1,139 @@
+{
+  "name": "Round40 earned ivy clearance",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCaveEntrance",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveEntrance",
+        "flags": {
+          "0x860": 1,
+          "0x865": 1
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.55,
+      "wait": 1.2
+    },
+    {
+      "shot": "hop"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveEntrance"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "ivy-facing"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "menu-1"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "menu-2"
+    },
+    {
+      "press": "RIGHT",
+      "times": 2,
+      "hold": 0.12,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "ivan-psynergy"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 3
+    },
+    {
+      "wait": 6
+    },
+    {
+      "shot": "whirlwind"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x866": 1,
+          "0x865": 1,
+          "0x860": 1,
+          "0x862": 1,
+          "0x863": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x866",
+          "0x865",
+          "0x860",
+          "0x862",
+          "0x863"
+        ]
+      }
+    },
+    {
+      "shot": "ivy-cleared"
+    }
+  ]
+}

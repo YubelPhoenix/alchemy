@@ -1,0 +1,231 @@
+{
+  "name": "Pass457 full-height native Archive bookshelf base and side access",
+  "note": "Diagnostic south-of-bookcase start, controller-only attempted passage through solid foot, then connected side/back passage. Not a full collision sweep.",
+  "requires_symbols": [
+    "SceneId_UmbralArchive",
+    "MsgRiftArchiveOffer"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralArchive",
+    "entrance": 0,
+    "xz": [
+      104,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8dd"
+    ],
+    "clear": [
+      "0xb72",
+      "0xb73",
+      "0xb74"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "near": [
+          104,
+          248,
+          3
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "x": {
+          "min": 100,
+          "max": 108
+        },
+        "z": {
+          "min": 240,
+          "max": 250
+        }
+      }
+    },
+    {
+      "shot": "blocked-bookcase-base"
+    },
+    {
+      "walk_to": [
+        136,
+        248
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 30,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "walk_to": [
+        136,
+        200
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 30,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "walk_to": [
+        104,
+        200
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 30,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "near": [
+          104,
+          200,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "behind-bookcase"
+    },
+    {
+      "walk_to": [
+        136,
+        200
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 30,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "walk_to": [
+        136,
+        248
+      ],
+      "map": "Field_FabRiftArchive",
+      "tol": 5,
+      "budget": 30,
+      "avoid": [
+        [
+          136,
+          280
+        ],
+        [
+          440,
+          216
+        ],
+        [
+          312,
+          120
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_UmbralArchive"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralArchive",
+        "near": [
+          136,
+          248,
+          5
+        ],
+        "flags": {
+          "0xb72": 0,
+          "0xb73": 0,
+          "0xb74": 0
+        }
+      }
+    },
+    {
+      "shot": "side-route"
+    }
+  ]
+}

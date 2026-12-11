@@ -1,0 +1,11 @@
+# Kalay caravan dialogue and voluntary warning relay
+13024	MsgWeyardKegareRouteOffer	She wanted to know where\nthe wagons were headed.\nWe should warn them.{end_wait}
+13025	MsgWeyardKegareRouteChoice	Warn the caravan families\nabout false requests?{end_now}
+13026	MsgWeyardKegareRouteAccept	Find the woman who waits\nfor Hammet. Tell her\nwhat happened here.{end_wait}
+13027	MsgWeyardKegareRouteDecline	I understand.\nI will not speak for you.{end_wait}
+13028	MsgWeyardKegareRouteRelay	Check with your own people\nbefore giving a stranger\nyour caravan route.{end_wait}
+13029	MsgWeyardKegareRouteReply	I will tell my sister.\nShe knows the drivers\nbetter than I do.{end_wait}
+13030	MsgWeyardKegareRouteRepeat	A stranger asked for the\nnext wagon this morning.\nI sent for my sister.{end_wait}
+13031	MsgWeyardKegareRouteThought	If she comes back,\nI will send for the\nother traders first.{end_wait}
+13032	MsgWeyardKegareRouteMia	They know what you did\nin Kalay. You will not\nget another route.{end_wait}
+13033	MsgWeyardKegareRouteAnswer	Oh, Mia.\nYou spoil all my fun.{end_wait}

@@ -14,7 +14,7 @@
 05799	MsgKolimaInteriorsImNeverGoingToUseAn	I won't pick up an axe\nagain. Not after what we\ndid to Tret.{end_wait}
 05800	MsgKolimaInteriorsDadWillYouPleaseGoBack	Dad, if you stop cutting\nwood, how will we pay for\nfood?{end_wait}
 05801	MsgKolimaInteriorsDadHowAreWeGoingTo	You can't just quit work,\nDad. We still need to eat.{end_wait}
-05816	MsgKolimaInteriorsWithNoMoreWorkHereKolima	The palace work is over.{page_break}Maybe Kolima will be\nquiet again. I hope the\nshopkeepers can manage.{end_wait}
+05816	MsgKolimaInteriorsWithNoMoreWorkHereKolima	The palace work is over.{page_break}Some shops may not last\nuntil the next harvest.\nWhat will we do then?{end_wait}
 05817	MsgKolimaInteriorsIveBeenALumberjackForYears	I came to Kolima for\nlogging work. Now I'm going\nback to my family in Imil.{page_break}I've had enough of this\nplace.{end_wait}
 05818	MsgKolimaInteriorsImOnlyAMerchantButI	I was here buying lumber\nwhen the curse struck.{page_break}The moment the\nroads are clear, I'm\nheading for Xian.{end_wait}
 05791	MsgKolimaInteriorsIDontReallyKnowButYou	I couldn't tell\nyou who saved us.{page_break}But I know they\ndidn't have beards\nas big as people say.{end_wait}
@@ -28,7 +28,7 @@
 05806	MsgKolimaInteriorsFuchinTemplesMasterNyunpaIsSaid	The master at Fuchin\nTemple is said to\nbe a strange man.{page_break}I wonder if he knows\nwhat happened here.{end_wait}
 05808	MsgKolimaInteriorsItsAShameWeHadTo	We cut so many trees\nto build that bridge.{page_break}I never thought a\ntree might remember.{end_wait}
 05810	MsgKolimaInteriorsItFeltSoGoodWhenMy	I was afraid when\nI became a tree.{page_break}Still, I remember sunlight\non my leaves. That part\nwas almost pleasant.{end_wait}
-05819	MsgKolimaInteriorsTheVillageWasReallyBoomingWith	Everyone made good\nmoney when the\npalace work started.{page_break}Then Tret cursed us.\nWhat was any of it worth?{end_wait}
+05819	MsgKolimaInteriorsTheVillageWasReallyBoomingWith	The palace wages fed us.\nNow the work is gone.{page_break}Some families have\nonly winter stores left.\nWhat will we tell them?{end_wait}
 05820	MsgKolimaInteriorsRemainingAQuietVillageMeansRemaining	Quiet means poor for\na town like this.{page_break}I wanted more work, not\nfor anyone to get hurt.{end_wait}
 05821	MsgKolimaInteriorsImALumberjackAndImOkay	I'm a lumberjack.{page_break}It's what I know. I just\nneed to find a way to work\nwithout hurting the forest.{end_wait}
 05822	MsgKolimaInteriorsIWishIdGrabbedSomeOf	Those stones from the sky\nmust be worth something. I\nwonder if anyone kept one.{end_wait}

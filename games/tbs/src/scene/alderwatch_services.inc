@@ -99,9 +99,33 @@ static void Alderwatch_Account(s32 actor, s32 base, s32 message, s32 flag) {
     }
     Event_End();
 }
+/* Aja's defeat changes the watch's assessment of the danger. The spare
+ * gloves are optional and remain available on refusal or a full bag. */
+static void Alderwatch_TalkGateWatch(s32 actor) {
+    Event_Start();
+    if (GameFlag_Get(FLAG_WEYARD_ALDERWATCH_AJA_REPORT))
+        Alderwatch_Say(actor, MsgWeyardAlderwatchGateAfterReport);
+    else
+        Alderwatch_Say(actor, MsgAlderwatchAjaGateAfter);
+    if (!GameFlag_Get(FLAG_ALDERWATCH_AJA_GIFT)) {
+        Alderwatch_Say(actor, MsgAlderwatchAjaGiftOffer);
+        if (Alderwatch_Offer(actor, MsgAlderwatchAjaGiftChoice)) {
+            if (PartyInventory_Add(ITEM_LEATHER_GLOVES) == -1)
+                Alderwatch_Say(actor, MsgAlderwatchAjaGiftFull);
+            else {
+                GameFlag_Set(FLAG_ALDERWATCH_AJA_GIFT);
+                ItemDisplay_ShowItem(ITEM_LEATHER_GLOVES, 3);
+            }
+        } else
+            Alderwatch_Say(actor, MsgAlderwatchAjaGiftDecline);
+    }
+    Event_End();
+}
 static void Alderwatch_TalkScout(s32 actor) {
     Event_Start();
     Alderwatch_Say(actor, MsgAlderwatchScoutTalk);
+    if (GameFlag_Get(FLAG_ALDERWATCH_AJA_INTRO_DONE))
+        Alderwatch_Say(actor, MsgAlderwatchAjaScoutAfter);
     if (Alderwatch_RoadsActive() && !GameFlag_Get(FLAG_ALDERWATCH_ROADS_RIDGE)) {
         Alderwatch_Say(actor, MsgAlderwatchRoadsRidge);
         GameFlag_Set(FLAG_ALDERWATCH_ROADS_RIDGE);

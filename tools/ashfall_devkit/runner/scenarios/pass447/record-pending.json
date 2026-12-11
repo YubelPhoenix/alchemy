@@ -1,0 +1,71 @@
+{
+  "name": "mogall-escort-record-pending",
+  "note": "Independent diagnostic fixture, ordinary controller input after boot.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_MogallForestKillerApe",
+    "entrance": 13,
+    "xz": [
+      136,
+      472
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x89e",
+      "0xa96",
+      "0xb00",
+      "0xb22"
+    ],
+    "clear": [
+      "0xa97",
+      "0xafe",
+      "0xb23"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_xz": {
+          "24": [
+            120,
+            472
+          ]
+        },
+        "flags": {
+          "0xa96": 1,
+          "0xb22": 1,
+          "0xb23": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "shot": "record-required"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 14
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa96": 1,
+          "0xb22": 1,
+          "0xb23": 0
+        }
+      }
+    }
+  ]
+}

@@ -410,10 +410,19 @@ static void VaultCave_UseWhirlwind(void) {
   GameFlag_Set(FLAG_VAULT_CAVE_IVY_BLOWN_AWAY);
 }
 
-/// In any room of Vault Cave, searching the locked door only says so.
-/// "The door is tightly locked."
+/// The northern timed pillar chamber explains its physical constraint on
+/// examination; other locked doors retain the original generic response.
 static void VaultCave_ShowLockedDoor(void) {
-  FieldMessage_Show(MSGNO(MsgFieldDoorTightlyLocked), 1);
+  if (gSaveBlock.sceneId == (s32)&SceneId_VaultCaveMouth &&
+      !GameFlag_Get(FLAG_VAULT_CAVE_NORTH_PILLAR_ON_SWITCH)) {
+    if (GameFlag_Get(FLAG_VAULT_CAVE_NORTH_PILLAR_STRUCK)) {
+      FieldMessage_Show(MSGNO(MsgVaultCavePillarExtinguished), 1);
+    } else {
+      FieldMessage_Show(MSGNO(MsgVaultCavePillarWaterClue), 1);
+    }
+  } else {
+    FieldMessage_Show(MSGNO(MsgFieldDoorTightlyLocked), 1);
+  }
 }
 
 /// Selects the cave scene's examine triggers, movement checks and Psynergy
@@ -765,6 +774,8 @@ static void VaultCave_FlipSwitch(void) {
     MapGrid_CopyCells(2, 24, 1, 2, destinationColumn, destinationRow);
     Event_WaitFrames(40);
     VaultCave_RunRumble();
+  } else {
+    FieldMessage_Show(MSGNO(MsgVaultCaveSwitchAlreadySet), 1);
   }
 }
 

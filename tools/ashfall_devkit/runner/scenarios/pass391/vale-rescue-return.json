@@ -1,0 +1,14 @@
+{
+  "name":"vale-rescue-return",
+  "requires_symbols":["SceneId_ValeKradensCottage","MsgWeyardValeRescueReturn"],
+  "start":{"mode":"diagnostic","scene":"SceneId_ValeKradensCottage","entrance":1,"xz":[83,299],"flags":["0x20","0x834","0x82f","0x87d","0x87e","0x837"],"clear":["0x839","0x901","0xb0e","0xb0f","0xb10","0xb11"]},
+  "steps":[
+    {"expect":{"flags":{"0x82f":1,"0x87d":1,"0x87e":1,"0x839":0,"0xb10":0}}},
+    {"press":"UP","hold":0.15,"wait":0.5},
+    {"press":"A","wait":1.0},
+    {"shot":"rescue-return"},
+    {"until":{"flags":{"0xb10":1}},"press":"A","max":30,"wait":0.8},
+    {"shot":"survivor-escaped"},
+    {"expect":{"flags":{"0xb10":1,"0x839":1,"0xb11":0}}}
+  ]
+}

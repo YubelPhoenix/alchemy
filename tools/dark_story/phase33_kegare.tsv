@@ -2,14 +2,14 @@
 N102	MsgDarkKegareRise	There you are, Mia.{page_break}I've been watching you\nfor some time. It's strange\nto see you up close.{end_wait}
 N103	MsgDarkKegareIsaac	Mia... She looks\njust like you.\nWho is she?{end_wait}
 N104	MsgDarkKegareName	My name is Kegare.\nI'm a demon, though you\nwouldn't know it now.{page_break}I chose this face.\nI can sound like her, too.{end_wait}
-N105	MsgDarkKegareIsaacReady	Stay away from Mia,\nKegare. We won't let you\ntake her place.{end_wait}
-N226	MsgDarkKegareMiaRefutes	But why did you choose me?\nWhat do you want?{end_wait}
-N227	MsgDarkKegareThreatens	I've seen how your friends\ntreat you, Mia. They worry\nwhen you're hurt.{page_break}I wonder if they'd do\nthe same for me if they\nthought I was you.{page_break}I'd like to find out.\nBut there can't be two\nof us, can there?{end_wait}
-N228	MsgDarkKegareMiaResolves	They're my friends, Kegare.\nGetting rid of me won't\nmake them yours.{end_wait}
-N354	MsgDarkKegareBeaten	I had your face...\nI even learned your voice.{page_break}Why wasn't that enough?{end_wait}
-N355	MsgDarkKegareMiaAfter	You could have come to us\nas yourself, Kegare.\nI wish you had.{end_wait}
+N105	MsgDarkKegareIsaacReady	Mia, if she seals your\nPsynergy, guard yourself.\nWe'll look after you.{end_wait}
+N226	MsgDarkKegareMiaRefutes	You could have chosen\nany face. Why mine?{end_wait}
+N227	MsgDarkKegareThreatens	When one of them is hurt,\nwho do they turn to, Mia?{page_break}I've watched them call\nyour name so many times.{page_break}Let's see if they still\nneed you when I take\nyour Psynergy away.{end_wait}
+N228	MsgDarkKegareMiaResolves	I won't let you decide\nwhat I mean to them.\nOr what they mean to me.{end_wait}
+N354	MsgDarkKegareBeaten	Even in a fight like this,\nthey never asked you to\nprove you deserved them.{page_break}I thought I understood\nwhat made them need you.{end_wait}
+N355	MsgDarkKegareMiaAfter	They didn't ask me to\nbe their healer first.\nThey asked me to come.{page_break}You could have come to us\nas yourself, Kegare.{end_wait}
 N991	MsgDarkKegareSelf	As myself? You wouldn't\nhave let me anywhere near\nyou{page_break}if you knew what I really\nlooked like.{end_wait}
-N992	MsgDarkKegareMiaChance	You never gave us that\nchance.{end_wait}
+N992	MsgDarkKegareMiaChance	You didn't have to\ntake my place to ask.{end_wait}
 N993	MsgDarkKegareSmile	For a while, I almost\nbelieved I was you.{page_break}I even caught myself\nsmiling when someone called\nme Mia.{page_break}How foolish of me...{end_wait}
 N994	MsgDarkKegareMiaName	Kegare...{end_wait}
 N995	MsgDarkKegareEnvy	Please don't look at me\nlike that.{page_break}It's difficult enough\nknowing what I could never\nhave.{page_break}I thought taking your place\nwould make that feeling go\naway.{page_break}I suppose I was wrong.{page_break}I envy you, Mia. I really\ndo.{end_wait}

@@ -4,6 +4,7 @@
 // Part of field.c.
 
 #include "../field_internal.h"
+#include "ashfall_extended_world.h"
 
 /// Io_Write16 as an inline function, whose store may move, as these sites
 /// match only through it (the macro keeps the store in place).
@@ -148,8 +149,13 @@ s32 WorldMap_InitializePerspective(void) {
   perspective->viewY = 0;
   perspective->scaleX = 0x200000;
   perspective->scaleY = 0x400000;
+#if ASHFALL_EXTENDED_WORLD
+  perspective->limitX = (ASHFALL_WORLD_PIXELS - 32) << 16;
+  perspective->limitY = (ASHFALL_WORLD_PIXELS - 32) << 16;
+#else
   perspective->limitX = 0x1fe00000;
   perspective->limitY = 0x1fe00000;
+#endif
   perspective->script = NULL;
   perspective->tiles =
       Resource_GetTableEntry((s32)&ResourceId_PerspectiveDataA);
@@ -304,6 +310,13 @@ void WorldMap_SetWindowCellTile(s32 x, s32 y, s32 px, s32 py) {
   y >>= 4;
   px >>= 3;
   py >>= 3;
+#if ASHFALL_EXTENDED_WORLD
+  /* Legacy story swaps address only the original mutable 16x16 table.
+   * Never alias a new quarter back onto an original story location. */
+  if (px < 0 || py < 0 || px >= 32 || py >= 32 ||
+      x < 0 || x >= 16 || y < 0 || y >= 20)
+    return;
+#endif
   tileId = (y << 4) + x;
   perspective->tileIds[(((py / 2) & 15) << 4) + ((px / 2) & 15)] = tileId;
 
@@ -649,10 +662,15 @@ void WorldMap_UpdateCurrentTileBlock(void) {
   for (; layer < 2; layer++) {
     for (row = 0; row < 2; row++) {
       for (col = 0; col < 2; col++) {
+#if ASHFALL_EXTENDED_WORLD
+        tileId = Ashfall_ExtendedBlockId(firstQuarterX + col, firstQuarterY + row,
+                                         layer, perspective->tileIds);
+#else
         tileId =
             (((firstQuarterY + row) & 15) << 4) + ((firstQuarterX + col) & 15);
         tileId = perspective->tileIds[tileId];
         tileId += layerTileBase;
+#endif
         WorldMap_WriteLayerCellTile(layer, firstQuarterX + col,
                                     firstQuarterY + row, tileId, 1);
       }
@@ -685,10 +703,15 @@ void WorldMap_PreloadCurrentTileBlock(void) {
   for (layer = 0; layer < 2; layer++) {
     for (row = 0; row < 2; row++) {
       for (col = 0; col < 2; col++) {
+#if ASHFALL_EXTENDED_WORLD
+        tileId = Ashfall_ExtendedBlockId(firstQuarterX + col, firstQuarterY + row,
+                                         layer, perspective->tileIds);
+#else
         tileId =
             (((firstQuarterY + row) & 15) << 4) + ((firstQuarterX + col) & 15);
         tileId = perspective->tileIds[tileId];
         tileId += layer * 320;
+#endif
         if (WorldMap_WriteLayerCellTile(layer, firstQuarterX + col,
                                         firstQuarterY + row, tileId, 0) != 0)
           return;

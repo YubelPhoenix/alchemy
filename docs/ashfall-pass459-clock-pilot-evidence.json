@@ -1,0 +1,123 @@
+[
+  {
+    "case": "alderwatch",
+    "source": "clock-evidence-final",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "b4a69ec48b33c80b43b180c07b857d3a7ed04203d7c85993b4cfb48660952257",
+    "elf_sha256": "33c6995ec2ac9ba625307bcea00212125bc4c795327bcc1afc2bfe1c377223b9",
+    "report_sha256": "54924e1415e2e4044aaf982b273fc23146a57b969f4b7eb972d51792329d74b6",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "bilibin",
+    "source": "clock-evidence-final",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "b4a69ec48b33c80b43b180c07b857d3a7ed04203d7c85993b4cfb48660952257",
+    "elf_sha256": "33c6995ec2ac9ba625307bcea00212125bc4c795327bcc1afc2bfe1c377223b9",
+    "report_sha256": "eeaf6574b66a99b80f39315618045d5aff2eff4810d3f560f694c1e1950ce60e",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "veylan",
+    "source": "clock-evidence-final",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "b4a69ec48b33c80b43b180c07b857d3a7ed04203d7c85993b4cfb48660952257",
+    "elf_sha256": "33c6995ec2ac9ba625307bcea00212125bc4c795327bcc1afc2bfe1c377223b9",
+    "report_sha256": "de64ddcc8803e44d31ba5a53df39d97cf0bc83f6061db707321753869c6a6e0b",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "veylan-lodging-day",
+    "source": "clock-evidence-final",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "b4a69ec48b33c80b43b180c07b857d3a7ed04203d7c85993b4cfb48660952257",
+    "elf_sha256": "33c6995ec2ac9ba625307bcea00212125bc4c795327bcc1afc2bfe1c377223b9",
+    "report_sha256": "2d9899ff4b009a6f85adb6e045711e0fd282bd6890363e67017e465b12ee98d7",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "veylan-lodging-night",
+    "source": "clock-evidence-final",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "b4a69ec48b33c80b43b180c07b857d3a7ed04203d7c85993b4cfb48660952257",
+    "elf_sha256": "33c6995ec2ac9ba625307bcea00212125bc4c795327bcc1afc2bfe1c377223b9",
+    "report_sha256": "210040ef2ba79b94800bb2959830fc61b7b4d71055ba2e0f371a646711e099a5",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "interiors/gaol-day",
+    "source": "veylan-pilot-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "5f6830ce9acbeb69eef3a1b60a00bccb04ecf4ed6567cc120531da2372c0a15c",
+    "elf_sha256": "4d4a49e3e578d452de407c6dcaf9ded719e2215e4c1005e7dc82471b8ee306b8",
+    "report_sha256": "a1cced034ffcd4b5760ea833f74fbc9850b15aa82cd1d3b0074446257070025d",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "interiors/gaol-night",
+    "source": "veylan-pilot-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "5f6830ce9acbeb69eef3a1b60a00bccb04ecf4ed6567cc120531da2372c0a15c",
+    "elf_sha256": "4d4a49e3e578d452de407c6dcaf9ded719e2215e4c1005e7dc82471b8ee306b8",
+    "report_sha256": "ca45e2b085f6bcf2d30a9f327bf01908ef04ee9bc57c28d3b6a2eb1127efcc4b",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "interiors/sanctum-day",
+    "source": "veylan-pilot-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "5f6830ce9acbeb69eef3a1b60a00bccb04ecf4ed6567cc120531da2372c0a15c",
+    "elf_sha256": "4d4a49e3e578d452de407c6dcaf9ded719e2215e4c1005e7dc82471b8ee306b8",
+    "report_sha256": "b7d05b9555d3ea36b9cf63d1780053981c34b3cd6d3f3fa6c478356c1cb3ddb7",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "interiors/sanctum-night",
+    "source": "veylan-pilot-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "5f6830ce9acbeb69eef3a1b60a00bccb04ecf4ed6567cc120531da2372c0a15c",
+    "elf_sha256": "4d4a49e3e578d452de407c6dcaf9ded719e2215e4c1005e7dc82471b8ee306b8",
+    "report_sha256": "9874576ee8270d34d802d8023cacaf214a0c8bfc0bd936e13d6fd8410b6055cb",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "reserve",
+    "source": "veylan-pilot-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "5f6830ce9acbeb69eef3a1b60a00bccb04ecf4ed6567cc120531da2372c0a15c",
+    "elf_sha256": "4d4a49e3e578d452de407c6dcaf9ded719e2215e4c1005e7dc82471b8ee306b8",
+    "report_sha256": "beddc7ece3ebfcafd195fe79088d63e62be11da1b83d687f2b040861a4ca20b8",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  },
+  {
+    "case": "take",
+    "source": "veylan-pilot-evidence",
+    "status": "passed",
+    "ok": true,
+    "error": null,
+    "rom_sha256": "5f6830ce9acbeb69eef3a1b60a00bccb04ecf4ed6567cc120531da2372c0a15c",
+    "elf_sha256": "4d4a49e3e578d452de407c6dcaf9ded719e2215e4c1005e7dc82471b8ee306b8",
+    "report_sha256": "f8386374cb79bb72b59e626ec5ea9ddac8ad5d6eb9d17e59be1dc9c9c214a962",
+    "scope": "Seeded diagnostic, ordinary controller input; not natural campaign."
+  }
+]

@@ -1,0 +1,86 @@
+{
+ "id": "observatory",
+ "name": "Buried Observatory",
+ "group": "Dungeons",
+ "tracker_known": "Pass459 desert candidate: two registered maps, compiled ROM, diagnostic native summit reward and duplicate prevention passed; no natural completion acceptance.; Round61: actual Move/Force/Reveal alignment, native shutter/stair restoration and Save/Continue verified in six independent final diagnostic starts.; Round62: Lens Sentinel formation 409 genuine native victory with level-35 diagnostic party, +1 Astral Circlet and no duplicate, saved and continued; level-30 basic-attack defeat, corrected hall entrance return (1 HP leader, pending clear, three aligned lenses remain); full party inventory refusal, actual Herb discard, successful claim and Save/Continue. Three final exact-ROM diagnostic passes with recorded exits; failed attempts preserved in docs/ashfall-pass459-round62-evidence.json. No changes to guardian balance. No natural or author acceptance.",
+ "tracker_next": "Complete continuous three-lens route from the unaligned hall, reciprocal summit and Suhalla return, native Astral Circlet equip/unequip effects, natural access from earned checkpoint, architecture/elevation/animation/music review and author approval. Verify representative tactical combat (level-30 attack-only attempt lost; level-35 attack-only won), no balance acceptance. Preserve approved optional Heart linkage and concealed identity.",
+ "purpose": "OPEN: build and verify the approved design (2026-12-06): Alchemy-era instrument that tracked the lighthouses' light, half buried in the Suhalla Desert",
+ "player_objective": "OPEN: build and verify the approved design (2026-12-06): Realign three lens arrays (one per room) to open the central dome and read where the light was sent",
+ "why_the_party_visits": "OPEN: build and verify the approved design (2026-12-06): Found near the site of Heart's battle in the Suhalla Desert, after that battle",
+ "entrances": "OPEN: build and verify the approved design (2026-12-06): Suhalla Desert, near suhalla_desert.c's battle site (exact cell to be allocated)",
+ "exits": "OPEN: build and verify the approved design (2026-12-06): Back to Suhalla Desert",
+ "required_progression": "OPEN: build and verify the approved design (2026-12-06): Heart's Suhalla Desert battle completed",
+ "quest_and_puzzle_dependencies": "Western lens must be Moved into its etched socket, eastern lens struck with Force from south, southern ring investigated with Reveal; all three saved flags restore the solid shutter to traversable stairs. OPEN: continuous unaligned-to-guardian journey and natural arrival.",
+ "npc_interactions": "OPEN: build and verify the approved design (2026-12-06): None required; records read in the dome",
+ "encounters": "Lens Sentinel formation 409 (one enemy, 3600 HP); native level-35 attack-only victory and level-30 attack-only defeat. Defeat returns to hall entrance with 1 HP leader and no reward or false win, all lens flags persist; pending cleared. OPEN: representative tactical balance and natural arrival.",
+ "rewards": "Astral Circlet one-time native chest item after guardian victory; successful duplicate protection and full-bag refusal, ordinary Herb discard and retry passed. OPEN: equip/unequip readback, lore and visual acceptance.",
+ "environmental_animations": "OPEN: build and verify the approved design (2026-12-06): Light beams, rotating dials",
+ "narrative_connections": "OPEN: build and verify the approved design (2026-12-06): Names the Apollo Lens as one of several instruments and hints at recent use; Heart callback only if approved; ???'s identity never revealed",
+ "persistence": "Native Move final case saves and Continues with both lens positions and aligned flag restored. Separate aligned scene entry reaches summit. OPEN: complete quest, guardian and reward persistence on same save. Round62 native victory/reward save and Continue, defeat aligned hall save/Continue and full-pack recovery save/Continue passed.",
+ "architecture_review": "OPEN: build and verify the approved design (2026-12-06): Multi-level dome using the elevation kit; desert ruin art (mixed tileset)",
+ "native_tests": [
+  {
+   "test": "natural arrival-to-completion playthrough, save and reload",
+   "kind": "natural",
+   "status": "pending",
+   "evidence": ""
+  },
+  {
+   "test": "summit chest award and repeated interaction (diagnostic start)",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "observatory-native-final/report.json; ROM SHA256 74206eb235414484ef39f7d52cc3a83e99cf6fd58f581619224c6df8f49d35ef"
+  },
+  {
+   "test": "six independent exact-build lens / collision / summit / persistence diagnostics",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/ashfall-pass459-round61-evidence.json; ROM e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d"
+  },
+  {
+   "test": "actual guardian victory, single reward and persistence (level 35 diagnostic)",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/ashfall-pass459-round62-evidence.json verified/round62-observatory-guardian/report.json"
+  },
+  {
+   "test": "actual defeat and local entrance, aligned lens persistence (level 30 diagnostic)",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/ashfall-pass459-round62-evidence.json verified/round62-observatory-defeat/report.json"
+  },
+  {
+   "test": "full bag refusal, native discard and reward retry plus persistence",
+   "kind": "diagnostic",
+   "status": "passed",
+   "evidence": "docs/ashfall-pass459-round62-evidence.json verified/round62-observatory-full-pack-retry/report.json"
+  }
+ ],
+ "visual_findings": [
+  {
+   "finding": "location-specific visual review not yet done",
+   "status": "open",
+   "evidence": ""
+  },
+  {
+   "finding": "No matching native map registration located by name in current source; recover actual historical design before expanding.",
+   "status": "open",
+   "evidence": "Pass378 map registry inventory; absence of name is not proof no assets exist elsewhere."
+  },
+  {
+   "finding": "Ankohl donor masonry and Suhalla sand; flat composite architecture still needs proper elevation, visual polish and native ascent testing.",
+   "status": "open",
+   "evidence": "Pass459-Observatory-Hall.png; Pass459-Observatory-Summit.png"
+  },
+  {
+   "finding": "Closed gate had looked identical to open floor; distinct shutter and stair art now visible in exact-build native screenshots. Full architecture review remains open.",
+   "status": "resolved",
+   "evidence": "native-final/closed/closed-gate.png; native-final/open/open-gate.png"
+  }
+ ],
+ "map_inventory": [
+  "fab_observatory_desert_hall (36x32)",
+  "fab_observatory_desert_summit (32x24)"
+ ],
+ "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval."
+}

@@ -1,0 +1,136 @@
+{
+  "name": "altin-witness-save",
+  "note": "Diagnostic fixture; ordinary native input. Verify the actual text visually.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Altin",
+    "entrance": 1,
+    "xz": [
+      310,
+      193
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0x909",
+      "0x8ff",
+      "0x873",
+      "0xa1e",
+      "0xa24",
+      "0xa61"
+    ],
+    "clear": [
+      "0x950",
+      "0xa0f"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Altin",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "talk-first"
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 16,
+      "wait": 1,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_Altin"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa1e",
+          "0xa61",
+          "0xa24"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Altin",
+        "flags": {
+          "0xa1e": 1,
+          "0xa61": 1,
+          "0xa24": 1
+        }
+      }
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 16,
+      "wait": 1,
+      "hold": 0.15,
+      "shots": true
+    }
+  ]
+}

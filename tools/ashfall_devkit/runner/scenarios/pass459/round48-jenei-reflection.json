@@ -1,0 +1,37 @@
+{
+  "name": "R48 Jenei reflection interior",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraReflection",
+    "entrance": 1,
+    "xz": [
+      296,
+      136
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReflection"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "wait": 0.5
+    },
+    {
+      "shot": "settled"
+    }
+  ]
+}

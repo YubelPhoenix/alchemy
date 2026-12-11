@@ -1,0 +1,42 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "006733f737",
+  "replacements": [
+    {
+      "id": "05332",
+      "context": "message",
+      "original": "What has happened\\nto me?{end_wait}",
+      "revised": "What have I become?\nWhat happened to me?{end_wait}",
+      "reason": "Tret is disoriented after the fight; retain his uncertainty."
+    },
+    {
+      "id": "06022",
+      "context": "MsgKolimaGoingCrossBridge",
+      "original": "Are you going to cross\\nthe bridge?{end_wait}",
+      "revised": "Are you crossing\nthe bridge now?{end_wait}",
+      "reason": "Preserve question preceding the bridge response."
+    },
+    {
+      "id": "06055",
+      "context": "message",
+      "original": "But you must go\\nthrough Mogall Forest,\\nthe endless woods.{page_break}The forest itself is a\\nmystery, and its paths\\neven more so...{page_break}No ordinary man can\\npass from one side to\\nthe other.{end_wait}",
+      "revised": "Mogall Forest lies\nbetween you and them.{page_break}Its paths hide dangers\nthat even a seasoned\ntraveler cannot foresee.{page_break}Few who enter can\nfind their way through.{end_wait}",
+      "reason": "Warn of dangerous navigation without inventing lore."
+    },
+    {
+      "id": "06057",
+      "context": "message",
+      "original": "If you can endure the\\ntrials in the waterfall\\ngrotto, I will tell you.{end_wait}",
+      "revised": "Endure the trials\nbeneath the waterfall,\nand I will show you how.{end_wait}",
+      "reason": "Keep Nyunpa’s original test and promise of guidance."
+    },
+    {
+      "id": "06058",
+      "context": "message",
+      "original": "Will you take the test?{end_now}",
+      "revised": "Will you face the trial?{end_now}",
+      "reason": "Preserve the native choice and its two branches."
+    }
+  ],
+  "additions": []
+}

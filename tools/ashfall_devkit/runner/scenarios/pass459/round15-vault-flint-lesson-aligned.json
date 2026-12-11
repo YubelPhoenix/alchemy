@@ -1,0 +1,77 @@
+{
+  "name": "vault-flint-lesson-aligned",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_WorldMap",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        5601,
+        1312
+      ],
+      "tol": 4,
+      "budget": 80,
+      "max_random_battles": 8
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x16e": 1
+        }
+      }
+    },
+    {
+      "shot": "flint-introduction"
+    },
+    {
+      "free": true,
+      "max": 100,
+      "wait": 2,
+      "reject_menu": false
+    },
+    {
+      "shot": "flint-state"
+    }
+  ]
+}

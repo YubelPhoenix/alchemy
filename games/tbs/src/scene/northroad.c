@@ -5,6 +5,7 @@
 #include "scene_tables.h"
 #include "scene_ids.h"
 #include "scene_exits.h"
+#include "ashfall_naval_pilot.h"
 #include "flags.h"
 #include "save_block.h"
 #include "unit/overworld/overworld.h"
@@ -14,6 +15,240 @@
 #include "game.h"
 #include "item_ids.h"
 #include "text/msg_ids.h"
+#include "quest_veylan_register.inc"
+#include "unit/shop/shop.h"
+#include "songs.h"
+#include "heart_campaign.h"
+/* Local inn uses the normal rest flow; no change to the permanent night. */
+static void Northroad_TalkMoonlightInn(void) {
+    Event_Start();
+    Event_SetMessageId(MsgMoonlightLocalInside3);
+    Event_ShowMessageAndWait(ACTOR_FIRST_PLACED, 0);
+    Inn_CheckIn(INN_MOONLIGHT_VILLAGE, ACTOR_FIRST_PLACED);
+    Event_End();
+}
+static void Northroad_TalkVeylanLodging(void) {
+    Event_Start();
+    Event_SetMessageId(MsgVeylanLodgingKeeper);
+    Event_ShowMessageAndWait(ACTOR_FIRST_PLACED, 0);
+    Inn_CheckIn(INN_VEYLAN_LODGING, ACTOR_FIRST_PLACED);
+    Event_End();
+}
+#if ASHFALL_NAVAL_EASTERN
+static void Northroad_LeavePortVeylan(void) {
+    if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) &&
+        GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED) &&
+        GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK))
+        Event_SetExitRequest(3);
+}
+/* Explicit departure from the secondary berth: the world-map dock owns the actual hull.
+ * Do not change flags, teleport a ship, or bypass the original boarding animation. */
+static void Northroad_TalkVeylanBerth(void) {
+    Event_Start();
+    if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL) &&
+        GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED) &&
+        GameFlag_Get(FLAG_ASHFALL_NAVAL_EAST_DOCK)) {
+        if (QuestVeylanRegister_Ask(11, MsgVeylanBerthReturnOffer))
+            Event_SetExitRequest(3);
+    } else {
+        QuestVeylanRegister_Say(11, MsgVeylanBerthNoBoat);
+    }
+    Event_End();
+}
+#endif
+/* Handwritten follow-through to the generated register quest. No reward or travel gate. */
+static void Northroad_TalkVeylanWorker(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED)) {
+        QuestVeylanRegister_Say(10, MsgVeylanLodgingWorker);
+    } else if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
+        QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeThanks);
+    } else if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED)) {
+        QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeWaiting);
+    } else if (QuestVeylanRegister_Ask(10, MsgVeylanFamilyNoticeOffer)) {
+        GameFlag_Set(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED);
+        QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeAccepted);
+    } else {
+        QuestVeylanRegister_Say(10, MsgVeylanFamilyNoticeDeclined);
+    }
+    Event_End();
+}
+static void Northroad_TalkVeylanResident(void) {
+    Event_Start();
+    if (GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED) &&
+        GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED)) {
+        if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
+            QuestVeylanRegister_Say(9, MsgVeylanFamilyNoticeRepeat);
+        } else {
+            QuestVeylanRegister_Say(9, MsgVeylanFamilyNoticeDelivered);
+            GameFlag_Set(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED);
+        }
+    } else {
+        QuestVeylanRegister_Say(9, MsgVeylanFirstResident);
+    }
+    Event_End();
+}
+/* An alternate, private delivery to the quay household. Same notice, no additional
+ * reward or claim about the missing crew. A later pier conversation is a repeat. */
+static void Northroad_TalkVeylanQuayHome(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED) ||
+        !GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanResidentialQuayHomeTalk);
+    } else if (GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanQuayNoticeRepeat);
+    } else {
+        QuestVeylanRegister_Say(8, MsgVeylanQuayNoticeDelivered);
+        GameFlag_Set(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED);
+    }
+    Event_End();
+}
+/* Only after the missing-crew notice reaches a household. The pilot offers
+ * a real emergency supply; it never grants ownership or changes the berth. */
+static void Northroad_TalkVeylanPilot(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_VEYLAN_REGISTER_REWARDED) ||
+        !GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_ACCEPTED) ||
+        !GameFlag_Get(FLAG_VEYLAN_FAMILY_NOTICE_DELIVERED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanResidentialPilotHomeTalk);
+    } else if (GameFlag_Get(FLAG_VEYLAN_PILOT_SUPPLY_RESERVED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyReserved);
+    } else if (GameFlag_Get(FLAG_VEYLAN_PILOT_SUPPLY_CLAIMED)) {
+        QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyAfter);
+    } else {
+        QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyOffer);
+        if (!QuestVeylanRegister_Ask(8, MsgVeylanPilotSupplyChoice)) {
+            GameFlag_Set(FLAG_VEYLAN_PILOT_SUPPLY_RESERVED);
+            QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyReserved);
+        } else if (PartyInventory_GiveItem(ITEM_SMOKE_BOMB, 0) != -1) {
+            GameFlag_Set(FLAG_VEYLAN_PILOT_SUPPLY_CLAIMED);
+            QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyAfter);
+        } else {
+            QuestVeylanRegister_Say(8, MsgVeylanPilotSupplyFull);
+        }
+    }
+    Event_End();
+}
+/* One optional gesture of assistance; repeat and full-inventory paths do not
+ * change her introduction or the ship's ownership/berth state. */
+#if ASHFALL_NAVAL_EASTERN
+#define ACTOR_VEYLAN_BURGUNDY 12
+#else
+#define ACTOR_VEYLAN_BURGUNDY 11
+#endif
+static void Northroad_TalkBurgundyAtVeylan(void) {
+    Event_Start();
+    if (GameFlag_Get(FLAG_MOONLIGHT_VISITOR_AID)) {
+        QuestVeylanRegister_Say(ACTOR_VEYLAN_BURGUNDY, MsgMoonlightVeylanVisitorAfter);
+    } else {
+        QuestVeylanRegister_Say(ACTOR_VEYLAN_BURGUNDY, MsgMoonlightVeylanVisitor);
+        if (PartyInventory_GiveItem(ITEM_VIAL, 0) != -1) {
+            GameFlag_Set(FLAG_MOONLIGHT_VISITOR_AID);
+            QuestVeylanRegister_Say(ACTOR_VEYLAN_BURGUNDY, MsgMoonlightVeylanVisitorAfter);
+        } else {
+            QuestVeylanRegister_Say(ACTOR_VEYLAN_BURGUNDY, MsgMoonlightVeylanVisitorFull);
+        }
+    }
+    Event_End();
+}
+/* The gallery reflector must actually reach the inlaid socket. Move from
+ * the wrong side returns the stone to its cradle; merely casting is not
+ * enough. Opening copies the original floor cells, including collision. */
+static void Northroad_OpenReflectionGate(void) {
+    MapGrid_CopyCells(16, 11, 4, 1, 16, 12);
+}
+static void Northroad_MoveReflectionStone(void) {
+    struct Actor *stone = Actor_Get(ACTOR_FIRST_PLACED);
+    if (!stone || GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) return;
+    if (stone->x.fixed == PIXELS(264) && stone->z.fixed == PIXELS(328)) {
+        GameFlag_Set(FLAG_NYTHERA_REFLECTOR_ALIGNED);
+        Event_PlaySong(SE_STONE_GRIND);
+        Northroad_OpenReflectionGate();
+    } else {
+        Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(248), PIXELS(328));
+    }
+}
+/* Frost the exposed coolant pool to release the receiver passage. The
+ * original dry floor is copied over the six closed cells on each load. */
+static void Northroad_OpenSpillwayGate(void) {
+    MapGrid_CopyCells(15, 4, 6, 1, 15, 5);
+    Import_ActorSetAnimation(ACTOR_FIRST_PLACED, PUDDLE_ANIMATION_PILLAR);
+}
+static void Northroad_FreezeSpillway(void) {
+    if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) return;
+    GameFlag_Set(FLAG_NYTHERA_COOLANT_FROZEN);
+    Event_PlaySong(SE_STONE_GRIND);
+    Northroad_OpenSpillwayGate();
+}
+/* The receiver's defenses react to the party examining the statue. A
+ * distinct return entrance and a pending flag reject stale victory results.
+ * Do not activate the final containment system here: that is a later action. */
+static void Northroad_ChallengeReceiver(void) {
+    s16 oldSpecial, oldMusic;
+    if (!GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        !GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN) ||
+        GameFlag_Get(FLAG_NYTHERA_GUARD_WON) ||
+        GameFlag_Get(FLAG_NYTHERA_GUARD_PENDING) ||
+        gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+        GameFlag_Get(FLAG_LINK_BATTLE)) return;
+    Event_Start();
+    oldSpecial = gSaveBlock.special;
+    oldMusic = gSaveBlock.battleMusic;
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_NYTHERA_RECEIVER, 0);
+    if (gFieldWork->encounter == FORMATION_NYTHERA_RECEIVER_GUARD) {
+        gSaveBlock.sequenceResult = 0;
+        GameFlag_Set(FLAG_NYTHERA_GUARD_PENDING);
+        Battle_SetType(BATTLE_TYPE_SCRIPTED);
+        Event_SetAfterBattleDestination((s32)&SceneId_NorthroadNytheraReceiver, 2);
+        Event_SetDefeatDestination(-1, -1);
+    } else {
+        gFieldWork->encounter = 0;
+        gSaveBlock.special = oldSpecial;
+        gSaveBlock.battleMusic = oldMusic;
+    }
+    Event_End();
+}
+/* The final receiver is a separate action, never an automatic reward for
+ * victory. Keep containment even if the party cannot carry the crystal. */
+static void Northroad_ContainReceiver(void) {
+    Event_Start();
+    if (!GameFlag_Get(FLAG_NYTHERA_GUARD_WON) ||
+        !GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) ||
+        !GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) {
+        FieldMessage_Show(MsgNytheraReceiverBlocked, FIELD_MESSAGE_ZOOM);
+    } else {
+        if (!GameFlag_Get(FLAG_NYTHERA_CONTAINED)) {
+            if (!QuestVeylanRegister_Ask(ACTOR_FIRST_PLACED + 1, MsgNytheraReceiverOffer)) {
+                Event_End();
+                return;
+            }
+            GameFlag_Set(FLAG_NYTHERA_CONTAINED);
+            Event_PlaySong(SE_STONE_GRIND);
+            FieldMessage_Show(MsgNytheraReceiverClosed, FIELD_MESSAGE_ZOOM);
+        }
+        if (GameFlag_Get(FLAG_NYTHERA_REWARD)) {
+            FieldMessage_Show(MsgNytheraReceiverDone, FIELD_MESSAGE_ZOOM);
+        } else if (PartyInventory_Add(ITEM_PSY_CRYSTAL) != -1) {
+            GameFlag_Set(FLAG_NYTHERA_REWARD);
+            FieldMessage_Show(MsgNytheraReceiverReward, FIELD_MESSAGE_ZOOM);
+        } else {
+            FieldMessage_Show(MsgNytheraReceiverFull, FIELD_MESSAGE_ZOOM);
+        }
+    }
+    Event_End();
+}
+static void Northroad_InitializeReceiver(void) {
+    if (GameFlag_Get(FLAG_NYTHERA_GUARD_PENDING) &&
+        GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED) &&
+        GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN) &&
+        !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+        gSaveBlock.entrance == 2 && gSaveBlock.sequenceResult == 2) {
+        GameFlag_Set(FLAG_NYTHERA_GUARD_WON);
+        Import_ActorSetPosition(ACTOR_FIRST_PLACED, -64, -64);
+    }
+    GameFlag_Clear(FLAG_NYTHERA_GUARD_PENDING);
+}
 #include "northroad_scene_tables.inc"
 #include "northroad_winter.inc"
 #include "northroad_services.inc"
@@ -35,6 +270,77 @@ const struct Trigger *Scene_GetTriggers(void) {
     return Northroad_GetGeneratedTriggers();
 }
 
+/* First visit: an unnamed resident attacks, recovers and flees. Her identity,
+ * nature and reason for attacking remain deliberately undisclosed. */
+#include "nythera_exterior_walkable.inc"
+
+/* Nythera's exterior was rebuilt (December 9, 2026). A save made under the earlier layout restores the party where
+ * it stood then, which may now be rock, water or a terrace face. If the leader's kept position is not walkable
+ * ground of this layout, place the party at the world-map arrival instead of stranding it. Positions recorded in this
+ * layout are always walkable, so ordinary returns keep their place. */
+static void Northroad_NytheraSettleKeptPosition(void) {
+    struct Actor *leader;
+    s32 cx, cz;
+    if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
+        return;
+    leader = Actor_Get(ACTOR_PARTY_LEADER);
+    if (leader == NULL)
+        return;
+    cx = leader->x.part.pixel >> 4;
+    cz = leader->z.part.pixel >> 4;
+    if (cx >= 0 && cx < NYTHERA_EXTERIOR_W && cz >= 0 && cz < NYTHERA_EXTERIOR_H &&
+        (sNytheraExteriorWalkable[cz][cx >> 3] & (1 << (cx & 7))))
+        return;
+    Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(296), PIXELS(488));
+    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+    MapGrid_CenterOnFollowedPoint();
+}
+
+#define ACTOR_MOONLIGHT_BURGUNDY (ACTOR_FIRST_PLACED + 8)
+static void Northroad_MoonlightFirstArrival(void) {
+    if (GameFlag_Get(FLAG_MOONLIGHT_ATTACK_SEEN) ||
+        GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.entrance != 1)
+        return;
+    Event_Start();
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    /* Staged mid-screen (December 9 rebuild): Isaac walks up the path into the village first, so neither he nor the
+     * visitor sits at the camera's bottom edge or under a dialogue box. Every waypoint is open, uncovered ground. */
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 296, 408);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MOONLIGHT_BURGUNDY, 0);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 376);
+    Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
+    Event_WaitFrames(12);
+    Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 398);
+    Event_PlaySong(SE_IMPACT);
+    Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_LEADER_LEAN_BACK);
+    Event_WaitFrames(12);
+    Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_STAND);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 384);
+    Actor_FaceActor(ACTOR_MOONLIGHT_BURGUNDY, ACTOR_PARTY_LEADER, 0);
+    Actor_SetAnimationAndWait(ACTOR_MOONLIGHT_BURGUNDY, ANIM_SHAKE_HEAD);
+    Event_SetMessageId(MsgMoonlightFirstAttackApology);
+    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY, 0, 15);
+    Event_SetMessageId(MsgMoonlightFirstAttackIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgMoonlightFirstAttackFascination);
+    Event_ShowMessageThenWait(ACTOR_MOONLIGHT_BURGUNDY, 0, 15);
+    Actor_SetSpeed(ACTOR_MOONLIGHT_BURGUNDY, PIXELS(3), PIXELS(1));
+    /* Back up the path, then west along the plaza and out of view toward the pool's western bank. */
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 296, 344);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 344);
+    Actor_WalkToAndWait(ACTOR_MOONLIGHT_BURGUNDY, 232, 312);
+    /* Release sprite, shadow and collision together after the visible retreat. */
+    Actor_ReleaseById(ACTOR_MOONLIGHT_BURGUNDY);
+    Event_SetMessageId(MsgMoonlightFirstAttackAftermath);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    /* The completion flag suppresses her template on subsequent visits. */
+    GameFlag_Set(FLAG_MOONLIGHT_ATTACK_SEEN);
+    Event_End();
+}
+
 s32 Northroad_Initialize(void) {
     /* Per-scene setup only; area music is chosen by Scene_ChooseMusic before entry. Scene flags such as
      * FLAG_NO_ENCOUNTERS_IN_AREA are cleared on every ordinary entry, so set them here, never by state alone. */
@@ -42,5 +348,37 @@ s32 Northroad_Initialize(void) {
     if (NORTHROAD_SCENE_IS(NorthroadRefuge)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadStorehouse)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
     if (NORTHROAD_SCENE_IS(NorthroadHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadPortVeylan)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanStorehouse)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanLodging)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanNetmaker)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanQuayHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadVeylanPilotHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightVillage)) {
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        Northroad_NytheraSettleKeptPosition();
+        Northroad_MoonlightFirstArrival();
+    }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightKeeperHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightInn)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightWesternHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightEasternHome)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadMoonlightMeetingHouse)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraAccess)) { GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA); }
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReflection)) {
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        if (GameFlag_Get(FLAG_NYTHERA_REFLECTOR_ALIGNED)) {
+            Actor_SetPosition(ACTOR_FIRST_PLACED, PIXELS(264), PIXELS(328));
+            Northroad_OpenReflectionGate();
+        }
+    }
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraSpillway)) {
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        if (GameFlag_Get(FLAG_NYTHERA_COOLANT_FROZEN)) Northroad_OpenSpillwayGate();
+    }
+    if (NORTHROAD_SCENE_IS(NorthroadNytheraReceiver)) {
+        GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+        Northroad_InitializeReceiver();
+    }
     return 0;
 }

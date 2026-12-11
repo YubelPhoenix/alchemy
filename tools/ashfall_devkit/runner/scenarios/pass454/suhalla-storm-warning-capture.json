@@ -1,0 +1,60 @@
+{
+  "name": "suhalla-storm-warning-capture",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertNorth",
+    "entrance": 0,
+    "xz": [
+      56,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x8e2",
+      "0x9a0",
+      "0x160"
+    ],
+    "clear": [
+      "0x9b6",
+      "0x9b7",
+      "0x1b7"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x9b6": 1
+        }
+      }
+    },
+    {
+      "wait": 3
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 35,
+      "wait": 3.5,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0x9b6": 1
+        }
+      }
+    }
+  ]
+}

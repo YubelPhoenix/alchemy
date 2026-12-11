@@ -1,0 +1,80 @@
+{
+  "name": "vault-road-arrival",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_WorldMap",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        5795,
+        1555
+      ],
+      "tol": 12,
+      "budget": 80,
+      "max_random_battles": 8
+    },
+    {
+      "walk_to": [
+        5848,
+        1576
+      ],
+      "tol": 16,
+      "budget": 80,
+      "max_random_battles": 8,
+      "expect_scene": "SceneId_Vault"
+    },
+    {
+      "free": true,
+      "max": 100,
+      "wait": 2,
+      "reject_menu": true
+    },
+    {
+      "shot": "vault-arrival"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Vault"
+      }
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "name": "round81-aja-to-guard",
+  "note": "Diagnostic battle starting position and overlevelled inherited party; actual victory followed by ordinary walk and reward; not representative balance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Alderwatch",
+    "entrance": 10,
+    "xz": [
+      344,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa11",
+      "0xa4d",
+      "0xb45",
+      "0xa41"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Alderwatch",
+        "flags": {
+          "0xa11": 0,
+          "0xa4d": 0
+        }
+      }
+    },
+    {
+      "shot": "before"
+    },
+    {
+      "press": "UP",
+      "hold": 0.24,
+      "wait": 3
+    },
+    {
+      "shot": "intro"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6,
+      "max": 50
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 392,
+        "flags": {
+          "0xa11": 0,
+          "0xa4d": 1
+        }
+      }
+    },
+    {
+      "battle_checkpoint": "aja-entry"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Alderwatch",
+        "entrance": 9,
+        "sequence_result": 1,
+        "flags": {
+          "0xa11": 1,
+          "0xa4d": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.7,
+      "max": 160
+    },
+    {
+      "shot": "aftermath"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.8
+    },
+    {
+      "remember_items": [
+        "0x80"
+      ]
+    },
+    {
+      "walk_to": [
+        320,
+        552
+      ],
+      "map": "alderwatch/exterior",
+      "tol": 5,
+      "budget": 140,
+      "expect_scene": "SceneId_Alderwatch"
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "max": 5,
+      "hold": 0.12,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "watch"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb45": 1
+        }
+      },
+      "press": "A",
+      "max": 25,
+      "hold": 0.12,
+      "wait": 0.6,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa11": 1,
+          "0xb45": 1
+        },
+        "item_delta": {
+          "0x80": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "claimed"
+    },
+    {
+      "until": {
+        "facing": 0
+      },
+      "press": "RIGHT",
+      "max": 4,
+      "hold": 0.06,
+      "wait": 0.25
+    },
+    {
+      "press": "A",
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "free": true,
+      "max": 25,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "item_delta": {
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb45",
+          "0xa11"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb45": 1,
+          "0xa11": 1
+        },
+        "item_delta": {
+          "0x80": 1
+        }
+      }
+    },
+    {
+      "shot": "saved"
+    }
+  ]
+}

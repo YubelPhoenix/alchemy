@@ -1,0 +1,254 @@
+{
+  "name": "harmel-chapel-pew-sweep",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_HarmelChapel",
+    "entrance": 0,
+    "xz": [
+      120,
+      248
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df",
+      "0x160"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          120,
+          184,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "center-aisle"
+    },
+    {
+      "walk_to": [
+        56,
+        184
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          56,
+          184,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "west-lower"
+    },
+    {
+      "walk_to": [
+        40,
+        104
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          40,
+          104,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "west-upper"
+    },
+    {
+      "walk_to": [
+        56,
+        88
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          56,
+          88,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "west-alcove"
+    },
+    {
+      "walk_to": [
+        120,
+        104
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          120,
+          104,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "north-center"
+    },
+    {
+      "walk_to": [
+        200,
+        88
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          200,
+          88,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "east-alcove"
+    },
+    {
+      "walk_to": [
+        216,
+        120
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          216,
+          120,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "east-upper"
+    },
+    {
+      "walk_to": [
+        216,
+        184
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          216,
+          184,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "east-lower"
+    },
+    {
+      "walk_to": [
+        120,
+        248
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 4,
+      "budget": 100,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel",
+        "near": [
+          120,
+          248,
+          5
+        ]
+      }
+    },
+    {
+      "shot": "center-return"
+    }
+  ]
+}

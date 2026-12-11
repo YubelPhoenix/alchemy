@@ -1,0 +1,70 @@
+{
+  "name": "sol-escape-psynergy-menu",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumLunaSolRooms",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "shot": "psynergy-list"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolSanctumLunaSolRooms",
+        "flags": {
+          "0x144": 0
+        }
+      }
+    }
+  ]
+}

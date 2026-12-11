@@ -1,0 +1,87 @@
+{
+  "name": "sol-vale-reentry",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_WorldMap",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x814": 1,
+          "0x879": 1,
+          "0x9f0": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "vale-post-departure-reentry"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x814",
+          "0x879",
+          "0x9f0"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x814": 1,
+          "0x879": 1,
+          "0x9f0": 1
+        }
+      }
+    }
+  ]
+}

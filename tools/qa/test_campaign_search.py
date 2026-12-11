@@ -8,7 +8,8 @@ class SearchPolicy(unittest.TestCase):
         def extract(name, first, last):
             s=(scene/name).read_text(); i=s.index(first); return s[i:s.index(last,i)]
         palace=extract('hammet_palace.c','  // The revelation changes','  Actor_SetSpeed(ACTOR_FIRST_SOLDIER,')
-        dock=extract('kalay_tolbi_docks.c','  // At landfall, apply','  Event_End();')
+        # Test the search-policy block only; trace and decoy handlers have their own extracted-C tests.
+        dock=extract('kalay_tolbi_docks.c','  // At landfall, apply','  KalayTolbiDocks_AshLandfallDecoy();')
         body='static void palace(void){\n'+palace+'}\nstatic void dock(void){\n'+dock+'}\n'
         header=(ROOT/'games/tbs/include/flags.h').read_text()
         defs='\n'.join(re.search(r'^#define '+name+r' 0x[0-9a-f]+\b',header,re.M).group() for name in sorted(set(re.findall(r'FLAG_\w+',body))))

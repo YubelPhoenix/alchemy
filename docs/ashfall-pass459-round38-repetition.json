@@ -1,0 +1,47 @@
+[
+  {
+    "id": "12593",
+    "context": "MsgWeyardAltinWitnessCorrectionThought",
+    "previous": "He saw both women.\\nA face is not enough\\nto judge someone.{end_wait}",
+    "revised": "He saw the other woman.\\nPoor Mia. No wonder\\nshe was so upset.{end_wait}",
+    "registration": [
+      "phase459_round38_editorial.tsv"
+    ]
+  },
+  {
+    "id": "13026",
+    "context": "MsgWeyardKegareRouteAccept",
+    "previous": "Find the woman who waits\\nfor Hammet. Tell her not\\nto trust a face alone.{end_wait}",
+    "revised": "Find the woman who waits\\nfor Hammet. Tell her\\nwhat happened here.{end_wait}",
+    "registration": [
+      "phase459_kegare_route_warning.tsv"
+    ]
+  },
+  {
+    "id": "12679",
+    "context": "MsgVeylanFamilyNoticeThanks",
+    "previous": "Thank you for sharing\\nwhat we know,\\nnot what we hope.{end_wait}",
+    "revised": "I haven't slept much.\\nI should go home.\\nThank you for coming.{end_wait}",
+    "registration": [
+      "phase459_round38_editorial.tsv"
+    ]
+  },
+  {
+    "id": "12578",
+    "context": "MsgVeylanRegisterReward",
+    "previous": "Three nights.{page_break}I will tell their families\\nwhat we know. Please\\ntake this for your help.{end_wait}",
+    "revised": "Three nights.{page_break}I'd better go and see\\ntheir families. Here,\\nplease take this.{end_wait}",
+    "registration": [
+      "phase459_round38_editorial.tsv"
+    ]
+  },
+  {
+    "id": "12678",
+    "context": "MsgVeylanFamilyNoticeRepeat",
+    "previous": "Word has reached us.\\nKnowing the date is\\nbetter than rumors.{end_wait}",
+    "revised": "We heard the news.\\nI still walk down to\\nthe pier at dusk.{end_wait}",
+    "registration": [
+      "phase459_round38_editorial.tsv"
+    ]
+  }
+]

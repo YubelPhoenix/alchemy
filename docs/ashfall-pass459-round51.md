@@ -1,0 +1,7 @@
+# Pass 459 Round 51 — Spillway verification and cargo dialogue
+
+The Frost activation failure was a diagnostic positioning defect: Frost's native range is 16 pixels. The corrected scenario starts at (264,376) rather than (264,392), then briefly faces north toward the coolant target at (264,360). No game mechanism or gate condition was changed. The actual cast, flag, native Save/Continue and receiver transition passed on both the Round 50 ROM and the Round 51 build.
+
+Revised eleven registered cargo-thread messages (12863–12873) in the English catalogue and matching TSV, retaining existing choice, account, guard and caravan mechanics. Dialogue emphasizes the human consequences of missing food and practical precautions; Aja's culpability remains unproven in-world. Native guard and caravan diagnostics passed. The Bilibin branch and natural continuity still require player verification; not all eleven lines were individually read back. No tracker restructuring, natural playthrough, maritime or new combat work. The facility remains unfinished; receiver mechanism, guardian and atmospheric art are outstanding.
+
+Final English ROM SHA-256: 0a452a9d2a81f468d88eebe6992267ee2cc0592c18a8fbfb2c82ed916d4581f7. ELF SHA-256: 77a9b313e41d13157e07c56a5db02a9b9346cb6e30227f2fff889a58d9282a82. Effective catalogue, 27-column layout and 8,388 story contracts passed; three native diagnostic scenarios on this build passed. 62 tracker entries retained unchanged. Main untouched; no configured remote. Claude's concurrent tooling work untouched.

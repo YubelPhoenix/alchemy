@@ -1628,7 +1628,7 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1},
         .maximumCounts = {1},
     },
-    // Pass 53 detached Rift Golem (formation 396).
+    // 396: Rift Golem, the Survey Cavern sanctuary guardian.
     {
         .memberIds = {ENEMY_ROW_SURVEY_GOLEM},
         .minimumCounts = {1},
@@ -1652,9 +1652,10 @@ const struct Formation gFormations[] = {
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },
-    // 400: cave vermin, bat and wild mushroom at the eastern bridge.
+    // 400: three independent cargo looters at the eastern bridge.
+    // Early-game thieves: herb/defend pressure and Threaten, no boss drops.
     {
-        .memberIds = {2, 5, 8},
+        .memberIds = {22, 110, 112},
         .minimumCounts = {1, 1, 1},
         .maximumCounts = {1, 1, 1},
     },
@@ -1673,6 +1674,96 @@ const struct Formation gFormations[] = {
     // 403: third water beast with a Calamar in the flooded gallery.
     {
         .memberIds = {122, 55},
+        .minimumCounts = {1, 1},
+        .maximumCounts = {1, 1},
+    },
+    // 404: Dune Sentinel, preview-only solo encounter.
+    {
+        .memberIds = {ENEMY_ROW_DUNE_SENTINEL},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 405: Ossuary guardian, Lich with independent defensive/disruptive escorts.
+    {
+        .memberIds = {17, ENEMY_ROW_OSSUARY_GHOST_GUARD, ENEMY_ROW_OSSUARY_GHOST_MAGE},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
+    },
+    // 406: HOLLOW_ROOTS_BLIGHT_A, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_BLIGHTCAP, ENEMY_ROW_ROT_CREEPER},
+        .minimumCounts = {2, 1},
+        .maximumCounts = {2, 1},
+    },
+    // 407: HOLLOW_ROOTS_BLIGHT_B, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_BLIGHTCAP, ENEMY_ROW_ROT_CREEPER},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
+    // 408: HOLLOW_ROOTS_GUARDIAN, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_ROOT_WARDEN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 409: OBSERVATORY_GUARDIAN, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_LENS_SENTINEL},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 410: FORBIDDEN_SANCTUM_GUARDIAN, explicit encounter only.
+    {
+        .memberIds = {ENEMY_ROW_RITE_WARDEN},
+        .minimumCounts = {1},
+        .maximumCounts = {1},
+    },
+    // 411: Aja's hired relief-route thieves; employer unconfirmed to Isaac.
+    {
+        .memberIds = {ENEMY_ROW_ALTIN_HIRED_THIEF, ENEMY_ROW_ALTIN_THIEF_CHIEF},
+        .minimumCounts = {2, 1},
+        .maximumCounts = {2, 1},
+    },
+    // 412: Mercury: Cuttle and two Oozes; fixed low-floor group
+    {
+        .memberIds = {54, 12},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
+    // 413: Mercury: Siren, Spirit, Lizard Man; mixed upper-floor group
+    {
+        .memberIds = {60, 108, 119},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
+    },
+    // 414: Venus: Skull Warrior, Ice Gargoyle, Willowisp; mixed ward group
+    {
+        .memberIds = {26, 89, 29},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
+    },
+    // 415: Venus: Grand Golem, Recluse, Boulder Beast; upper-floor group
+    {
+        .memberIds = {95, 44, 100},
+        .minimumCounts = {1, 1, 1},
+        .maximumCounts = {1, 1, 1},
+    },
+    // 416: Tret's branches: a Gnome and two Wild Mushrooms.
+    {
+        .memberIds = {45, 8},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
+    // 417: Fuchin's cave: Death Head and two Spirits.
+    {
+        .memberIds = {28, 108},
+        .minimumCounts = {1, 2},
+        .maximumCounts = {1, 2},
+    },
+    // 418: Nythera receiver defenses, scripted only. Existing enemy rows.
+    {
+        .memberIds = {122, 93},
         .minimumCounts = {1, 1},
         .maximumCounts = {1, 1},
     },

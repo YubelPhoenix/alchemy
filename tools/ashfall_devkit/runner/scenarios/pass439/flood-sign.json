@@ -1,0 +1,63 @@
+{
+  "name": "survey-flood-sign",
+  "note": "Diagnostic approach to clue sign. No flag changes.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernFlooded",
+    "entrance": 1,
+    "xz": [
+      392,
+      272
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb1e",
+      "0xb1f"
+    ],
+    "shortcut_l": "0x890",
+    "clear_inventory": true
+  },
+  "steps": [
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8,
+        "flags": {
+          "0xb1e": 0,
+          "0xb1f": 0
+        }
+      }
+    },
+    {
+      "shot": "clue"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xb1e": 0,
+          "0xb1f": 0
+        }
+      }
+    }
+  ]
+}

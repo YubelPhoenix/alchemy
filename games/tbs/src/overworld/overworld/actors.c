@@ -603,6 +603,15 @@ void Actor_Restore(void) {
   actorIndex = *indices++;
   while (actorIndex != ACTOR_SNAPSHOT_EMPTY) {
     object = Actor_Lookup(actorIndex);
+    // Older Goma snapshots can contain inactive records for the reunion's
+    // staged Garet and Ivan, the fixed stumps (8, 11) and ivy (15, 16).
+    // Keep their scene templates instead of reviving null-script snapshots.
+    // The leader, moved pillars and every valid live record remain untouched.
+    if ((s16)gSaveBlock.sceneId == (s32)&SceneId_GomaCaveEntrance &&
+        !snapshot->script && actorIndex <= 16 &&
+        ((1u << actorIndex) & ((1u << ACTOR_GARET) | (1u << ACTOR_IVAN) |
+                              (1u << 8) | (1u << 11) | (1u << 15) | (1u << 16))))
+      object = NULL;
     if (object != NULL) {
       // The copy also brings back the sprite pointer saved with the
       // actor. The animation and sprite flags below are set through that

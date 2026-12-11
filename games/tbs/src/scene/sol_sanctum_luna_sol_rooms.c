@@ -1226,6 +1226,8 @@ static void SolSanctumLunaSolRooms_DiscussFloorSymbolChangingToLuna(void) {
 static void SolSanctumLunaSolRooms_MenardiDuelBegins(void) {
   struct Actor *leader;
 
+  if (gFieldWork->encounter || GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  GameFlag_Clear(FLAG_WEYARD_SANCTUM_DUEL_PENDING);
   Event_Start();
   leader = Actor_GetById(ACTOR_PARTY_LEADER);
   if (leader != 0) {
@@ -1254,6 +1256,10 @@ static void SolSanctumLunaSolRooms_MenardiDuelBegins(void) {
       (s32)&SceneId_SolSanctumLunaSolRooms,
       SOL_SANCTUM_LUNA_SOL_ROOMS_AFTER_DUEL);
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_VALE_VAULT, 7);
+  if (gFieldWork->encounter == 6) {
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_WEYARD_SANCTUM_DUEL_PENDING);
+  }
   Event_End();
 }
 
@@ -1627,10 +1633,16 @@ s32 SolSanctumLunaSolRooms_Initialize(void) {
       MapGrid_CopyCellAttributes(15, 6, 2, 1, 17, 6);
     }
   }
-  // Back from Menardi's duel.
-  if (GameFlag_Get(FLAG_DARK_MENARDI_DUEL_DONE) == 0 &&
-      gSaveBlock.entrance == SOL_SANCTUM_LUNA_SOL_ROOMS_AFTER_DUEL) {
-    SolSanctumLunaSolRooms_MenardiDuelEnds();
+  // Consume the armed duel return once. A failed or escaped battle may
+  // return to this entrance too; never let it open the Star Room passage.
+  if (GameFlag_Get(FLAG_WEYARD_SANCTUM_DUEL_PENDING)) {
+    GameFlag_Clear(FLAG_WEYARD_SANCTUM_DUEL_PENDING);
+    if (!GameFlag_Get(FLAG_DARK_MENARDI_DUEL_DONE) &&
+        gSaveBlock.entrance == SOL_SANCTUM_LUNA_SOL_ROOMS_AFTER_DUEL &&
+        gSaveBlock.sequenceResult == 1 &&
+        !GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
+      SolSanctumLunaSolRooms_MenardiDuelEnds();
+    }
   }
   // The arrival after the Wise One's rescue plays only once.
   if (Event_GetFlag(FLAG_SOL_SANCTUM_RESCUE_ARRIVAL_SEEN) == 0 &&

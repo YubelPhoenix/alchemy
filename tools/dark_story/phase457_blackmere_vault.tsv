@@ -1,0 +1,7 @@
+# Vault original dialogue and Blackmere conditional Mind Read.
+04907	MsgVaultDidYouSeeSomethingStrangeOver	Something strange lives\naround here. I fought it,\nbut it got away.{page_break}I saw it again later.\nWhatever it is, it keeps\ncoming back to this spot.{end_wait}
+04908	MsgVaultHmmmItMustBeHidingSomewhere	It's gone into hiding.\nLook carefully around\nthis place.{end_wait}
+04909	MsgVaultItJustWhackedMeInThe	It struck my head and\nran before I could\ncatch it.{page_break}Next time, I'll be ready.\nIt can't hide forever.{end_wait}
+04910	MsgVaultIKnowitsKindItllBeBack	It'll come back.\nI don't think it's ready\nto leave this place.{end_wait}
+12733	MsgWeyardMournhollowClerkComparedMind	I can hide the names.\nBut those false entries\nwill still be there.{end_wait}
+12734	MsgWeyardMournhollowWorkshopRewardMind	I hope they never need\nthat smoke bomb.\nThe roads are cruel.{end_wait}

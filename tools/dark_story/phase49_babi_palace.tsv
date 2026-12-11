@@ -46,7 +46,7 @@
 08214	MsgBabiPalaceIHearThatGirlIsGoing	They say the girl is\ngoing with the next\nparty to Gondowan.{end_wait}
 08267	MsgBabiPalaceItLooksLikeLordBabiDidnt	Babi's bed was untouched\nthis morning. He never\nmisses his routine.{page_break}Something has changed.\nNo one wants to say\nwhat it is.{end_wait}
 08268	MsgBabiPalaceIGuessLordBabiDidNot	He did not sleep here\nlast night. I heard the\nguards moving before dawn.{end_wait}
-08269	MsgBabiPalaceActorHasBeenStayingAsLord	{actor_name:7} came from\nLalivero, far south\nof here.{page_break}Babi calls her\na guest. But she\ncannot leave.{end_wait}
+08269	MsgBabiPalaceActorHasBeenStayingAsLord	{actor_name:7} came from\nLalivero, far south\nof here.{page_break}Babi calls her a guest.\nBut guards decide when\nshe may leave.{end_wait}
 08270	MsgBabiPalaceActorWasReveredAsAChild	Lalivero calls\n{actor_name:7} a child\nof the gods.{page_break}I see a girl who\nmisses her family.\nWhy won't they listen?{end_wait}
 08271	MsgBabiPalaceBabiIsHoldingMeHostageIn	I'm not Babi's guest.\nHe keeps me here so\nLalivero will build.{page_break}I've asked to go home.\nHe won't listen.\nBut I'll keep asking.{end_wait}
 08273	MsgBabiPalaceActorIsNotPermittedToLeave	{actor_name:7} cannot leave.\nThat's Babi's order.{page_break}She's far from home.\nI wonder how her\nfamily bears it.{end_wait}
@@ -57,12 +57,12 @@
 10676	MsgBabiPalaceTheresANotebookThatShowsThe	A ledger of dice games.\nThe same name appears\nagain and again.{page_break}The sums beside it\nare all losses.{end_wait}
 10677	MsgBabiPalaceTheresABookEntitledBecomeA	A book: Become Strong\nin Twelve Easy Steps.{page_break}The pages are full of\nexercises and promises.\nMost are underlined.{end_wait}
 10678	MsgBabiPalaceHeyItsBabisDiaryItReads	Babi's diary.{page_break}The last entry is brief:\n"I do not know if I\nwill see another year."{end_wait}
-08765	MsgBabiPalaceBabisSoldiersHaveGoneToSee	Babi's soldiers are\nwatching Colosso now.\nThey are fighters too.{page_break}They cheer with the rest,\nbut their eyes keep\nturning toward the exits.{end_wait}
+08765	MsgBabiPalaceBabisSoldiersHaveGoneToSee	Babi's soldiers watch\nColosso like everyone else.{page_break}But they are counting\nprovisions for the march\neven as the crowd cheers.{end_wait}
 08767	MsgBabiPalaceThoseGuysLookReallyConfidentAbout	Those fighters look\nready for anything.\nI wonder if they are.{page_break}Confidence is easy\nwhen the crowd is\nshouting your name.{end_wait}
 08768	MsgBabiPalaceTheFinalsAreAllThatsLeft	The finals are here!\nI hope we see\na fine match.{page_break}And no injuries.\nI've seen enough\nof those.{end_wait}
 08774	MsgBabiPalaceIHopeYoullAllDoWell	Good luck out there!\nCome back safely.{end_wait}
 08776	MsgBabiPalaceWhenBabiReturnedHeHeadedOff	Babi came back and\nwent straight out.\nHe barely sat down.{page_break}I wish he'd rest.\nEven Babi needs sleep.{end_wait}
-08779	MsgBabiPalaceHmphIWishColossoWouldHurry	I wish Colosso\nwould end already.\nI'm tired of waiting.{end_wait}
+08779	MsgBabiPalaceHmphIWishColossoWouldHurry	I wish Colosso would\nend. They promised me\nI could go home.{end_wait}
 08780	MsgBabiPalaceASmileOnAPrettyGirl	Seeing {actor_name:7} smile\nwas a relief.{page_break}She's waited long\nenough to see\nher family again.{end_wait}
 08781	MsgBabiPalaceActorIsAGoodGirlBut	{actor_name:7} is polite.\nBut she knows what\nshe wants.{end_wait}
 08782	MsgBabiPalaceIDontHaveTheLeastInterest	They say I can\nreturn to Lalivero\nafter Colosso.{end_wait}
@@ -84,7 +84,7 @@
 08176	MsgBabiPalaceIWonderHowManyPeopleWill	How many people will\nstay here after Colosso?\nWill anyone remain?{end_wait}
 08760	MsgBabiPalaceBabiWantsYouToGoStraight	Babi wants you at the\ncolosseum. Go there\nwithout delay.{page_break}He does not want you\nwandering through the\npalace first.{end_wait}
 08763	MsgBabiPalaceSureTheySavedBabiButIm	They brought Babi back,\nbut that does not make\nthem fit for the finals.{end_wait}
-08764	MsgBabiPalaceBabiIsADeliberateManHe	Babi is a careful man{em_dash}\nhe does not choose\nfavorites lightly.{page_break}What does he see in\nthose warriors? What\ndoes he want from them?{end_wait}
+08764	MsgBabiPalaceBabiIsADeliberateManHe	Babi is a careful man{em_dash}\nhe owes these warriors\nhis life.{page_break}But he never gives a gift\nwithout expecting\nsomething in return.{end_wait}
 08866	MsgBabiPalaceIveLostAllMyEnthusiasmSince	Since Colosso ended, the\ncity has gone quiet.\nI miss the crowds.{page_break}I never thought I would\nmiss the sound of people\ncheering for blood.{end_wait}
 08870	MsgBabiPalaceTheEndOfAFestivalIs	The end of a festival\nleaves the streets empty.\nIt is a lonely silence.{end_wait}
 08871	MsgBabiPalaceAllTheHeroicWarriorsWhoTook	The best fighters should\nstay in Tolbi. That is\nwhy Babi holds Colosso.{page_break}He gathers strong people\nunder one roof. What he\nplans for them is unclear.{end_wait}

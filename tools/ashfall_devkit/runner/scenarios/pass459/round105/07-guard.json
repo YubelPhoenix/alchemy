@@ -1,0 +1,96 @@
+{
+  "name": "Round105 Seventh floor guard victory and automatic east entrance",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_CrossboneIsleSeventhFloor",
+    "entrance": 1,
+    "xz": [
+      712,
+      176
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x8ce",
+      "0x8d8"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleSeventhFloor",
+        "flags": {
+          "0x8ce": 0,
+          "0x8d8": 0
+        }
+      }
+    },
+    {
+      "shot": "closed-door"
+    },
+    {
+      "press": "UP",
+      "hold": 0.9,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 298,
+        "sequence_result": 0
+      }
+    },
+    {
+      "battle_checkpoint": "guards"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_CrossboneIsleStackedPillars",
+        "sequence_result": 2,
+        "flags": {
+          "0x8ce": 1,
+          "0x8d8": 0
+        }
+      }
+    },
+    {
+      "shot": "side-room"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8ce",
+          "0x8d8"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_CrossboneIsleStackedPillars",
+        "flags": {
+          "0x8ce": 1,
+          "0x8d8": 0
+        }
+      }
+    },
+    {
+      "shot": "continued"
+    }
+  ],
+  "note": "Diagnostic corridor approach with boosted party. Actual battle, side-room entry, and Save/Continue; not natural dungeon or balance acceptance."
+}

@@ -28,7 +28,7 @@ static void request(void){s16 oldSpecial,oldMusic;
 '''+req+'''Event_End();}
 static void result(void){'''+ret+'''}
 int main(void){
-for(int ok=0;ok<2;ok++){valid=ok;ends=after=defeat=btype=flags[0]=0;gSaveBlock.special=12;gSaveBlock.battleMusic=15;request();assert(ends==1&&after==ok&&defeat==ok&&btype==ok&&flags[0]==ok);assert(field.encounter==(ok?391:0));assert(gSaveBlock.special==(ok?99:12)&&gSaveBlock.battleMusic==(ok?99:15));}
+for(int ok=0;ok<2;ok++){valid=ok;ends=after=defeat=btype=flags[0]=0;gSaveBlock.special=12;gSaveBlock.battleMusic=15;gSaveBlock.sequenceResult=1;request();assert(ends==1&&after==ok&&defeat==ok&&btype==ok&&flags[0]==ok);assert(field.encounter==(ok?391:0));assert(gSaveBlock.special==(ok?99:12)&&gSaveBlock.battleMusic==(ok?99:15));assert(gSaveBlock.sequenceResult==(ok?0:1));}
 int results[]={-1,0,1,999};
 for(int beaten=0;beaten<2;beaten++)for(int pending=0;pending<2;pending++)for(int keep=0;keep<2;keep++)for(int ent=0;ent<2;ent++)for(int r=0;r<4;r++){
 flags[0]=pending;flags[1]=beaten;flags[2]=keep;gSaveBlock.entrance=ent;gSaveBlock.sequenceResult=results[r];victory=0;result();int v=!beaten&&pending&&!keep&&ent&&results[r]==1;assert(victory==v);assert(flags[0]==(beaten?pending:v));assert(flags[1]==beaten&&flags[2]==keep);}

@@ -15,6 +15,7 @@
 	.set import.GameFlag_Set, 1
 	.set import.GameFlag_Clear, 1
 	.set import.Unit_RecalculateGauges, 1
+	.set import.Party_AdjustCoins, 1
 	.set import.Party_AddMember, 1
 	.set import.Party_ListMembers, 1
 	.set import.InventorySnapshot_Restore, 1

@@ -92,7 +92,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     return 0;
   unit = Unit_Get(unitId);
   Iwram_ClearWords(unit, BATTLE_UNIT_SIZE);
-  if (index > ENEMY_ROW_SURVEY_GOLEM)
+  if (index > ENEMY_ROW_LAST)
     index = 0;
   enemy = &gEnemy_Definitions[index];
   unit->level = enemy->level;
@@ -140,6 +140,13 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_MENARDI_ATROPOS ? MsgEnemyMenardiAtropos
                            : index == ENEMY_ROW_AJA ? MsgEnemyAja
                            : index == ENEMY_ROW_SURVEY_GOLEM ? MsgSurveyRiftGolem
+                           : index == ENEMY_ROW_DUNE_SENTINEL ? MsgEnemyDuneSentinel
+                           : index == ENEMY_ROW_ALTIN_HIRED_THIEF ? 110 + MsgEnemyName
+                           : index == ENEMY_ROW_ALTIN_THIEF_CHIEF ? 111 + MsgEnemyName
+                           : index == ENEMY_ROW_OSSUARY_GHOST_GUARD ? MsgEnemyGraveKeeper
+                           : index == ENEMY_ROW_OSSUARY_GHOST_MAGE ? MsgEnemyBoneScribe
+                           : index >= ENEMY_ROW_BLIGHTCAP && index <= ENEMY_ROW_RITE_WARDEN
+                               ? MsgEnemyBlightcap + index - ENEMY_ROW_BLIGHTCAP
                                           : index + MsgEnemyName,
                        name, 15);
   for (i = 0; i < 14 && name[i] != 0; i++)
@@ -155,6 +162,11 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   count = 0;
   for (i = 0; i < 4; i++) {
     if (enemy->items[i] != 0) {
+      // Only the Vault Bandit's confiscated bomb is absent. His herb and
+      // the accomplices' supplies remain; never change other encounters.
+      if (enemyId == ENEMY_BANDIT && enemy->items[i] == ITEM_SMOKE_BOMB &&
+          GameFlag_Get(FLAG_WEYARD_VAULT_SMOKE_SECURED))
+        continue;
       for (q = 0; q < enemy->counts[i]; q++) {
         if (count < INVENTORY_SLOTS)
           unit->inventory[count++] = enemy->items[i];

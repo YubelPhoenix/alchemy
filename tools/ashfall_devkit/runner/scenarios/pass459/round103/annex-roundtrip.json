@@ -1,0 +1,201 @@
+{
+  "name": "annex-roundtrip",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralRitual",
+    "entrance": 1,
+    "xz": [
+      216,
+      152
+    ],
+    "flags": [
+      "0x918",
+      "0x8f8",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x919"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xbb"
+      ]
+    },
+    {
+      "shot": "opened-gate"
+    },
+    {
+      "walk_to": [
+        360,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "shot": "crossed-gate"
+    },
+    {
+      "walk_to": [
+        424,
+        185
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "shot": "inscription"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.6,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "item_delta": {
+          "0xbb": 0
+        },
+        "flags": {
+          "0x919": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        488,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "walk_to": [
+        488,
+        72
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "walk_to": [
+        424,
+        72
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "shot": "north-arch"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForbiddenSanctum"
+      }
+    },
+    {
+      "shot": "sanctum-arrival"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0x919": 1
+        }
+      }
+    },
+    {
+      "shot": "reciprocal-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x919",
+          "0x8f8"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralRitual",
+        "flags": {
+          "0x919": 1
+        }
+      }
+    },
+    {
+      "shot": "annex-continue"
+    },
+    {
+      "walk_to": [
+        488,
+        72
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "walk_to": [
+        488,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "walk_to": [
+        216,
+        152
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": "SceneId_UmbralRitual"
+    },
+    {
+      "shot": "back-through-gate"
+    }
+  ]
+}

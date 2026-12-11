@@ -1,0 +1,211 @@
+{
+  "id": "waystation",
+  "name": "Northern Waystation",
+  "group": "Settlements",
+  "tracker_known": "Four maps; rest and allocation previously tested; wood acceptance before allocation passed natively on Pass 369 diagnostic fixture; Pass 370 diagnostic retry confirmed cottage exit and grounds access but stopped at refuge approach near caretaker; Pass372 x120 outward detour succeeds, delivery flag 0xab7 set independently of allocation; first return stopped before scene transition; isolated doorway exit succeeded but reverse path blocked at (125.8,216.8) targeting (120,232); isolated diagnostic post-delivery retry via reverse outward route succeeded: doorway, home, one Nut, repeat, native save and reload (not one uninterrupted run); Pass373: 58-step single continuous diagnostic quest on exact Pass371 ROM: accept before allocation, deliver, return, one Nut, duplicate prevention, native save/reload; no injected flags after starting; Pass396 exact Pass394 ROM: exterior-to-refuge rest and return passed (80→72 coins, HP 17→45, PP 4→16); both crate inspections and both supply decisions passed through ordinary controller input, repeat decision preserved; reserve save menu assertion failed after actual cartridge write, separate byte-exact Continue passed all four flags; 58-step continuous firewood delivery, exact one Nut, duplicate prevention, native save and reload passed. All four source map renders inspected and 22 terrain-model targets reachable; native sweep and natural arrival remain open.; Pass425 exact baseline using integrated Claude runner: continuous diagnostic storehouse crate inspections, reserve decision, repeat dialogue, native cartridge save and power-cycle reload passed; no natural arrival/collision acceptance.",
+  "tracker_next": "Natural world-map entry and full location visit; native collision/visual sweep, storehouse/world exits, dialogue/Mind Read branch readback, wood full-bag/decline and road-packs persistence. Do not equate exact diagnostic tests with natural acceptance. Verify supplykeeper Mind Read in all three allocation states and resident before/after wood delivery on new ROM; rerun native door and quest routes. Continue visual polish of snow-path edges and buildings; native full-map sweep and natural start still required.",
+  "purpose": "Winter refuge and allocation point.",
+  "player_objective": "Rest, choose winter supplies, and deliver firewood to the refuge.",
+  "why_the_party_visits": "Optional winter refuge on the northern road; the party can recover at the inn, inspect competing winter supply needs, and help deliver firewood. No required main-story gate in the inspected scene tables.",
+  "entrances": "Ordinary world map Northroad icon -> NorthroadWaystation entrance 1 at (216,392); exterior doors 2,3,4 -> Refuge, Storehouse, Home entrance 1 respectively. Source: world_map.c and northroad_scene_tables.inc.",
+  "exits": "Exterior exit 1 -> world map WORLD_MAP_FROM_NORTHROAD; interior exit 1 returns to the exterior at entrances 2 (Refuge), 3 (Storehouse), 4 (Home). Native full doorway/collision review remains open.",
+  "required_progression": "No mandatory local gate. Optional allocation requires inspecting both storehouse crates before quartermaster decision; optional firewood quest independently requires woodkeeper acceptance, hearthkeeper delivery, then return to woodkeeper.",
+  "quest_and_puzzle_dependencies": "Allocation uses PACKS, RESERVE, DECIDED, ROAD_PACKS flags; yes sends road packs, no retains reserve. Woodkeeper uses WOOD_ACCEPTED, WOOD_DELIVERED, WOOD_REWARDED; independent of allocation; full bag leaves gift available. Source northroad_winter.inc.",
+  "npc_interactions": "Exterior caretaker, supply keeper, traveler, watcher, resident with talk and Mind Read; storehouse quartermaster and two crates; refuge hearthkeeper/inn and sheltered guest; home woodkeeper. Traveler, watcher and guest respond to supply choice. Guest Mind Read changes too. Source northroad_winter.inc, northroad_services.inc, northroad_scene_tables.inc.",
+  "encounters": "No random encounters in all four Northroad scenes (Northroad_Initialize sets FLAG_NO_ENCOUNTERS_IN_AREA); no scripted combat in inspected active trigger tables.",
+  "rewards": "Firewood delivery gives one Nut; full inventory preserves claim, WOOD_REWARDED prevents repetition. Refuge inn restores party through native Inn_CheckIn; supply allocation changes local reactions rather than awarding items. Source northroad_winter.inc and northroad_services.inc.",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "The supply decision affects travelers, watcher, and sheltered guest; independent wood delivery helps the refuge without requiring either allocation choice. Source northroad_winter.inc and northroad_services.inc.",
+  "persistence": "OPEN (natural): Pass398 headless batch, diagnostic starts: road-pack allocation survived native save and power-cycle reload; the firewood reward with every party bag full gave no Nut and left WOOD_REWARDED clear, and with room it was given once and survived save/reload. Earlier: Pass396 firewood reward and flags survived save and reload in one 58-step route; reserve decision survived an actual cartridge write and separate byte-exact Continue. Natural-play persistence remains open.; Pass425 exact baseline using integrated Claude runner: continuous diagnostic storehouse crate inspections, reserve decision, repeat dialogue, native cartridge save and power-cycle reload passed; no natural arrival/collision acceptance.",
+  "architecture_review": "Pass396 reviewed source renders of the four existing maps: three recognizable complete building fronts, enclosed winter refuge, furnished storehouse, home and inn; no missing tile references in these renders. All 22 modeled targets (entrances, NPCs and effects) and seven event IDs across the four maps reachable; zero reachability findings. Dynamic actor collision, native doorway/world-map sweep and native visual acceptance remain outstanding (tracked below). Pass457: conservative native-art path and firewood placement (25 changed cells), unchanged per-layer collision, event and height data; static render inspected, new native visual/route check pending. Pass457 author feedback: replace four malformed canopy groups with complete native tree stamps; complete six tree shadows and remove occluding snow overlays, cap fence corners, vary ground and remove partially obscured wood stack. 446 art changes relative to standard parent; collision/event metadata unchanged. Source render and exact-build mGBA door-area screenshots reviewed. More natural terrain/architecture polish and full traversal remain open.",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass396 exact-candidate exterior/refuge rest and return",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass396 evidence/waystation-rest/report.json"
+    },
+    {
+      "test": "Pass396 two crate inspections, road-pack decision, repeat dialogue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass396 evidence/waystation-packs-retry/report.json"
+    },
+    {
+      "test": "Pass396 reserve decision and repeat dialogue followed by real save and separate byte-exact Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass396 evidence/waystation-reserve/report.json (original save-menu assertion failed after cartridge write); waystation-reserve-reload/report.json (passed four flag assertions)"
+    },
+    {
+      "test": "Pass396 58-step firewood delivery, Nut, repeat, native save/reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass396 evidence/waystation-wood/report.json"
+    },
+    {
+      "test": "Pass396 four-map terrain reachability and source render review",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "Pass396 evidence/reach/*-report.json; map-review.png"
+    },
+    {
+      "test": "Pass398 road-pack allocation, repeat, native save and power-cycle reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-packs-save-reload report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+    },
+    {
+      "test": "Pass398 every exterior door both ways and world-map exit and re-entry over the Northroad icon",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-exits-roundtrip report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+    },
+    {
+      "test": "Pass398 five exterior NPCs: talk (actor ids 8-12) and Mind Read",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-npc-mind-read report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+    },
+    {
+      "test": "Pass398 firewood reward with every party bag full stays claimable",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-wood-full-bag report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+    },
+    {
+      "test": "Pass398 firewood reward given with room, repeat, native save and reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-wood-return report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+    },
+    {
+      "test": "Pass398 reserve and road-pack inspections and decisions",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-winter-no-inspection, northroad-winter-yes-inspection report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+    },
+    {
+      "test": "Pass398 continuous firewood route and acceptance before allocation",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "evidence/dev/pass-398-scenarios at c8e3b54e (source d0070593): northroad-wood-continuous, northroad-wood-before-allocation report.json (headless libmgba 0.10.5, scenario-batches.yml)"
+    },
+    {
+      "test": "Pass425 continuous reserve allocation, repeat, native save and power-cycle reload",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Pass425-Evidence.zip / northroad-reserve/report.json; exact baseline ROM SHA256 6c74537ed59f8090f12675ed6d9ddf26b3d0eb06818b2ad3d53b08558d97de86"
+    },
+    {
+      "test": "Pass457 polished exterior door/world roundtrip, all exterior NPCs, continuous firewood reward and persistence, road packs and reserve allocation",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Pass457-Waystation-Polish-Candidate.zip native/polish-*/report.json; exact ROM 181a56d28652aeb4d431b445cd724756d9598d9284768b178611bc97be52d981. First wood attempt failed due existing Nut; clean inventory diagnostic retry passed. No natural acceptance."
+    },
+    {
+      "test": "Pass459 connected doors, world entry and wood route initial inventory assertion",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "1170"
+    },
+    {
+      "test": "Pass459 connected 95-step doors, world re-entry, wood delivery, +1 Nut, repeat, Save/Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "1171"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "Four source renders reviewed in Pass396; native full-map visual/animation sweep remains open.",
+      "status": "open",
+      "evidence": "Pass396 evidence/map-review.png and map-210..213.png; no missing static tile references."
+    },
+    {
+      "finding": "Collision review: 72 probable and 33 heuristic candidates on 4 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json; Pass396 evidence/reach/*-report.json: 22/22 targets and all 7 event IDs reachable, no static reach findings; not a clearance of native dynamic collision candidates."
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 210,
+      "label": "Field_EditorNorthroadWaystation",
+      "scenes": [
+        "NorthroadWaystation"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_northroadwaystation/map.s"
+    },
+    {
+      "row": 211,
+      "label": "Field_EditorNorthroadRefuge",
+      "scenes": [
+        "NorthroadRefuge"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_northroadrefuge/map.s"
+    },
+    {
+      "row": 212,
+      "label": "Field_EditorNorthroadStorehouse",
+      "scenes": [
+        "NorthroadStorehouse"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_northroadstorehouse/map.s"
+    },
+    {
+      "row": 213,
+      "label": "Field_EditorNorthroadHome",
+      "scenes": [
+        "NorthroadHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_northroadhome/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 4,
+    "probable_candidates": 72,
+    "heuristic_candidates": 33,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 210,
+        "label": "Field_EditorNorthroadWaystation",
+        "probable": 21
+      },
+      {
+        "row": 211,
+        "label": "Field_EditorNorthroadRefuge",
+        "probable": 21
+      },
+      {
+        "row": 212,
+        "label": "Field_EditorNorthroadStorehouse",
+        "probable": 16
+      },
+      {
+        "row": 213,
+        "label": "Field_EditorNorthroadHome",
+        "probable": 14
+      }
+    ]
+  }
+}

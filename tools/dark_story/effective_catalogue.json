@@ -1,6 +1,275 @@
 {
   "mode": "materialized",
   "historical_null_id": 11347,
-  "overrides": {},
+  "overrides": {
+    "04288": {
+      "context": "message",
+      "tsv": "You said you'd free\\n{actor_name:6} once we hand over\\nthe Elemental Stars.{page_break}You promised.{end_wait}",
+      "effective": "You said our friends\\nwould be safe if we\\nhanded over the Stars.{page_break}You promised.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "09992": {
+      "context": "message",
+      "tsv": "But I saw them pass\\nthrough it. I know\\nwhat I witnessed.{end_wait}",
+      "effective": "I saw them beyond it.\\nThere was a flash by\\nthe wall, I swear it.{end_wait}"
+    },
+    "05962": {
+      "context": "MsgBilibinTheseCourageousWarriorsDeserveToReceive",
+      "tsv": "They went where our own men\\nwouldnae go. They deserve a\\nproper reward.{end_wait}",
+      "effective": "They went where our own\\nmen wouldnae go. They\\ndeserve a proper reward.{end_wait}"
+    },
+    "06836": {
+      "context": "message",
+      "tsv": "Everyone was warned. Anyone\\nlate would be left behind.{end_wait}",
+      "effective": "Everyone was warned.\\nAnyone late would be\\nleft behind.{end_wait}"
+    },
+    "06869": {
+      "context": "MsgKalayLadyLayanaSharedInLord",
+      "tsv": "Layana worked beside Hammet\\nwhen they built this town.{page_break}People forget how\\nmuch she gave up.{end_wait}",
+      "effective": "Layana worked beside\\nHammet when they built\\nthis town.{page_break}People forget how\\nmuch she gave up.{end_wait}"
+    },
+    "04051": {
+      "context": "MsgSolSanctumKradenFirstTimeAtSol",
+      "tsv": "This is the entrance to\\nSol Sanctum. This is your\\nfirst time here, right?{end_now}",
+      "effective": "This is Sol Sanctum.\\nFew are allowed here.\\nIs this your first visit?{end_now}"
+    },
+    "04291": {
+      "context": "MsgSolSanctumDontWantAnything",
+      "tsv": "You don't want anything\\nto happen to your\\nfriends, do you?{end_now}",
+      "effective": "You want Jenna and\\nKraden to live,\\ndon't you?{end_now}"
+    },
+    "05768": {
+      "context": "MsgKolimaMaybeIfIMeditateHarderIll",
+      "tsv": "Maybe if I meditate\\nharder, I'll turn\\nback into a man...{page_break}Ngg{pause_20_skippable} Ung!!{pause_20_skippable} Ugagaga!!!{end_wait}",
+      "effective": "If I can keep my mind\\nclear, I may yet find\\na way to break this curse.{page_break}I cannot feel my hands.\\nHow am I to heal anyone\\nlike this?{end_wait}"
+    },
+    "05780": {
+      "context": "MsgKolimaYawnTreesAreSoSleepy",
+      "tsv": "Yawn... Trees are so...\\nsleepy...{end_wait}",
+      "effective": "I keep falling asleep.\\nWhen I wake, I have to\\ncheck I can still move.{end_wait}"
+    },
+    "06017": {
+      "context": "MsgBilibinWhoseIdeaWasItToPick",
+      "tsv": "Whose idea was it to\\npick persimmons,\\nanyway?{end_wait}",
+      "effective": "Who wanted to pick\\npersimmons in the first\\nplace? We should be home.{end_wait}"
+    },
+    "06019": {
+      "context": "MsgBilibinThesePersimmonsAreJustLikeMy",
+      "tsv": "These persimmons are\\njust like my memories...\\nSo{pause_20_skippable} bitter...{end_wait}",
+      "effective": "Even these persimmons\\ntaste bitter now. I wish\\nwe had stayed at home.{end_wait}"
+    },
+    "07800": {
+      "context": "MsgTolbiShipNoooooNotGoing",
+      "tsv": "{text_effect:4}Nooooo!{pause_20_skippable}{reset_text_style} You're not going\\nto make me row, are you?{end_now}",
+      "effective": "{text_effect:4}Nooooo!{pause_20_skippable}{reset_text_style} You're not asking\\nme to row after that,\\nare you?{end_now}"
+    },
+    "07809": {
+      "context": "MsgTolbiShipOhhhhNooooGoingMakeMe",
+      "tsv": "What? {text_effect:4}Ohhhh, noooo...{pause_20_skippable}\\n{reset_text_style}Are you going to\\nmake me row?{end_now}",
+      "effective": "What? {text_effect:4}Ohhhh, no...{pause_20_skippable}\\n{reset_text_style}You're not leaving me\\nat the oars, are you?{end_now}"
+    },
+    "06022": {
+      "context": "MsgKolimaGoingCrossBridge",
+      "tsv": "Are you going to cross\\nthe bridge?{end_wait}",
+      "effective": "Are you crossing\\nthe bridge now?{end_wait}"
+    },
+    "09774": {
+      "context": "MsgSuhallaSandstorm",
+      "tsv": "A sandstorm!{end_wait}",
+      "effective": "A sandstorm ahead!{end_wait}"
+    },
+    "07957": {
+      "context": "MsgKalayTouristsLookUpset",
+      "tsv": "The tourists look a\\nlittle upset. Did they\\nget seasick?{end_now}",
+      "effective": "The tourists look shaken.\\nDid the voyage make\\nthem ill?{end_now}"
+    },
+    "08041": {
+      "context": "MsgTolbiShipHowWasIsaacDidExplore",
+      "tsv": "How was it, {actor_name:1}?{pause_20_skippable}\\nDid you explore the\\nisland thoroughly?{end_now}",
+      "effective": "Did you find anything,\\n{actor_name:1}?{pause_20_skippable}\\nDid you search the island?{end_now}"
+    },
+    "09988": {
+      "context": "message",
+      "tsv": "Well? Does the door open?{end_wait}",
+      "effective": "Has the stone moved?{end_wait}"
+    },
+    "09999": {
+      "context": "message",
+      "tsv": "Yes. Beyond the door\\nthat no normal man\\ncan open...{end_wait}",
+      "effective": "Beyond that door.\\nNo ordinary man has\\nbeen able to open it.{end_wait}"
+    },
+    "10000": {
+      "context": "message",
+      "tsv": "If they got through, then\\nwe can, too. Right?{end_now}",
+      "effective": "They found a way in.\\nWe must find it too.\\nWill you try?{end_now}"
+    },
+    "10001": {
+      "context": "message",
+      "tsv": "Will you go for us?{end_wait}",
+      "effective": "Will you go after them?{end_wait}"
+    },
+    "04522": {
+      "context": "MsgValeTheMaskedManWasFelix",
+      "tsv": "That masked man...\\nHe was {actor_name:5}, right?{end_now}",
+      "effective": "I thought he was dead.\\nThe masked man was\\n{actor_name:5}, wasn't he?{end_now}"
+    },
+    "10483": {
+      "context": "MsgLaliveroInteriorsWhenWillTheOceanBeCalm",
+      "tsv": "When will the sea\\nfinally grow calm?{end_wait}",
+      "effective": "How long must the boats\\nstay tied to shore?\\nWhen will the sea calm?{end_wait}"
+    },
+    "10484": {
+      "context": "MsgLaliveroImpossibleGoOcean",
+      "tsv": "The sea is too violent\\nfor anyone to sail.{page_break}The Champa who rule\\nthose waters are not\\npeople to trust.{end_wait}",
+      "effective": "The open sea is rough.\\nOnly relief crews dare\\nthe sheltered routes.{page_break}The Champa who rule\\nthose waters are not\\npeople to trust.{end_wait}"
+    },
+    "10488": {
+      "context": "MsgLaliveroInteriorsFishingIsSoDifficultNowadaysBecause",
+      "tsv": "The sea has become too\\nrough for fishing.{page_break}We have little to cook\\nwhen the boats cannot\\nleave the shore.{end_wait}",
+      "effective": "The sea is too rough\\nfor the fishing boats.{page_break}I stretch what little\\nwe have for the workers.\\nNo one eats their fill.{end_wait}"
+    },
+    "12769": {
+      "context": "MsgWeyardCoastalReliefBoat",
+      "tsv": "We have a small boat\\nfor coastal relief.\\nBabi's ship stays here.{end_wait}",
+      "effective": "We have a relief boat\\nfor the sheltered routes.\\nBabi's ship stays here.{end_wait}"
+    },
+    "12770": {
+      "context": "MsgWeyardCoastalReliefOffer",
+      "tsv": "Would you take the boat\\nand look for the crews\\nthat haven't returned?{end_now}",
+      "effective": "If you can spare time,\\nlook for missing crews.\\nWill you take our boat?{end_now}"
+    },
+    "12788": {
+      "context": "MsgWeyardSarahFelixWitness",
+      "tsv": "Felix tried to hold her\\nup when the ledge broke.\\nShe lost her grip.{end_wait}",
+      "effective": "He called to her before\\nshe fell. He wanted\\nher to hold on.{end_wait}"
+    },
+    "N213": {
+      "context": "MsgDarkFinaleIsaacWarning",
+      "tsv": "We're looking for Jenna.\\nHave you seen her?{end_wait}",
+      "effective": "Stay away from them.{end_wait}"
+    },
+    "06340": {
+      "context": "MsgAltinEvenTheMineIsSubmergedNo",
+      "tsv": "The mine is flooded.\\nWithout it, we have\\nno wages or food.{end_wait}",
+      "effective": "The mine is flooded.\\nWithout it, we have\\nno wages or food.{page_break}The main supply wagons\\nwere sent another way.\\nWe are still waiting.{end_wait}"
+    },
+    "06543": {
+      "context": "message",
+      "tsv": "You will need it to\\ncross Lamakan Desert.{page_break}The heat is not all\\nthat is wrong there.{end_wait}",
+      "effective": "Use Reveal to cross\\nLamakan Desert.{page_break}The heat alone cannot\\nexplain what lies there.{end_wait}"
+    },
+    "07451": {
+      "context": "MsgKalayHaveTicketsGiveHim",
+      "tsv": "Bought tickets already?\\nGive them to the sailor at\\nthe plank.{end_wait}",
+      "effective": "Have your tickets ready.\\nThe sailor at the plank\\nmust clear you to board.{end_wait}"
+    },
+    "N1003": {
+      "context": "MsgDarkMysteryOthersUnknown",
+      "tsv": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}Ash Jenna lost everything.\\nShe's cruel, but she's\\nafraid of being left alone.{page_break}Sarah is searching for\\na lost family member.\\nShe follows every rumor.{page_break}And Kegare. A demon\\nwho borrows other faces.{page_break}She's lonely, too.\\nShe wants friends\\nand companionship.{page_break}I wonder which of them\\nwill find you next.{end_wait}",
+      "effective": "I wanted to see the\\noriginal. I'm curious,\\nthat's all.{page_break}There are others here.\\nI know them better than\\nyou might think.{page_break}One delights in making\\nothers suffer. Another\\nfollows every rumor.{page_break}And one hides behind\\nthe faces of others.{page_break}I wonder which of them\\nwill find you next.{end_wait}"
+    },
+    "06123": {
+      "context": "MsgXianXianIsTheVillageOfKinu",
+      "tsv": "Xian is known\\nfor its fine silk.{page_break}Our families have\\nworked it for years.{end_wait}",
+      "effective": "Xian is known for silk.\\nOur families live by it.{page_break}When the roads close,\\nour looms fall silent.{end_wait}"
+    },
+    "06127": {
+      "context": "MsgXianMartialArtsAreVeryPopularIn",
+      "tsv": "Martial arts are\\na part of life\\nin Xian.{end_wait}",
+      "effective": "Martial arts keep us\\nsafe in Xian. No one\\ncan patrol every road.{end_wait}"
+    },
+    "06774": {
+      "context": "MsgKalayLamakanTrouble",
+      "tsv": "Caravans coming from\\nLamakan have stopped. No\\none can tell us why.{end_wait}",
+      "effective": "Caravans from Lamakan\\nhave stopped coming.{page_break}Families wait at the gate.\\nNo one brings them news.{end_wait}"
+    },
+    "12900": {
+      "context": "MsgWeyardAshCaveBait",
+      "tsv": "Look in the upper passage.\\nYou might find the one\\nyou are looking for.{page_break}Or will you leave without\\neven looking?{end_wait}",
+      "effective": "Perhaps she is waiting\\nin the upper passage.\\nPerhaps not.{page_break}Go on. Leave her there.\\nYou can always tell her\\nyou did your best.{end_wait}"
+    },
+    "12902": {
+      "context": "MsgWeyardAshCaveDisproof",
+      "tsv": "A strap, not a sighting.\\nNothing here tells us\\nwhere Jenna is.{end_wait}",
+      "effective": "A strap. No sign of Jenna.\\nShe knew I would look.{page_break}I cannot let her decide\\nwhere we go next.{end_wait}"
+    },
+    "06777": {
+      "context": "MsgKalayChildWantsFestival",
+      "tsv": "I want to see Colosso one\\nday. Mother says I should\\nlearn to sit still first.{end_wait}",
+      "effective": "I wanted to see Colosso!\\nBut Mum says we need\\nthat money for dinner.{end_wait}"
+    },
+    "09100": {
+      "context": "MsgTolbiInteriorsEvenWithoutTheShipsICould",
+      "tsv": "I'd make enough if they\\nreopened Silk Road.{page_break}Until then, all my\\ngoods are stuck here.{end_wait}",
+      "effective": "If Silk Road reopened,\\nI could earn a living.{page_break}Until then, my goods sit\\nhere, unsold.{end_wait}"
+    },
+    "06496": {
+      "context": "MsgAlpineCrossingLamaTempleYouWhoSpeakToMeI",
+      "tsv": "You who speak to me...\\nI sense great insecurity\\nand anxiety within you.{end_wait}",
+      "effective": "You who speak to me...\\nYour mind is troubled.\\nFear follows you here.{end_wait}"
+    },
+    "12735": {
+      "context": "MsgWeyardMournhollowEastHomeTable",
+      "tsv": "Dust coats the table.\\nThe room is silent.{end_wait}",
+      "effective": "An empty flour sack.\\nThe provisioner may\\nhave kept a record.{end_wait}"
+    },
+    "06335": {
+      "context": "message",
+      "tsv": "We must look a\\nlot like a coastal\\ntown, huh?{end_now}",
+      "effective": "We used to have streets.\\nNow we look like a coastal\\ntown, don't we?{end_now}"
+    },
+    "05813": {
+      "context": "message",
+      "tsv": "I agree. Something did\\nchange when the gems fell.{end_wait}",
+      "effective": "I agree. Something changed\\nwhen the gems fell.\\nI wish I knew what.{end_wait}"
+    },
+    "09845": {
+      "context": "MsgVenusLighthouseUhnnnIfOnlyICouldMove",
+      "tsv": "Uhnnn... If only I could\\nstand again...{page_break}The lighthouse is open\\nat last, but{pause_20_skippable}{pause_20_skippable} at what\\ncost?{end_wait}",
+      "effective": "I can't even stand.\\nWe spent years trying\\nto open that door.{page_break}Now it's open.\\nHow many of us will\\nlive to study it?{end_wait}"
+    },
+    "13108": {
+      "context": "MsgMoonlightLaliveroVisitor",
+      "tsv": "Another lighthouse?\\nVery well. Show me what\\nmakes you so exceptional.{end_wait}",
+      "effective": "Another lighthouse?\\nShow me something worthy\\nof my attention.{end_wait}"
+    },
+    "13109": {
+      "context": "MsgMoonlightLaliveroVisitorMind",
+      "tsv": "I will not watch him fall.\\nNot from so near.{end_wait}",
+      "effective": "He invites disaster.\\nI refuse to be denied\\nmy answer.{end_wait}"
+    },
+    "13110": {
+      "context": "MsgMoonlightLaliveroAfterVisitor",
+      "tsv": "So you survived.\\nGood. I would have been\\nterribly disappointed.{end_wait}",
+      "effective": "So you survived.\\nAt last, something to\\njustify my interest.{end_wait}"
+    },
+    "N302": {
+      "context": "MsgDarkLaliveroAshSurvival",
+      "tsv": "And you couldn't\\nsave either one.\\nThat must hurt.{end_wait}",
+      "effective": "You watched them fall.\\nAll that power, Isaac.\\nDid it help?{end_wait}"
+    },
+    "N304": {
+      "context": "MsgDarkLaliveroAshSearch",
+      "tsv": "You'd search the sea\\nwithout knowing\\nif they're alive?{end_wait}",
+      "effective": "Go on, then. Search.\\nEvery empty shore will\\nremind you of this.{end_wait}"
+    },
+    "N312": {
+      "context": "MsgDarkLaliveroAshStrangers",
+      "tsv": "What difference\\ndoes that make?\\nThey're strangers.{end_wait}",
+      "effective": "They aren't my people.\\nWhy should I care\\nwhat becomes of them?{end_wait}"
+    },
+    "12789": {
+      "context": "MsgWeyardSarahFelixReply",
+      "tsv": "Then his name matters\\nto the search too.\\nSomeone may know him.{end_wait}",
+      "effective": "Then we're looking for\\ntwo survivors, not one.\\nI'll tell the boatmen.{end_wait}"
+    },
+    "12787": {
+      "context": "MsgWeyardSarahLaliveroReturn",
+      "tsv": "The search goes on.\\nHave you learned anything\\nsince we last spoke?{end_wait}",
+      "effective": "I've asked at the wharf.\\nAnything new on your end?{end_wait}"
+    }
+  },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
 }

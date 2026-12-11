@@ -1,0 +1,88 @@
+{
+  "name": "Pass457 Veilrest renovated packing court: approach and reward (diagnostic earned beds)",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 5,
+    "xz": [
+      184,
+      280
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaeb",
+      "0xafa",
+      "0xafb",
+      "0xafc",
+      "0xafd",
+      "0xb33",
+      "0xb34"
+    ],
+    "clear": [
+      "0xb35"
+    ]
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xb6"
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "flags": {
+          "0xb33": 1,
+          "0xb34": 1,
+          "0xb35": 0
+        },
+        "item_delta": {
+          "0xb6": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        200,
+        280
+      ],
+      "tol": 6,
+      "budget": 12
+    },
+    {
+      "shot": "packing-court"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "shot": "reward"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.5,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "flags": {
+          "0xb33": 1,
+          "0xb34": 1,
+          "0xb35": 1
+        },
+        "item_delta": {
+          "0xb6": 1
+        }
+      }
+    },
+    {
+      "shot": "claimed"
+    }
+  ]
+}

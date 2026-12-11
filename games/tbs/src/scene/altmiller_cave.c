@@ -50,7 +50,8 @@
 /// the top, and responding to that light (match, reflect, match) spins it on. A
 /// wrong rock puts the lights away. The third match bursts the wall
 /// (AltmillerCave_ReleaseWallBurst). Coming up to the rocks from the pillar
-/// cave (ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE) starts the puzzle over.
+/// cave (ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE) resets an unfinished
+/// puzzle. A completed wall opening persists across entrances and saves.
 
 #include "save_block.h"
 #include "version.h"
@@ -753,6 +754,12 @@ static void AltmillerCave_TurnRock(s32 rock) {
 
   Event_Start();
   Field_EndBusyAndReveal();
+  // The wall is already open; do not spin or reset the completed mechanism.
+  if (ROCK_PUZZLE->state == PUZZLE_SOLVED) {
+    Message_ShowCentered(MsgWeyardAltmillerAlreadyOpen, 1);
+    Event_End();
+    return;
+  }
   Event_SetMessageId(MsgAltmillerRotatedRock);
   Event_ShowMessage(ACTOR_FIRST_ROCK, 0);
   Event_End();
@@ -776,13 +783,23 @@ static void AltmillerCave_TurnRock(s32 rock) {
     if (rock == ACTOR_BLUE_ROCK) {
       state = PUZZLE_LEFT_ROCK_TURNED;
       Event_PlaySong(SE_CHIME);
+      Event_Start();
+      Message_ShowCentered(MsgWeyardAltmillerFirstRock, 1);
+      Event_End();
     } else {
       Event_PlaySong(SE_MENU_ERROR);
+      Event_Start();
+      Message_ShowCentered(MsgWeyardAltmillerActivationRetry, 1);
+      Event_End();
     }
     gSceneLocalState[0] = 0;
   } else if (state == PUZZLE_LEFT_ROCK_TURNED) {
     if (rock == ACTOR_BLUE_ROCK) {
       Event_PlaySong(SE_CHIME);
+      // Repeat the next-step cue without restarting a correct activation.
+      Event_Start();
+      Message_ShowCentered(MsgWeyardAltmillerFirstRock, 1);
+      Event_End();
     } else if (rock == ACTOR_RED_ROCK) {
       // The lights grow in one by one, each with SE_LIGHT_APPEAR.
       state = PUZZLE_LIGHTS_SHOWN;
@@ -809,6 +826,9 @@ static void AltmillerCave_TurnRock(s32 rock) {
     } else {
       Event_PlaySong(SE_MENU_ERROR);
       state = PUZZLE_START;
+      Event_Start();
+      Message_ShowCentered(MsgWeyardAltmillerActivationRetry, 1);
+      Event_End();
     }
   } else if (state == PUZZLE_LIGHTS_SHOWN) {
     if (rock != AltmillerCave_ResponseRock(gSceneLocalState[0], chosenLight)) {
@@ -827,6 +847,10 @@ static void AltmillerCave_TurnRock(s32 rock) {
         }
         Actor_SetPosition(ACTOR_FIRST_LIGHT + i, 0, 0);
       }
+      Event_Start();
+      Message_ShowCentered(gSceneLocalState[0] == 1 ?
+          MsgWeyardAltmillerRetryReflect : MsgWeyardAltmillerRetryMatch, 1);
+      Event_End();
     } else {
       Event_PlaySong(SE_CHIME);
       correctRock = 1;
@@ -835,6 +859,8 @@ static void AltmillerCave_TurnRock(s32 rock) {
   }
   puzzleState = &gSceneLocalState[1];
   puzzleState[0] = state;
+  // A failed attempt is an actual reset, including the completed round count.
+  if (state == PUZZLE_START) puzzleState[-1] = 0;
   // A light matched: choose a different light and spin the ring to it.
   if (correctRock) {
     u8 rounds = puzzleState[-1];
@@ -890,6 +916,7 @@ static void AltmillerCave_TurnRock(s32 rock) {
         Actor_SetPosition(ACTOR_FIRST_LIGHT + i, 0, 0);
       }
       AltmillerCave_ReleaseWallBurst();
+      GameFlag_Set(FLAG_WEYARD_ALTMILLER_WALL_OPEN);
       Event_PlaySong(MUS_PUZZLE_SOLVED);
     }
     Task_Remove(AltmillerCave_SpinLights);
@@ -2155,7 +2182,7 @@ s32 AltmillerCave_Initialize(void) {
         (s32)AltmillerCave_MatchLeaderPriority;
 #endif
     // Coming up to the rocks (ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE)
-    // starts the puzzle over, with the red light first.
+    // resets an unfinished puzzle, with the red light first.
     if (gSaveBlock.entrance == ALTMILLER_CAVE_DRAUGHT_ROCKS_FROM_PILLAR_CAVE) {
       Dma_Fill32(0, gAltmillerCave_LightWheel, 12);
       if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
@@ -2165,6 +2192,16 @@ s32 AltmillerCave_Initialize(void) {
         puzzleState[1] = PUZZLE_START;
         puzzleState[2] = ACTOR_RED_LIGHT - ACTOR_FIRST_LIGHT;
       }
+    }
+    // A completed route remains open on ordinary arrivals, native reloads,
+    // and older saves that already took the draught or rescued Babi.
+    if (GameFlag_Get(FLAG_WEYARD_ALTMILLER_WALL_OPEN) ||
+        GameFlag_Get(FLAG_ALTMILLER_CAVE_MYSTIC_DRAUGHT) ||
+        GameFlag_Get(FLAG_BABI_SAVED)) {
+      GameFlag_Set(FLAG_WEYARD_ALTMILLER_WALL_OPEN);
+      gSceneLocalState[0] = 3;
+      gSceneLocalState[1] = PUZZLE_SOLVED;
+      gSceneLocalState[2] = ACTOR_RED_LIGHT - ACTOR_FIRST_LIGHT;
     }
     state = (s8 *)&gSceneLocalState[1];
     if (state[0] == PUZZLE_SOLVED) {

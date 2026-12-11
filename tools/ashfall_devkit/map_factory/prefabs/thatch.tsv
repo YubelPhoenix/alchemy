@@ -1,0 +1,24 @@
+# Thatch-and-timber village library for composite maps: Vault (map_017) houses with Bilibin (map_031) houses, ground
+# and greenery. Building rectangles come from harvest.py and were trimmed by eye against its sheet.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	grass	map_031	21	27	1	1				Bilibin meadow (single cells)
+texture	ground	map_031	21	27	4	2				Bilibin meadow
+texture	ground	map_031	0	30	4	2				Bilibin meadow with flowers
+texture	cobble	map_031	12	13	2	2				Bilibin trodden earth (2x2 patches mixed: an organic path)
+texture	cobble	map_031	12	6	2	2				Bilibin trodden earth
+texture	cobble	map_031	15	20	2	2				Bilibin trodden earth
+texture	cobble	map_031	14	21	2	2				Bilibin trodden earth
+prefab	vault_inn	map_017	8	12	7	8	building,inn,commercial	ground	0	Vault inn, thatched timber
+prefab	vault_house	map_017	17	14	5	7	building,house,residential	ground	0	Vault house, steep thatch
+prefab	vault_cottage	map_017	23	16	4	6	building,house,residential,small	ground	0	Vault cottage
+prefab	bilibin_shop	map_031	16	5	5	7	building,shop,commercial	ground	0	Bilibin house with a shop sign
+prefab	bilibin_house	map_031	7	6	5	8	building,house,residential	ground	0	Bilibin house, tall thatch
+prefab	bilibin_cottage	map_031	9	14	6	7	building,house,residential	ground	0	Bilibin cottage
+prefab	bilibin_narrow	map_031	4	14	4	8	building,house,residential,small	ground	0	Bilibin narrow house
+prefab	bilibin_inn	map_031	18	15	8	8	building,inn,commercial,large	ground	0	Bilibin inn
+prefab	tree	map_031	4	7	3	4	tree,vegetation,exclude=0:2:1:2,exclude=2:3:1:1	ground	0	Bilibin tree
+prefab	tree_pair	map_031	2	7	5	4	tree,vegetation,grove	ground	0	two Bilibin trees
+prefab	tree_red	map_031	3	23	3	4	tree,vegetation,exclude=0:3:1:1	ground	0	red-leaved tree
+prefab	tree_teal	map_031	0	20	3	4	tree,vegetation,exclude=0:2:1:2	ground	0	teal tree
+prefab	rock	map_031	1	27	2	2	bush,rock	ground	0	mossy rock
+prefab	rock_b	map_031	21	28	2	2	bush,rock	ground	0	mossy rock

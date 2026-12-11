@@ -56,6 +56,8 @@
 #include "sprite_ids.h"
 #include "songs.h"
 #include "heap.h"
+#include "item_ids.h"
+#include "unit/game/game.h"
 
 // UB: this calls a void function through an s32 function type, the call the
 // bytes show; UBFIX calls it as declared. Its use is tagged.
@@ -162,9 +164,12 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
   return gMcCoyPalaceGroundsNoActorTemplates;
 }
 
+static void McCoyPalaceGrounds_RoadEvidence(void);
+
 // The east guard remains an ordinary native actor. This optional report
 // must not affect palace admission, the curse or the reward sequence.
 static void McCoyPalaceGrounds_AshTestimony(void) {
+  s32 reportedNow = 0;
   if (!GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) ||
       !GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_AGREED) ||
       !Actor_GetById(ACTOR_ASH_AMBUSH_WITNESS)) return;
@@ -183,12 +188,16 @@ static void McCoyPalaceGrounds_AshTestimony(void) {
     Event_SetMessageId(MsgWeyardAshTestimonyFinish);
     Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
     GameFlag_Set(FLAG_WEYARD_ASH_TESTIMONY_REPORTED);
+    reportedNow = 1;
     Actor_FaceDirection(ACTOR_EAST_GUARD, FACING_SOUTHEAST + FACING_STEP, 0);
   } else {
     Event_SetMessageId(MsgWeyardAshTestimonyWaiting);
     Event_ShowMessageAndWait(ACTOR_ASH_AMBUSH_WITNESS, 0);
   }
   Event_End();
+  // When the physical evidence is already in hand, finish the inquiry
+  // in the same visit. Otherwise the east guard remains a later retry.
+  if (reportedNow) McCoyPalaceGrounds_RoadEvidence();
 }
 
 /// McCoy's Palace, outside: Catch on the Nut floating over the grounds gives
@@ -260,6 +269,29 @@ static void McCoyPalaceGrounds_TalkToNorthWorkerAfterCurse(void) {
     }
   }
   Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_REPORTED) &&
+      GameFlag_Get(FLAG_WEYARD_AJA_LETTER_WARNING_TAKEN)) {
+    if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED)) {
+      Event_SetMessageId(MsgWeyardAjaCargoWorkerFiled);
+      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+    } else if (GameFlag_Get(FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN)) {
+      Event_SetMessageId(MsgWeyardAjaCargoWorkerRemind);
+      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+    } else {
+      Event_SetMessageId(MsgWeyardAjaCargoWorkerOffer);
+      Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+      Event_SetMessageId(MsgWeyardAjaCargoChoice);
+      FieldMessage_ShowAtActor(ACTOR_NORTH_WORKER, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        Event_SetMessageId(MsgWeyardAjaCargoWorkerTaken);
+        Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+        GameFlag_Set(FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN);
+      } else {
+        Event_SetMessageId(MsgWeyardAjaCargoWorkerDecline);
+        Event_ShowMessageAndWait(ACTOR_NORTH_WORKER, 0);
+      }
+    }
+  }
   Event_End();
 }
 
@@ -427,6 +459,62 @@ static void McCoyPalaceGrounds_TalkToEastGuard(void) {
     }
   }
   Event_End();
+}
+
+// The written directions can be reported independently of the ambush. Only
+// corroborated testimony earns the guard's one-time defensive equipment.
+// This is additive: the palace admission, curse and original reward are not
+// prerequisites or side effects. Returning with a full bag is safe.
+static void McCoyPalaceGrounds_RoadEvidence(void) {
+  s32 item;
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_CACHE_FOUND) ||
+      GameFlag_Get(FLAG_WEYARD_ASH_ROAD_REWARD) ||
+      !Actor_GetById(ACTOR_EAST_GUARD)) return;
+  // A reported letter without testimony has no new business yet.
+  if (GameFlag_Get(FLAG_WEYARD_ASH_ROAD_LETTER_REPORTED) &&
+      (!GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) ||
+       !GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED))) return;
+  Event_Start();
+  if (!GameFlag_Get(FLAG_WEYARD_ASH_ROAD_LETTER_REPORTED)) {
+    Event_SetMessageId(MsgWeyardBilibinLetterPresent);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardBilibinLetterGuard);
+    Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    GameFlag_Set(FLAG_WEYARD_ASH_ROAD_LETTER_REPORTED);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_DONE) &&
+      GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED)) {
+    Event_SetMessageId(MsgWeyardBilibinRoadProof);
+    Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    Event_SetMessageId(MsgWeyardBilibinRoadGearChoice);
+    FieldMessage_ShowAtActor(ACTOR_EAST_GUARD, 0);
+    item = Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0
+        ? ITEM_BRONZE_SHIELD : ITEM_LEATHER_GLOVES;
+    if (PartyInventory_Add(item) == -1) {
+      Event_SetMessageId(MsgWeyardBilibinRoadGearFull);
+    } else {
+      GameFlag_Set(FLAG_WEYARD_ASH_ROAD_REWARD);
+      ItemDisplay_ShowItem(item, 3);
+      Event_SetMessageId(MsgWeyardBilibinRoadGearGiven);
+    }
+    Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+  }
+  Event_End();
+}
+
+// Keep the original three guard states intact. New evidence is handled first
+// and never substitutes for the native audience or post-curse interaction.
+static void McCoyPalaceGrounds_EastGuardWithEvidence(void) {
+  McCoyPalaceGrounds_RoadEvidence();
+  if (!GameFlag_Get(FLAG_MCCOY_PALACE_BARRICADE_NEEDS_NO_KEY)) {
+    McCoyPalaceGrounds_TalkToEastGuard();
+  } else {
+    Event_Start();
+    Event_SetMessageId(!GameFlag_Get(FLAG_MCCOY_PALACE_REWARD_TAKEN)
+        ? MsgBilibinWhatAShameHuhIGuess : MsgBilibinICouldNeverHaveGoneTo);
+    Event_ShowMessageAndWait(ACTOR_EAST_GUARD, 0);
+    Event_End();
+  }
 }
 
 /// McCoy's Palace, outside, step trigger 2: walking north into the palace gate
@@ -673,6 +761,7 @@ struct Trigger gMcCoyPalaceGroundsTriggers[] = {
     { TRIGGER_TALK, ACTOR_WEST_GUARD, FLAG_MCCOY_PALACE_BARRICADE_NEEDS_NO_KEY, MSGNO(MsgBilibinLordMccoyIsSoUpsetAbout) },
     { TRIGGER_TALK, ACTOR_WEST_GUARD, FLAG_MCCOY_PALACE_REWARD_TAKEN, MSGNO(MsgBilibinICantTellYouAnythingElse) },
     { TRIGGER_TALK, ACTOR_WEST_GUARD, CONDITION_ALWAYS, EVENT(McCoyPalaceGrounds_TalkToWestGuard) },
+    { TRIGGER_TALK, ACTOR_EAST_GUARD, IF_FLAG_SET(FLAG_WEYARD_ASH_CACHE_FOUND), EVENT(McCoyPalaceGrounds_EastGuardWithEvidence) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, FLAG_MCCOY_PALACE_BARRICADE_NEEDS_NO_KEY, EVENT(McCoyPalaceGrounds_TalkToEastGuard) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, FLAG_MCCOY_PALACE_REWARD_TAKEN, MSGNO(MsgBilibinWhatAShameHuhIGuess) },
     { TRIGGER_TALK, ACTOR_EAST_GUARD, CONDITION_ALWAYS, MSGNO(MsgBilibinICouldNeverHaveGoneTo) },

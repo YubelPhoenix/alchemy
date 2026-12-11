@@ -1,0 +1,63 @@
+{
+  "name": "pass457-parish-north-court",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 2,
+    "xz": [
+      280,
+      168
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "hall-front"
+    },
+    {
+      "walk_to": [
+        200,
+        168
+      ],
+      "tol": 6,
+      "budget": 30
+    },
+    {
+      "shot": "upper-west-court"
+    },
+    {
+      "walk_to": [
+        280,
+        168
+      ],
+      "tol": 6,
+      "budget": 30
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParishHall"
+      }
+    },
+    {
+      "shot": "hall-interior"
+    }
+  ]
+}

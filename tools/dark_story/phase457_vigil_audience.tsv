@@ -1,0 +1,8 @@
+# Vigil Ring and earned Tolbi audience testimony.
+00131	message	HP recovery; Earth resist
+11581	MsgWeyardAshLeadReveal	He was so eager to help.\nOne word from me, and\nhe sent you after a ghost.{page_break}Next time you hear news\nof Jenna, will you\nbelieve it?{end_wait}
+11582	MsgWeyardAshLeadIsaac	He believed you because\nhe wanted to help.\nYou used that against him.{page_break}I won't blame him\nfor what you did.{end_wait}
+12100	MsgWeyardCampaignAjaBabi	The records are already\nin her hands. Change\nthe patrol routes, Iodem.{page_break}No guard is to accept\norders carried by her men.\nThey answer to us.{end_wait}
+12925	MsgWeyardCampaignAjaDockWitness	I saw her take a man's\ngrain at the docks.\nHe still owed his men pay.{page_break}She offered them work\nwhile he had no way\nto pay them.{end_wait}
+12926	MsgWeyardOssuaryVigilRing	A small ring glints\ninside the stone recess.{page_break}{actor_name:1} received\nthe Vigil Ring!{end_wait}
+12927	MsgWeyardOssuaryVigilFull	A ring lies in a recess.\nOur bags are full.\nWe can return for it.{end_wait}

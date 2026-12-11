@@ -34,13 +34,9 @@
       }
     },
     {
-      "until": {
-        "facing": 49152
-      },
       "press": "UP",
-      "hold": 0.25,
-      "wait": 0.25,
-      "max": 3
+      "hold": 0.18,
+      "wait": 0.4
     },
     {
       "expect": {

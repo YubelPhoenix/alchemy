@@ -1,0 +1,6 @@
+# McCoy existing post-curse choice branches; Mournhollow environmental examination.
+05938	message	I refused yer offer\nwhen we first met,\ndid I not?{end_now}
+05939	message	I didnae listen when\nI should have.{end_wait}
+05940	message	Yeh neednae spare me.\nI know what I said.{end_wait}
+05941	message	Yet yeh went tae Kolima\nand broke the curse,\ndespite my refusal?{end_now}
+12735	MsgWeyardMournhollowEastHomeTable	Dust coats the table.\nThe room is silent.{end_wait}

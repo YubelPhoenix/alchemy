@@ -16,6 +16,8 @@
 	.set import.Event_AskYesNoWithActorAnimation, 1
 	.set import.Import_EventSetExitRequest, 1
 	.set import.Party_AdjustCoins, 1
+	.set import.PartyInventory_Add, 1
+	.set import.ItemDisplay_ShowItem, 1
 	.set import.MessageArgument_Push, 1
 	.set import.FieldMessage_Show, 1
 	.set import.Shop_Run, 1

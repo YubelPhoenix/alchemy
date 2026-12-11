@@ -1,9 +1,9 @@
 # Kalay town, trade, Lord Hammet, Lady Layana, gates and post-rescue dialogue.
 # Automatic 27-column wrapping; original end controls preserved.
-06769	MsgKalayWelcomeInPeace	Welcome to Kalay. You may\nenter, but leave trouble at\nthe gate.{end_wait}
+06769	MsgKalayWelcomeInPeace	Welcome to Kalay.\nThe roads are open,\nbut not all are safe.{end_wait}
 06770	MsgKalaySoldiersProtectPeace	We guard the roads\nand the palace. Most\ndays that's enough.{page_break}Lately I'm not so sure.{end_wait}
 06771	MsgKalayHammetGenerousMerchant	Hammet made a fortune\ntrading. He could\nhave kept it all.{page_break}He built a town instead.{end_wait}
-06772	MsgKalayHammetOnJourney	Hammet should have\nbeen home by now.{page_break}No one at the palace will\ntell us what's happened.{end_wait}
+06772	MsgKalayHammetOnJourney	Hammet is overdue.{page_break}The palace says nothing.\nWe wait for a caravan\nthat may never come.{end_wait}
 06773	MsgKalayNorthernBridgeRebuilt	Lava destroyed the\nnorthern bridge.{page_break}It's repaired now, but\npeople still hesitate\nbefore crossing.{end_wait}
 06774	MsgKalayLamakanTrouble	Caravans coming from\nLamakan have stopped. No\none can tell us why.{end_wait}
 06775	MsgKalayElderTownNews	Kalay lives by trade.{page_break}Xian lies east, Tolbi\nwest. Close either road,\nand everyone feels it.{end_wait}
@@ -11,7 +11,7 @@
 07067	MsgKalayFormerInnFestivalTourists	The tour group has gone to\nTolbi. The inn hasn't been\nthis quiet in weeks.{end_wait}
 06777	MsgKalayChildWantsFestival	I want to see Colosso one\nday. Mother says I should\nlearn to sit still first.{end_wait}
 06778	MsgKalayTraderTownNews	A mountain in the\nnorth erupted. Mt.{page_break}Aleph, they called it. Even\nhere, people talk about it.{end_wait}
-06779	MsgKalayHammetBusinessSkill	Hammet turned a\ncrossroads into a home.{page_break}Now everyone worries\nwhether he'll return.{end_wait}
+06779	MsgKalayHammetBusinessSkill	Hammet built this town\non trade, not fear.{page_break}Now a name on a ledger\ncan decide who eats.{end_wait}
 06780	MsgKalayCameKalayBecauseDidntLike	I moved here from Tolbi.\nWant to know why I'd leave\na rich city like that?{end_now}
 06783	MsgKalayHammetCapturedRumor	Some say Hammet was\ntaken by thieves.{page_break}Lady Layana hears\nthose rumors every day.{end_wait}
 06784	MsgKalayHammetWentNorth	They say Hammet went\nnorth from Vault\nafter the eruption.{page_break}No one's heard\nfrom him since.{end_wait}

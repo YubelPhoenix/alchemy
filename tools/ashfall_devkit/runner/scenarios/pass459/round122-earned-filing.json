@@ -1,0 +1,104 @@
+{
+  "name": "round122-earned-account-and-letter",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kalay",
+    "entrance": 9,
+    "xz": [
+      188,
+      454
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardAjaCargoGuardReply"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0xa6f": 1,
+          "0xa70": 0,
+          "0xb76": 1,
+          "0xb77": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 3
+    },
+    {
+      "shot": "welcome"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0xb77": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.45,
+      "wait": 1.1,
+      "max": 30,
+      "shots": true
+    },
+    {
+      "shot": "delivered"
+    },
+    {
+      "free": true,
+      "wait": 1.0,
+      "max": 12
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6f": 1,
+          "0xa70": 1,
+          "0xb76": 1,
+          "0xb77": 1
+        },
+        "coins": 100
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb76",
+          "0xb77",
+          "0xa70"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Kalay",
+        "flags": {
+          "0xb76": 1,
+          "0xb77": 1,
+          "0xa70": 1
+        }
+      }
+    },
+    {
+      "shot": "reloaded"
+    }
+  ],
+  "note": "Source cartridge is actual Bilibin native save; diagnostic relocation only to Kalay, no flag/wallet changes. Verify letter and cargo account both filed by controller input."
+}

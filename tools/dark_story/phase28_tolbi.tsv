@@ -3,7 +3,7 @@
 03639	MsgTolbiTossLuckyMedal	A Lucky Medal is worth\nmore than a coin.{page_break}Mine bought me one night\nof sleep. Nobody sleeps\nwell now.{end_wait}
 03648	MsgTolbiAhIGuessIJustDont	Ah. Luck left with the sun.\nAnd you?{end_wait}
 03649	MsgTolbiIKeepLosingCoinsButI	I keep losing coins, but I\ncan't stop. Everyone's\nlosing something lately.{end_wait}
-08077	MsgTolbiTolbisAlwaysReallyBustlingDuringColosso	Tolbi's packed for\nColosso again.{page_break}I can barely hear\nmyself think!\nIsn't it wonderful?{end_wait}
+08077	MsgTolbiTolbisAlwaysReallyBustlingDuringColosso	Tolbi's packed for\nColosso again.{page_break}Bread costs more each day,\nbut the arena is\nstill full.{end_wait}
 08078	MsgTolbiColossoIsHeldInTheColosseum	Colosso's at the\ncolosseum, of course.{page_break}Get there early.\nFind a good seat!{end_wait}
 08079	MsgTolbiTryoutsStartedAtTheColosseumToday	Tryouts are today!\nI can't miss them.{page_break}Unless I oversleep.\nIt happened last year.{end_wait}
 08080	MsgTolbiColossoShouldHaveStartedTodayWhat	Colosso is underway.\nBabi's guards are out\nsearching the streets.{page_break}They won't say\nwho they're after.{page_break}I hope Babi's safe.{end_wait}
@@ -12,7 +12,7 @@
 08083	message	Hmm. Babi is a lot older\nthan that. It worries me\nmore than the rain does.{end_wait}
 08084	message	Perhaps. Then what about\nBabi? He's got fifty years\non me, easily.{end_wait}
 08085	MsgTolbiWheeFestivalColosso	Whee! The festival!\nI want to see it all!{page_break}Mama gave us money.\nI want sweets!{end_wait}
-08086	MsgTolbiWaahSaidMoney	Waah! She said that money\nwas for both of us!{end_wait}
+08086	MsgTolbiWaahSaidMoney	Wait! Mama said to save\nenough for both of us.{end_wait}
 08087	MsgTolbiGetYourColossoSouvenirsTheyMake	Souvenirs!\nBring home a piece\nof Colosso!{end_wait}
 08088	MsgTolbiGetYourSnacksAndDrinksBefore	Snacks! Drinks!\nGet them before\nthey're all gone!{end_wait}
 08089	MsgTolbiIveDecidedNotToFightAt	I thought about\nentering Colosso.{page_break}Such huge fighters!\nMaybe next year...{end_wait}
@@ -83,7 +83,7 @@
 08704	MsgTolbiTodayIsABigDayFor	Today is a big day for\nus scalpers. Right,\nbuddy?{end_wait}
 09053	MsgTolbiWellThisYearsColossoHasEnded	Colosso's over\nfor this year.{page_break}Come back next year!\nWe'll be ready.{end_wait}
 09054	MsgTolbiItsBackToOurNormalQuiet	The streets are quiet\nwith Colosso over.{page_break}Funny. I already\nmiss the noise.{end_wait}
-09055	MsgTolbiFinalsWerent	You were in the finals,\nweren't you?{end_now}
+09055	MsgTolbiFinalsWerent	The crowd was ruthless.\nYou fought in the finals,\ndidn't you?{end_now}
 09056	message	I was moved by how\ndetermined you were, for\nsuch a small fighter.{end_wait}
 09057	message	You weren't? You look\njust like that warrior.{end_wait}
 09058	MsgTolbiWithAllThoseRevelersGoneThe	The crowds are gone.\nNow the streets\nfeel enormous.{page_break}I liked the festival.\nBut I like the quiet,\ntoo.{end_wait}
@@ -101,6 +101,6 @@
 09071	MsgTolbiHmmSinceColossoEndedSoDramatically	Since Colosso ended so\ndramatically, the Lucky\nGuess goes to...{page_break}Dang. A little more luck\nand I'd be rich.{end_wait}
 09072	MsgTolbiTheCalmAfterTheStormIs	The quiet after\nColosso is nice.\nI miss the crowds.{end_wait}
 09073	MsgTolbiMainStreetTolbi	Tolbi's main street\nis so wide open!{end_wait}
-09074	MsgTolbiBrotherMeanDuring	My brother was mean to\nme during the festival.\nHe changed completely!{end_wait}
+09074	MsgTolbiBrotherMeanDuring	My brother lost his temper\nwith me at the festival.\nI hardly knew him then.{end_wait}
 09075	MsgTolbiEveryYearITryToSell	Every year I try to sell\neverything and fail.{page_break}How do I carry all this\nhome in the rain?{end_wait}
 09076	MsgTolbiHowCanWeGetHomeIf	How can we get home if\nsea monsters block the\ncrossing?{end_wait}

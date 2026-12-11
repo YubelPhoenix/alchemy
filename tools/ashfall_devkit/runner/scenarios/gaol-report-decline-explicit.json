@@ -1,0 +1,123 @@
+{
+  "name": "gaol-report-decline-explicit-retry",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_BlackmereDepot",
+    "entrance": 2,
+    "xz": [
+      184,
+      168
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xaa6",
+      "0xab3"
+    ],
+    "clear": [
+      "0xaf1"
+    ]
+  },
+  "requires_symbols": [
+    "MsgWeyardGaolReportChoice"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereDepot",
+        "flags": {
+          "0xaa6": 1,
+          "0xab3": 1,
+          "0xaf1": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "shot": "report-choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.6
+    },
+    {
+      "shot": "report-no"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "shot": "report-declined"
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 2.0
+    },
+    {
+      "shot": "escort-choice"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.14,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.5
+    },
+    {
+      "free": true,
+      "wait": 0.6
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereDepot",
+        "dialogue": "closed",
+        "flags": {
+          "0xaa6": 1,
+          "0xab3": 1,
+          "0xaf1": 0
+        }
+      }
+    },
+    {
+      "shot": "remained-in-depot"
+    }
+  ]
+}

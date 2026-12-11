@@ -1,0 +1,276 @@
+{
+  "name": "Rescued branch: Vale earned Felix rescue through riverbank bridge, fourth monster and plaza arrival",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 0,
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        1128
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        1128
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        56,
+        1208
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        120,
+        1208
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        120,
+        1224
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        168,
+        1224
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        179,
+        1361
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        179,
+        1398
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        154,
+        1430
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        83,
+        1427
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        95,
+        1416
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        114,
+        1416
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        137,
+        1379
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        152,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        296,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        312,
+        1384
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "walk_to": [
+        448,
+        1393
+      ],
+      "tol": 5,
+      "budget": 35,
+      "expect_scene": 510
+    },
+    {
+      "fight": {
+        "start_seconds": 15,
+        "max_seconds": 150,
+        "settle": 6
+      }
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x83a": 1,
+          "0x87f": 1
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true
+    },
+    {
+      "shot": "fourth-monster-return"
+    },
+    {
+      "walk_to": [
+        448,
+        1393
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "shot": "plaza-approach"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.7,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 0
+        }
+      }
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x83a",
+          "0x840",
+          "0xb10",
+          "0xb11"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x83a": 1,
+          "0x840": 0,
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb10": 1,
+          "0xb11": 0
+        }
+      }
+    }
+  ],
+  "note": "From exact earned Felix save. Reverse gValeStormyNight_ToRiverbankPath for ladder, then bridge. Actual controller input only; no collision or flag edits."
+}

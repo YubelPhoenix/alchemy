@@ -1,0 +1,50 @@
+{
+  "name": "pass457-parish-north-grove-visual",
+  "note": "Diagnostic boot onto existing north walkway; capture corrected foliage at native scale. Does not certify entire forest edge.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 2,
+    "xz": [
+      120,
+      56
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "near": [
+          120,
+          56,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "north-grove"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.35,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish"
+      }
+    },
+    {
+      "shot": "north-path"
+    }
+  ]
+}

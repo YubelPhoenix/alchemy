@@ -115,7 +115,8 @@ enum LamakanDesertMetatileBehavior {
   MB_LAMAKAN_DESERT_SAND = 21, ///< sand, where each moving frame adds heat
   MB_LAMAKAN_DESERT_PIT = 22,  ///< by an Ant Lion's pit, under Reveal too
   MB_LAMAKAN_DESERT_SLOPE = 30, ///< sand that carries the leader south
-  MB_LAMAKAN_SURVEY_MARK = 55 // cave-only examine tile
+  MB_LAMAKAN_SURVEY_MARK = 55, // cave-only revealed trail (step or examine)
+  MB_LAMAKAN_UPPER_TRACE = 56 // optional second examine tile
 };
 
 enum {
@@ -315,9 +316,16 @@ const struct ActorTemplate *LamakanDesert_GetActorTemplates(void) {
 
 // Cave-only, persistent evidence after a genuine local Reveal. The original
 // floor at (8,16) has behavior zero and shape zero; do not alter its shape.
+/* Optional second clue after the mandatory cave-mouth survey. It remains
+ * discoverable on a return visit. The preview exit gate is separate. */
+static s32 LamakanDesert_UpperTracePending(void) {
+  return GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+         !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
+}
+
 static void LamakanDesert_UpdateSurveyMarker(void) {
   struct Actor *marker;
-  s32 visible;
+  s32 visible, upper;
   if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertCave) return;
   marker = Actor_GetById(ACTOR_LAMAKAN_SURVEY_MARK);
   visible = GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
@@ -325,11 +333,17 @@ static void LamakanDesert_UpdateSurveyMarker(void) {
             !GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED);
   MapGrid_SetMetatileBehaviorAt(0, PIXELS(136), PIXELS(264),
                                 visible ? MB_LAMAKAN_SURVEY_MARK : 0);
+  upper = LamakanDesert_UpperTracePending() &&
+          GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND);
+  /* The second site is a separate shape-zero, behavior-zero floor cell. */
+  MapGrid_SetMetatileBehaviorAt(0, PIXELS(136), PIXELS(216),
+                               upper ? MB_LAMAKAN_UPPER_TRACE : 0);
   if (!marker) return;
   marker->collisionFlags = ACTOR_NOT_TARGETED;
   Actor_SetSpriteFlags(marker, 0);
-  if (visible) {
-    Actor_SetPosition(ACTOR_LAMAKAN_SURVEY_MARK, PIXELS(136), PIXELS(264));
+  if (visible || upper) {
+    Actor_SetPosition(ACTOR_LAMAKAN_SURVEY_MARK, PIXELS(136),
+                      PIXELS(upper ? 216 : 264));
     marker->y.fixed = PIXELS(2);
     Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_SURVEY_MARK, SPRITE_COLOR_NORMAL);
   } else {
@@ -354,6 +368,7 @@ static void LamakanDesert_RecordSurvey(void) {
     oldMusic = gSaveBlock.battleMusic;
     Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_LAMAKAN_TRAIL_GUARD, 0);
     if (gFieldWork->encounter == FORMATION_LAMAKAN_TRAIL_GUARD) {
+      gSaveBlock.sequenceResult = 0;
       GameFlag_Set(FLAG_WEYARD_LAMAKAN_TRAIL_FIGHT);
       Event_SetAfterBattleDestination((s32)&SceneId_LamakanDesertCave,
                                       LAMAKAN_CAVE_AFTER_TRAIL_GUARD);
@@ -371,6 +386,9 @@ static void LamakanDesert_RecordSurvey(void) {
   Event_SetMessageId(MsgWeyardLamakanSurveyTracks);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   GameFlag_Set(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED);
+  // Give the optional northern lead before the player reaches the exit.
+  if (LamakanDesert_UpperTracePending())
+    FieldMessage_Show(MsgWeyardLamakanUpperTraceHint, 1);
   LamakanDesert_UpdateSurveyMarker();
   Event_End();
 }
@@ -406,73 +424,209 @@ static void LamakanDesert_LeaveForTheWorldMap(void) {
   Event_End();
 }
 
+/* The fresh Ash Jenna detour offers an optional guardian. The old
+ * preview route stays isolated from the campaign. */
+static void LamakanDesert_RecordUpperTrace(void);
+static void LamakanDesert_ExamineUpperTrace(void) {
+  s16 oldSpecial, oldMusic;
+  s32 detour = GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
+      GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING);
+  if ((!GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW) && !detour) ||
+      GameFlag_Get(FLAG_LAMAKAN_SENTINEL_CLEARED)) {
+    LamakanDesert_RecordUpperTrace();
+    return;
+  }
+  if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertCave ||
+      !LamakanDesert_UpperTracePending() ||
+      !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) ||
+      gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  Event_Start();
+  Event_SetMessageId(MsgWeyardLamakanSentinelChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER,0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER,0) == 0) {
+    oldSpecial = gSaveBlock.special;
+    oldMusic = gSaveBlock.battleMusic;
+    Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_DUNE_SENTINEL,0);
+    if (gFieldWork->encounter == FORMATION_DUNE_SENTINEL) {
+      gSaveBlock.sequenceResult = 0;
+      GameFlag_Set(FLAG_LAMAKAN_SENTINEL_PENDING);
+      Event_SetAfterBattleDestination((s32)&SceneId_LamakanDesertCave,
+                                      LAMAKAN_CAVE_AFTER_TRAIL_GUARD);
+      Event_SetDefeatDestination(-1,-1);
+      Battle_SetType(BATTLE_TYPE_SCRIPTED);
+    } else {
+      gFieldWork->encounter=0;
+      gSaveBlock.special=oldSpecial;
+      gSaveBlock.battleMusic=oldMusic;
+    }
+  } else if (detour) {
+    // Declining the fight still earns the actual trace, never a battle win.
+    Event_End();
+    LamakanDesert_RecordUpperTrace();
+    return;
+  }
+  Event_End();
+}
+static void LamakanDesert_RecordUpperTrace(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertCave ||
+      !LamakanDesert_UpperTracePending() ||
+      !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND)) return;
+  Event_Start();
+  FieldMessage_Show(MsgWeyardLamakanUpperTraceRead, 1);
+  GameFlag_Set(FLAG_LAMAKAN_UPPER_TRACE_RECORDED);
+  if (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR)) {
+    Event_SetMessageId(MsgWeyardAshCaveDisproof);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  }
+  LamakanDesert_UpdateSurveyMarker();
+  Event_End();
+}
+
+/* Both the approach and the examine action must respect the detour choice.
+ * Legacy visits still record the clue without a fight. */
+static void LamakanDesert_StepOnUpperTrace(void) {
+  if (GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW)) return;
+  if (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
+      GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING)) {
+    LamakanDesert_ExamineUpperTrace();
+    return;
+  }
+  LamakanDesert_RecordUpperTrace();
+}
+
+static void LamakanDesert_LeaveAfterSurvey(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave &&
+      (GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW) ||
+       GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR)) &&
+      GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
+      LamakanDesert_UpperTracePending()) {
+    Event_Start();
+    FieldMessage_Show(GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND) ?
+                      MsgWeyardLamakanUpperTraceInspect :
+                      MsgWeyardLamakanUpperTraceHint, 1);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 136, 296);
+    Event_End();
+    return;
+  }
+  LamakanDesert_LeaveForTheWorldMap();
+}
+
+static void LamakanDesert_RevealUpperTrace(void) {
+  struct Actor *leader;
+  if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertCave ||
+      !LamakanDesert_UpperTracePending() ||
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND)) return;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader && leader->x.part.pixel >= 120 && leader->x.part.pixel <= 152 &&
+      leader->z.part.pixel >= 192 && leader->z.part.pixel <= 224) {
+    GameFlag_Set(FLAG_LAMAKAN_UPPER_TRACE_FOUND);
+    LamakanDesert_UpdateSurveyMarker();
+  }
+}
+
 static void LamakanDesert_SayMia(void) {
   Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
 }
 
 /// The automatic encounter after the Manticore, whether or not the first
 /// optional sighting was seen. No recruitment choice or miner callback.
+static void LamakanDesert_AshJennaSays(void) {
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+}
+
 static void LamakanDesert_AshJennaFinale(void) {
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_ASH_JENNA, SPRITE_COLOR_NORMAL);
   if (GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) != 0 ||
       GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
     Event_SetMessageId(MsgDarkFinaleJennaMet);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_SetMessageId(MsgDarkFinaleIsaacMet);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   } else {
     Event_SetMessageId(MsgDarkFinaleJenna1);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_SetMessageId(MsgDarkFinaleIsaac1);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   }
   Event_SetMessageId(MsgDarkFinaleJenna2);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleGaret);
   Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  // Eventforge: Ash Jenna addresses Garet (outer event owns control).
+  Actor_FaceActor(ACTOR_LAMAKAN_ASH_JENNA, ACTOR_GARET, 0);
+  Event_WaitFrames(12);
   Event_SetMessageId(MsgDarkFinaleJenna3);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleIvan);
   Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Event_SetMessageId(MsgDarkFinaleMia);
   LamakanDesert_SayMia();
   Event_SetMessageId(MsgDarkFinaleJennaThreat);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   // Mia can recognize the thieves' description, but not prove who hired them.
   if (GameFlag_Get(FLAG_DARK_MIA_THIEVES_DONE) != 0) {
     Event_SetMessageId(MsgDarkFinaleMiaThieves);
     LamakanDesert_SayMia();
     Event_SetMessageId(MsgDarkFinaleJennaThieves);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_SetMessageId(MsgDarkFinaleMiaThievesQuestion);
     LamakanDesert_SayMia();
     Event_SetMessageId(MsgDarkFinaleJennaThievesAnswer);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
   }
+  // Eventforge: Ash Jenna addresses Isaac (outer event owns control).
+  Actor_FaceActor(ACTOR_LAMAKAN_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
+  Event_WaitFrames(10);
   Event_SetMessageId(MsgDarkFinaleIsaacDemand);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   // Make her aim concrete without changing the party's objective or route.
   Event_SetMessageId(MsgWeyardAshLeaveJenna);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgWeyardAshIsaacRefuses);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  // Isaac recalls the last confirmed sighting; Ash Jenna exploits uncertainty.
+  // Neither knows or reveals the current location of Felix or Jenna here.
+  Event_SetMessageId(MsgWeyardAshFelixQuestion);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardAshFelixLeverage);
+  LamakanDesert_AshJennaSays();
+  Event_SetMessageId(MsgWeyardAshFelixAnswer);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  // Only fresh survey parties receive the choice. Older saves never acquire a new gate.
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING)) {
+    Event_SetMessageId(MsgWeyardAshCaveBait);
+    LamakanDesert_AshJennaSays();
+    Event_SetMessageId(MsgWeyardAshCaveChoice);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_WEYARD_ASH_CAVE_DETOUR);
+      Event_SetMessageId(MsgWeyardAshSearchAccepted);
+    } else {
+      Event_SetMessageId(MsgWeyardAshSearchRefused);
+    }
+    LamakanDesert_AshJennaSays();
+  }
   Event_SetMessageId(MsgDarkFinaleJennaCruel);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleIvanLeave);
   Event_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Event_SetMessageId(MsgDarkFinaleJennaDismiss);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleIsaacWarning);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgDarkFinaleJennaParting);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgDarkFinaleGaretEnough);
   Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
   Event_SetMessageId(MsgDarkFinaleMiaKeepMoving);
   LamakanDesert_SayMia();
   Event_SetMessageId(MsgDarkFinaleHook);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_EAST, 0);
   Event_WaitFrames(20);
   AshWarp_Out(ACTOR_LAMAKAN_ASH_JENNA);
@@ -493,17 +647,17 @@ static void LamakanDesert_AshJennaWatches(void) {
   Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_ASH_JENNA, SPRITE_COLOR_NORMAL);
   if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
   Event_SetMessageId(MsgWeyardEarlyAshRecall);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
   Event_SetMessageId(MsgWeyardEarlyAshRecallIsaac);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   } else {
     Event_SetMessageId(MsgDarkLamakanJennaWatch);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+    LamakanDesert_AshJennaSays();
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   }
   Event_SetMessageId(MsgDarkLamakanJennaUndo);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
-  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
+  LamakanDesert_AshJennaSays();
+  LamakanDesert_AshJennaSays();
   Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_EAST, 0);
   Event_WaitFrames(20);
   AshWarp_Out(ACTOR_LAMAKAN_ASH_JENNA);
@@ -672,6 +826,7 @@ static s32 Reveal_ShowSecrets(void) {
     }
   }
   GameFlag_Clear(FLAG_DESERT_EVENT_RUNNING);
+  LamakanDesert_RevealUpperTrace();
   GameFlag_Set(FLAG_SECRETS_REVEALED);
   // Restore each hidden patch from the spare cells saved on entry.
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertEast) {
@@ -1292,6 +1447,18 @@ s32 LamakanDesert_Initialize(void) {
   gSaveBlock.hazardDamage = HAZARD_DAMAGE_PERCENT | 25;
   if (gSaveBlock.sceneId == (s32)&SceneId_LamakanDesertCave) {
     LamakanDesert_TrailBattleReturn();
+    if (GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PENDING) &&
+        ((GameFlag_Get(FLAG_LAMAKAN_SENTINEL_PREVIEW) &&
+          GameFlag_Get(FLAG_LAMAKAN_SURVEY_PREVIEW)) ||
+         (GameFlag_Get(FLAG_WEYARD_ASH_CAVE_DETOUR) &&
+          GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING) &&
+          LamakanDesert_UpperTracePending() &&
+          GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_FOUND))) &&
+        !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+        gSaveBlock.entrance == LAMAKAN_CAVE_AFTER_TRAIL_GUARD &&
+        gSaveBlock.sequenceResult == 1)
+      GameFlag_Set(FLAG_LAMAKAN_SENTINEL_CLEARED);
+    GameFlag_Clear(FLAG_LAMAKAN_SENTINEL_PENDING);
     LamakanDesert_UpdateSurveyMarker();
   } else {
     WorldState_Apply();
@@ -1336,13 +1503,19 @@ s32 LamakanDesert_Initialize(void) {
       GameFlag_Get(FLAG_DARK_FINALE_DONE) == 0) {
     if (GameFlag_Get(FLAG_DARK_MANTICORE_RETURN_SEEN) == 0)
       LamakanDesert_ManticoreAftermath();
-    // Put Ash Jenna ahead of Isaac, facing him, not behind his return spot.
+    // Stage Ash Jenna beside the battle return, outside the waterfall.
     {
       struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
-      Actor_SetPosition(ACTOR_LAMAKAN_ASH_JENNA, leader->x.fixed,
-                        leader->z.fixed - PIXELS(48));
-      Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_SOUTH, 0);
+      Actor_SetPosition(ACTOR_LAMAKAN_ASH_JENNA, leader->x.fixed + PIXELS(32),
+                        leader->z.fixed);
+      Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_WEST, 0);
       Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_LAMAKAN_ASH_JENNA, 0);
+    }
+    // Scene initialization runs before the manager's normal fade-in.
+    // Open the field here so the mandatory confrontation is visible.
+    if (!gFieldWork->transitionActive) {
+      Event_StartScreenTransition();
+      Event_WaitTransitionFrames();
     }
     LamakanDesert_AshJennaFinale();
   }
@@ -1689,16 +1862,20 @@ struct Trigger gLamakanDesertTriggers[] = {
     { TRIGGER_EXIT, 6, CONDITION_ALWAYS, 2 },
     { TRIGGER_EXIT, 7, CONDITION_ALWAYS, 3 },
     { TRIGGER_EXIT, 8, CONDITION_ALWAYS, 4 },
-    { TRIGGER_STEP, 9, CONDITION_ALWAYS, EVENT(LamakanDesert_LeaveForTheWorldMap) },
+    { TRIGGER_STEP, 9, CONDITION_ALWAYS, EVENT(LamakanDesert_LeaveAfterSurvey) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_OASIS, FLAG_DESERT_EVENT_RUNNING, EVENT(LamakanDesert_BatheInOasis) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_SAND, CONDITION_ALWAYS, EVENT(LamakanDesert_ApproachManticore) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_PIT, FLAG_DESERT_EVENT_RUNNING, EVENT(LamakanDesert_FallIntoPit) },
     { TRIGGER_STEP, MB_LAMAKAN_DESERT_SLOPE, CONDITION_ALWAYS, EVENT(LamakanDesert_SlideDownDune) },
     { TRIGGER_STEP, 40, CONDITION_ALWAYS, EVENT(LamakanDesert_MeetManticore) },
+    // Both direct approach and deliberate examination resolve the same revealed trail.
+    { TRIGGER_STEP, MB_LAMAKAN_SURVEY_MARK, IF_FLAG_SET(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING), EVENT(LamakanDesert_RecordSurvey) },
+    { TRIGGER_STEP, MB_LAMAKAN_UPPER_TRACE, IF_FLAG_SET(FLAG_LAMAKAN_UPPER_TRACE_FOUND), EVENT(LamakanDesert_StepOnUpperTrace) },
     { TRIGGER_TALK, ACTOR_MANTICORE, FLAG_LAMAKAN_MANTICORE_BEATEN, EVENT(LamakanDesert_FightManticore) },
     { TRIGGER_TALK, ACTOR_SMOG, CONDITION_ALWAYS, EVENT(LamakanDesert_TalkToSmog) },
     { TRIGGER_TALK, ACTOR_LAMAKAN_ASH_JENNA, IF_FLAG_SET(FLAG_DARK_ASH_JENNA_LAMAKAN_HERE), EVENT(LamakanDesert_MeetAshJenna) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_LAMAKAN_SURVEY_MARK, IF_FLAG_SET(FLAG_WEYARD_LAMAKAN_SURVEY_PENDING), EVENT(LamakanDesert_RecordSurvey) },
+    { EXAMINE_TRIGGER(EXAMINE_SILENT), MB_LAMAKAN_UPPER_TRACE, CONDITION_ALWAYS, EVENT(LamakanDesert_ExamineUpperTrace) },
     { EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_LAMAKAN_DESERT_VULCAN_AXE, FIND_ITEM(ITEM_VULCAN_AXE) },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 101, FLAG_LAMAKAN_DESERT_FIRST_PSYNERGY_STONE, FIND_PSYNERGY_STONE },
     { EXAMINE_TRIGGER(EXAMINE_CHEST), 102, FLAG_LAMAKAN_DESERT_LUCKY_PEPPER, FIND_ITEM(ITEM_LUCKY_PEPPER) },

@@ -1,0 +1,77 @@
+{
+  "name": "Pass457 Gaol Archive cross-aisle native traversal",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_GaolArchive",
+    "entrance": 1,
+    "xz": [
+      104,
+      104
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xab0",
+      "0xab1",
+      "0xab2",
+      "0xab3",
+      "0xab4",
+      "0xac9"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xab2": 0
+        }
+      }
+    },
+    {
+      "shot": "north-archive"
+    },
+    {
+      "walk_to": [
+        104,
+        200
+      ],
+      "map": "map_editor_gaolarchive",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "shot": "west-cross-aisle"
+    },
+    {
+      "walk_to": [
+        120,
+        104
+      ],
+      "map": "map_editor_gaolarchive",
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_GaolArchive"
+    },
+    {
+      "shot": "return-north"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GaolArchive",
+        "flags": {
+          "0xab0": 0,
+          "0xab1": 0,
+          "0xab2": 0,
+          "0xab3": 0,
+          "0xab4": 0,
+          "0xac9": 0
+        }
+      }
+    }
+  ]
+}

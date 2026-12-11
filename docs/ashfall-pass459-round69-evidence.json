@@ -1,0 +1,12 @@
+{
+  "round": 69,
+  "base": "9784f1ebf1",
+  "scenario": "alderwatch-gate-guard-posts",
+  "classification": "diagnostic; not natural acceptance",
+  "ok": true,
+  "rom_sha256": "9c4246f77c7753bc92cecaf628ecb9d0bb46ff2897a8b0c1bb8d00de0a9864bd",
+  "elf_sha256": "fd4c6f7693c3c982ea76cb0851b47128e26771f7f04828950eb0982c9c70596a",
+  "report_sha256": "01116d087d3e09153b6ed678b1122aab5d2f06ba0e0d9cdc1b0d956c72aafe41",
+  "visual": "left east, right west on arrival and after interactions",
+  "open": "author approval; all other existing requirements"
+}

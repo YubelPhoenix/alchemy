@@ -1,0 +1,123 @@
+{
+  "name": "Pass458 Kegare post-Venus: parked Mia steps out to confront her double",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Lalivero",
+    "entrance": 1,
+    "xz": [
+      392,
+      336
+    ],
+    "flags": [
+      "0x950",
+      "0x873",
+      "0x9a7",
+      "0x9b8",
+      "0x8ee",
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa0f",
+      "0x8b6",
+      "0x8b7",
+      "0x8ea",
+      "0x8e9",
+      "0xa2b",
+      "0xa21",
+      "0xa1c"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "actor_xz": {
+          "28": [
+            392,
+            312
+          ],
+          "3": [
+            0,
+            0
+          ]
+        },
+        "flags": {
+          "0xa0f": 0,
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8ea": 0,
+          "0x8e9": 0,
+          "0xa2b": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xa0f": 0,
+          "0x8b6": 0,
+          "0x8b7": 0,
+          "0x8ea": 0,
+          "0x8e9": 0,
+          "0xa2b": 0
+        }
+      }
+    },
+    {
+      "shot": "challenge-choice"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xa0f": 1,
+          "0x8ea": 0,
+          "0x8e9": 0
+        },
+        "actor_near": {
+          "3": [
+            408,
+            328,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "shot": "mia-and-kegare"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "max": 80,
+      "hold": 0.18,
+      "wait": 0.6
+    },
+    {
+      "wait": 2
+    },
+    {
+      "battle_checkpoint": "kegare-formation"
+    }
+  ]
+}

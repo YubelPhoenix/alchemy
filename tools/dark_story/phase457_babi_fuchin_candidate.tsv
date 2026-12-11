@@ -1,0 +1,5 @@
+# Local Pass457 candidate; explicit reviewed vanilla changes and additions.
+06063	message	Remember, you are not\nthe only ones who can\nhear another mind.{end_wait}
+12682	MsgWeyardBabiFaranWitnessHint	Ask the man who saw\nthem pass. He may know\nhow the door opens.{end_wait}
+12683	MsgWeyardBabiFaranRevealHint	He saw a flash by the\nwall. Look to the left\nof the sealed door.{end_wait}
+12684	MsgVeilrestXianRoute	There is a refuge in\nthe hills northwest of\nXian, called Veilrest.{page_break}Follow the eastern road\nnorth, then turn west.\nKeep their refuge safe.{end_wait}

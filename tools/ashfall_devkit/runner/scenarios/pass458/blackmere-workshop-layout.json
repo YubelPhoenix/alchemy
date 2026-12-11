@@ -1,0 +1,165 @@
+{
+  "name": "Pass458 Blackmere workshop reciprocal door and furniture traversal, corrected west aisle",
+  "note": "Diagnostic exterior arrival; all movement after boot is ordinary controls.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Blackmere",
+    "entrance": 6,
+    "xz": [
+      392,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          392,
+          344,
+          5
+        ]
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereWorkshop",
+        "near": [
+          152,
+          248,
+          12
+        ]
+      }
+    },
+    {
+      "shot": "inside"
+    },
+    {
+      "walk_to": [
+        152,
+        184
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        104,
+        184
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        104,
+        168
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        72,
+        168
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        72,
+        120
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        72,
+        88
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "shot": "west-repair-bench"
+    },
+    {
+      "walk_to": [
+        72,
+        120
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        120,
+        120
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        120,
+        88
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        152,
+        88
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        152,
+        184
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        152,
+        248
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.5,
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "near": [
+          392,
+          344,
+          15
+        ]
+      }
+    },
+    {
+      "shot": "outside"
+    }
+  ]
+}

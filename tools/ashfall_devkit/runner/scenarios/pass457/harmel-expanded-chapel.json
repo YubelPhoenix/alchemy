@@ -1,0 +1,178 @@
+{
+  "name": "harmel-expanded-chapel",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_EditorExportTrial",
+    "entrance": 2,
+    "xz": [
+      88,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": [
+      "0x91b",
+      "0x91c"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "walk_to": [
+        88,
+        120
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "walk_to": [
+        88,
+        104
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel"
+      }
+    },
+    {
+      "shot": "chapel-arrival"
+    },
+    {
+      "shot": "expanded-entrance"
+    },
+    {
+      "walk_to": [
+        120,
+        296
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 5,
+      "budget": 140,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "rear-nave"
+    },
+    {
+      "walk_to": [
+        40,
+        280
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 5,
+      "budget": 140,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "west-memorial"
+    },
+    {
+      "walk_to": [
+        216,
+        280
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 5,
+      "budget": 140,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "east-memorial"
+    },
+    {
+      "walk_to": [
+        120,
+        184
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 5,
+      "budget": 140,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "central-aisle"
+    },
+    {
+      "walk_to": [
+        128,
+        152
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 5,
+      "budget": 140,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "menardi-altar"
+    },
+    {
+      "walk_to": [
+        120,
+        376
+      ],
+      "map": "map_harmel_chapel",
+      "tol": 5,
+      "budget": 140,
+      "avoid_behaviors": [
+        1
+      ]
+    },
+    {
+      "shot": "return-vestibule"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_EditorExportTrial"
+      }
+    },
+    {
+      "shot": "harmel-return"
+    }
+  ]
+}

@@ -9,8 +9,8 @@ class RouteRelay(unittest.TestCase):
             s = (scene / name).read_text()
             return s[s.index(start):s.index(end, s.index(start))]
         kalay = extract('kalay.c', 'static void Kalay_RouteRelay(void)', '/// In Kalay, across the counter, the leader facing east, the item shop opens;')
-        tolbi = extract('tolbi.c', 'static void Tolbi_SarahRouteRelay(void)', '/// Sarah in Tolbi, her third fight')
-        late = extract('lalivero.c', '  // Late delivery remains possible', '  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroGreet);')
+        tolbi = extract('tolbi.c', 'static void Tolbi_SarahRouteRelay(void)', "/* Lamakan's second trail")
+        late = extract('lalivero.c', '  // Late delivery remains possible', '  // Keep the investigation open')
         body = kalay + tolbi + 'static void late(void){\n' + late + '}\n'
         names = sorted(set(re.findall(r'FLAG_\w+', body)))
         header = (ROOT / 'games/tbs/include/flags.h').read_text()

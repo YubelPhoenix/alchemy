@@ -1,0 +1,97 @@
+{
+  "name": "altin-miner-west",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Altin",
+    "entrance": 5,
+    "xz": [
+      152,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x8fd",
+      "0x8fe",
+      "0x907",
+      "0x909",
+      "0xa9d"
+    ],
+    "clear": [
+      "0xa21",
+      "0xa24",
+      "0xaec",
+      "0xa9b",
+      "0xa9c",
+      "0xb7e"
+    ],
+    "clear_inventory": "party"
+  },
+  "steps": [
+    {
+      "expect": {
+        "flags": {
+          "0xa9d": 1,
+          "0x909": 1,
+          "0xa21": 0,
+          "0xa24": 0,
+          "0xaec": 0
+        },
+        "actor_xz": {
+          "15": [
+            176,
+            296
+          ]
+        },
+        "item_count": {
+          "0xe2": 0
+        }
+      }
+    },
+    {
+      "remember_items": [
+        "0xb4",
+        "0xe2"
+      ]
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.22,
+      "wait": 0.5
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "shot": "miner-dialogue"
+    },
+    {
+      "free": true,
+      "max": 22,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa9d": 1,
+          "0x909": 1,
+          "0xa21": 0,
+          "0xa24": 0,
+          "0xaec": 1
+        },
+        "item_count": {
+          "0xe2": 1
+        }
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 
 #include "../overworld_internal.h"
 #include "world_state.h"
+#include "ashfall_day_night.h"
 
 // Palette work stores 224 BG colours and 224 OBJ colours, each as B, G, R.
 #define COLOR_MAX 448
@@ -393,6 +394,8 @@ void PaletteFade_Release(void) {
   FreeHeapSlot(HEAP_SLOT_PALETTE_FADE);
 }
 
+
+
 /// Sets the colours the buffer moves toward (see PaletteFade_Build); does
 /// nothing without a palette fade. Called by field Psynergy,
 /// the scene transitions, the shop cursor, and scene overlays.
@@ -401,6 +404,10 @@ void PaletteFade_SetTarget(s32 mode, s32 half) {
 
   if (work != NULL) {
     PaletteFade_Build(mode, work->palette, work->target, half);
+#if ASHFALL_DAY_NIGHT
+    if (mode == PALETTE_TINT_NONE && half != PALETTES_OBJECTS)
+      AshfallTown_ApplyAmbient(work, work->target);
+#endif
   }
 }
 
@@ -412,6 +419,10 @@ void PaletteFade_SetSource(s32 mode, s32 half) {
 
   if (work != NULL) {
     PaletteFade_Build(mode, work->palette, work->current, half);
+#if ASHFALL_DAY_NIGHT
+    if (mode == PALETTE_TINT_NONE && half != PALETTES_OBJECTS)
+      AshfallTown_ApplyAmbient(work, work->current);
+#endif
   }
 }
 

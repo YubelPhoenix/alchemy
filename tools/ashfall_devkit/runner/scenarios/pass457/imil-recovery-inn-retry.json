@@ -1,0 +1,48 @@
+{
+  "name": "imil-recovery-inn-retry",
+  "note": "Diagnostic post-Mercury readback, not natural campaign.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_IceRooms",
+    "entrance": 5,
+    "xz": [
+      160,
+      890
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x881"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_IceRooms",
+        "flags": {
+          "0x881": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "wait": 2.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 17
+      }
+    },
+    {
+      "shot": "recovery"
+    }
+  ]
+}

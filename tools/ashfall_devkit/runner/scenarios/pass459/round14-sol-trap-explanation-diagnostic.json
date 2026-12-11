@@ -1,0 +1,60 @@
+{
+  "name": "sol-trap-explanation-diagnostic",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SolSanctumStatue",
+    "entrance": 1,
+    "xz": [
+      680,
+      136
+    ],
+    "flags": [
+      "0x809",
+      "0x802"
+    ],
+    "clear": [
+      "0x812",
+      "0x30b",
+      "0x818",
+      "0x80f",
+      "0x80b",
+      "0x80c",
+      "0x80d",
+      "0x80e",
+      "0x816",
+      "0x817"
+    ]
+  },
+  "steps": [
+    {
+      "walk_to": [
+        680,
+        152
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.4,
+      "wait": 6
+    },
+    {
+      "until": {
+        "scene": "SceneId_SolSanctumStatue",
+        "flags": {
+          "0x812": 1,
+          "0x30b": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.4,
+      "max": 160,
+      "shots": true
+    },
+    {
+      "shot": "trap-explanation-complete"
+    }
+  ]
+}

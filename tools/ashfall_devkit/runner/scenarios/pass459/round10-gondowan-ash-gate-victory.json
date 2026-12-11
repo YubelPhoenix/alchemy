@@ -1,0 +1,138 @@
+{
+  "name": "gondowan-ash-gate-victory",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaGateCheckpoint",
+    "entrance": 0,
+    "xz": [
+      184,
+      414
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0xa56",
+      "0xa46",
+      "0xa57"
+    ],
+    "clear": [
+      "0x8e2",
+      "0x8e4"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SuhallaGateCheckpoint",
+        "actor_xz": {
+          "12": [
+            184,
+            388
+          ]
+        },
+        "flags": {
+          "0xa57": 1
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 12
+      }
+    },
+    {
+      "shot": "greet"
+    },
+    {
+      "until": {
+        "scene": 510
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": 510,
+        "entrance": 387,
+        "flags": {
+          "0x8e4": 1,
+          "0x8e2": 0,
+          "0xa57": 1
+        }
+      }
+    },
+    {
+      "shot": "battle-entry"
+    },
+    {
+      "battle_checkpoint": "ash-gate-battle"
+    },
+    {
+      "fight": {
+        "ending": "victory",
+        "max_seconds": 300,
+        "settle": 5
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_SuhallaGateCheckpoint",
+        "flags": {
+          "0x8e4": 0,
+          "0x8e2": 1,
+          "0xa57": 1
+        },
+        "sequence_result": 1
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.6,
+      "max": 40,
+      "shots": true
+    },
+    {
+      "free": true,
+      "max": 20,
+      "reject_menu": true
+    },
+    {
+      "shot": "ash-gate-victory"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x8e4",
+          "0x8e2",
+          "0xa57"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_SuhallaGateCheckpoint",
+        "flags": {
+          "0x8e4": 0,
+          "0x8e2": 1,
+          "0xa57": 1
+        }
+      }
+    }
+  ]
+}

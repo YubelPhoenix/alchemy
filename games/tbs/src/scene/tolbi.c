@@ -61,6 +61,8 @@
 #include "event_layer.h"
 #include "event_inline.h"
 #include "ash_warp.h"
+#define SARAH_SCENE_SPEAKER_FLAGS (SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT)
+#define SARAH_SCENE_FRAME() FieldCamera_MoveTo(PIXELS(232), -1, PIXELS(336), 0)
 #include "sarah_fight.h"
 #include "world_state.h"
 #include "text/msg_ids.h"
@@ -588,16 +590,12 @@ static s32 Tolbi_SarahListFollowup(void) {
       SARAH_ISAAC_SAYS(MsgWeyardSarahMissingManifest);
       SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahMissingDecision);
     }
-    if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ)) {
-      SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
-      SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRecordSarahReply);
-    }
     GameFlag_Set(FLAG_WEYARD_SARAH_LIST_CLOSED);
     return 1;
   }
   SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListPending);
   Event_SetMessageId(MsgWeyardSarahListWithdrawChoice);
-  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
     GameFlag_Clear(FLAG_WEYARD_SARAH_LIST_REQUEST);
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListWithdraw);
@@ -619,11 +617,60 @@ static void Tolbi_SarahRouteRelay(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
 }
 
+/* A traveler may have bypassed Sarah in Kalay. Do not lose the first
+ * trail merely because her investigation has moved to Tolbi. */
+static void Tolbi_SarahTracks(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) return;
+  SARAH_ISAAC_SAYS(MsgWeyardSarahTracksIsaac);
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahTracksLateReply);
+  GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
+}
+
+/* Lamakan's second trail can be recovered after Sarah leaves Kalay.
+ * Deliver the same evidence in Tolbi, before her list or sparring choices;
+ * the Lalivero follow-up still reflects an investigation conducted earlier. */
+static void Tolbi_SarahUpperTrace(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) ||
+      !GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) return;
+  SARAH_ISAAC_SAYS(MsgWeyardSarahUpperTrace);
+  SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahUpperTraceReply);
+  GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
+}
+
 /// Sarah in Tolbi, her third fight (stage 2, level 21): a battle Isaac can
 /// pick or leave. A defeat comes back here and she waits.
+/* Independent discoveries must remain reportable after the list closes. */
+static void Tolbi_SarahMogallReports(void) {
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRecordSarahReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardMogallRescueSarahIsaac);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardMogallRescueSarahReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
+  }
+}
+
 static void Tolbi_TalkToSarah(void) {
   Event_Start();
+  SARAH_SCENE_FRAME();
   Tolbi_SarahRouteRelay();
+  Tolbi_SarahTracks();
+  Tolbi_SarahUpperTrace();
+  Tolbi_SarahMogallReports();
+  if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN) &&
+      !GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahShebaRequest);
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahShebaPromise);
+    GameFlag_Set(FLAG_WEYARD_SHEBA_REQUEST_SHARED);
+  }
   if (Tolbi_SarahListFollowup()) {
     Event_End();
     return;
@@ -647,7 +694,7 @@ static void Tolbi_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListOffer);
     SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListAsk);
     Event_SetMessageId(MsgWeyardSarahListChoice);
-    FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+    FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
     if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
       SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgWeyardSarahListAccepted);
       GameFlag_Set(FLAG_WEYARD_SARAH_LIST_REQUEST);
@@ -658,8 +705,12 @@ static void Tolbi_TalkToSarah(void) {
   }
   SARAH_ISAAC_SAYS(MsgDarkSarahTolbiIsaac);
   SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgDarkSarahTolbiChallenge);
+  if (GameFlag_Get(FLAG_DARK_SARAH_VAULT_FOUGHT) ||
+      GameFlag_Get(FLAG_DARK_SARAH_FOUGHT)) {
+    SARAH_SAYS(ACTOR_TOLBI_SARAH, MsgSarahTolbiRematch);
+  }
   Event_SetMessageId(MsgWeyardSarahListSparChoice);
-  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_TOLBI_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
     SARAH_START_BATTLE(2, SceneId_Tolbi);
   } else {
@@ -1013,6 +1064,8 @@ struct SceneEntrance gTolbiEntrances[] = {
     {TOLBI_FROM_TOLBI_SPRING, CONDITION_ALWAYS, 304, 0, 304, FACING_SOUTH, 0,
      -1, -1, -1, -1, 0},
     {30, CONDITION_ALWAYS, 568, 0, 296, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {SARAH_RETURN_ENTRANCE, CONDITION_ALWAYS, 296, 0, 232, FACING_SOUTH, 0,
+     -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1104,11 +1157,15 @@ struct ActorTemplate gTolbiActorTemplates[] = {
     // talk trigger was answering when Isaac spoke to her from the east.
     { SPRITE_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, MOVEMENT_TYPE_STAND,
         PIXELS(232), 0, PIXELS(296), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+        PIXELS(456), 0, PIXELS(232), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
 /// During the festival, before the finals.
 struct Trigger gTolbiTriggersFestival[] = {
+    { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiVisitor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
     { PSYNERGY_ON_ACTOR(ABILITY_GROWTH), ACTOR_TOLBI_SPROUT, FLAG_TOLBI_SPROUT_GROWN, EVENT(Tolbi_GrowSprout) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), TOLBI_TO_HOUSE_SOUTH, CONDITION_ALWAYS, EVENT(Tolbi_EnterDoor) },
@@ -1181,6 +1238,8 @@ struct Trigger gTolbiTriggersFestival[] = {
 
 /// On finals day.
 struct Trigger gTolbiTriggersFinalsDay[] = {
+    { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiFinalsVisitor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiFinalsVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
     { PSYNERGY_ON_ACTOR(ABILITY_GROWTH), ACTOR_TOLBI_SPROUT, FLAG_TOLBI_SPROUT_GROWN, EVENT(Tolbi_GrowSprout) },
     { STEP_TRIGGER_WALKING_INTO(FACING_NORTH), TOLBI_TO_HOUSE_SOUTH, CONDITION_ALWAYS, EVENT(Tolbi_EnterDoor) },
@@ -1255,6 +1314,8 @@ struct Trigger gTolbiTriggersFinalsDay[] = {
 
 /// After Colosso has ended.
 struct Trigger gTolbiTriggersAfterColosso[] = {
+    { TRIGGER_TALK, ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiAfterVisitor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_TOLBI_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightTolbiAfterVisitorMind) },
     { TRIGGER_TALK, ACTOR_TOLBI_SARAH, FLAG_DARK_SARAH_TOLBI_FOUGHT, EVENT(Tolbi_TalkToSarah) },
     { TRIGGER_TALK, ACTOR_TOLBI_ASH_JENNA, CONDITION_ALWAYS, EVENT(Tolbi_MeetAshJenna) },
     { PSYNERGY_ON_ACTOR(ABILITY_GROWTH), ACTOR_TOLBI_SPROUT, FLAG_TOLBI_SPROUT_GROWN, EVENT(Tolbi_GrowSprout) },

@@ -1,0 +1,64 @@
+{
+  "name": "round60-veilrest-home-before",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_VeilrestFamilyHome",
+    "entrance": 1,
+    "xz": [
+      176,
+      120
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xaeb"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "actor_present": {
+          "8": true,
+          "9": false
+        },
+        "flags": {
+          "0xaeb": 0
+        },
+        "actor_xz": {
+          "8": [
+            200,
+            120
+          ]
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "mother-before"
+    },
+    {
+      "free": true,
+      "max": 10,
+      "wait": 0.6,
+      "reject_menu": true
+    }
+  ]
+}

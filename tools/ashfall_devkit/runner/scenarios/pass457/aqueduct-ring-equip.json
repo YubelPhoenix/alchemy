@@ -1,0 +1,138 @@
+{
+  "name": "Pass457 Regulator Ring native equip and PP readback",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_AqueductGallery",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_AqueductGallery",
+        "item_count": {
+          "0x0d": 1,
+          "0xb6": 1
+        },
+        "flags": {
+          "0xb3a": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.16,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-menu"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.12,
+      "wait": 0.3
+    },
+    {
+      "shot": "field-menu-item"
+    },
+    {
+      "shot": "field-menu-right"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "select-character"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "inventory"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "actions"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "equipped"
+    },
+    {
+      "expect": {
+        "item_count": {
+          "0x0d": 1
+        }
+      }
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "press": "B",
+      "hold": 0.15,
+      "wait": 0.7
+    },
+    {
+      "shot": "field-return"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_AqueductGallery",
+        "item_count": {
+          "0x0d": 1
+        }
+      }
+    }
+  ]
+}

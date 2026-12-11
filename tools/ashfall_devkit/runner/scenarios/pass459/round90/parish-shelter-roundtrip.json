@@ -1,0 +1,76 @@
+{
+  "name": "Round90 Parish shelter reciprocal doorway",
+  "note": "Diagnostic upper terrace start; ordinary inputs through existing door and return.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 4,
+    "xz": [
+      440,
+      200
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "near": [
+          440,
+          200,
+          4
+        ]
+      }
+    },
+    {
+      "shot": "upper-door"
+    },
+    {
+      "press": "UP",
+      "hold": 0.65,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ParishShelter"
+      }
+    },
+    {
+      "shot": "interior"
+    },
+    {
+      "walk_to": [
+        152,
+        200
+      ],
+      "tol": 5,
+      "budget": 20
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "near": [
+          440,
+          200,
+          8
+        ]
+      }
+    },
+    {
+      "shot": "returned"
+    }
+  ]
+}

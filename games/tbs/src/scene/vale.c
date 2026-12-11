@@ -1677,14 +1677,28 @@ s32 Vale_Initialize(void) {
     MapGrid_CenterOnFollowedPoint();
     WaitFrames(1);
   }
-  // Keep Ash Jenna hidden until after Colosso; no optional victory is required.
-  if (GameFlag_Get(FLAG_KALAY_REACHED) != 0 &&
-      GameFlag_Get(FLAG_COLOSSO_OVER) == 0) {
-    Actor_SetPosition(ACTOR_ASH_JENNA_AFTER_KALAY, PIXELS(0), PIXELS(0));
+  // In the after-Kalay actor set, hide the optional Vale superboss until Colosso ends.
+  if (GameFlag_Get(FLAG_KALAY_REACHED) != 0) {
+    if (GameFlag_Get(FLAG_COLOSSO_OVER) == 0) {
+      Actor_SetPosition(ACTOR_ASH_JENNA_AFTER_KALAY, PIXELS(0), PIXELS(0));
+    } else if (!GameFlag_Get(FLAG_DARK_ASH_VALE_FOUGHT)) {
+      // Continue can restore the old superboss anchor behind the roof.
+      // Move only her saved actor, not the player or the town's other actors.
+      actor = Actor_Get(ACTOR_ASH_JENNA_AFTER_KALAY);
+      if (actor && actor->x.fixed == PIXELS(400) && actor->z.fixed == PIXELS(800))
+        Actor_SetPosition(ACTOR_ASH_JENNA_AFTER_KALAY, PIXELS(440), PIXELS(808));
+    }
   }
-  // Back from Ash Jenna's battle.
+  // A stale pending flag is not a victory or a reason to run the scene.
   if (GameFlag_Get(FLAG_DARK_ASH_VALE_PENDING) != 0) {
-    Vale_AshJennaAftermath();
+    if (!GameFlag_Get(FLAG_DARK_ASH_VALE_FOUGHT) &&
+        !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+        gSaveBlock.entrance == VALE_FROM_ASH_JENNA &&
+        gSaveBlock.sequenceResult == 1) {
+      Vale_AshJennaAftermath();
+    } else {
+      GameFlag_Clear(FLAG_DARK_ASH_VALE_PENDING);
+    }
   }
   // Old test saves may retain a pending duel; do not replay its victory in Vale.
   if (GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) != 0)
@@ -1692,29 +1706,63 @@ s32 Vale_Initialize(void) {
   return 0;
 }
 
+// Keep both combatants above the dialogue band on this narrow lower terrace.
+static void Vale_AshJennaFrame(void) {
+  const struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+  FieldCamera_MoveTo(PIXELS(360), PIXELS(160),
+                     PIXELS(leader->z.part.pixel < 808 ? 832 : 856), 0);
+}
+
 /// Ash Jenna's next message, shown with her own mugshot.
 static void Vale_AshJennaSays(void) {
   GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
-  Event_ShowMessageThenWait(ACTOR_ASH_JENNA_AFTER_KALAY, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_ASH_JENNA_AFTER_KALAY | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
   GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
 }
 
 /// Ash Jenna in Vale: a battle Isaac can pick or leave. A defeat comes back
 /// here and she waits to be fought again.
 static void Vale_TalkToAshJenna(void) {
+  s16 oldSpecial, oldMusic;
+  if (GameFlag_Get(FLAG_DARK_ASH_VALE_FOUGHT) ||
+      GameFlag_Get(FLAG_DARK_ASH_VALE_PENDING) ||
+      gFieldWork->encounter || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
+  Vale_AshJennaFrame();
   Event_SetMessageId(MsgDarkAshValeGreet);
   Vale_AshJennaSays();
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 2);
   Vale_AshJennaSays();
-  GameFlag_Set(FLAG_DARK_ASH_VALE_PENDING);
-  gFieldWork->transition =
-      SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
-  Event_SetAfterBattleDestination((s32)&SceneId_Vale, VALE_FROM_ASH_JENNA);
-  // A defeat goes to the restart point (the last Sanctum).
-  Event_SetDefeatDestination(-1, -1);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  Event_SetMessageId(MsgWeyardAshValeChoice);
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_OpenMessage(ACTOR_ASH_JENNA_AFTER_KALAY | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardAshValeRefusal);
+    Vale_AshJennaSays();
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 0);
+    Event_End();
+    return;
+  }
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 4);
+  // Formation 386 contains one opponent: the permanent Vale superboss.
+  if (gFieldWork->encounter == 386) {
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_DARK_ASH_VALE_PENDING);
+    gFieldWork->transition =
+        SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+    Event_SetAfterBattleDestination((s32)&SceneId_Vale, VALE_FROM_ASH_JENNA);
+    Event_SetDefeatDestination((s32)&SceneId_Vale, VALE_FROM_ASH_JENNA);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 0);
+  }
   Event_End();
 }
 
@@ -1726,11 +1774,12 @@ static void Vale_AshJennaAftermath(void) {
   // The party comes back in the square (VALE_FROM_ASH_JENNA), where it stood
   // to face her; nobody is moved, so the camera starts there and no second
   // Garet is left at the village entrance.
+  Vale_AshJennaFrame();
   MapGrid_CenterOnFollowedPoint();
   WaitFrames(1);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  if (gSaveBlock.sequenceResult == -1) {
+  if (gSaveBlock.sequenceResult != 1) {
     // Release the fixed camera before player control returns.
     FieldCamera_MoveTo(-1, -1, -1, 0);
     Event_End();
@@ -3527,7 +3576,7 @@ struct ActorTemplate gVale_ActorTemplatesAfterKalay[] = {
         PIXELS(378), 0, PIXELS(584), FACING_EAST, TALK_FACING_KEEP, 0 },
     // Ash Jenna, waiting in the square until she is beaten.
     { SPRITE_ASH_JENNA, FLAG_DARK_ASH_VALE_FOUGHT, MOVEMENT_TYPE_STAND,
-        PIXELS(400), 0, PIXELS(800), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+        PIXELS(440), 0, PIXELS(808), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 

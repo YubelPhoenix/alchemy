@@ -1,0 +1,149 @@
+{
+  "id": "nythera_spillway",
+  "label": "NytheraSpillway",
+  "library": "rift_archive",
+  "tileset": "map_191",
+  "size": [
+    36,
+    32
+  ],
+  "seed": 45944,
+  "note": "Nythera Jenei facility architecture. Diagnostic-only until mechanisms and return access are complete. Native TBS hall donor; TLA trim and light state art pending.",
+  "sections": [
+    {
+      "name": "spillway",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              15,
+              0,
+              6,
+              6
+            ],
+            [
+              7,
+              6,
+              22,
+              6
+            ],
+            [
+              7,
+              12,
+              5,
+              8
+            ],
+            [
+              24,
+              12,
+              5,
+              8
+            ],
+            [
+              7,
+              20,
+              22,
+              6
+            ],
+            [
+              15,
+              26,
+              6,
+              6
+            ]
+          ],
+          "strict_wall": true
+        },
+        {
+          "op": "tla_stamp",
+          "map": 22,
+          "rect": [
+            16,
+            9,
+            4,
+            4
+          ],
+          "at": [
+            14,
+            14
+          ],
+          "collision": "wall",
+          "palette_scale": [
+            60,
+            70,
+            83
+          ]
+        },
+        {
+          "op": "tla_stamp",
+          "map": 22,
+          "rect": [
+            16,
+            9,
+            4,
+            4
+          ],
+          "at": [
+            18,
+            14
+          ],
+          "collision": "wall",
+          "palette_scale": [
+            60,
+            70,
+            83
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            15,
+            31,
+            4,
+            1
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 2,
+          "rect": [
+            15,
+            0,
+            4,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 16,
+      "y": 30
+    },
+    {
+      "id": 2,
+      "x": 16,
+      "y": 1
+    }
+  ],
+  "targets": [
+    {
+      "x": 18,
+      "y": 9
+    },
+    {
+      "x": 18,
+      "y": 23
+    }
+  ],
+  "composite": true
+}

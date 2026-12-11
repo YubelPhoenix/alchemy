@@ -1,0 +1,119 @@
+{
+  "name": "Vale earned mayor to river return",
+  "note": "Byte-exact continuation of earned native Felix-to-plaza route, real mayor/strongman/Jenna sequence. No patched state.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValePlaza",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValePlaza",
+        "flags": {
+          "0x840": 1,
+          "0x841": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        24,
+        344
+      ],
+      "map": "Field_Map003",
+      "avoid": [
+        [
+          294,
+          670
+        ],
+        [
+          249,
+          628
+        ],
+        [
+          214,
+          635
+        ],
+        [
+          136,
+          678
+        ],
+        [
+          250,
+          773
+        ]
+      ],
+      "tol": 6,
+      "budget": 35
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.65,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x840": 1,
+          "0x841": 0
+        }
+      }
+    },
+    {
+      "shot": "river-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x840",
+          "0x841"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x840": 1,
+          "0x841": 0
+        }
+      }
+    }
+  ]
+}

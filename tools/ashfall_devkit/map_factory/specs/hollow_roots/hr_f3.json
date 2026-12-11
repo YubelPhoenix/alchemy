@@ -1,0 +1,181 @@
+{
+ "id": "hr_f3",
+ "label": "HollowRootsF3",
+ "note": "Hollow Roots floor 3 (the heart), cavern brush: arrival (exit 1 up to floor 2), 3A the guardian's arena, 3B the heart of the roots (reward), the shortcut room (exit 2 up to floor 1's entry shelf).",
+ "library": "hollow_roots",
+ "tileset": "map_021",
+ "composite": true,
+ "size": [
+  52,
+  36
+ ],
+ "seed": 33,
+ "sections": [
+  {
+   "name": "cave",
+   "ops": [
+    {
+     "op": "cavern",
+     "maps": [
+      "map_021"
+     ],
+     "mask": [
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                                    ",
+      "                                        ...         ",
+      "     ....!....                         ...!....     ",
+      "    .....!.....                       ....!.....    ",
+      "     ..........                       ..........    ",
+      "      ........                        .........     ",
+      "       ......                          .......      ",
+      "       .....                            ...         ",
+      "         ...                           ....         ",
+      "         ...                          .....         ",
+      "         ...                         ......         ",
+      "         ....                        ....           ",
+      "         ......      ..........    ......           ",
+      "         .......   .............. ......            ",
+      "          .............................             ",
+      "            .........................               ",
+      "              ......................                ",
+      "                .................                   ",
+      "                    ...........                     ",
+      "                     .........                      ",
+      "                      .......                       ",
+      "                       ....                         ",
+      "                        ...                         ",
+      "                        ...                         ",
+      "                       ....                         ",
+      "                      .....                         ",
+      "                    .........                       ",
+      "                   ..........                       ",
+      "                    .........                       ",
+      "                     .......                        ",
+      "                                                    ",
+      "                                                    "
+     ],
+     "pins": [
+      {
+       "from": "map_021",
+       "rect": [
+        6,
+        2,
+        2,
+        4
+       ],
+       "at": [
+        9,
+        3
+       ],
+       "snap": true,
+       "door": 1
+      },
+      {
+       "from": "map_021",
+       "rect": [
+        6,
+        2,
+        2,
+        4
+       ],
+       "at": [
+        42,
+        3
+       ],
+       "snap": true,
+       "door": 2
+      }
+     ],
+     "rooms": [
+      {
+       "kind": "arena",
+       "name": "guardian",
+       "at": [
+        25,
+        20
+       ],
+       "r": 5
+      },
+      {
+       "kind": "treasure",
+       "name": "heart_chest",
+       "at": [
+        24,
+        33
+       ],
+       "dir": "south"
+      }
+     ],
+     "face_props": [
+      {
+       "prefab": "vine_hang",
+       "count": 9
+      },
+      {
+       "prefab": "vine_creep",
+       "count": 4
+      }
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "rocks",
+     "at": [
+      21,
+      20
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "rocks",
+     "at": [
+      29,
+      21
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      28,
+      31
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      8,
+      10
+     ],
+     "layers": [
+      1
+     ]
+    },
+    {
+     "op": "overlay",
+     "prefab": "pebble",
+     "at": [
+      40,
+      10
+     ],
+     "layers": [
+      1
+     ]
+    }
+   ]
+  }
+ ]
+}

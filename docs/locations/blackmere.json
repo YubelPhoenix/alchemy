@@ -1,0 +1,221 @@
+{
+  "id": "blackmere",
+  "name": "Blackmere",
+  "group": "Settlements",
+  "tracker_known": "Six maps; residence doorway tests; Mournhollow clerk relay; archive report choice implemented and native accept/re-escort verified on Pass370; Pass385 corrected choice terminators for Herb donation and anonymous Gaol report; native refusal of report and separate escort passed on final candidate. Herb decline still needs native verification.; Pass387: optional Ossuary family-mark comparison report added after existing account; native diagnostic report and repeat passed.; Pass438: northern ration courtyard and two new exterior residents implemented; independent native wall, talk/Mind Read, five door roundtrips and witness report regressions pass.; Pass457: witness private thought changes only after the actual Ossuary report; native save/Continue and unreported control passed.; Pass457: Actual anonymous report, two independent counts, clerk releases emergency rations, elder reaction and native Continue passed in one diagnostic route.; Pass457: moved a supply crate and corresponding collision out of courtyard lane; native 80px approach and existing courtyard static tests pass.; Pass457: After separate Mournhollow clerk comparison and Ossuary impression report, return to clerk for joint review (0xb3e). The records establish two distinct wrongs, not that the same people suffered both; no identification or death inferred. Family talk and Mind Read use the earned review. Workshop preserves the original Smoke Bomb and offers one Hard Nut (0xc2), separately gated by 0xb3f; full bag leaves reward available. Exact final-build connected report-to-clerk-to-workshop native sequence and Save/Continue passed; diagnostic prior records seeded. Isolated negative and full-bag controls passed.; Pass457 regional approaches: 22 native ground-art changes connect ration yard and west residential lanes, no behavior, shape, triggers, actors or rewards altered. Native final 826 clear lane and 828 connected ration yard round trip passed. Visual approval, natural arrival, theft/quest full chain and overall architecture open.; Pass458: Workshop bed/rug and scattered supplies replaced by a distinct repair bench and organized materials; depot scattered stock replaced with two accessible packing/storage bays. 38 screen cells changed across two interiors, 70 encoded layer cells, no off-window changes, special triggers and actor/entry positions preserved. Assetforge curated placement and connected mask checks passed. Exact ROM native reciprocal workshop doorway, corrected west aisle circuit, Hard Nut grant/repeat/save and full bag, unearned Mind Read, depot clerk comparison and eastern stock circuit with native Continue passed; two failed initial facing/route assertions retained. Diagnostic, not natural arrival or visual acceptance.",
+  "tracker_next": "Natural regional investigation and full-bag clear/retry, family callback native readback, architecture and dedicated music.",
+  "purpose": "Oppressive ration-control settlement and archive investigation hub.",
+  "player_objective": "Investigate the ration system, compare evidence and report the Gaol findings.",
+  "why_the_party_visits": "Optional investigation of excluded families and withheld supplies",
+  "entrances": "World icon (5530,1854) after Saturos at Mercury and Kolima cure; five interior doors.",
+  "exits": "World return (5530,1902); reciprocal five doors and Gaol escort.",
+  "required_progression": "Mercury victory and Kolima cure, ordinary world actors.",
+  "quest_and_puzzle_dependencies": "Anonymous report shared; separate yard and dispatch receipt flags; reconciliation only with both.",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "Gaol Warded Vest and Vial; one local emergency ration release consequence, not another player item; prior followups intact.",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "Blackmere, Forgotten Gaol, Mournhollow and Ossuary existing regional investigation; anonymity preserved.",
+  "persistence": "Native report and 3 new flags persisted on Continue (diagnostic prior archive). ",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review; Pass457 regional approaches: 22 native ground-art changes connect ration yard and west residential lanes, no behavior, shape, triggers, actors or rewards altered. Native final 826 clear lane and 828 connected ration yard round trip passed. Visual approval, natural arrival, theft/quest full chain and overall architecture open.; Pass458 revised workshop and depot interior furnishings and stock bays. Remaining rooms/exterior remain open.",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass385 explicit report refusal and separate escort refusal",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "pass385-evidence/gaol-report-decline-explicit-retry/report.json; 19 steps, exact final ROM, report flag clear and stayed in depot"
+    },
+    {
+      "test": "Pass387 optional Ossuary mark report and repeat",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-ossuary-impression-report/report.json; 14 steps, diagnostic start"
+    },
+    {
+      "test": "Pass431 family-home talk and Mind Read in three evidence states",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "family-before, family-report, family-marks: each 12 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
+    },
+    {
+      "test": "Pass431 witness report repeat regression",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-ossuary-impression-report: 14 steps, diagnostic; Ashfall-Pass431-Evidence.zip"
+    },
+    {
+      "test": "Pass438 north wall and new courtyard residents (talk and Mind Read)",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Pass438-Evidence.zip; porter, elder, north-wall reports (34 steps)"
+    },
+    {
+      "test": "Pass438 all five reciprocal interior doorways and witness report/repeat",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Pass438-Evidence.zip; independent doorstep diagnostic starts (49 steps)"
+    },
+    {
+      "test": "Pass457 Ossuary impressions report and witness private response through save/Continue; unreported control",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "blackmere-impressions-save-continue and blackmere-impressions-thought-unreported; ROM 5c728514f1231d4b"
+    },
+    {
+      "test": "Pass457 exact candidate report to ration release and save",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Blackmere Ration Reconciliation supplement, reports 598–600"
+    },
+    {
+      "test": "Pass457 cleared courtyard walk",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Lalivero Independent Order supplement; repaired lane"
+    },
+    {
+      "test": "Pass457 linked report, joint review, Hard Nut and native Continue",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "round621/mournhollow-joint-connected-final/report.json"
+    },
+    {
+      "test": "Pass457 regional approach native traversal regression",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Pass457-Regional-Approaches-Recovery.zip: evidence-indexed/0826/report.json, evidence-indexed/0828/report.json"
+    },
+    {
+      "test": "Pass458 workshop and depot furnishings, interactions, reward/full bag, doorway and traversal/save",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Ashfall-Pass458-Blackmere-Interiors-Recovery.zip; docs/ashfall-pass458-blackmere-evidence.json"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 110 probable and 64 heuristic candidates on 6 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    },
+    {
+      "finding": "Pass438 closes north road against visible stone wall, adds supply crates, bench and lantern and two residents; existing settlement still needs wider architectural review and full collision sweep.",
+      "status": "open",
+      "evidence": "Ashfall-Pass438-Native-Evidence.png; static before/after map renders"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 216,
+      "label": "Field_EditorBlackmere",
+      "scenes": [
+        "Blackmere"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmere/map.s"
+    },
+    {
+      "row": 217,
+      "label": "Field_EditorBlackmereDepot",
+      "scenes": [
+        "BlackmereDepot"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmeredepot/map.s"
+    },
+    {
+      "row": 218,
+      "label": "Field_EditorBlackmereHome",
+      "scenes": [
+        "BlackmereHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmerehome/map.s"
+    },
+    {
+      "row": 222,
+      "label": "Field_EditorBlackmereClerkHome",
+      "scenes": [
+        "BlackmereClerkHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmere_clerkhome/map.s"
+    },
+    {
+      "row": 223,
+      "label": "Field_EditorBlackmereFamilyHome",
+      "scenes": [
+        "BlackmereFamilyHome"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmere_familyhome/map.s"
+    },
+    {
+      "row": 224,
+      "label": "Field_EditorBlackmereWorkshop",
+      "scenes": [
+        "BlackmereWorkshop"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_blackmere_workshop/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 6,
+    "probable_candidates": 110,
+    "heuristic_candidates": 64,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 217,
+        "label": "Field_EditorBlackmereDepot",
+        "probable": 27
+      },
+      {
+        "row": 224,
+        "label": "Field_EditorBlackmereWorkshop",
+        "probable": 25
+      },
+      {
+        "row": 223,
+        "label": "Field_EditorBlackmereFamilyHome",
+        "probable": 21
+      },
+      {
+        "row": 216,
+        "label": "Field_EditorBlackmere",
+        "probable": 20
+      },
+      {
+        "row": 218,
+        "label": "Field_EditorBlackmereHome",
+        "probable": 12
+      },
+      {
+        "row": 222,
+        "label": "Field_EditorBlackmereClerkHome",
+        "probable": 5
+      }
+    ]
+  },
+  "dedicated_music": "OPEN: dedicated theme, loop, native playback, mix and author approval required."
+}

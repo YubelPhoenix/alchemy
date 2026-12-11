@@ -147,10 +147,32 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = 218,
         .element = ELEMENT_MERCURY,
     },
-    // ?
-    {0},
-    // ?
-    {0},
+    // Regulator Ring: former unused slot 0x0d, Aqueduct completion reward.
+    {
+        .price = 2200,
+        .type = ITEM_TYPE_RING,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 162,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP, .amount = 12},
+            {.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 15},
+        },
+    },
+    // Vigil Ring: recovered after comparing the Ossuary records and defeating its guardian.
+    {
+        .price = 1800,
+        .type = ITEM_TYPE_RING,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 171,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_HP_REGEN, .amount = 6},
+            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 15},
+        },
+    },
     // Machete
     {
         .price = 30,
@@ -1500,8 +1522,20 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .abilityId = 116,
     },
-    // ?
-    {0},
+    // Astral Circlet (0xac): Buried Observatory summit reward candidate.
+    {
+        .price = 8200,
+        .type = ITEM_TYPE_HELM,
+        .flags = ITEM_RARE,
+        .equipMask = 0x2c,
+        .icon = 116,
+        .secondaryBonus = 32,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP, .amount = 12},
+            {.kind = EQUIP_EFFECT_ADD_JUPITER_POWER, .amount = 15},
+        },
+    },
     // ?
     {0},
     // ?
@@ -1989,8 +2023,20 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .effects = {{.kind = EQUIP_EFFECT_ADD_AGILITY, .amount = 15}},
     },
-    // ?
-    {0},
+    // Warded Vest (0xfd): light protection for Psynergy-focused builds.
+    {
+        .price = 1600,
+        .type = ITEM_TYPE_SHIRT,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 157,
+        .secondaryBonus = 4,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP, .amount = 8},
+            {.kind = EQUIP_EFFECT_ADD_JUPITER_RESIST, .amount = 10},
+        },
+    },
     // ?
     {0},
     // ?
@@ -2039,7 +2085,7 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .effects = {{.kind = EQUIP_EFFECT_SCALE_AGILITY, .amount = 5}},
     },
-    // Silt Boots (previously unused 0x104). Balanced mixed resistance.
+    // Silt Boots (previously unused 0x104). Venus-focused protection, with secondary Mercury resistance.
     {
         .price = 1500,
         .type = ITEM_TYPE_BOOTS,
@@ -2049,12 +2095,24 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .secondaryBonus = 3,
         .element = ELEMENT_NONE,
         .effects = {
-            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 10},
+            {.kind = EQUIP_EFFECT_ADD_VENUS_RESIST, .amount = 20},
             {.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 10},
         },
     },
-    // ?
-    {0},
+    // Courier Boots: light patrol equipment, awarded for the dispatch inquiry.
+    {
+        .price = 1800,
+        .type = ITEM_TYPE_BOOTS,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 160,
+        .secondaryBonus = 3,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_AGILITY, .amount = 10},
+            {.kind = EQUIP_EFFECT_ADD_JUPITER_RESIST, .amount = 10},
+        },
+    },
     // Adept Ring
     {
         .price = 3100,

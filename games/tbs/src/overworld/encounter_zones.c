@@ -137,14 +137,14 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 40,
         .level = 7,
-        .enemies = {196, 70, 102, 99, 106, 103, 95, 24},
+        .enemies = {196, 70, 102, 99, FORMATION_TRET_BRANCH_INFESTATION, 103, 95, 24},
         .weights = {1, 2, 4, 6, 8, 8, 4, 2},
     },
     // Tret Tree Branch (entrances 1 to 3)
     {
         .rate = 45,
         .level = 7,
-        .enemies = {74, 78, 98, 35, 96, 106, 70, 132},
+        .enemies = {74, 78, 98, 35, 96, FORMATION_TRET_BRANCH_INFESTATION, 70, 132},
         .weights = {2, 2, 6, 2, 4, 6, 3, 1},
     },
     // Tret Tree Interiors (entrances 1, 11, 16, 21 to 29)
@@ -158,7 +158,7 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 45,
         .level = 8,
-        .enemies = {148, 62, 106, 32, 54, 31, 144, 132},
+        .enemies = {148, 62, FORMATION_TRET_BRANCH_INFESTATION, 32, 54, 31, 144, 132},
         .weights = {1, 2, 4, 6, 6, 4, 3, 2},
     },
     // Tret Tree Branch (any entrance)
@@ -221,28 +221,28 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 40,
         .level = 9,
-        .enemies = {56, 142, 104, 163, 75, 72, 53, 141},
+        .enemies = {412, 142, 104, 163, 75, 72, 53, 141},
         .weights = {6, 4, 2, 1, 4, 4, 2, 6},
     },
     // MercuryLighthouseLower and MercuryLighthouseMiddle
     {
         .rate = 40,
         .level = 9,
-        .enemies = {124, 180, 129, 50, 65, 135, 78, 134},
+        .enemies = {124, 180, 129, 50, 412, 135, 78, 134},
         .weights = {2, 1, 2, 2, 4, 4, 6, 8},
     },
     // MercuryLighthouseMiddle and MercuryLighthouseUpper
     {
         .rate = 40,
         .level = 10,
-        .enemies = {72, 185, 75, 104, 88, 123, 142, 122},
+        .enemies = {72, 185, 75, 413, 88, 123, 142, 122},
         .weights = {1, 1, 2, 2, 3, 4, 8, 8},
     },
     // MercuryLighthouseUpper and MercuryLighthouseExterior
     {
         .rate = 40,
         .level = 11,
-        .enemies = {135, 124, 94, 222, 93, 104, 150, 154},
+        .enemies = {135, 124, 94, 222, 93, 413, 150, 154},
         .weights = {1, 2, 2, 1, 2, 4, 8, 8},
     },
     // MercuryLighthouseExterior (entrances 3, 4)
@@ -289,7 +289,7 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 38,
         .level = 11,
-        .enemies = {106, 186, 166, 86, 81, 104, 145, 92},
+        .enemies = {FORMATION_FUCHIN_SPIRIT_GROUP, 186, 166, 86, 81, 104, 145, 92},
         .weights = {1, 1, 2, 3, 4, 4, 6, 8},
     },
     // MogallForestSign
@@ -626,7 +626,7 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 40,
         .level = 25,
-        .enemies = {340, 277, 329, 259, 270},
+        .enemies = {340, 277, 414, 259, 270},
         .weights = {4, 4, 4, 4, 4},
     },
     // BabiLighthouseEntry, BabiLighthouseLuff, BabiLighthouseStoneDoor, TunnelRuinsLadyStatues (entrances 1 to 3)
@@ -654,28 +654,28 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 34,
         .level = 27,
-        .enemies = {339, 331, 317, 330, 337, 340, 321, 338},
+        .enemies = {339, 331, 317, 330, 337, 340, 414, 338},
         .weights = {4, 4, 3, 3, 3, 3, 2, 2},
     },
     // VenusLighthouseFirstFloor (entrances 19, 20), VenusLighthouseSecondFloor
     {
         .rate = 32,
         .level = 28,
-        .enemies = {334, 333, 339, 331, 342, 343, 337, 323},
+        .enemies = {334, 333, 339, 331, 342, 343, 337, 414},
         .weights = {3, 3, 4, 4, 3, 3, 2, 2},
     },
     // VenusLighthouseThirdFloor
     {
         .rate = 30,
         .level = 29,
-        .enemies = {320, 339, 323, 319, 343, 334, 342, 337},
+        .enemies = {320, 339, 323, 319, 343, 334, 415, 337},
         .weights = {2, 2, 3, 3, 4, 4, 3, 3},
     },
     // VenusLighthouseFourthFloor
     {
         .rate = 30,
         .level = 30,
-        .enemies = {344, 338, 339, 342, 340, 343, 337, 341},
+        .enemies = {344, 338, 339, 342, 415, 343, 337, 341},
         .weights = {2, 2, 2, 3, 3, 3, 4, 4},
     },
     // Event battles: Suhalla Desert, Venus Lighthouse Aerie, World Map
@@ -785,6 +785,42 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .level = 15,
         .enemies = {FORMATION_ALTIN_FLOOD_GUARD},
+    },
+    // 118: Dune Sentinel, explicit scripted request only.
+    {
+        .level = 19,
+        .enemies = {FORMATION_DUNE_SENTINEL},
+    },
+    // 119: optional Ossuary guardian, explicit scripted request only.
+    {
+        .level = 23,
+        .enemies = {FORMATION_OSSUARY_GUARDIAN},
+    },
+    // 120: Hollow Roots, fixed encounters only; maps supplied separately.
+    {
+        .level = 11,
+        .enemies = {FORMATION_HOLLOW_ROOTS_BLIGHT_A, FORMATION_HOLLOW_ROOTS_BLIGHT_B,
+                    FORMATION_HOLLOW_ROOTS_GUARDIAN},
+    },
+    // 121: Observatory automaton, explicit request only.
+    {
+        .level = 31,
+        .enemies = {FORMATION_OBSERVATORY_GUARDIAN},
+    },
+    // 122: Forbidden Sanctum, explicit request only.
+    {
+        .level = 36,
+        .enemies = {FORMATION_FORBIDDEN_SANCTUM_GUARDIAN},
+    },
+    // 123: Altin relief-route hired thieves, not part of random encounters.
+    {
+        .level = 15,
+        .enemies = {FORMATION_ALTIN_SUPPLY_GUARD},
+    },
+    // 124: Jenei receiver defenses, no random encounters.
+    {
+        .level = 18,
+        .enemies = {FORMATION_NYTHERA_RECEIVER_GUARD},
     },
 };
 // clang-format on

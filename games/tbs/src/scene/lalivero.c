@@ -46,7 +46,9 @@
 #include "scene_tables.h"
 #include "event_inline.h"
 #include "ash_warp.h"
+#include "ashfall_naval_pilot.h"
 #include "sarah_fight.h"
+#include "heart_campaign.h"
 #include "field_effect.h"
 #include "item_ids.h"
 #include "text/msg_ids.h"
@@ -65,7 +67,7 @@ static void Lalivero_TalkAboutIdejimaShip(void);
 /// entrance from 0 to 99, reaches them.
 enum { ENTRANCE_FROM_AERIE = 90, ENTRANCE_FROM_AERIE_QUIETLY = 91,
        ENTRANCE_FROM_KEGARE = 92 };
-enum { KEGARE_X = 392, KEGARE_Z = 312, KEGARE_RETURN_Z = 296 };
+enum { KEGARE_X = 392, KEGARE_Z = 312, KEGARE_RETURN_Z = 328 };
 
 /// The placed actors, numbered in the order of
 /// gLaliveroActorTemplates. gLaliveroActorTemplatesAfterLighthouse,
@@ -160,7 +162,9 @@ enum LaliveroActorId {
   // These two slots exist only in the first-visit roster. Slot 25 is
   // reserved for the Black Orb initialization shared by both visits.
   ACTOR_WEYARD_AJA = ACTOR_FIRST_PLACED + 18,
-  ACTOR_WEYARD_CAPTAIN = ACTOR_FIRST_PLACED + 19
+  ACTOR_WEYARD_CAPTAIN = ACTOR_FIRST_PLACED + 19,
+  ACTOR_BURGUNDY_BEFORE_VENUS = ACTOR_FIRST_PLACED + 20,
+  ACTOR_BURGUNDY_AFTER_VENUS = ACTOR_FIRST_PLACED + 21
 };
 
 /// The door into the Lalivero Sanctum, a gate two cells wide.
@@ -209,6 +213,12 @@ static void Lalivero_WitnessAjaExecution(void) {
     Event_SetMessageId(MsgWeyardExecutionIsaacUnknown);
   }
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_AJA_ACCOUNT_RETURNED)) {
+    Event_SetMessageId(MsgWeyardExecutionKalayIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardExecutionKalayAja);
+    Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
+  }
   Event_SetMessageId(MsgWeyardExecutionAja02);
   Event_ShowMessageAndWait(ACTOR_WEYARD_AJA, 0);
   Actor_FaceActor(ACTOR_WEYARD_AJA, ACTOR_WEYARD_CAPTAIN, 0);
@@ -241,6 +251,33 @@ static void Lalivero_OrderSay(s32 actor, s32 msg) {
   Event_ShowMessageAndWait(actor, 0);
 }
 
+// A witness can speak before Venus, but the written order and local
+// revocation remain a post-lighthouse investigation. Never gate Sheba's pursuit.
+static void Lalivero_ResidentBeforeVenus(void) {
+  Event_Start();
+  Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgLaliveroThisAllHappenedBecauseTolbiTook);
+  if (GameFlag_Get(FLAG_SUHALLA_GATE_ATTACK_SEEN) &&
+      GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN) &&
+      GameFlag_Get(FLAG_WEYARD_AJA_EXECUTION_WITNESSED) &&
+      !GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_REVOKED)) {
+    if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_WITNESS)) {
+      Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroOrderWitnessRepeat);
+    } else {
+      Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroEarlyGrain);
+      Event_SetMessageId(MsgWeyardLaliveroEarlyGrainChoice);
+      FieldMessage_ShowAtActor(ACTOR_PARTY_LEADER, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        Lalivero_OrderSay(ACTOR_PARTY_LEADER, MsgWeyardLaliveroOrderAskIndependent);
+        Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroOrderWitness);
+        GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_WITNESS);
+      } else {
+        Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroEarlyGrainLater);
+      }
+    }
+  }
+  Event_End();
+}
+
 static void Lalivero_WestSoldierAfterVenus(void) {
   Event_Start();
   Event_SetMessageId(MsgLaliveroHaHaIThoughtTheyHad);
@@ -250,7 +287,8 @@ static void Lalivero_WestSoldierAfterVenus(void) {
     Event_ShowMessageAndWait(ACTOR_WEST_SOLDIER, 0);
     if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_REVOKED)) {
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderAfter);
-    } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_WITNESS)) {
+    } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_WITNESS) &&
+               GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_COPY)) {
       Lalivero_OrderSay(ACTOR_PARTY_LEADER, MsgWeyardLaliveroOrderReturn);
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderRefuse);
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderBeyond);
@@ -262,13 +300,61 @@ static void Lalivero_WestSoldierAfterVenus(void) {
       GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_REVOKED);
     } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_COPY)) {
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderFindWitness);
+    } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_WITNESS)) {
+      // Early testimony does not imply the soldiers have received a request.
+      GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_REQUEST);
+      Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderNeedCopy);
     } else {
+      // Babi's warning at Suhalla has a concrete local consequence, but
+      // the copy and the independent witness are still required.
+      if (!GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_REQUEST) &&
+          GameFlag_Get(FLAG_WEYARD_CAMPAIGN_AJA_ORDERS)) {
+        Lalivero_OrderSay(ACTOR_PARTY_LEADER, MsgWeyardAjaOrderDispatchAsk);
+        Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardAjaOrderDispatchReply);
+      }
       Lalivero_OrderSay(ACTOR_WEST_SOLDIER, MsgWeyardLaliveroOrderRequest);
       GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_REQUEST);
     }
   }
   Event_End();
 }
+
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+/* Optional relief boat proposal, separate from the ending vessel. Available once the wounded-soldier briefing is complete, before Venus.
+ * Retain the post-Venus offer for older saves; the ending vessel is independent. */
+static void Lalivero_OfferCoastalReliefBoat(s32 actor) {
+  if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      !GameFlag_Get(FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN)) return;
+  if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
+      !GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN)) return;
+  if (GameFlag_Get(FLAG_ASHFALL_NAVAL_OWNED)) {
+    Lalivero_OrderSay(actor, MsgWeyardCoastalReliefOwned);
+  } else if (GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) {
+    Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDirections);
+  } else {
+    Lalivero_OrderSay(actor, MsgWeyardCoastalReliefBoat);
+    Event_SetMessageId(MsgWeyardCoastalReliefOffer);
+    FieldMessage_ShowAtActor(actor, 0);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+      GameFlag_Set(FLAG_ASHFALL_NAVAL_TRIAL);
+      Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDirections);
+    } else {
+      Lalivero_OrderSay(actor, MsgWeyardCoastalReliefDecline);
+    }
+  }
+}
+#endif
+
+/* The standing wharf guard authorizes the separate relief vessel; the
+ * injured soldiers and the guarded Lemurian wharf remain untouched. */
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+static void Lalivero_WharfGuardBeforeVenus(void) {
+  Event_Start();
+  Lalivero_OrderSay(ACTOR_WHARF_GUARD, MsgLaliveroBabisMostPreciousBelongingIsKept);
+  Lalivero_OfferCoastalReliefBoat(ACTOR_WHARF_GUARD);
+  Event_End();
+}
+#endif
 
 static void Lalivero_EastSoldierAfterVenus(void) {
   Event_Start();
@@ -283,6 +369,9 @@ static void Lalivero_EastSoldierAfterVenus(void) {
       Lalivero_OrderSay(ACTOR_EAST_SOLDIER, MsgWeyardLaliveroOrderCopyRepeat);
     }
   }
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+  Lalivero_OfferCoastalReliefBoat(ACTOR_EAST_SOLDIER);
+#endif
   Event_End();
 }
 
@@ -291,10 +380,16 @@ static void Lalivero_ResidentAfterVenus(void) {
   Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgLaliveroISawTheBeaconOfVenus);
   if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_REVOKED)) {
     Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroOrderResidentAfter);
-  } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_COPY)) {
-    Lalivero_OrderSay(ACTOR_PARTY_LEADER, MsgWeyardLaliveroOrderAskWitness);
-    Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroOrderWitness);
-    GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_WITNESS);
+  } else if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_REQUEST)) {
+    if (GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_WITNESS)) {
+      Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroOrderWitnessRepeat);
+    } else {
+      Lalivero_OrderSay(ACTOR_PARTY_LEADER,
+          GameFlag_Get(FLAG_WEYARD_LALIVERO_ORDER_COPY) ?
+          MsgWeyardLaliveroOrderAskWitness : MsgWeyardLaliveroOrderAskIndependent);
+      Lalivero_OrderSay(ACTOR_VILLAGER_BLAMING_TOLBI, MsgWeyardLaliveroOrderWitness);
+      GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_WITNESS);
+    }
   }
   Event_End();
 }
@@ -348,6 +443,12 @@ static void Lalivero_TalkToAshJenna(void) {
     Event_SetMessageId(MsgWeyardAshLeadConsequenceJenna);
     Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
   }
+  if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardAshWarningLaliveroIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshWarningLaliveroReply);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
+  }
   // Giving aid is independent of challenging Ash Jenna at the gate.
   if (GameFlag_Get(FLAG_WEYARD_GATE_HERB_GIVEN)) {
     Event_SetMessageId(MsgWeyardAshReliefIsaac);
@@ -355,6 +456,17 @@ static void Lalivero_TalkToAshJenna(void) {
     Event_SetMessageId(MsgWeyardAshReliefJenna);
     Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
     Event_SetMessageId(MsgWeyardAshReliefAnswer);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  }
+  // The actual handover, not the dispatch choice or possession of cloth,
+  // is the consequence Isaac can report. Preserve the two sources of aid.
+  if (GameFlag_Get(FLAG_WEYARD_GATE_DRESSINGS_DELIVERED)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_GATE_COURIER_DRESSINGS) ?
+        MsgWeyardAshCourierClothIsaac : MsgWeyardAshVillageClothIsaac);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshClothReply);
+    Event_ShowMessageThenWait(ACTOR_LALIVERO_ASH_JENNA, 0, 20);
+    Event_SetMessageId(MsgWeyardAshClothResolve);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   }
   // A separate act of aid: even if Isaac never fought at the gate.
@@ -685,6 +797,28 @@ static void Lalivero_WatchWoundedSoldiers(void) {
     Event_SetMessageId(MsgWeyardLaliveroGateIodem);
     Event_ShowMessageAndWait(ACTOR_IODEM, 0);
   }
+  // Independent testimony gathered on the journey informs the search.
+  // None of these reports identifies Sheba's abductors or changes the route.
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {
+    Event_SetMessageId(MsgWeyardLaliveroSearchSarah);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardLaliveroSearchSarahReply);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardLaliveroSearchAsh);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardLaliveroSearchAshReply);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+  }
+  // The miner personally confirms both faces when the shop hold clears.
+  // The coated-house witness is a separate account, not a prerequisite.
+  if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
+    Event_SetMessageId(MsgWeyardLaliveroSearchKegare);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_SetMessageId(MsgWeyardLaliveroSearchKegareReply);
+    Event_ShowMessageAndWait(ACTOR_IODEM, 0);
+  }
   // Iodem walks back into the leader.
   Actor_SetSpeed(ACTOR_IODEM, 0x13333, 0x9999);
   Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
@@ -964,6 +1098,17 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(30);
   Event_ShowMessage(ACTOR_IVAN, 0);
   Event_WaitFrames(10);
+  // Only Isaac knows the exact words from the optional Ash Jenna encounter.
+  if (GameFlag_Get(FLAG_DARK_ASH_JENNA_LALIVERO)) {
+    Event_SetMessageId(MsgWeyardFarewellAshQuestion);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardFarewellGaretAnswer);
+    Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+    Event_SetMessageId(MsgWeyardFarewellIsaacTrust);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardFarewellGaretPromise);
+    Event_ShowMessageThenWait(ACTOR_GARET, 0, 20);
+  }
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Event_WaitFrames(40);
   Import_ActorSetAnimation(ACTOR_GARET, ANIM_NOD);
@@ -1045,6 +1190,11 @@ static void Lalivero_TalkAboutIdejimaShip(void) {
 /// Lalivero, step trigger 51 after Venus Lighthouse: Garet turns the leader
 /// back toward Babi's ship and the wharf the guard was keeping.
 static void Lalivero_TurnBackToTheShip(void) {
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+  if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
+      GameFlag_Get(FLAG_IODEM_FAREWELL_SEEN) &&
+      GameFlag_Get(FLAG_ASHFALL_NAVAL_TRIAL)) return;
+#endif
   Event_Start();
   Event_SetMessageId(MsgLaliveroWhereGoingArentWeTaking);
   Event_ShowMessage(ACTOR_GARET, 0);
@@ -1063,6 +1213,57 @@ const struct Trigger *Lalivero_GetTriggers(void) {
 
 /// Sarah in Lalivero, her last fight (stage 3, level 27): a battle Isaac can
 /// pick or leave. A defeat comes back here and she waits.
+/* Local relief and Kalay's registry can be established in either order.
+ * Only a witnessed resident handover authorizes Isaac to carry the list. */
+/* Complete the return delivery even if Sarah has already departed. */
+static void Lalivero_SarahOilReceipt(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_OIL_CARRIED)) return;
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_OIL_DELIVERED)) {
+    Event_SetMessageId(MsgWeyardSarahOilRepeat);
+  } else {
+    Event_SetMessageId(MsgWeyardSarahOilReceipt);
+    GameFlag_Set(FLAG_WEYARD_SARAH_OIL_DELIVERED);
+  }
+  Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
+}
+
+/* A separate resident's thanks for the completed shore-watch delivery.
+ * Do not consume the reward flag if the inventory is full. */
+static void Lalivero_SarahShoreReward(void) {
+  Event_Start();
+  Event_SetMessageId(MsgLaliveroICantBelieveYouEscapedVenus);
+  Event_ShowMessageAndWait(ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, 0);
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_OIL_DELIVERED) &&
+      GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) &&
+      GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED) &&
+      GameFlag_Get(FLAG_WEYARD_SARAH_OIL_CARRIED)) {
+    if (GameFlag_Get(FLAG_WEYARD_SARAH_SHORE_REWARD)) {
+      Event_SetMessageId(MsgSarahShoreRewardRepeat);
+    } else if (PartyInventory_GiveItem(ITEM_WATER_OF_LIFE, 0) != -1) {
+      GameFlag_Set(FLAG_WEYARD_SARAH_SHORE_REWARD);
+      Event_SetMessageId(MsgSarahShoreRewardGiven);
+    } else {
+      Event_SetMessageId(MsgSarahShoreRewardFull);
+    }
+    Event_ShowMessageAndWait(ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, 0);
+  }
+  Event_End();
+}
+
+static void Lalivero_SarahReliefHandover(void) {
+  if (!GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE) ||
+      !GameFlag_Get(FLAG_WEYARD_SARAH_LALIVERO_RELIEF) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_CARRIED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_RELIEF_DELIVERED)) return;
+  Event_SetMessageId(MsgWeyardSarahReliefNamesAfterDeparture);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
+  Event_SetMessageId(MsgWeyardSarahLaliveroNamesAccept);
+  Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
+  GameFlag_Set(FLAG_WEYARD_SARAH_RELIEF_CARRIED);
+}
+
 static void Lalivero_WomanAfterVenus(void) {
   Event_Start();
   Event_SetMessageId(MsgLaliveroTheExplosionInTheVenusRuins);
@@ -1077,22 +1278,19 @@ static void Lalivero_WomanAfterVenus(void) {
     Actor_FaceActor(ACTOR_LALIVERO_SARAH, ACTOR_WOMAN_TRUSTING_FARAN, 0);
     Event_SetMessageId(MsgWeyardSarahLaliveroAsk);
     Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    // Frame the existing dedicated Sarah sprite and the resident for her reply.
-    // Neither actor moves; return to the leader before the next message.
-    FieldCamera_MoveTo(PIXELS(156), 0, PIXELS(252), 0);
-    SARAH_SAYS(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_ABOVE,
+    // Cut to Sarah for her reply, then return to the resident and leader.
+    // The wider separation at her new safe standing point would otherwise
+    // put her behind the top message window. No actors are moved here.
+    FieldCamera_MoveTo(PIXELS(176), 0, PIXELS(224), 0);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
                MsgWeyardSarahLaliveroGive);
     if (GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE)) {
-      SARAH_SAYS(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_ABOVE,
+      SARAH_SAYS(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT,
                  MsgWeyardSarahLaliveroSendNames);
     }
     FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardSarahLaliveroAccept);
     Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    if (GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE)) {
-      Event_SetMessageId(MsgWeyardSarahLaliveroNamesAccept);
-      Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    }
     GameFlag_Set(FLAG_WEYARD_SARAH_LALIVERO_RELIEF);
     Actor_FaceDirection(ACTOR_LALIVERO_SARAH, FACING_SOUTH, 0);
     Actor_FaceActor(ACTOR_WOMAN_TRUSTING_FARAN, ACTOR_PARTY_LEADER, 0);
@@ -1104,17 +1302,29 @@ static void Lalivero_WomanAfterVenus(void) {
   } else if (GameFlag_Get(FLAG_DARK_SARAH_LALIVERO_FOUGHT)) {
     Event_SetMessageId(MsgWeyardSarahReliefAfterDeparture);
     Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    if (GameFlag_Get(FLAG_WEYARD_SARAH_KALAY_NOTICE)) {
-      Event_SetMessageId(MsgWeyardSarahReliefNamesAfterDeparture);
-      Event_ShowMessageAndWait(ACTOR_WOMAN_TRUSTING_FARAN, 0);
-    }
     GameFlag_Set(FLAG_WEYARD_SARAH_LALIVERO_RELIEF);
   }
+  Lalivero_SarahReliefHandover();
+  Lalivero_SarahOilReceipt();
   Event_End();
 }
 
 // The brothers' request in Kalay is fulfilled before the optional spar.
 // The reunion must have been witnessed; a registry entry alone is not enough.
+/* Stage only the optional rivalry, not the resident handover above or other
+ * Lalivero scenes. The south approach no longer stands under the palm. */
+static void Lalivero_SarahFrame(void) {
+  const struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+  s32 z = leader->z.part.pixel + 16;
+  s32 minimum = leader->z.part.pixel >= 208 ? 248 : 232;
+  if (z < minimum) z = minimum;
+  FieldCamera_MoveTo(PIXELS(176), 0, PIXELS(z), 0);
+}
+#undef SARAH_SCENE_SPEAKER_FLAGS
+#undef SARAH_SCENE_FRAME
+#define SARAH_SCENE_SPEAKER_FLAGS (SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT)
+#define SARAH_SCENE_FRAME() Lalivero_SarahFrame()
+
 static void Lalivero_SarahReunionReport(void) {
   if (!GameFlag_Get(FLAG_WEYARD_SARAH_TRAVELER_REUNITED) ||
       GameFlag_Get(FLAG_WEYARD_SARAH_REUNION_REPORTED)) return;
@@ -1125,8 +1335,42 @@ static void Lalivero_SarahReunionReport(void) {
   GameFlag_Set(FLAG_WEYARD_SARAH_REUNION_REPORTED);
 }
 
+/* The anonymous archive report is independent of the Mournhollow cargo lead.
+ * No household names, identities or conclusions about Sheba are shared. */
+static void Lalivero_SarahGaolReport(void) {
+  if (!GameFlag_Get(FLAG_GAOL_REPORT_SHARED) ||
+      GameFlag_Get(FLAG_WEYARD_SARAH_GAOL_SHARED)) return;
+  SARAH_ISAAC_SAYS(MsgWeyardSarahGaolReportIsaac);
+  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahGaolReportSarah);
+  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahGaolReportPlan);
+  GameFlag_Set(FLAG_WEYARD_SARAH_GAOL_SHARED);
+}
+
+/* The last meeting still accepts newly earned evidence. A strap first
+ * reported here has not already been investigated by Sarah. */
+static void Lalivero_SarahLamakanReports(void) {
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_TRACKS_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahTracksIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahTracksLateReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_TRACKS_SHARED);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED) &&
+      GameFlag_Get(FLAG_LAMAKAN_UPPER_TRACE_RECORDED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahUpperTrace);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapLateReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED);
+    /* This is the final meeting: record the alternative disposition of
+     * the clue, not the earlier caravan interviews. */
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP);
+  }
+}
+
 static void Lalivero_TalkToSarah(void) {
+  s32 returning = GameFlag_Get(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
   Event_Start();
+  SARAH_SCENE_FRAME();
   // Late delivery remains possible if Isaac already sparred in Tolbi.
   if (GameFlag_Get(FLAG_WEYARD_KOLIMA_ROAD_WARNING_SHARED) &&
       GameFlag_Get(FLAG_WEYARD_SARAH_ROUTE_RELAY_TAKEN) &&
@@ -1136,10 +1380,70 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahRoutePlan);
     GameFlag_Set(FLAG_WEYARD_SARAH_ROUTE_RELAY_DELIVERED);
   }
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroGreet);
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroHome);
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
+  // Keep the investigation open when the player returns after declining.
+  if (!returning) {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroGreet);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroHome);
+  } else {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroReturn);
+  }
+  /* The party only knows what it witnessed at Venus, not either fate.
+   * Share the account once; older saves can still tell Sarah on return. */
+  if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahVenusFallReport);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahVenusFallReply);
+    SARAH_ISAAC_SAYS(MsgWeyardSarahFelixWitness);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahFelixReply);
+    if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_SHARED))
+      SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahShebaFallPromise);
+    GameFlag_Set(FLAG_WEYARD_SARAH_VENUS_FALL_SHARED);
+  }
+  if (!returning)
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahSearchBoats);
+  if (GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_TAKEN) &&
+      !GameFlag_Get(FLAG_WEYARD_SHEBA_REQUEST_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahShebaRequestLate);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahShebaPromiseLate);
+    GameFlag_Set(FLAG_WEYARD_SHEBA_REQUEST_SHARED);
+  }
   Lalivero_SarahReunionReport();
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED)) {
+    SARAH_ISAAC_SAYS(MsgSarahXianRelayIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgSarahXianRelayAnswer);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgSarahXianRelayPlan);
+    GameFlag_Set(FLAG_WEYARD_SARAH_XIAN_WATCH_RELAYED);
+  }
+  Lalivero_SarahGaolReport();
+  Lalivero_SarahLamakanReports();
+  if (GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP)) {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapFollowup);
+    SARAH_ISAAC_SAYS(MsgWeyardSarahStrapIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahStrapReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP);
+  }
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOGALL_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardMogallRecordSarahIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardMogallRecordSarahReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOGALL_SHARED);
+  }
+  /* Rescue may be earned after the record was reported. */
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_RECORD_READ) &&
+      GameFlag_Get(FLAG_WEYARD_MOGALL_RESCUE_DONE) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_RESCUE_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardMogallRescueSarahIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardMogallRescueSarahReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_RESCUE_SHARED);
+  }
+  if (GameFlag_Get(FLAG_MOURNHOLLOW_CLERK_COMPARED) &&
+      !GameFlag_Get(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED)) {
+    SARAH_ISAAC_SAYS(MsgWeyardSarahMournhollowIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahMournhollowReply);
+    GameFlag_Set(FLAG_WEYARD_SARAH_MOURNHOLLOW_SHARED);
+  }
   if (GameFlag_Get(FLAG_WEYARD_SARAH_PUBLIC_NOTICE)) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatNotice);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahBoatReply);
@@ -1150,10 +1454,14 @@ static void Lalivero_TalkToSarah(void) {
     SARAH_ISAAC_SAYS(MsgWeyardSarahReliefIsaac);
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahReliefAnswer);
   }
-  SARAH_ISAAC_SAYS(MsgDarkSarahLaliveroIsaac);
-  SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroChallenge);
+  if (!returning) {
+    SARAH_ISAAC_SAYS(MsgDarkSarahLaliveroIsaac);
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgDarkSarahLaliveroChallenge);
+  } else {
+    SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroRetrySpar);
+  }
   Event_SetMessageId(MsgWeyardSarahSparChoice);
-  FieldMessage_ShowAtActor(ACTOR_LALIVERO_SARAH, 0);
+  FieldMessage_ShowAtActor(ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
     SARAH_SAYS(ACTOR_LALIVERO_SARAH, MsgWeyardSarahLaliveroDefer);
     Event_End();
@@ -1178,6 +1486,91 @@ static s32 Lalivero_KegareNear(const struct Actor *a, const struct Actor *b) {
   return dx >= -72 && dx <= 72 && dz >= -48 && dz <= 48;
 }
 
+// Stage the actual party Mia, not a second NPC impersonating her. Only the
+// checked flat street approaches are supported; elsewhere keep the original
+// portrait-only dialogue. The later town already has a parked party actor.
+static struct ActorTemplate sLaliveroKegareMiaTemplates[] = {
+    { ACTOR_MIA, IF_FLAG_SET(FLAG_IN_PARTY(MIA)), MOVEMENT_TYPE_STAND,
+      0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { SCENE_TABLE_END },
+};
+
+static s32 Lalivero_KegareMiaLaneClear(s32 actor, s32 x, s32 z) {
+  s32 i;
+  for (i = ACTOR_FIRST_PLACED; i <= ACTOR_LAST_ID; ++i) {
+    struct Actor *other = Actor_GetById(i);
+    if (i != actor && other && other->collisionFlags && other->layer == 0) {
+      s32 dx = other->x.part.pixel - x;
+      s32 dz = other->z.part.pixel - z;
+      if (dx >= -16 && dx <= 16 && dz >= -16 && dz <= 16)
+        return 0;
+    }
+  }
+  return 1;
+}
+
+static s32 Lalivero_StageKegareMia(s32 actor) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  struct Actor *doubleActor = Actor_GetById(actor);
+  struct Actor *mia = Actor_GetById(ACTOR_MIA);
+  s32 x, z, i, staged;
+  if (!GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      gSaveBlock.leaderActorId != ACTOR_PARTY_LEADER || !leader || !doubleActor ||
+      leader->layer != 0 || doubleActor->layer != 0 ||
+      leader->groundHeight != doubleActor->groundHeight ||
+      doubleActor->x.part.pixel != KEGARE_X || doubleActor->z.part.pixel != KEGARE_Z ||
+      leader->x.part.pixel < 384 || leader->x.part.pixel > 400)
+    return 0;
+  if (leader->z.part.pixel >= 320 && leader->z.part.pixel <= 344)
+    z = 328;
+  else if (leader->z.part.pixel >= 288 && leader->z.part.pixel <= 304)
+    z = 296;
+  else
+    return 0;
+  // Avoid moving a party actor already used by another event.
+  if (mia && (mia->x.fixed != 0 || mia->z.fixed != 0 || !mia->sprite)) return 0;
+  x = leader->x.part.pixel <= KEGARE_X ? 408 : 376;
+  if (z == 328 && leader->x.part.pixel <= KEGARE_X &&
+      Lalivero_KegareMiaLaneClear(actor, 424, z)) x = 424;
+  if (!Lalivero_KegareMiaLaneClear(actor, x, z)) return 0;
+  staged = mia ? 2 : 1;
+  if (!mia) {
+    Event_CallWithLastActiveActorId(sLaliveroKegareMiaTemplates);
+    // The temporary actor is owned by this event, not by later Psynergy
+    // respawns. Keep the scene's other template registrations unchanged.
+    for (i = 1; i < 4; ++i) {
+      if (gFieldWork->tables[i] == sLaliveroKegareMiaTemplates) {
+        gFieldWork->tables[i] = 0;
+        break;
+      }
+    }
+    mia = Actor_GetById(ACTOR_MIA);
+    if (!mia || !mia->sprite) {
+      if (mia) Actor_ReleaseById(ACTOR_MIA);
+      return 0;
+    }
+  }
+  Actor_SetPosition(ACTOR_MIA, leader->x.fixed, leader->z.fixed);
+  Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_MIA, x, z);
+  Actor_FaceActor(ACTOR_MIA, actor, 0);
+  Actor_FaceActor(actor, ACTOR_MIA, 0);
+  Event_WaitFrames(12);
+  return staged;
+}
+
+static void Lalivero_UnstageKegareMia(s32 staged) {
+  struct Actor *leader;
+  if (!staged) return;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (leader)
+    Actor_WalkToAndWait(ACTOR_MIA, leader->x.part.pixel, leader->z.part.pixel);
+  if (staged == 1)
+    Actor_ReleaseById(ACTOR_MIA);
+  else
+    Actor_SetPosition(ACTOR_MIA, 0, 0);
+}
+
 // Optional conversation, separate from the battle and its aftermath.
 static void Lalivero_OldManAfterVenus(void) {
   s32 actor = ACTOR_KEGARE_AFTER_VENUS;
@@ -1196,7 +1589,8 @@ static void Lalivero_OldManAfterVenus(void) {
           ? MsgWeyardKegareTrustAfterWin : MsgWeyardKegareTrustRepeat);
       Event_ShowMessageAndWait(ACTOR_OLD_MAN_RUMBLING_WARNING, 0);
       if (GameFlag_Get(FLAG_DARK_KEGARE_WON) &&
-          GameFlag_Get(FLAG_MIA_JOINED_PARTY)) {
+          GameFlag_Get(FLAG_MIA_JOINED_PARTY) &&
+          GameFlag_Get(FLAG_IN_PARTY(MIA))) {
         Event_SetMessageId(MsgWeyardKegareNameMia);
         Event_ShowMessageAndWait(ACTOR_MIA, 0);
         Event_SetMessageId(MsgWeyardKegareNameMan);
@@ -1207,6 +1601,8 @@ static void Lalivero_OldManAfterVenus(void) {
   } else if (GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_PARTY_RETURNED) &&
              GameFlag_Get(FLAG_COLOSSO_OVER) &&
              GameFlag_Get(FLAG_MIA_JOINED_PARTY) &&
+             GameFlag_Get(FLAG_IN_PARTY(MIA)) &&
+             GameFlag_Get(FLAG_IN_PARTY(IVAN)) &&
              !GameFlag_Get(FLAG_DARK_KEGARE_MET) &&
              !GameFlag_Get(FLAG_DARK_KEGARE_BEATEN) &&
              !GameFlag_Get(FLAG_DARK_KEGARE_PENDING) &&
@@ -1238,10 +1634,13 @@ static void Lalivero_OldManAfterVenus(void) {
   Event_End();
 }
 
+static s32 Lalivero_FrameKegare(s32 actor, s32 staged);
+static s32 Lalivero_KegareSpeaker(s32 speaker, s32 framed);
+
 /// Kegare's farewell after a successful battle.
 static void Lalivero_KegareAftermath(void) {
   s32 actor = Lalivero_KegareActor();
-  s32 beat;
+  s32 beat, staged, framed;
   Event_Start();
   Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
   Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
@@ -1250,30 +1649,32 @@ static void Lalivero_KegareAftermath(void) {
   WaitFrames(1);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
+  staged = Lalivero_StageKegareMia(actor);
+  framed = Lalivero_FrameKegare(actor, staged);
   Event_SetMessageId(MsgDarkKegareBeaten);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareMiaAfter);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareSelf);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareMiaChance);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   // Only recall the man Kegare helped if the party witnessed the exchange.
   // Her decision to stay with him was her own, not an act of impersonation.
   if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
     Event_SetMessageId(MsgWeyardKegareFarewellMia);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     Event_SetMessageId(MsgWeyardKegareFarewellAnswer);
-    Event_ShowMessageThenWait(actor, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
     Event_SetMessageId(MsgWeyardKegareNameRequest);
-    Event_ShowMessageThenWait(actor, 0, 20);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   }
   Event_SetMessageId(MsgDarkKegareSmile);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareMiaName);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
   Event_SetMessageId(MsgDarkKegareEnvy);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   Event_WaitFrames(24);
   Event_PlaySong(SE_WARP);
   // A restrained flicker using existing actor color modes, not a global fade.
@@ -1287,8 +1688,55 @@ static void Lalivero_KegareAftermath(void) {
   Actor_SetPosition(actor, PIXELS(-64), PIXELS(-64));
   Event_WaitFrames(16);
   Event_SetMessageId(MsgDarkKegareMiaReflects);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+  if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
+    Event_SetMessageId(MsgWeyardKegareAfterIsaac);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterMia);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterIsaacReply);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
+    Event_SetMessageId(MsgWeyardKegareAfterMiaReply);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+  }
+  else if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
+    Event_SetMessageId(MsgWeyardKegareRestoredAfterIsaac);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
+    Event_SetMessageId(MsgWeyardKegareRestoredAfterMia);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+  }
+  if (framed) FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  Lalivero_UnstageKegareMia(staged);
   Event_End();
+}
+
+// Keep the three actors in the lower half of the frame on the verified
+// southern approach. Other approaches retain the existing fallback.
+static s32 Lalivero_FrameKegare(s32 actor, s32 staged) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  struct Actor *mia = Actor_GetById(ACTOR_MIA);
+  if (!staged || !leader || !mia || leader->z.part.pixel < 320 ||
+      mia->x.part.pixel < 408 ||
+      !Lalivero_KegareMiaLaneClear(actor, 376, 328) ||
+      !Lalivero_KegareMiaLaneClear(actor, 376, 344) ||
+      !Lalivero_KegareMiaLaneClear(actor, 328, 344) ||
+      !Lalivero_KegareMiaLaneClear(actor, 328, 328)) return 0;
+  Actor_SetSpeed(actor, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(actor, 376, 328);
+  Actor_WalkToAndWait(actor, 376, 344);
+  Actor_WalkToAndWait(actor, 328, 344);
+  Actor_WalkToAndWait(actor, 328, 328);
+  Actor_FaceActor(actor, ACTOR_MIA, 0);
+  Actor_FaceActor(ACTOR_MIA, actor, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, actor, 0);
+  FieldCamera_MoveWithinMapBounds(PIXELS(384), -1, PIXELS(304), 0);
+  return 1;
+}
+
+static s32 Lalivero_KegareSpeaker(s32 speaker, s32 framed) {
+  if (!framed) return speaker;
+  return speaker | SPEAKER_WINDOW_ABOVE |
+      (speaker == ACTOR_MIA ? SPEAKER_PORTRAIT_RIGHT : SPEAKER_PORTRAIT_LEFT);
 }
 
 /// Kegare, a demon from another age wearing Mia's face, challenges the party.
@@ -1296,74 +1744,159 @@ static void Lalivero_KegareAftermath(void) {
 /// to Lalivero with FLAG_DARK_KEGARE_FOUGHT set, and she is gone.
 static void Lalivero_TalkToKegare(void) {
   s32 actor = Lalivero_KegareActor();
+  s16 oldSpecial, oldMusic;
+  s32 staged, framed;
   if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
-      GameFlag_Get(FLAG_DARK_KEGARE_BEATEN))
+      GameFlag_Get(FLAG_DARK_KEGARE_BEATEN) ||
+      GameFlag_Get(FLAG_DARK_KEGARE_PENDING) ||
+      !Actor_GetById(actor) || !GameFlag_Get(FLAG_IN_PARTY(MIA)) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE))
     return;
   Event_Start();
-  GameFlag_Set(FLAG_DARK_KEGARE_MET);
   Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
-  if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
-  Event_SetMessageId(MsgWeyardEarlyKegareRecall);
-  Event_ShowMessageThenWait(actor, 0, 20);
-  Event_SetMessageId(MsgWeyardEarlyKegareRecallMia);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-  } else if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
-    Event_SetMessageId(MsgWeyardKegareTrustBattle);
-    Event_ShowMessageThenWait(actor, 0, 20);
+  // Declining the challenge must not consume the optional witness scene,
+  // start a battle, or mark Kegare's first confrontation as witnessed.
+  Event_SetMessageId(MsgWeyardKegareChallengeChoice);
+  FieldMessage_ShowAtActor(actor, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardKegareChallengeDefer);
+    Event_ShowMessageAndWait(actor, 0);
+    // Mia answers for herself without consuming the confrontation or battle.
+    // Use the same safe lanes and portrait framing as the accepted challenge.
+    staged = Lalivero_StageKegareMia(actor);
+    framed = Lalivero_FrameKegare(actor, staged);
+    Event_SetMessageId(MsgWeyardKegareMiaDefer);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+    if (framed) {
+      Actor_WalkToAndWait(actor, 328, 344);
+      Actor_WalkToAndWait(actor, 376, 344);
+      Actor_WalkToAndWait(actor, 376, 328);
+      Actor_WalkToAndWait(actor, KEGARE_X, KEGARE_Z);
+      Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
+      FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+    }
+    Lalivero_UnstageKegareMia(staged);
+    Actor_FaceDirection(actor, FACING_SOUTH, 0);
+    Event_End();
+    return;
+  }
+  staged = Lalivero_StageKegareMia(actor);
+  framed = Lalivero_FrameKegare(actor, staged);
+  // The encounter memory means the first confrontation already happened.
+  // Retrying must not introduce Kegare or recount earlier testimony again.
+  if (GameFlag_Get(FLAG_DARK_KEGARE_MET)) {
+    Event_SetMessageId(MsgWeyardKegareChallengeReturn);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   } else {
-    Event_SetMessageId(MsgDarkKegareRise);
-    Event_ShowMessageThenWait(actor, 0, 20);
-    Event_SetMessageId(MsgDarkKegareIsaac);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
-  }
-  Event_SetMessageId(MsgDarkKegareName);
-  Event_ShowMessageThenWait(actor, 0, 20);
-  if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) {
-    Event_SetMessageId(MsgWeyardKegareLaliveroRecall);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-  }
-  if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)) {
-    Event_SetMessageId(MsgWeyardKegareAltinMia);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-    Event_SetMessageId(MsgWeyardKegareAltinAnswer);
-    Event_ShowMessageThenWait(actor, 0, 20);
-  }
-  // The stolen supplies and the earlier impersonation are distinct witnesses.
-  if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)) {
-    Event_SetMessageId(MsgWeyardKegareMedicineMia);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-    Event_SetMessageId(MsgWeyardKegareMedicineAnswer);
-    Event_ShowMessageThenWait(actor, 0, 20);
-    if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
-      Event_SetMessageId(MsgWeyardKegareMinerMia);
-      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-      Event_SetMessageId(MsgWeyardKegareMinerAnswer);
-      Event_ShowMessageThenWait(actor, 0, 20);
+    GameFlag_Set(FLAG_DARK_KEGARE_MET);
+    if (!staged) Actor_FaceActor(actor, ACTOR_PARTY_LEADER, 0);
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY)) {
+    Event_SetMessageId(MsgWeyardEarlyKegareRecall);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+    Event_SetMessageId(MsgWeyardEarlyKegareRecallMia);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+    } else if (GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST)) {
+      Event_SetMessageId(MsgWeyardKegareTrustBattle);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+    } else {
+      Event_SetMessageId(MsgDarkKegareRise);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+      Event_SetMessageId(MsgDarkKegareIsaac);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
     }
-    // Restitution is optional; Mia cannot claim to have donated if she did not.
-    if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
-      Event_SetMessageId(MsgWeyardKegareRestitutionMia);
-      Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-      Event_SetMessageId(MsgWeyardKegareRestitutionAnswer);
-      Event_ShowMessageThenWait(actor, 0, 20);
+    Event_SetMessageId(MsgDarkKegareName);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+    if (GameFlag_Get(FLAG_WEYARD_MIA_DOUBLE_WITNESSED)) {
+      Event_SetMessageId(MsgWeyardKegareLaliveroRecall);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
     }
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_WARNING_DELIVERED)) {
+      Event_SetMessageId(MsgWeyardKegareRouteMia);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+      Event_SetMessageId(MsgWeyardKegareRouteAnswer);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+    }
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_WITNESSED)) {
+      Event_SetMessageId(MsgWeyardKegareAltinMia);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+      Event_SetMessageId(MsgWeyardKegareAltinAnswer);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+    }
+    // The stolen supplies and the earlier impersonation are distinct witnesses.
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_ALTIN_SUPPLIES)) {
+      Event_SetMessageId(MsgWeyardKegareMedicineMia);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+      Event_SetMessageId(MsgWeyardKegareMedicineAnswer);
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+      if (GameFlag_Get(FLAG_WEYARD_ALTIN_SHOP_CLEARED)) {
+        Event_SetMessageId(MsgWeyardKegareMinerMia);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+        Event_SetMessageId(MsgWeyardKegareMinerAnswer);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+      }
+      // Restitution is optional; Mia cannot claim to have donated if she did not.
+      if (GameFlag_Get(FLAG_WEYARD_ALTIN_MEDICINE_REPLACED)) {
+        Event_SetMessageId(MsgWeyardKegareRestitutionMia);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+        Event_SetMessageId(MsgWeyardKegareRestitutionAnswer);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+      }
+    }
+    if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF)) {
+      if (GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
+        Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
+            MsgWeyardKegareManifestMia : MsgWeyardKegareManifestNamed);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+        Event_SetMessageId(MsgWeyardKegareManifestAnswer);
+      } else {
+        Event_SetMessageId(MsgWeyardKegareManifestUnrecorded);
+        Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+        Event_SetMessageId(MsgWeyardKegareManifestUnrecordedAnswer);
+      }
+      Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
+    }
+    Event_SetMessageId(MsgDarkKegareMiaRefutes);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+    Event_SetMessageId(MsgDarkKegareThreatens);
+    Event_ShowMessageThenWait(Lalivero_KegareSpeaker(actor, framed), 0, 20);
   }
-  if (GameFlag_Get(FLAG_WEYARD_KEGARE_XIAN_RELIEF) &&
-      GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_DECIDED)) {
-    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_XIAN_MANIFEST_ANONYMOUS) ?
-        MsgWeyardKegareManifestMia : MsgWeyardKegareManifestNamed);
-    Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-    Event_SetMessageId(MsgWeyardKegareManifestAnswer);
-    Event_ShowMessageThenWait(actor, 0, 20);
-  }
-  Event_SetMessageId(MsgDarkKegareMiaRefutes);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
-  Event_SetMessageId(MsgDarkKegareThreatens);
-  Event_ShowMessageThenWait(actor, 0, 20);
   Event_SetMessageId(MsgDarkKegareMiaResolves);
-  Event_ShowMessageThenWait(ACTOR_MIA, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_MIA, framed), 0, 20);
+  if (staged) {
+    // Eventforge: Mia looks to Isaac before committing to the fight.
+    Actor_FaceActor(ACTOR_MIA, ACTOR_PARTY_LEADER, 0);
+    Event_WaitFrames(12);
+  }
   Event_SetMessageId(MsgDarkKegareIsaacReady);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_ShowMessageThenWait(Lalivero_KegareSpeaker(ACTOR_PARTY_LEADER, framed), 0, 20);
+  if (framed) {
+    Actor_WalkToAndWait(actor, 328, 344);
+    Actor_WalkToAndWait(actor, 376, 344);
+    Actor_WalkToAndWait(actor, 376, 328);
+    Actor_WalkToAndWait(actor, KEGARE_X, KEGARE_Z);
+    Actor_SetPosition(actor, PIXELS(KEGARE_X), PIXELS(KEGARE_Z));
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  }
+  Lalivero_UnstageKegareMia(staged);
+  // Only a confirmed request for the single-enemy campaign formation may
+  // own the aftermath. Preserve any unrelated battle already queued.
+  if (gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) {
+    Event_End();
+    return;
+  }
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 2);
+  if (gFieldWork->encounter != FORMATION_KEGARE_CAMPAIGN) {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+    Event_End();
+    return;
+  }
+  gSaveBlock.sequenceResult = 0;
   GameFlag_Set(FLAG_DARK_KEGARE_FOUGHT);
   GameFlag_Set(FLAG_DARK_KEGARE_PENDING);
   gFieldWork->transition =
@@ -1373,7 +1906,6 @@ static void Lalivero_TalkToKegare(void) {
   // A defeat goes to the restart point (the last Sanctum).
   Event_SetDefeatDestination(-1, -1);
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
-  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 2);
   Event_End();
 }
 
@@ -1391,7 +1923,8 @@ static void Lalivero_SetupKegare(void) {
       GameFlag_Get(FLAG_DARK_KEGARE_FOUGHT) &&
       GameFlag_Get(FLAG_COLOSSO_OVER) &&
       gSaveBlock.entrance == ENTRANCE_FROM_KEGARE &&
-      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999) {
+      gSaveBlock.sequenceResult == 1 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
     GameFlag_Set(FLAG_DARK_KEGARE_BEATEN);
     GameFlag_Set(FLAG_DARK_KEGARE_WON);
     GameFlag_Clear(FLAG_DARK_KEGARE_PENDING);
@@ -1481,7 +2014,7 @@ s32 Lalivero_Initialize(void) {
     // Back from Sarah's battle: she walks east along the open street by the
     // wharf, off the screen.
     if (SARAH_PENDING_AT(3)) {
-      SARAH_AFTERMATH_BY(ACTOR_LALIVERO_SARAH, 176, 264,
+      SARAH_AFTERMATH_BY(ACTOR_LALIVERO_SARAH, 176, 240,
                          MsgDarkSarahLaliveroBeaten,
                          FLAG_DARK_SARAH_LALIVERO_FOUGHT,
                          SARAH_WALK_EAST(ACTOR_LALIVERO_SARAH, 144));
@@ -1598,6 +2131,8 @@ struct SceneEntrance gLaliveroEntrances[] = {
      0, -1, -1, -1, -1, 0},
     {ENTRANCE_FROM_KEGARE, CONDITION_ALWAYS, KEGARE_X, 0, KEGARE_RETURN_Z,
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {SARAH_RETURN_ENTRANCE, CONDITION_ALWAYS, 172, 0, 149, FACING_SOUTH, 0,
+     -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1674,6 +2209,8 @@ struct ActorTemplate gLaliveroActorTemplates[] = {
         PIXELS(-64), 0, PIXELS(-64), FACING_EAST, TALK_FACING_KEEP, 0 },
     { SPRITE_SOLDIER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(-64), 0, PIXELS(-64), FACING_WEST, TALK_FACING_KEEP, 0 },
+    { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+        PIXELS(376), 0, PIXELS(184), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1721,7 +2258,7 @@ struct ActorTemplate gLaliveroActorTemplatesAfterLighthouse[] = {
         PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     // Sarah, waiting by the wharf until she is beaten.
     { SPRITE_SARAH, FLAG_DARK_SARAH_LALIVERO_FOUGHT, MOVEMENT_TYPE_STAND,
-        PIXELS(176), 0, PIXELS(240), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+        PIXELS(176), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
     { ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
@@ -1730,6 +2267,8 @@ struct ActorTemplate gLaliveroActorTemplatesAfterLighthouse[] = {
         0, 0, 0, FACING_EAST, TALK_FACING_PARTY, 0 },
     { SPRITE_KEGARE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
         PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+        PIXELS(376), 0, PIXELS(184), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1747,6 +2286,8 @@ u16 gLaliveroGateOpenSteps[] = {
 };
 
 struct Trigger gLaliveroTriggers[] = {
+    { TRIGGER_TALK, ACTOR_BURGUNDY_BEFORE_VENUS, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightLaliveroVisitor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BURGUNDY_BEFORE_VENUS, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightLaliveroVisitorMind) },
     { TRIGGER_TALK, ACTOR_WEYARD_AJA, FLAG_WEYARD_AJA_EXECUTION_WITNESSED, EVENT(Lalivero_WitnessAjaExecution) },
     { TRIGGER_TALK, ACTOR_WEYARD_CAPTAIN, FLAG_WEYARD_AJA_EXECUTION_WITNESSED, EVENT(Lalivero_WitnessAjaExecution) },
     { TRIGGER_TALK, ACTOR_WEYARD_AJA, CONDITION_ALWAYS, MSGNO(MsgWeyardExecutionAjaRepeat) },
@@ -1770,13 +2311,17 @@ struct Trigger gLaliveroTriggers[] = {
     { TRIGGER_TALK, ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheyWereTerribleWeWereNo) },
     { TRIGGER_TALK, ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, EVENT(Lalivero_TalkToVillagerTheyTookSheba) },
     { TRIGGER_TALK, ACTOR_WOMAN_OUR_ONLY_HOPE, CONDITION_ALWAYS, MSGNO(MsgLaliveroActorIsOurOnlyHopeIf) },
-    { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, MSGNO(MsgLaliveroThisAllHappenedBecauseTolbiTook) },
+    { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, EVENT(Lalivero_ResidentBeforeVenus) },
     { TRIGGER_TALK, ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, MSGNO(MsgLaliveroFaranFollowedActorImSureHell) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheRumblingAtTheRuinsMust) },
     { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroThereWasAnEarthquakeAtThe) },
     { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfIWereBiggerIWould) },
     { TRIGGER_TALK, ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroIBetActorCanUseHer) },
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    { TRIGGER_TALK, ACTOR_WHARF_GUARD, CONDITION_ALWAYS, EVENT(Lalivero_WharfGuardBeforeVenus) },
+#else
     { TRIGGER_TALK, ACTOR_WHARF_GUARD, CONDITION_ALWAYS, MSGNO(MsgLaliveroBabisMostPreciousBelongingIsKept) },
+#endif
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfOnlyTheyDidntHaveActor) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheyUsedFireOnUsThats) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, MSGNO(MsgLaliveroCursesWeCouldntStopActorAnd) },
@@ -1799,6 +2344,11 @@ struct Trigger gLaliveroTriggers[] = {
 };
 
 struct Trigger gLaliveroTriggersAfterLighthouse[] = {
+    { TRIGGER_TALK, ACTOR_BURGUNDY_AFTER_VENUS, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightLaliveroAfterVisitor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BURGUNDY_AFTER_VENUS, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightLaliveroAfterVisitorMind) },
+#if ASHFALL_NAVAL_CAMPAIGN_DRAFT
+    { TRIGGER_EXIT, 20, IF_FLAG_SET(FLAG_ASHFALL_NAVAL_TRIAL), LALIVERO_TO_WORLD_MAP_EAST },
+#endif
     { TRIGGER_TALK, ACTOR_KEGARE_AFTER_VENUS, FLAG_DARK_KEGARE_BEATEN, EVENT(Lalivero_TalkToKegare) },
     { TRIGGER_STEP, 50, FLAG_IODEM_FAREWELL_SEEN, EVENT(Lalivero_IodemGivesBlackOrb) },
     { TRIGGER_STEP, 51, CONDITION_ALWAYS, EVENT(Lalivero_TurnBackToTheShip) },
@@ -1827,7 +2377,7 @@ struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { TRIGGER_TALK, ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, EVENT(Lalivero_ResidentAfterVenus) },
     { TRIGGER_TALK, ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, EVENT(Lalivero_WomanAfterVenus) },
     { TRIGGER_TALK, ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, EVENT(Lalivero_OldManAfterVenus) },
-    { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroICantBelieveYouEscapedVenus) },
+    { TRIGGER_TALK, ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, EVENT(Lalivero_SarahShoreReward) },
     { TRIGGER_TALK, ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfYouDefeatedThatEvilBunch) },
     { TRIGGER_TALK, ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroActorJumpedIntoTheOceanFrom) },
     { TRIGGER_TALK, ACTOR_NORTH_EXIT_SIGN, CONDITION_ALWAYS, MSGNO(MsgLaliveroNoTrespassingDangerBeyondThisPoint) },
@@ -1837,12 +2387,14 @@ struct Trigger gLaliveroTriggersAfterLighthouse[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_EAST_SOLDIER, CONDITION_ALWAYS, MSGNO(MsgLaliveroIWantedToBeAPart) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_THEY_TOOK_SHEBA, CONDITION_ALWAYS, MSGNO(MsgLaliveroIfActorUsedHerGreatPowers) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_OUR_ONLY_HOPE, CONDITION_ALWAYS, MSGNO(MsgLaliveroAfterEverythingThatsHappenedLaliveroNo) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_BLAMING_TOLBI, IF_FLAG_SET(FLAG_WEYARD_LALIVERO_ORDER_REVOKED), MSGNO(MsgWeyardLaliveroGrainWitnessMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_VILLAGER_BLAMING_TOLBI, CONDITION_ALWAYS, MSGNO(MsgLaliveroVenusLighthouseHasBeenTheSymbol) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_TRUSTING_FARAN, IF_FLAG_SET(FLAG_WEYARD_SARAH_LALIVERO_RELIEF), MSGNO(MsgWeyardSarahLaliveroThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WOMAN_TRUSTING_FARAN, CONDITION_ALWAYS, MSGNO(MsgLaliveroIodemOfTolbiDoesntSeemToo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN_RUMBLING_WARNING, IF_FLAG_SET(FLAG_WEYARD_KEGARE_NAME_SHARED), MSGNO(MsgWeyardKegareNameThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN_RUMBLING_WARNING, IF_FLAG_SET(FLAG_WEYARD_KEGARE_LALIVERO_TRUST), MSGNO(MsgWeyardKegareTrustThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_MAN_RUMBLING_WARNING, CONDITION_ALWAYS, MSGNO(MsgLaliveroTheOceanIsSoRoughSince) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, IF_FLAG_SET(FLAG_WEYARD_SARAH_SHORE_REWARD), MSGNO(MsgSarahShoreRewardThought) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_OLD_WOMAN_EARLIER_EARTHQUAKE, CONDITION_ALWAYS, MSGNO(MsgLaliveroVenusLighthouseIsStillStandingStrong) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BOY_IF_I_WERE_BIGGER, CONDITION_ALWAYS, MSGNO(MsgLaliveroYouMustBeGreatWarriorsTo) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_GIRL_SHEBAS_POWERS, CONDITION_ALWAYS, MSGNO(MsgLaliveroActorWouldBeFineEvenAfter) },

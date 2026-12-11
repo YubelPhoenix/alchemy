@@ -1,0 +1,108 @@
+{
+  "name": "vault-rooftop-crate-approach",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Vault",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "walk_to": [
+        152,
+        312
+      ],
+      "map": "Field_Map017",
+      "tol": 5,
+      "budget": 80,
+      "avoid": [
+        [
+          168,
+          312
+        ]
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 2.8,
+      "wait": 2,
+      "times": 1
+    },
+    {
+      "expect": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x853": 1
+        },
+        "actor_xz": {
+          "26": [
+            692,
+            411
+          ]
+        }
+      }
+    },
+    {
+      "walk_to": [
+        692,
+        434
+      ],
+      "map": "Field_Map018",
+      "tol": 5,
+      "budget": 80,
+      "avoid": [
+        [
+          692,
+          411
+        ]
+      ]
+    },
+    {
+      "shot": "crate-approach"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x853": 1
+        }
+      }
+    }
+  ]
+}

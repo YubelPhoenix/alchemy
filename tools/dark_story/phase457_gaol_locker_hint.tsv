@@ -1,0 +1,5 @@
+# Preserve the passenger account and register evidence-sensitive hints.
+07959	message	The ship nearly sank?\nThose passengers were\nlucky to reach shore.{end_wait}
+12930	MsgWeyardGaolLockerBoth	A locker is listed, but\nwe lack its number and\ncode. Search both wards.{end_wait}
+12931	MsgWeyardGaolLockerNumber	We have the code, but\nneed the locker number.\nSearch the intake room.{end_wait}
+12932	MsgWeyardGaolLockerCode	We have the number, but\nneed the locker code.\nSearch the ward.{end_wait}

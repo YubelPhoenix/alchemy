@@ -1,0 +1,7 @@
+# Causeway circuit and early Vault campaign dialogue.
+04629	MsgWorldMapWeCantStayAnotherMinute	We cannot stay here.\nThe roads may collapse\nbeneath the wagons.{page_break}We return to\nKalay immediately!{end_wait}
+04630	message	Master Hammet! The bridge\nhas fallen into the river.{page_break}There is no way\nsouth from here!{end_wait}
+04722	message	They cannot see it.\nBut that does not make\nit right to pry.{end_wait}
+N9914	MsgRiftCausewayCircuitHint	Two currents flow apart.\nFollow both outer paths\nto unite their light.{end_wait}
+N9915	MsgRiftCausewayCircuitFull	The light has condensed.\nMake room to carry it.{end_wait}
+N9916	MsgRiftCausewayCircuitDone	The currents meet.\nA crystal takes shape\nwhere they converge.{end_wait}

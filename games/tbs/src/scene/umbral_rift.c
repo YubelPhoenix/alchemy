@@ -44,12 +44,15 @@
 #include "item_ids.h"
 #include "common/actor_facing.h"
 #include "editor_exporttrial_tables.h"
+#include "heart_campaign.h"
+#include "sprite_ids.h"
+#include "forbidden_sanctum.inc"
 
 
 enum {
   UMBRAL_THRONE_FROM_RIFT_BATTLE = 1,
-  /// Exit 1: the cells at the hall's south end, back to the Fountain Hall.
-  UMBRAL_THRONE_TO_FOUNTAIN = 1,
+  /// Exit 1: the marked return seal at the hall's south end, back to the Beacon Chamber.
+  UMBRAL_THRONE_TO_BEACON = 1,
 };
 
 /// The Fountain Hall: the first room inside the monolith (map 0xbb), Mercury
@@ -109,10 +112,12 @@ enum { ACTOR_RITUAL_KARIS = ACTOR_FIRST_PLACED };
 /// left comes out at the Fountain Hall's right arch: the shortcut back.
 enum {
   UMBRAL_MEMORY_FROM_STAIR = 1,
+  UMBRAL_MEMORY_FROM_ARCHIVE = 2,
 };
 enum {
   UMBRAL_MEMORY_TO_MAZE = 1,
   UMBRAL_MEMORY_TO_STAIR = 2,
+  UMBRAL_MEMORY_TO_ARCHIVE = 3,
 };
 
 /// The Causeway (map row 0xbe): Mercury Lighthouse's long hall in obsidian, a
@@ -156,14 +161,32 @@ enum {
 /// before the beacon.
 enum { UMBRAL_BEACON_SIGHT_STEP = 0x20, UMBRAL_BEACON_STEP = 0x21 };
 
+// Appended intermediate chamber: old map/scene numbers and doorway positions stay stable.
+enum { UMBRAL_FRACTURED_FROM_MAZE = 1 };
+enum { UMBRAL_FRACTURED_TO_CROSSBONE = 1, UMBRAL_FRACTURED_TO_MAZE = 2,
+       UMBRAL_FRACTURED_VALE_STEP = 38, UMBRAL_FRACTURED_KALAY_STEP = 39,
+       UMBRAL_FRACTURED_GATE_STEP = 40 };
+enum { ACTOR_FRACTURED_VALE = ACTOR_FIRST_PLACED, ACTOR_FRACTURED_KALAY, ACTOR_FRACTURED_WRAITH };
+
+enum { UMBRAL_ARCHIVE_TO_MEMORY = 1 };
+enum { ACTOR_ARCHIVE_WEST = ACTOR_FIRST_PLACED, ACTOR_ARCHIVE_EAST, ACTOR_ARCHIVE_REWARD };
+
+// The Nexus is appended rather than renumbering old scenes and saved positions.
+enum { UMBRAL_NEXUS_FROM_BEACON = 1 };
+enum { UMBRAL_NEXUS_TO_CAUSEWAY = 1, UMBRAL_NEXUS_TO_BEACON = 2,
+       UMBRAL_NEXUS_GATE_STEP = 0x25 };
+enum { ACTOR_NEXUS_WEST = ACTOR_FIRST_PLACED, ACTOR_NEXUS_EAST };
+
 /// The one placed actor in each of the Fountain Hall (the rift light that
 /// opens on the seal), the Memory Room (the dark orb) and the Causeway (the
 /// light that restores the party).
 enum { ACTOR_RIFT_FEATURE = ACTOR_FIRST_PLACED };
+enum { UMBRAL_CAUSEWAY_WEST_STEP = 0x22, UMBRAL_CAUSEWAY_EAST_STEP = 0x23 };
 /// ??? and Heart where they are glimpsed: after the feature in the Fountain
 /// Hall and Memory Room, the only actors in the Twin Maze.
 enum { ACTOR_PAIR_MYSTERY = ACTOR_FIRST_PLACED + 1, ACTOR_PAIR_HEART };
-enum { ACTOR_MAZE_MYSTERY = ACTOR_FIRST_PLACED, ACTOR_MAZE_HEART };
+enum { ACTOR_MAZE_MYSTERY = ACTOR_FIRST_PLACED, ACTOR_MAZE_HEART, ACTOR_MAZE_WRAITH };
+enum { UMBRAL_WRAITH_APPROACH_STEP = 0x24 };
 
 enum {
   ACTOR_RIFT_MYSTERY = ACTOR_FIRST_PLACED,
@@ -177,6 +200,7 @@ static void UmbralRift_PairEcho(s32 mystery, s32 heart, s32 flag, s32 facing);
 static void UmbralRift_PairShow(s32 mystery, s32 heart);
 static void UmbralRift_KarisAftermath(void);
 static void UmbralRift_PairDark(void);
+static void UmbralRift_WraithPrepare(s32 actor);
 
 /// The floor cells before each echo of ??? and Heart.
 enum { UMBRAL_ECHO_STEP = 0x20 };
@@ -188,20 +212,36 @@ enum { UMBRAL_ECHO_STEP = 0x20 };
 /// on screen into the field and the menu), and the next line by the same
 /// speaker opened an empty frame beside it.
 static void UmbralRift_Say(s32 message, s32 actor) {
+  s32 heartSpeaking = UMBRAL_SCENE_IS(UmbralThrone) && actor == ACTOR_RIFT_HEART;
   // Keep the throne pair silhouetted across facing and message transitions.
   if (UMBRAL_SCENE_IS(UmbralThrone) &&
       GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0) {
     Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
     Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
   }
+  // The silhouette uses a generic sprite; select Heart's existing mugshot.
+  if (heartSpeaking)
+    GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_SetMessageId(message);
-  Event_ShowMessageThenWait(actor, 0, 20);
+  if (UMBRAL_SCENE_IS(UmbralThrone) && !GameFlag_Get(FLAG_DARK_RIFT_BEATEN))
+    Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_BOTTOM_BAND |
+        (heartSpeaking ? SPEAKER_PORTRAIT_RIGHT : SPEAKER_PORTRAIT_LEFT), 0, 20);
+  else if (UMBRAL_SCENE_IS(UmbralRitual) &&
+           !GameFlag_Get(FLAG_DARK_RIFT_KARIS_FOUGHT) &&
+           !GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN))
+    Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_BOTTOM_BAND |
+                             SPEAKER_PORTRAIT_LEFT, 0, 20);
+  else
+    Event_ShowMessageThenWait(actor, 0, 20);
   if (UMBRAL_SCENE_IS(UmbralThrone) &&
       GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0) {
     Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
     Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
   }
-  if (GameFlag_Get(FLAG_DARK_WRAITH_SPEAKING) != 0) {
+  if (heartSpeaking) {
+    Portrait_CloseWindow(actor);
+    GameFlag_Clear(FLAG_DARK_HEART_SPEAKING);
+  } else if (GameFlag_Get(FLAG_DARK_WRAITH_SPEAKING) != 0) {
     Portrait_CloseWindow(actor);
   } else {
     Portrait_CloseWindow(ACTOR_PARTY_LEADER);
@@ -310,6 +350,14 @@ static void UmbralRift_ChallengeAtropos(void) {
       gFieldWork->mode != ACTOR_SYSTEM_MAP)
     return;
   Event_Start();
+  // Approaching the altar is optional. Ask before the approved dialogue
+  // begins, so declining neither changes character knowledge nor starts a fight.
+  Event_SetMessageId(MsgRiftAtroposApproachChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_End();
+    return;
+  }
   UmbralRift_AtroposSay(MsgDarkAtroposIntro001, ACTOR_PARTY_LEADER);
   UmbralRift_AtroposSay(MsgDarkAtroposIntro002, ACTOR_HARMEL_ATROPOS);
   UmbralRift_AtroposSay(MsgDarkAtroposIntro003, ACTOR_GARET);
@@ -347,6 +395,9 @@ static void UmbralRift_ChallengeAtropos(void) {
     Event_End();
     return;
   }
+  // The pending stamp belongs only to this confirmed battle request.
+  // Invalidate a previous encounter result before a new duel can award victory.
+  gSaveBlock.sequenceResult = 0;
   GameFlag_Set(FLAG_DARK_ATROPOS_PENDING);
   Event_SetAfterBattleDestination((s32)&SceneId_HarmelChapel, HARMEL_CHAPEL_FROM_ATROPOS);
   Event_SetDefeatDestination(-1, -1);
@@ -389,6 +440,17 @@ static void UmbralRift_AtroposAftermath(void) {
 
 // Only the explicit battle destination with one defeated enemy counts as
 // victory. A flee result (999), stale save stamp or ordinary reentry does not.
+// Formation 389 contains exactly two opponents. A stale save, flee,
+// partial result or ordinary return must not open the anchor.
+static s32 UmbralRift_ThroneVictoryReturn(void) {
+  return UMBRAL_SCENE_IS(UmbralThrone) &&
+      gSaveBlock.entrance == UMBRAL_THRONE_FROM_RIFT_BATTLE &&
+      gSaveBlock.sequenceResult == 2 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
+      GameFlag_Get(FLAG_DARK_RIFT_FOUGHT) &&
+      !GameFlag_Get(FLAG_DARK_RIFT_BEATEN);
+}
+
 static s32 UmbralRift_KarisVictoryReturn(void) {
   return UMBRAL_SCENE_IS(UmbralRitual) &&
       gSaveBlock.entrance == UMBRAL_RITUAL_FROM_KARIS_BATTLE &&
@@ -404,7 +466,28 @@ static s32 UmbralRift_KarisRewardAvailable(void) {
        UmbralRift_KarisVictoryReturn());
 }
 
+// Fractured worlds: independently materialize the bridges from native state strips.
+// The two discovery flags are the sole saved state; no extra save bits needed.
+struct RiftStrip { s32 x, y, width, dx, dy; };
+#include "rift_fractured_strips.inc"
+#include "rift_nexus_strips.inc"
+static void UmbralRift_ApplyFracturedBridge(const struct RiftStrip *s) {
+  for (; s->x >= 0; ++s)
+    MapGrid_CopyMetatileCellsRect(s->x, s->y, s->width, 1, s->dx, s->dy);
+}
+
+// The Venus reliquary is physically separated from the Mercury ritual hall.
+// Open the two-tile passage only after the actual Wraith victory, including
+// Continue from older cartridges. The three raw layer strips share the same
+// flag; no separate gate or migration bit can disagree with the reward.
+static void UmbralRift_OpenRitualAnnex(void) {
+  MapGrid_CopyMetatileCellsRect(96, 100, 1, 2, 15, 8);
+  MapGrid_CopyMetatileCellsRect(97, 100, 1, 2, 49, 8);
+  MapGrid_CopyMetatileCellsRect(98, 100, 1, 2, 15, 24);
+}
+
 s32 UmbralRift_Initialize(void) {
+  if (UMBRAL_SCENE_IS(ForbiddenSanctum)) { ForbiddenSanctum_Initialize(); return 0; }
   if (UMBRAL_SCENE_IS(EditorExportTrial) || UMBRAL_SCENE_IS(HarmelChapel)) {
     GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
     GameFlag_Set(FLAG_RETREAT_BLOCKED);
@@ -424,6 +507,38 @@ s32 UmbralRift_Initialize(void) {
       }
     } else Sound_PlaySong(MUS_UMBRAL_RIFT);
     return 0;
+  }
+  // Continue restores placed-actor snapshots after the templates are loaded.
+  // The Archive east record moved in Round 116; only migrate its old anchor.
+  // Keep the leader position, the other records and all quest flags intact.
+  if (UMBRAL_SCENE_IS(UmbralArchive)) {
+    struct Actor *east = Actor_Get(ACTOR_ARCHIVE_EAST);
+    struct Actor *west = Actor_Get(ACTOR_ARCHIVE_WEST);
+    if (east && east->x.fixed == PIXELS(440) && east->z.fixed == PIXELS(216))
+      Actor_SetPosition(ACTOR_ARCHIVE_EAST, PIXELS(680), PIXELS(216));
+    // The west record needs a clear reading space away from the shelf.
+    if (west && west->x.fixed == PIXELS(136) && west->z.fixed == PIXELS(280))
+      Actor_SetPosition(ACTOR_ARCHIVE_WEST, PIXELS(152), PIXELS(280));
+  }
+  // The two Wraith glimpses are independent of the throne pair. A cleared
+  // Ritual duel suppresses both even on legacy saves with no sighting flags.
+  if (UMBRAL_SCENE_IS(UmbralFractured))
+    UmbralRift_WraithPrepare(ACTOR_FRACTURED_WRAITH);
+  if (UMBRAL_SCENE_IS(UmbralMaze))
+    UmbralRift_WraithPrepare(ACTOR_MAZE_WRAITH);
+  // Reconstruct earned bridges on every entry, including native Continue.
+  if (UMBRAL_SCENE_IS(UmbralFractured)) {
+    if (GameFlag_Get(FLAG_RIFT_FRACTURED_VALE))
+      UmbralRift_ApplyFracturedBridge(sFracturedWestBridge);
+    if (GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY))
+      UmbralRift_ApplyFracturedBridge(sFracturedEastBridge);
+  }
+  // The anchors and gate sockets remember each independently charged light.
+  if (UMBRAL_SCENE_IS(UmbralNexus)) {
+    if (GameFlag_Get(FLAG_RIFT_NEXUS_WEST))
+      UmbralRift_ApplyFracturedBridge(sNexusWestSignal);
+    if (GameFlag_Get(FLAG_RIFT_NEXUS_EAST))
+      UmbralRift_ApplyFracturedBridge(sNexusEastSignal);
   }
   // Reaching the Memory Room by its front door (from the maze) opens the
   // Fountain Hall's right arch as the way back to it.
@@ -456,9 +571,10 @@ s32 UmbralRift_Initialize(void) {
     Actor_ConfigureSpriteColor(ACTOR_RIFT_FEATURE, SPRITE_COLOR_BLACK);
   // On the dais they are black too, until the fight.
   if (UMBRAL_SCENE_IS(UmbralThrone) && GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0 &&
-      !(gSaveBlock.entrance == UMBRAL_THRONE_FROM_RIFT_BATTLE &&
-        GameFlag_Get(FLAG_DARK_RIFT_FOUGHT) != 0))
+      !UmbralRift_ThroneVictoryReturn()) {
+    GameFlag_Clear(FLAG_DARK_RIFT_FOUGHT);
     UmbralRift_PairDark();
+  }
   // Karis stands black in the Ritual Room's pentagram until beaten; back from
   // her fight (a win: a loss goes to the restart point), she fades.
   if (UMBRAL_SCENE_IS(UmbralRitual) &&
@@ -474,13 +590,12 @@ s32 UmbralRift_Initialize(void) {
       Actor_SetSpritePriority(ACTOR_RITUAL_KARIS, 1);
     }
   }
+  if (UMBRAL_SCENE_IS(UmbralRitual) &&
+      GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN))
+    UmbralRift_OpenRitualAnnex();
   // Back from the fight on the dais. A loss is handled by the restart point
   // (the fight flag is cleared there), so only a win returns here.
-  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralThrone &&
-      gSaveBlock.entrance == UMBRAL_THRONE_FROM_RIFT_BATTLE &&
-      GameFlag_Get(FLAG_DARK_RIFT_FOUGHT) != 0 &&
-      GameFlag_Get(FLAG_DARK_RIFT_BEATEN) == 0 &&
-      gSaveBlock.sequenceResult != -1)
+  if (UmbralRift_ThroneVictoryReturn())
     UmbralRift_Aftermath();
   return 0;
 }
@@ -497,6 +612,62 @@ static void UmbralRift_FlickerOut(s32 a, s32 b) {
     Actor_ConfigureSpriteColor(b, SPRITE_COLOR_BLACK);
     Event_WaitFrames(6 - i);
   }
+}
+
+// Keep the same silhouette as the Ritual Room. Missing actors are normal
+// once a sighting flag is set; never spawn a second Wraith after victory.
+static void UmbralRift_WraithPrepare(s32 actor) {
+  if (!Actor_GetById(actor)) return;
+  if (GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN)) {
+    Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_HIDDEN);
+    Actor_SetPosition(actor, PIXELS(-9), PIXELS(488));
+  } else {
+    Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_BLACK);
+    Actor_SetSpritePriority(actor, 1);
+  }
+}
+
+static void UmbralRift_WraithVanish(s32 actor, s32 seen) {
+  UmbralRift_FlickerOut(actor, actor);
+  Actor_ConfigureSpriteColor(actor, SPRITE_COLOR_HIDDEN);
+  Actor_SetPosition(actor, PIXELS(-9), PIXELS(488));
+  GameFlag_Set(seen);
+}
+
+// A silent first glimpse, distinct from the two historical echoes. The
+// gate still opens normally; the apparition never controls access.
+static void UmbralRift_WraithGlimpse(void) {
+  if (GameFlag_Get(FLAG_RIFT_WRAITH_GLIMPSED) ||
+      GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) ||
+      !Actor_GetById(ACTOR_FRACTURED_WRAITH)) return;
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 0);
+  Event_WaitFrames(45);
+  Actor_FaceDirection(ACTOR_FRACTURED_WRAITH, FACING_EAST, 0);
+  Event_WaitFrames(20);
+  UmbralRift_WraithVanish(ACTOR_FRACTURED_WRAITH, FLAG_RIFT_WRAITH_GLIMPSED);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
+}
+
+// Near the Ritual arch she addresses Ivan, not Isaac. No name or family
+// relationship is disclosed. The player can enter the duel regardless.
+static void UmbralRift_WraithApproach(void) {
+  if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED) ||
+      GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) ||
+      !Actor_GetById(ACTOR_MAZE_WRAITH)) return;
+  Event_Start();
+  // The door's overhang clips Isaac at the trigger cells. Step back onto
+  // the clear corridor before framing the apparition and Ivan's reply.
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 392, 280);
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 0);
+  Actor_FaceDirection(ACTOR_MAZE_WRAITH, FACING_WEST, 0);
+  Event_WaitFrames(20);
+  FieldMessage_Show(MsgRiftWraithApproach, 1);
+  UmbralRift_Say(MsgRiftWraithIvanQuestion, ACTOR_IVAN);
+  Actor_FaceDirection(ACTOR_MAZE_WRAITH, FACING_NORTH, 0);
+  Event_WaitFrames(36);
+  UmbralRift_WraithVanish(ACTOR_MAZE_WRAITH, FLAG_RIFT_WRAITH_APPROACHED);
+  Event_End();
 }
 
 /// ??? and Heart stand in black as the room fades in, a moment, then flicker
@@ -569,6 +740,7 @@ static void UmbralRift_PairDark(void) {
 /// Post-battle dialogue comes before ??? and Heart leave. Isaac speaks first.
 static void UmbralRift_Aftermath(void) {
   Event_Start();
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 0);
   MapGrid_CenterOnFollowedPoint();
   WaitFrames(1);
   Event_StartScreenTransition();
@@ -594,6 +766,10 @@ static void UmbralRift_Aftermath(void) {
   UmbralRift_Say(MsgDarkRiftPost016, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftPost017, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPost020, ACTOR_RIFT_HEART);
+  // Heart can invoke Suhalla only after the actual duel was won.
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+    UmbralRift_Say(MsgWeyardRiftHeartDebt, ACTOR_RIFT_HEART);
+  UmbralRift_Say(MsgWeyardRiftHeartOrder, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPost021, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPost022, ACTOR_RIFT_HEART);
   Event_WaitFrames(20);
@@ -608,6 +784,7 @@ static void UmbralRift_Aftermath(void) {
   GameFlag_Set(FLAG_DARK_RIFT_PAIR_FOUNTAIN);
   GameFlag_Set(FLAG_DARK_RIFT_PAIR_MAZE);
   GameFlag_Set(FLAG_DARK_RIFT_PAIR_MEMORY);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   UmbralRift_Say(MsgDarkRiftPost025, ACTOR_GARET);
   UmbralRift_Say(MsgDarkRiftPost026, ACTOR_PARTY_LEADER);
   Event_End();
@@ -615,9 +792,34 @@ static void UmbralRift_Aftermath(void) {
 
 /// ??? remains a silhouette, and Heart never reveals her scarred face.
 static void UmbralRift_TalkToMystery(void) {
+  s16 oldSpecial, oldMusic;
+  if (GameFlag_Get(FLAG_DARK_RIFT_BEATEN) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_RIFT_MYSTERY, SPRITE_COLOR_BLACK);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
+  // The southern Heart approach leaves Isaac directly in front of her.
+  // The floor strip below her is unobstructed; move him onto the center
+  // aisle before the dialogue, without crossing Heart or the dais stairs.
+  if (Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel >= 352 &&
+      Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel < 400 &&
+      Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel >= 160 &&
+      Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel < 192) {
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 344,
+                        Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 344, 144);
+  }
+  // Either actor can initiate the audience. Address the actual party position.
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 0);
+  // Eventforge: establishing shot; inline because this audience owns the event.
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(128), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(24);
+  FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 1);
+  FieldCamera_WaitForArrival();
+  Event_WaitFrames(8);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_DONE) || GameFlag_Get(FLAG_WEYARD_PAIR_EARLY))
     UmbralRift_Say(MsgDarkRiftValeKnown, ACTOR_PARTY_LEADER);
   else
@@ -652,6 +854,10 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgWeyardRiftHeartEarly, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre019, ACTOR_PARTY_LEADER);
+  if (GameFlag_Get(FLAG_WEYARD_SURVEY_EVIDENCE_SHARED)) {
+    UmbralRift_Say(MsgWeyardSurveyRiftIsaac, ACTOR_PARTY_LEADER);
+    UmbralRift_Say(MsgWeyardSurveyRiftReply, ACTOR_RIFT_MYSTERY);
+  }
   UmbralRift_Say(MsgDarkRiftPre020, ACTOR_RIFT_MYSTERY);
   if (GameFlag_Get(FLAG_DARK_RIFT_PAIR_FOUNTAIN) != 0 ||
       GameFlag_Get(FLAG_DARK_RIFT_PAIR_MAZE) != 0 ||
@@ -659,6 +865,14 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgDarkRiftPre021, ACTOR_IVAN);
     UmbralRift_Say(MsgDarkRiftPre022, ACTOR_RIFT_MYSTERY);
   }
+  if (GameFlag_Get(FLAG_RIFT_WEST_TRACE_READ) &&
+      GameFlag_Get(FLAG_RIFT_EAST_TRACE_READ)) {
+    UmbralRift_Say(MsgRiftTraceIsaac, ACTOR_PARTY_LEADER);
+    UmbralRift_Say(MsgRiftTraceMystery, ACTOR_RIFT_MYSTERY);
+    UmbralRift_Say(MsgRiftTraceHeart, ACTOR_RIFT_HEART);
+  }
+  // Heart confronts the face she recognizes, not the woman commanding her.
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 12);
   UmbralRift_Say(MsgDarkRiftPre023, ACTOR_RIFT_HEART);
   if (GameFlag_Get(FLAG_DARK_HEART_MET) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
     UmbralRift_Say(MsgDarkRiftHeartKnown, ACTOR_PARTY_LEADER);
@@ -666,8 +880,18 @@ static void UmbralRift_TalkToMystery(void) {
     UmbralRift_Say(MsgWeyardRiftHeartEarlyIsaac, ACTOR_PARTY_LEADER);
   else
     UmbralRift_Say(MsgDarkRiftPre024, ACTOR_PARTY_LEADER);
-  UmbralRift_Say(MsgDarkRiftPre025, ACTOR_RIFT_HEART);
+  // A defeated Heart already knows Isaac is not Matthew; the resemblance
+  // still provokes her. Preserve the original exchange on every other route.
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+    UmbralRift_Say(MsgRiftHeartSuhallaRecognition, ACTOR_RIFT_HEART);
+  else
+    UmbralRift_Say(MsgDarkRiftPre025, ACTOR_RIFT_HEART);
+  // The rebuke interrupts Heart and redirects their attention to one another.
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_RIFT_HEART, 8);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre028, ACTOR_RIFT_MYSTERY);
+  if (GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+    UmbralRift_Say(MsgRiftMysterySuhallaRebuke, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre029, ACTOR_RIFT_HEART);
   UmbralRift_Say(MsgDarkRiftPre030, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre038, ACTOR_RIFT_MYSTERY);
@@ -681,8 +905,24 @@ static void UmbralRift_TalkToMystery(void) {
   PaletteFade_StartInterpolation(16);
   MapGrid_SetShake(-1, -1, 9 * Q16_ONE / 10);
   MapGrid_WaitForShakeToSettle();
+  // Eventforge: the recoil stays on the lower floor. Skip the walk if Isaac
+  // approached from Heart's side, so the script never pushes through him.
+  if (Actor_Get(ACTOR_PARTY_LEADER)->x.part.pixel < 352 ||
+      Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel < 112 ||
+      Actor_Get(ACTOR_PARTY_LEADER)->z.part.pixel > 192) {
+    FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 1);
+    FieldCamera_WaitForArrival();
+    Actor_SetSpeed(ACTOR_RIFT_HEART, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_RIFT_HEART, 392, 152);
+    Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 0);
+    Event_WaitFrames(12);
+    Actor_SetSpeed(ACTOR_RIFT_HEART, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_RIFT_HEART, 376, 152);
+    FieldCamera_MoveWithinMapBounds(PIXELS(352), PIXELS(12), PIXELS(160), 1);
+    FieldCamera_WaitForArrival();
+  }
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
-  Actor_FaceDirection(ACTOR_RIFT_HEART, FACING_NORTH, 12);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre039, ACTOR_RIFT_HEART);
   UmbralRift_Say(MsgDarkRiftPre040, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre041, ACTOR_RIFT_HEART);
@@ -706,8 +946,9 @@ static void UmbralRift_TalkToMystery(void) {
   UmbralRift_Say(MsgDarkRiftPre065, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre067, ACTOR_RIFT_MYSTERY);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_HEART, SPRITE_COLOR_BLACK);
-  Actor_FaceDirection(ACTOR_RIFT_HEART, FACING_NORTH, 12);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 12);
   UmbralRift_Say(MsgDarkRiftPre070, ACTOR_RIFT_HEART);
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 12);
   UmbralRift_Say(MsgDarkRiftPre080, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftPre081, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre011, ACTOR_IVAN);
@@ -720,35 +961,50 @@ static void UmbralRift_TalkToMystery(void) {
   UmbralRift_Say(MsgDarkRiftPre016, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre089, ACTOR_RIFT_MYSTERY);
   UmbralRift_Say(MsgDarkRiftPre090, ACTOR_PARTY_LEADER);
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_RIFT_HEART, 8);
   UmbralRift_Say(MsgDarkRiftPre093, ACTOR_RIFT_MYSTERY);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_RIFT_MYSTERY, 8);
   UmbralRift_Say(MsgDarkRiftPre094, ACTOR_RIFT_HEART);
-  GameFlag_Set(FLAG_DARK_RIFT_FOUGHT);
-  Event_SetAfterBattleDestination((s32)&SceneId_UmbralThrone,
-                                  UMBRAL_THRONE_FROM_RIFT_BATTLE);
-  Event_SetDefeatDestination(-1, -1);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  // They face Isaac together only once the order has been accepted.
+  Actor_FaceActor(ACTOR_RIFT_MYSTERY, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_RIFT_HEART, ACTOR_PARTY_LEADER, 12);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI, 7);
+  // Only a confirmed request may set the pending fight and reset its result.
+  if (gFieldWork->encounter == 389) {
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_DARK_RIFT_FOUGHT);
+    Event_SetAfterBattleDestination((s32)&SceneId_UmbralThrone,
+                                    UMBRAL_THRONE_FROM_RIFT_BATTLE);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
   Event_End();
 }
 
 static struct SceneEntrance sUmbralThroneEntrances[] = {
     {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 328, 0, 616, FACING_NORTH, 0, -1, -1,
      -1, -1, 0},
-    {UMBRAL_THRONE_FROM_RIFT_BATTLE, CONDITION_ALWAYS, 328, 0, 200,
+    {UMBRAL_THRONE_FROM_RIFT_BATTLE, CONDITION_ALWAYS, 328, 0, 144,
      FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
 static u32 sUmbralThroneExits[] = {
     SCENE_EXITS(UmbralThrone),
-    SCENE_EXIT(UMBRAL_THRONE_TO_FOUNTAIN, UmbralBeacon, UMBRAL_BEACON_FROM_THRONE),
+    SCENE_EXIT(UMBRAL_THRONE_TO_BEACON, UmbralBeacon, UMBRAL_BEACON_FROM_THRONE),
     SCENE_EXITS(UmbralFountain),
     SCENE_EXIT(UMBRAL_FOUNTAIN_TO_WORLD_MAP, WorldMap, WORLD_MAP_FROM_UMBRAL_RIFT),
     SCENE_EXIT(UMBRAL_FOUNTAIN_TO_LEFT_ARCH, UmbralCrossbone, ENTRANCE_DEFAULT),
     SCENE_EXIT(UMBRAL_FOUNTAIN_TO_RIGHT_ARCH, UmbralMemory, UMBRAL_MEMORY_FROM_STAIR),
     SCENE_EXIT(UMBRAL_FOUNTAIN_TO_CAUSEWAY, UmbralCauseway, ENTRANCE_DEFAULT),
     SCENE_EXITS(UmbralMaze),
-    SCENE_EXIT(UMBRAL_MAZE_TO_FOUNTAIN, UmbralCrossbone, UMBRAL_CROSSBONE_FROM_MAZE),
+    SCENE_EXIT(UMBRAL_MAZE_TO_FOUNTAIN, UmbralFractured, UMBRAL_FRACTURED_FROM_MAZE),
     SCENE_EXIT(UMBRAL_MAZE_TO_TOP_DOOR, UmbralMemory, ENTRANCE_DEFAULT),
     SCENE_EXIT(UMBRAL_MAZE_TO_RITUAL, UmbralRitual, ENTRANCE_DEFAULT),
     SCENE_EXIT(EDITOR_MAZE_TO_HARMEL_WEST, EditorExportTrial, ENTRANCE_DEFAULT),
@@ -756,16 +1012,28 @@ static u32 sUmbralThroneExits[] = {
     SCENE_EXITS(UmbralMemory),
     SCENE_EXIT(UMBRAL_MEMORY_TO_MAZE, UmbralMaze, UMBRAL_MAZE_FROM_TOP_DOOR),
     SCENE_EXIT(UMBRAL_MEMORY_TO_STAIR, UmbralFountain, UMBRAL_FOUNTAIN_FROM_RIGHT_ARCH),
+    SCENE_EXIT(UMBRAL_MEMORY_TO_ARCHIVE, UmbralArchive, ENTRANCE_DEFAULT),
+    SCENE_EXITS(UmbralArchive),
+    SCENE_EXIT(UMBRAL_ARCHIVE_TO_MEMORY, UmbralMemory, UMBRAL_MEMORY_FROM_ARCHIVE),
     SCENE_EXITS(UmbralCauseway),
     SCENE_EXIT(UMBRAL_CAUSEWAY_TO_FOUNTAIN, UmbralFountain, UMBRAL_FOUNTAIN_FROM_CAUSEWAY),
-    SCENE_EXIT(UMBRAL_CAUSEWAY_TO_THRONE, UmbralBeacon, ENTRANCE_DEFAULT),
+    SCENE_EXIT(UMBRAL_CAUSEWAY_TO_THRONE, UmbralNexus, ENTRANCE_DEFAULT),
+    SCENE_EXITS(UmbralNexus),
+    SCENE_EXIT(UMBRAL_NEXUS_TO_CAUSEWAY, UmbralCauseway, UMBRAL_CAUSEWAY_FROM_THRONE),
+    SCENE_EXIT(UMBRAL_NEXUS_TO_BEACON, UmbralBeacon, ENTRANCE_DEFAULT),
     SCENE_EXITS(UmbralRitual),
     SCENE_EXIT(UMBRAL_RITUAL_TO_MAZE, UmbralMaze, UMBRAL_MAZE_FROM_RITUAL),
+    SCENE_EXIT(2, ForbiddenSanctum, ENTRANCE_DEFAULT),
+    SCENE_EXITS(ForbiddenSanctum),
+    SCENE_EXIT(1, UmbralRitual, 2),
     SCENE_EXITS(UmbralCrossbone),
     SCENE_EXIT(UMBRAL_CROSSBONE_TO_FOUNTAIN, UmbralFountain, UMBRAL_FOUNTAIN_FROM_LEFT_ARCH),
-    SCENE_EXIT(UMBRAL_CROSSBONE_TO_MAZE, UmbralMaze, ENTRANCE_DEFAULT),
+    SCENE_EXIT(UMBRAL_CROSSBONE_TO_MAZE, UmbralFractured, ENTRANCE_DEFAULT),
+    SCENE_EXITS(UmbralFractured),
+    SCENE_EXIT(UMBRAL_FRACTURED_TO_CROSSBONE, UmbralCrossbone, UMBRAL_CROSSBONE_FROM_MAZE),
+    SCENE_EXIT(UMBRAL_FRACTURED_TO_MAZE, UmbralMaze, ENTRANCE_DEFAULT),
     SCENE_EXITS(UmbralBeacon),
-    SCENE_EXIT(UMBRAL_BEACON_TO_CAUSEWAY, UmbralCauseway, UMBRAL_CAUSEWAY_FROM_THRONE),
+    SCENE_EXIT(UMBRAL_BEACON_TO_CAUSEWAY, UmbralNexus, UMBRAL_NEXUS_FROM_BEACON),
     SCENE_EXIT(UMBRAL_BEACON_TO_THRONE, UmbralThrone, ENTRANCE_DEFAULT),
     SCENE_EXITS(EditorExportTrial),
     SCENE_EXIT(EDITOR_HARMEL_TO_MAZE_WEST, UmbralMaze, EDITOR_MAZE_FROM_HARMEL_WEST),
@@ -777,11 +1045,12 @@ static u32 sUmbralThroneExits[] = {
 };
 
 static struct ActorTemplate sUmbralThroneActorTemplates[] = {
-    // "???" and Heart side by side on the dais, until they are beaten.
+    // ??? commands the centered dais; Heart stands below, east of its stairs.
+    // Both remain accessible from the original approach, and neither blocks the return seal.
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
-     PIXELS(320), 0, PIXELS(104), FACING_SOUTH, TALK_FACING_KEEP, 0},
+     PIXELS(328), 0, PIXELS(104), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_BEATEN, MOVEMENT_TYPE_STAND,
-     PIXELS(336), 0, PIXELS(104), FACING_SOUTH, TALK_FACING_KEEP, 0},
+     PIXELS(376), 0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -790,8 +1059,8 @@ static struct Trigger sUmbralThroneTriggers[] = {
      EVENT(UmbralRift_TalkToMystery)},
     {TRIGGER_TALK, ACTOR_RIFT_HEART, FLAG_DARK_RIFT_BEATEN,
      EVENT(UmbralRift_TalkToMystery)},
-    {TRIGGER_EXIT, UMBRAL_THRONE_TO_FOUNTAIN, CONDITION_ALWAYS,
-     UMBRAL_THRONE_TO_FOUNTAIN},
+    {TRIGGER_EXIT, UMBRAL_THRONE_TO_BEACON, CONDITION_ALWAYS,
+     UMBRAL_THRONE_TO_BEACON},
     {TRIGGERS_END},
 };
 
@@ -823,11 +1092,14 @@ static struct ActorTemplate sUmbralFountainActorTemplates[] = {
 };
 
 static struct ActorTemplate sUmbralMazeActorTemplates[] = {
-    // ??? and Heart down the first corridor, watching, the first time.
+    // Stage the echoes on the west floor, away from the Crossbone arrival.
     {SPRITE_MYSTERY_LEADER, FLAG_DARK_RIFT_PAIR_MAZE, MOVEMENT_TYPE_STAND,
-     PIXELS(360), 0, PIXELS(500), FACING_EAST, TALK_FACING_KEEP, 0},
+     PIXELS(296), 0, PIXELS(520), FACING_EAST, TALK_FACING_KEEP, 0},
     {SPRITE_WOMAN_WITH_PURPLE_HAIR, FLAG_DARK_RIFT_PAIR_MAZE,
-     MOVEMENT_TYPE_STAND, PIXELS(340), 0, PIXELS(512), FACING_EAST,
+     MOVEMENT_TYPE_STAND, PIXELS(272), 0, PIXELS(520), FACING_EAST,
+     TALK_FACING_KEEP, 0},
+    {SPRITE_YOUNG_WOMAN_IN_GREEN, FLAG_RIFT_WRAITH_APPROACHED,
+     MOVEMENT_TYPE_STAND, PIXELS(440), 0, PIXELS(280), FACING_WEST,
      TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
@@ -851,6 +1123,16 @@ static struct ActorTemplate sUmbralCausewayActorTemplates[] = {
     // The rift light at the foot of the causeway, beside the walk.
     {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(104),
      0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    // Each pool shows a dormant Sol seal or a floating Mercury light.
+    // The positions are off the walking loops; flags choose one actor per pool.
+    {SPRITE_SUN_DISC, FLAG_RIFT_CAUSEWAY_WEST, MOVEMENT_TYPE_STAND, PIXELS(72),
+     0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, IF_FLAG_SET(FLAG_RIFT_CAUSEWAY_WEST), MOVEMENT_TYPE_STAND, PIXELS(72),
+     0, PIXELS(200), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_SUN_DISC, FLAG_RIFT_CAUSEWAY_EAST, MOVEMENT_TYPE_STAND, PIXELS(168),
+     0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, IF_FLAG_SET(FLAG_RIFT_CAUSEWAY_EAST), MOVEMENT_TYPE_STAND, PIXELS(168),
+     0, PIXELS(152), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -881,13 +1163,42 @@ static void UmbralRift_LightOrb(void) {
   Event_End();
 }
 
-/// The rest point: the party is restored.
+/// Crossing the narrow outer ledges closes two independent resonance paths.
+/// No changes to the anchor, Wraith or story progression. Either order works.
+static void UmbralRift_ChargeCauseway(s32 step) {
+  s32 flag;
+  if (step == UMBRAL_CAUSEWAY_WEST_STEP) {
+    flag = FLAG_RIFT_CAUSEWAY_WEST;
+  } else if (step == UMBRAL_CAUSEWAY_EAST_STEP) {
+    flag = FLAG_RIFT_CAUSEWAY_EAST;
+  } else return;
+  if (GameFlag_Get(flag)) return;
+  GameFlag_Set(flag);
+  // Re-evaluate the three placed decorations only; the party is not respawned.
+  Actor_Respawn();
+  Sound_PlaySong(SE_WARP);
+}
+
+/// The rest point remains freely available. Both charged ledges condense
+/// one portable crystal; a full bag leaves the claim available for retry.
 static void UmbralRift_Rest(void) {
   Event_Start();
   Actor_ConfigureSpriteColor(ACTOR_RIFT_FEATURE, SPRITE_COLOR_WHITE);
   Party_RestoreHpPp(1);
   Event_WaitFrames(20);
   Actor_ConfigureSpriteColor(ACTOR_RIFT_FEATURE, SPRITE_COLOR_NORMAL);
+  if (!GameFlag_Get(FLAG_RIFT_CAUSEWAY_CLAIMED)) {
+    if (!GameFlag_Get(FLAG_RIFT_CAUSEWAY_WEST) ||
+        !GameFlag_Get(FLAG_RIFT_CAUSEWAY_EAST)) {
+      FieldMessage_Show(MsgRiftCausewayCircuitHint, 1);
+    } else if (PartyInventory_Add(ITEM_PSY_CRYSTAL) == -1) {
+      FieldMessage_Show(MsgRiftCausewayCircuitFull, 1);
+    } else {
+      GameFlag_Set(FLAG_RIFT_CAUSEWAY_CLAIMED);
+      FieldMessage_Show(MsgRiftCausewayCircuitDone, 1);
+      ItemDisplay_ShowItem(ITEM_PSY_CRYSTAL, 3);
+    }
+  }
   Event_End();
 }
 
@@ -931,10 +1242,27 @@ static struct Trigger sUmbralMazeTriggers[] = {
     {TRIGGER_EXIT, EDITOR_MAZE_TO_HARMEL_EAST, CONDITION_ALWAYS, EDITOR_MAZE_TO_HARMEL_EAST},
     {TRIGGER_STEP, UMBRAL_ECHO_STEP, FLAG_DARK_RIFT_PAIR_MAZE,
      EVENT(UmbralRift_ApproachMazeEcho)},
+    {TRIGGER_STEP, UMBRAL_WRAITH_APPROACH_STEP, FLAG_RIFT_WRAITH_APPROACHED,
+     EVENT(UmbralRift_WraithApproach)},
+    {TRIGGER_TALK, ACTOR_MAZE_WRAITH, FLAG_RIFT_WRAITH_APPROACHED,
+     EVENT(UmbralRift_WraithApproach)},
     {TRIGGERS_END},
 };
 
+static void UmbralRift_EnterArchive(void) {
+  Event_Start();
+  Event_SetMessageId(MsgRiftArchiveOffer);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Sound_PlaySong(SE_WARP);
+    Import_EventSetExitRequest(UMBRAL_MEMORY_TO_ARCHIVE);
+  }
+  Event_End();
+}
+
 static struct SceneEntrance sUmbralMemoryEntrances[] = {
+    // Distinct entrance: does not grant the Maze shortcut on return.
+    {UMBRAL_MEMORY_FROM_ARCHIVE, CONDITION_ALWAYS, 80, 0, 256, FACING_NORTH, 0, -1, -1, -1, -1, 0},
     {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 80, 0, 256, FACING_NORTH, 0, -1, -1,
      -1, -1, 0},
     {UMBRAL_MEMORY_FROM_STAIR, CONDITION_ALWAYS, 72, 0, 104, FACING_SOUTH, 0,
@@ -949,6 +1277,8 @@ static struct Trigger sUmbralMemoryTriggers[] = {
      UMBRAL_MEMORY_TO_STAIR},
     {TRIGGER_TALK, ACTOR_RIFT_FEATURE, FLAG_DARK_RIFT_SEAL_LIT,
      EVENT(UmbralRift_LightOrb)},
+    {TRIGGER_TALK, ACTOR_RIFT_FEATURE, IF_FLAG_SET(FLAG_DARK_RIFT_SEAL_LIT),
+     EVENT(UmbralRift_EnterArchive)},
     {TRIGGER_STEP, UMBRAL_ECHO_STEP, FLAG_DARK_RIFT_PAIR_MEMORY,
      EVENT(UmbralRift_ApproachMemoryEcho)},
     {TRIGGERS_END},
@@ -967,6 +1297,8 @@ static struct Trigger sUmbralCausewayTriggers[] = {
      UMBRAL_CAUSEWAY_TO_FOUNTAIN},
     {TRIGGER_EXIT, UMBRAL_CAUSEWAY_TO_THRONE, CONDITION_ALWAYS,
      UMBRAL_CAUSEWAY_TO_THRONE},
+    {TRIGGER_STEP, UMBRAL_CAUSEWAY_WEST_STEP, FLAG_RIFT_CAUSEWAY_WEST, EVENT(UmbralRift_ChargeCauseway)},
+    {TRIGGER_STEP, UMBRAL_CAUSEWAY_EAST_STEP, FLAG_RIFT_CAUSEWAY_EAST, EVENT(UmbralRift_ChargeCauseway)},
     {TRIGGER_TALK, ACTOR_RIFT_FEATURE, CONDITION_ALWAYS, EVENT(UmbralRift_Rest)},
     {TRIGGERS_END},
 };
@@ -982,6 +1314,20 @@ static void UmbralRift_KarisSay(s32 message, s32 actor) {
   Actor_ConfigureSpriteColor(ACTOR_RITUAL_KARIS, SPRITE_COLOR_BLACK);
 }
 
+// Only an actual spoken encounter changes this greeting. The silent
+// Fractured Hall glimpse cannot establish that she knows Ivan's name.
+static void UmbralRift_RitualGreeting(void) {
+  if (GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED)) {
+    UmbralRift_KarisSay(MsgRiftWraithRitualRecognizes, ACTOR_RITUAL_KARIS);
+    UmbralRift_KarisSay(MsgRiftWraithRitualIvan, ACTOR_IVAN);
+    UmbralRift_KarisSay(MsgRiftWraithRitualReply, ACTOR_RITUAL_KARIS);
+  } else {
+    UmbralRift_KarisSay(MsgDarkRiftKaris001, ACTOR_RITUAL_KARIS);
+    UmbralRift_KarisSay(MsgDarkRiftKaris002, ACTOR_IVAN);
+    UmbralRift_KarisSay(MsgDarkRiftKaris003, ACTOR_RITUAL_KARIS);
+  }
+}
+
 /// The Wraith recognizes Ivan, despises his companions, and attacks.
 static void UmbralRift_SeeRitual(void) {
   s16 oldSpecial, oldMusic;
@@ -990,20 +1336,25 @@ static void UmbralRift_SeeRitual(void) {
       gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
       GameFlag_Get(FLAG_LINK_BATTLE)) return;
   Event_Start();
-  UmbralRift_KarisSay(MsgDarkRiftKaris001, ACTOR_RITUAL_KARIS);
-  UmbralRift_KarisSay(MsgDarkRiftKaris002, ACTOR_IVAN);
-  UmbralRift_KarisSay(MsgDarkRiftKaris003, ACTOR_RITUAL_KARIS);
+  // Frame both figures above the fixed dialogue band without moving either.
+  FieldCamera_MoveWithinMapBounds(PIXELS(136), -1, PIXELS(144), 1);
+  FieldCamera_WaitForArrival();
+  UmbralRift_RitualGreeting();
   UmbralRift_KarisSay(MsgDarkRiftKaris010, ACTOR_GARET);
   UmbralRift_KarisSay(MsgDarkRiftKaris011, ACTOR_RITUAL_KARIS);
   UmbralRift_KarisSay(MsgDarkRiftKaris012, ACTOR_MIA);
   UmbralRift_KarisSay(MsgDarkRiftKaris013, ACTOR_RITUAL_KARIS);
   UmbralRift_KarisSay(MsgDarkRiftKaris014, ACTOR_PARTY_LEADER);
   UmbralRift_KarisSay(MsgDarkRiftKaris006, ACTOR_RITUAL_KARIS);
+  FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_UMBRAL_KARIS, 0);
   // Zone 107 slot zero is the single Wraith formation (390).
   if (gFieldWork->encounter == 390) {
+    // Discard any result from a previous encounter only after the new request
+    // has been confirmed. A stale result cannot authorize this reward.
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_DARK_RIFT_KARIS_FOUGHT);
     Event_SetAfterBattleDestination((s32)&SceneId_UmbralRitual,
                                     UMBRAL_RITUAL_FROM_KARIS_BATTLE);
@@ -1041,7 +1392,9 @@ static void UmbralRift_KarisAftermath(void) {
   GameFlag_Set(FLAG_DARK_RIFT_KARIS_BEATEN);
   UmbralRift_Say(MsgDarkRiftKaris005, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris017, ACTOR_GARET);
-  UmbralRift_Say(MsgDarkRiftKaris018, ACTOR_IVAN);
+  UmbralRift_Say(GameFlag_Get(FLAG_RIFT_WRAITH_GLIMPSED) ||
+                 GameFlag_Get(FLAG_RIFT_WRAITH_APPROACHED) ?
+                 MsgRiftWraithIvanAfter : MsgDarkRiftKaris018, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris019, ACTOR_MIA);
   UmbralRift_Say(MsgDarkRiftKaris020, ACTOR_IVAN);
   UmbralRift_Say(MsgDarkRiftKaris021, ACTOR_PARTY_LEADER);
@@ -1055,6 +1408,7 @@ static struct SceneEntrance sUmbralRitualEntrances[] = {
      -1, -1, 0},
     {UMBRAL_RITUAL_FROM_KARIS_BATTLE, CONDITION_ALWAYS, 136, 0, 72,
      FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {2, CONDITION_ALWAYS, 424, 0, 72, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1079,10 +1433,13 @@ static struct Trigger sUmbralRitualTriggers[] = {
 };
 
 static struct Trigger sUmbralRitualRewardTriggers[] = {
+    {TRIGGER_EXIT, 2, IF_FLAG_SET(FLAG_DARK_RIFT_KARIS_BEATEN), 2},
     {TRIGGER_EXIT, UMBRAL_RITUAL_TO_MAZE, CONDITION_ALWAYS,
      UMBRAL_RITUAL_TO_MAZE},
     {EXAMINE_TRIGGER(EXAMINE_CHEST), UMBRAL_RITUAL_CHEST, FLAG_CHEST_UMBRAL_RITUAL,
-     FIND_ITEM(ITEM_MYSTERY_BLADE)},
+     FIND_ITEM(ITEM_KIKUICHIMONJI)},
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 50, IF_FLAG_SET(FLAG_DARK_RIFT_KARIS_BEATEN),
+     EVENT(ForbiddenSanctum_ReadInscription)},
     {TRIGGERS_END},
 };
 
@@ -1091,15 +1448,55 @@ static struct Trigger sUmbralRitualRewardTriggers[] = {
 
 static struct SceneEntrance sUmbralCrossboneEntrances[] = {
     // Through the Fountain Hall's left arch, at the left door.
-    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 72, 0, 344, FACING_NORTH, 0, -1, -1,
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 152, 0, 504, FACING_NORTH, 0, -1, -1,
      -1, -1, 0},
     // Back from the maze, at the right door.
-    {UMBRAL_CROSSBONE_FROM_MAZE, CONDITION_ALWAYS, 184, 0, 344, FACING_NORTH, 0,
+    {UMBRAL_CROSSBONE_FROM_MAZE, CONDITION_ALWAYS, 456, 0, 504, FACING_NORTH, 0,
      -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
+/* Optional traces lie away from the door cells. Reveal records local
+ * discoveries; examination records evidence for the throne conversation.
+ * Neither trace is needed for either exit or for the existing anchor. */
+enum { ACTOR_RIFT_WEST_TRACE = ACTOR_FIRST_PLACED, ACTOR_RIFT_EAST_TRACE };
+static void UmbralRift_RevealTraces(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 x,z;
+  if (!leader) return;
+  x=leader->x.part.pixel; z=leader->z.part.pixel;
+  if (x>=144 && x<=192 && z>=112 && z<=160)
+    GameFlag_Set(FLAG_RIFT_WEST_TRACE_REVEALED);
+  else if (x>=448 && x<=496 && z>=96 && z<=144)
+    GameFlag_Set(FLAG_RIFT_EAST_TRACE_REVEALED);
+}
+static void UmbralRift_ReadTrace(s32 revealed, s32 read, s32 other, s32 message) {
+  Event_Start();
+  if (GameFlag_Get(read)) {
+    FieldMessage_Show(GameFlag_Get(other) ? MsgRiftTraceCompleteRecall :
+                                           MsgRiftTraceRepeat,1);
+  }
+  else if (!GameFlag_Get(revealed)) FieldMessage_Show(MsgRiftTraceHint,1);
+  else {
+    FieldMessage_Show(message,1);
+    GameFlag_Set(read);
+    if (GameFlag_Get(other)) FieldMessage_Show(MsgRiftTraceCompare,1);
+  }
+  Event_End();
+}
+static void UmbralRift_ReadWestTrace(void) {
+  UmbralRift_ReadTrace(FLAG_RIFT_WEST_TRACE_REVEALED, FLAG_RIFT_WEST_TRACE_READ,
+                       FLAG_RIFT_EAST_TRACE_READ, MsgRiftTraceWest);
+}
+static void UmbralRift_ReadEastTrace(void) {
+  UmbralRift_ReadTrace(FLAG_RIFT_EAST_TRACE_REVEALED, FLAG_RIFT_EAST_TRACE_READ,
+                       FLAG_RIFT_WEST_TRACE_READ, MsgRiftTraceEast);
+}
 static struct ActorTemplate sUmbralCrossboneActorTemplates[] = {
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(168), 0, PIXELS(136), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(472), 0, PIXELS(120), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1108,6 +1505,9 @@ static struct Trigger sUmbralCrossboneTriggers[] = {
      UMBRAL_CROSSBONE_TO_FOUNTAIN},
     {TRIGGER_EXIT, UMBRAL_CROSSBONE_TO_MAZE, CONDITION_ALWAYS,
      UMBRAL_CROSSBONE_TO_MAZE},
+    {TRIGGER_TALK, ACTOR_RIFT_WEST_TRACE, CONDITION_ALWAYS, EVENT(UmbralRift_ReadWestTrace)},
+    {TRIGGER_TALK, ACTOR_RIFT_EAST_TRACE, CONDITION_ALWAYS, EVENT(UmbralRift_ReadEastTrace)},
+    {PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, CONDITION_ALWAYS, EVENT(UmbralRift_RevealTraces)},
     {TRIGGERS_END},
 };
 
@@ -1131,6 +1531,7 @@ static void UmbralRift_EnterBeacon(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_DARK_RIFT_BEACON_CROSSED) == 0) {
     UmbralRift_Say(MsgDarkRiftCross002, ACTOR_IVAN);
+    UmbralRift_Say(MsgDarkRiftReturnGateHint, ACTOR_IVAN);
     UmbralRift_Say(MsgDarkRiftCross004, ACTOR_PARTY_LEADER);
     GameFlag_Set(FLAG_DARK_RIFT_BEACON_CROSSED);
   }
@@ -1165,6 +1566,224 @@ static struct Trigger sUmbralBeaconTriggers[] = {
     {TRIGGERS_END},
 };
 
+// Reveal must be cast within two cells of each light. A remote cast cannot
+// charge either anchor; the two flags persist independently in cartridge saves.
+static void UmbralRift_NexusReveal(void) {
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 x, z, flag = 0;
+  if (!leader) return;
+  x = leader->x.part.pixel;
+  z = leader->z.part.pixel;
+  if (x >= 120 && x <= 184 && z >= 344 && z <= 408)
+    flag = FLAG_RIFT_NEXUS_WEST;
+  else if (x >= 456 && x <= 520 && z >= 344 && z <= 408)
+    flag = FLAG_RIFT_NEXUS_EAST;
+  if (flag && !GameFlag_Get(flag)) {
+    GameFlag_Set(flag);
+    UmbralRift_ApplyFracturedBridge(flag == FLAG_RIFT_NEXUS_WEST ?
+        sNexusWestSignal : sNexusEastSignal);
+    Sound_PlaySong(SE_WARP);
+  }
+}
+static void UmbralRift_NexusWest(void) {
+  Event_Start();
+  FieldMessage_Show(GameFlag_Get(FLAG_RIFT_NEXUS_WEST) ? MsgRiftNexusWest : MsgRiftNexusHint, 1);
+  Event_End();
+}
+static void UmbralRift_NexusEast(void) {
+  Event_Start();
+  FieldMessage_Show(GameFlag_Get(FLAG_RIFT_NEXUS_EAST) ? MsgRiftNexusEast : MsgRiftNexusHint, 1);
+  Event_End();
+}
+static void UmbralRift_NexusGate(void) {
+  Event_Start();
+  // Existing saves that reached the throne already can use the shortcut.
+  if (GameFlag_Get(FLAG_DARK_RIFT_BEACON_CROSSED) ||
+      (GameFlag_Get(FLAG_RIFT_NEXUS_WEST) && GameFlag_Get(FLAG_RIFT_NEXUS_EAST))) {
+    Sound_PlaySong(SE_WARP);
+    Import_EventSetExitRequest(UMBRAL_NEXUS_TO_BEACON);
+  } else {
+    FieldMessage_Show(MsgRiftNexusGate, 1);
+  }
+  Event_End();
+}
+static struct SceneEntrance sUmbralNexusEntrances[] = {
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 328, 0, 632, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {UMBRAL_NEXUS_FROM_BEACON, CONDITION_ALWAYS, 328, 0, 136, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {SCENE_TABLE_END},
+};
+static struct ActorTemplate sUmbralNexusActorTemplates[] = {
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(152), 0, PIXELS(376), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(488), 0, PIXELS(376), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+static struct Trigger sUmbralNexusTriggers[] = {
+    {TRIGGER_EXIT, UMBRAL_NEXUS_TO_CAUSEWAY, CONDITION_ALWAYS, UMBRAL_NEXUS_TO_CAUSEWAY},
+    {TRIGGER_STEP, UMBRAL_NEXUS_GATE_STEP, CONDITION_ALWAYS, EVENT(UmbralRift_NexusGate)},
+    {TRIGGER_TALK, ACTOR_NEXUS_WEST, CONDITION_ALWAYS, EVENT(UmbralRift_NexusWest)},
+    {TRIGGER_TALK, ACTOR_NEXUS_EAST, CONDITION_ALWAYS, EVENT(UmbralRift_NexusEast)},
+    {PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, CONDITION_ALWAYS, EVENT(UmbralRift_NexusReveal)},
+    {TRIGGERS_END},
+};
+
+// Two inhabited-world fragments, preserved but emptied. No identity or world is disclosed.
+// A player can approach either light or speak to it; no PP or optional item is required.
+static void UmbralRift_FracturedRemember(s32 flag, s32 message) {
+  Event_Start();
+  if (!GameFlag_Get(flag)) {
+    GameFlag_Set(flag);
+    FieldMessage_Show(message, 1);
+    // Eventforge camera beats: frame the separated path, then let the
+    // donor world's floor materialize in the void. Original gates stay put.
+    if (flag == FLAG_RIFT_FRACTURED_VALE) {
+      FieldCamera_MoveWithinMapBounds(PIXELS(248), -1, PIXELS(304), 1);
+      FieldCamera_WaitForArrival();
+      Event_WaitFrames(12);
+      Sound_PlaySong(SE_WARP);
+      UmbralRift_ApplyFracturedBridge(sFracturedWestBridge);
+    } else {
+      FieldCamera_MoveWithinMapBounds(PIXELS(448), -1, PIXELS(304), 1);
+      FieldCamera_WaitForArrival();
+      Event_WaitFrames(12);
+      Sound_PlaySong(SE_WARP);
+      UmbralRift_ApplyFracturedBridge(sFracturedEastBridge);
+    }
+    Event_WaitFrames(48);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+  } else {
+    FieldMessage_Show(MsgRiftFracturedRepeat, 1);
+  }
+  Event_End();
+}
+static void UmbralRift_FracturedVale(void) {
+  UmbralRift_FracturedRemember(FLAG_RIFT_FRACTURED_VALE, MsgRiftFracturedVale);
+}
+static void UmbralRift_FracturedKalay(void) {
+  UmbralRift_FracturedRemember(FLAG_RIFT_FRACTURED_KALAY, MsgRiftFracturedKalay);
+}
+static void UmbralRift_FracturedGate(void) {
+  Event_Start();
+  // Previously reached Maze/Memory saves must retain their route.
+  if (GameFlag_Get(FLAG_DARK_RIFT_PAIR_MAZE) ||
+      GameFlag_Get(FLAG_DARK_RIFT_SHORTCUT_OPEN) ||
+      (GameFlag_Get(FLAG_RIFT_FRACTURED_VALE) && GameFlag_Get(FLAG_RIFT_FRACTURED_KALAY))) {
+    Sound_PlaySong(SE_WARP);
+    UmbralRift_WraithGlimpse();
+    Import_EventSetExitRequest(UMBRAL_FRACTURED_TO_MAZE);
+  } else {
+    FieldMessage_Show(MsgRiftFracturedGate, 1);
+    // Leave the step trigger before returning input. The safe retreat is the
+    // same flat tile used by the reciprocal Maze entrance, south of the seal.
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 376, 120);
+  }
+  Event_End();
+}
+static struct SceneEntrance sUmbralFracturedEntrances[] = {
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 376, 0, 632, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {UMBRAL_FRACTURED_FROM_MAZE, CONDITION_ALWAYS, 376, 0, 120, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
+    {SCENE_TABLE_END},
+};
+static struct ActorTemplate sUmbralFracturedActors[] = {
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(120), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(520), 0, PIXELS(232), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_YOUNG_WOMAN_IN_GREEN, FLAG_RIFT_WRAITH_GLIMPSED,
+     MOVEMENT_TYPE_STAND, PIXELS(408), 0, PIXELS(104), FACING_SOUTH,
+     TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+static struct Trigger sUmbralFracturedTriggers[] = {
+    {TRIGGER_EXIT, UMBRAL_FRACTURED_TO_CROSSBONE, CONDITION_ALWAYS, UMBRAL_FRACTURED_TO_CROSSBONE},
+    {TRIGGER_STEP, UMBRAL_FRACTURED_VALE_STEP, FLAG_RIFT_FRACTURED_VALE, EVENT(UmbralRift_FracturedVale)},
+    {TRIGGER_STEP, UMBRAL_FRACTURED_KALAY_STEP, FLAG_RIFT_FRACTURED_KALAY, EVENT(UmbralRift_FracturedKalay)},
+    {TRIGGER_TALK, ACTOR_FRACTURED_VALE, CONDITION_ALWAYS, EVENT(UmbralRift_FracturedVale)},
+    {TRIGGER_TALK, ACTOR_FRACTURED_KALAY, CONDITION_ALWAYS, EVENT(UmbralRift_FracturedKalay)},
+    {TRIGGER_STEP, UMBRAL_FRACTURED_GATE_STEP, CONDITION_ALWAYS, EVENT(UmbralRift_FracturedGate)},
+    {TRIGGERS_END},
+};
+
+// Optional archive: two records can be read in either order. The return is never gated.
+// The talk target is already acquired and paused by Scene_TalkToActor.
+// Float the record clear of the reader and the dialogue window. From the
+// north, lift and move it sideways so the shelves cannot hide it. Restore
+// the original anchor before releasing the event (interaction range unchanged).
+static s32 UmbralRift_ArchiveRaise(s32 id, s32 *restingX) {
+  struct Actor *light = Actor_Get(id);
+  struct Actor *leader = Actor_Get(ACTOR_PARTY_LEADER);
+  s32 restingY = light->y.fixed;
+  s32 dx = leader->x.fixed - light->x.fixed;
+  *restingX = light->x.fixed;
+  if (dx > -PIXELS(12) && dx < PIXELS(12)) {
+    if (leader->z.fixed >= light->z.fixed)
+      light->y.fixed += PIXELS(20);
+    else {
+      light->x.fixed -= PIXELS(20);
+      light->y.fixed += PIXELS(28);
+    }
+  }
+  return restingY;
+}
+static void UmbralRift_ArchiveRecord(s32 actor, s32 flag, s32 msg) {
+  s32 x, y;
+  Event_Start();
+  y = UmbralRift_ArchiveRaise(actor, &x);
+  FieldMessage_Show(msg, 1);
+  GameFlag_Set(flag);
+  Actor_Get(actor)->x.fixed = x;
+  Actor_Get(actor)->y.fixed = y;
+  Event_End();
+}
+static void UmbralRift_ArchiveWest(void) {
+  UmbralRift_ArchiveRecord(ACTOR_ARCHIVE_WEST, FLAG_RIFT_ARCHIVE_WEST, MsgRiftArchiveWest);
+}
+static void UmbralRift_ArchiveEast(void) {
+  UmbralRift_ArchiveRecord(ACTOR_ARCHIVE_EAST, FLAG_RIFT_ARCHIVE_EAST, MsgRiftArchiveEast);
+}
+static void UmbralRift_ArchiveReward(void) {
+  s32 x, y;
+  Event_Start();
+  y = UmbralRift_ArchiveRaise(ACTOR_ARCHIVE_REWARD, &x);
+  if (GameFlag_Get(FLAG_RIFT_ARCHIVE_CLAIMED)) {
+    FieldMessage_Show(MsgRiftArchiveEmpty, 1);
+  } else if (!GameFlag_Get(FLAG_RIFT_ARCHIVE_WEST) || !GameFlag_Get(FLAG_RIFT_ARCHIVE_EAST)) {
+    FieldMessage_Show(MsgRiftArchiveHint, 1);
+  } else if (PartyInventory_Add(ITEM_WATER_OF_LIFE) == -1) {
+    FieldMessage_Show(MsgRiftArchiveFull, 1);
+  } else {
+    GameFlag_Set(FLAG_RIFT_ARCHIVE_CLAIMED);
+    FieldMessage_Show(MsgRiftArchiveReward, 1);
+    ItemDisplay_ShowItem(ITEM_WATER_OF_LIFE, 3);
+  }
+  Actor_Get(ACTOR_ARCHIVE_REWARD)->x.fixed = x;
+  Actor_Get(ACTOR_ARCHIVE_REWARD)->y.fixed = y;
+  Event_End();
+}
+static struct SceneEntrance sUmbralArchiveEntrances[] = {
+    {ENTRANCE_DEFAULT, CONDITION_ALWAYS, 312, 0, 568, FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {SCENE_TABLE_END},
+};
+static struct ActorTemplate sUmbralArchiveActors[] = {
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(152), 0, PIXELS(280), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(680), 0, PIXELS(216), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_FLOATING_LIGHT, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
+     PIXELS(312), 0, PIXELS(120), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SCENE_TABLE_END},
+};
+static struct Trigger sUmbralArchiveTriggers[] = {
+    {TRIGGER_EXIT, UMBRAL_ARCHIVE_TO_MEMORY, CONDITION_ALWAYS, UMBRAL_ARCHIVE_TO_MEMORY},
+    {TRIGGER_TALK, ACTOR_ARCHIVE_WEST, CONDITION_ALWAYS, EVENT(UmbralRift_ArchiveWest)},
+    {TRIGGER_TALK, ACTOR_ARCHIVE_EAST, CONDITION_ALWAYS, EVENT(UmbralRift_ArchiveEast)},
+    {TRIGGER_TALK, ACTOR_ARCHIVE_REWARD, CONDITION_ALWAYS, EVENT(UmbralRift_ArchiveReward)},
+    {TRIGGERS_END},
+};
+
+#define UMBRAL_IN_NEXUS() ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralNexus)
 #define UMBRAL_IN_BEACON() ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralBeacon)
 
 #define UMBRAL_IN_CAUSEWAY() \
@@ -1178,10 +1797,14 @@ static struct Trigger sUmbralBeaconTriggers[] = {
   ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralFountain)
 
 const struct SceneEntrance *Scene_GetEntrances(void) {
+  if (UMBRAL_SCENE_IS(ForbiddenSanctum)) return sForbiddenSanctumEntrances;
   if (UMBRAL_SCENE_IS(HarmelChapel)) return sHarmelChapelEntrances;
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialEntrances;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualEntrances
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneEntrances
+         : UMBRAL_SCENE_IS(UmbralArchive) ? sUmbralArchiveEntrances
+         : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedEntrances
+         : UMBRAL_IN_NEXUS()    ? sUmbralNexusEntrances
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconEntrances
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayEntrances
          : UMBRAL_IN_MEMORY()   ? sUmbralMemoryEntrances
@@ -1194,10 +1817,14 @@ const struct SceneExitRegion *Scene_GetExitRegions(void) {
 }
 const u32 *Scene_GetExits(void) { return sUmbralThroneExits; }
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
+  if (UMBRAL_SCENE_IS(ForbiddenSanctum)) return sForbiddenSanctumActors;
   if (UMBRAL_SCENE_IS(HarmelChapel)) return sHarmelChapelActors;
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialActors;
   return UMBRAL_IN_RITUAL()      ? sUmbralRitualActorTemplates
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneActorTemplates
+         : UMBRAL_SCENE_IS(UmbralArchive) ? sUmbralArchiveActors
+         : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedActors
+         : UMBRAL_IN_NEXUS()    ? sUmbralNexusActorTemplates
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconActorTemplates
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayActorTemplates
          : UMBRAL_IN_MEMORY()   ? sUmbralMemoryActorTemplates
@@ -1206,11 +1833,15 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
                                 : sUmbralThroneActorTemplates;
 }
 const struct Trigger *Scene_GetTriggers(void) {
+  if (UMBRAL_SCENE_IS(ForbiddenSanctum)) return sForbiddenSanctumTriggers;
   if (UMBRAL_SCENE_IS(HarmelChapel)) return sHarmelChapelTriggers;
   if (UMBRAL_SCENE_IS(EditorExportTrial)) return sEditorTrialTriggers;
   return UMBRAL_IN_RITUAL()      ? (UmbralRift_KarisRewardAvailable() ?
                                       sUmbralRitualRewardTriggers : sUmbralRitualTriggers)
          : UMBRAL_IN_CROSSBONE() ? sUmbralCrossboneTriggers
+         : UMBRAL_SCENE_IS(UmbralArchive) ? sUmbralArchiveTriggers
+         : UMBRAL_SCENE_IS(UmbralFractured) ? sUmbralFracturedTriggers
+         : UMBRAL_IN_NEXUS()    ? sUmbralNexusTriggers
          : UMBRAL_IN_BEACON()   ? sUmbralBeaconTriggers
          : UMBRAL_IN_CAUSEWAY() ? sUmbralCausewayTriggers
          : UMBRAL_IN_MEMORY()   ? sUmbralMemoryTriggers

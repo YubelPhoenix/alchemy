@@ -24,8 +24,13 @@ def test_run_up_matches_heart():
 
 def test_stops_short_of_the_target_like_heart():
     body = (SRC / 'battle/battle/motion.c').read_text().split('void BattleMotion_ApproachTarget(', 1)[1].split('\n}\n', 1)[0]
-    assert 'ENEMY_ROW_AJA' not in body and 'gBattleCamera' not in body
+    # no camera-relative destination (the old 32 px foreground override)
+    assert 'gBattleCamera' not in body and 'eye[' not in body and '32 * 65536' not in body
     assert 's32 percent = 75;' in body
+    # Aja's only special case: a grounded approach (no hop), as Heart's
+    if 'ENEMY_ROW_AJA' in body:
+        aja = body.split('ENEMY_ROW_AJA', 1)[1].split(';', 1)[0]
+        assert 'initialVelocityY = 0' in aja
 
 
 def test_returns_in_idle():

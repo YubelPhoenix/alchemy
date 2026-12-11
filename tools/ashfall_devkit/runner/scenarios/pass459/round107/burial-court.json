@@ -1,0 +1,227 @@
+{
+  "name": "Round107 Mournhollow burial court",
+  "note": "Diagnostic entry, local cemetery circulation, two grave collisions, masonry collision and approach to existing unearned memorial. Not natural world unlock.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Mournhollow",
+    "entrance": 1,
+    "xz": [
+      232,
+      344
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xadd",
+      "0xade",
+      "0xadf",
+      "0xae0",
+      "0xae1",
+      "0xae2",
+      "0xae3"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          232,
+          344,
+          6
+        ]
+      }
+    },
+    {
+      "shot": "entrance"
+    },
+    {
+      "walk_to": [
+        232,
+        312
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "walk_to": [
+        72,
+        312
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "walk_to": [
+        72,
+        248
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "shot": "grave-aisle"
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.35,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          72,
+          248,
+          9
+        ]
+      }
+    },
+    {
+      "shot": "left-blocked"
+    },
+    {
+      "walk_to": [
+        72,
+        248
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.35,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          72,
+          248,
+          9
+        ]
+      }
+    },
+    {
+      "shot": "right-blocked"
+    },
+    {
+      "walk_to": [
+        72,
+        232
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Mournhollow",
+        "near": [
+          72,
+          232,
+          9
+        ]
+      }
+    },
+    {
+      "shot": "up-blocked"
+    },
+    {
+      "walk_to": [
+        72,
+        296
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "walk_to": [
+        168,
+        296
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "walk_to": [
+        168,
+        216
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "shot": "east-memorial-path"
+    },
+    {
+      "walk_to": [
+        168,
+        232
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "walk_to": [
+        200,
+        232
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_Mournhollow",
+      "map": "map_editor_mournhollow"
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.14,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xadd": 0,
+          "0xade": 0,
+          "0xadf": 0,
+          "0xae0": 0,
+          "0xae1": 0
+        }
+      }
+    },
+    {
+      "shot": "memorial-unearned"
+    }
+  ]
+}

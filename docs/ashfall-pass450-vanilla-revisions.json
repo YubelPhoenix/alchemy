@@ -1,0 +1,42 @@
+{
+  "baseline": "09c1b067e4",
+  "pass_base": "a51e57000c",
+  "replacements": [
+    {
+      "id": "07394",
+      "context": "MsgVaultTheresRiverFireOnOther",
+      "original": "There's a river of fire\\non the other side\\nof Mt. Aleph.{page_break}Something big is happening.{end_wait}",
+      "revised": "They say a river of fire\nflows beyond Mt. Aleph.{page_break}What else did the mountain\nbring down upon us?{end_wait}",
+      "reason": "Preserve location of lava; express uncertainty after eruption."
+    },
+    {
+      "id": "07395",
+      "context": "MsgVaultJustImagineHowTerribleItWould",
+      "original": "Just imagine how terrible\\nit would be if that had\\nhappened over here!{end_wait}",
+      "revised": "If the lava had flowed\nthis way, there might\nbe no Vault left.{end_wait}",
+      "reason": "Make the original fear concrete without changing geography."
+    },
+    {
+      "id": "07397",
+      "context": "MsgVaultItsAGoodThingThatGiant",
+      "original": "It's a good thing that\\ngiant crevasse opened\\nup, though.{page_break}Otherwise, the lava flow\\nwould have spilled\\ndirectly into us!{end_wait}",
+      "revised": "That enormous crevasse\nspared us from the lava.{page_break}If it had not opened,\nthe fire would have\nreached the village.{end_wait}",
+      "reason": "Retain the crevasse and avoided lava-flow lore."
+    },
+    {
+      "id": "07398",
+      "context": "MsgVaultWeHaventBeenGettingMany",
+      "original": "We haven't been getting\\nmany customers lately.{page_break}Maybe I'll close\\nearly today.{end_wait}",
+      "revised": "Hardly anyone comes\nto buy things anymore.{page_break}I may close the shop\nearly again today.{end_wait}",
+      "reason": "Economic impact of disrupted travel."
+    },
+    {
+      "id": "07399",
+      "context": "MsgVaultWhyKeepTheStoreOpenIf",
+      "original": "Why keep the store\\nopen if we don't have\\nany customers?{end_wait}",
+      "revised": "Every hour we stay open\nwithout a customer is\nanother hour wasted.{end_wait}",
+      "reason": "Natural merchant anxiety; retain the reason for closing."
+    }
+  ],
+  "additions": []
+}

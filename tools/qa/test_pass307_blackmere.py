@@ -7,8 +7,8 @@ class Pass307(unittest.TestCase):
   msgs=sorted(set(re.findall(r'MsgWeyard\w+',code)))
   run_c('''#include <assert.h>
 typedef int s32;
-enum{FLAG_BLACKMERE_WITNESS,FLAG_BLACKMERE_NOTICE_READ,FLAG_BLACKMERE_ACCOUNT_RECORDED,ACTOR_FIRST_PLACED=8,ACTOR_PARTY_LEADER=0};
-static int f[3],msg,choice,asks,starts,ends,last_actor,sets;
+enum{FLAG_BLACKMERE_WITNESS,FLAG_BLACKMERE_NOTICE_READ,FLAG_BLACKMERE_ACCOUNT_RECORDED,FLAG_OSSUARY_WEST_READ,FLAG_OSSUARY_EAST_READ,FLAG_OSSUARY_ACCOUNT_SHARED,FLAG_OSSUARY_IMPRESSIONS_COMPARED,FLAG_OSSUARY_IMPRESSIONS_SHARED,ACTOR_FIRST_PLACED=8,ACTOR_PARTY_LEADER=0};
+static int f[8],msg,choice,asks,starts,ends,last_actor,sets;
 static int GameFlag_Get(int x){return f[x];}
 static void GameFlag_Set(int x){f[x]=1;sets++;}
 static void Event_Start(void){starts++;}
@@ -20,12 +20,17 @@ static int Event_AskYesNoWithActorAnimation(int a,int v){assert(a==ACTOR_PARTY_L
 '''+ 'enum{'+','.join(msgs)+'};\n'+code+'''
 int main(void){
  for(int order=0;order<2;order++){
-  f[0]=f[1]=f[2]=asks=sets=starts=ends=0;choice=1;
+  f[0]=f[1]=f[2]=f[3]=f[4]=f[5]=f[6]=f[7]=asks=sets=starts=ends=0;choice=1;
   if(order){BlackmereNotice();BlackmereWitness();}else{BlackmereWitness();BlackmereNotice();}
   assert(f[0]&&f[1]&&!f[2]&&!asks);
   BlackmereWitness();assert(!f[2]&&asks==1&&msg==MsgWeyardBlackmereAccountDecline);
   choice=0;BlackmereWitness();assert(f[2]&&asks==2&&msg==MsgWeyardBlackmereAccountAccept);
   int before=sets;BlackmereWitness();assert(asks==2&&sets==before&&msg==MsgWeyardBlackmereAccountRepeat);
+  f[3+order]=1;BlackmereWitness();assert(!f[5]&&msg==MsgWeyardBlackmereAccountRepeat);
+  f[4-order]=1;BlackmereWitness();assert(f[5]&&msg==MsgWeyardOssuaryAccountReply&&sets==before+1);
+  BlackmereWitness();assert(msg==MsgWeyardOssuaryAccountRepeat&&sets==before+1);
+  f[6]=1;BlackmereWitness();assert(f[7]&&msg==MsgWeyardOssuaryImpressionsReply&&sets==before+2);
+  BlackmereWitness();assert(msg==MsgWeyardOssuaryAccountRepeat&&sets==before+2);
   BlackmereNotice();assert(msg==MsgWeyardBlackmereAccountFamily&&last_actor==ACTOR_FIRST_PLACED+1);
   assert(starts==ends);
  }

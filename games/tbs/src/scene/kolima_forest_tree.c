@@ -217,6 +217,7 @@ static void KolimaForestTree_RootBattleReturn(void) {
       gSaveBlock.entrance == TRET_ROOT_DEFENSE_RETURN &&
       gSaveBlock.sequenceResult == 3) {
     GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_PENDING);
+    GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_CONFIRM);
   }
   GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_FIGHT);
 }
@@ -233,6 +234,7 @@ static void KolimaForestTree_DefendRoots(void) {
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_TRET_ROOT_DEFENSE, 0);
   if (gFieldWork->encounter == FORMATION_TRET_ROOT_DEFENSE) {
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_FIGHT);
     Event_SetAfterBattleDestination((s32)&SceneId_KolimaForestTree,
                                     TRET_ROOT_DEFENSE_RETURN);
@@ -306,11 +308,19 @@ static void KolimaForestTree_TalkToTret(void) {
       Event_SetMessageId(KolimaForestTree_RootHint());
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
     }
+  } else if (GameFlag_Get(FLAG_TRET_DEFEATED) &&
+             GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_CONFIRM)) {
+    Event_SetMessageId(MsgWeyardTretConfirmHint);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   } else {
     if (GameFlag_Get(FLAG_TRET_DEFEATED) != 0) {
       KolimaForestTree_PlayGesture(ACTOR_INVISIBLE_TRET,
                                    FACE_GESTURE_OPEN_EYES);
-      Event_SetMessageId(MsgKolimaSilence2);
+      // Fresh Ashfall root-defense completion is distinct from legacy saves.
+      // The pending branch above still prevents water use before victory.
+      Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD) &&
+                         GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD) ?
+                         MsgWeyardTretRootsSecured : MsgKolimaSilence2);
       Event_ShowMessage(ACTOR_TRET, 0);
       KolimaForestTree_PlayGesture(ACTOR_INVISIBLE_TRET,
                                    FACE_GESTURE_CLOSE_EYES);
@@ -349,8 +359,16 @@ static void KolimaForestTree_ReadLaurelThoughts(void) {
   if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0) {
     Event_SetMessageId(MsgKolimaMustHorribleBeyondRiverAm);
   } else if (KolimaForestTree_RootsPending()) {
-    Event_SetMessageId(MsgWeyardTretLaurelThought);
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD) ?
+        MsgWeyardTretLaurelAfterRoots : MsgWeyardTretLaurelThought);
     GameFlag_Set(FLAG_WEYARD_TRET_LAUREL_HEARD);
+  } else if (GameFlag_Get(FLAG_TRET_DEFEATED) &&
+             GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_CONFIRM)) {
+    Event_SetMessageId(MsgWeyardTretConfirmLaurel);
+    Event_ShowMessageAndWait(ACTOR_LAUREL, 0);
+    GameFlag_Clear(FLAG_WEYARD_TRET_ROOTS_CONFIRM);
+    Event_End();
+    return;
   } else {
     Event_SetMessageId(MsgKolimaHealingWatersMercuryLighthouseMight);
   }
@@ -365,9 +383,9 @@ static void KolimaForestTree_ReadTretThoughts(void) {
   Event_Start();
   if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0) {
     Event_SetMessageId(MsgKolimaKnowCannotStopButPlease);
-  } else if (KolimaForestTree_RootsPending() &&
-             GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD)) {
-    Event_SetMessageId(MsgWeyardTretRootsThought);
+  } else if (KolimaForestTree_RootsPending()) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD) ?
+        MsgWeyardTretRootsTactics : MsgWeyardTretRootsThought);
     GameFlag_Set(FLAG_WEYARD_TRET_ROOTS_HEARD);
   } else {
     Event_SetMessageId(MsgKolimaPeopleKolimaForgiveMe);
@@ -387,8 +405,19 @@ static void KolimaForestTree_UseHermesWater(void) {
   if (GameFlag_Get(FLAG_TRET_DEFEATED) == 0) {
     KolimaForestTree_RejectHermesWater();
   } else if (KolimaForestTree_RootsPending()) {
-    // The existing restore event is the only consumer of Hermes' Water.
-    Event_SetMessageId(KolimaForestTree_RootHint());
+    // Water is not consumed here. Once both thoughts are learned, using it
+    // offers the same defensive encounter as talking to Tret. After victory
+    // the player must use the water normally to lift the curse.
+    if (GameFlag_Get(FLAG_WEYARD_TRET_LAUREL_HEARD) &&
+        GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_HEARD)) {
+      KolimaForestTree_DefendRoots();
+    } else {
+      Event_SetMessageId(KolimaForestTree_RootHint());
+      Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    }
+  } else if (GameFlag_Get(FLAG_WEYARD_TRET_ROOTS_CONFIRM)) {
+    // Do not spend the water until Laurel has confirmed the roots can drink.
+    Event_SetMessageId(MsgWeyardTretConfirmHint);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
   } else {
     KolimaForestTree_RestoreTret();

@@ -10,7 +10,7 @@ class ManifestContinuity(unittest.TestCase):
             s=(scene/file).read_text();i=s.index(begin);return s[i:s.index(end,i)]
         dock=extract('kalay_tolbi_docks.c','  // The missing passenger was accounted','  Event_End();')
         sarah=extract('tolbi.c','static s32 Tolbi_SarahListFollowup(void) {','// Deliver the public route warning')
-        survey=extract('survey_cavern.c','static void SurveyAncient_ReadWarning(void) {','static const struct ActorTemplate sSurveyAncientActors[]')
+        survey=extract('survey_cavern.c','static void SurveyAncient_ReadWarning(void) {','/* Optional east alcove: the survey team')
         body='static void arrival(void){\n'+dock+'}\n'+sarah+survey
         header=(ROOT/'games/tbs/include/flags.h').read_text()
         defs='\n'.join(re.search(r'^#define '+name+r' 0x[0-9a-f]+\b',header,re.M).group() for name in sorted(set(re.findall(r'FLAG_\w+',body)) | {'FLAG_SURVEY_GOLEM_PENDING'}))
@@ -30,6 +30,12 @@ static void Event_End(void){assert(depth==1);depth--;}
 static void FieldMessage_Show(int m,int f){(void)f;logbuf[count++]=m;}
 static void FieldMessage_ShowAtActor(int a,int f){(void)a;(void)f;logbuf[count++]=msg;}
 static void Actor_SetAnimationAndWait(int a,int anim){(void)a;(void)anim;}
+/* Round 104/111 staging (walk, face, framed speaker) is presentation; this test checks messages and flags. */
+static void Actor_WalkToAndWait(int a,int x,int z){(void)a;(void)x;(void)z;}
+static void Actor_FaceDirection(int a,int d,int w){(void)a;(void)d;(void)w;}
+enum{FACING_WEST=2};
+#define SPEAKER_WINDOW_BOTTOM_BAND 0xC000
+#define SPEAKER_PORTRAIT_RIGHT 0x2000
 static int Event_AskYesNoWithActorAnimation(int a,int f){(void)a;(void)f;return 1;}
 #define SARAH_ISAAC_SAYS(m) (logbuf[count++]=(m))
 #define SARAH_SAYS(a,m) ((void)(a),logbuf[count++]=(m))
@@ -58,6 +64,7 @@ for(int beaten=0;beaten<2;beaten++)for(int reward=0;reward<2;reward++){
  SurveyAncient_ReadWarning();assert(!depth&&alcove==1&&count==1+beaten&&logbuf[0]==MsgSurveyAncientWarning);
  if(beaten)assert(logbuf[1]==(reward?MsgWeyardSurveyAfterReward:MsgWeyardSurveyAfterVictory));
  assert(flags[FLAG_SURVEY_ANCIENT_WARNING_READ]&&flags[FLAG_SURVEY_GOLEM_BEATEN]==beaten&&flags[FLAG_SURVEY_GOLEM_CHEST]==reward&&!flags[FLAG_SURVEY_GOLEM_PENDING]);
+ count=0;SurveyAncient_ReadWarning();assert(alcove==2&&!depth&&!count);
 }return 0;}'''
         with tempfile.TemporaryDirectory() as td:
             src=Path(td)/'test.c';exe=Path(td)/'test';src.write_text(pre+defs+'\nenum{'+','.join(msgs)+'};\n'+body+tests)

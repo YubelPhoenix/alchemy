@@ -1,4 +1,4 @@
-N37	MsgDarkAerieSaturosStars	You held me here.\nMenardi kept moving.{end_wait}
+N37	MsgDarkAerieSaturosStars	You kept me here while\nMenardi got away with\nthe Stars.{end_wait}
 N38	MsgDarkAerieGaretWhere	We can't lose Jenna.\nNot again.{end_wait}
 N39	MsgDarkAerieSaturosSorry	She's farther ahead\nthan you think.{end_wait}
 N40	MsgDarkAerieMiaSorry	Garet, he's stalling.\nWe need to move.{end_wait}
@@ -7,16 +7,16 @@ N42	MsgDarkAerieMiaGoing	We need to get across\nto the far ledge.{end_wait}
 N43	MsgDarkAerieIvanAlone	The lift should take\nus across.{end_wait}
 N44	MsgDarkAerieMiaFollow	I'll go ahead if I can.{end_wait}
 N45	MsgDarkAerieGaretAfterHer	I'll get the lift moving.\nDon't give up yet.{end_wait}
-N46	MsgDarkAerieMiaJenna	Menardi, let them go.\nThis ends here.{end_wait}
+N46	MsgDarkAerieMiaJenna	Menardi! Let them go.\nThey've done enough\nfor you already.{end_wait}
 N47	MsgDarkAerieMenardiWhichReal	You came alone.\nThat was foolish.{end_wait}
-N48	MsgDarkAerieKradenWarn	Stay back! She'll kill you\nif you fight alone.{end_wait}
-N49	MsgDarkAerieMiaFear	I can't leave them\nwith her, Kraden.{end_wait}
-N50	MsgDarkAerieMiaGiveBack	You have the beacon.\nWhy keep them captive?{end_wait}
-N51	MsgDarkAerieMenardiAlone	They're useful alive.\nThat's all I'll say.{end_wait}
+N48	MsgDarkAerieKradenWarn	Mia, wait! Don't fight\nher without the others.{end_wait}
+N49	MsgDarkAerieMiaFear	I won't let her drag\nyou any farther.{end_wait}
+N50	MsgDarkAerieMiaGiveBack	The beacon is lit.\nWhat else could you\npossibly need from them?{end_wait}
+N51	MsgDarkAerieMenardiAlone	I still need them alive.\nThat's all you need\nto know.{end_wait}
 N52	MsgDarkAerieMiaAngry	Then I won't let you\ntake them any farther.{end_wait}
-N53	MsgDarkAerieMenardiRetreat	You've cost me time.\nThat's all you've done.{end_wait}
-N54	MsgDarkAerieMenardiTakes	I've wasted enough time.\nStay out of my way.{end_wait}
+N53	MsgDarkAerieMenardiRetreat	You're stronger than\nI expected, healer.{end_wait}
+N54	MsgDarkAerieMenardiTakes	But I still have them.\nTry to follow me, and\nI'll make you regret it.{end_wait}
 N55	MsgDarkAerieGaretHurt	Mia! You're hurt.\nCan you walk?{end_wait}
-N56	MsgDarkAerieMiaTookThem	She took them. I couldn't\nget past her in time.{end_wait}
+N56	MsgDarkAerieMiaTookThem	She got away with them.\nI thought I could stop\nher before she left.{end_wait}
 N57	MsgDarkAerieIvanTogether	We saw where they went.\nWe can still follow.{end_wait}
-N58	MsgDarkAerieMiaTogether	Next time, we go in\ntogether.{end_wait}
+N58	MsgDarkAerieMiaTogether	Then let's follow.\nTogether this time.{end_wait}

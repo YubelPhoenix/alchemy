@@ -1,0 +1,196 @@
+{
+  "name": "vale-cottage-survivor-outcome",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeStormyNight",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x837": 1,
+          "0x838": 1,
+          "0x83a": 0
+        }
+      }
+    },
+    {
+      "shot": "boulder-start"
+    },
+    {
+      "walk_to": [
+        88,
+        552
+      ],
+      "tol": 6,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        88,
+        616
+      ],
+      "tol": 6,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        40,
+        616
+      ],
+      "tol": 6,
+      "budget": 45
+    },
+    {
+      "shot": "west-stair-bottom"
+    },
+    {
+      "press": "LEFT",
+      "hold": 1.2,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage"
+      }
+    },
+    {
+      "shot": "cottage-arrival"
+    },
+    {
+      "walk_to": [
+        456,
+        312
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        408,
+        312
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        408,
+        376
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        168,
+        376
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        168,
+        360
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        152,
+        360
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        152,
+        344
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        104,
+        344
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.5,
+      "wait": 0.8
+    },
+    {
+      "shot": "survivor-approach"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 50,
+      "reject_menu": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x82f": 1
+        }
+      }
+    },
+    {
+      "shot": "survivor-gave-up"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x839",
+          "0x82f",
+          "0x838",
+          "0x837"
+        ]
+      }
+    }
+  ],
+  "note": "From the actual boulder save; follows modeled rock detours with no collision edits; native trial."
+}

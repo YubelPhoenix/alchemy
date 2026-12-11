@@ -1,0 +1,385 @@
+{
+  "id": "rift_crossbone_redevelopment",
+  "label": "RiftCrossboneRedevelopment",
+  "library": "rift_crossbone",
+  "size": [
+    38,
+    34
+  ],
+  "seed": 448,
+  "note": "Isolated architecture candidate only; scene and flag allocations deliberately unchanged. Separate western and eastern trace chambers and central convergence chamber. Preserve original route and encounters before migration.",
+  "sections": [
+    {
+      "name": "convergence",
+      "ops": [
+        {
+          "op": "fill",
+          "terrain": "void"
+        },
+        {
+          "op": "slice",
+          "autotile": "hall",
+          "rects": [
+            [
+              4,
+              23,
+              11,
+              8
+            ],
+            [
+              23,
+              24,
+              11,
+              7
+            ],
+            [
+              4,
+              5,
+              11,
+              9
+            ],
+            [
+              7,
+              14,
+              8,
+              3
+            ],
+            [
+              24,
+              4,
+              10,
+              12
+            ],
+            [
+              18,
+              10,
+              6,
+              12
+            ],
+            [
+              9,
+              17,
+              3,
+              6
+            ],
+            [
+              27,
+              16,
+              3,
+              8
+            ],
+            [
+              14,
+              11,
+              4,
+              3
+            ],
+            [
+              23,
+              14,
+              4,
+              3
+            ],
+            [
+              12,
+              26,
+              13,
+              3
+            ],
+            [
+              8,
+              31,
+              3,
+              3
+            ],
+            [
+              27,
+              31,
+              3,
+              3
+            ]
+          ],
+          "strict_wall": true
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            5,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            13,
+            6
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            8,
+            15
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            25,
+            5
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            32,
+            5
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            25,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            19,
+            11
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            22,
+            18
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            5,
+            24
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            13,
+            24
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            24,
+            25
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "statue",
+          "at": [
+            32,
+            25
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            6,
+            10
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            7,
+            10
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            8,
+            10
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            12,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            13,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            26,
+            8
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            26,
+            9
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            26,
+            10
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            30,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            31,
+            12
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            19,
+            15
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            19,
+            16
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            22,
+            13
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            6,
+            28
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            7,
+            28
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            31,
+            28
+          ]
+        },
+        {
+          "op": "place",
+          "prefab": "spike",
+          "at": [
+            32,
+            28
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 1,
+          "rect": [
+            8,
+            33,
+            3,
+            1
+          ]
+        },
+        {
+          "op": "exit",
+          "id": 2,
+          "rect": [
+            27,
+            33,
+            3,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "entrances": [
+    {
+      "id": 1,
+      "x": 9,
+      "y": 31
+    },
+    {
+      "id": 2,
+      "x": 28,
+      "y": 31
+    }
+  ],
+  "targets": [
+    {
+      "x": 10,
+      "y": 8
+    },
+    {
+      "x": 29,
+      "y": 7
+    },
+    {
+      "x": 20,
+      "y": 17
+    }
+  ]
+}

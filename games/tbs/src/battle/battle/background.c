@@ -273,6 +273,9 @@ void BattleBackground_Free(void) {
   FreeHeapSlot(HEAP_SLOT_BATTLE_SCANLINES);
 }
 
+#include "ashfall_day_night.h"
+
+
 /// The bit decoder BattleBackground_Load copies to RAM and runs.
 typedef void (*BitDecoder)(const u8 *source, void *destination);
 
@@ -313,6 +316,9 @@ void BattleBackground_Load(s32 mode, s32 resourceId, s32 level) {
   FreeHeapSlot(HEAP_SLOT_RAM_CODE_TEMP);
   palette = battle->palette;
   Dma_Set(backgroundData, palette, DMA_COPY_WORDS(64), REG_DMA3);
+#if ASHFALL_DAY_NIGHT
+  AshfallBattle_LoadAmbient(resourceId, (const u16 *)backgroundData, palette, view);
+#endif
   if (level >= 0)
     Graphics_ScaleRgb555Clamped(
         palette, BATTLE_BG_PALETTE,

@@ -1,0 +1,152 @@
+{
+  "round": 71,
+  "base": "25e88b835a",
+  "reports": {
+    "gate-scout-baseline/report.json": {
+      "ok": false,
+      "error": "expect: pos (329,569) not within 12 of (360,568)",
+      "rom_sha256": "c280525f1ddb1bddbe500942a0e9c17c3bb4a50b90eda053b6724e6dc8cc163f",
+      "elf_sha256": "686ca35538011449d78b8236bcee11ee48549ea8253ffbd4c0223673643b9143",
+      "report_sha256": "c82b1c04c6bd21990bd7c09e37772c0683eab5ab392ecb9ee1cc3be17741684a",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "gate-scout-candidate/report.json": {
+      "ok": false,
+      "error": "expect: pos (348,568) not within 12 of (360,568)",
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "387b2c531db29f8e6f6b556dc8b613aaacd3e37be605d11a5b6be58a72ddc73d",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "gate-scout-candidate2/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "2a9ca5831a552793f817534d2cd8f367e1333ad6ef68a9d38528d80808265c69",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/garden-boulder/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "6f652cd7a8dd384c7fc474a210b26a43a6bef30f2544c5a200fdc42a0cdfc84d",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/garden-cliff/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "dcaca7dd9aa6e1f0c4886d8c0ecaa69e384dfca4bc83d01e4888160e9e81801b",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/garden-tree/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "23d4e77865d0b2506a94f859018122446c4e1ed96fd64d8563d14e6aa6e819a8",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/gate-cliff/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "47cf3cbc07f3625a73f3afc0b0c7b0b97a7f235fcf5fadb091ff23672909f7aa",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/gate-guard-posts/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "760a70899ae255d8e317bc71f0fc8cf1f9e991808b811195cc3dbf0359e5dff0",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-01/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "2075892fe95e726b7c22af69a1c9572fe583febe481c4ecea61203e84f74cff6",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-02/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "eb59cd5689019f5a3a901c87e8427ccc1743c7885ae4ab076c8df6816bf01689",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-03/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "ee4221dd3fc98175f95d382a5113315da335540cbedde2e9057977595ca76f24",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-04/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "12a2ed5afd341e2007a4c797999652999182cd49cf4881dd7e10bb8de59c0e26",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-05/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "fc9abbb48b5a20af920f93f4f4f3347572c456f4ba4a5fc37400ab06690156d4",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-06/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "224246cde990efd03ca782955f87fb200d6b90c8706be594374e1ab029c60852",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-07/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "70eb4549c94a906a2a2d0e0624acfd71c6f38c2e6786f3ef852d469237d420b7",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-08/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "9bee23c24370faa2d2a66cafe18765120b93db19a43612e17a9f5c4b13e30816",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-09/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "fa806e63b11c164c7e88ddd6adf5361fb1a13ffaaed372dfab0497dd7aa40b21",
+      "classification": "diagnostic; not natural acceptance"
+    },
+    "final/isolated-region-10/report.json": {
+      "ok": true,
+      "error": null,
+      "rom_sha256": "b6220fa3945c4096955e085c6fa529c276ba188e46cf26e236dbae2a04d41a56",
+      "elf_sha256": "a752feae152d9c48ae2a1a1c4fe0b414020d11e58e3b6f3027065576ca5e96d0",
+      "report_sha256": "4e9460af2d3c3930c257e9113cbd08a15982a9e0f6c57f7102478936a1be629b",
+      "classification": "diagnostic; not natural acceptance"
+    }
+  },
+  "host": "40 collision tests passed",
+  "scope": "Remove six timber cells and their foreground overlays at x18/21 z35\u201337, restore walkable ground; retain guard posts and cliff. All 16 final diagnostic scenarios pass; baseline and short-hold candidate failures retained. Scout actor 13 conversation verified; no natural acceptance."
+}

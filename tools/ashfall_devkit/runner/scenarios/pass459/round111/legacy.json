@@ -1,0 +1,93 @@
+{
+  "name": "Round111 reload prior native Lalivero refusal save",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_Lalivero",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "prior-save-loaded"
+    },
+    {
+      "press": "UP",
+      "hold": 0.36,
+      "wait": 0.4
+    },
+    {
+      "shot": "moved-from-old-palm"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "sarah-return"
+    },
+    {
+      "free": true,
+      "pre": "RIGHT",
+      "max": 65,
+      "wait": 0.8,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Lalivero",
+        "dialogue": "closed",
+        "flags": {
+          "0xb39": 1,
+          "0x8ee": 0,
+          "0x8e6": 0
+        }
+      }
+    },
+    {
+      "shot": "refused"
+    }
+  ]
+}

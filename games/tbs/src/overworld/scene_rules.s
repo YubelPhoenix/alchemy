@@ -40,6 +40,26 @@
 	.balign 4
 	.global gScene_MusicRules
 gScene_MusicRules:
+	scene_music Mournhollow, -1, -1, 22
+	scene_music MournhollowRecords, -1, -1, 22
+	scene_music MournhollowCottage, -1, -1, 22
+	scene_music MournhollowHome, -1, -1, 22
+	scene_music MournhollowProvisioner, -1, -1, 22
+	scene_music MournhollowEastHome, -1, -1, 22
+	scene_music ForsakenParish, -1, -1, 22
+	scene_music ForsakenParishHall, -1, -1, 22
+	scene_music ParishReaderHome, -1, -1, 22
+	scene_music ParishShelter, -1, -1, 22
+	scene_music ParishPantry, -1, -1, 22
+	scene_music ParishMenderHome, -1, -1, 22
+	scene_music Veilrest, -1, -1, 1
+	scene_music VeilrestFamilyHome, -1, -1, 1
+	scene_music VeilrestProvisioner, -1, -1, 1
+	scene_music VeilrestKitchen, -1, -1, 1
+	scene_music VeilrestLodging, -1, -1, 1
+	scene_music VeilrestInfirmary, -1, -1, 1
+	scene_music AqueductGallery, -1, -1, 18
+	scene_music AqueductRegulator, -1, -1, 18
 	area_music 1, -1, -1, 74
 	area_music 2, 90, -1, 19
 	area_music 2, 91, -1, 19
@@ -176,6 +196,57 @@ gScene_MusicRules:
 
 	.global gArea_NameRules
 gArea_NameRules:
+	.ifdef TBS_EDITION_EN
+	scene_name Mournhollow, -1, 9921
+	scene_name MournhollowRecords, -1, 9921
+	scene_name MournhollowCottage, -1, 9921
+	scene_name MournhollowHome, -1, 9921
+	scene_name MournhollowProvisioner, -1, 9921
+	scene_name MournhollowEastHome, -1, 9921
+	scene_name ForsakenParish, -1, 9952
+	scene_name ForsakenParishHall, -1, 9952
+	scene_name ParishReaderHome, -1, 9952
+	scene_name ParishShelter, -1, 9952
+	scene_name ParishPantry, -1, 9952
+	scene_name ParishMenderHome, -1, 9952
+	scene_name Veilrest, -1, 9953
+	scene_name VeilrestFamilyHome, -1, 9953
+	scene_name VeilrestProvisioner, -1, 9953
+	scene_name VeilrestKitchen, -1, 9953
+	scene_name VeilrestLodging, -1, 9953
+	scene_name VeilrestInfirmary, -1, 9953
+	scene_name AqueductGallery, -1, 10009
+	scene_name AqueductRegulator, -1, 10009
+	@ Original location names precede inherited vanilla area matches.
+	@ MsgForgottenGaolAreaLabel (12335) minus MsgDebugEntryName (2459).
+	scene_name GaolIntake, -1, 9876
+	scene_name GaolWard, -1, 9876
+	scene_name GaolArchive, -1, 9876
+	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
+	scene_name OssuaryGallery, -1, 9877
+	scene_name OssuaryVault, -1, 9877
+	@ MsgSurveyCavernAreaLabel (12337) minus MsgDebugEntryName (2459).
+	scene_name SurveyCavernEntrance, -1, 9878
+	scene_name SurveyCavernFlooded, -1, 9878
+	scene_name SurveyCavernExcavation, -1, 9878
+	scene_name SurveyCavernAncient, -1, 9878
+	scene_name SurveyCavernSanctuary, -1, 9878
+	@ MsgNorthroadAreaLabel (12338) minus MsgDebugEntryName (2459).
+	scene_name NorthroadWaystation, -1, 9879
+	scene_name NorthroadRefuge, -1, 9879
+	scene_name NorthroadStorehouse, -1, 9879
+	scene_name NorthroadHome, -1, 9879
+	scene_name NorthroadMoonlightVillage, -1, 10632
+	scene_name NorthroadMoonlightKeeperHome, -1, 10632
+	scene_name NorthroadMoonlightInn, -1, 10632
+	scene_name NorthroadMoonlightWesternHome, -1, 10632
+	scene_name NorthroadMoonlightEasternHome, -1, 10632
+	scene_name NorthroadMoonlightMeetingHouse, -1, 10632
+	scene_name NorthroadNytheraAccess, -1, 10632
+	scene_name NorthroadNytheraReflection, -1, 10632
+	scene_name NorthroadNytheraSpillway, -1, 10632
+	scene_name NorthroadNytheraReceiver, -1, 10632
+	.endif
 	area_name 0, -1, 0
 	area_name 1, -1, 1
 	area_name 2, -1, 2
@@ -363,7 +434,7 @@ gScene_BattleBackgroundRules:
 	backdrop ColossoBackdrop, ColosseumAzartMatch, ColosseumSatrageMatch, ColosseumNavampaMatch, BattleArena
 	backdrop AltmillerCaveBackdrop, AltmillerCaveEntrance, AltmillerCaveBabi, AltmillerCaveVialChest, AltmillerCaveSquall, AltmillerCaveCookieChest, AltmillerCaveDraught
 	backdrop AltmillerCaveBackdrop, LunpaFortressGroundFloor, LunpaFortressUpperFloor, LunpaFortressCave, LunpaFortressToadonpa
-	backdrop SuhallaDesertBackdrop, SuhallaDesertNorth, SuhallaDesertSouth
+	backdrop SuhallaDesertBackdrop, SuhallaDesertNorth, SuhallaDesertSouth, ObservatorySummit
 	backdrop CrossboneIsleCaveBackdrop, CrossboneIsleFirstFloor, CrossboneIsleSecondFloor, CrossboneIsleThirdFloor, CrossboneIsleFourthFloor, CrossboneIsleFifthFloor, CrossboneIsleSixthFloor, CrossboneIsleSeventhFloor, CrossboneIsleEighthFloor, CrossboneIsleNinthFloor
 	backdrop PirateShipBackdrop, PirateShip
 	backdrop SuhallaGateBackdrop, SuhallaGateCheckpoint, SuhallaGateDew
@@ -379,7 +450,7 @@ gScene_BattleBackgroundRules:
 	backdrop DesertBackdrop, Kalay
 	backdrop BeachBackdrop, Tolbi, Lalivero
 	@ Golden Sun: Ashfall: the Umbral Rift's own backdrops (graphics/battle_bg/umbral_rift.s).
-	backdrop UmbralRiftBackdrop, UmbralFountain, UmbralMaze, UmbralBeacon, UmbralCrossbone
+	backdrop UmbralRiftBackdrop, UmbralFountain, UmbralMaze, UmbralBeacon, UmbralCrossbone, UmbralNexus, UmbralFractured, UmbralArchive, ForbiddenSanctum
 	backdrop UmbralThroneBackdrop, UmbralThrone
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop

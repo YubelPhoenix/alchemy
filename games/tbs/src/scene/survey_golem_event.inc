@@ -59,6 +59,8 @@ static s32 SurveyGolem_RequestBattle(const struct SurveyGolemConfig *cfg) {
     return 0;
   }
   gSaveBlock.special = (u16)(s32)&ResourceId_SolSanctumBackdrop;
+  /* A newly requested battle cannot inherit an earlier victory. */
+  gSaveBlock.sequenceResult = 0;
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Event_SetAfterBattleDestination(cfg->scene, cfg->victoryEntrance);
   Event_SetDefeatDestination(-1, -1);

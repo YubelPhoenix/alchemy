@@ -78,6 +78,7 @@ main	rom_main_02	games/tbs/src/window/message_speed	.rodata
 main	rom_main_02	games/tbs/src/graphics/text/numwords	.rodata	en de
 main	rom_main_02	games/tbs/src/window/slidpal	.rodata
 main	rom_main_02	games/tbs/src/window/keyboard	.rodata
+main	rom_main_02	games/tbs/src/game/ashfall_lighting
 main	rom_main_03	games/tbs/src/system/far_call/GAME
 main	rom_main_03	games/tbs/src/game/game
 main	rom_main_03	games/tbs/src/game/experience_table
@@ -118,9 +119,7 @@ main	rom_main_07	games/tbs/src/battle/battle
 main	rom_main_07	games/tbs/src/battle/battle_data
 main	rom_main_07	games/tbs/src/battle/ability_staging
 main	rom_main_07	games/tbs/src/battle/battle_data_tail
-main	rom_main_07	games/tbs/src/battle/debug_presets
 main	rom_main_07	games/tbs/src/battle/battle_vars
-main	rom_main_07	games/tbs/src/battle/formations
 main	rom_main_08	games/tbs/src/system/far_call/BATTLE_ANIM
 main	rom_main_08	games/tbs/src/battle_anim/battle_anim	.text .data
 main	rom_main_08	games/tbs/src/battle_anim/battle_anim_composite
@@ -672,11 +671,30 @@ main	rom_tail_02	games/tbs/src/map/map_editor_northroadstorehouse/map
 main	rom_tail_02	games/tbs/src/map/map_editor_northroadhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_gaolintake/map
 main	rom_tail_02	games/tbs/src/map/map_editor_gaolward/map
+main	rom_tail_02	games/tbs/src/map/map_editor_mournhollow/map
+main	rom_tail_02	games/tbs/src/map/map_editor_mournhollowrecords/map
+main	rom_tail_02	games/tbs/src/map/map_editor_mournhollowcottage/map
+main	rom_tail_02	games/tbs/src/map/map_editor_mournhollowhome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_mournhollowprovisioner/map
+main	rom_tail_02	games/tbs/src/map/map_editor_parishexterior/map
+main	rom_tail_02	games/tbs/src/map/map_editor_parishhall/map
+main	rom_tail_02	games/tbs/src/map/map_editor_veilrestexterior/map
+main	rom_tail_02	games/tbs/src/map/map_editor_veilrestinfirmary/map
+main	rom_tail_02	games/tbs/src/map/map_editor_parishreaderhome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_parishshelter/map
+main	rom_tail_02	games/tbs/src/map/map_editor_aqueductgallery/map
+main	rom_tail_02	games/tbs/src/map/map_editor_aqueductregulator/map
 main	rom_tail_02	games/tbs/src/map/map_editor_blackmere/map
 main	rom_tail_02	games/tbs/src/map/map_editor_blackmeredepot/map
 main	rom_tail_02	games/tbs/src/map/map_editor_gaolarchive/map
+main	rom_tail_02	games/tbs/src/map/map_editor_ossuarygallery/map
+main	rom_tail_02	games/tbs/src/map/map_editor_ossuaryvault/map
 main	rom_tail_02	games/tbs/src/map/map_editor_blackmerehome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_blackmere_workshop/map
+main	rom_tail_02	games/tbs/src/map/map_editor_blackmere_familyhome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_blackmere_clerkhome/map
 main	rom_tail_03	games/tbs/src/graphics/sprite/sprites	.rodata.c
+main	rom_tail_03	games/tbs/src/graphics/monster/tla_monsters	.rodata
 main	rom_tail_03	games/tbs/src/field/atropos_aura_data	.rodata
 36f	text	games/tbs/src/menu/entry/title
 36f	text	games/tbs/src/menu/title
@@ -1077,3 +1095,38 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 468	text	games/tbs/src/scene/entry/gaol
 468	text	games/tbs/src/scene/gaol
 468	text	games/tbs/src/scene/import/gaol
+main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
+main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
+main	rom_tail_02	games/tbs/src/map/map_editor_veilrestprovisioner/map
+main	rom_tail_02	games/tbs/src/map/map_editor_veilrestkitchen/map
+main	rom_tail_02	games/tbs/src/map/map_editor_veilrestlodging/map
+main	rom_tail_02	games/tbs/src/map/fab_port_veylan/map
+main	rom_tail_02	games/tbs/src/map/fab_veylan_storehouse/map
+main	rom_tail_02	games/tbs/src/map/fab_veylan_lodging/map
+main	rom_tail_02	games/tbs/src/map/map_editor_mournholloweasthome/map
+main	rom_main_02	games/tbs/src/field/naval_eastern
+main	rom_tail_02	games/tbs/src/map/fab_veylan_netmaker/map
+main	rom_tail_02	games/tbs/src/map/fab_veylan_quay_home/map
+main	rom_tail_02	games/tbs/src/map/fab_veylan_pilot_home/map
+main	rom_tail_02	games/tbs/src/map/fab_rift_nexus/map
+main	rom_tail_02	games/tbs/src/map/fab_rift_fractured/map
+main	rom_tail_02	games/tbs/src/map/fab_rift_archive/map
+main	rom_tail_02	games/tbs/src/map/fab_forbidden_sanctum/map
+main	rom_tail_02	games/tbs/src/map/fab_observatory_desert_hall/map
+main	rom_tail_02	games/tbs/src/map/fab_observatory_desert_summit/map
+main	rom_tail_02	games/tbs/src/map/fab_hr_f1/map
+main	rom_tail_02	games/tbs/src/map/fab_hr_f2/map
+main	rom_tail_02	games/tbs/src/map/fab_hr_f3/map
+main	rom_tail_02	games/tbs/src/map/fab_moonlight_keeper_home/map
+main	rom_tail_02	games/tbs/src/map/fab_moonlight_inn/map
+main	rom_tail_02	games/tbs/src/map/fab_moonlight_western_home/map
+main	rom_tail_02	games/tbs/src/map/fab_moonlight_eastern_home/map
+main	rom_tail_02	games/tbs/src/map/fab_moonlightmeeting/map
+main	rom_tail_02	games/tbs/src/map/fab_moonlightvillage/map
+main	rom_tail_02	games/tbs/src/map/fab_nythera_access/map
+main	rom_tail_02	games/tbs/src/map/fab_nythera_reflection/map
+main	rom_tail_02	games/tbs/src/map/fab_nythera_spillway/map
+main	rom_tail_02	games/tbs/src/map/fab_nythera_receiver/map
+main	rom_tail_02	games/tbs/src/battle/formations
+main	rom_tail_02	games/tbs/src/battle/debug_presets

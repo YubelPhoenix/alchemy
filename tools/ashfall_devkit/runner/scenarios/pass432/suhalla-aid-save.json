@@ -1,0 +1,127 @@
+{
+  "name": "suhalla-aid-save",
+  "note": "Diagnostic fixture; ordinary native input. Verify the actual text visually.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Suhalla",
+    "entrance": 1,
+    "xz": [
+      296,
+      352
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xa28"
+    ],
+    "clear": [
+      "0xa1d",
+      "0x9a7"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Suhalla",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "talk-first"
+    },
+    {
+      "until": {
+        "dialogue": "closed"
+      },
+      "max": 16,
+      "wait": 1,
+      "hold": 0.15,
+      "shots": true
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "scene": "SceneId_Suhalla"
+      }
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xa28",
+          "0xa1d",
+          "0x9a7"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Suhalla",
+        "flags": {
+          "0xa28": 1,
+          "0xa1d": 0,
+          "0x9a7": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.08,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 10
+      }
+    },
+    {
+      "shot": "reloaded-talk"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.9
+    }
+  ]
+}

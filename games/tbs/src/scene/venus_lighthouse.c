@@ -1177,6 +1177,35 @@ static void VenusLighthouse_SearchLockedDoor(void) {
   Event_End();
 }
 
+/* A separate contact on the western approach, not the optional duel.
+ * She hears the player's answer herself; never infer it from a private report. */
+static void VenusLighthouse_MysteryRoadContact(void) {
+  if (!GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_MYSTERY_DONE) ||
+      GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) ||
+      GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET) ||
+      !Actor_GetById(ACTOR_VENUS_MYSTERY_LEADER))
+    return;
+  Actor_FaceActor(ACTOR_VENUS_MYSTERY_LEADER, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VENUS_MYSTERY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardMysteryRoadQuestion);
+  Event_ShowMessageThenWait(ACTOR_VENUS_MYSTERY_LEADER, 0, 20);
+  Event_SetMessageId(MsgWeyardMysteryRoadChoice);
+  FieldMessage_ShowAtActor(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Event_SetMessageId(MsgWeyardMysteryRoadAnswer);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 10);
+    GameFlag_Set(FLAG_WEYARD_MYSTERY_ROAD_ANSWERED);
+  } else {
+    Event_SetMessageId(MsgWeyardMysteryRoadRefuse);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 10);
+  }
+  Event_SetMessageId(MsgWeyardMysteryRoadReply);
+  Event_ShowMessageThenWait(ACTOR_VENUS_MYSTERY_LEADER, 0, 20);
+  GameFlag_Set(FLAG_WEYARD_MYSTERY_ROAD_MET);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_SOLDIER_TELLING_OF_THE_ATTACK, 0);
+}
+
 /// At Venus Lighthouse Entry, talking to the soldier by the entrance (or
 /// reading his mind): "Venus Lighthouse was attacked by strange wanderers..."
 /// He flickers ten times and is gone (FLAG_VENUS_LIGHTHOUSE_ATTACK_TOLD), and
@@ -1191,6 +1220,7 @@ static void VenusLighthouse_HearOfTheAttack(void) {
   flickersLeft = 10;
   flickerDelay = 8;
   Event_ShowMessageThenWait(ACTOR_SOLDIER_TELLING_OF_THE_ATTACK, 0, 20);
+  VenusLighthouse_MysteryRoadContact();
   do {
     Actor_ConfigureSpriteColor(ACTOR_SOLDIER_TELLING_OF_THE_ATTACK,
                                SPRITE_COLOR_HIDDEN);
@@ -1382,38 +1412,10 @@ static inline void VenusLighthouse_DrawSecondPath(void) {
 }
 
 /// Searching the statue in VenusLighthouseGroundFloor: "The statue speaks to
-/// Isaac's soul..." The room flashes, the path it opens changes (the first time
-/// by the frame counter's parity, then to the other path) and its cells are
-/// redrawn, and the camera shows it.
-static void VenusLighthouse_SearchStatue(void) {
-  struct FieldWork *work;
-
-  work = gFieldWork;
-  work->revealFrames = 0;
-  work->busy = 1;
-  Event_Start();
-  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
-  FieldMessage_Show(MsgVenusStatueSpeaksIsaacSoulYe, 1);
-  PaletteFade_ApplySource(PALETTE_TINT_NONE, PALETTES_ALL);
-  PaletteFade_ApplyTarget(PALETTE_TINT_PALE, PALETTES_ALL);
-  PaletteFade_StartInterpolation(120);
-  Event_WaitFrames(100);
-  Event_PlaySong(SE_SWIRL);
-  Event_WaitFrames(30);
-  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
-  PaletteFade_StartInterpolation(60);
-  Event_WaitFrames(70);
-  // The first consultation selects a route; later consultations alternate it.
-  if (Event_GetFlag(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) == 0) {
-    if (Event_GetFlag(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH) == 0) {
-      if ((gFrameCount & 1) != 0) {
-        GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH);
-      } else {
-        GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
-      }
-    }
-  }
-  if (Event_GetFlag(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) == 0) {
+/// Isaac's soul..." The player chooses which path to open. Both routes use
+/// the original cell panels and can be selected again at any time.
+static void VenusLighthouse_SelectPath(s32 first) {
+  if (first) {
     GameFlag_Set(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH);
     GameFlag_Clear(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
     VenusLighthouse_DrawFirstPath();
@@ -1422,14 +1424,58 @@ static void VenusLighthouse_SearchStatue(void) {
     GameFlag_Clear(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH);
     VenusLighthouse_DrawSecondPath();
   }
+}
+
+static void VenusLighthouse_SearchStatue(void) {
+  struct FieldWork *work;
+  s32 first, revisiting;
+
+  work = gFieldWork;
+  work->revealFrames = 0;
+  work->busy = 1;
+  Event_Start();
+  Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_STAND);
+  /* Reopening the statue is a reversible route decision, not a forced
+   * rerun of the lengthy light/camera sequence. Normalize inconsistent old
+   * flags through the original initial selection prompt. */
+  revisiting = !!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) !=
+      !!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH);
+  if (!!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) !=
+      !!GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_SECOND_PATH)) {
+    first = GameFlag_Get(FLAG_VENUS_LIGHTHOUSE_FIRST_PATH) != 0;
+    Event_SetMessageId(first ? MsgWeyardVenusSwitchSecond : MsgWeyardVenusSwitchFirst);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 1);
+    if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 1) != 0) {
+      Event_End();
+      work->busy = 0;
+      return;
+    }
+    first = !first;
+  } else {
+    FieldMessage_Show(MsgVenusStatueSpeaksIsaacSoulYe, 1);
+    Event_SetMessageId(MsgWeyardVenusPathChoice);
+    Event_OpenMessage(ACTOR_PARTY_LEADER, 1);
+    first = Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 1) == 0;
+  }
+  PaletteFade_ApplySource(PALETTE_TINT_NONE, PALETTES_ALL);
+  PaletteFade_ApplyTarget(PALETTE_TINT_PALE, PALETTES_ALL);
+  PaletteFade_StartInterpolation(revisiting ? 20 : 120);
+  Event_WaitFrames(revisiting ? 16 : 100);
+  Event_PlaySong(SE_SWIRL);
+  Event_WaitFrames(revisiting ? 10 : 30);
+  PaletteFade_ApplyTarget(RGB(31, 31, 31), PALETTES_ALL);
+  PaletteFade_StartInterpolation(revisiting ? 15 : 60);
+  Event_WaitFrames(revisiting ? 20 : 70);
+  VenusLighthouse_SelectPath(first);
   PaletteFade_ApplyTarget(PALETTE_TINT_NONE, PALETTES_ALL);
   PaletteFade_StartInterpolation(20);
-  Event_WaitFrames(40);
+  Event_WaitFrames(revisiting ? 20 : 40);
   // Follow the revealed path after the statue and color effect have finished.
-  FieldCamera_SetSpeed(PIXELS(1) / 2, PIXELS(1) / 16);
+  FieldCamera_SetSpeed(revisiting ? PIXELS(2) : PIXELS(1) / 2,
+                       revisiting ? PIXELS(1) / 4 : PIXELS(1) / 16);
   FieldCamera_MoveTo(PIXELS(456), -1, PIXELS(542), 1);
   FieldCamera_WaitForArrival();
-  Event_WaitFrames(50);
+  Event_WaitFrames(revisiting ? 20 : 50);
   FieldCamera_MoveTo(PIXELS(456), -1, PIXELS(423), 1);
   FieldCamera_WaitForArrival();
   Event_End();
@@ -2810,6 +2856,40 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
     Event_SetMessageId(MsgWeyardMysteryGateWarningReply);
     VenusLighthouse_MysterySays();
   }
+  if (GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_MET)) {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_MYSTERY_ROAD_ANSWERED) ?
+        MsgWeyardMysteryRoadRecallAnswer : MsgWeyardMysteryRoadRecallRefusal);
+    VenusLighthouse_MysterySays();
+  }
+  // Both of us witnessed the fragment inquiry. Respect the player's choice
+  // about the sketch; do not assume the palace copy has actually been read.
+  if (GameFlag_Get(FLAG_WEYARD_FRAGMENT_INQUIRY_DONE)) {
+    if (GameFlag_Get(FLAG_WEYARD_FRAGMENT_PUBLIC_COPY)) {
+      Event_SetMessageId(MsgWeyardFragmentVenusCopyIsaac);
+      VenusLighthouse_IsaacAnswers();
+      Event_SetMessageId(MsgWeyardFragmentVenusCopyReply);
+    } else {
+      Event_SetMessageId(MsgWeyardFragmentVenusPrivateIsaac);
+      VenusLighthouse_IsaacAnswers();
+      Event_SetMessageId(MsgWeyardFragmentVenusPrivateReply);
+    }
+    VenusLighthouse_MysterySays();
+  }
+  // Give the player agency over sharing independent field evidence. The
+  // record says nothing about Heart's visit, and refusal never stalls the duel.
+  if (GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+    if (!GameFlag_Get(FLAG_WEYARD_SURVEY_EVIDENCE_SHARED)) {
+      Event_SetMessageId(MsgWeyardSurveyMysteryChoice);
+      Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+      if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+        Event_SetMessageId(MsgWeyardSurveyMysteryEvidence);
+        VenusLighthouse_IsaacAnswers();
+        Event_SetMessageId(MsgWeyardSurveyMysteryReply);
+        VenusLighthouse_MysterySays();
+        GameFlag_Set(FLAG_WEYARD_SURVEY_EVIDENCE_SHARED);
+      }
+    }
+  }
   Event_SetMessageId(MsgDarkMystery12);
   VenusLighthouse_MysterySays();
   VenusLighthouse_IsaacAnswers();
@@ -2825,6 +2905,8 @@ static void VenusLighthouse_TalkToMysteryLeader(void) {
     Event_End();
     return;
   }
+  // A stale victory from another encounter cannot settle this duel.
+  gSaveBlock.sequenceResult = 0;
   // Her bind: a thunderclap, the whole screen white and a jolt, then the
   // white fades and the shake settles. Garet, Ivan and Mia are not on the
   // map (only the leader walks the field); their lines say what she did, and
@@ -2884,7 +2966,8 @@ static void VenusLighthouse_MysteryLeaderAftermath(void) {
   WaitFrames(1);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  if (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult == 999) {
+  if (gSaveBlock.sequenceResult != 1 ||
+      GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) {
     // Release the fixed camera before player control returns.
     FieldCamera_MoveTo(-1, -1, -1, 0);
     Event_End();
@@ -2968,7 +3051,8 @@ static void VenusLighthouse_SetupMystery(void) {
   Actor_FaceDirection(ACTOR_VENUS_MYSTERY_LEADER, FACING_WEST, 0);
   if (GameFlag_Get(FLAG_DARK_MYSTERY_PENDING) &&
       gSaveBlock.entrance == VENUS_LIGHTHOUSE_ENTRY_FROM_MYSTERY_BATTLE &&
-      gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult != 999)
+      gSaveBlock.sequenceResult == 1 &&
+      !GameFlag_Get(FLAG_KEEP_PARTY_POSITION))
     VenusLighthouse_MysteryLeaderAftermath();
   else
     GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);

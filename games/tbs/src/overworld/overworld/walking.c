@@ -4,6 +4,7 @@
 // Part of overworld.c.
 
 #include "../overworld_internal.h"
+#include "ashfall_naval_pilot.h"
 
 // The fields of struct Unit that Field_UpdateWalking reads (see its tag).
 #ifndef UBFIX
@@ -226,6 +227,11 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
   s32 accumulatedDistance;
   s32 fullEncounterRate;
 
+#if ASHFALL_NAVAL_PILOT
+  if (work != NULL && work->mode == ACTOR_SYSTEM_WORLD_MAP &&
+      NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode))
+    return;
+#endif
   partyHurt = 0;
   if (work == NULL)
     return;

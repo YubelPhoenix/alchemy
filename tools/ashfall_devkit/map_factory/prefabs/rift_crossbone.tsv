@@ -1,0 +1,7 @@
+# Crossbone native palette and architecture; redevelopment prototype, not an active scene.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	void	map_191	0	0	1	1	wall		0	black void
+terrain	stone	map_191	5	7	3	3	floor		0	local flagstone
+autotile	hall	map_191	0	2	22	20	border=3,hcol=7,vrow=8,floor=7:6		0	native crossbone walls
+prefab	statue	map_191	3	5	1	2	monument		0	stone memorial
+prefab	spike	map_191	4	11	1	1	obstruction		0	native triangular obstruction

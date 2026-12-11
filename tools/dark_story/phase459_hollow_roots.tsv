@@ -1,0 +1,11 @@
+# Hollow Roots mechanisms and resolution
+13045	MsgHollowRootsEntry	The roots are exposed.\nDescend into the hollow?{end_now}
+13046	MsgHollowRootsWest	The western weight shifts.\nWater falls in the roots.{end_wait}
+13047	MsgHollowRootsEast	The eastern weight shifts.\nThe channel is draining.{end_wait}
+13048	MsgHollowRootsFrostWait	The current is too strong.\nBoth weights must move.{end_wait}
+13049	MsgHollowRootsCross	The outlet freezes.\nA stone path is exposed.{end_wait}
+13050	MsgHollowRootsGuardian	The roots writhe.\nChallenge the blight?{end_now}
+13051	MsgHollowRootsReward	The blight has lifted.\nReceived Fur Boots.{end_wait}
+13052	MsgHollowRootsFull	The boots remain here.\nMake room in your pack.{end_wait}
+13053	MsgHollowRootsDone	Clear water runs here.\nThe roots can heal now.{end_wait}
+13054	MsgHollowRootsHint	Two stone weights control\nthe water. Freeze the\noutlet once both move.{end_wait}

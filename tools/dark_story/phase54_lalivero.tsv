@@ -10,10 +10,10 @@
 09976	MsgLaliveroBabisMostPreciousBelongingIsKept	Babi's most guarded\npossession is kept here.{page_break}No one is permitted\ninside.{end_wait}
 10445	MsgLaliveroIodemOfTolbiDoesntSeemToo	Iodem speaks calmly\nabout the fallen tower.{page_break}Perhaps he's trying\nto keep the rest\nof us from panicking.{end_wait}
 10439	MsgLaliveroNoTrespassingDangerBeyondThisPoint	Keep out. The passage\nbeyond this point is\nnot safe.{end_wait}
-10430	MsgLaliveroLeavingLalivero	Are you leaving\nLalivero?{end_now}
+10430	MsgLaliveroLeavingLalivero	After all that happened,\nare you leaving Lalivero?{end_now}
 10424	MsgLaliveroWasToldLetInIf	I was told to admit you\nif you came here.{page_break}The way is open. Go on.{end_wait}
 09876	MsgLaliveroMoreTolbisSoldiersLayDefeated	More of Tolbi's soldiers\nhave fallen. How many\nmust suffer before it ends?{end_wait}
-10382	MsgLaliveroWhereGoingIsaacIodemAsked	Where are you going,\n{actor_name:1}? Iodem asked us\nto wait. Did you forget?{end_now}
+10382	MsgLaliveroWhereGoingIsaacIodemAsked	Where are you going,\n{actor_name:1}? Iodem asked us\nto wait. We owe him that.{end_now}
 10405	MsgLaliveroBabiToldMeShipAncients	Babi spoke of an ancient\nship, a vessel unlike\nanything built today.{end_wait}
 10416	MsgLaliveroThoughtShipWeSawAt	I thought the ship at\nIdejima belonged to Babi.\nWas I mistaken?{end_wait}
 10423	MsgLaliveroWhereGoingArentWeTaking	Where are you going?\nBabi's ship is still\nat the wharf.{page_break}Come on. We have to\nsee where it can\ntake us.{end_wait}
@@ -35,12 +35,12 @@
 10429	MsgLaliveroWhereCouldActorBeNowIm	Where is {actor_name:7} now?\nI cannot stop worrying\nabout her.{end_wait}
 10433	MsgLaliveroISawTheBeaconOfVenus	Venus Lighthouse lit\nup the night sky.{page_break}For a moment, I thought\nthe whole coast was\non fire.{end_wait}
 10434	MsgLaliveroTheExplosionInTheVenusRuins	The blast from the ruins\nbrought Babi's tower\ndown.{page_break}We spent years building\nit. Gone in a moment.{end_wait}
-10435	MsgLaliveroThePeninsulaBehindVenusLighthouseIs	The land beyond Venus\nLighthouse has sunk\nbeneath the sea.{page_break}I knew the earth shook.\nI never imagined this.{end_wait}
-10436	MsgLaliveroICantBelieveYouEscapedVenus	You escaped Venus\nLighthouse? I can hardly\nbelieve it.{page_break}The tunnel beneath it\nmust have brought you\nback safely.{end_wait}
+10435	MsgLaliveroThePeninsulaBehindVenusLighthouseIs	The peninsula is gone.\nThe sea has swallowed\nthe road beyond Venus.{page_break}I keep looking there,\nas though the land\nwill come back.{end_wait}
+10436	MsgLaliveroICantBelieveYouEscapedVenus	You escaped Venus?\nThe tunnel beneath it\nbrought you back alive.{page_break}Not everyone has made\nit home. We still wait\nfor those lost at sea.{end_wait}
 10437	MsgLaliveroIfYouDefeatedThatEvilBunch	You survived them?\nThen maybe I could\nlearn to fight too.{page_break}Next time, I want\nto be able to help.{end_wait}
 10438	MsgLaliveroActorJumpedIntoTheOceanFrom	{actor_name:7} fell from the\nlighthouse into the sea?{page_break}How could she survive\na fall like that?{end_wait}
 10425	MsgLaliveroApparentlyAShipHasBeenDocked	A ship has been hidden\nat this wharf all along.{page_break}It must be unlike any\nvessel we have seen.{end_wait}
-10440	MsgLaliveroIAmAllHealedNowBut	The wounds are gone.\nI still wake up hearing\nthe fighting.{page_break}I cannot go through\nthat again.{end_wait}
+10440	MsgLaliveroIAmAllHealedNowBut	My wounds have closed.\nBut every shout takes\nme back to that day.{page_break}I won't return to the\narena in Tolbi.\nNot for any prize.{end_wait}
 10441	MsgLaliveroIWantedToBeAPart	I wanted to be brave.\nNow I know how\nfrightened I was.{end_wait}
 10442	MsgLaliveroIfActorUsedHerGreatPowers	If {actor_name:7} used her power{pause_20_skippable},\nshe may still be alive.{page_break}But the sea is merciless.\nI fear what she faced\nout there.{end_wait}
 10443	MsgLaliveroAfterEverythingThatsHappenedLaliveroNo	We used to leave our\ndoors open at night.{page_break}No one does that now.{end_wait}
@@ -50,3 +50,5 @@
 10448	MsgLaliveroYouMustBeGreatWarriorsTo	You must be formidable\nto have survived that.{page_break}Would you take me on\nas an apprentice?{end_wait}
 10449	MsgLaliveroActorWouldBeFineEvenAfter	I pray that\n{actor_name:7} survived.{page_break}But wanting it does\nnot make it true.{end_wait}
 10426	MsgLaliveroThisSureSeemsLikeAStrange	A strange place to moor\nBabi's private vessel.\nWhat was he hiding?{end_wait}
+10431	message	Wherever you go next,\nplease come back alive.\nWe've lost enough.{end_wait}
+10432	message	You're staying?{page_break}I am glad. For once,\nwe need people to stay,\nnot more heroes to lose.{end_wait}

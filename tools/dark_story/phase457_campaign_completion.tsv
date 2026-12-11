@@ -1,0 +1,5 @@
+# Mandatory Vault scene; original lines, preserve runtime tokens.
+04634	message	I care for {actor_name:3},{pause_20_skippable}\nbut the rod was lost\nwhile in his charge.{end_wait}
+04635	message	His powers may find\nwhat my guards could not.\nHe must recover the rod.{end_wait}
+04723	message	I won't enter your minds\nagain without asking.{end_wait}
+04882	message	We must wait for\nDodonpa to name a price.{page_break}Hammet is worth more\nalive. For now, that is\nall we have.{end_wait}

@@ -2,10 +2,10 @@
 	.section .rodata
 	.global Field_Map192
 Field_Map192:
-	map_header 0, 0, 32, 26, 3, 2, 1, 0, 2, 2, 0, 0
+	map_header 0, 0, 68, 32, 3, 2, 1, 0, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 0xff, 0xff
-	map_layer 32, 0, 16, 16, 0, 0, 0xff, 0xff
-	map_layer 0, 26, 16, 16, 0, 0, 0xff, 0xff
+	map_layer 68, 0, 16, 16, 0, 0, 0xff, 0xff
+	map_layer 0, 32, 16, 16, 0, 0, 0xff, 0xff
 	map_offset Field_Map192, .LField_Map192_METATILES
 	map_offset Field_Map192, .LField_Map192_SHAPES
 	map_offset Field_Map192, .LField_Map192_GRID

@@ -1,0 +1,211 @@
+{
+  "about": "Authoritative record of what must not silently disappear or change. pass_gate.py checks every anchor every pass and reports any removal, rewording or contradiction for HUMAN REVIEW; it never rewrites canon. Narrative wording lives in docs/ashfall-current-canon.md; this file only points at it. Change an entry only with the author's approval, recorded in approved_change.",
+  "canon_document": "docs/ashfall-current-canon.md",
+  "original_characters": [
+    {
+      "id": "aja",
+      "name": "Aja",
+      "tracker": "aja",
+      "canon_heading": "### Aja",
+      "protected": [
+        "Majesty of Ruin V21 battle theme (approved)",
+        "Convergence transported Masanari to Weyard after her failure in Yatagarasu; conquest remains her objective."
+      ],
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
+    },
+    {
+      "id": "ash-jenna",
+      "name": "Ash Jenna",
+      "tracker": "ash-jenna",
+      "canon_heading": "### Ash Jenna",
+      "protected": [
+        "Vale is her permanent optional superboss location; existing narrative appearances and ordinary Suhalla optional battle retained."
+      ],
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation; supersedes older location-only phrasing."
+    },
+    {
+      "id": "mystery",
+      "name": "???",
+      "tracker": "mystery",
+      "canon_heading": "### ???",
+      "protected": [
+        "tools/dark_story/approved_mystery_prebattle.txt",
+        "tools/dark_story/phase118_mystery_leader.tsv",
+        "solo encounter at the western approach outside Venus Lighthouse",
+        "identity never revealed",
+        "Among the most powerful in Ashfall; intended to execute Heart for her betrayal."
+      ],
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
+    },
+    {
+      "id": "heart",
+      "name": "Heart",
+      "tracker": "heart",
+      "canon_heading": "### Heart",
+      "protected": [
+        "tools/dark_story/phase38_heart.tsv",
+        "hatred concerns Matthew, not Isaac",
+        "Dark Dawn betrayal with Spade; facial disfigurement and missing horn; spared for usefulness."
+      ],
+      "approved_change": "Author clarification, December 6, 2026, Pass 457 conversation."
+    },
+    {
+      "id": "kegare",
+      "name": "Kegare",
+      "tracker": "kegare",
+      "canon_heading": "### Kegare",
+      "protected": [
+        "tools/dark_story/phase33_kegare.tsv"
+      ]
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "tracker": "sarah",
+      "canon_heading": "### Sarah",
+      "protected": [
+        "tools/dark_story/phase80_sarah.tsv",
+        "family relationship never asserted"
+      ]
+    }
+  ],
+  "separate_assignments": [
+    {
+      "id": "wraith",
+      "name": "Vengeful Wraith",
+      "tracker": "wraith",
+      "canon_heading": "### Vengeful Wraith",
+      "protected": [
+        "tools/dark_story/phase_karis.tsv",
+        "final revelation \"Dad...\"",
+        "separate from the six lead arcs"
+      ]
+    }
+  ],
+  "sequel_continuity": "All six original character arcs stay open for The Lost Age; ending row must not resolve them (tracker: ending).",
+  "locations": "Every tracker row in groups Settlements and Dungeons has a manifest docs/locations/<id>.json (checked).",
+  "geography": [
+    {
+      "id": "varethia",
+      "name": "Varethia",
+      "status": "experimental continent (established; not an unimplemented concept: tracker policy, Pass 456)",
+      "source": [
+        "games/tbs/include/ashfall_extended_world.h",
+        "games/tbs/include/ashfall_naval_pilot.h",
+        "tools/ashfall_devkit/runner/naval_extended_ports.py",
+        "games/tbs/src/map/fab_port_veylan/map.s"
+      ],
+      "landing": {
+        "water": [
+          7888,
+          3928
+        ],
+        "land": [
+          7912,
+          3928
+        ]
+      },
+      "sites": {
+        "Port Veylan": [
+          7928,
+          3940
+        ],
+        "Caer Vareth": [
+          9372,
+          4820
+        ],
+        "Eldermere": [
+          9156,
+          3520
+        ],
+        "The Hollow Crown": [
+          8192,
+          5132
+        ],
+        "Dunrath Citadel": [
+          8744,
+          4256
+        ],
+        "The Sepulcher of Kings": [
+          8508,
+          3632
+        ]
+      },
+      "notes": "Coordinates from the Pass 425 survey. Sites other than Port Veylan are provisional icons; names Dunrath and Sareth are provisional (Pass 455). Never hijack the ending-related Lalivero wharf."
+    },
+    {
+      "id": "namaris",
+      "name": "Namaris",
+      "status": "experimental continent (established)",
+      "source": [
+        "games/tbs/include/ashfall_extended_world.h",
+        "tools/ashfall_devkit/runner/naval_extended_ports.py"
+      ],
+      "landing": {
+        "water": [
+          10068,
+          9868
+        ],
+        "land": [
+          10068,
+          9892
+        ]
+      },
+      "sites": {
+        "Sareth": [
+          10084,
+          9908
+        ],
+        "Temple of Aion": [
+          11524,
+          11612
+        ],
+        "The Erebian Depths": [
+          10184,
+          11284
+        ],
+        "Sanctum of the First Silence": [
+          11524,
+          10152
+        ]
+      },
+      "notes": "No dock connected to Lalivero (0/28, Pass 425). Provisional sites, not scenes."
+    }
+  ],
+  "flag_ownership": {
+    "gpt": [
+      "0xb13",
+      "0xcff"
+    ],
+    "claude": [
+      "0xd00",
+      "0xebf"
+    ]
+  },
+  "approved_decisions": [
+    "Heart and ??? battle themes approved; Sovereign retired (tracker: music)",
+    "Ash Jenna’s permanent optional superboss remains in Vale; existing narrative appearances remain; ??? belongs at the Venus Lighthouse exterior; the miner is retired (canon section 6)",
+    "Umbral Rift must represent converging worlds, not a conventional dark dungeon (user direction, Pass 448)",
+    "Aqueduct design rejected by the user (Pass 376); the Pass 372 player-first proposal awaits a decision",
+    "Observatory, Hollow Roots and Forbidden Sanctum are reserved for genuine Claude recovery (handoffs Pass 445-448)",
+    "Every pass: genuine vanilla dialogue replacements recorded separately from additions",
+    "No main merge without explicit authorization",
+    "Buried Observatory: Suhalla Desert near Heart's battle site; its records name the Apollo Lens and hint at recent use, no full explanation (author, 2026-12-06)",
+    "Hollow Roots: beneath Kolima Forest after the curse is lifted; a light trace of Aja's timber campaign, no new Aja scene (author, 2026-12-06)",
+    "Forbidden Sanctum: beyond the Umbral Rift's optional Ritual room; never reveals ???'s identity (author, 2026-12-06)",
+    "2026-12-06: earlier Ash Jenna stays in Vale wording refers only to the optional superboss location.",
+    "2026-12-06: author approved Sunken Aqueduct architectural redesign direction: northern feeds, animated waterfalls, coherent stone channels, water-level puzzles, regulator and lower cistern. Earlier visual rejection remains historical; final visual approval is not granted. Claude owns implementation.",
+    "December 7 author authorization: Venus #11258 may be revised or removed. Pass457 unknown branch now uses anonymous behavioral foreshadowing; known branch and all other protected dialogue retained."
+  ],
+  "retired_terms": [
+    "Tideglass",
+    "Tide Shard",
+    "shared-tide",
+    "harbor child",
+    "sentient blade",
+    "phantom Ivan",
+    "trapped miner",
+    "Bloom"
+  ],
+  "retired_terms_note": "From canon section 4. A new or revised message containing one is flagged for human review, never rewritten automatically; ordinary words like awakening are not retired."
+}

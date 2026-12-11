@@ -1,0 +1,81 @@
+{
+  "name": "expanded-west-compare-side",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralCrossbone",
+    "entrance": 1,
+    "xz": [
+      146,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb25",
+      "0xb27"
+    ],
+    "clear": [
+      "0xb24",
+      "0xb26"
+    ],
+    "shortcut_l": "0x890"
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.15,
+      "wait": 0.3
+    },
+    {
+      "press": "L",
+      "hold": 0.35,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb24": 1,
+          "0xb25": 1,
+          "0xb26": 0,
+          "0xb27": 1
+        }
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "shot": "trace"
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "shot": "compare"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xb24": 1,
+          "0xb25": 1,
+          "0xb26": 1,
+          "0xb27": 1
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

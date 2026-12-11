@@ -1,0 +1,96 @@
+{
+  "name": "suhalla-storm-warning",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SuhallaDesertNorth",
+    "entrance": 0,
+    "xz": [
+      56,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x8e2",
+      "0x9a0",
+      "0x160"
+    ],
+    "clear": [
+      "0x9b6",
+      "0x9b7",
+      "0x1b7"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x9b6": 1
+        }
+      }
+    },
+    {
+      "until": {
+        "dialogue": "open"
+      },
+      "max": 10,
+      "wait": 1,
+      "hold": 0.1
+    },
+    {
+      "shot": "line-first"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-2"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-3"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-4"
+    },
+    {
+      "press": "A",
+      "hold": 0.12,
+      "wait": 1.7
+    },
+    {
+      "shot": "line-5"
+    },
+    {
+      "free": true,
+      "max": 30,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0x9b6": 1
+        }
+      }
+    }
+  ]
+}

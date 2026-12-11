@@ -1,0 +1,49 @@
+{
+  "prior_records": 1174,
+  "summary": {
+    "total": 1177,
+    "included_report_bytes": 923,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 861,
+      "failed": 289,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122\u20131129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130\u20131134: five native diagnostic reports; initial host compile failures retained separately. Pass459 character return 1135\u20131143: three fixture-start failure reports and six exact-build native diagnostic passes; three earlier ELF-path failures, two inherited host failures, and the initial duplicate catalogue registration retained as supplementary logs. Pass459 throne 1144\u20131148: one failed exact-coordinate intermediate test, two intermediate passes, two final corrected native passes. Earlier archives remain prerequisites. Initial bank check missing executable and interrupted corrected build retained as logs. Pass459 Parish 1149\u20131157: four initial native facing/input failures retained, one connected world-map-to-hearing and four corrected NPC passes. Rejected preview, original dialogue width failure, historical test failures and wrong bank-report invocation retained as supplementary evidence. Pass459 Parish TLA art 1158\u20131160: exact-build connected hearing and two local traversal/visual captures. Rejected preview and initial bank invocation retained separately. Pass459 wage retry/QoL 1161\u20131169: eight exact-build native diagnostic passes, one input-limit failure retained; cursor trace and build logs supplementary. Historical archives remain required. Pass459 closure verification 1170\u20131174: initial Waystation inventory assertion failure retained, corrected 95-step route, Altmiller 136-step puzzle, 21-step actual-save Draught and 12-step rescue (diagnostic relocation). Broad host run interrupted; no suite pass claimed. Pass459 hard-gate verification 1175\u20131177: fresh Survey guardian victory and reward reload; Ossuary earned gallery/register then byte-exact Continue into actual guardian, Spirit Armlet and crypt Vigil Ring. Prior archives required; not natural campaign starts."
+  },
+  "new_records": [
+    {
+      "index": 1175,
+      "sha256": "f30ec7b6e0e003ce915201427aa54175f91cece707e78797b605113159b72171",
+      "scenario": "survey-five-room-guardian-route",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/closure-survey-five-room-guardian-route/report.json",
+      "error": null,
+      "evidence_tier": "Exact current ROM, diagnostic entrance fixture, 96-step controller route through five chambers, winch, actual guardian victory, +1 reward, native Save/Continue; not natural campaign arrival."
+    },
+    {
+      "index": 1176,
+      "sha256": "88b054e18b68f7bf30cd2a802c4b1acef5ffc9e45efac07f7cfb4e83a24807c0",
+      "scenario": "ossuary-continuous-gallery-register-four-party",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/closure-ossuary-continuous-gallery-register/report.json",
+      "error": null,
+      "evidence_tier": "Exact current ROM, diagnostic Gallery entrance, 63-step controller route to inscriptions, Reveal, comparison and register, native Save/Continue."
+    },
+    {
+      "index": 1177,
+      "sha256": "c1a7e6c99328c02eee0cf3883f49d7057aef4033853c4297324928c468288330",
+      "scenario": "Pass459 Ossuary earned register to guardian and crypt rewards (byte-exact Continue)",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "pass459-evidence/closure-ossuary-register-guardian-crypt/report.json",
+      "error": null,
+      "evidence_tier": "Byte-exact native Continue from record 1176, 49 steps through actual guardian victory, +1 Spirit Armlet and +1 Vigil Ring at crypt, duplicate prevention and native Save/Continue; no flags seeded between segments; initial provenance remains diagnostic."
+    }
+  ]
+}

@@ -195,7 +195,8 @@ enum BilibinActorId {
   /// (MsgBilibinWasTurnedIntoTreeFor)
   ACTOR_FORMER_TREE_MAN,
   ACTOR_WEYARD_ASH_EARLY,
-  ACTOR_ASH_AMBUSH_WITNESS
+  ACTOR_ASH_AMBUSH_WITNESS,
+  ACTOR_BURGUNDY_VISITOR
 };
 
 /// Actors of the Bilibin Barricade (BilibinBarricade), numbering its
@@ -315,11 +316,13 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY) || GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) return;
   Event_Start();
   if (arriving) {
-    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(224), PIXELS(448));
+    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(224), PIXELS(344));
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_EARLY, 0);
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
     Event_WaitFrames(12);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 448);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_EARLY, 0);
   }
   Actor_FaceActor(ACTOR_WEYARD_ASH_EARLY, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardEarlyAsh1);
@@ -332,7 +335,15 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyAsh3);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
-  AshWarp_Out(ACTOR_WEYARD_ASH_EARLY);
+  if (arriving) {
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 344);
+  } else {
+    /* The alternate talk route starts in the village square. */
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 280, 344);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 344);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 448);
+    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 240, 488);
+  }
   Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(-64), PIXELS(-64));
   GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
   Event_End();
@@ -351,7 +362,11 @@ static s32 Bilibin_AshAmbushActive(void) {
 }
 
 static void Bilibin_AshAmbush(void) {
+  s16 oldSpecial, oldMusic;
   if (!Bilibin_AshAmbushActive() ||
+      GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_PENDING) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE) ||
       !Actor_GetById(ACTOR_BARRICADE_ASH_JENNA) ||
       !Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF) ||
       !Actor_GetById(ACTOR_BARRICADE_ASH_HIRELING)) return;
@@ -374,15 +389,38 @@ static void Bilibin_AshAmbush(void) {
   }
   // Require the requested formation and both defeats before committing.
   // A loss uses the ordinary Sanctum restart; reentry clears pending.
-  Event_SetAfterBattleDestination((s32)&SceneId_BilibinBarricade,
-                                  BILIBIN_BARRICADE_AFTER_ASH_AMBUSH);
-  Event_SetDefeatDestination(-1, -1);
-  gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
-  Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ASH_BARRICADE_AMBUSH, 0);
-  if (gFieldWork->encounter == FORMATION_ASH_BARRICADE_AMBUSH)
+  if (gFieldWork->encounter == FORMATION_ASH_BARRICADE_AMBUSH) {
+    gSaveBlock.sequenceResult = 0;
     GameFlag_Set(FLAG_WEYARD_ASH_AMBUSH_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_BilibinBarricade,
+                                    BILIBIN_BARRICADE_AFTER_ASH_AMBUSH);
+    Event_SetDefeatDestination(-1, -1);
+    gFieldWork->transition = SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
   Event_End();
+}
+
+// Crossing the western approach brings the hired men into the route. A
+// refusal does not block the road; direct talk can still retry the encounter.
+static void Bilibin_ApproachAshAmbush(void) {
+  if (!Bilibin_AshAmbushActive() ||
+      GameFlag_Get(FLAG_WEYARD_ASH_ROAD_APPROACHED) ||
+      GameFlag_Get(FLAG_WEYARD_ASH_AMBUSH_PENDING) ||
+      gFieldWork->encounter != 0 || gFieldWork->mode != ACTOR_SYSTEM_MAP ||
+      GameFlag_Get(FLAG_LINK_BATTLE) ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_JENNA) ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF) ||
+      !Actor_GetById(ACTOR_BARRICADE_ASH_HIRELING)) return;
+  GameFlag_Set(FLAG_WEYARD_ASH_ROAD_APPROACHED);
+  Bilibin_AshAmbush();
 }
 
 static void Bilibin_AshAmbushAftermath(void) {
@@ -401,6 +439,13 @@ static void Bilibin_AshAmbushAftermath(void) {
   if (Actor_GetById(ACTOR_BARRICADE_ASH_CHIEF)) {
     Event_SetMessageId(MsgWeyardAshAmbushChiefLost);
     Event_ShowMessageAndWait(ACTOR_BARRICADE_ASH_CHIEF, 0);
+    // The chief saw the witness conceal the written directions. Winning the
+    // confrontation opens the existing physical search without a town detour.
+    if (!GameFlag_Get(FLAG_WEYARD_ASH_CACHE_HINT)) {
+      Event_SetMessageId(MsgWeyardBilibinChiefCache);
+      Event_ShowMessageAndWait(ACTOR_BARRICADE_ASH_CHIEF, 0);
+      GameFlag_Set(FLAG_WEYARD_ASH_CACHE_HINT);
+    }
   }
   // The western path is ordinary flat ground. Move one man at a time so the
   // other cannot obstruct his route. Park off map after walking out of view.
@@ -417,6 +462,10 @@ static void Bilibin_AshAmbushAftermath(void) {
   if (Actor_GetById(ACTOR_BARRICADE_ASH_JENNA)) {
     Actor_FaceActor(ACTOR_BARRICADE_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
     Event_SetMessageId(MsgWeyardAshAmbushJennaLost);
+    Event_ShowMessageThenWait(ACTOR_BARRICADE_ASH_JENNA, 0, 20);
+    Event_SetMessageId(MsgWeyardAshAmbushIsaacAfter);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+    Event_SetMessageId(MsgWeyardAshAmbushJennaAfter);
     Event_ShowMessageThenWait(ACTOR_BARRICADE_ASH_JENNA, 0, 20);
     AshWarp_Out(ACTOR_BARRICADE_ASH_JENNA);
     Actor_SetPosition(ACTOR_BARRICADE_ASH_JENNA, PIXELS(-64), PIXELS(-64));
@@ -1402,6 +1451,8 @@ struct ActorTemplate gBilibinActorTemplates[] = {
         PIXELS(280), 0, PIXELS(328), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SPRITE_BALD_MAN_IN_RED, IF_FLAG_SET(FLAG_WEYARD_ASH_AMBUSH_DONE), MOVEMENT_TYPE_STAND,
         PIXELS(296), 0, PIXELS(344), FACING_SOUTHWEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MOVEMENT_TYPE_STAND,
+        PIXELS(56), 0, PIXELS(232), FACING_EAST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1463,6 +1514,15 @@ static void Bilibin_TalkAfterAshTestimony(void) {
 // later Ash Jenna witness route.
 static void Bilibin_GomaBridgeThanks(void) {
   Event_Start();
+  /* Separate evidence report: never consume or depend on the reward. */
+  if (GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_SEEN) &&
+      !GameFlag_Get(FLAG_WEYARD_GOMA_CARGO_REPORTED)) {
+    Event_SetMessageId(MsgWeyardGomaCargoIsaac);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER,0);
+    Event_SetMessageId(MsgWeyardGomaCargoWitness);
+    Event_ShowMessageAndWait(ACTOR_YOUNG_MAN_WELCOME,0);
+    GameFlag_Set(FLAG_WEYARD_GOMA_CARGO_REPORTED);
+  }
   if (GameFlag_Get(FLAG_WEYARD_GOMA_BRIDGE_REWARDED)) {
     Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_ASH_TESTIMONY_REPORTED) ?
         MsgWeyardBilibinRoadWarningTalk :
@@ -1491,6 +1551,8 @@ static void Bilibin_GomaBridgeThanks(void) {
 }
 
 struct Trigger gBilibinTriggers[] = {
+    { TRIGGER_TALK, ACTOR_BURGUNDY_VISITOR, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightBilibinVisitor) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BURGUNDY_VISITOR, IF_FLAG_SET(FLAG_MOONLIGHT_ATTACK_SEEN), MSGNO(MsgMoonlightBilibinVisitorMind) },
     { TRIGGER_TALK, ACTOR_WEYARD_ASH_EARLY, FLAG_WEYARD_ASH_EARLY, EVENT(Bilibin_EarlyAshJenna) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_ASH_EARLY, FLAG_WEYARD_ASH_EARLY, MSGNO(MsgWeyardEarlyAshMind) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, BILIBIN_TO_WORLD_MAP },
@@ -1569,6 +1631,7 @@ struct Trigger gBilibinTriggers[] = {
 };
 
 struct Trigger gBilibinBarricadeTriggers[] = {
+    { TRIGGER_STEP, 61, FLAG_WEYARD_ASH_ROAD_APPROACHED, EVENT(Bilibin_ApproachAshAmbush) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, BILIBIN_BARRICADE_TO_WORLD_MAP_EAST },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, BILIBIN_BARRICADE_TO_WORLD_MAP_WEST },
     { TRIGGER_TALK, ACTOR_BARRICADE_ASH_JENNA, FLAG_WEYARD_ASH_AMBUSH_DONE, EVENT(Bilibin_AshAmbush) },

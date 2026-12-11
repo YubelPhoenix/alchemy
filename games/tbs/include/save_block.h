@@ -64,7 +64,7 @@ struct SaveBlock {
   /// half goes into the file's summary.
   u32 buildStamp;
   u32 playTime; ///< frames, copied from gPlayTimeFrames when saving
-  u8 unused[4]; ///< no code names it
+  u32 ashfallDayClock; ///< tagged active-field clock, formerly unused at 0x08
   /// The summons the party can call, bit n for summon n: the first word of
   /// the party's struct DjinnRecoveryTable (BattleSummonState.availableMask),
   /// which Djinn_GetRecoveryTable returns from here, its next word running
@@ -205,6 +205,7 @@ struct SaveBlock {
 
 STATIC_ASSERT(offsetof(struct SaveBlock, buildStamp) == 0);
 STATIC_ASSERT(offsetof(struct SaveBlock, playTime) == 4);
+STATIC_ASSERT(offsetof(struct SaveBlock, ashfallDayClock) == 8);
 STATIC_ASSERT(offsetof(struct SaveBlock, idleSleepEnabled) == 0x22a);
 STATIC_ASSERT(offsetof(struct SaveBlock, coins) == 0x10);
 STATIC_ASSERT(offsetof(struct SaveBlock, shopCredit) == 0x118);

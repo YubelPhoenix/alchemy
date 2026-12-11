@@ -1045,5 +1045,65 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .palette = 1,
         .defeatSound = 1,
     },
+    // Dune Sentinel: native golem art for this trial.
+    {
+        .animation = 403,
+        .palette = 0,
+        .defeatSound = 1,
+    },
+    // Enemy id 182: Blightcap, provisional native donor row 9.
+    {
+        .animation = 454,
+        .isSmall = 1,
+        .attackAnim = 4,
+        .palette = 1,
+    },
+    // Enemy id 183: Rot Creeper, TLA Man Eater artwork (native test pending).
+    {
+        .animation = 506,
+        .attackAnim = 2,
+    },
+    // Enemy id 184: Root Warden, TLA Treant artwork (native test pending).
+    {
+        .animation = 505,
+        .attackAnim = 2,
+        .attackHop = 5,
+        .defeatSound = 1,
+    },
+    // Enemy id 185: Lens Sentinel, provisional native donor row 95.
+    {
+        .animation = 403,
+        .palette = 2,
+        .defeatSound = 1,
+    },
+    // Enemy id 186: Rite Warden, provisional native donor row 17.
+    {
+        .animation = 404,
+        .palette = 2,
+    },
+    // Enemy id 187: Altin hired thief, native hired-thief art.
+    {
+        .animation = 486,
+        .attackAnim = 1,
+        .palette = 4,
+        .defeatSound = 1,
+    },
+    // Enemy id 188: Altin thief chief, native chief art.
+    {
+        .animation = 486,
+        .attackAnim = 1,
+        .attackHop = 4,
+        .defeatSound = 1,
+    },
+    // Enemy id 189: Grave Keeper, TLA Mummy artwork.
+    {
+        .animation = 507,
+        .attackAnim = 2,
+    },
+    // Enemy id 190: Bone Scribe, TLA Skull Mage artwork.
+    {
+        .animation = 508,
+        .attackAnim = 2,
+    },
 };
 // clang-format on

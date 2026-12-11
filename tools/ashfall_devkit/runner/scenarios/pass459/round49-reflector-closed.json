@@ -1,0 +1,55 @@
+{
+  "name": "R49 gallery gate blocks unsolved path",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadNytheraReflection",
+    "entrance": 1,
+    "xz": [
+      280,
+      232
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ],
+    "clear": [
+      "0xcfc"
+    ],
+    "shortcut_l": "0x8c"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "flags": {
+          "0xcfc": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 1.2,
+      "wait": 0.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadNytheraReflection",
+        "z": {
+          "min": 208,
+          "max": 232
+        },
+        "flags": {
+          "0xcfc": 0
+        }
+      }
+    },
+    {
+      "shot": "gate-closed"
+    }
+  ]
+}

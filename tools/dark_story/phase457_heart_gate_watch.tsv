@@ -1,0 +1,5 @@
+# Preserve gate choices; earned Heart warning consequence.
+09807	message	Show me your travel\npapers. I cannot let\nyou pass without them.{end_wait}
+09808	message	No papers? Then I must\nturn you back. I have\nmy orders.{end_wait}
+09809	message	Very well.{pause_20_skippable} Keep clear\nof this passage. We\nhave orders to follow.{end_wait}
+12793	MsgWeyardHeartRoadWatchFollowup	I passed on that warning.\nWe watch the road from\nhere, not the dunes.{end_wait}

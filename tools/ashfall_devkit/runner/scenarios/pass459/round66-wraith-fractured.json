@@ -1,0 +1,85 @@
+{
+  "name": "round66-wraith-fractured",
+  "note": "Seeded diagnostic start, ordinary native controller input; not natural campaign acceptance.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_UmbralFractured",
+    "entrance": 0,
+    "xz": [
+      376,
+      120
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb70",
+      "0xb71"
+    ],
+    "clear": [
+      "0xb43",
+      "0xb44",
+      "0x919"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralFractured",
+        "actor_xz": {
+          "10": [
+            408,
+            104
+          ]
+        },
+        "flags": {
+          "0xb43": 0,
+          "0x919": 0
+        }
+      }
+    },
+    {
+      "shot": "silent-sighting"
+    },
+    {
+      "press": "UP",
+      "hold": 0.5,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0xb43": 1,
+          "0xb44": 0,
+          "0x919": 0
+        }
+      }
+    },
+    {
+      "shot": "maze-after-sighting"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb43",
+          "0xb44",
+          "0x919"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_UmbralMaze",
+        "flags": {
+          "0xb43": 1,
+          "0xb44": 0,
+          "0x919": 0
+        }
+      }
+    }
+  ]
+}

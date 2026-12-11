@@ -127,6 +127,8 @@ enum ActorAnimation {
 #define SPEAKER_PORTRAIT_RIGHT 0x2000 ///< the portrait right of the speaker
 #define SPEAKER_WINDOW_ABOVE 0x4000   ///< the message window above the speaker
 #define SPEAKER_WINDOW_BELOW 0x8000   ///< the message window never above it
+// Both placement bits together opt into a fixed bottom dialogue band.
+#define SPEAKER_WINDOW_BOTTOM_BAND (SPEAKER_WINDOW_ABOVE | SPEAKER_WINDOW_BELOW)
 
 /// One step of a cell animation: copy the width by height cells at sourceX,
 /// sourceY over the destination, then wait frames.

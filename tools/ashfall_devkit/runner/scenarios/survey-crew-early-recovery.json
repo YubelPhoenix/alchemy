@@ -1,0 +1,99 @@
+{
+  "name": "Survey Cavern early tool discovery before guardian report",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernExcavation",
+    "entrance": 1,
+    "xz": [
+      420,
+      376
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa6c",
+      "0xa6d",
+      "0xa6e",
+      "0xa52"
+    ],
+    "coins": 100
+  },
+  "requires_symbols": [
+    "MsgSurveyCrewRequest"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernExcavation",
+        "flags": {
+          "0xa6c": 0,
+          "0xa6d": 0,
+          "0xa6e": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "shot": "crate-approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "tools"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 1.2,
+      "max": 14
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6d": 1,
+          "0xa6e": 0,
+          "0xa6c": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 10
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6c": 0,
+          "0xa6d": 1,
+          "0xa6e": 0
+        },
+        "coins": 100
+      }
+    },
+    {
+      "shot": "repeat"
+    }
+  ]
+}

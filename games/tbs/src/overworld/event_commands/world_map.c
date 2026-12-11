@@ -4,9 +4,19 @@
 // Part of event_commands.c.
 
 #include "../event_commands_internal.h"
+#include "ashfall_extended_world.h"
+#include "ashfall_naval_pilot.h"
 
-/// The generated marker pictures: four 16-colour 8 by 8 tiles, 32 bytes each.
-#define WORLD_MAP_MARKER_TILE_BYTES 0x80
+#if ASHFALL_NAVAL_EASTERN
+#define WORLD_MAP_SHIP_TILE 4
+#define WORLD_MAP_SHIP_CHART 1
+#else
+#define WORLD_MAP_SHIP_CHART 0
+#endif
+
+/// Four native tiles plus one ship tile and one padding tile in the pilot.
+/// Cache allocation rounds down to 64-byte blocks: never request 160 bytes.
+#define WORLD_MAP_MARKER_TILE_BYTES (0x80 + WORLD_MAP_SHIP_CHART * 0x40)
 #define WORLD_MAP_SCREEN_WIDTH 240  ///< the picture's width, the screen's
 #define WORLD_MAP_SCREEN_HEIGHT 160 ///< the picture's height, the screen's
 /// The World Map's size in field pixels each way, which the picture shows at
@@ -26,9 +36,15 @@
 #define WORLD_MAP_MARKER_BLEND_STEPS 32 ///< gWorldMap_MarkerBlendCycle's rows
 /// The cursor's limits, in screen pixels; y goes from 0.
 ///@{
+#if ASHFALL_EXTENDED_WORLD
+#define WORLD_MAP_CURSOR_MIN_X ASHFALL_OVERVIEW_LEFT
+#define WORLD_MAP_CURSOR_MAX_X (ASHFALL_OVERVIEW_LEFT + ASHFALL_OVERVIEW_WIDTH - 1)
+#define WORLD_MAP_CURSOR_MAX_Y (ASHFALL_OVERVIEW_TOP + ASHFALL_OVERVIEW_HEIGHT - 1)
+#else
 #define WORLD_MAP_CURSOR_MIN_X 16
 #define WORLD_MAP_CURSOR_MAX_X (WORLD_MAP_SCREEN_WIDTH - 1)
 #define WORLD_MAP_CURSOR_MAX_Y 141
+#endif
 ///@}
 
 /// The renderer's linked sprite entry and the three words that initialize it.
@@ -48,7 +64,7 @@ STATIC_ASSERT(sizeof(union WorldPictureMarkerPart) ==
 
 // BUG: the original reserves 32 bytes but writes and uploads 128. The bump
 // allocator takes bytes, not words; reserve the whole tile buffer with BUGFIX.
-#ifdef BUGFIX
+#if defined(BUGFIX) || WORLD_MAP_SHIP_CHART
 #define WORLD_MAP_MARKER_ALLOCATION_SIZE WORLD_MAP_MARKER_TILE_BYTES
 #else
 #define WORLD_MAP_MARKER_ALLOCATION_SIZE 32
@@ -125,6 +141,17 @@ void FieldEffect_SetupResourcesAndWindow(void) {
   markerTiles[26] = 0x1ffff;
   markerTiles[27] = 0x11ff0;
   markerTiles[28] = 0x1100;
+#if WORLD_MAP_SHIP_CHART
+  /* Native 4bpp palette, outlined sail and hull. Not a copied TLA tile. */
+  markerTiles[32] = 0x00001000;
+  markerTiles[33] = 0x0001f100;
+  markerTiles[34] = 0x001ff100;
+  markerTiles[35] = 0x01fff100;
+  markerTiles[36] = 0x11111111;
+  markerTiles[37] = 0x1ffffff1;
+  markerTiles[38] = 0x01111110;
+  markerTiles[39] = 0;
+#endif
   tileAttributes = VramCache_Load(work->markerVramBlock,
                                   WORLD_MAP_MARKER_TILE_BYTES, markerTiles) |
                    0x400;
@@ -145,12 +172,17 @@ void FieldEffect_SetupResourcesAndWindow(void) {
     work->cursorX.fixed = WORLD_MAP_SCREEN_WIDTH << 15;
     work->cursorY.fixed = WORLD_MAP_SCREEN_HEIGHT << 15;
   } else {
+#if ASHFALL_EXTENDED_WORLD
+    work->cursorX.fixed = PIXELS(Ashfall_OverviewX(actor->x.fixed));
+    work->cursorY.fixed = PIXELS(Ashfall_OverviewY(actor->z.fixed));
+#else
     work->cursorX.fixed = (((actor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
                            WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE)
                           << 16;
     work->cursorY.fixed =
         ((actor->z.part.pixel * WORLD_MAP_SCREEN_HEIGHT) / WORLD_MAP_WORLD_SIZE)
         << 16;
+#endif
   }
   work->cursorVramBlock = Resource_LoadFixedBlockBIntoFreeSlotFar();
   tile = gVramCacheEntries[work->cursorVramBlock].offset;
@@ -261,10 +293,17 @@ void WorldPicture_UpdateMarkers(void) {
       return;
 #endif
     if (areaActor != NULL) {
+#if ASHFALL_EXTENDED_WORLD
+      cursorX = Ashfall_OverviewX(areaActor->x.fixed);
+      cursorY = Ashfall_OverviewY(areaActor->z.fixed);
+      work->cursorX.fixed = PIXELS(cursorX);
+      work->cursorY.fixed = PIXELS(cursorY);
+#else
       cursorX = ((areaActor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
                 WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE;
       cursorY = areaActor->z.part.pixel * WORLD_MAP_SCREEN_HEIGHT /
                 WORLD_MAP_WORLD_SIZE;
+#endif
     }
   } else {
     // The d-pad: faster the longer it is held.
@@ -278,8 +317,13 @@ void WorldPicture_UpdateMarkers(void) {
         position.x = PIXELS(WORLD_MAP_CURSOR_MIN_X);
       if (position.x > PIXELS(WORLD_MAP_CURSOR_MAX_X))
         position.x = PIXELS(WORLD_MAP_CURSOR_MAX_X);
+#if ASHFALL_EXTENDED_WORLD
+      if (position.z < PIXELS(ASHFALL_OVERVIEW_TOP))
+        position.z = PIXELS(ASHFALL_OVERVIEW_TOP);
+#else
       if (position.z < 0)
         position.z = 0;
+#endif
       if (position.z > PIXELS(WORLD_MAP_CURSOR_MAX_Y))
         position.z = PIXELS(WORLD_MAP_CURSOR_MAX_Y);
       work->cursorX.fixed = position.x;
@@ -338,10 +382,17 @@ void WorldPicture_UpdateMarkers(void) {
       continue;
 
     // Field x starts at 4096; the picture covers 4096 square world pixels.
+#if ASHFALL_EXTENDED_WORLD
+    if (!Ashfall_ExtendedPositionInBounds(areaActor->x.fixed, areaActor->z.fixed))
+      continue;
+    x = Ashfall_OverviewX(areaActor->x.fixed);
+    y = Ashfall_OverviewY(areaActor->z.fixed);
+#else
     x = ((areaActor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
         WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE;
     y = areaActor->z.part.pixel * WORLD_MAP_SCREEN_HEIGHT /
         WORLD_MAP_WORLD_SIZE;
+#endif
     WORLD_MAP_MARKER_VIEW(marker).objectMode = mode;
     WORLD_MAP_MARKER_VIEW(marker).tile = tileBase + tile;
     WORLD_MAP_MARKER_VIEW(marker).x = x - 1;
@@ -371,9 +422,14 @@ void WorldPicture_UpdateMarkers(void) {
     if (areaActor != NULL && areaActor->x.fixed == PIXELS(5960) &&
         areaActor->z.fixed == PIXELS(1672) &&
         marker < &work->markers[WORLD_MAP_MARKER_CAPACITY - 1]) {
+#if ASHFALL_EXTENDED_WORLD
+      x = Ashfall_OverviewX(areaActor->x.fixed);
+      y = Ashfall_OverviewY(areaActor->z.fixed);
+#else
       x = ((areaActor->x.fixed - WORLD_MAP_X_ORIGIN) >> 16) *
           WORLD_MAP_SCREEN_WIDTH / WORLD_MAP_WORLD_SIZE;
       y = areaActor->z.part.pixel * WORLD_MAP_SCREEN_HEIGHT / WORLD_MAP_WORLD_SIZE;
+#endif
       WORLD_MAP_MARKER_VIEW(marker).objectMode = 1;
       WORLD_MAP_MARKER_VIEW(marker).tile = tileBase + 1;
       WORLD_MAP_MARKER_VIEW(marker).x = x - 1;
@@ -411,6 +467,16 @@ void WorldPicture_UpdateMarkers(void) {
         if (work->cursorSpeed < WORLD_MAP_CURSOR_MAX_SPEED)
           work->cursorSpeed += WORLD_MAP_CURSOR_ACCELERATION;
       }
+#if ASHFALL_EXTENDED_WORLD
+      if (work->cursorX.fixed < PIXELS(WORLD_MAP_CURSOR_MIN_X))
+        work->cursorX.fixed = PIXELS(WORLD_MAP_CURSOR_MIN_X);
+      if (work->cursorX.fixed > PIXELS(WORLD_MAP_CURSOR_MAX_X))
+        work->cursorX.fixed = PIXELS(WORLD_MAP_CURSOR_MAX_X);
+      if (work->cursorY.fixed < PIXELS(ASHFALL_OVERVIEW_TOP))
+        work->cursorY.fixed = PIXELS(ASHFALL_OVERVIEW_TOP);
+      if (work->cursorY.fixed > PIXELS(WORLD_MAP_CURSOR_MAX_Y))
+        work->cursorY.fixed = PIXELS(WORLD_MAP_CURSOR_MAX_Y);
+#endif
       cursorX = work->cursorX.part.pixel;
       cursorY = work->cursorY.part.pixel;
     } else {
@@ -419,6 +485,33 @@ void WorldPicture_UpdateMarkers(void) {
   }
 #endif
 
+#if WORLD_MAP_SHIP_CHART
+  /* Ownership and last berth are serialized; the parked hull actor is not.
+   * Use the live leader position only while aboard. The ship is displayed
+   * even when its local hull is culled or the party is on another shore. */
+  if (GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL) &&
+      GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED) &&
+      marker < &work->markers[WORLD_MAP_MARKER_CAPACITY - 1]) {
+    s32 shipX = PIXELS(NAVAL_PILOT_WATER_X);
+    s32 shipZ = PIXELS(NAVAL_PILOT_WATER_Z);
+    if (gSaveBlock.movementMode == NAVAL_PILOT_MODE) {
+      areaActor = Actor_Lookup(leader);
+      if (areaActor != NULL) {
+        shipX = areaActor->x.fixed;
+        shipZ = areaActor->z.fixed;
+      }
+    }
+    if (Ashfall_ExtendedPositionInBounds(shipX, shipZ)) {
+      x = Ashfall_OverviewX(shipX);
+      y = Ashfall_OverviewY(shipZ);
+      WORLD_MAP_MARKER_VIEW(marker).objectMode = OBJ_MODE_NORMAL;
+      WORLD_MAP_MARKER_VIEW(marker).tile = tileBase + WORLD_MAP_SHIP_TILE;
+      WORLD_MAP_MARKER_VIEW(marker).x = x - 4;
+      WORLD_MAP_MARKER_VIEW(marker).y = y - 4;
+      Oam_AddSpriteAtDepth(&WORLD_MAP_MARKER_VIEW(marker++), 240);
+    }
+  }
+#endif
   // The blinking frame round the nearest marker.
   if (nearestMarker != -1 && (gFrameCount & 15) <= 7) {
     WORLD_MAP_MARKER_VIEW(marker).objectMode = OBJ_MODE_NORMAL;

@@ -155,7 +155,7 @@ static void AltinPeak_RollCart(s32 id, s32 heading);
 static void AltinPeak_StartPaletteAnimation(void);
 
 /// Each room's water beast fight returns the party to this entrance.
-enum { ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97 };
+enum { ENTRANCE_AFTER_FLOOD_GUARD = 96, ENTRANCE_AFTER_BATTLE = 99, ENTRANCE_AFTER_REMNANTS = 97, ENTRANCE_AFTER_SUPPLY = 95 };
 static struct Trigger sAltinPeak_RemnantsTriggers[];
 static s32 AltinPeak_RemnantsActive(void) {
   return GameFlag_Get(FLAG_WEYARD_ALTIN_REMNANTS_PENDING) &&
@@ -173,9 +173,18 @@ static void AltinPeak_ChallengeRemnants(void) {
   s16 oldSpecial, oldMusic;
   if (!AltinPeak_RemnantsActive() || gFieldWork->encounter ||
       gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  /* This custom chest interaction supplies its own result. Suppress the
+   * generic empty-chest line without setting the Lifting Gem flag. */
+  GameFlag_Clear(FLAG_NOTHING_HAPPENS);
   Event_Start();
   Event_SetMessageId(MsgWeyardAltinRemnantsChallenge);
   Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAltinRemnantsChoice);
+  Event_OpenMessage(ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_End();
+    return;
+  }
   oldSpecial = gSaveBlock.special;
   oldMusic = gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ALTIN_REMNANTS, 0);
@@ -186,6 +195,113 @@ static void AltinPeak_ChallengeRemnants(void) {
     Event_SetDefeatDestination(-1, -1);
     Battle_SetType(BATTLE_TYPE_SCRIPTED);
   } else {
+    gFieldWork->encounter = 0;
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
+  Event_End();
+}
+
+enum {
+  ACTOR_WEST_EXIT_ROOM_BOULDER = ACTOR_FIRST_PLACED,
+  ACTOR_WEST_EXIT_ROOM_PILLAR,
+  ACTOR_WEST_EXIT_RELIEF_CRATE,
+  ACTOR_WEST_EXIT_RELIEF_CHIEF,
+  ACTOR_WEST_EXIT_RELIEF_THIEF_A,
+  ACTOR_WEST_EXIT_RELIEF_THIEF_B,
+};
+
+// This new obligation is armed only by a fresh remnants win. Older saves
+// whose Lifting Gem/route was already completed never acquire it retroactively.
+static s32 AltinPeak_SupplyActive(void) {
+  return GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_PENDING) &&
+      !GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+      !GameFlag_Get(FLAG_KALAY_REACHED) && !GameFlag_Get(FLAG_COLOSSO_OVER);
+}
+static s32 AltinPeak_SupplyVictory(void) {
+  return AltinPeak_SupplyActive() &&
+      GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT) &&
+      gSaveBlock.entrance == ENTRANCE_AFTER_SUPPLY &&
+      gSaveBlock.sequenceResult == 3 && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION);
+}
+// Stage the actual hired crew during the encounter, not as permanent blockers.
+// Retreat and a rejected encounter request return them to their parked state.
+static void AltinPeak_StageSupplyCrew(s32 visible) {
+  s32 i;
+  static const s16 positions[3][2] = {{168, 120}, {232, 120}, {264, 120}};
+  for (i = 0; i < 3; i++) {
+    s32 id = ACTOR_WEST_EXIT_RELIEF_CHIEF + i;
+    if (!Actor_GetById(id)) continue;
+    Actor_SetPosition(id, PIXELS(visible ? positions[i][0] : -64),
+                         PIXELS(visible ? positions[i][1] : -64));
+    if (visible) Actor_FaceActor(id, ACTOR_PARTY_LEADER, 0);
+  }
+  if (visible && Actor_GetById(ACTOR_WEST_EXIT_RELIEF_CHIEF))
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEST_EXIT_RELIEF_CHIEF, 0);
+}
+static void AltinPeak_ChallengeSupplyGuard(void) {
+  s16 oldSpecial, oldMusic;
+  if (!AltinPeak_SupplyActive() || gFieldWork->encounter ||
+      gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE)) return;
+  Event_Start();
+  // Lead Isaac around the crate onto the broad upper passage.
+  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 73, 190);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 64, 176);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 72, 160);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 104, 136);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 120, 120);
+  AltinPeak_StageSupplyCrew(1);
+  // Frame the ambush rather than leaving the crew above the camera.
+  FieldCamera_MoveWithinMapBounds(PIXELS(184), 0, PIXELS(120), 0);
+  Event_WaitFrames(12);
+  Event_SetMessageId(MsgWeyardAltinSupplyDocket);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_PARTY_LEADER, 0);
+  if (GameFlag_Get(FLAG_WEYARD_MOGALL_FREIGHT_HEARD)) {
+    Event_SetMessageId(MsgWeyardAltinFreightRecall);
+    Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_PARTY_LEADER, 0);
+  }
+  if (Actor_GetById(ACTOR_WEST_EXIT_RELIEF_CHIEF)) {
+    Event_SetMessageId(MsgWeyardAltinReliefChief);
+    Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_RIGHT |
+                             ACTOR_WEST_EXIT_RELIEF_CHIEF, 0);
+  }
+  Event_SetMessageId(MsgWeyardAltinSupplyThreat);
+  Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardAltinSupplyPrepare);
+  Event_OpenMessage(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                    ACTOR_PARTY_LEADER, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) != 0) {
+    Event_SetMessageId(MsgWeyardAltinSupplyWithdraw);
+    Event_ShowMessageAndWait(SPEAKER_WINDOW_BELOW | SPEAKER_PORTRAIT_LEFT |
+                           ACTOR_PARTY_LEADER, 0);
+    // Retreat to the established tunnel entrance, north of exit trigger 4.
+    // The pending flag and the locked exit remain unchanged.
+    AltinPeak_StageSupplyCrew(0);
+    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1)/2);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 104, 136);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 72, 160);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 64, 176);
+    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 73, 190);
+    Event_End();
+    return;
+  }
+  oldSpecial = gSaveBlock.special;
+  oldMusic = gSaveBlock.battleMusic;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_ALTIN_SUPPLY_GUARD, 0);
+  if (gFieldWork->encounter == FORMATION_ALTIN_SUPPLY_GUARD) {
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
+    Event_SetAfterBattleDestination((s32)&SceneId_AltinPeakWestExit, ENTRANCE_AFTER_SUPPLY);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    AltinPeak_StageSupplyCrew(0);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
     gFieldWork->encounter = 0;
     gSaveBlock.special = oldSpecial;
     gSaveBlock.battleMusic = oldMusic;
@@ -304,14 +420,7 @@ enum {
   ACTOR_STATUE_SHADOW
 };
 
-enum {
-  /// ★ Named from what the player sees: a round brown boulder by the mine's
-  /// west exit (its render)
-  ACTOR_WEST_EXIT_ROOM_BOULDER = ACTOR_FIRST_PLACED,
-  /// ★ Named from what the player sees: a stone pillar south of the boulder
-  /// (its render)
-  ACTOR_WEST_EXIT_ROOM_PILLAR
-};
+
 
 /// The rooms' frozen puddles and Garet at the sign: scene temp flags, kept
 /// within one visit to a room, across its battles.
@@ -560,7 +669,7 @@ static void AltinPeak_FightThirdWaterBeast(void) {
   }
   Battle_SetType(BATTLE_TYPE_SCRIPTED);
   Event_SetAfterBattleDestination((s32)&SceneId_AltinPeakThirdWaterBeast,
-                                  ENTRANCE_AFTER_BATTLE);
+                                  frozen ? ENTRANCE_AFTER_BATTLE : ENTRANCE_AFTER_FLOOD_GUARD);
   if (frozen)
     Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SCRIPTED_MOGALL_ALTIN_LAMAKAN, 2);
   else
@@ -1742,16 +1851,25 @@ static void AltinPeak_RestoreSouthEntranceRoom(void) {
 /// AltinPeakThirdWaterBeast: after its beast's battle the third drain runs;
 /// while the water is up the beast spits it; the frozen puddle and the switch
 /// are restored.
+/* The return entrance identifies the selected formation even after the
+ * scene-local Frost flag has expired. Fleeing (999) and partial wins must not
+ * drain the room; the beast remains available for another attempt. */
+static s32 AltinPeak_ThirdBeastVictory(void) {
+  if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION)) return 0;
+  if (gSaveBlock.entrance == ENTRANCE_AFTER_BATTLE)
+    return gSaveBlock.sequenceResult == 1;
+  if (gSaveBlock.entrance == ENTRANCE_AFTER_FLOOD_GUARD)
+    return gSaveBlock.sequenceResult == 2;
+  return 0;
+}
 static void AltinPeak_RestoreThirdWaterBeastRoom(void) {
 
   if (GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) != 0) {
     ((struct MapGridScrollWork *)gMapGridWork[0])->flags &= ~0x200;
     Actor_SetPosition(ACTOR_THIRD_WATER_BEAST, 0, 0);
   } else {
-    if (GameFlag_Get(FLAG_KEEP_PARTY_POSITION) == 0) {
-      if (gSaveBlock.entrance == ENTRANCE_AFTER_BATTLE) {
-        AltinPeak_DrainAfterThirdBeast();
-      }
+    if (AltinPeak_ThirdBeastVictory()) {
+      AltinPeak_DrainAfterThirdBeast();
     }
     AltinPeak_StartPaletteAnimation();
     if (GameFlag_Get(FLAG_ALTIN_MINE_THIRD_DRAIN) == 0) {
@@ -1923,6 +2041,9 @@ static void AltinPeak_RestoreHydrosStatueRoom(void) {
   entrance = gSaveBlock.entrance;
   if (AltinPeak_RemnantsVictory()) {
     GameFlag_Set(FLAG_WEYARD_ALTIN_REMNANTS_CLEARED);
+    if (!GameFlag_Get(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED) &&
+        !GameFlag_Get(FLAG_KALAY_REACHED) && !GameFlag_Get(FLAG_COLOSSO_OVER))
+      GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_PENDING);
     GameFlag_Clear(FLAG_WEYARD_ALTIN_REMNANTS_PENDING);
     GameFlag_Clear(FLAG_WEYARD_ALTIN_REMNANTS_FIGHT);
     Event_SetTriggers(gAltinPeak_HydrosStatueTriggers);
@@ -1960,6 +2081,23 @@ static void AltinPeak_RestoreWestExitRoom(void) {
   if (gSaveBlock.entrance == ALTIN_PEAK_WEST_EXIT_TUNNEL_FROM_CHEST_ROOM) {
     Actor_SetPosition(ACTOR_WEST_EXIT_ROOM_PILLAR, PIXELS(184), PIXELS(328));
   }
+  if (AltinPeak_SupplyVictory()) {
+    GameFlag_Set(FLAG_WEYARD_ALTIN_SUPPLY_CLEARED);
+    GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_PENDING);
+    GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
+    Event_SetTriggers(gAltinPeak_WestExitTriggers);
+    Event_Start();
+    Event_StartScreenTransition();
+    Event_WaitTransitionFrames();
+    Event_SetMessageId(MsgWeyardAltinSupplyClear);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Event_End();
+  } else {
+    GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
+    if (!AltinPeak_SupplyActive()) GameFlag_Clear(FLAG_WEYARD_ALTIN_SUPPLY_PENDING);
+  }
+  // Leave the actual relief crate for the miners; never add a quest item
+  // to the party's bag or make inventory capacity a progression condition.
 }
 
 /// Gives a new spray particle its look: standing still, on sprite priority 1
@@ -2915,6 +3053,7 @@ struct SceneEntrance gAltinPeak_ThirdWaterBeastEntrances[] = {
     {0, CONDITION_ALWAYS, 160, 0, 160, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {ALTIN_PEAK_THIRD_WATER_BEAST_FROM_ALTIN_PEAK_POOL, CONDITION_ALWAYS, 585, 0, 501, FACING_NORTH, 0, 0, 0, 798, 530, 0},
     {98, CONDITION_ALWAYS, 585, 0, 501, FACING_NORTH, 0, 0, 0, 798, 530, 0},
+    {ENTRANCE_AFTER_FLOOD_GUARD, CONDITION_ALWAYS, 747, 0, 258, FACING_SOUTH, 0, 0, 0, 798, 530, 0},
     {ENTRANCE_AFTER_BATTLE, CONDITION_ALWAYS, 747, 0, 258, FACING_SOUTH, 0, 0, 0, 798, 530, 0},
     {SCENE_TABLE_END},
 };
@@ -2974,6 +3113,7 @@ struct SceneEntrance gAltinPeak_WestExitEntrances[] = {
     {ALTIN_PEAK_WEST_EXIT_TUNNEL_FROM_CHEST_ROOM, CONDITION_ALWAYS, 198, 0, 336, FACING_SOUTH, 0, 0, 0, 540, 590, 0},
     {ALTIN_PEAK_WEST_EXIT_CHEST_ROOM_FROM_TUNNEL, CONDITION_ALWAYS, 568, 0, 136, FACING_NORTH, 0, 480, 15, 684, 180, 0},
     {ALTIN_PEAK_WEST_EXIT_FROM_WORLD_MAP, CONDITION_ALWAYS, 73, 0, 190, FACING_NORTH, 0, 0, 0, 540, 590, 0},
+    {ENTRANCE_AFTER_SUPPLY, CONDITION_ALWAYS, 73, 0, 190, FACING_SOUTH, 0, 0, 0, 540, 590, 0},
     {SCENE_TABLE_END},
 };
 
@@ -3141,6 +3281,14 @@ struct ActorTemplate gAltinPeak_WestExitActorTemplates[] = {
     {SPRITE_ROUND_BOULDER, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(312), 0, PIXELS(280), FACING_SOUTH,
         TALK_FACING_KEEP, 0},
     {SPRITE_STONE_PILLAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(200), 0, PIXELS(328), FACING_SOUTH,
+        TALK_FACING_KEEP, 0},
+    {SPRITE_CRATE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(88), 0, PIXELS(168), FACING_SOUTH,
+        TALK_FACING_KEEP, 0},
+    {SPRITE_BALD_MAN_IN_RED, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH,
+        TALK_FACING_KEEP, 0},
+    {SPRITE_PERSON_IN_PURPLE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH,
+        TALK_FACING_KEEP, 0},
+    {SPRITE_PERSON_IN_PURPLE, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH,
         TALK_FACING_KEEP, 0},
     {SCENE_TABLE_END},
 };
@@ -3315,7 +3463,10 @@ struct Trigger gAltinPeak_WestExitTriggers[] = {
      ALTIN_PEAK_WEST_EXIT_TUNNEL_TO_CHEST_ROOM},
     {TRIGGER_EXIT, 3, CONDITION_ALWAYS,
      ALTIN_PEAK_WEST_EXIT_CHEST_ROOM_TO_TUNNEL},
-    {TRIGGER_EXIT, 4, CONDITION_ALWAYS, ALTIN_PEAK_WEST_EXIT_TO_WORLD_MAP},
+    {TRIGGER_STEP, 4, IF_FLAG_SET(FLAG_WEYARD_ALTIN_SUPPLY_PENDING), EVENT(AltinPeak_ChallengeSupplyGuard)},
+    // A failed battle request must never silently let the relief theft be skipped.
+    // RestoreWestExitRoom clears obsolete pending bits and genuine victory opens the route.
+    {TRIGGER_EXIT, 4, FLAG_WEYARD_ALTIN_SUPPLY_PENDING, ALTIN_PEAK_WEST_EXIT_TO_WORLD_MAP},
     {PSYNERGY_ON_ACTOR(ABILITY_LIFT), ACTOR_WEST_EXIT_ROOM_BOULDER,
      CONDITION_ALWAYS, 0},
     {PSYNERGY_ON_ACTOR(ABILITY_MOVE), ACTOR_WEST_EXIT_ROOM_PILLAR,

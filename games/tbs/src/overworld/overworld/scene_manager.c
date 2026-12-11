@@ -4,6 +4,13 @@
 
 #include "../overworld_internal.h"
 #include "world_state.h"
+#include "ashfall_naval_pilot.h"
+#include "ashfall_extended_world.h"
+#include "ashfall_day_night.h"
+#if ASHFALL_NAVAL_PILOT || ASHFALL_EXTENDED_WORLD
+#include "scene_exits.h"
+#endif
+
 
 /// The actor system's work (struct ActorSystemWork, gActorSystemWork in
 /// HEAP_SLOT_ACTOR_SYSTEM), seen as the flag that suspends sprite projection
@@ -37,6 +44,17 @@ s32 SceneManager_Run(s32 entrance) {
   s32 mode;
   s32 result = 0;
   s32 code;
+  unsigned localDarkness = 0;
+#if ASHFALL_DAY_NIGHT
+  unsigned lastTownLevel = AshfallLighting_Level();
+#endif
+#if ASHFALL_EXTENDED_WORLD
+  s32 skipWorldSnapshot = 0;
+  s32 i;
+#endif
+#if ASHFALL_NAVAL_PILOT
+  s32 restoreNaval = 0;
+#endif
 
   // Set up the scene.
   work = AllocHeapSlotEwram(HEAP_SLOT_FIELD, sizeof(struct FieldWork));
@@ -65,8 +83,90 @@ s32 SceneManager_Run(s32 entrance) {
   WindowSystem_InitFieldFar();
   Field_ClearRequests();
   work->triggers = gOverlayArea.triggers();
+#if ASHFALL_NAVAL_PILOT
+  /* Never replay a ship snapshot into a newly spawned Isaac. */
+  if (GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
+      NAVAL_PILOT_ACTIVE(gSaveBlock.movementMode)) {
+    if (mode == ACTOR_SYSTEM_WORLD_MAP &&
+        NAVAL_PILOT_OWNED_ENTRANCE(gSaveBlock.entrance) &&
+        gSaveBlock.leaderActorId == 0
+#if ASHFALL_NAVAL_EASTERN
+        && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_TRIAL)
+        && GameFlag_GetFar(FLAG_ASHFALL_NAVAL_OWNED)
+#endif
+        ) {
+      if (gSaveBlock.movementMode == NAVAL_PILOT_MODE &&
+#if ASHFALL_NAVAL_EASTERN
+          NavalPilot_InsideOcean(gSaveBlock.x, gSaveBlock.z))
+#else
+          gSaveBlock.x >= NAVAL_PILOT_MIN_X * Q16_ONE &&
+          gSaveBlock.x <= NAVAL_PILOT_MAX_X * Q16_ONE &&
+          gSaveBlock.z >= NAVAL_PILOT_MIN_Z * Q16_ONE &&
+          gSaveBlock.z <= NAVAL_PILOT_MAX_Z * Q16_ONE)
+#endif
+        restoreNaval = 1;
+      else {
+        gSaveBlock.x = NAVAL_PILOT_LAND_X * Q16_ONE;
+        gSaveBlock.z = NAVAL_PILOT_LAND_Z * Q16_ONE;
+        gSaveBlock.y = 0;
+        restoreNaval = 2;
+      }
+    } else {
+      GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
+    }
+  }
+#endif
+#if ASHFALL_EXTENDED_WORLD
+  /* Coordinate-only recovery for ordinary walking saves. Scripted entrances,
+   * airborne actors and future ship ownership need separate recovery policy.
+   * For invalid save coordinates use the last ordinary entrance, not a clamp
+   * into arbitrary ocean. A bad party snapshot alone uses the saved position. */
+  if (mode == ACTOR_SYSTEM_WORLD_MAP &&
+      GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) &&
+      gSaveBlock.movementMode == LEADER_MOVEMENT_WALK &&
+      ((gSaveBlock.entrance >= WORLD_MAP_FROM_VAULT_SOUTH &&
+        gSaveBlock.entrance <= WORLD_MAP_FROM_VENUS_LIGHTHOUSE_ENTRY_WEST &&
+        gSaveBlock.entrance != WORLD_MAP_FROM_GATEWAY_CAVE &&
+        gSaveBlock.entrance != WORLD_MAP_FROM_WEST_LUNPA_CAVE) ||
+       (gSaveBlock.entrance >= WORLD_MAP_FROM_ALDERWATCH &&
+        gSaveBlock.entrance <= WORLD_MAP_FROM_PORT_VEYLAN))) {
+    if (!Ashfall_ExtendedPositionInBounds(gSaveBlock.x, gSaveBlock.z)) {
+      GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
+      skipWorldSnapshot = 1;
+    } else {
+      for (i = 0; i < ACTOR_SNAPSHOT_CAPACITY; i++) {
+        if (gActorSnapshot.slots[i] == ACTOR_SNAPSHOT_EMPTY)
+          break;
+        if (gActorSnapshot.slots[i] < 8 &&
+            !Ashfall_ExtendedPositionInBounds(gActorSnapshot.actors[i].x.fixed,
+                                             gActorSnapshot.actors[i].z.fixed)) {
+          skipWorldSnapshot = 1;
+          break;
+        }
+      }
+    }
+  }
+#endif
+  /* Crossbone layout v2 moved both doorways and trace chambers. A cartridge
+   * saved inside the old layout can retain a position inside a new wall.
+   * Apply the saved entrance instead of restoring the obsolete snapshot on
+   * the first visit only. All story/trace flags and inventory are untouched.
+   * New-layout saves use the normal exact-position restore path. */
+  if ((s16)gSaveBlock.sceneId == (s32)&SceneId_UmbralCrossbone &&
+      !GameFlag_GetFar(FLAG_RIFT_CROSSBONE_LAYOUT_V2)) {
+    GameFlag_ClearFar(FLAG_KEEP_PARTY_POSITION);
+    GameFlag_SetFar(FLAG_RIFT_CROSSBONE_LAYOUT_V2);
+  }
   Scene_ApplyEntrance();
   Actor_ResetForLeader((struct ActorTemplate *)gOverlayArea.actorTemplates());
+#if ASHFALL_NAVAL_PILOT
+  if (restoreNaval == 1)
+    gSaveBlock.movementMode = NAVAL_PILOT_MODE;
+  if (!restoreNaval)
+#endif
+#if ASHFALL_EXTENDED_WORLD
+  if (!skipWorldSnapshot)
+#endif
   if (GameFlag_GetFar(FLAG_KEEP_PARTY_POSITION) != 0)
     Actor_Restore();
   if (gSaveBlock.pendingDjinni != 0)
@@ -220,8 +320,23 @@ s32 SceneManager_Run(s32 entrance) {
           }
           work->busy = 0;
           work->raisedTrigger = 0;
+        } else if (work->stepTrigger != 0) {
+          work->busy = 1;
+          Scene_RunStepTriggerOrExit(work->stepTrigger);
+          work->busy = 0;
+          work->stepTrigger = 0;
+        } else if (work->pushCell != 0) {
+          Field_RunPushCell(work->pushCell);
+          work->pushCell = 0;
         } else if (work->encounter != 0) {
           // A random encounter: save the actors and go to the battle.
+          // Ashfall (from The Lost Age's field_engine_run.c): handled after
+          // the step trigger and the push, so a battle never cuts into a
+          // pressure plate, a pushed pillar or a doorway taken on the same
+          // step. A battle a step trigger asks for still starts at once, on
+          // the next pass of this loop; one rolled on a step that takes an
+          // exit is dropped with the scene's other requests
+          // (Field_ClearRequests), as in The Lost Age.
           // Field_StartEncounterTransition closes the screen itself and
           // clears transitionActive, so the scene ends without another fade.
           Leader_StopMoving();
@@ -234,14 +349,6 @@ s32 SceneManager_Run(s32 entrance) {
           work->encounterBias = 0;
           work->encounter = 0;
           gSaveBlock.encounterSteps = 0;
-        } else if (work->stepTrigger != 0) {
-          work->busy = 1;
-          Scene_RunStepTriggerOrExit(work->stepTrigger);
-          work->busy = 0;
-          work->stepTrigger = 0;
-        } else if (work->pushCell != 0) {
-          Field_RunPushCell(work->pushCell);
-          work->pushCell = 0;
         } else if (work->aButton != 0) {
           // Examine the actor or cell ahead, or open the menu if neither
           // has an event.
@@ -383,6 +490,19 @@ s32 SceneManager_Run(s32 entrance) {
       do {
         WaitFrames(1);
         actor = work->actors[gSaveBlock.leaderActorId];
+        /* Local darkness is story geography, independent of global clock.
+         * Never fight a fade or a menu/script-owned blend. */
+        if (actor && Field_CountRequests() == 0 && !work->busy &&
+            !work->revealActive && !GameFlag_GetFar(FLAG_MENU_OPEN) &&
+            !gScreenFadeFrames && !gScreenFadeTargetLevel) {
+#if ASHFALL_DAY_NIGHT
+          AshfallLighting_Tick(work->mode == ACTOR_SYSTEM_WORLD_MAP,
+                               &lastTownLevel);
+#endif
+          if (work->mode == ACTOR_SYSTEM_WORLD_MAP)
+            localDarkness = AshfallMoonlight_Update(actor->x.fixed >> 16,
+                                 actor->z.fixed >> 16, localDarkness);
+        }
         if (gDebugMode == 0 || GameFlag_GetFar(FLAG_DEBUG_STEPS_OFF) == 0)
           Field_UpdateWalking(actor->layer, actor->x.fixed, actor->y.fixed,
                               actor->z.fixed);

@@ -1,0 +1,150 @@
+{
+  "id": "gaol",
+  "name": "Forgotten Gaol",
+  "group": "Dungeons",
+  "tracker_known": "Blackmere escort and return; archive/gates under development; archive report choice implemented and native accept/re-escort verified on Pass370; Pass373: Warded Vest is independently retryable and prioritized with one free slot after register + physical evidence; host tested and compiled; candidate diagnostic open archive with both records pre-set and empty inventory awarded one Warded Vest and one Vial, repeated interaction did not duplicate; save step failed on open message assertion; no reload; Pass374: real cartridge save produced by Pass373 reward test reloaded natively on new candidate; both reward flags and one Vest/one Vial persisted.; Pass385 corrected report choice control from end_wait to end_now without wording change; native explicit report refusal followed by escort refusal passed on retry. First run entered Gaol because the runner missed the escort menu; report flag remained clear.; Pass456 explicit report refusal followed by separate escort refusal passed on 18-step diagnostic; earlier timing/facing failures retained.; Pass457: Actual Warded Vest and Vial claim, repeat and native Continue passed on exact build.",
+  "tracker_next": "Complete unseeded world-to-archive-to-report-to-reconciliation, partial and reverse-order branches, full-bag reward tests, visual/collision and dedicated music.",
+  "purpose": "Detention and archive investigation connected to Blackmere.",
+  "player_objective": "Enter via escort, open gates, inspect physical records, return and report.",
+  "why_the_party_visits": "Investigate the detention records connected to missing names in Blackmere",
+  "entrances": "Depot escort after independent account and ledger agree; reciprocal ward/archive routes.",
+  "exits": "Intake returns to BlackmereDepot; Ward and Archive reciprocal.",
+  "required_progression": "Blackmere account recorded and depot compared; physical records/witness gates.",
+  "quest_and_puzzle_dependencies": "Intake ledger plus witness or scraps; Ward ledger plus witness or marks; Archive ledger and slip; register.",
+  "npc_interactions": "OPEN: not yet recorded; fill from the location source and design review",
+  "encounters": "OPEN: not yet recorded; fill from the location source and design review",
+  "rewards": "Warded Vest (shirt +4 DEF, +8 PP, +10 Jupiter resist; 1600 price), Vial separate. Exact item counts and repeat/Continue verified; full-bag native pending.",
+  "environmental_animations": "OPEN: registered map rows checked by global graphics heuristic scan and linked-resource audit; animation appearance still requires native review.",
+  "narrative_connections": "Blackmere, Forgotten Gaol, Mournhollow and Ossuary existing regional investigation; anonymity preserved.",
+  "persistence": "Native vest and Vial and archive flags persisted; diagnostic open archive.",
+  "architecture_review": "OPEN: not yet recorded; fill from the location source and design review; Pass457 Gaol Archive: Map Factory native shelf pairs relocated (6,8)->(3,14), (6,11)->(7,14), (19,8)->(19,14), 24 packed cells changed (12 ground collision, 12 art), intact full two-cell art and all event/door/strip metadata. Strict terrain model retains 283 reachable cells, exchanges only six footprints for six newly traversable cells. West cross-aisle north/south and return pass exact-build native diagnostic 740 with puzzle flags clear. 8 focused tests pass. No scene/reward/gear stat changes. Vest diagnostic 741 wrong facing; retry 742 claimed exact one vest and vial, all flags set, then wrong item selection and interrupted; equip stats, natural entry, save and full route pending.",
+  "native_tests": [
+    {
+      "test": "natural arrival-to-completion playthrough, save and reload",
+      "kind": "natural",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "test": "Pass378 registered map resources and static graphics scan",
+      "kind": "static",
+      "status": "passed",
+      "evidence": "linked-graphics.json; map-quality/map-quality.json; map_inventory. Does not verify native gameplay."
+    },
+    {
+      "test": "Pass385 explicit report refusal and separate escort refusal",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "pass385-evidence/gaol-report-decline-explicit-retry/report.json; 19 steps, exact final ROM, report flag clear and stayed in depot"
+    },
+    {
+      "test": "Pass456 gaol-report-decline-explicit",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "Ashfall-Pass456-Evidence.zip gaol-report-decline-explicit/report.json: leader facing 53248 != 49152 (recorded by the Pass 456 tracker audit)"
+    },
+    {
+      "test": "Pass456 revised-gaol-report-decline-explicit",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "Ashfall-Pass456-Evidence.zip revised-gaol-report-decline-explicit/report.json: dialogue still open after max presses (recorded by the Pass 456 tracker audit)"
+    },
+    {
+      "test": "Pass457 exact candidate archive Vest and Vial, repeat and save",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "Pass457 Blackmere Ration Reconciliation supplement, reports 601"
+    },
+    {
+      "test": "Pass457 cross-aisle walk and return",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "740 exact-build native controller route"
+    },
+    {
+      "test": "Pass457 Warded Vest facing control",
+      "kind": "diagnostic",
+      "status": "failed",
+      "evidence": "741"
+    },
+    {
+      "test": "Pass457 Warded Vest and Vial collection",
+      "kind": "diagnostic",
+      "status": "passed",
+      "evidence": "742 steps 6 and 8 only"
+    },
+    {
+      "test": "Pass457 Warded Vest equip and stat readback",
+      "kind": "diagnostic",
+      "status": "pending",
+      "evidence": "742 wrong menu item and interrupted; no equip acceptance"
+    }
+  ],
+  "visual_findings": [
+    {
+      "finding": "location-specific visual review not yet done",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "finding": "Collision review: 90 probable and 9 heuristic candidates on 3 map rows. Inspect exact art and native movement before editing.",
+      "status": "open",
+      "evidence": "collision-original.json"
+    }
+  ],
+  "map_inventory": [
+    {
+      "row": 214,
+      "label": "Field_EditorGaolIntake",
+      "scenes": [
+        "GaolIntake"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_gaolintake/map.s"
+    },
+    {
+      "row": 215,
+      "label": "Field_EditorGaolWard",
+      "scenes": [
+        "GaolWard"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_gaolward/map.s"
+    },
+    {
+      "row": 219,
+      "label": "Field_EditorGaolArchive",
+      "scenes": [
+        "GaolArchive"
+      ],
+      "graphics_candidates": 0,
+      "source": "games/tbs/src/map/map_editor_gaolarchive/map.s"
+    }
+  ],
+  "audit_scope": "Pass378 source map registry and global graphics report. Not visual or gameplay approval.",
+  "collision_audit": {
+    "scope": "Static terrain/art heuristics; no native collision acceptance",
+    "maps_checked": 3,
+    "probable_candidates": 90,
+    "heuristic_candidates": 9,
+    "report": "collision-original.json",
+    "priority_maps": [
+      {
+        "row": 219,
+        "label": "Field_EditorGaolArchive",
+        "probable": 38
+      },
+      {
+        "row": 215,
+        "label": "Field_EditorGaolWard",
+        "probable": 30
+      },
+      {
+        "row": 214,
+        "label": "Field_EditorGaolIntake",
+        "probable": 22
+      }
+    ]
+  },
+  "dedicated_music": "OPEN: dedicated theme, loop, native playback, mix and author approval required."
+}

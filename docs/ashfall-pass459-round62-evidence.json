@@ -1,0 +1,148 @@
+{
+  "round": 62,
+  "base": "b94dfb9202915749b4dc5d6298425ec4a1627816",
+  "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+  "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+  "reports": {
+    "defeat-retry": {
+      "scenario": "round62-observatory-defeat",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "d21875b4172522f2d8e9e5ef329feab184dde4935797ccea54fec83ee415b9c1",
+      "archive_path": "defeat-retry/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "final-build-defeat": {
+      "scenario": "round62-observatory-defeat",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "3db38ad53484314f35af1a2b0e75860c63defa499ed4518364722999c3b9f894",
+      "archive_path": "final-build-defeat/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "final-build-full-pack-retry": {
+      "scenario": "round62-observatory-full-pack-retry",
+      "status": "failed",
+      "error": "dialogue still open after max presses",
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "0bb2980a9e127d10692b9e1249d52ae0726c3d1ebfb7cdb4271bf10415c46b68",
+      "archive_path": "final-build-full-pack-retry/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "final-build-full-pack-retry-aligned": {
+      "scenario": "round62-observatory-full-pack-retry",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "66351fdc3acf470292a9b0ed4ebee863fbd69bb614c8404c76ad05fee8c06b67",
+      "archive_path": "final-build-full-pack-retry-aligned/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "final-build-guardian": {
+      "scenario": "round62-observatory-guardian",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "614186b7610d0419347686c057f56bb9c4eea62f960ec42440dd6acebc726a90",
+      "archive_path": "final-build-guardian/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "full-pack-final": {
+      "scenario": "round62-observatory-full-pack",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "97aa71abdaa51015e07a3d7b38c9d6ca96b1a43e5a918616446f6aae811f87ce",
+      "archive_path": "full-pack-final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "guardian": {
+      "scenario": "round62-observatory-guardian",
+      "status": "failed",
+      "error": "fight ended defeat, wanted victory",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "d8fc99f9f713e08c05b94890b832bd6da5fdb793aace677462d42e6beef8dfb6",
+      "archive_path": "guardian/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "guardian-final": {
+      "scenario": "round62-observatory-guardian",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "97d88eaa97c05651a47b33fdc971e969b01a796d9fe2f023eda43cbe50676127",
+      "archive_path": "guardian-final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "guardian-retry": {
+      "scenario": "round62-observatory-guardian",
+      "status": "failed",
+      "error": "dialogue still open after max presses",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "f56086908459e4a6a5cc65d661f2bcae753eaf44ea6ff33ea92e6c338fbcf1f0",
+      "archive_path": "guardian-retry/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "guardian35": {
+      "scenario": "round62-observatory-guardian",
+      "status": "failed",
+      "error": "dialogue still open after max presses",
+      "rom_sha256": "e7921ba33b6a02ac85df11cdb69bca4f26c72a6722d23a7057e7b51216c9095d",
+      "elf_sha256": "1dc6563960ee96cab46ed144ba52f1a273cc3fa50629b002d6267985995b5465",
+      "report_sha256": "859c9a7b5c81204ddb6df5b3a0deb69500c468f25c6c4877c55791ba052af334",
+      "archive_path": "guardian35/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "verified/round62-observatory-defeat": {
+      "scenario": "round62-observatory-defeat",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "47b2c206ab82166801dd848194ccc8eba6a46fdd51219faf468d9294ce8800a4",
+      "archive_path": "verified/round62-observatory-defeat/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "verified/round62-observatory-full-pack-retry": {
+      "scenario": "round62-observatory-full-pack-retry",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "66351fdc3acf470292a9b0ed4ebee863fbd69bb614c8404c76ad05fee8c06b67",
+      "archive_path": "verified/round62-observatory-full-pack-retry/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    },
+    "verified/round62-observatory-guardian": {
+      "scenario": "round62-observatory-guardian",
+      "status": "passed",
+      "error": null,
+      "rom_sha256": "a58d02cf519aab0750d33d752ad5ef90b6f5845bd1f7dbbc5bc11573debac764",
+      "elf_sha256": "9004010255a60a0b528895663704e069fa43fb8781d8a26eeedd471748ec3dae",
+      "report_sha256": "b5c6732523b62f4e9ff1d13e8b30f485e9d5ac8fb329250149408240baafc1d9",
+      "archive_path": "verified/round62-observatory-guardian/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)"
+    }
+  },
+  "verified_passes": [
+    "verified/round62-observatory-guardian",
+    "verified/round62-observatory-defeat",
+    "verified/round62-observatory-full-pack-retry"
+  ],
+  "failed_attempts": "All original reports retained. Level 30 attack-only defeat preserved as expected defeat evidence on corrected build. Three reward approach/menu harness failures corrected by facing/approach; not game defects. One initial build interruption retained in build.log. No natural acceptance.",
+  "fixture_manifests": [
+    "party30.json",
+    "party35.json"
+  ]
+}

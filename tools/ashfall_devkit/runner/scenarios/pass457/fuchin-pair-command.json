@@ -1,0 +1,72 @@
+{
+  "name": "fuchin-pair-command",
+  "note": "Seeded initial Fuchin contact; not a natural campaign arrival.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_FuchinTempleGrounds",
+    "entrance": 0,
+    "xz": [
+      312,
+      464
+    ],
+    "clear": [
+      "0xa22",
+      "0x950",
+      "0xa02"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "press": "UP",
+      "hold": 0.1,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_FuchinTempleGrounds",
+        "flags": {
+          "0xa02": 1
+        },
+        "dialogue": "open",
+        "voice_sound": 268
+      }
+    },
+    {
+      "shot": "heart-speaking"
+    },
+    {
+      "until": {
+        "flags": {
+          "0xa22": 1
+        }
+      },
+      "press": "A",
+      "wait": 1.0,
+      "hold": 0.12,
+      "max": 50,
+      "shots": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_FuchinTempleGrounds",
+        "flags": {
+          "0xa22": 1,
+          "0xa02": 0,
+          "0xa65": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "pair-departed"
+    }
+  ]
+}

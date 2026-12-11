@@ -74,7 +74,7 @@ def test_two_npcs_same_table_both_wired(tmp_path):
     free = [a for a in range(60, 90) if not _re.search(r'TRIGGER_TALK,\s*%d\s*,' % a, txt)][0]
     c['npcs'].append({'name': 'extra', 'table': tbl, 'actor': free, 'script': [{'say': n0['script'][0].get('say', list(c['messages'])[0])}] if n0.get('script') and 'say' in n0['script'][0] else [{'say': list(c['messages'])[0]}]})
     cp = tmp_path / 'c.json'; cp.write_text(json.dumps(c))
-    q.run(['q', 'apply', str(cp), str(w)])
+    q.run(['q', 'apply', str(cp), str(w), '--owner', 'claude'])
     out = subprocess.check_output(['git', '-C', str(w), 'grep', '-h', 'Quest.*Talk', '--', 'games/tbs/src/scene'], text=True)
     assert out.count('TRIGGER_TALK') >= 2
 
@@ -103,3 +103,86 @@ def test_explicit_orphan_rejected():
 def test_explicit_special_controls_preserved():
     value = r'{actor_name:0}, are you ready?{end_now}'
     assert q.wrap(value) == value
+
+# ---- Growth and Frost puzzles (written like Alpine Crossing's own events) ----
+def _puzzle_gen(kind):
+    cfg = {'id': 'roots_test', 'puzzles': {'vine': dict(kind=kind, table='sT', actor=12, scene='SceneId_Test',
+                                                        cells=[5, 3, 1, 2], attrs_from=[30, 30], flag='grown')}}
+    g = q.Gen(cfg, Path('.'), 'o'); g.fn = 'Q'; g.msgname = {}; g.flags = {'grown': ('FLAG_ROOTS_TEST_GROWN', 0xd10)}
+    return g, cfg['puzzles']['vine']
+
+
+def test_growth_vine_event_copies_climb_attributes():
+    g, p = _puzzle_gen('growth_vine')
+    name, lines = g.puzzle_fn('vine', p); text = '\n'.join(lines)
+    assert name == 'Q_GrowVine'
+    assert 'MapGrid_CopyCellAttributes(30, 30, 1, 2, 5, 3);' in text
+    assert 'collisionFlags = (u8)~ACTOR_SOLID' in text and 'GameFlag_Set(FLAG_ROOTS_TEST_GROWN)' in text
+    assert 'Event_Start();' in text and 'Event_End();' in text
+
+
+def test_frost_pillar_event_stops_the_pillar():
+    g, p = _puzzle_gen('frost_pillar')
+    name, lines = g.puzzle_fn('vine', p); text = '\n'.join(lines)
+    assert name == 'Q_FreezeVine' and '&= (u8)~ACTOR_PUSHABLE' in text and 'motionFlags = 0' in text
+
+
+def test_solved_growth_is_restored_on_entry():
+    g, p = _puzzle_gen('growth_vine')
+    text = '\n'.join(g.on_enter())
+    assert 'Import_ActorSetAnimation(12, ROOTS_TEST_SPROUT_GROWN);' in text and 'Q_GrowVine();' in text
+
+
+def test_puzzle_kinds_validated():
+    with pytest.raises(SystemExit):
+        c = copy.deepcopy(BASE); c['flags'] = c.get('flags', []) + ['g']
+        c['puzzles'] = {'v': dict(kind='lightning', table='t', actor=1, scene='SceneId_X', flag='g')}
+        q.validate(c)
+    with pytest.raises(SystemExit):
+        c = copy.deepcopy(BASE); c['flags'] = c.get('flags', []) + ['g']
+        c['puzzles'] = {'v': dict(kind='growth_vine', table='t', actor=1, scene='SceneId_X', flag='g', cells=[1, 2], attrs_from=[3, 4])}
+        q.validate(c)
+
+
+# ---- Reveal, Force, cross-floor state and chains ----
+def _gen(puzzles, flags=('found', 'cleared')):
+    cfg = {'id': 'roots_test', 'puzzles': puzzles}
+    g = q.Gen(cfg, Path('.'), 'o'); g.fn = 'Q'; g.msgname = {}
+    g.flags = {f: (f'FLAG_ROOTS_TEST_{f.upper()}', 0xd10 + i) for i, f in enumerate(flags)}
+    return g
+
+
+def test_reveal_hollow_copies_cells_once_and_restores():
+    p = dict(kind='reveal_hollow', table='sT', scene='SceneId_Test', cells=[8, 4, 2, 3], open_from=[40, 40], flag='found')
+    g = _gen({'hollow': p})
+    name, lines = g.puzzle_fn('hollow', p); text = '\n'.join(lines)
+    assert name == 'Q_RevealHollow' and 'MapGrid_CopyCells(40, 40, 2, 3, 8, 4);' in text
+    assert 'if (GameFlag_Get(FLAG_ROOTS_TEST_FOUND)) return;' in text
+    assert 'MapGrid_CopyCells(40, 40, 2, 3, 8, 4);' in '\n'.join(g.on_enter())
+
+
+def test_force_topple_lands_actor_and_opens_cells():
+    p = dict(kind='force_topple', table='sT', actor=7, scene='SceneId_Test', land=[6, 9], cells=[6, 8, 1, 3],
+             attrs_from=[41, 41], flag='found')
+    g = _gen({'trunk': p})
+    name, lines = g.puzzle_fn('trunk', p); text = '\n'.join(lines)
+    assert name == 'Q_ToppleTrunk' and 'Import_ActorSetPosition(7, PIXELS(104), PIXELS(152));' in text
+    assert 'MapGrid_CopyCellAttributes(41, 41, 1, 3, 6, 8);' in text
+    assert 'Import_ActorSetPosition(7' in '\n'.join(g.on_enter())
+
+
+def test_flag_cells_shows_a_state_set_elsewhere_on_entry_only():
+    p = dict(kind='flag_cells', scene='SceneId_Floor1', cells=[20, 6, 3, 8], open_from=[50, 6], flag='cleared')
+    g = _gen({'drained': p})
+    enter = '\n'.join(g.on_enter())
+    assert 'gSaveBlock.sceneId == (s32)&SceneId_Floor1 && GameFlag_Get(FLAG_ROOTS_TEST_CLEARED)' in enter
+    assert 'Q_StateDrained();' in enter
+
+
+def test_requires_chains_a_puzzle_to_another_flag():
+    p = dict(kind='reveal_hollow', table='sT', scene='SceneId_Test', cells=[8, 4, 2, 3], open_from=[40, 40],
+             flag='found', requires='cleared')
+    g = _gen({'hollow': p})
+    text = '\n'.join(g.puzzle_fn('hollow', p)[1])
+    assert 'if (!GameFlag_Get(FLAG_ROOTS_TEST_CLEARED)) return;' in text
+    assert 'FLAG_ROOTS_TEST_CLEARED' not in '\n'.join(g.on_enter())   # restore does not depend on the chain

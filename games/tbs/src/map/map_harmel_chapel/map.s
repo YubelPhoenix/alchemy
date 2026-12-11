@@ -3,10 +3,10 @@
 	.balign 4
 	.global Field_HarmelChapel
 Field_HarmelChapel:
-	map_header 0, 0, 32, 36, 3, 2, 1, 1, 1, 1, 0, 0
+	map_header 0, 0, 32, 52, 3, 2, 1, 1, 1, 1, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
 	map_layer 32, 0, 16, 16, 0, 0, 255, 255
-	map_layer 64, 0, 16, 16, 0, 0, 255, 255
+	map_layer 0, 52, 16, 16, 0, 0, 255, 255
 	map_offset Field_HarmelChapel, .LField_HarmelChapel_METATILES
 	map_offset Field_HarmelChapel, .LField_HarmelChapel_SHAPES
 	map_offset Field_HarmelChapel, .LField_HarmelChapel_GRID

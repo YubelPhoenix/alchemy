@@ -3,6 +3,7 @@
 // Part of event_commands.c.
 
 #include "../event_commands_internal.h"
+#include "heart_campaign.h"
 
 /// Sets up a battle with the formation in slot of encounter table zone. On
 /// the World Map the encounter region and battle environment under the leader
@@ -30,12 +31,21 @@ void Field_RequestBattleFromEncounterTable(s32 zoneNo, s32 slotNo) {
   // Bosses fight on backgrounds from the game that suit them.
   if (zone == ENCOUNTER_ZONE_SCRIPTED_MIA_MENARDI) {
     // Heart: under dusk clouds, on a dark glassy floor.
-    if (slot == 3)
-      gSaveBlock.special = (u16)(s32)&ResourceId_HeartBackdrop;
+    if (slot == 3) {
+      if (work->encounter == FORMATION_HEART_CAMPAIGN)
+        gSaveBlock.special = (u16)(s32)&ResourceId_SuhallaDesertBackdrop;
+      else
+        gSaveBlock.special = (u16)(s32)&ResourceId_HeartBackdrop;
+    }
     // The "???" commander above her: a violet void over a steel deck, its
     // beacons pulsing and its stars twinkling.
-    if (slot == 6 || slot == 7)  // 7: "???" and Heart in the Umbral Rift
-      gSaveBlock.special = (u16)(s32)&ResourceId_MysteryBackdrop;
+    if (slot == 6 || slot == 7) {
+      // The new roadside duel is not the fixed otherworld superboss arena.
+      if (slot == 6 && work->encounter == FORMATION_MYSTERY_CAMPAIGN)
+        gSaveBlock.special = (u16)(s32)&ResourceId_BabiLighthouseBackdrop;
+      else
+        gSaveBlock.special = (u16)(s32)&ResourceId_MysteryBackdrop;
+    }
     // Sarah, in all four of her fights: on the grasslands.
     if (slot == 1)
       gSaveBlock.special = (u16)(s32)&ResourceId_GrasslandBackdrop;
@@ -56,8 +66,9 @@ void Field_RequestBattleFromEncounterTable(s32 zoneNo, s32 slotNo) {
 
     Encounter_ResolveWorldMapZoneAndBackdrop(&leader->x.fixed);
   }
-  // Like the Mystery Leader, select the native resource before Battle_Run.
-  if (zone == ENCOUNTER_ZONE_ALDERWATCH_AJA)
+  // Preserve the original commissioned Alderwatch encounter only.
+  // New Aja formations must use their scene-specific backgrounds.
+  if (zone == ENCOUNTER_ZONE_ALDERWATCH_AJA && work->encounter == 392)
     gSaveBlock.special = (u16)(s32)&ResourceId_AjaBackdrop;
   Encounter_SelectBattleMusic(zone, slot);
 }

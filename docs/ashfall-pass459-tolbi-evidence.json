@@ -1,0 +1,49 @@
+{
+  "prior_records": 1112,
+  "summary": {
+    "total": 1115,
+    "included_report_bytes": 861,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 811,
+      "failed": 277,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records."
+  },
+  "new_records": [
+    {
+      "index": 1113,
+      "sha256": "55bb540f2c6cec297b8353e54b121a6327d7d4f7eaed773ce45923faf7cfc272",
+      "scenario": "Pass459 Tolbi mandatory approach and wage receipt (seeded diagnostic)",
+      "historical_status": "failed",
+      "rom_sha256": "48c57371bb5462b31f8b5ddbddb182f17323639cdbd04b1fdea375752bfb032a",
+      "elf_sha256": "aeb7e621896833689f30c7d0227921082e6ae669572bdb91f4c8417f18347e98",
+      "path": "pass459-evidence/aja-accept/report.json",
+      "error": "expect: flag 0xb86 != 1",
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1114,
+      "sha256": "d180473b949533b254e7709a426a4da7f6351498feb60c0cc07ae959f962510c",
+      "scenario": "Pass459 Tolbi mandatory approach and wage receipt (seeded diagnostic)",
+      "historical_status": "passed",
+      "rom_sha256": "48c57371bb5462b31f8b5ddbddb182f17323639cdbd04b1fdea375752bfb032a",
+      "elf_sha256": "aeb7e621896833689f30c7d0227921082e6ae669572bdb91f4c8417f18347e98",
+      "path": "pass459-evidence/aja-accept-rerun/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1115,
+      "sha256": "6d9b66a1b2eb31f69bf392bcf473425db9433697c8a2eefce13474f73b4bae49",
+      "scenario": "Pass459 Tolbi mandatory approach and wage refusal (seeded diagnostic)",
+      "historical_status": "passed",
+      "rom_sha256": "48c57371bb5462b31f8b5ddbddb182f17323639cdbd04b1fdea375752bfb032a",
+      "elf_sha256": "aeb7e621896833689f30c7d0227921082e6ae669572bdb91f4c8417f18347e98",
+      "path": "pass459-evidence/aja-decline-rerun/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    }
+  ]
+}

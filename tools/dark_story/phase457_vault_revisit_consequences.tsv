@@ -1,0 +1,5 @@
+# Vault revisit consequences; genuine original dialogue replacements.
+07369	MsgVaultThoughtSawCatGetUp	I saw the cat paw the\ngem on our table.\nOr so I thought.{page_break}Then the gem was gone.\nWe never saw it taken.{end_wait}
+07370	MsgVaultIfIdKnownThisWasGoing	I should have sold it.\nI held on to the gem\nand now it is gone.{end_wait}
+07380	MsgVaultIsaacYouveComeBackVault	{actor_name:1}, you're back!\nWe were worried that\nwe might not see you.{end_wait}
+07391	MsgVaultWellBeSecuringItInA	We'll lock it away soon.\nI hope they see it\nwhile it's on display.{end_wait}

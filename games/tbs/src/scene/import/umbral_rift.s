@@ -12,10 +12,12 @@
 .set import.Event_StartScreenTransition, 1
 .set import.Event_WaitTransitionFrames, 1
 .set import.Actor_ConfigureSpriteColor, 1
+.set import.Actor_Respawn, 1
 .set import.Import_ActorSetPosition, 1
 .set import.Import_EventSetExitRequest, 1
 .set import.Party_RestoreHpPp, 1
 .set import.Event_SetMessageId, 1
+.set import.Event_AskYesNoWithActorAnimation, 1
 .set import.Event_ShowMessageThenWait, 1
 .set import.Sound_PlaySong, 1
 .set import.PaletteFade_SetTarget, 1
@@ -27,4 +29,6 @@
 .set import.Portrait_CloseWindow, 1
 .set import.MapGrid_CopyMetatileCellsRect, 1
 .set import.TreasureSpot_SetActorPosition, 1
+.set import.Actor_SetSpeedParameters, 1
+.set import.Actor_SetPositionAndReset, 1
 .include "games/tbs/src/system/overlay.inc"

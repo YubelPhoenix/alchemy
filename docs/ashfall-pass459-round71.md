@@ -1,0 +1,5 @@
+# Round 71 — Alderwatch gate access
+
+Author reported guards and timbers obstructing access to link NPC. Baseline direct right movement stopped at (329,569); removed six timber cells and overlays at x18/21 z35–37 and restored walkable road shoulders and grass. Guards, bridge and NPC scripts unchanged. Native scout actor 13 dialogue, lateral east/west walking and return, guard talks and through-road traversal, both southern cliff shoulders, all ten isolated-region probes, tree/boulder/cliff checks pass. Short input candidate failure retained. 40 host collision tests pass. No natural arrival or visual approval claimed; other quest/architecture/interior review remains. No Claude-owned location or campaign changes.
+
+Author design direction: use the externally provided map as a composition reference, not as assets to copy. Treat route widths, door approaches, fences, elevations, architecture, NPC posts and scenery as one cohesive layout. Require visual review of tile joins and native traversal; functional collision alone is not visual acceptance. Reference image was not accessible for detailed inspection in this turn.

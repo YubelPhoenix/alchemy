@@ -1,0 +1,167 @@
+{
+  "name": "sol-escape-world-earned",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_SolSanctumReliefs",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_SolEntrance"
+      }
+    },
+    {
+      "walk_to": [
+        56,
+        120
+      ],
+      "tol": 8,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        56,
+        144
+      ],
+      "tol": 8,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        120,
+        136
+      ],
+      "tol": 8,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        120,
+        264
+      ],
+      "tol": 12,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "walk_to": [
+        80,
+        272
+      ],
+      "tol": 8,
+      "budget": 45,
+      "max_random_battles": 4
+    },
+    {
+      "press": "DOWN",
+      "hold": 1.5,
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeEruption"
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_Sanctum",
+        "flags": {
+          "0x879": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5,
+      "max": 250,
+      "shots": false
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x9f0": 1
+        }
+      },
+      "press": "A",
+      "hold": 0.12,
+      "wait": 2.5,
+      "max": 300,
+      "shots": false
+    },
+    {
+      "free": true,
+      "max": 100,
+      "wait": 1,
+      "reject_menu": true
+    },
+    {
+      "shot": "world-map-after-sol"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x814",
+          "0x83f",
+          "0x879",
+          "0x888",
+          "0x9f0"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_WorldMap",
+        "flags": {
+          "0x814": 1,
+          "0x83f": 1,
+          "0x879": 1,
+          "0x888": 1,
+          "0x9f0": 1
+        }
+      }
+    }
+  ]
+}

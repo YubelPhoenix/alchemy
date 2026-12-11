@@ -1,5 +1,10 @@
 {
  "allocations": {
+  "0xb45": {
+   "name": "FLAG_ALDERWATCH_AJA_GIFT",
+   "owner": "GPT",
+   "state": "registered"
+  },
   "0x888": {
    "name": "FLAG_DARK_MENARDI_DUEL_DONE",
    "owner": "Ashfall",
@@ -1128,6 +1133,466 @@
   "0xac5": {
    "name": "FLAG_SURVEY_ALCOVE_BOOTS",
    "owner": "Survey Cavern alcove Silt Boots one-time collection",
+   "state": "registered"
+  },
+  "0xac6": {
+   "name": "FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED",
+   "owner": "Kolima floodgate Whirlwind obstruction",
+   "state": "registered"
+  },
+  "0xac7": {
+   "name": "FLAG_WEYARD_TRUTH_DOOR_WITNESS",
+   "owner": "Babi Lighthouse truth door witness clue (talk or Mind Read)",
+   "state": "registered"
+  },
+  "0xac8": {
+   "name": "FLAG_WEYARD_GONDOWAN_BOOTS",
+   "owner": "Gondowan dispatch completion equipment reward",
+   "state": "registered"
+  },
+  "0xac9": {
+   "name": "FLAG_GAOL_ARCHIVE_VEST",
+   "owner": "Forgotten Gaol optional warded vest cache, physical evidence route",
+   "state": "registered"
+  },
+  "0xaca": {
+   "name": "FLAG_LAMAKAN_SURVEY_PREVIEW",
+   "owner": "Diagnostic opt-in for two-point Lamakan survey; no normal setter",
+   "state": "registered"
+  },
+  "0xacb": {
+   "name": "FLAG_LAMAKAN_UPPER_TRACE_FOUND",
+   "owner": "Lamakan survey second local Reveal trace",
+   "state": "registered"
+  },
+  "0xacc": {
+   "name": "FLAG_LAMAKAN_UPPER_TRACE_RECORDED",
+   "owner": "Lamakan survey second physical trace recorded",
+   "state": "registered"
+  },
+  "0xacd": {
+   "name": "FLAG_LAMAKAN_SENTINEL_PREVIEW",
+   "owner": "Lamakan experimental guardian enable; no normal setter",
+   "state": "registered"
+  },
+  "0xace": {
+   "name": "FLAG_LAMAKAN_SENTINEL_PENDING",
+   "owner": "Lamakan guardian battle pending",
+   "state": "registered"
+  },
+  "0xacf": {
+   "name": "FLAG_LAMAKAN_SENTINEL_CLEARED",
+   "owner": "Lamakan guardian victory",
+   "state": "registered"
+  },
+  "0xad0": {
+   "name": "FLAG_OSSUARY_WEST_READ",
+   "owner": "Ossuary isolated preview: western burial inscription read",
+   "state": "registered"
+  },
+  "0xad1": {
+   "name": "FLAG_OSSUARY_EAST_READ",
+   "owner": "Ossuary isolated preview: eastern burial inscription read",
+   "state": "registered"
+  },
+  "0xad2": {
+   "name": "FLAG_OSSUARY_OFFERING_TAKEN",
+   "owner": "Ossuary isolated preview: memorial reward collected",
+   "state": "registered"
+  },
+  "0xad3": {
+   "name": "FLAG_WEYARD_SARAH_UPPER_TRACE_SHARED",
+   "owner": "Sarah: independent upper Lamakan trace report received",
+   "state": "registered"
+  },
+  "0xad4": {
+   "name": "FLAG_SURVEY_GUARDIAN_REFLECTION_SEEN",
+   "owner": "Survey Cavern independent guardian aftermath",
+   "state": "registered"
+  },
+  "0xad5": {
+   "name": "FLAG_OSSUARY_ACCOUNT_SHARED",
+   "owner": "Blackmere Ossuary testimony follow-up",
+   "state": "registered"
+  },
+  "0xad6": {
+   "name": "FLAG_OSSUARY_REGISTER_READ",
+   "owner": "Ossuary optional burial record and guardian",
+   "state": "registered"
+  },
+  "0xad7": {
+   "name": "FLAG_OSSUARY_GUARDIAN_PENDING",
+   "owner": "Ossuary optional burial record and guardian",
+   "state": "registered"
+  },
+  "0xad8": {
+   "name": "FLAG_OSSUARY_GUARDIAN_CLEARED",
+   "owner": "Ossuary optional burial record and guardian",
+   "state": "registered"
+  },
+  "0xad9": {
+   "name": "FLAG_OSSUARY_GUARDIAN_REWARD",
+   "owner": "Ossuary optional burial record and guardian",
+   "state": "registered"
+  },
+  "0xada": {
+   "name": "FLAG_WEYARD_GOMA_CARGO_SEEN",
+   "owner": "Campaign evidence follow-up",
+   "state": "registered"
+  },
+  "0xadb": {
+   "name": "FLAG_WEYARD_GOMA_CARGO_REPORTED",
+   "owner": "Campaign evidence follow-up",
+   "state": "registered"
+  },
+  "0xadc": {
+   "name": "FLAG_WEYARD_SARAH_UPPER_TRACE_FOLLOWUP",
+   "owner": "Campaign evidence follow-up",
+   "state": "registered"
+  },
+  "0xaf1": {
+   "name": "FLAG_GAOL_REPORT_SHARED",
+   "owner": "Ashfall",
+   "state": "registered"
+  },
+  "0xaf9": {
+   "name": "FLAG_VEILREST_ROAD_SUPPLIES",
+   "owner": "Veilrest provisioner",
+   "state": "registered"
+  },
+  "0xafa": {
+   "name": "FLAG_VEILREST_WATER_REQUEST",
+   "owner": "Veilrest communal water and refuge",
+   "state": "registered"
+  },
+  "0xafb": {
+   "name": "FLAG_VEILREST_BUCKET_BORROWED",
+   "owner": "Veilrest communal water and refuge",
+   "state": "registered"
+  },
+  "0xafc": {
+   "name": "FLAG_VEILREST_WATER_DRAWN",
+   "owner": "Veilrest communal water and refuge",
+   "state": "registered"
+  },
+  "0xafd": {
+   "name": "FLAG_VEILREST_WATER_DELIVERED",
+   "owner": "Veilrest communal water and refuge",
+   "state": "registered"
+  },
+  "0xafe": {
+   "name": "FLAG_WEYARD_MOGALL_RESCUE_PENDING",
+   "owner": "Mogall stranded traveler rescue",
+   "state": "registered"
+  },
+  "0xaff": {
+   "name": "FLAG_WEYARD_MOGALL_SPLINT_FOUND",
+   "owner": "Mogall stranded traveler rescue",
+   "state": "registered"
+  },
+  "0xb00": {
+   "name": "FLAG_WEYARD_MOGALL_RESCUE_DONE",
+   "owner": "Mogall stranded traveler rescue",
+   "state": "registered"
+  },
+  "0xb01": {
+   "name": "FLAG_WEYARD_SURVEY_INTAKE_READ",
+   "owner": "Survey channel comparison and evidence sharing",
+   "state": "registered"
+  },
+  "0xb02": {
+   "name": "FLAG_WEYARD_SURVEY_CHANNEL_COMPARED",
+   "owner": "Survey channel comparison and evidence sharing",
+   "state": "registered"
+  },
+  "0xb03": {
+   "name": "FLAG_WEYARD_SURVEY_EVIDENCE_SHARED",
+   "owner": "Survey channel comparison and evidence sharing",
+   "state": "registered"
+  },
+  "0xb04": {
+   "name": "FLAG_OSSUARY_WEST_IMPRESSION",
+   "owner": "Ossuary Reveal and burial-record comparison",
+   "state": "registered"
+  },
+  "0xb05": {
+   "name": "FLAG_OSSUARY_EAST_IMPRESSION",
+   "owner": "Ossuary Reveal and burial-record comparison",
+   "state": "registered"
+  },
+  "0xb06": {
+   "name": "FLAG_OSSUARY_IMPRESSIONS_COMPARED",
+   "owner": "Ossuary Reveal and burial-record comparison",
+   "state": "registered"
+  },
+  "0xb07": {
+   "name": "FLAG_OSSUARY_IMPRESSIONS_SHARED",
+   "owner": "Ossuary Reveal and burial-record comparison",
+   "state": "registered"
+  },
+  "0xb08": {
+   "name": "FLAG_OSSUARY_WEST_COPIED",
+   "owner": "Ossuary Reveal and burial-record comparison",
+   "state": "registered"
+  },
+  "0xb09": {
+   "name": "FLAG_OSSUARY_EAST_COPIED",
+   "owner": "Ossuary Reveal and burial-record comparison",
+   "state": "registered"
+  },
+  "0xb0a": {
+   "name": "FLAG_WEYARD_ASH_ROAD_APPROACHED",
+   "owner": "Bilibin road confrontation and evidence",
+   "state": "registered"
+  },
+  "0xb0b": {
+   "name": "FLAG_WEYARD_ASH_ROAD_LETTER_REPORTED",
+   "owner": "Bilibin road confrontation and evidence",
+   "state": "registered"
+  },
+  "0xb0c": {
+   "name": "FLAG_WEYARD_ASH_ROAD_REWARD",
+   "owner": "Bilibin road confrontation and evidence",
+   "state": "registered"
+  },
+  "0xb0d": {
+   "name": "FLAG_WEYARD_VAULT_SMOKE_SECURED",
+   "owner": "Vault crate investigation and thieves encounter",
+   "state": "registered"
+  },
+  "0xb0e": {
+   "name": "FLAG_WEYARD_VALE_FIRST_PENDING",
+   "owner": "Vale storm rescue and later gratitude",
+   "state": "registered"
+  },
+  "0xb0f": {
+   "name": "FLAG_WEYARD_VALE_SECOND_PENDING",
+   "owner": "Vale storm rescue and later gratitude",
+   "state": "registered"
+  },
+  "0xb10": {
+   "name": "FLAG_WEYARD_VALE_SURVIVOR_RESCUED",
+   "owner": "Vale storm rescue and later gratitude",
+   "state": "registered"
+  },
+  "0xb11": {
+   "name": "FLAG_WEYARD_VALE_SURVIVOR_REWARD",
+   "owner": "Vale storm rescue and later gratitude",
+   "state": "registered"
+  },
+  "0xb12": {
+   "name": "FLAG_WEYARD_SANCTUM_DUEL_PENDING",
+   "owner": "Sol Sanctum Menardi exact victory routing",
+   "state": "registered"
+  },
+  "0xb75": {
+   "name": "FLAG_WEYARD_TRET_ROOTS_CONFIRM",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb76": {
+   "name": "FLAG_WEYARD_AJA_CARGO_ACCOUNT_TAKEN",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb77": {
+   "name": "FLAG_WEYARD_AJA_CARGO_ACCOUNT_FILED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb78": {
+   "name": "FLAG_WEYARD_SHEBA_REQUEST_TAKEN",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb79": {
+   "name": "FLAG_WEYARD_SHEBA_REQUEST_SHARED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7a": {
+   "name": "FLAG_WEYARD_AJA_INDEPENDENT_ORDERS",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7b": {
+   "name": "FLAG_WEYARD_AJA_RELIEF_CLAIMED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7c": {
+   "name": "FLAG_WEYARD_ALTIN_SUPPLY_PENDING",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7d": {
+   "name": "FLAG_WEYARD_ALTIN_SUPPLY_FIGHT",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7e": {
+   "name": "FLAG_WEYARD_ALTIN_SUPPLY_CLEARED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb7f": {
+   "name": "FLAG_WEYARD_ALTIN_SUPPLY_FILED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb80": {
+   "name": "FLAG_WEYARD_ASH_CAVE_DETOUR",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb81": {
+   "name": "FLAG_WEYARD_MOGALL_FREIGHT_HEARD",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb82": {
+   "name": "FLAG_WEYARD_SARAH_RELIEF_CARRIED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb83": {
+   "name": "FLAG_WEYARD_SARAH_RELIEF_DELIVERED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xb84": {
+   "name": "FLAG_OSSUARY_VIGIL_CLAIMED",
+   "owner": "gpt",
+   "state": "registered"
+  },
+  "0xce7": {
+   "name": "FLAG_OBSERVATORY_MOVE",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xce8": {
+   "name": "FLAG_OBSERVATORY_FORCE",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xce9": {
+   "name": "FLAG_OBSERVATORY_REVEAL",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xcea": {
+   "name": "FLAG_OBSERVATORY_ALIGNED",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xceb": {
+   "name": "FLAG_OBSERVATORY_REWARD",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xcec": {
+   "name": "FLAG_WEYARD_KEGARE_WARNING_ACCEPTED",
+   "owner": "GPT Kalay",
+   "state": "registered"
+  },
+  "0xced": {
+   "name": "FLAG_WEYARD_KEGARE_WARNING_DELIVERED",
+   "owner": "GPT Kalay",
+   "state": "registered"
+  },
+  "0xcee": {
+   "name": "FLAG_WEYARD_SARAH_SHORE_REWARD",
+   "owner": "GPT Lalivero",
+   "state": "registered"
+  },
+  "0xcef": {
+   "name": "FLAG_OBSERVATORY_GUARD_PENDING",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xcf0": {
+   "name": "FLAG_OBSERVATORY_GUARD_WON",
+   "owner": "GPT Observatory",
+   "state": "registered"
+  },
+  "0xcf1": {
+   "name": "FLAG_VEYLAN_PILOT_SUPPLY_CLAIMED",
+   "owner": "GPT Port Veylan",
+   "state": "registered"
+  },
+  "0xcf2": {
+   "name": "FLAG_VEYLAN_PILOT_SUPPLY_RESERVED",
+   "owner": "GPT Port Veylan",
+   "state": "registered"
+  },
+  "0xcf3": {
+   "name": "FLAG_HOLLOW_ROOTS_WEST",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf4": {
+   "name": "FLAG_HOLLOW_ROOTS_EAST",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf5": {
+   "name": "FLAG_HOLLOW_ROOTS_CROSSING",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf6": {
+   "name": "FLAG_HOLLOW_ROOTS_PENDING",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf7": {
+   "name": "FLAG_HOLLOW_ROOTS_WON",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf8": {
+   "name": "FLAG_HOLLOW_ROOTS_REWARD",
+   "owner": "GPT Hollow Roots",
+   "state": "registered"
+  },
+  "0xcf9": {
+   "name": "FLAG_WEYARD_SARAH_VAULT_MET",
+   "owner": "GPT Sarah introduction",
+   "state": "registered"
+  },
+  "0xcfa": {
+   "name": "FLAG_MOONLIGHT_ATTACK_SEEN",
+   "owner": "GPT Moonlit village introduction",
+   "state": "registered"
+  },
+  "0xcfc": {
+   "name": "FLAG_NYTHERA_REFLECTOR_ALIGNED",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xcfd": {
+   "name": "FLAG_NYTHERA_COOLANT_FROZEN",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xcfe": {
+   "name": "FLAG_NYTHERA_GUARD_PENDING",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xcff": {
+   "name": "FLAG_NYTHERA_GUARD_WON",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xb41": {
+   "name": "FLAG_NYTHERA_CONTAINED",
+   "owner": "GPT",
+   "state": "registered"
+  },
+  "0xb42": {
+   "name": "FLAG_NYTHERA_REWARD",
+   "owner": "GPT",
    "state": "registered"
   }
  },

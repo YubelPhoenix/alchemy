@@ -1,0 +1,273 @@
+{
+  "name": "Pass458 Ossuary east court and nameless crypt",
+  "note": "Diagnostic start at existing guardian court, all investigation flags clear. No reward or battle. Native walk, environmental inspection, Save/Continue and reciprocal return.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_OssuaryVault",
+    "entrance": 2,
+    "xz": [
+      312,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xab3"
+    ],
+    "clear": [
+      "0xad0",
+      "0xad1",
+      "0xad6",
+      "0xad7",
+      "0xad8",
+      "0xad9",
+      "0xb04",
+      "0xb05",
+      "0xb06",
+      "0xb07",
+      "0xb08",
+      "0xb09"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad0": 0,
+          "0xad1": 0,
+          "0xad6": 0,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb04": 0,
+          "0xb05": 0,
+          "0xb06": 0,
+          "0xb07": 0,
+          "0xb08": 0,
+          "0xb09": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        328,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        360,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        424,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        424,
+        120
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "press": "UP",
+      "hold": 0.27,
+      "wait": 0.4
+    },
+    {
+      "expect": {
+        "near": [
+          424,
+          108,
+          14
+        ],
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.4
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "flags": {
+          "0xad0": 0,
+          "0xad1": 0,
+          "0xad6": 0,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb04": 0,
+          "0xb05": 0,
+          "0xb06": 0,
+          "0xb07": 0,
+          "0xb08": 0,
+          "0xb09": 0
+        }
+      }
+    },
+    {
+      "shot": "nameless-crypt"
+    },
+    {
+      "free": true,
+      "wait": 0.6,
+      "max": 10
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xad0": 0,
+          "0xad1": 0,
+          "0xad6": 0,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb04": 0,
+          "0xb05": 0,
+          "0xb06": 0,
+          "0xb07": 0,
+          "0xb08": 0,
+          "0xb09": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        424,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        472,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        472,
+        248
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "shot": "east-court"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xad0",
+          "0xad1",
+          "0xad6",
+          "0xad7",
+          "0xad8",
+          "0xad9",
+          "0xb04",
+          "0xb05",
+          "0xb06",
+          "0xb07",
+          "0xb08",
+          "0xb09"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_OssuaryVault",
+        "flags": {
+          "0xad0": 0,
+          "0xad1": 0,
+          "0xad6": 0,
+          "0xad7": 0,
+          "0xad8": 0,
+          "0xad9": 0,
+          "0xb04": 0,
+          "0xb05": 0,
+          "0xb06": 0,
+          "0xb07": 0,
+          "0xb08": 0,
+          "0xb09": 0
+        },
+        "near": [
+          472,
+          248,
+          14
+        ]
+      }
+    },
+    {
+      "shot": "court-after-continue"
+    },
+    {
+      "walk_to": [
+        472,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        424,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        360,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "walk_to": [
+        312,
+        184
+      ],
+      "tol": 5,
+      "budget": 80,
+      "expect_scene": "SceneId_OssuaryVault"
+    },
+    {
+      "shot": "return-to-guardian-court"
+    }
+  ]
+}

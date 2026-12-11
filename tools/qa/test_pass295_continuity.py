@@ -11,7 +11,8 @@ def section(file,a,b):
 def run_c(source):
     with tempfile.TemporaryDirectory() as td:
         f=Path(td)/'test.c'; exe=Path(td)/'test';f.write_text(source)
-        subprocess.run(['cc','-std=c99','-Wall','-Werror',str(f),'-o',str(exe)],check=True)
+        # -I SC: scene-local .inc tables resolve as in the build (engine headers live elsewhere).
+        subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
         subprocess.run([str(exe)],check=True)
 
 class Pass295(unittest.TestCase):
@@ -35,7 +36,7 @@ flags[0]=cured;flags[1]=witnessed;count=0;bridge();assert(count==cured*(2+witnes
 return 0;}
 ''')
     def test_wraith_victory_and_request(self):
-        victory=section('umbral_rift.c','static s32 UmbralRift_KarisVictoryReturn','s32 UmbralRift_Initialize')
+        victory=section('umbral_rift.c','static s32 UmbralRift_KarisVictoryReturn','// Fractured worlds:')
         scene=section('umbral_rift.c','static void UmbralRift_SeeRitual(void) {','/// After the fight the Wraith')
         msgs=sorted(set(re.findall(r'MsgDarkRiftKaris\d+',scene)))
         run_c('''#include <assert.h>
@@ -54,6 +55,12 @@ static void GameFlag_Set(int f){flags[f]=1;}
 static void Event_Start(void){starts++;}
 static void Event_End(void){ends++;}
 static void UmbralRift_KarisSay(int m,int a){(void)m;(void)a;}
+/* Round 93 (c003a39bad) ritual staging: camera framing and greeting, inside the event. */
+#define PIXELS(v) (v)
+static void FieldCamera_MoveWithinMapBounds(int x,int y,int z,int s){(void)x;(void)y;(void)z;(void)s;assert(starts>ends);}
+static void FieldCamera_WaitForArrival(void){assert(starts>ends);}
+static void FieldCamera_FollowActor(int a,int s){(void)s;assert(a==ACTOR_PARTY_LEADER&&starts>ends);}
+static void UmbralRift_RitualGreeting(void){assert(starts>ends);}
 static void Field_RequestBattleFromEncounterTable(int z,int i){assert(z==107&&i==0);requests++;field.encounter=request_ok?390:44;gSaveBlock.special=99;gSaveBlock.battleMusic=99;}
 static void Event_SetAfterBattleDestination(s32 s,int e){assert(s==(s32)&SceneId_UmbralRitual&&e==1);after++;}
 static void Event_SetDefeatDestination(int s,int e){assert(s==-1&&e==-1);defeat++;}
@@ -64,15 +71,17 @@ for(int same=0;same<2;same++)for(int ent=0;ent<2;ent++)for(int r=0;r<4;r++)for(i
  gSaveBlock.sceneId=same?(s32)&SceneId_UmbralRitual:0;gSaveBlock.entrance=ent;gSaveBlock.sequenceResult=results[r];flags[FLAG_KEEP_PARTY_POSITION]=keep;flags[FLAG_DARK_RIFT_KARIS_FOUGHT]=fought;flags[FLAG_DARK_RIFT_KARIS_BEATEN]=beaten;
  int v=same&&ent==1&&results[r]==1&&!keep&&fought&&!beaten;assert(!!UmbralRift_KarisVictoryReturn()==v);assert(!!UmbralRift_KarisRewardAvailable()==(same&&(beaten||v)));}
 memset(flags,0,sizeof(flags));field.mode=ACTOR_SYSTEM_MAP;field.encounter=0;gSaveBlock.special=12;gSaveBlock.battleMusic=15;
-request_ok=0;UmbralRift_SeeRitual();assert(!flags[FLAG_DARK_RIFT_KARIS_FOUGHT]&&!field.encounter&&gSaveBlock.special==12&&gSaveBlock.battleMusic==15&&!after&&!defeat&&!btype);
-request_ok=1;UmbralRift_SeeRitual();assert(flags[FLAG_DARK_RIFT_KARIS_FOUGHT]&&field.encounter==390&&after==1&&defeat==1&&btype==1&&requests==2);UmbralRift_SeeRitual();assert(requests==2&&starts==ends);
+gSaveBlock.sequenceResult=999;request_ok=0;UmbralRift_SeeRitual();assert(gSaveBlock.sequenceResult==999&&!flags[FLAG_DARK_RIFT_KARIS_FOUGHT]&&!field.encounter&&gSaveBlock.special==12&&gSaveBlock.battleMusic==15&&!after&&!defeat&&!btype);
+request_ok=1;UmbralRift_SeeRitual();assert(gSaveBlock.sequenceResult==0&&flags[FLAG_DARK_RIFT_KARIS_FOUGHT]&&field.encounter==390&&after==1&&defeat==1&&btype==1&&requests==2);UmbralRift_SeeRitual();assert(requests==2&&starts==ends);
 return 0;}
 ''')
         pre=section('umbral_rift.c','static struct Trigger sUmbralRitualTriggers[]','static struct Trigger sUmbralRitualRewardTriggers[]')
         post=section('umbral_rift.c','static struct Trigger sUmbralRitualRewardTriggers[]','#define UMBRAL_IN_RITUAL')
         self.assertNotIn('EXAMINE_CHEST',pre)
         self.assertIn('FLAG_CHEST_UMBRAL_RITUAL',post)
-        self.assertIn('FIND_ITEM(ITEM_MYSTERY_BLADE)',post)
+        # Round 67 (dbafb734b7, with evidence) awards the Kikuichimonji for the Wraith instead of the Mystery Blade.
+        self.assertIn('FIND_ITEM(ITEM_KIKUICHIMONJI)',post)
+        self.assertNotIn('FIND_ITEM(ITEM_MYSTERY_BLADE)',post)
         self.assertNotIn('UmbralRift_SeeRitual',post)
 
 if __name__=='__main__':unittest.main()

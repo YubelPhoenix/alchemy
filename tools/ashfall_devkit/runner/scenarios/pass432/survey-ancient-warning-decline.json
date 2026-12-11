@@ -1,0 +1,72 @@
+{
+  "name": "survey-ancient-warning-decline",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_SurveyCavernAncient",
+    "entrance": 1,
+    "xz": [
+      96,
+      312
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa6b",
+      "0xa6c",
+      "0xa52"
+    ]
+  },
+  "requires_symbols": [
+    "MsgSurveyAncientWarning"
+  ],
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_SurveyCavernAncient",
+        "flags": {
+          "0xa6b": 0
+        }
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.55,
+      "wait": 0.6
+    },
+    {
+      "shot": "approach"
+    },
+    {
+      "press": "A",
+      "hold": 0.45,
+      "wait": 2
+    },
+    {
+      "shot": "warning"
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "free": true,
+      "wait": 1.2,
+      "max": 14,
+      "pre": "RIGHT"
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa6b": 1,
+          "0xa6c": 0,
+          "0xa52": 0
+        }
+      }
+    }
+  ],
+  "note": "Diagnostic fixture; decline optional alcove fight after reading sign, rather than repeatedly accepting battle prompt."
+}

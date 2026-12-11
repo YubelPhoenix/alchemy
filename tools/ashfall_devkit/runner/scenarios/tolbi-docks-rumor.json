@@ -1,0 +1,149 @@
+{
+  "name": "Tolbi docks two-source rumor after Colosso",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_TolbiDocks",
+    "entrance": 2,
+    "xz": [
+      392,
+      296
+    ],
+    "flags": [
+      "0x93e",
+      "0x950",
+      "0x8aa",
+      "0xa8b",
+      "0xa8c",
+      "0xa5b"
+    ],
+    "clear": [
+      "0xaef",
+      "0xaf0"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaef": 0,
+          "0xaf0": 0
+        }
+      }
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 8
+      }
+    },
+    {
+      "shot": "source"
+    },
+    {
+      "free": true,
+      "max": 20,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaef": 1,
+          "0xaf0": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "walk_to": [
+        376,
+        296
+      ],
+      "tol": 4,
+      "budget": 20
+    },
+    {
+      "walk_to": [
+        376,
+        344
+      ],
+      "tol": 4,
+      "budget": 30
+    },
+    {
+      "walk_to": [
+        392,
+        344
+      ],
+      "tol": 4,
+      "budget": 20
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.1,
+      "wait": 0.4
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "witness"
+    },
+    {
+      "free": true,
+      "max": 25,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaef": 1,
+          "0xaf0": 1
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "resolved"
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.2
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xaef": 1,
+          "0xaf0": 1
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

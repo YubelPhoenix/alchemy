@@ -1,0 +1,108 @@
+{
+  "name": "Pass457 earned Altin relief docket blocks boarding",
+  "note": "Diagnostic earlier clues and Altin victory; no natural arrival. Native controller thereafter.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_KalayDocks",
+    "entrance": 1,
+    "flags": [
+      "0x911",
+      "0x89f",
+      "0x8e2",
+      "0x96f",
+      "0x8ac",
+      "0xa8d",
+      "0xa8e",
+      "0x8a5",
+      "0xb38",
+      "0xb7e"
+    ],
+    "clear": [
+      "0x8a7",
+      "0x8a9",
+      "0x93e",
+      "0x950",
+      "0xb7f",
+      "0xb76",
+      "0xb77"
+    ],
+    "coins": 750,
+    "xz": [
+      104,
+      1304
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_KalayDocks",
+        "flags": {
+          "0xa8d": 1,
+          "0xa8e": 1,
+          "0x8a7": 0,
+          "0xb38": 1,
+          "0xb7e": 1,
+          "0xb7f": 0,
+          "0xb76": 0,
+          "0xb77": 0
+        },
+        "coins": 750
+      }
+    },
+    {
+      "press": "LEFT",
+      "hold": 0.06,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "altin-docket-presented"
+    },
+    {
+      "until": {
+        "talk_actor": 12
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 0.8,
+      "max": 6,
+      "shots": true
+    },
+    {
+      "shot": "altin-docket-required"
+    },
+    {
+      "free": true,
+      "max": 15,
+      "wait": 0.7
+    },
+    {
+      "expect": {
+        "flags": {
+          "0xa8d": 1,
+          "0xa8e": 1,
+          "0x8a7": 0,
+          "0xb38": 1,
+          "0xb7e": 1,
+          "0xb7f": 0,
+          "0xb76": 0,
+          "0xb77": 0
+        },
+        "coins": 750,
+        "dialogue": "closed"
+      }
+    }
+  ],
+  "requires_symbols": [
+    "MsgWeyardDockAltinDocketRequired"
+  ]
+}

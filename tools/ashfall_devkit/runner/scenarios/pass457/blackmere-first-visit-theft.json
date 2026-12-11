@@ -1,0 +1,97 @@
+{
+  "name": "Blackmere native world entry and theft debit",
+  "note": "Diagnostic pre-entry save on world map. No theft progress seeded. Controller entry and dialogue only.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 102,
+    "xz": [
+      5530,
+      1902
+    ],
+    "coins": 120,
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845",
+      "0xa9e",
+      "0x881"
+    ],
+    "clear": [
+      "0xb68",
+      "0xb69",
+      "0xb6a",
+      "0xb6b",
+      "0xb6c",
+      "0xb6d",
+      "0xb3b",
+      "0xb3c",
+      "0xb3d"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "world-before"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "coins": 120
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_Blackmere"
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.6,
+      "max": 10
+    },
+    {
+      "wait": 1.7
+    },
+    {
+      "shot": "entry-bump"
+    },
+    {
+      "until": {
+        "flags": {
+          "0x104": 0
+        }
+      },
+      "press": "A",
+      "hold": 0.15,
+      "wait": 3.0,
+      "max": 9,
+      "shots": true
+    },
+    {
+      "wait": 1.0
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "coins": 70,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 0,
+          "0xb6a": 0,
+          "0xb6b": 0,
+          "0xb6c": 0,
+          "0xb6d": 0,
+          "0xb3d": 0,
+          "0x104": 0,
+          "0x106": 0
+        }
+      }
+    },
+    {
+      "shot": "arrival-resolved"
+    }
+  ]
+}

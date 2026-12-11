@@ -1,0 +1,139 @@
+{
+  "name": "vault-thieves-tactical-complete-readback",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_LogRoomsA",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "free": true,
+      "max": 60,
+      "wait": 1,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "walk_to": [
+        808,
+        456
+      ],
+      "tol": 5,
+      "budget": 35
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.08,
+      "wait": 0.4,
+      "times": 1
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 3,
+      "times": 1
+    },
+    {
+      "free": true,
+      "max": 120,
+      "wait": 1,
+      "reject_menu": true,
+      "or_battle": true,
+      "shots": true
+    },
+    {
+      "fight": {
+        "start_seconds": 30,
+        "max_seconds": 300,
+        "settle": 5,
+        "plan": [
+          "psy:1",
+          "psy:0",
+          "psy:0"
+        ]
+      }
+    },
+    {
+      "until": {
+        "flags": {
+          "0x855": 1
+        }
+      },
+      "press": "A",
+      "max": 120,
+      "wait": 1.4,
+      "shots": true
+    },
+    {
+      "wait": 3
+    },
+    {
+      "free": true,
+      "max": 350,
+      "wait": 1.4,
+      "reject_menu": true,
+      "shots": true
+    },
+    {
+      "expect": {
+        "flags": {
+          "0x855": 1,
+          "0x853": 1,
+          "0x859": 1,
+          "0xb0d": 1
+        }
+      }
+    },
+    {
+      "shot": "thieves-jailed"
+    },
+    {
+      "native_save": {}
+    },
+    {
+      "reload": {
+        "scene": "SceneId_LogRoomsA",
+        "flags": {
+          "0x855": 1,
+          "0x853": 1,
+          "0x859": 1,
+          "0xb0d": 1
+        }
+      }
+    }
+  ]
+}

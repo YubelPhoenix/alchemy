@@ -1,0 +1,107 @@
+{
+  "round": 66,
+  "base": "ff6d53821c7b9a30ea9a3218ff7fcb08462e4913",
+  "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+  "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+  "reports": {
+    "fractured": {
+      "scenario": "round66-wraith-fractured",
+      "status": "failed",
+      "ok": false,
+      "rom_sha256": "fdd19ec275bbbc40f920b0c78e5cbdaa98bae5aa8512ad63f6afb8e3208bd5a9",
+      "elf_sha256": "02cb1b1258864499a1f040f902c136e1e696c1edd5a3a80bab07deec74ed566a",
+      "report_sha256": "39bffd376c617a9c10ec2f3593b325740d17e269656bf590c55eb458aaad66c7",
+      "archive_path": "fractured/report.json",
+      "classification": "failed launcher: missing default fixture",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-work/tools/ashfall_devkit/runner/original.sav'"
+    },
+    "fractured-retry": {
+      "scenario": "round66-wraith-fractured",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "fdd19ec275bbbc40f920b0c78e5cbdaa98bae5aa8512ad63f6afb8e3208bd5a9",
+      "elf_sha256": "02cb1b1258864499a1f040f902c136e1e696c1edd5a3a80bab07deec74ed566a",
+      "report_sha256": "254811673480982f5df517994d32380a4d61b355cf1ca53e2bec126faf1f9747",
+      "archive_path": "fractured-retry/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)",
+      "error": null
+    },
+    "fractured-final": {
+      "scenario": "round66-wraith-fractured",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "6c2b405c04350599e657fb4a368f7a006b2943a9ae44d330a1b1bb8bfdd2fe57",
+      "archive_path": "fractured-final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)",
+      "error": null
+    },
+    "maze": {
+      "scenario": "round66-wraith-maze",
+      "status": "failed",
+      "ok": false,
+      "rom_sha256": "fdd19ec275bbbc40f920b0c78e5cbdaa98bae5aa8512ad63f6afb8e3208bd5a9",
+      "elf_sha256": "02cb1b1258864499a1f040f902c136e1e696c1edd5a3a80bab07deec74ed566a",
+      "report_sha256": "b0f41885c52dcd76d89cfc382a7afc38873f8087829e0ed35eb5aef5ac42db49",
+      "archive_path": "maze/report.json",
+      "classification": "failed launcher: missing default fixture",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-work/tools/ashfall_devkit/runner/original.sav'"
+    },
+    "maze-retry": {
+      "scenario": "round66-wraith-maze",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "fdd19ec275bbbc40f920b0c78e5cbdaa98bae5aa8512ad63f6afb8e3208bd5a9",
+      "elf_sha256": "02cb1b1258864499a1f040f902c136e1e696c1edd5a3a80bab07deec74ed566a",
+      "report_sha256": "88e2ed9e872084bf6fb50d1347308c23a74cb6025fa3e7799acdb7757d70958a",
+      "archive_path": "maze-retry/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)",
+      "error": null
+    },
+    "maze-final": {
+      "scenario": "round66-wraith-maze",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "0a96feb391f682d01c52bb6719b099a54178b04ff4199daa55d2ce53c742fa7a",
+      "archive_path": "maze-final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)",
+      "error": null
+    },
+    "post-victory": {
+      "scenario": "round66-wraith-post-victory",
+      "status": "failed",
+      "ok": false,
+      "rom_sha256": "fdd19ec275bbbc40f920b0c78e5cbdaa98bae5aa8512ad63f6afb8e3208bd5a9",
+      "elf_sha256": "02cb1b1258864499a1f040f902c136e1e696c1edd5a3a80bab07deec74ed566a",
+      "report_sha256": "a234345d059bdd3cfe337f4fbbf84e192d55bcb17b46d8f8144881331b6f914b",
+      "archive_path": "post-victory/report.json",
+      "classification": "failed launcher: missing default fixture",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall-work/tools/ashfall_devkit/runner/original.sav'"
+    },
+    "post-victory-retry": {
+      "scenario": "round66-wraith-post-victory",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "fdd19ec275bbbc40f920b0c78e5cbdaa98bae5aa8512ad63f6afb8e3208bd5a9",
+      "elf_sha256": "02cb1b1258864499a1f040f902c136e1e696c1edd5a3a80bab07deec74ed566a",
+      "report_sha256": "5458cd118e2b28e7f65c6f5367fd95a690060d1d5b1a7b66049559a48d042f21",
+      "archive_path": "post-victory-retry/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)",
+      "error": null
+    },
+    "post-victory-final": {
+      "scenario": "round66-wraith-post-victory",
+      "status": "passed",
+      "ok": true,
+      "rom_sha256": "c197b2e1e11309ee2932aa8267f78405f7156c866f341e0c82c96e5c7da4f838",
+      "elf_sha256": "ad6a9e33bc3880cdc44bda11b17fddd03028efaf55e13c52d7be3c34084e1ee1",
+      "report_sha256": "a4e39dbb7c58d95fb7c6f100e2f01a2958b40987529be132907609e887a56a20",
+      "archive_path": "post-victory-final/report.json",
+      "classification": "diagnostic (synthetic party fixture; ordinary native controller input)",
+      "error": null
+    }
+  }
+}

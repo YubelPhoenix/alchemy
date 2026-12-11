@@ -1,0 +1,125 @@
+{
+  "name": "harmel-bridge-tour",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_EditorExportTrial",
+    "entrance": 0,
+    "xz": [
+      104,
+      184
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "walk_to": [
+        104,
+        152
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "walk_to": [
+        248,
+        152
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "shot": "west-bridge"
+    },
+    {
+      "walk_to": [
+        312,
+        136
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "shot": "central-island"
+    },
+    {
+      "walk_to": [
+        504,
+        136
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "shot": "east-bridge"
+    },
+    {
+      "walk_to": [
+        520,
+        120
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "expect": {
+        "scene": "SceneId_EditorExportTrial"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.8,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_UmbralMaze"
+      }
+    },
+    {
+      "shot": "east-exit"
+    }
+  ]
+}

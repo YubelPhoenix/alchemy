@@ -1,0 +1,49 @@
+{
+  "name": "imil-recovery-boy-before",
+  "note": "Diagnostic branch comparison, not played Mercury victory.",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Imil",
+    "entrance": 0,
+    "xz": [
+      376,
+      430
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0x881"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_Imil",
+        "flags": {
+          "0x881": 0
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.18,
+      "wait": 0.2
+    },
+    {
+      "press": "A",
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "talk_actor": 9,
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "greeting"
+    }
+  ]
+}

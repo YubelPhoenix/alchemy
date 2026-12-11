@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Opt-in open-ocean pilot: diagnostic start, ordinary keys, read-only bus.
+Never run as a natural campaign acceptance test. Supply the enabled ROM/ELF.
+"""
+import argparse
+import json
+from pathlib import Path
+import struct
+from ashfall_runner import Run
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for key in ('rom', 'elf', 'base-save', 'out'):
+        p.add_argument('--'+key, required=True, type=Path)
+    a = p.parse_args()
+    if a.out.exists():
+        p.error('new evidence directory required')
+    r = Run({'name':'naval-open-ocean', 'start':{'mode':'diagnostic',
+             'scene':'SceneId_WorldMap','entrance':21,'xz':[5792,2568],
+             'flags':['0x90a','0x93e']}}, a.rom, a.elf, Path('/tmp'), a.out,
+            a.base_save, 'headless')
+    r.make_save()
+    r.start_session(r.save)
+    records = []
+    ok = False
+    error = None
+    sea_save = None
+
+    def state(label, shot=True):
+        g=r.g; sb=r.sym['gSaveBlock']
+        def ptr(addr):
+            v=int.from_bytes(g.read(addr,4),'little')
+            if not 0x02000000 <= v <= 0x02040000-0x70:
+                raise RuntimeError(f'invalid EWRAM pointer {v:#x}')
+            return v
+        fw=ptr(r.sym['gFieldWork']); actor=ptr(fw+0x14)
+        sprite=ptr(actor+0x50); anim=ptr(sprite+0x28)
+        x,y,z=struct.unpack('<iii',g.read(actor+8,12))
+        d=dict(label=label, mode=g.read(sb+0x1f2,1)[0],
+               sprite=int.from_bytes(g.read(anim,2),'little'),
+               x=x/65536,z=z/65536,y=y/65536,
+               scene=int.from_bytes(g.read(sb+0x1c0,2),'little'),
+               facing=int.from_bytes(g.read(actor+6,2),'little'),
+               menu_open=r.flag(0x106))
+        if d['scene']!=r.scene_id('SceneId_WorldMap'):
+            raise AssertionError('unexpected scene transition')
+        pool=ptr(r.sym['gActors'])
+        hulls=[]
+        for i in range(64):
+            b=g.read(pool+i*0x70,0x70)
+            if int.from_bytes(b[0:4],'little') and int.from_bytes(b[0x4c:0x50],'little')==0x4e41564c:
+                hx,hy,hz=struct.unpack_from('<iii',b,8)
+                hs=ptr(pool+i*0x70+0x50); ha=ptr(hs+0x28)
+                hulls.append((hx/65536,hy/65536,hz/65536,int.from_bytes(g.read(ha,2),'little')))
+        d['parked_hulls']=hulls
+        if d['mode']==3: assert not hulls, (label,hulls)
+        else: assert hulls==[(5816,0,2568,161)], (label,hulls)
+        records.append(d)
+        if shot:r.s.shot(a.out/(label+'.png'))
+        return d
+
+    def press(key,n=6):
+        r.s.hold([key],n)
+        r.s.run(32 if key == 'A' else 4)
+
+    def home_axis(key_pos,key_neg,axis,goal):
+        for _ in range(180):
+            err=goal-r.snap()[axis]
+            if abs(err)<=2:return
+            r.s.hold([key_pos if err>0 else key_neg],max(1,min(6,int(abs(err)/1.25))))
+            r.s.run(1)
+        raise AssertionError('failed home '+axis)
+
+    try:
+        r.boot();r.s.run(60)
+        initial=state('01-coast');assert initial['mode']==0 and initial['x']==5792 and initial['z']==2568
+        press('A');board=state('02-board');assert board['mode']==3 and board['x']==5816 and board['z']==2568
+        press('LEFT',40);blocked=state('03-shore-block');assert blocked['mode']==3 and blocked['x']>=5800
+        home_axis('RIGHT','LEFT','x',5816)
+        # Cross the 6144 quarter boundary via the host-screened east corridor.
+        for i in range(8):
+            r.s.hold(['RIGHT'],60);r.s.run(1)
+            m=state('east-%02d'%i, i in (0,3,7)); assert m['mode']==3 and m['x']>5810+65*(i+1),m
+        assert m['x']>6350 and m['z']==2568,m
+        press('A');away=state('04-away-no-land');assert away['mode']==3
+        import save_patch as sp
+        r.step(90, {'native_save':{'flags':[]}})
+        b=sp.Sav(r.saved.read_bytes()).buffer(0)
+        x,z=sp.sb_get(b,'x')/65536,sp.sb_get(b,'z')/65536
+        assert b[sp.SAVEBLOCK_OFF+0x1f2]==3 and x==away['x'] and z==away['z']
+        sea_save=dict(mode=3,x=x,z=z,scene=sp.sb_get(b,'sceneId'))
+        r.step(91, {'reload':True});r.s.run(60)
+        m=state('05-ocean-reload');assert m['mode']==3 and m['sprite']==161 and m['x']==x and m['z']==z,m
+        for i in range(7):
+            r.s.hold(['LEFT'],60);r.s.run(1);m=state('west-%02d'%i,i in (0,3,6));assert m['mode']==3,m
+        home_axis('RIGHT','LEFT','x',5816)
+        ret=state('06-return');assert abs(ret['x']-5816)<=2 and ret['z']==2568
+        press('A');landed=state('07-landed');assert landed['mode']==0 and landed['sprite']==0 and landed['x']==5792
+        press('LEFT',20);walk=state('08-walk');assert walk['mode']==0 and walk['x']<5790
+        ok=True
+    except Exception as exc:
+        error=repr(exc);print(error,flush=True)
+    finally:
+        result=dict(ok=ok,records=records,error=error,rom_sha256=r.rep['rom_sha256'],elf_sha256=r.rep['elf_sha256'],sea_save=sea_save,evidence='diagnostic patched starting save; ordinary key inputs; read-only bus')
+        (a.out/'report.json').write_text(json.dumps(result,indent=2)+'\n');r.s.stop()
+    print(f'{len(records)} observations; passed={ok}')
+    return int(not ok)
+
+if __name__=='__main__': raise SystemExit(main())

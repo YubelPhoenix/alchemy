@@ -46,7 +46,7 @@ for(int scene=0;scene<2;scene++)for(int p=0;p<2;p++)for(int old=0;old<2;old++)fo
 }return 0;}
 ''')
  def test_exit_and_legacy_route(self):
-  body=section('lamakan_desert.c','static void LamakanDesert_LeaveForTheWorldMap(void) {','static void LamakanDesert_SayMia')
+  body=section('lamakan_desert.c','static void LamakanDesert_LeaveForTheWorldMap(void) {','static void LamakanDesert_RecordUpperTrace')
   run_c('''#include <assert.h>
 #define PIXELS(x) ((x)*65536)
 enum{FLAG_WEYARD_LAMAKAN_SURVEY_PENDING,FLAG_WEYARD_LAMAKAN_SURVEY_FOUND,FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED,FLAG_HSU_RESCUED,FLAG_HSU_RESCUED_WITHOUT_PARTY};
@@ -76,11 +76,11 @@ int main(void){for(int p=0;p<2;p++)for(int r=0;r<2;r++)for(int h=0;h<2;h++)for(i
  def test_kegare_restitution_callback(self):
   body=section('kalay.c','static void Kalay_MiaReputationFollowup(void) {','static void Kalay_RepeatMiaDouble')
   run_c('''#include <assert.h>
-enum{FLAG_WEYARD_ALTIN_SHOP_CLEARED,FLAG_WEYARD_ALTIN_MEDICINE_REPLACED};
+enum{FLAG_WEYARD_ALTIN_SHOP_CLEARED,FLAG_WEYARD_ALTIN_MEDICINE_REPLACED,MIA};
+#define FLAG_IN_PARTY(x) (x)
 enum{ACTOR_MIA=1,ACTOR_WOMAN_ON_LAMAKAN_DESERT,MsgWeyardKalayMiaShopCleared,MsgWeyardKalayWitnessShopCleared,MsgWeyardKalayMiaRestitution,MsgWeyardKalayWitnessOwnName};
 static int f[2],mia,m,n;
-static int GameFlag_Get(int v){return f[v];}
-static int Actor_GetById(int v){assert(v==ACTOR_MIA);return mia;}
+static int GameFlag_Get(int v){return v==MIA?mia:f[v];}
 static void Event_SetMessageId(int v){m=v;}
 static void Event_ShowMessageAndWait(int a,int v){assert(!v);assert(a==(n%2?ACTOR_WOMAN_ON_LAMAKAN_DESERT:ACTOR_MIA));assert(m==MsgWeyardKalayMiaShopCleared+n);n++;}
 '''+body+'''

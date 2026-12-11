@@ -1,0 +1,64 @@
+{
+  "name": "pass457-content-tolbi-mind",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_StuccoRoomsC",
+    "entrance": 10,
+    "xz": [
+      184,
+      116
+    ],
+    "flags": [
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xa5c",
+      "0x950",
+      "0x962"
+    ],
+    "shortcut_l": "0x88d"
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_StuccoRoomsC",
+        "actor_xz": {
+          "13": [
+            184,
+            104
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.12,
+      "wait": 0.35
+    },
+    {
+      "press": "L",
+      "hold": 0.3,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open"
+      }
+    },
+    {
+      "shot": "mind"
+    },
+    {
+      "free": true,
+      "reject_menu": true,
+      "max": 12,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

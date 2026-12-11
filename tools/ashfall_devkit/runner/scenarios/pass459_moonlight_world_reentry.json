@@ -1,0 +1,79 @@
+{
+  "name": "Moonlit village world icon and reciprocal route",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_NorthroadMoonlightVillage",
+    "entrance": 1,
+    "xz": [
+      296,
+      488
+    ],
+    "flags": [
+      "0x855",
+      "0x854",
+      "0x850",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xcfa"
+    ]
+  },
+  "steps": [
+    {
+      "shot": "village"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.4,
+      "wait": 1.8
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "near": [
+          6192,
+          1432,
+          16
+        ]
+      }
+    },
+    {
+      "shot": "world-icon"
+    },
+    {
+      "press": "UP",
+      "hold": 0.35,
+      "wait": 0.2
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.55,
+      "wait": 0.15
+    },
+    {
+      "press": "UP",
+      "hold": 0.95,
+      "wait": 2.0
+    },
+    {
+      "shot": "reentry"
+    },
+    {
+      "expect": {
+        "scene": "SceneId_NorthroadMoonlightVillage",
+        "near": [
+          296,
+          488,
+          16
+        ],
+        "flags": {
+          "0xcfa": 1
+        },
+        "actor_present": {
+          "16": false
+        },
+        "dialogue": "closed"
+      }
+    }
+  ]
+}

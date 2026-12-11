@@ -1,0 +1,248 @@
+{
+  "name": "Blackmere resolved mercy, native home exit, world exit, reentry and no duplicate theft",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_BlackmereFamilyHome",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.4
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_BlackmereFamilyHome",
+        "coins": 70,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 0,
+          "0xb6d": 1,
+          "0xb3d": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        152,
+        216
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere_familyhome",
+      "avoid": [
+        [
+          152,
+          136
+        ],
+        [
+          200,
+          136
+        ],
+        [
+          104,
+          152
+        ],
+        [
+          232,
+          152
+        ],
+        [
+          152,
+          152
+        ]
+      ],
+      "avoid_behaviors": [
+        1
+      ],
+      "expect_scene": "SceneId_BlackmereFamilyHome"
+    },
+    {
+      "until": {
+        "scene": "SceneId_Blackmere"
+      },
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 0.65,
+      "max": 12
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "coins": 70,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 0,
+          "0xb6d": 1,
+          "0xb3d": 0
+        }
+      }
+    },
+    {
+      "walk_to": [
+        232,
+        360
+      ],
+      "tol": 5,
+      "budget": 80,
+      "map": "map_editor_blackmere",
+      "avoid": [
+        [
+          200,
+          200
+        ],
+        [
+          296,
+          264
+        ],
+        [
+          216,
+          72
+        ],
+        [
+          264,
+          88
+        ],
+        [
+          376,
+          168
+        ]
+      ],
+      "avoid_behaviors": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expect_scene": "SceneId_Blackmere"
+    },
+    {
+      "until": {
+        "scene": "SceneId_WorldMap"
+      },
+      "press": "DOWN",
+      "hold": 0.25,
+      "wait": 0.65,
+      "max": 12
+    },
+    {
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_WorldMap",
+        "coins": 70,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 0,
+          "0xb6d": 1,
+          "0xb3d": 0
+        }
+      }
+    },
+    {
+      "until": {
+        "scene": "SceneId_Blackmere"
+      },
+      "press": "UP",
+      "hold": 0.25,
+      "wait": 0.65,
+      "max": 12
+    },
+    {
+      "wait": 2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Blackmere",
+        "coins": 70,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 0,
+          "0xb6d": 1,
+          "0xb3d": 0
+        },
+        "dialogue": "closed"
+      }
+    },
+    {
+      "shot": "no-repeat-theft"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0xb68",
+          "0xb69",
+          "0xb6a",
+          "0xb6b",
+          "0xb6c",
+          "0xb6d",
+          "0xb3d"
+        ]
+      }
+    },
+    {
+      "reload": {
+        "scene": "SceneId_Blackmere",
+        "coins": 70,
+        "flags": {
+          "0xb68": 1,
+          "0xb69": 1,
+          "0xb6a": 1,
+          "0xb6b": 1,
+          "0xb6c": 0,
+          "0xb6d": 1,
+          "0xb3d": 0
+        }
+      }
+    }
+  ],
+  "note": "Use byte-exact native-save-38.sav from blackmere-connected-mercy as --base-save. No flag or position edits."
+}

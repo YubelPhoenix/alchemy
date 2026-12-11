@@ -140,7 +140,8 @@ enum {
   /// In the second scene, the Mars Djinni.
   /// ★ Named from the game: "Flash" (MsgDjinnName)
   ACTOR_FLASH,
-  ACTOR_DESERT_HEART
+  ACTOR_DESERT_HEART,
+  ACTOR_OBSERVATORY_MARKER
 };
 
 enum { SUHALLA_FROM_HEART_BATTLE = 5, HEART_X = 424, HEART_Z = 1176,
@@ -248,9 +249,13 @@ static s32 SuhallaDesert_ToggleActorActive(struct Actor *interpreter) {
   return 1;
 }
 
+#include "observatory_desert.inc"
+
 const struct SceneEntrance *Scene_GetEntrances(void) {
   s16 selector = gSaveBlock.sceneId;
 
+  if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallEntrances;
+  if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitEntrances;
   if (selector == (s32)&SceneId_SuhallaDesertNorth) {
     return gSuhallaDesertNorthEntrances;
   }
@@ -271,6 +276,8 @@ const u32 *Scene_GetExits(void) { return gSuhallaDesertExits; }
 /// The storms, Iodem, and in the second scene Flash and what Reveal shows.
 const struct ActorTemplate *Scene_GetActorTemplates(void) {
   s16 selector = gSaveBlock.sceneId;
+  if (selector == (s32)&SceneId_ObservatoryHall) return sObservatoryHallActors;
+  if (selector == (s32)&SceneId_ObservatorySummit) return sObservatorySummitActors;
 
   if (selector == (s32)&SceneId_SuhallaDesertNorth) {
     return gSuhallaDesertNorthActorTemplates;
@@ -525,6 +532,40 @@ static void SuhallaDesert_FifthStormRises(void) {
 /// head first for the guard gate ahead, Suhalla Gate, and leave Sheba to the
 /// soldiers there, and rejoins the party. Sets
 /// FLAG_SUHALLA_DESERT_TALKED_OF_SHEBA.
+static void SuhallaDesert_HeartSays(void);
+
+/* The original Sheba search remains the reason for crossing the desert.
+ * Heart interrupts Iodem's report from her existing position, then lets the
+ * party pass. The player can warn the soldiers without being forced to duel. */
+static void SuhallaDesert_HeartRoadContact(void) {
+  if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
+      !GameFlag_Get(FLAG_COLOSSO_OVER) ||
+      GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+      GameFlag_Get(FLAG_WEYARD_HEART_DESERT_CONTACT) ||
+      !Actor_GetById(ACTOR_DESERT_HEART))
+    return;
+  Actor_FaceActor(ACTOR_IODEM, ACTOR_DESERT_HEART, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_DESERT_HEART, 0);
+  Event_SetMessageId(MsgWeyardHeartRoadContact);
+  SuhallaDesert_HeartSays();
+  Event_SetMessageId(MsgWeyardHeartRoadIodem);
+  Event_ShowMessageThenWait(ACTOR_IODEM, 0, 20);
+  Event_SetMessageId(MsgWeyardHeartRoadThreat);
+  SuhallaDesert_HeartSays();
+  Actor_FaceActor(ACTOR_IODEM, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgWeyardHeartRoadWarnChoice);
+  FieldMessage_ShowAtActor(ACTOR_IODEM, 0);
+  if (Event_AskYesNoWithActorAnimation(ACTOR_PARTY_LEADER, 0) == 0) {
+    Event_SetMessageId(MsgWeyardHeartRoadWarnYes);
+    Event_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+    GameFlag_Set(FLAG_WEYARD_HEART_DESERT_WARN);
+  } else {
+    Event_SetMessageId(MsgWeyardHeartRoadWarnNo);
+    Event_ShowMessageThenWait(ACTOR_IODEM, 0, 10);
+  }
+  GameFlag_Set(FLAG_WEYARD_HEART_DESERT_CONTACT);
+}
+
 static void SuhallaDesert_IodemAsksWhetherToPressOn(void) {
   struct Actor *leader;
 
@@ -568,6 +609,7 @@ static void SuhallaDesert_IodemAsksWhetherToPressOn(void) {
     Actor_WalkToAndWait(ACTOR_IODEM, 440, 1256);
     Event_ShowMessage(ACTOR_IODEM, 0);
     Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
+    SuhallaDesert_HeartRoadContact();
     Import_ActorSetAnimation(ACTOR_IODEM, ANIM_WALK);
     leader = Actor_Get(ACTOR_PARTY_LEADER);
     if (leader != 0) {
@@ -826,6 +868,8 @@ static s32 SuhallaDesert_RevealStarts(void) {
 /// The third scene's exits, or the storms, Iodem, treasure and Reveal of the
 /// first two.
 const struct Trigger *Scene_GetTriggers(void) {
+  if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall) return sObservatoryHallTriggers;
+  if (gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) return sObservatorySummitTriggers;
   if (gSaveBlock.sceneId == (s32)&SceneId_SuhallaDesertCaves) {
     return gSuhallaDesertCavesTriggers;
   }
@@ -850,7 +894,9 @@ static void SuhallaDesert_HeartSays(void) {
 static void SuhallaDesert_TalkToHeart(void) {
   s16 oldSpecial, oldMusic;
   if (gSaveBlock.sceneId != (s32)&SceneId_SuhallaDesertSouth ||
-      !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN))
+      !GameFlag_Get(FLAG_COLOSSO_OVER) || GameFlag_Get(FLAG_DARK_HEART_BEATEN) ||
+      !Actor_GetById(ACTOR_DESERT_HEART) || gFieldWork->encounter != 0 ||
+      gFieldWork->mode != ACTOR_SYSTEM_MAP || GameFlag_Get(FLAG_LINK_BATTLE))
     return;
   Event_Start();
   GameFlag_Set(FLAG_DARK_HEART_MET);
@@ -872,6 +918,10 @@ static void SuhallaDesert_TalkToHeart(void) {
   if (GameFlag_Get(FLAG_WEYARD_PAIR_KALAY)) {
     Event_SetMessageId(MsgWeyardPairKalayDesertRecall);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    if (GameFlag_Get(FLAG_WEYARD_PAIR_SURVEY)) {
+      Event_SetMessageId(MsgWeyardHeartSurveyPressure);
+      SuhallaDesert_HeartSays();
+    }
   } else if (GameFlag_Get(FLAG_WEYARD_HEART_MAP_WITNESSED)) {
     Event_SetMessageId(MsgWeyardHeartIsaacMap);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
@@ -932,6 +982,15 @@ static void SuhallaDesert_TalkToHeart(void) {
     Event_SetMessageId(MsgWeyardHeartMapLeverageReply);
     SuhallaDesert_HeartSays();
   }
+  // Isaac can offer the physical survey findings without betraying Heart's
+  // private return to Kalay. Neither changes her motive or the duel.
+  if (GameFlag_Get(FLAG_WEYARD_HEART_RETURN) &&
+      GameFlag_Get(FLAG_WEYARD_SURVEY_CHANNEL_COMPARED)) {
+    Event_SetMessageId(MsgWeyardSurveyHeartEvidence);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
+    Event_SetMessageId(MsgWeyardSurveyHeartReply);
+    SuhallaDesert_HeartSays();
+  }
   Event_SetMessageId(MsgDarkHeartIsaacReady);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 2);
   // Do not replace an unrelated queued battle or commit a rejected request.
@@ -950,6 +1009,8 @@ static void SuhallaDesert_TalkToHeart(void) {
     Event_End();
     return;
   }
+  // Only the confirmed encounter may consume a new sequence result.
+  gSaveBlock.sequenceResult = 0;
   GameFlag_Set(FLAG_DARK_HEART_FOUGHT);
   gFieldWork->transition =
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_BARS);
@@ -1017,6 +1078,12 @@ static void SuhallaDesert_SetupHeart(void) {
 s32 Scene_Initialize(void) {
   struct MapGridScrollAnimView *gridState;
 
+  if (gSaveBlock.sceneId == (s32)&SceneId_ObservatoryHall ||
+      gSaveBlock.sceneId == (s32)&SceneId_ObservatorySummit) {
+    Observatory_Initialize();
+    Sound_PlaySong(MUS_DUNGEON);
+    return 0;
+  }
   gridState = HEAP_SLOT_BLOCK(HEAP_SLOT_MAP_GRID);
   ((struct FieldWork *)HEAP_SLOT_BLOCK(HEAP_SLOT_FIELD))->transition =
       SCENE_TRANSITION(TRANSITION_WINDOW, WINDOW_TRANSITION_SHAPE);
@@ -1206,6 +1273,7 @@ struct SceneEntrance gSuhallaDesertSouthEntrances[] = {
      0, 624, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SUHALLA_FROM_HEART_BATTLE, CONDITION_ALWAYS, HEART_X, 0, HEART_RETURN_Z,
      FACING_NORTH, 0, -1, -1, -1, -1, 0},
+    {6, CONDITION_ALWAYS, 456, 0, 1192, FACING_SOUTH, 0, -1, -1, -1, -1, 0},
     {SCENE_TABLE_END},
 };
 
@@ -1249,6 +1317,11 @@ u32 gSuhallaDesertExits[] = {
     SCENE_EXIT(SUHALLA_DESERT_CAVES_TO_SUHALLA_DESERT_SOUTH_EAST,
                SuhallaDesertSouth,
                SUHALLA_DESERT_SOUTH_FROM_SUHALLA_DESERT_CAVES_EAST),
+    SCENE_EXITS(ObservatoryHall),
+    SCENE_EXIT(1, SuhallaDesertSouth, 6),
+    SCENE_EXIT(2, ObservatorySummit, 1),
+    SCENE_EXITS(ObservatorySummit),
+    SCENE_EXIT(1, ObservatoryHall, 2),
     SCENE_EXITS_END,
 };
 
@@ -1292,6 +1365,8 @@ struct ActorTemplate gSuhallaDesertSouthActorTemplates[] = {
         PIXELS(72), 0, PIXELS(696), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     {SPRITE_WOMAN_WITH_PURPLE_HAIR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND,
      PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_PARTY, 0},
+    {SPRITE_STONE_PILLAR, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), MOVEMENT_TYPE_STAND,
+     PIXELS(456), 0, PIXELS(1176), FACING_SOUTH, TALK_FACING_KEEP, 0},
     { SCENE_TABLE_END },
 };
 
@@ -1309,6 +1384,7 @@ s32 gSuhallaDesertChaseScript[] = {
 /// SUHALLA_DESERT_NORTH_TO_WORLD_MAP in the first and
 /// SUHALLA_DESERT_SOUTH_TO_SUHALLA_DESERT_NORTH in the second.
 struct Trigger gSuhallaDesertTriggersOther[] = {
+    {TRIGGER_TALK, ACTOR_OBSERVATORY_MARKER, IF_FLAG_SET(FLAG_DARK_HEART_BEATEN), EVENT(Observatory_DesertEnter)},
     {TRIGGER_TALK, ACTOR_DESERT_HEART, FLAG_DARK_HEART_BEATEN,
      EVENT(SuhallaDesert_TalkToHeart)},
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },

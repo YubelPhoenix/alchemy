@@ -106,14 +106,28 @@ void Scene_ReturnFromSequence(s32 result) {
   s32 entrance;
 
   gSaveBlock.sequenceResult = result;
+  // The two single-monster encounters at Vale's broken fence must actually
+  // be won before the trapped villager trusts the escape route. A flight or
+  // loss leaves the corresponding step trigger armed. Consume pending state
+  // here, including on defeat, before changing the destination.
+  if (GameFlag_GetFar(FLAG_WEYARD_VALE_FIRST_PENDING)) {
+    GameFlag_ClearFar(FLAG_WEYARD_VALE_FIRST_PENDING);
+    if (GameFlag_GetFar(FLAG_CHILDHOOD) && result == 1)
+      GameFlag_SetFar(FLAG_VALE_STORM_FIRST_MONSTER_FOUGHT);
+  }
+  if (GameFlag_GetFar(FLAG_WEYARD_VALE_SECOND_PENDING)) {
+    GameFlag_ClearFar(FLAG_WEYARD_VALE_SECOND_PENDING);
+    if (GameFlag_GetFar(FLAG_CHILDHOOD) && result == 1)
+      GameFlag_SetFar(FLAG_VALE_STORM_SECOND_MONSTER_FOUGHT);
+  }
   // The party must be whole BEFORE any destination scene starts creating its
-  // followers. On a loss clear the fight flag here; on a win keep it for
-  // Vale_MysteryLeaderAftermath to finish the scene.
+  // followers. Only a one-enemy victory keeps the fight flag for
+  // VenusLighthouse_MysteryLeaderAftermath; all other results allow retry.
   if (GameFlag_GetFar(FLAG_DARK_MYSTERY_PENDING) != 0) {
     Party_AddMember(GARET);
     Party_AddMember(IVAN);
     Party_AddMember(MIA);
-    if (result == -1)
+    if (result != 1)
       GameFlag_ClearFar(FLAG_DARK_MYSTERY_PENDING);
   }
   if (result == -1) {
@@ -153,7 +167,16 @@ void Scene_ReturnFromSequence(s32 result) {
     // Atropos is retryable after defeat; never mark a loss as a victory.
     GameFlag_ClearFar(FLAG_DARK_ATROPOS_PENDING);
     GameFlag_ClearFar(FLAG_WEYARD_GOMA_BRIDGE_FIGHT);
+    GameFlag_ClearFar(FLAG_WEYARD_SANCTUM_DUEL_PENDING);
     GameFlag_ClearFar(FLAG_SURVEY_ALCOVE_PENDING);
+    // The sanctuary guardian also returns to the last Sanctum on defeat.
+    // Do not carry its armed victory state into a later encounter.
+    GameFlag_ClearFar(FLAG_SURVEY_GOLEM_PENDING);
+    // Failed Ossuary/Altin battles must not consume a later battle result.
+    // Retain Altin's supply obligation and all earned clear/reward flags.
+    GameFlag_ClearFar(FLAG_OSSUARY_GUARDIAN_PENDING);
+    GameFlag_ClearFar(FLAG_OBSERVATORY_GUARD_PENDING);
+    GameFlag_ClearFar(FLAG_WEYARD_ALTIN_SUPPLY_FIGHT);
     // ... and Karis in her pentagram.
     if (GameFlag_GetFar(FLAG_DARK_RIFT_KARIS_BEATEN) == 0)
       GameFlag_ClearFar(FLAG_DARK_RIFT_KARIS_FOUGHT);

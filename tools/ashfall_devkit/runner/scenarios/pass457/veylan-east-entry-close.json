@@ -1,0 +1,71 @@
+{
+  "name": "veylan-east-entry-close",
+  "requires_symbols": [
+    "SceneId_NorthroadPortVeylan"
+  ],
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_WorldMap",
+    "entrance": 105,
+    "xz": [
+      7912,
+      3928
+    ],
+    "flags": [
+      "0x161",
+      "0x111",
+      "0x845",
+      "0x847",
+      "0x89e",
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x9a7",
+      "0x9ba",
+      "0xb13",
+      "0xb14",
+      "0xb15"
+    ]
+  },
+  "steps": [
+    {
+      "wait": 1
+    },
+    {
+      "shot": "world-east-berth"
+    },
+    {
+      "walk_to": [
+        7930,
+        3928
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "walk_to": [
+        7930,
+        3956
+      ],
+      "tol": 3,
+      "budget": 80,
+      "expect_scene": "SceneId_WorldMap"
+    },
+    {
+      "shot": "inland-coast"
+    },
+    {
+      "walk_to": [
+        7898,
+        3956
+      ],
+      "tol": 1,
+      "budget": 80,
+      "expect_scene": "SceneId_NorthroadPortVeylan"
+    },
+    {
+      "shot": "entered-port"
+    }
+  ]
+}

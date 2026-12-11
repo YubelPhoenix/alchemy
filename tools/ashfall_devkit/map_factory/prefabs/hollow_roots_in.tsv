@@ -1,0 +1,13 @@
+# Hollow Roots, floors 2-3: inside the roots. Pascal chose the Tret Tree interior's own rooms (TBS map_046), each
+# used once, with Hollow Roots' own vines, puzzles, chests and guardian added. Rooms keep their native collision.
+# kind	name	source	x	y	w	h	tags	mask	base	note
+terrain	plank	map_046	10	12	1	1				Tret plank floor
+prefab	room_a	map_046	0	0	21	17	room		0	round room, beams (floor 2: 2A root sluices)
+prefab	room_b	map_046	21	0	21	17	room		0	round room, beams (floor 2: 2B ice-pillar crossing)
+prefab	room_c	map_046	42	0	20	17	room		0	round room, webs (floor 2: 2C rot behind the roots)
+prefab	room_d	map_046	0	17	21	17	room		0	round room, webs and floor hole (floor 3)
+prefab	room_e	map_046	21	17	21	17	room		0	round room, floor hole (floor 3: 3A guardian arena)
+prefab	room_f	map_046	42	17	20	17	room		0	round room, webs (floor 3: 3B heart of the roots)
+prefab	vine_hang	map_046	6	2	2	3	vine,prop		0	Tret vine hanging down a wall face
+prefab	vine_creep	map_046	13	4	4	2	vine,prop		0	Tret vine creeping along a wall foot
+prefab	vine_low	map_046	4	10	4	3	vine,prop		0	Tret vine spilling out at floor level

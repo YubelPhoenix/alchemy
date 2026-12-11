@@ -32,7 +32,7 @@ def validate(cfg):
     if len(set(names)) != len(names): die('duplicate scene name')
     for s in sc:
         if not NAME.match(str(s.get('name', ''))): die(f'bad scene name {s.get("name")!r}')
-        if 'reuse_map_of' not in s: die(f'{s["name"]}: reuse_map_of required (v1 creates no new art)')
+        if ('reuse_map_of' in s) == ('map_index' in s): die(f'{s["name"]}: give exactly one of reuse_map_of or map_index (a map row the Map Factory registered)')
         if not s.get('entrances'): die(f'{s["name"]}: needs at least one entrance')
         eids = set()
         for e in s['entrances']:
@@ -79,6 +79,11 @@ class Gen:
         code = code.pop(); new_rows = ''; externs = ''
         for sc in cfg['scenes']:
             if sc['name'] in rows or f'SceneId_{sc["name"]}' in s.read('games/tbs/include/scene_ids.h'): die(f'scene {sc["name"]} already exists')
+            if 'map_index' in sc:                          # a new map (Map Factory): the family's area and scene type
+                first = rows[fam[0]]; mi = sc['map_index']
+                if not isinstance(mi, int) or mi < 2: die(f'{sc["name"]}: map_index must be a gMaps row >= 2')
+                new_rows += f'\tscene {sc["name"]}, {code}, {first[2]}, {first[3]}, {mi:#x}\n'; externs += f'extern char SceneId_{sc["name"]};\n'
+                continue
             src = rows.get(sc['reuse_map_of'])
             if not src: die(f'reuse_map_of {sc["reuse_map_of"]}: no such scene')
             if src[1] != code: die(f'{sc["reuse_map_of"]} is not in the {P} family (code {src[1]} != {code}); its map would load without this overlay')
@@ -92,7 +97,7 @@ class Gen:
         g = q.Gen({'id': cfg['id'], 'messages': cfg.get('messages', {})}, s.repo, 'SCENE_GEN'); g.files, g.orig = s.files, s.orig; g.asks = set(); g.allocate_messages(); s.msgname = g.msgname
         T = F['tables']; tbl = s.read(T); blocks = ''
         for sc in cfg['scenes']:
-            n = sc['name']; blocks += f'\n/* {n} (scene_gen {cfg["id"]}: reuses the map of {sc["reuse_map_of"]}) */\n'
+            n = sc['name']; blocks += f'\n/* {n} (scene_gen {cfg["id"]}: ' + (f'reuses the map of {sc["reuse_map_of"]}' if 'reuse_map_of' in sc else f'Map Factory map row {sc["map_index"]}') + ') */\n'
             blocks += f'static struct SceneEntrance s{n}Entrances[] = {{\n' + ''.join(f'{{ {e["id"]}, CONDITION_ALWAYS, {e["x"]}, 0, {e["z"]}, FACING_{e["facing"]}, 0, -1, -1, -1, -1, 0 }},\n' for e in sc['entrances']) + '{ SCENE_TABLE_END },\n};\n'
             blocks += f'static u32 s{n}Exits[] = {{\nSCENE_EXITS({n}),\n' + ''.join(f'SCENE_EXIT({x["id"]}, {x["to"]}, {x["entrance"]}),\n' for x in sc.get('exits', [])) + 'SCENE_EXITS_END,\n};\n'
             blocks += f'static struct ActorTemplate s{n}Actors[] = {{\n' + ''.join(f'    {{ {a["sprite"]}, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS({a["x"]}), PIXELS(0), PIXELS({a["z"]}), FACING_{a.get("facing", "SOUTH")}, TALK_FACING_PARTY, 0 }},\n' for a in sc.get('actors', [])) + '    { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },\n};\n'

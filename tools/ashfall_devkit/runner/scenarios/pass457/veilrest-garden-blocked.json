@@ -1,0 +1,66 @@
+{
+  "name": "Veilrest garden before either aid",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Veilrest",
+    "entrance": 5,
+    "xz": [
+      248,
+      232
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2"
+    ],
+    "clear": [
+      "0xb33",
+      "0xb34",
+      "0xb35",
+      "0xaeb",
+      "0xafa",
+      "0xafb",
+      "0xafc",
+      "0xafd"
+    ]
+  },
+  "steps": [
+    {
+      "remember_items": [
+        "0xb6"
+      ]
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.05,
+      "wait": 0.3
+    },
+    {
+      "press": "A",
+      "hold": 0.18,
+      "wait": 1.2
+    },
+    {
+      "shot": "before-aid"
+    },
+    {
+      "free": true,
+      "max": 40,
+      "wait": 0.9
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Veilrest",
+        "dialogue": "closed",
+        "flags": {
+          "0xb33": 0,
+          "0xb34": 0,
+          "0xb35": 0
+        },
+        "item_delta": {
+          "0xb6": 0
+        }
+      }
+    }
+  ]
+}

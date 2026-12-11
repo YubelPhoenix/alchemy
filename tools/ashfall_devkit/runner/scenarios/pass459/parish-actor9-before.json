@@ -1,0 +1,74 @@
+{
+  "name": "parish-actor9-before corrected facing",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_ForsakenParish",
+    "entrance": 1,
+    "xz": [
+      344,
+      296
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x845"
+    ],
+    "clear": [
+      "0xae7",
+      "0xae8",
+      "0xae9",
+      "0xaea"
+    ]
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ForsakenParish",
+        "flags": {
+          "0xae9": 0
+        },
+        "actor_near": {
+          "9": [
+            344,
+            280,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.6
+    },
+    {
+      "press": "A",
+      "hold": 0.15,
+      "wait": 1.6
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 9
+      }
+    },
+    {
+      "shot": "response"
+    },
+    {
+      "free": true,
+      "max": 12,
+      "wait": 0.8
+    },
+    {
+      "expect": {
+        "dialogue": "closed",
+        "flags": {
+          "0xae9": 0,
+          "0xaea": 0
+        }
+      }
+    }
+  ]
+}

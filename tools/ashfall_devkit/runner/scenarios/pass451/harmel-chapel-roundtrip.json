@@ -1,0 +1,82 @@
+{
+  "name": "harmel-chapel-roundtrip",
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_EditorExportTrial",
+    "entrance": 2,
+    "xz": [
+      88,
+      136
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0xb29",
+      "0x8df"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 2
+    },
+    {
+      "shot": "start"
+    },
+    {
+      "walk_to": [
+        88,
+        120
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "walk_to": [
+        88,
+        104
+      ],
+      "map": "map_editor_exporttrial",
+      "tol": 4,
+      "budget": 80,
+      "avoid_behaviors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "press": "UP",
+      "hold": 0.7,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_HarmelChapel"
+      }
+    },
+    {
+      "shot": "chapel-arrival"
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.8,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "scene": "SceneId_EditorExportTrial"
+      }
+    },
+    {
+      "shot": "chapel-return"
+    }
+  ]
+}

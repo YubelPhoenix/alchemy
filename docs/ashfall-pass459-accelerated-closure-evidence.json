@@ -1,0 +1,148 @@
+{
+  "prior_records": 1222,
+  "summary": {
+    "total": 1234,
+    "included_report_bytes": 980,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 898,
+      "failed": 307,
+      "running": 29
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011\u20131020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113\u20131115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116\u20131118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119\u20131121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122\u20131129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130\u20131134: five native diagnostic reports; initial host compile failures retained separately. Pass459 character return 1135\u20131143: three fixture-start failure reports and six exact-build native diagnostic passes; three earlier ELF-path failures, two inherited host failures, and the initial duplicate catalogue registration retained as supplementary logs. Pass459 throne 1144\u20131148: one failed exact-coordinate intermediate test, two intermediate passes, two final corrected native passes. Earlier archives remain prerequisites. Initial bank check missing executable and interrupted corrected build retained as logs. Pass459 Parish 1149\u20131157: four initial native facing/input failures retained, one connected world-map-to-hearing and four corrected NPC passes. Rejected preview, original dialogue width failure, historical test failures and wrong bank-report invocation retained as supplementary evidence. Pass459 Parish TLA art 1158\u20131160: exact-build connected hearing and two local traversal/visual captures. Rejected preview and initial bank invocation retained separately. Pass459 wage retry/QoL 1161\u20131169: eight exact-build native diagnostic passes, one input-limit failure retained; cursor trace and build logs supplementary. Historical archives remain required. Pass459 closure verification 1170\u20131174: initial Waystation inventory assertion failure retained, corrected 95-step route, Altmiller 136-step puzzle, 21-step actual-save Draught and 12-step rescue (diagnostic relocation). Broad host run interrupted; no suite pass claimed. Pass459 hard-gate verification 1175\u20131177: fresh Survey guardian victory and reward reload; Ossuary earned gallery/register then byte-exact Continue into actual guardian, Spirit Armlet and crypt Vigil Ring. Prior archives required; not natural campaign starts. Pass459 Vale walkthrough: all new route reports retained, ten successful byte-exact native segments from blank cartridge through first Felix rescue scene; full prologue still open. Pass459 offline headless regression: exact prior ROM; all local report JSON and screenshots, saves and logs preserved in this incremental archive. Garet chain from blank cartridge; separate existing-save and diagnostic combat fixtures not full campaign acceptance. Legacy Lamakan fixture failure retained; pre-Reveal fixture passes. Claude CI artifacts separately retrieved; no same-build Qt comparison. Pass459 closure-round2: ten native headless reports and two failed bridge navigation probes retained; natural provenance only for verified chain. 53 naval host tests passed; no new game-source or dialogue changes."
+  },
+  "new_records": [
+    {
+      "index": 1223,
+      "sha256": "144699a53cef014a5a2bde73d40e96250aedf52d12496ca01998e8dcb76a1540",
+      "scenario": "Vale Felix rescue to plaza bridge approach",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/bridge-probe/report.json",
+      "error": "walk_to did not reach (200,1094) within 6: (184.9,1111.3)",
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1224,
+      "sha256": "e465e669ed4a96ad34ae2fa70d3a3bb17c54d23ff5c1baf8827f57b0189f6f84",
+      "scenario": "Vale Felix rescue to plaza bridge approach",
+      "historical_status": "failed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/bridge-probe2/report.json",
+      "error": "walk_to did not reach (200,1120) within 7: (184.9,1111.0)",
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1225,
+      "sha256": "2b8a76d0129eda5c9c04752c8e3802f898ef407915deecd4a17121fe8e978c6d",
+      "scenario": "natural-storm-menu-save",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/000/report.json",
+      "error": null,
+      "evidence_tier": "natural new game from blank cartridge (no supplied save or patched state)"
+    },
+    {
+      "index": 1226,
+      "sha256": "05d77d957c5f7e4829fccad68778cd3032070fb4e38230c136d705275ae3d53d",
+      "scenario": "natural-storm-house-to-east-path",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/001/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1227,
+      "sha256": "32ccaf0234274b8b00458357e2af8bad9875a4ce1591984f700bdae7be8e4256",
+      "scenario": "natural-storm-garet-join-handoff",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/002/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1228,
+      "sha256": "465e482dc31a81dbf43531c92d0bd57c150a3b0efe5767f29439dcef42fef0b5",
+      "scenario": "natural-storm-boulder-handoff",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/003/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1229,
+      "sha256": "01ccc5f2bc25f3f5e8e620ccdd731ee7e12054dec195946405d3ffe7fc27d785",
+      "scenario": "vale-cottage-survivor-outcome",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/004/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1230,
+      "sha256": "81d431158da2d928bcd9e3e353016123b65ba8b68dbfb3327e7cc7fe51858822",
+      "scenario": "vale-cottage-first-monster",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/005/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1231,
+      "sha256": "43c7abdb73594c3c403ebc8778239a73f980e18fdb46c8cfea814ee87b3f79a8",
+      "scenario": "Vale cottage second consecutive victory (headless regression)",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/006/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1232,
+      "sha256": "0eeba8ecd0824424698bb459f8230e36866b0dc9e4bd810bc3b58654a13d2802",
+      "scenario": "vale-cottage-south-exit",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/007/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1233,
+      "sha256": "13126a1e787b2f8f465f8d73dc6bed2c5d7a5c17c559eb79a03da126ff4c0196",
+      "scenario": "vale-south-stairs-felix",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/008/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    },
+    {
+      "index": 1234,
+      "sha256": "75458de572400d2bf172ad3a20390ce4376b59fc5822247418aff83a7ca5f736",
+      "scenario": "vale-felix-rescue-event-tolerance",
+      "historical_status": "passed",
+      "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
+      "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",
+      "path": "closure-round2/felix-chain/009/report.json",
+      "error": null,
+      "evidence_tier": "existing save, byte-exact copy, no restamping or state patches; provenance not established as natural"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+ "id": "terrace_goma",
+ "label": "TerraceGoma",
+ "note": "Generator test piece for multi-level terrain (three levels, ladders, a side edge, a waterfall). Not campaign content; the elevation kit it exercises is meant for Hollow Roots and the other approved dungeons.",
+ "library": "goma",
+ "size": [
+  30,
+  30
+ ],
+ "seed": 7,
+ "sections": [
+  {
+   "name": "lower",
+   "rect": [
+    0,
+    18,
+    30,
+    12
+   ],
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "grass"
+    }
+   ]
+  },
+  {
+   "name": "middle",
+   "rect": [
+    0,
+    10,
+    30,
+    8
+   ],
+   "elevation": 4,
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "grass"
+    },
+    {
+     "op": "terrace",
+     "height": 4,
+     "edge_y": 17,
+     "cliff": "cliff",
+     "ladders": [
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "name": "middle_north",
+   "rect": [
+    18,
+    2,
+    12,
+    8
+   ],
+   "elevation": 4,
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "grass"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "rect": [
+    0,
+    2,
+    18,
+    8
+   ],
+   "elevation": 8,
+   "ops": [
+    {
+     "op": "fill",
+     "terrain": "grass"
+    },
+    {
+     "op": "terrace",
+     "height": 8,
+     "base": 4,
+     "edge_y": 9,
+     "x0": 0,
+     "x1": 18,
+     "cliff": "cliff",
+     "ladders": [
+      12
+     ]
+    },
+    {
+     "op": "terrace",
+     "side": "east",
+     "height": 8,
+     "base": 4,
+     "edge_x": 17,
+     "y0": 2,
+     "y1": 10,
+     "cliff": "rock"
+    },
+    {
+     "op": "waterfall",
+     "x": 4,
+     "top": -1,
+     "bottom": 8,
+     "channel": [
+      4,
+      2,
+      2,
+      8
+     ]
+    }
+   ]
+  }
+ ],
+ "entrances": [
+  {
+   "id": 1,
+   "x": 15,
+   "y": 26
+  }
+ ],
+ "targets": [
+  {
+   "name": "middle level",
+   "x": 22,
+   "y": 13
+  },
+  {
+   "name": "upper level",
+   "x": 12,
+   "y": 5
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "name": "Round41 Goma attack-only control",
+  "note": "Resume the later earned native save, verify settled east pillar after transfer, cross it with native movement.",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_GomaCaveStream",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "flags": {
+          "0x865": 1,
+          "0x866": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        280,
+        424
+      ],
+      "tol": 10,
+      "budget": 75,
+      "max_random_battles": 5
+    },
+    {
+      "shot": "west-bank"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x865",
+          "0x866",
+          "0x862",
+          "0x863"
+        ]
+      }
+    },
+    {
+      "reload": true
+    },
+    {
+      "expect": {
+        "scene": "SceneId_GomaCaveStream",
+        "flags": {
+          "0x865": 1,
+          "0x866": 1
+        }
+      }
+    },
+    {
+      "shot": "west-bank-continue"
+    }
+  ]
+}

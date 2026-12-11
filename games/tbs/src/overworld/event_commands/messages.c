@@ -119,7 +119,9 @@ struct Window *FieldMessage_ShowAtActor(s32 actorId, s32 unused) {
       Text_GetMessageSizeAltFar(message, &left, &top, (u32 *)&width,
                                 (u32 *)&height);
       left = x - width / 2;
-      if (flags & SPEAKER_WINDOW_ABOVE)
+      if ((flags & SPEAKER_WINDOW_BOTTOM_BAND) == SPEAKER_WINDOW_BOTTOM_BAND)
+        top = 20 - height;
+      else if (flags & SPEAKER_WINDOW_ABOVE)
         top = y - height - 1;
       else if (!(flags & SPEAKER_WINDOW_BELOW) && y <= 8)
         top = y - height - 1;
@@ -251,7 +253,7 @@ struct Window *FieldMessage_ShowAtActor(s32 actorId, s32 unused) {
 /// The event command "show message": opens the current message at actorId
 /// (FieldMessage_ShowAtActor) and waits until it has been read and its
 /// window has closed; the speaker's portrait is closed once the text is typed
-/// out. The message closes by itself after 600 frames, or at once while
+/// out (Heart's portrait remains until the message closes). The message closes by itself after 600 frames, or at once while
 /// Select, L, R and A are all held. About 70 scenes reach it
 /// (Event_ShowMessage, MESSAGE_PUT); the trigger runner (overworld/triggers.c),
 /// Field_RunPsynergyEvent (dispatch.c), Field_UseItem for an item trigger that
@@ -259,6 +261,7 @@ struct Window *FieldMessage_ShowAtActor(s32 actorId, s32 unused) {
 /// too.
 void Event_ShowMessageAndWait(s32 actorId, s32 flags) {
   s32 member;
+  s32 holdHeartPortrait = GameFlag_GetFar(FLAG_DARK_HEART_SPEAKING) != 0;
   struct FieldWork *runtime = gFieldWork;
   struct Window *window = FieldMessage_ShowAtActor(actorId, flags);
   s32 sprite;
@@ -269,14 +272,17 @@ void Event_ShowMessageAndWait(s32 actorId, s32 flags) {
   // A party member the scene does not place has its portrait under its
   // character id, as FieldMessage_ShowAtActor opened it.
   sprite = Actor_ReadActiveValue(actorId);
-  if (actorId <= 7) {
+  if ((actorId & 0x0fff) <= 7) {
     member = actorId & 0x0fff;
 
     if (Scene_FindActorTemplate(member) == 0) {
       sprite = member;
     }
   }
-  Portrait_CloseWindowFar(sprite);
+  // Keep Heart visible while the player reads the completed message.
+  // Ordinary speakers keep the original close-on-typing behavior.
+  if (!holdHeartPortrait)
+    Portrait_CloseWindowFar(sprite);
 
   if (runtime->fastForward == 0) {
     while (Window_IsClosedFar(window) == 0) {
@@ -289,6 +295,8 @@ void Event_ShowMessageAndWait(s32 actorId, s32 flags) {
     }
   }
 
+  if (holdHeartPortrait)
+    Portrait_CloseWindowFar(sprite);
   WaitFrames(1);
 }
 

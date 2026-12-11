@@ -65,6 +65,8 @@ static const struct Trigger sNorthroadWinterExteriorTriggers[] = {
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgNorthroadCaretakerTalk) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, MSGNO(MsgNorthroadCaretakerMind) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgNorthroadSupplyKeeperTalk) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, IF_FLAG_SET(FLAG_WEYARD_NORTHROAD_ROAD_PACKS), MSGNO(MsgWeyardNorthroadSupplyPacksMind) },
+    { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, IF_FLAG_SET(FLAG_WEYARD_NORTHROAD_DECIDED), MSGNO(MsgWeyardNorthroadSupplyReserveMind) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 9, CONDITION_ALWAYS, MSGNO(MsgNorthroadSupplyKeeperMind) },
     { TRIGGER_TALK, 10, IF_FLAG_SET(FLAG_WEYARD_NORTHROAD_ROAD_PACKS), MSGNO(MsgWeyardNorthroadTravelerPacks) },
     { TRIGGER_TALK, 10, IF_FLAG_SET(FLAG_WEYARD_NORTHROAD_DECIDED), MSGNO(MsgWeyardNorthroadTravelerReserve) },
@@ -74,6 +76,7 @@ static const struct Trigger sNorthroadWinterExteriorTriggers[] = {
     { TRIGGER_TALK, 11, IF_FLAG_SET(FLAG_WEYARD_NORTHROAD_DECIDED), MSGNO(MsgWeyardNorthroadWatcherReserve) },
     { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgNorthroadWatcherTalk) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 11, CONDITION_ALWAYS, MSGNO(MsgNorthroadWatcherMind) },
+    { TRIGGER_TALK, 12, IF_FLAG_SET(FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED), MSGNO(MsgWeyardNorthroadResidentWoodTalk) },
     { TRIGGER_TALK, 12, CONDITION_ALWAYS, MSGNO(MsgNorthroadResidentTalk) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 12, CONDITION_ALWAYS, MSGNO(MsgNorthroadResidentMind) },
     { TRIGGERS_END },
@@ -83,9 +86,7 @@ static const struct Trigger sNorthroadWinterExteriorTriggers[] = {
  * player can decline, help later, or return when there is room for the gift. */
 static void Northroad_TalkWoodkeeper(void) {
     Event_Start();
-    if (!GameFlag_Get(FLAG_WEYARD_NORTHROAD_DECIDED)) {
-        Northroad_Say(ACTOR_FIRST_PLACED, MsgNorthroadWoodkeeperTalk);
-    } else if (GameFlag_Get(FLAG_WEYARD_NORTHROAD_WOOD_REWARDED)) {
+    if (GameFlag_Get(FLAG_WEYARD_NORTHROAD_WOOD_REWARDED)) {
         Northroad_Say(ACTOR_FIRST_PLACED, MsgWeyardNorthroadWoodThanks);
     } else if (GameFlag_Get(FLAG_WEYARD_NORTHROAD_WOOD_DELIVERED)) {
         if (PartyInventory_Add(ITEM_NUT) == -1) Northroad_Say(ACTOR_FIRST_PLACED, MsgWeyardNorthroadWoodFull);

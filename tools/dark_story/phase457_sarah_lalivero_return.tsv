@@ -1,0 +1,5 @@
+# Sarah post-Venus eyewitness detail and revisits; additions only.
+12787	MsgWeyardSarahLaliveroReturn	The search goes on.\nHave you learned anything\nsince we last spoke?{end_wait}
+12788	MsgWeyardSarahFelixWitness	Felix tried to hold her\nup when the ledge broke.\nShe lost her grip.{end_wait}
+12789	MsgWeyardSarahFelixReply	Then his name matters\nto the search too.\nSomeone may know him.{end_wait}
+12790	MsgWeyardSarahLaliveroRetrySpar	If I have to go to sea,\nI need to be ready.\nShall we spar now?{end_wait}

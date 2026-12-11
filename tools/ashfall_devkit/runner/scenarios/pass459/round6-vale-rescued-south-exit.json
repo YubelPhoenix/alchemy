@@ -1,0 +1,237 @@
+{
+  "name": "Vale rescued survivor branch to south return",
+  "start": {
+    "mode": "existing-save",
+    "scene": "SceneId_ValeKradensCottage",
+    "boot_inputs": [
+      "START",
+      "START",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ],
+    "boot_wait": 0.65
+  },
+  "steps": [
+    {
+      "expect": {
+        "scene": "SceneId_ValeKradensCottage",
+        "flags": {
+          "0x87d": 1,
+          "0x87e": 1,
+          "0x838": 1,
+          "0x83a": 0,
+          "0xb10": 1,
+          "0x839": 1
+        }
+      }
+    },
+    {
+      "walk_to": [
+        94,
+        328
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "DOWN",
+      "hold": 0.65,
+      "wait": 0.8
+    },
+    {
+      "free": true,
+      "max": 40,
+      "reject_menu": true
+    },
+    {
+      "shot": "south-path"
+    },
+    {
+      "walk_to": [
+        88,
+        392
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        88,
+        456
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        72,
+        456
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        72,
+        472
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        120,
+        472
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        120,
+        488
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        136,
+        488
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        136,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        168,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        176,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        280,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        280,
+        520
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        392,
+        520
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        392,
+        504
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        392,
+        456
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "walk_to": [
+        456,
+        456
+      ],
+      "tol": 5,
+      "budget": 45
+    },
+    {
+      "press": "RIGHT",
+      "hold": 0.8,
+      "wait": 1.2
+    },
+    {
+      "expect": {
+        "scene": "SceneId_ValeStormyNight",
+        "flags": {
+          "0x87d": 1,
+          "0x87e": 1,
+          "0x83a": 0
+        }
+      }
+    },
+    {
+      "shot": "southern-return"
+    },
+    {
+      "native_save": {
+        "flags": [
+          "0x87d",
+          "0x87e",
+          "0x838",
+          "0x83a",
+          "0xb10",
+          "0x839"
+        ]
+      }
+    }
+  ],
+  "note": "Preserve rescued flag; follow known route after monsters already defeated."
+}

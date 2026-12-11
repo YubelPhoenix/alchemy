@@ -1,0 +1,115 @@
+{
+  "prior_records": 1134,
+  "summary": {
+    "total": 1143,
+    "included_report_bytes": 889,
+    "referenced_only": 254,
+    "statuses": {
+      "passed": 834,
+      "failed": 282,
+      "running": 27
+    },
+    "scope": "All 1020 references retained; historical report JSON bytes included when SHA matches. Historical images/saves remain in originating archives except new 1011–1020 (included in full). New reports 1021 onward retain raw files under pass458-evidence; chain wrapper and failed logs retained as supplementary evidence. Pass459 records 1113–1115 append raw reports, screenshots, saves and logs; previous archive remains authoritative for all 1112 prior records. Harmel 1116–1118 retain raw reports; initial host compile failure retained separately. Fractured Hall 1119–1121 retain native raw reports; initial host failure, interrupted build and wrong-edition bank check retained separately. Ash landfall 1122–1129: preliminary and final native reports, failures retained; original evidence archives remain prerequisites. Ossuary 1130–1134: five native diagnostic reports; initial host compile failures retained separately. Pass459 character return 1135–1143: three fixture-start failure reports and six exact-build native diagnostic passes; three earlier ELF-path failures, two inherited host failures, and the initial duplicate catalogue registration retained as supplementary logs."
+  },
+  "new_records": [
+    {
+      "index": 1135,
+      "sha256": "f5ba80fdcd533aa91b98f9d02c6361b42c1eb01e6a13c98ae5289237e2034e0c",
+      "scenario": "kegare-witness-won",
+      "historical_status": "failed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/kegare-witness-won-fixture-failure/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall459/repo/tools/ashfall_devkit/runner/original.sav'",
+      "evidence_tier": "diagnostic preparation failed; no gameplay executed"
+    },
+    {
+      "index": 1136,
+      "sha256": "ace11f19f4761afa7745f87f39bae7b0eb7f23bf0602aaf82e79d3a8d6eaef9b",
+      "scenario": "kegare-witness-unearned",
+      "historical_status": "failed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/kegare-witness-unearned-fixture-failure/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall459/repo/tools/ashfall_devkit/runner/original.sav'",
+      "evidence_tier": "diagnostic preparation failed; no gameplay executed"
+    },
+    {
+      "index": 1137,
+      "sha256": "a43de95410dcc51591812f88e27e4ce8165611bc20b434e66589ba4a2c97ae46",
+      "scenario": "sarah-oil-receive",
+      "historical_status": "failed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/sarah-oil-receive-fixture-failure/report.json",
+      "error": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/data/ashfall459/repo/tools/ashfall_devkit/runner/original.sav'",
+      "evidence_tier": "diagnostic preparation failed; no gameplay executed"
+    },
+    {
+      "index": 1138,
+      "sha256": "5d183fd4cb64079d6b13a03d24482034699d6aa34f88dc7839cfbb39c05d47fa",
+      "scenario": "kegare-witness-won",
+      "historical_status": "passed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/kegare-witness-won/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1139,
+      "sha256": "65d64f5481f4b1beca5c53819fbf2526838b67a01a53da4e68e5280e2b0aaeb4",
+      "scenario": "kegare-witness-unearned",
+      "historical_status": "passed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/kegare-witness-unearned/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1140,
+      "sha256": "43e5e61c2e07266965c35276e6ebe9aadbcaff20b06c7dd0c5998099d6ac841f",
+      "scenario": "sarah-oil-receive",
+      "historical_status": "passed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/sarah-oil-receive/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1141,
+      "sha256": "24af8825cc8b6af2de8440ae6e35ad577b042994614bda470a10f784d45cc0c6",
+      "scenario": "sarah-oil-offer-accept",
+      "historical_status": "passed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/sarah-oil-offer-accept/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1142,
+      "sha256": "f795f95173b7303b151ded77457afe84b17fb12a2c40729cff936366f88439ba",
+      "scenario": "sarah-oil-offer-decline",
+      "historical_status": "passed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/sarah-oil-offer-decline/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    },
+    {
+      "index": 1143,
+      "sha256": "1d2514e8f4d9fec54ee31a3bd54071bf42026e6a530103281c5ab489692753c8",
+      "scenario": "sarah-oil-unearned",
+      "historical_status": "passed",
+      "rom_sha256": "7e33da38b56e128ffd13fe6ba7ca39c1c9b6d51c075fe5fd4883a1d07a2e7682",
+      "elf_sha256": "aa61052c8ef299225be32f5267ab50d2d52cdf6bf354e5b2957dafd1006aaeb5",
+      "path": "pass459-evidence/sarah-oil-unearned/report.json",
+      "error": null,
+      "evidence_tier": "diagnostic patched starting save; not natural campaign acceptance"
+    }
+  ]
+}

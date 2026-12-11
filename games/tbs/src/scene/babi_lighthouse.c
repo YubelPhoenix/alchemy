@@ -1115,13 +1115,50 @@ static void BabiLighthouse_CloseTruthDoor(void) {
 /// Searching the door's switch: under Reveal's light it is flipped and the
 /// door opens; otherwise it reads an inscription. "The truth of this door is
 /// open to those seeing with their true heart."
+/* The witness remembers a detail the party can check with Reveal. The
+ * original door animation, return-side trigger and collision are untouched. */
+static void BabiLighthouse_RecordDoorWitness(s32 message) {
+  Event_Start();
+  Event_SetMessageId(message);
+  Event_ShowMessageAndWait(ACTOR_WITNESS, 0);
+  GameFlag_Set(FLAG_WEYARD_TRUTH_DOOR_WITNESS);
+  Event_End();
+}
+
+static void BabiLighthouse_DoorWitnessTalk(void) {
+  BabiLighthouse_RecordDoorWitness(MsgWeyardTruthDoorWitness);
+}
+
+static void BabiLighthouse_DoorWitnessMind(void) {
+  BabiLighthouse_RecordDoorWitness(MsgWeyardTruthDoorWitnessMind);
+}
+
+// Faran can orient the party after the introductory scene, but cannot
+// substitute his hearsay for the eyewitness's testimony. No flag changes.
+static void BabiLighthouse_FaranBeforeDoor(void) {
+  Event_Start();
+  if (!GameFlag_Get(FLAG_BABI_LIGHTHOUSE_ASKED_TO_FOLLOW)) {
+    Event_SetMessageId(MsgBabiLighthouseIfYouCanOpenThisDoor);
+  } else {
+    Event_SetMessageId(GameFlag_Get(FLAG_WEYARD_TRUTH_DOOR_WITNESS) ?
+        MsgWeyardBabiFaranRevealHint : MsgWeyardBabiFaranWitnessHint);
+  }
+  Event_ShowMessageAndWait(ACTOR_FARAN, 0);
+  Event_End();
+}
+
 static void BabiLighthouse_InspectTruthDoorSwitch(void) {
   struct FieldWork *work = gFieldWork;
 
   Event_Start();
   if (work->revealActive != 0) {
     if (GameFlag_Get(FLAG_BABI_LIGHTHOUSE_DOOR_OPEN) == 0) {
-
+      if (!GameFlag_Get(FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN) &&
+          !GameFlag_Get(FLAG_WEYARD_TRUTH_DOOR_WITNESS)) {
+        FieldMessage_Show(MsgWeyardTruthDoorNeedWitness, 1);
+        Event_End();
+        return;
+      }
       FieldMessage_Show(MsgFieldFlippedSwitch, 1);
       Sound_PlaySong(SE_SWITCH);
       MapGrid_CopyCellsLayered(35, 78, 1, 2, 17, 78);
@@ -1884,13 +1921,13 @@ struct Trigger gBabiLighthouse_StoneDoorTriggers[] = {
     {TRIGGER_STEP, 21, FLAG_BEYOND_DOOR, EVENT(BabiLighthouse_CloseTruthDoor)},
     {TRIGGER_STEP, 22, CONDITION_ALWAYS, EVENT(BabiLighthouse_OpenTruthDoor)},
     {TRIGGER_TALK, ACTOR_IODEM, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIAmCountingOnYouIsaac)},
-    {TRIGGER_TALK, ACTOR_WITNESS, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseWhenISawThemTheyHad)},
+    {TRIGGER_TALK, ACTOR_WITNESS, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, EVENT(BabiLighthouse_DoorWitnessTalk)},
     {TRIGGER_TALK, ACTOR_DOUBTING_THE_DOOR, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIAmSorryButNotEven)},
     {TRIGGER_TALK, ACTOR_WORRIED_FOR_SHEBA, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseThisAllStartedWhenActorWas)},
-    {TRIGGER_TALK, ACTOR_FARAN, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIfYouCanOpenThisDoor)},
+    {TRIGGER_TALK, ACTOR_FARAN, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, EVENT(BabiLighthouse_FaranBeforeDoor)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_IODEM, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseIDoNotMeanToDoubt)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WITNESS, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN,
-        MSGNO(MsgBabiLighthouseNobodyThinksTheDoorCanBe)},
+        EVENT(BabiLighthouse_DoorWitnessMind)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_DOUBTING_THE_DOOR, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN,
         MSGNO(MsgBabiLighthouseIDontKnowWhatTheyreWaiting)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORRIED_FOR_SHEBA, FLAG_BABI_LIGHTHOUSE_DOOR_SHOWN, MSGNO(MsgBabiLighthouseThisIsAllAHugeWaste)},
@@ -1927,7 +1964,8 @@ static void BabiLighthouse_WorkerAshWarning(void) {
     if (GameFlag_Get(FLAG_WEYARD_ASH_WARNING_DELIVERED)) {
       Event_SetMessageId(MsgWeyardAshWarningWorkerRepeat);
       Event_ShowMessageAndWait(ACTOR_WORKER_STRANGE_FOLK, 0);
-    } else {
+    } else if (Actor_GetById(ACTOR_WORKER_DAY_OFF)) {
+      // Do not credit the two-worker relay until both recipients are present.
       Event_SetMessageId(MsgWeyardAshWarningRelay);
       Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
       Event_SetMessageId(MsgWeyardAshWarningWorker);
@@ -1944,10 +1982,28 @@ static void BabiLighthouse_WorkerAshWarning(void) {
         Actor_FaceActor(ACTOR_WORKER_STRANGE_FOLK, ACTOR_WORKER_DAY_OFF, 0);
         Event_SetMessageId(MsgWeyardAshWarningPartner);
         Event_ShowMessageAndWait(ACTOR_WORKER_DAY_OFF, 0);
+        GameFlag_Set(FLAG_WEYARD_ASH_WARNING_DELIVERED);
       }
-      GameFlag_Set(FLAG_WEYARD_ASH_WARNING_DELIVERED);
     }
   }
+  Event_End();
+}
+
+static void BabiLighthouse_WorkerOddWarned(void) {
+  Event_Start();
+  Event_SetMessageId(MsgBabiLighthouseItsOddThatBabiWouldBuild);
+  Event_ShowMessageAndWait(ACTOR_WORKER_ODD_PLACE, 0);
+  Event_SetMessageId(MsgWeyardAshCrewRoadTalk);
+  Event_ShowMessageAndWait(ACTOR_WORKER_ODD_PLACE, 0);
+  Event_End();
+}
+
+static void BabiLighthouse_WorkerStoneWarned(void) {
+  Event_Start();
+  Event_SetMessageId(MsgBabiLighthouseCuttingTheseStonesAndStackingThem);
+  Event_ShowMessageAndWait(ACTOR_WORKER_CUTTING_STONES, 0);
+  Event_SetMessageId(MsgWeyardAshCrewStoneTalk);
+  Event_ShowMessageAndWait(ACTOR_WORKER_CUTTING_STONES, 0);
   Event_End();
 }
 
@@ -1981,8 +2037,12 @@ struct Trigger gBabiLighthouse_RoadTriggers[] = {
      MSGNO(MsgBabiLighthouseWeHaventBeenOrderedToStart)},
     {TRIGGER_TALK, ACTOR_WORKER_STRANGE_FOLK, CONDITION_ALWAYS,
      EVENT(BabiLighthouse_WorkerAshWarning)},
+    {TRIGGER_TALK, ACTOR_WORKER_ODD_PLACE, IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED),
+     EVENT(BabiLighthouse_WorkerOddWarned)},
     {TRIGGER_TALK, ACTOR_WORKER_ODD_PLACE, CONDITION_ALWAYS,
      MSGNO(MsgBabiLighthouseItsOddThatBabiWouldBuild)},
+    {TRIGGER_TALK, ACTOR_WORKER_CUTTING_STONES, IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED),
+     EVENT(BabiLighthouse_WorkerStoneWarned)},
     {TRIGGER_TALK, ACTOR_WORKER_CUTTING_STONES, CONDITION_ALWAYS,
      MSGNO(MsgBabiLighthouseCuttingTheseStonesAndStackingThem)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_DAY_OFF,
@@ -1991,8 +2051,12 @@ struct Trigger gBabiLighthouse_RoadTriggers[] = {
      IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED), MSGNO(MsgWeyardAshWarningWorkerThought)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_STRANGE_FOLK,
      CONDITION_ALWAYS, MSGNO(MsgBabiLighthouseIfFaranWentAfterThemThen)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_ODD_PLACE, IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED),
+     MSGNO(MsgWeyardAshCrewRoadThought)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_ODD_PLACE,
      CONDITION_ALWAYS, MSGNO(MsgBabiLighthouseWhyWouldTheyWantToRush)},
+    {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_CUTTING_STONES, IF_FLAG_SET(FLAG_WEYARD_ASH_WARNING_DELIVERED),
+     MSGNO(MsgWeyardAshCrewStoneThought)},
     {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WORKER_CUTTING_STONES,
      CONDITION_ALWAYS, MSGNO(MsgBabiLighthouseNowThatIThinkOfIt)},
     {EXAMINE_CHEST_FACING(FACING_EAST), 100, FLAG_BABI_LIGHTHOUSE_LUCKY_PEPPER,

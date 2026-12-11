@@ -1,0 +1,65 @@
+{
+  "start": {
+    "mode": "diagnostic",
+    "scene": "SceneId_Kolima",
+    "entrance": 1,
+    "xz": [
+      248,
+      288
+    ],
+    "flags": [
+      "0x96f",
+      "0x89f",
+      "0x8e2",
+      "0x843",
+      "0x845"
+    ],
+    "clear": []
+  },
+  "steps": [
+    {
+      "wait": 1.5
+    },
+    {
+      "expect": {
+        "scene": "SceneId_Kolima",
+        "dialogue": "closed"
+      }
+    },
+    {
+      "press": "UP",
+      "hold": 0.22,
+      "wait": 0.3
+    },
+    {
+      "expect": {
+        "facing": 49152
+      }
+    },
+    {
+      "press": "A",
+      "hold": 0.22,
+      "wait": 3
+    },
+    {
+      "expect": {
+        "dialogue": "open",
+        "talk_actor": 15
+      }
+    },
+    {
+      "shot": "revised"
+    },
+    {
+      "free": true,
+      "wait": 0.7,
+      "max": 8
+    },
+    {
+      "expect": {
+        "dialogue": "closed"
+      }
+    }
+  ],
+  "name": "kolima-child"
+}

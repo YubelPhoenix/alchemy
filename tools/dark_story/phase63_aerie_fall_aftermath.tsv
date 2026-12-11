@@ -9,7 +9,7 @@
 10263	message	Did you{pause_20_skippable}{pause_20_skippable} finish them?{end_wait}
 10264	message	I know how strong\nthey were.{page_break}You beat them.\nI won't fight you now.{end_wait}
 10265	message	I can't stay here,\n{actor_name:1}.{page_break}I have to go.{end_wait}
-10266	message	Come, {actor_name:7}!{end_wait}
+10266	message	Stay close, {actor_name:7}!{end_wait}
 10267	message	Wait, {actor_name:5}!{end_wait}
 10268	message	Why won't you\ntalk to us?{end_wait}
 10269	message	They fell. It's over!\nYou can stop now!{end_wait}
@@ -26,7 +26,7 @@
 10280	message	There's light coming\nup from below!{end_wait}
 10281	MsgVenusNoooo	No!{pause_20_skippable} {actor_name:7}! Hold on!{end_wait}
 10282	message	{actor_name:7}, take my hand!\nPlease!{end_wait}
-10283	message	I can't...{end_wait}
+10283	message	I can't reach you!{end_wait}
 10284	message	Reach for me!\nDon't look down!{end_wait}
 10285	message	I can feel{pause_20_skippable}{pause_20_skippable} the\nground cracking\nbeneath me!{end_wait}
 10286	MsgVenusWhyHappeningProtectVenusLighthouse	The lighthouse is\ntearing itself apart!\nWhat's happening?{end_wait}

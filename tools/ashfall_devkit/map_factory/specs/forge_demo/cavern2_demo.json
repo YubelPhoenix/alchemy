@@ -1,0 +1,29 @@
+{
+ "id": "cavern2_demo",
+ "label": "Cavern2Demo",
+ "note": "Generator test piece for the cavern brush, second Goma Cave style (map_022, map_024). Not campaign content.",
+ "library": "goma_cave2",
+ "tileset": "map_022",
+ "size": [
+  40,
+  32
+ ],
+ "seed": 3,
+ "sections": [
+  {
+   "name": "cave",
+   "ops": [
+    {
+     "op": "cavern",
+     "maps": [
+      "map_022",
+      "map_024"
+     ],
+     "blob": {
+      "rooms": 4
+     }
+    }
+   ]
+  }
+ ]
+}

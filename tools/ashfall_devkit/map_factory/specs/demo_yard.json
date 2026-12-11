@@ -1,0 +1,22 @@
+{
+ "id": "demo_yard",
+ "label": "DemoYard",
+ "note": "Disposable Map Factory demonstration: a cottage in a clearing. Not campaign content.",
+ "library": "vale",
+ "size": [24, 18],
+ "seed": 11,
+ "sections": [
+  {"name": "base", "ops": [{"op": "fill", "terrain": "grass"}]},
+  {"name": "cottage", "rect": [7, 1, 11, 10], "ops": [
+    {"op": "place", "prefab": "house_thatch_gable", "at": [8, 1], "door": 1}]},
+  {"name": "west_wood", "rect": [0, 0, 7, 18], "ops": [
+    {"op": "scatter", "tags": ["tree"], "count": 5, "cluster": 0.7, "spacing": 0}]},
+  {"name": "east_wood", "rect": [18, 0, 6, 18], "ops": [
+    {"op": "scatter", "tags": ["tree"], "count": 4, "cluster": 0.5, "spacing": 0}]},
+  {"name": "clearing", "rect": [7, 11, 11, 7], "ops": [
+    {"op": "clear", "rect": [9, 11, 6, 4]},
+    {"op": "scatter", "prefabs": ["tree_red", "tree_red_b"], "count": 2, "cluster": 0.2, "spacing": 1}]}
+ ],
+ "entrances": [{"id": 1, "x": 10, "y": 9}],
+ "npcs": [{"x": 12, "y": 12}]
+}

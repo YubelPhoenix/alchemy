@@ -1,0 +1,32 @@
+# Karagol departure, crew responsibility and rowing instructions; original dialogue replacements only.
+07489	message	Wha-{pause_20_skippable}What are you\nsaying, Captain?{page_break}If we sail now, we may\nnever reach Tolbi.{end_wait}
+07490	message	We'll make it across.\nWe still have our\nprotective amulet!{end_wait}
+07491	message	Amulet...{pause_20_skippable} You mean\nthat little anchor\ncharm of yours?{end_wait}
+07492	message	That little anchor\nhas seen us through\nevery crossing.{end_wait}
+07493	message	Captain, think of the\npassengers! We can't\nrely on superstition!{end_wait}
+07495	message	Enough. Get the crew\nready. Prepare to sail!{end_wait}
+07501	message	There are monsters out\nthere. We need a way\nto defend the ship.{page_break}If only we had some\nwarriors aboard...{end_wait}
+07572	message	I can't risk the crew\nin seas like these!{end_wait}
+07574	message	That's not our problem!{page_break}We paid for passage.\nYou owe us a crossing!{end_wait}
+07578	message	Perhaps we should have\nheard you out before\nwe came storming in.{end_wait}
+07579	message	Please,{pause_20_skippable} let us know\nwhen you're ready to\nsail.{end_wait}
+07581	message	Wait. You said the sea\nwas dangerous...{end_wait}
+07582	message	Is that why you've\nkept us in port?{end_wait}
+07583	message	Yes.{pause_20_skippable} The waters are\nno longer safe. There\nare monsters out there.{end_wait}
+07604	message	Protect the oarsmen?{page_break}Then you'll need people\nwho can fight.{end_wait}
+07606	message	There were warriors\namong the passengers\nbelowdecks.{end_wait}
+07616	message	That anchor's been\nwith me through every\nvoyage for years!{end_wait}
+07620	message	That was before I\nknew the anchor was\nmissing!{end_wait}
+07624	message	We're staying here\nuntil we find it.{end_wait}
+07654	message	Sean's right. We can\nput fighters on deck\nto defend the ship.{end_wait}
+07659	message	The warriors we saw\nbelowdecks!{end_wait}
+07660	message	Don't judge them by\ntheir age. They look\nready for a fight.{end_wait}
+07665	message	I trust Sean's judgment.\nWith your help we might\nmake it across safely.{end_wait}
+07671	message	We need passengers who\ncan take an oar if\nanything happens.{end_wait}
+07673	message	If we lose our rowers,\nwe lose the ship.{end_wait}
+07676	message	The other passengers\nwill have to help us.{end_wait}
+07733	message	Keep the two banks of\noars in balance.{page_break}We need both teams\nrowing together.{end_wait}
+07734	message	Uneven teams slow the\nship. Choose carefully.{end_wait}
+07751	message	{actor_name:1}! Stop those\nbeasts! We can't lose\nour rowers!{end_wait}
+07794	message	One of our rowers\nwas hurt in the attack.{end_wait}
+07798	message	Find someone who can\ntake his place at\nthe oar.{end_wait}

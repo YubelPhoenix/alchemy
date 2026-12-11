@@ -1,6 +1,6 @@
 05839	MsgBilibinTheEruptionOnTheOtherSide	Mt. Aleph has gone quiet.\nI'd like to go back into\nthe woods without a sword.{end_wait}
 05840	MsgBilibinNowThatTheCurseIsBroken	The curse is lifted.\nWill they start\nthe palace again?{end_wait}
-05841	MsgBilibinItsOverOverMilordDecidedNot	No. Lord McCoy\nhas stopped the work.\nThe forest needs time.{end_wait}
+05841	MsgBilibinItsOverOverMilordDecidedNot	No. Lord McCoy has\nstopped the work. We\nneed timber for homes.{end_wait}
 05842	MsgBilibinHmphMyPalaceIsNotFinished	He promised me a palace.\nNow he bows to fear.{page_break}Those people have their\nhomes. Where is mine?{end_wait}
 05843	MsgBilibinINeverWantToBeTurned	I heard people pass by.\nI could not call to them.\nI won't forget that.{end_wait}
 05844	MsgBilibinNotManyLumberjacksAreWillingTo	No one wants to cut\nthe trees near Kolima.\nI can't blame them.{end_wait}
