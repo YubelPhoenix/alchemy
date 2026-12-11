@@ -30,6 +30,12 @@ static void Event_End(void){assert(depth==1);depth--;}
 static void FieldMessage_Show(int m,int f){(void)f;logbuf[count++]=m;}
 static void FieldMessage_ShowAtActor(int a,int f){(void)a;(void)f;logbuf[count++]=msg;}
 static void Actor_SetAnimationAndWait(int a,int anim){(void)a;(void)anim;}
+/* Round 104/111 staging (walk, face, framed speaker) is presentation; this test checks messages and flags. */
+static void Actor_WalkToAndWait(int a,int x,int z){(void)a;(void)x;(void)z;}
+static void Actor_FaceDirection(int a,int d,int w){(void)a;(void)d;(void)w;}
+enum{FACING_WEST=2};
+#define SPEAKER_WINDOW_BOTTOM_BAND 0xC000
+#define SPEAKER_PORTRAIT_RIGHT 0x2000
 static int Event_AskYesNoWithActorAnimation(int a,int f){(void)a;(void)f;return 1;}
 #define SARAH_ISAAC_SAYS(m) (logbuf[count++]=(m))
 #define SARAH_SAYS(a,m) ((void)(a),logbuf[count++]=(m))

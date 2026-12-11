@@ -1,6 +1,12 @@
 """Exact-source host regression for truth-door evidence and legacy opening."""
-import unittest
+import re, unittest
 from test_pass295_continuity import section, run_c, SC
+# Round 109 (400c9e64fb) shows these Gaol investigation lines in window mode 0x41; every other line stays 1.
+R109={'MsgWeyardGaolArchiveFull','MsgWeyardGaolArchiveRegister','MsgWeyardGaolArchiveRepeat','MsgWeyardGaolArchiveReward',
+      'MsgWeyardGaolLockerBoth','MsgWeyardGaolLockerCode','MsgWeyardGaolLockerNumber','MsgWeyardGaolVestFound','MsgWeyardGaolVestFull'}
+def mode41_c(names):
+    return 'static int mode41(int m){return 0'+''.join(f'||m=={n}' for n in sorted(R109 & set(names)))+';}'
+
 
 class Pass330(unittest.TestCase):
  def test_truth_door(self):
@@ -40,6 +46,7 @@ int main(void){for(int witness=0;witness<2;witness++)for(int legacy=0;legacy<2;l
   self.assertIn('{TRIGGER_STEP, 22, CONDITION_ALWAYS, EVENT(BabiLighthouse_OpenTruthDoor)}',source)
  def test_archive_repeat(self):
   code=section('gaol.c','static void ArchiveRegister(void) {','static const struct SceneEntrance archiveEntrances')
+  MODE41=mode41_c(re.findall(r'MsgWeyardGaol\w+',code))
   run_c('''#include <assert.h>
 enum{FLAG_GAOL_ARCHIVE_OPEN,FLAG_GAOL_ARCHIVE_READ,FLAG_GAOL_ARCHIVE_REWARD,MsgWeyardGaolArchiveRegister,MsgWeyardGaolArchiveRepeat,MsgWeyardGaolArchiveFull,MsgWeyardGaolArchiveReward,ITEM_VIAL};
 static int f[3],full=1,adds,first,repeat,started,ended,msg;
@@ -47,7 +54,8 @@ static int f[3],full=1,adds,first,repeat,started,ended,msg;
 static void ArchiveVest(void){}
 static int GameFlag_Get(int v){return f[v];}static void GameFlag_Set(int v){f[v]=1;}
 static void Event_Start(void){started++;}static void Event_End(void){ended++;}
-static void FieldMessage_Show(int m,int a){assert(a==1);msg=m;first+=m==MsgWeyardGaolArchiveRegister;repeat+=m==MsgWeyardGaolArchiveRepeat;}
+'''+MODE41+'''
+static void FieldMessage_Show(int m,int a){assert(a==(mode41(m)?0x41:1));msg=m;first+=m==MsgWeyardGaolArchiveRegister;repeat+=m==MsgWeyardGaolArchiveRepeat;}
 static int PartyInventory_Add(int i){assert(i==ITEM_VIAL);if(full)return -1;adds++;return 0;}
 '''+code+'''int main(void){ArchiveRegister();assert(!first&&!adds&&!f[1]);f[0]=1;ArchiveRegister();assert(first==1&&f[1]&&!f[2]&&msg==MsgWeyardGaolArchiveFull);ArchiveRegister();assert(first==1&&!adds);full=0;ArchiveRegister();assert(f[2]&&adds==1&&msg==MsgWeyardGaolArchiveReward);ArchiveRegister();assert(first==1&&repeat==1&&adds==1&&started==ended);return 0;}''')
 if __name__=='__main__':unittest.main()

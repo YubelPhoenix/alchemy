@@ -2,7 +2,7 @@
 """Host execution of the actual Lalivero resident event, not native UI testing."""
 import itertools,re,subprocess,tempfile
 from pathlib import Path
-from check_story_contract import ROOT,function,scene
+from check_story_contract import ROOT,function,scene,speaker_defines
 from check_weyard_altin_supplies import ordered
 
 def verify():
@@ -19,7 +19,7 @@ def verify():
 #define FLAG_WEYARD_SARAH_OIL_CARRIED 5
 #define FLAG_WEYARD_SARAH_OIL_DELIVERED 6
 #define PIXELS(x) (x)
-#define SPEAKER_WINDOW_ABOVE 128
+'''+speaker_defines()+'''
 #define ACTOR_WOMAN_TRUSTING_FARAN 4
 #define ACTOR_LALIVERO_SARAH 9
 #define ACTOR_PARTY_LEADER 0
@@ -32,7 +32,7 @@ void Event_Start(void){starts++;}
 void Event_End(void){ends++;}
 void Actor_FaceActor(int a,int b,int c){assert(present);}
 void Actor_FaceDirection(int a,int b,int c){assert(present);}
-void FieldCamera_MoveTo(int x,int y,int z,int speed){assert(present&&x==156&&z==252);}
+void FieldCamera_MoveTo(int x,int y,int z,int speed){assert(present&&x==176&&z==224);} /* Round 111 f06072891d: framing clear of occlusion */
 void FieldCamera_FollowActor(int a,int speed){assert(a==0);}
 void Event_SetMessageId(int m){msg=m;}
 void Event_ShowMessageAndWait(int a,int b){printf("%d:%d,",msg,a);}
@@ -47,11 +47,12 @@ int main(int argc,char**argv){flags=atoi(argv[1]);present=atoi(argv[2]);event();
             out=subprocess.check_output([str(exe),str(bits),str(present)],text=True).split('|')
             def parse(s):return [(ids[int(x.split(':')[0])-1],int(x.split(':')[1])) for x in s.strip(',').split(',')]
             base=[('MsgLaliveroTheExplosionInTheVenusRuins',4),('MsgWeyardSarahSearchBoatsWitness',4)]
+            SARAH=9|0xC000|0x2000  # ACTOR_LALIVERO_SARAH | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT
             def expected(b):
                 lines=list(base);w=0
                 if not b&3 and present:
-                    lines += [('MsgWeyardSarahLaliveroAsk',4),('MsgWeyardSarahLaliveroGive',137)]
-                    if b&4:lines.append(('MsgWeyardSarahLaliveroSendNames',137))
+                    lines += [('MsgWeyardSarahLaliveroAsk',4),('MsgWeyardSarahLaliveroGive',SARAH)]
+                    if b&4:lines.append(('MsgWeyardSarahLaliveroSendNames',SARAH))
                     lines.append(('MsgWeyardSarahLaliveroAccept',4));b|=1;w+=1
                 elif b&1:lines.append(('MsgWeyardSarahLaliveroRepeat',4))
                 elif b&2:lines.append(('MsgWeyardSarahReliefAfterDeparture',4));b|=1;w+=1

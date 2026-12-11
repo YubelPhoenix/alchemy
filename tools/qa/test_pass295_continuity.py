@@ -11,7 +11,8 @@ def section(file,a,b):
 def run_c(source):
     with tempfile.TemporaryDirectory() as td:
         f=Path(td)/'test.c'; exe=Path(td)/'test';f.write_text(source)
-        subprocess.run(['cc','-std=c99','-Wall','-Werror',str(f),'-o',str(exe)],check=True)
+        # -I SC: scene-local .inc tables resolve as in the build (engine headers live elsewhere).
+        subprocess.run(['cc','-std=c99','-Wall','-Werror','-I',str(SC),str(f),'-o',str(exe)],check=True)
         subprocess.run([str(exe)],check=True)
 
 class Pass295(unittest.TestCase):
@@ -54,6 +55,12 @@ static void GameFlag_Set(int f){flags[f]=1;}
 static void Event_Start(void){starts++;}
 static void Event_End(void){ends++;}
 static void UmbralRift_KarisSay(int m,int a){(void)m;(void)a;}
+/* Round 93 (c003a39bad) ritual staging: camera framing and greeting, inside the event. */
+#define PIXELS(v) (v)
+static void FieldCamera_MoveWithinMapBounds(int x,int y,int z,int s){(void)x;(void)y;(void)z;(void)s;assert(starts>ends);}
+static void FieldCamera_WaitForArrival(void){assert(starts>ends);}
+static void FieldCamera_FollowActor(int a,int s){(void)s;assert(a==ACTOR_PARTY_LEADER&&starts>ends);}
+static void UmbralRift_RitualGreeting(void){assert(starts>ends);}
 static void Field_RequestBattleFromEncounterTable(int z,int i){assert(z==107&&i==0);requests++;field.encounter=request_ok?390:44;gSaveBlock.special=99;gSaveBlock.battleMusic=99;}
 static void Event_SetAfterBattleDestination(s32 s,int e){assert(s==(s32)&SceneId_UmbralRitual&&e==1);after++;}
 static void Event_SetDefeatDestination(int s,int e){assert(s==-1&&e==-1);defeat++;}
@@ -72,7 +79,9 @@ return 0;}
         post=section('umbral_rift.c','static struct Trigger sUmbralRitualRewardTriggers[]','#define UMBRAL_IN_RITUAL')
         self.assertNotIn('EXAMINE_CHEST',pre)
         self.assertIn('FLAG_CHEST_UMBRAL_RITUAL',post)
-        self.assertIn('FIND_ITEM(ITEM_MYSTERY_BLADE)',post)
+        # Round 67 (dbafb734b7, with evidence) awards the Kikuichimonji for the Wraith instead of the Mystery Blade.
+        self.assertIn('FIND_ITEM(ITEM_KIKUICHIMONJI)',post)
+        self.assertNotIn('FIND_ITEM(ITEM_MYSTERY_BLADE)',post)
         self.assertNotIn('UmbralRift_SeeRitual',post)
 
 if __name__=='__main__':unittest.main()

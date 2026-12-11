@@ -7,13 +7,14 @@ class Pass350(unittest.TestCase):
   s=section('kalay.c','static void Kalay_TalkToSarah(void) {','  // This action is independent')
   code=s[s.index('  if (GameFlag_Get(FLAG_WEYARD_LAMAKAN_SURVEY_RECORDED)'):]
   symbols=sorted(set(re.findall(r'(?:FLAG_\w+|Msg\w+|ACTOR_PARTY_LEADER)',code)))
+  SPEAKER=chr(10).join(re.findall(r'^#define SPEAKER_\w+ [^\n/]*',(ROOT/'games/tbs/include/event_layer.h').read_text(),re.M))+'\n#define SARAH_SCENE_SPEAKER_FLAGS (SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_RIGHT)\n'  # Rounds 104/111: Kalay, Lalivero and Tolbi frame Sarah's exchanges
   run_c('''#include <assert.h>
 #include <string.h>
-'''+ 'enum{'+','.join(symbols)+',SYMBOL_COUNT};\n'+'''
+'''+SPEAKER+ 'enum{'+','.join(symbols)+',SYMBOL_COUNT};\n'+'''
 static int f[SYMBOL_COUNT],msg,n,logbuf[16];
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void Event_SetMessageId(int m){msg=m;}
-static void Event_ShowMessageThenWait(int a,int v,int t){assert(a==ACTOR_PARTY_LEADER&&!v&&t==2);logbuf[n++]=msg;}
+static void Event_ShowMessageThenWait(int a,int v,int t){assert(a==(ACTOR_PARTY_LEADER|SARAH_SCENE_SPEAKER_FLAGS)&&!v&&t==2);logbuf[n++]=msg;}
 static void Kalay_SarahSays(void){logbuf[n++]=msg;}
 static void talk(void){'''+code+'''}
 int main(void){for(int initial=0;initial<2;initial++)for(int earlier=0;earlier<2;earlier++){

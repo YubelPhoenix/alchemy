@@ -848,3 +848,11 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def speaker_defines():
+    """The engine's speaker bits (event_layer.h), as C #defines for host harnesses, so a harness checks the
+    framing the game really uses instead of a stand-in value."""
+    import re as _re
+    text = (ROOT / 'games/tbs/include/event_layer.h').read_text()
+    return '\n'.join(_re.findall(r'^#define SPEAKER_\w+ [^\n/]*', text, _re.M))

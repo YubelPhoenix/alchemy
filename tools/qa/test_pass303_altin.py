@@ -11,7 +11,7 @@ class AltinRemnants(unittest.TestCase):
 typedef intptr_t s32;typedef short s16;
 static char SceneId_AltinPeakHydrosStatue;
 enum{FLAG_WEYARD_ALTIN_REMNANTS_PENDING,FLAG_WEYARD_ALTIN_REMNANTS_CLEARED,FLAG_ALTIN_PEAK_LIFTING_GEM,FLAG_WEYARD_ALTIN_REMNANTS_FIGHT,FLAG_KEEP_PARTY_POSITION,FLAG_LINK_BATTLE,FLAG_NOTHING_HAPPENS};
-enum{ENTRANCE_AFTER_REMNANTS=97,ACTOR_SYSTEM_MAP=8,ENCOUNTER_ZONE_ALTIN_REMNANTS=112,FORMATION_ALTIN_REMNANTS=398,BATTLE_TYPE_SCRIPTED=1,MsgWeyardAltinRemnantsChallenge,MsgWeyardAltinRemnantsChoice,ACTOR_PARTY_LEADER};
+enum{ENTRANCE_AFTER_REMNANTS=97,ACTOR_SYSTEM_MAP=8,ACTOR_FIRST_PLACED=8,ENCOUNTER_ZONE_ALTIN_REMNANTS=112,FORMATION_ALTIN_REMNANTS=398,BATTLE_TYPE_SCRIPTED=1,MsgWeyardAltinRemnantsChallenge,MsgWeyardAltinRemnantsChoice,ACTOR_PARTY_LEADER};
 static int flags[7],requests,starts,ends,valid,after,defeat,btype,choice,asks;
 static struct{int entrance,sequenceResult;s16 special,battleMusic;}gSaveBlock;
 static struct{int encounter,mode;}field,*gFieldWork=&field;

@@ -1,10 +1,17 @@
 """Exact-source host regression for archive evidence/reward and conditional Sarah callback."""
 import re, unittest
 from test_pass295_continuity import section,run_c,SC
+# Round 109 (400c9e64fb) shows these Gaol investigation lines in window mode 0x41; every other line stays 1.
+R109={'MsgWeyardGaolArchiveFull','MsgWeyardGaolArchiveRegister','MsgWeyardGaolArchiveRepeat','MsgWeyardGaolArchiveReward',
+      'MsgWeyardGaolLockerBoth','MsgWeyardGaolLockerCode','MsgWeyardGaolLockerNumber','MsgWeyardGaolVestFound','MsgWeyardGaolVestFull'}
+def mode41_c(names):
+    return 'static int mode41(int m){return 0'+''.join(f'||m=={n}' for n in sorted(R109 & set(names)))+';}'
+
 class Pass319(unittest.TestCase):
  def test_archive(self):
   code=section('gaol.c','static void ArchiveLedger(void)','static const struct SceneEntrance archiveEntrances')
   symbols=sorted(set(re.findall(r'(?:FLAG_GAOL_\w+|MsgWeyardGaol\w+)',code)))
+  MODE41=mode41_c(symbols)
   run_c('''#include <assert.h>
 #include <string.h>
 enum{ITEM_VIAL=1,ITEM_WARDED_VEST=2,SE_SWITCH=1};
@@ -13,7 +20,8 @@ static int f[64],starts,ends,full,adds,vests,opens,msg,slots=-1;
 static int sArchiveOpen[1];
 static int GameFlag_Get(int x){return f[x];}static void GameFlag_Set(int x){f[x]=1;}
 static void Event_Start(void){starts++;}static void Event_End(void){ends++;}
-static void FieldMessage_Show(int m,int a){assert(a==1);msg=m;}
+'''+MODE41+'''
+static void FieldMessage_Show(int m,int a){assert(a==(mode41(m)?0x41:1));msg=m;}
 static void Read(int flag,int m){Event_Start();FieldMessage_Show(m,1);GameFlag_Set(flag);Event_End();}
 static void Event_PlaySong(int s){assert(s==SE_SWITCH);}
 static void Apply(const int *s){assert(s==sArchiveOpen);opens++;}

@@ -20,6 +20,9 @@ int GameFlag_Get(int f){return (bits>>f)&1;}
 int actor=3;
 void Event_SetMessageId(int m){printf("%d,",m);}
 void Event_ShowMessageThenWait(int a,int b,int c){}
+/* Round 63 (642a638676) frames Kegare's lines; this harness checks message order only, so the speaker passes through. */
+int framed;
+int Lalivero_KegareSpeaker(int speaker,int f){return speaker;}
 void BabiLighthouse_MysterySays(void){}
 void BabiLighthouse_IsaacAnswers(void){}
 '''+defs+'\n'+fdefs+'\nint main(int argc,char**argv){bits=atoi(argv[1]);'+code+'\nreturn 0;}\n'

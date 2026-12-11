@@ -29,5 +29,5 @@ def test_map_local_tiles_and_budget():
  assert all(512<=e&1023<1024 and e>>12<14 and (e&1023)-512 in slots for r in after[len(before):] for e in r)
  a=Image.open(io.BytesIO(old('tiles_a.png')));b=Image.open(ROOT/(P+'tiles_a.png'))
  assert a.size==b.size==(256,128) and a.getpalette()==b.getpalette()
- ap=list(a.get_flattened_data());bp=list(b.get_flattened_data());changed={y//8*32+x//8 for y in range(128) for x in range(256) if ap[y*256+x]!=bp[y*256+x]}
+ px=lambda im:list(getattr(im,'get_flattened_data',im.getdata)());ap=px(a);bp=px(b);changed={y//8*32+x//8 for y in range(128) for x in range(256) if ap[y*256+x]!=bp[y*256+x]}
  assert changed<=slots
