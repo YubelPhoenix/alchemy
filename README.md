@@ -2,52 +2,86 @@
 
 # GOLDEN SUN: ASHFALL
 
-<img src="./ashfall_heart_lighting_refined.png" alt="Golden Sun: Ashfall — the Wraith, the mysterious cloaked figure and Heart beneath an eclipse" width="100%" />
+<img src="./ashfall_heart_lighting_refined.png" alt="Ashfall promotional artwork: three enigmatic figures beneath an eclipse" width="100%" />
 
 *The world you remember. A journey that no longer feels the same.*
 
-**A darker, story-driven reimagining of Golden Sun for the Game Boy Advance.**
+**A story-driven ROM hack of the original Golden Sun for Game Boy Advance.**
 
-[![Release status](https://img.shields.io/badge/status-release%20candidate-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
+Return to Weyard through a rewritten story, new settlements and dungeons, original adversaries, and battles that challenge familiar strategies.
+
+[![Release status](https://img.shields.io/badge/status-active%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[Releases](#download) · [Features](#features) · [Installation](#installation) · [Credits](#credits)**
+**[The story](#return-to-weyard) · [Gameplay](#gameplay-preview) · [Features](#what-ashfall-is-building) · [Characters](#new-faces-of-weyard) · [Roadmap](docs/public/roadmap.md) · [Dev journal](docs/public/changelog.md) · [FAQ](docs/public/faq.md) · [Download](#download)**
 
 </div>
 
 ---
 
+## Return to Weyard
+
+The theft of the Elemental Stars sends Isaac and his friends beyond Vale. As they travel across Weyard, they encounter settlements struggling to survive, strangers with their own ambitions, and adversaries whose motives they cannot yet understand. In the Umbral Rift, even the boundaries of their world become uncertain.
+
+Ashfall revisits the first Golden Sun through a darker, more personal narrative, while preserving the original game's Psynergy, exploration and pixel-art identity. It is not a sequel or simply a difficulty hack.
+
+> **In active development.** The first public patch has not been released. Follow the [roadmap](docs/public/roadmap.md) for milestones rather than a promised release date.
+
+## Gameplay preview
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/blackmere-street.webp" width="360" alt="Isaac exploring Blackmere, a new settlement with stone paths and weathered buildings" /><br/><strong>Blackmere</strong><br/>An original settlement shaped by scarcity.</td>
+<td width="50%" align="center"><img src="docs/screenshots/archive-exploration.png" width="360" alt="Isaac beside a luminous object in an optional dungeon archive" /><br/><strong>Beyond the familiar route</strong><br/>An additional dungeon interior.</td>
+</tr>
+</table>
+
+*Authentic 240 × 160 mGBA captures from development builds. No filters or mockups; image encoding is lossless. The banner and character sprite previews are artwork rather than gameplay. [Capture details](docs/screenshots/README.md).*
+
+[View the gameplay gallery and capture details](docs/screenshots/README.md)
+
+## What Ashfall is building
+
+| Story and characters | A world worth exploring |
+| --- | --- |
+| Rewritten dialogue, new encounters and original characters woven into the first game's adventure. | New settlements, dungeons and optional quests, with additional maritime exploration in development. |
+| **Combat and progression** | **Atmosphere and presentation** |
+| New abilities, equipment, optional superbosses and tactical encounters. | Native-style sprite art, environmental lighting, original additions to the soundtrack and a day/night system in development. |
+
+The original journey remains the foundation; the new locations, encounters and systems are intended to give returning players reasons to explore beyond it. These features are at different stages of development, and some mechanics remain experimental.
+
+## New faces of Weyard
+
+Not everyone Isaac encounters belongs to the story you remember.
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/public/art/aja-idle.png" width="96" alt="Aja development sprite" /><br/><strong>Aja</strong><br/>A calculating stranger with ambitions beyond the Adepts' immediate struggle.</td>
+<td width="50%" align="center"><img src="assets/ash_jenna/v2/idle1.png" width="96" alt="Ash Jenna development sprite" /><br/><strong>Ash Jenna</strong><br/>A disturbing reflection of someone Isaac knows.</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="assets/kegare/idle1.png" width="96" alt="Kegare development sprite" /><br/><strong>Kegare</strong><br/>An unsettling adversary whose attention is fixed on Mia.</td>
+<td width="50%" align="center"><img src="assets/sarah/idle_new.png" width="96" alt="Sarah development sprite" /><br/><strong>Sarah</strong><br/>An independent investigator following a trail of her own.</td>
+</tr>
+<tr>
+<td width="50%" align="center"><img src="assets/heart/v3/idle1.png" width="96" alt="??? Heart development sprite" /><br/><strong>??? Heart</strong><br/>A disfigured warrior whose hatred of Isaac has no apparent explanation.</td>
+<td width="50%" align="center"><img src="assets/mystery/idle0.png" width="96" alt="??? development sprite" /><br/><strong>???</strong><br/>A concealed figure whose purpose and identity remain unknown.</td>
+</tr>
+</table>
+
+[Explore the character showcase](docs/public/characters.md)
+
+*Development sprite artwork from the existing project. These are not battle screenshots, and the designs may be refined before release. Character origins and story outcomes are intentionally withheld.*
+
 ## Download
 
 > [!IMPORTANT]
-> Ashfall is undergoing final gameplay testing. Its first public release has not yet been published.
+> Ashfall is in active development. No first public release has been published yet.
 
-### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
+[Official releases page](https://github.com/YubelPhoenix/alchemy/releases)
 
-Published versions will be available here as IPS patch packages with release notes. See the [release notes and readiness checklist](docs/ashfall-release-readiness.md) for the planned first release. Temporary development artifacts may be available through [GitHub Actions](https://github.com/YubelPhoenix/alchemy/actions). They are not a substitute for a tested public release and may expire.
-
-## Return to Weyard
-
-The storm over Vale sets Isaac and his friends on a journey they were never prepared to undertake. The Elemental Stars are stolen, the lighthouses threaten to restore the power of Alchemy, and familiar places begin to feel increasingly uncertain.
-
-As their journey unfolds, new encounters test the bonds between the Adepts. Strangers carry grievances the party cannot understand, and a breach known as the Umbral Rift offers glimpses of a world that should not exist.
-
-Ashfall preserves the foundations of the original adventure while exploring the consequences of its events through a darker, more personal narrative. The familiar world of Golden Sun remains at its heart.
-
-## Features
-
-- **A reimagined campaign:** rewritten dialogue, expanded character interactions and new story events woven into the original adventure.
-- **New encounters:** optional superbosses with distinct attack patterns, custom battle artwork and animations.
-- **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
-- **Expanded combat:** new abilities, battle mechanics and tactical challenges.
-- **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style.
-
-## Gameplay screenshots
-
-A spoiler-free gallery of authentic in-game captures is planned for the first release. The banner above is promotional artwork, not a gameplay screenshot.
-
-<!-- Add verified in-game captures here using relative repository image paths. -->
+Public downloads are intended to be IPS patch packages, accompanied by installation instructions, checksums and release notes. Temporary [GitHub Actions artifacts](https://github.com/YubelPhoenix/alchemy/actions) are development builds, may expire and are not a substitute for a tested release.
 
 ## Installation
 
@@ -71,9 +105,25 @@ Keep a backup of your original ROM and save files. A fresh save is recommended f
 
 ## Development status
 
-Ashfall is in its release-candidate phase. Current work focuses on stability, narrative continuity, gameplay testing and release presentation. A successful automated build does not guarantee that every gameplay sequence has been tested.
+Ashfall is under active development across story, exploration, combat and technical integration. The first public release remains subject to gameplay acceptance and distribution review. A successful build alone does not establish gameplay readiness.
 
-For technical information, see the [build instructions](INSTALL.md), the [official Ashfall workflow](.github/workflows/build-ashfall.yml), and the original [Alchemy documentation](https://alchemy.pascalpixel.com).
+**Follow Ashfall:** star the repository to support development. To receive a notification when a patch is published, open GitHub's Watch menu, choose Custom, and select Releases. Constructive feedback is welcome.
+
+For players and visitors:
+
+- [Development roadmap](docs/public/roadmap.md) — priorities and milestones, without release-date promises.
+- [Development journal](docs/public/changelog.md) — spoiler-free progress updates.
+- [Frequently asked questions](docs/public/faq.md) — scope, compatibility, downloads and feedback.
+- [Report a bug or share feedback](https://github.com/YubelPhoenix/alchemy/issues/new/choose) — use the relevant template and identify the build.
+
+For contributors and technical readers:
+
+- [Contribution guidelines](CONTRIBUTING.md) — feedback, collaboration and verification.
+- [Documentation index](docs/README.md) — start here for project records and development resources.
+- [Build instructions](INSTALL.md) and [official build workflow](.github/workflows/build-ashfall.yml).
+- [Release readiness checklist](docs/ashfall-release-readiness.md).
+- [Shared development branch](https://github.com/YubelPhoenix/alchemy/tree/dev/integration) — ongoing integration; not a public release.
+- [Upstream Alchemy documentation](https://alchemy.pascalpixel.com).
 
 ## Credits
 

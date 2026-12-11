@@ -1,6 +1,6 @@
 # Ashfall — first-release readiness
 
-Status: development / release candidate. The planned first public release is `v0.9.0-rc.1`. This document is a proposed release-note summary and a checklist, not a certification that gameplay testing or distribution clearance is complete.
+Status: active development. The proposed first public release version remains `v0.9.0-rc.1`, subject to candidate selection and author approval. No public release has been published. This document is a proposed release-note summary and a checklist, not a certification that gameplay testing or distribution clearance is complete.
 
 ## Planned release notes (spoiler-free)
 
@@ -13,6 +13,10 @@ Golden Sun: Ashfall reimagines the original GBA adventure while retaining the or
 - Narrative continuity, dialogue and encounter refinements during development.
 
 These are project features, not changes since a previous public release. Update the notes with the exact fixes and known issues for the tested candidate before publication.
+
+## Current readiness
+
+See the [repository publication and recovery audit](repository-publication-audit-20261210.md) for the dated recovery and acceptance findings. The exact candidate source is not yet selected. Passing diagnostic fixtures and automated development checks are not equivalent to natural campaign acceptance or a release gate pass.
 
 ## Test and packaging checklist
 
