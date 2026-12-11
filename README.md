@@ -2,17 +2,19 @@
 
 # GOLDEN SUN: ASHFALL
 
-<img src="./ashfall_heart_lighting_refined.png" alt="Golden Sun: Ashfall — the Wraith, the mysterious cloaked figure and Heart beneath an eclipse" width="100%" />
+<img src="./ashfall_heart_lighting_refined.png" alt="Ashfall promotional artwork: three enigmatic figures beneath an eclipse" width="100%" />
 
 *The world you remember. A journey that no longer feels the same.*
 
-**A darker, story-driven reimagining of Golden Sun for the Game Boy Advance.**
+**A story-driven ROM hack of the original Golden Sun for Game Boy Advance.**
+
+New characters. Unfamiliar corners of Weyard. A darker interpretation of Isaac's journey.
 
 [![Release status](https://img.shields.io/badge/status-active%20development-c58a43)](https://github.com/YubelPhoenix/alchemy/releases)
 [![Platform](https://img.shields.io/badge/platform-Game%20Boy%20Advance-555555)](#installation)
 [![Distribution](https://img.shields.io/badge/distribution-IPS%20patch-555555)](#download)
 
-**[About](#return-to-weyard) · [Features](#features-in-development) · [Characters](#new-faces-of-weyard) · [FAQ](docs/public/faq.md) · [Download](#download) · [Installation](#installation) · [Development](#development-status) · [Credits](#credits)**
+**[Explore Ashfall](#return-to-weyard) · [Gameplay](#gameplay-preview) · [Characters](#new-faces-of-weyard) · [Roadmap](docs/public/roadmap.md) · [FAQ](docs/public/faq.md) · [Download](#download)**
 
 </div>
 
@@ -20,22 +22,32 @@
 
 ## Return to Weyard
 
-The storm over Vale sets Isaac and his friends on a journey they were never prepared to undertake. The Elemental Stars are stolen, the lighthouses threaten to restore the power of Alchemy, and familiar places begin to feel increasingly uncertain.
+The theft of the Elemental Stars sets Isaac and his friends on the journey they remember. But the road beyond Vale is changing. Towns struggle under unfamiliar pressures, strangers pursue their own agendas, and the Umbral Rift brings the party face to face with something that should not exist.
 
-As their journey unfolds, new encounters test the bonds between the Adepts. Strangers carry grievances the party cannot understand, and a breach known as the Umbral Rift offers glimpses of a world that should not exist.
+Ashfall revisits the first Golden Sun through a darker, more personal narrative, while preserving the original game's Psynergy, exploration and pixel-art identity. It is not a sequel or simply a difficulty hack.
 
-Ashfall preserves the foundations of the original adventure while exploring the consequences of its events through a darker, more personal narrative. The familiar world of Golden Sun remains at its heart.
+> **In active development.** The first public patch has not been released. Follow the [roadmap](docs/public/roadmap.md) for milestones rather than a promised release date.
 
-## Features in development
+## Gameplay preview
 
-- **A reimagined campaign:** rewritten dialogue, expanded character interactions and new story events woven into the original adventure.
-- **New encounters:** optional superbosses with distinct attack patterns, custom battle artwork and animations.
-- **Expanded Weyard:** additional settlements, dungeons, optional quests and maritime exploration are being developed.
-- **The Umbral Rift:** an unsettling additional area built around familiar places made unfamiliar.
-- **Expanded combat:** new abilities, battle mechanics and tactical challenges.
-- **Custom presentation:** new sprites, portraits and other visual additions alongside the original game's art style, with environmental lighting and a day/night cycle in development.
+<table>
+<tr>
+<td width="50%" align="center"><img src="docs/screenshots/blackmere-street.webp" width="360" alt="Isaac exploring Blackmere, a new settlement with stone paths and weathered buildings" /><br/><strong>Blackmere</strong><br/>An original settlement shaped by scarcity.</td>
+<td width="50%" align="center"><img src="docs/screenshots/archive-exploration.png" width="360" alt="Isaac beside a luminous object in an optional dungeon archive" /><br/><strong>Beyond the familiar route</strong><br/>An additional dungeon interior.</td>
+</tr>
+</table>
 
-These describe the project's scope, not a feature-complete public build. Some features remain experimental or are undergoing integration and gameplay testing.
+*Authentic 240 × 160 mGBA captures from development builds. No filters or mockups; image encoding is lossless. The banner and character sprite previews are artwork rather than gameplay. [Capture details](docs/screenshots/README.md).*
+
+## What Ashfall is building
+
+| Story and characters | A world worth exploring |
+| --- | --- |
+| Rewritten dialogue, new encounters and original characters woven into the first game's adventure. | New settlements, dungeons and optional quests, with additional maritime exploration in development. |
+| **Combat and progression** | **Atmosphere and presentation** |
+| New abilities, equipment, optional superbosses and tactical encounters. | Native-style sprite art, environmental lighting, original additions to the soundtrack and a day/night system in development. |
+
+These are development goals and work in progress, not a feature-complete release checklist. Some mechanics remain experimental.
 
 ## New faces of Weyard
 
@@ -43,15 +55,15 @@ Not everyone Isaac encounters belongs to the story you remember.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="docs/public/art/aja-idle.png" width="96" alt="Aja development sprite" /><br/><strong>Aja</strong><br/>A composed, calculating stranger whose ambitions extend beyond the party's immediate struggle.</td>
-<td width="50%" align="center"><img src="assets/ash_jenna/v2/idle1.png" width="96" alt="Ash Jenna development sprite" /><br/><strong>Ash Jenna</strong><br/>A disturbing reflection of a familiar face, whose presence calls the party's sense of certainty into question.</td>
+<td width="50%" align="center"><img src="docs/public/art/aja-idle.png" width="96" alt="Aja development sprite" /><br/><strong>Aja</strong><br/>A calculating stranger with ambitions beyond the Adepts' immediate struggle.</td>
+<td width="50%" align="center"><img src="assets/ash_jenna/v2/idle1.png" width="96" alt="Ash Jenna development sprite" /><br/><strong>Ash Jenna</strong><br/>A disturbing reflection of someone Isaac knows.</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="assets/kegare/idle1.png" width="96" alt="Kegare development sprite" /><br/><strong>Kegare</strong><br/>An unsettling adversary with a particular interest in Mia.</td>
+<td width="50%" align="center"><img src="assets/kegare/idle1.png" width="96" alt="Kegare development sprite" /><br/><strong>Kegare</strong><br/>An unsettling adversary whose attention is fixed on Mia.</td>
 <td width="50%" align="center"><img src="assets/sarah/idle_new.png" width="96" alt="Sarah development sprite" /><br/><strong>Sarah</strong><br/>An independent investigator following a trail of her own.</td>
 </tr>
 <tr>
-<td width="50%" align="center"><img src="assets/heart/v3/idle1.png" width="96" alt="??? Heart development sprite" /><br/><strong>??? Heart</strong><br/>A disfigured warrior with an unexplained hatred of Isaac.</td>
+<td width="50%" align="center"><img src="assets/heart/v3/idle1.png" width="96" alt="??? Heart development sprite" /><br/><strong>??? Heart</strong><br/>A disfigured warrior whose hatred of Isaac has no apparent explanation.</td>
 <td width="50%" align="center"><img src="assets/mystery/idle0.png" width="96" alt="??? development sprite" /><br/><strong>???</strong><br/>A concealed figure whose purpose and identity remain unknown.</td>
 </tr>
 </table>
@@ -66,12 +78,6 @@ Not everyone Isaac encounters belongs to the story you remember.
 [Official releases page](https://github.com/YubelPhoenix/alchemy/releases)
 
 Public downloads are intended to be IPS patch packages, accompanied by installation instructions, checksums and release notes. Temporary [GitHub Actions artifacts](https://github.com/YubelPhoenix/alchemy/actions) are development builds, may expire and are not a substitute for a tested release.
-
-## Gameplay screenshots
-
-A spoiler-free gallery of authentic mGBA captures is being prepared to show exploration, new locations and combat. The banner is promotional artwork; the character sprites above are development art, not gameplay screenshots.
-
-See the [development roadmap](docs/public/roadmap.md) for the scope of the upcoming previews.
 
 ## Installation
 
@@ -96,6 +102,8 @@ Keep a backup of your original ROM and save files. A fresh save is recommended f
 ## Development status
 
 Ashfall is under active development across story, exploration, combat and technical integration. The first public release remains subject to gameplay acceptance and distribution review. A successful build alone does not establish gameplay readiness.
+
+**Follow the project:** star this repository if you want to support it, or use GitHub's Watch menu and select Releases to be notified when a patch is published. Constructive feedback is welcome.
 
 For players and visitors:
 
