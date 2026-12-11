@@ -4253,7 +4253,8 @@
     },
     {
       "id": "goma-cave-entrance-east-pillar-approach",
-      "file": "docs/acceptance/library/goma-cave-entrance-east-pillar-approach.sav",
+      "file": "ci-fixtures:acceptance-library/goma-cave-entrance-east-pillar-approach.sav",
+      "fixture_note": "moved from docs/acceptance/library/goma-cave-entrance-east-pillar-approach.sav (storage policy); bytes and sha256 unchanged; ci-fixtures 941d9005f8",
       "sha256": "3930680b14f11cf5afc18e8e24d2703b725cf3c43c04b8e03850f52094eb2464",
       "rom_sha256": "739bb501a58a0d5dfcba01fd9ee4ef02cd1bed2547dbe826775ec5c1ac35e82f",
       "elf_sha256": "991da98e6333461f94f4d9e19cb235fefa08f783cd1c57c05d36143e0420f4c7",

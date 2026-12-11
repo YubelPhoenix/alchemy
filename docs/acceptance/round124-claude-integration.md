@@ -96,3 +96,12 @@ regression. Neither group was caused by this integration.
 4. The Aqueduct gallery exit cells (floor art), and the scene manager change from `claude/tla-qol`, already equivalent in Round 124.
 5. A Campaignforge headless field battle (Ossuary guardian) on the merged runner.
 6. The two validator groups above: update, or report regressions.
+
+## Storage policy: earned Goma saves moved to ci-fixtures
+The storage gate in `validate-ashfall-dev.yml` (Actions run 48681352182, and Round 124 too) refused nine tracked
+`.sav` files in `docs/acceptance/library/`, added in Pass 459 (`715d251f94`, `751c2fcbb9`, `d2d5974dc8`,
+`e27c266553`).
+- **Moved:** they now live on `ci-fixtures` in `acceptance-library/` (`941d9005f8`, a fast-forward), with `SHA256SUMS` and a provenance README. Their bytes are unchanged, and they verify against the hashes in the evidence files.
+- **References updated:** the two path references (`earned-checkpoints.json`, Round 39 evidence) point to `ci-fixtures:acceptance-library/…`, with a `fixture_note`. Every sha256, lineage segment, ROM and ELF hash is unchanged.
+- **Unchanged:** the name-only references (Round 40/41 evidence, the tracker's next step) keep the names. The storage validator is unchanged.
+- **Fetch them with:** `git fetch --depth 1 origin ci-fixtures && git archive FETCH_HEAD acceptance-library | tar -x`.
