@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "about": "Narrative beat ledger. Content (threads, beats, concealment decisions, invariants) is owned by the narrative owner (GPT/Ayre) and the author; tools/qa/beat_validator.py checks it. Seeded empty by the tooling change: only the protected file hashes and the concealment and invariant entries named in the approved design are recorded, with no reveal scheduled.",
+  "protected": [
+    {
+      "path": "tools/dark_story/approved_mystery_prebattle.txt",
+      "sha256": "38b8164176c55090cf1729e6a126202fbc00eb649c25b96ede2c0f6bc5785ef2"
+    },
+    {
+      "path": "tools/dark_story/phase118_mystery_leader.tsv",
+      "sha256": "4370e85c284608203c72e1df8453632bc6632bafd00a36f17c9dd55de2deb5c7"
+    },
+    {
+      "path": "tools/dark_story/heart_canon_pass14.json",
+      "sha256": "a37f2e4d200ca2461ecce890221867aded967d1909f5c87cfc64dc31074a7fbd"
+    }
+  ],
+  "concealed": [
+    {
+      "subject": "masanari",
+      "terms": [
+        "Masanari"
+      ],
+      "reveal_beat": null,
+      "approved_by": null
+    },
+    {
+      "subject": "yatagarasu",
+      "terms": [
+        "Yatagarasu"
+      ],
+      "reveal_beat": null,
+      "approved_by": null
+    },
+    {
+      "subject": "mystery-identity",
+      "terms": [
+        "Empyror",
+        "High Empyror"
+      ],
+      "reveal_beat": null,
+      "approved_by": null
+    },
+    {
+      "subject": "jezera",
+      "terms": [
+        "Jezera"
+      ],
+      "reveal_beat": null,
+      "approved_by": null
+    },
+    {
+      "subject": "convergence",
+      "terms": [],
+      "reveal_beat": null,
+      "approved_by": null
+    }
+  ],
+  "invariants": [
+    {
+      "id": "isaac-pursuit-gap",
+      "text": "Isaac's pursuit gap is preserved; to be worded by the narrative owner."
+    }
+  ],
+  "threads": []
+}
