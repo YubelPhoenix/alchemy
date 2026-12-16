@@ -354,15 +354,13 @@ s32 BattleObject_UpdatePose(s32 unitId) {
     pose = POSE_ENEMY_DOWN - pose;
   }
 
-  // The prologue's Wise One never flinches or falls: his eye narrows as the
-  // fight goes on, and closes when it ends.
+  // Keep the Wise One's eye open throughout the prologue battle. The
+  // final Meteor sequence owns his deliberate eye closure.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WISE_ONE) {
     if (unit->hp == 0)
       pose = WISE_ONE_POSE_EYE_CLOSES;
-    else if (unit->hp * 3 < unit->hpMax)
-      pose = WISE_ONE_POSE_FACING;
     else if (unit->hp * 3 < unit->hpMax * 2)
-      pose = WISE_ONE_POSE_NARROWED;
+      pose = WISE_ONE_POSE_FACING;
     else
       pose = WISE_ONE_POSE_WATCHING;
   }

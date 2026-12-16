@@ -47,6 +47,17 @@ class PrologueWiseOne(unittest.TestCase):
         place = (TBS / 'battle/battle/placement.c').read_text()
         self.assertRegex(place, r'formation == FORMATION_ANOTHER_VALE\s+\? SPRITE_PROLOGUE_JENNA\s+: BATTLE_CHARACTER\(JENNA\)')
 
+    def test_eye_stays_open_during_every_live_battle_phase(self):
+        src = (TBS / 'battle/battle/objects.c').read_text()
+        branch = src.split("// Keep the Wise One's eye open", 1)[1].split('Actor_SelectAnimationFar', 1)[0]
+        self.assertNotIn('WISE_ONE_POSE_NARROWED', branch)
+        self.assertIn('else if (unit->hp * 3 < unit->hpMax * 2)\n      pose = WISE_ONE_POSE_FACING;', branch)
+        self.assertIn('else\n      pose = WISE_ONE_POSE_WATCHING;', branch)
+        anim = (TBS / 'graphics/sprite/spr_512.tsv').read_text().splitlines()
+        self.assertEqual(set(re.findall(r'frame (\d+)', anim[1])), {'0', '2', '4'})
+        self.assertEqual(set(re.findall(r'frame (\d+)', anim[3])), {'10'})
+        self.assertIn('frame 14', anim[7])
+
     def test_aja_renderer_untouched(self):
         self.assertIn('#define ASHFALL_AJA_HD 0', (ROOT / 'games/tbs/include/ashfall_aja_hd.h').read_text())
 
